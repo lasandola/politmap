@@ -240,7 +240,10 @@ def test_translate_replaces_fr_and_it_of_the_kind_only(api, stored, raw):  # noq
     before = store.load(BID, content)
     state = release_state(before, SETTINGS)
     assert state.kinds["summary"].state == "blocked"
-    assert state.kinds["summary"].reasons == ["ai_check_outdated"]
+    # de von Hand: keine KI-Prüfung nötig, aber fr und it übersetzen noch die alte Fassung
+    assert state.kinds["summary"].reasons == ["translation_stale"]
+    assert state.kinds["summary"].stale == ["fr", "it"]
+    assert state.kinds["summary"].langs == {"de": "hand", "fr": "blocked", "it": "blocked"}
     log: list = []
     result = _translate(api, raw, content, log)
     assert result.error is None
@@ -457,7 +460,8 @@ def test_failed_check_keeps_the_paid_translation(api, stored, raw):  # noqa: F81
     ai = after["checks"]["ai"]
     assert ai["unchecked"] == {"summary": ["fr"]}
     assert unchecked_translations(after, SETTINGS) == {"summary": ["fr"]}
-    # Nichts gilt als geprüft: Textart veraltet, fr und it gesperrt, de von Hand bleibt
+    # Nichts gilt als geprüft: Textart veraltet, de von Hand bleibt; fr sperrt hier die harte
+    # Regel (fact_marker), nicht die fehlende Prüfung (seit 0.19.5, test_texts_ai_needed.py)
     assert not ai_current(after, "summary", SETTINGS)
     assert ai["kindHashes"]["summary"] == before["checks"]["ai"]["kindHashes"]["summary"]
     assert ai["textsHash"] == before["checks"]["ai"]["textsHash"]
@@ -465,7 +469,8 @@ def test_failed_check_keeps_the_paid_translation(api, stored, raw):  # noqa: F81
     assert [x["text"] for x in outdated] == ["summary"]
     state = release_state(after, SETTINGS)
     assert "summary" not in state.released
-    assert state.kinds["summary"].langs["fr"] == "blocked"
+    assert state.kinds["summary"].langs == {"de": "hand", "fr": "blocked", "it": "released"}
+    assert [x["check"] for x in state.kinds["summary"].findings] == ["fact_marker"]
     # Der alte Hinweis zur ersetzten fr-Fassung fällt weg, it bringt eigene Urteile
     assert [x for x in ai.get("notes") or [] if x.get("detail") == "alt"] == []
     assert [x["lang"] for x in ai["findings"]] == ["de"]

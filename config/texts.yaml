@@ -106,7 +106,15 @@
 #        ein Auftrag nicht fertig wird. Keine KI-Prüfung prüft de einer Textart, die in de
 #        gültig von Hand freigegeben ist. Dashboard: kinds.handLanguages, kinds.translateDue.
 #        Prompts unverändert.
-version: "0.19.4"
+# 0.19.5 KI-Prüfung nur, wo sie sperren kann (Entscheid der Redaktion vom 17.12.2026, K37: Was
+#        die Redaktion in de schreibt oder bearbeitet, prüft und sperrt keine KI; in fr und it
+#        gibt die KI nur Hinweise). Ist jede Sprache aus ai_check.blocking_languages einer
+#        Textart gültig von Hand freigegeben, braucht sie bei checks.status fail keine aktuelle
+#        KI-Prüfung mehr, und ai_check_outdated (an ihr oder ohne Textart) sperrt sie nicht; an
+#        Stelle der Prüfung sperrt eine fällige Übersetzung ohne Freigabe von Hand
+#        (translation_stale). K18 hält solche Textarten nicht mehr wegen ai_check_outdated
+#        zurück. Ändert keinen Text und keine Prompts.
+version: "0.19.5"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -377,7 +385,9 @@ correction:
 # 38 von 122 gefundenen eingebauten Fehlern. Kimi meldet wenig. Befunde gehen an die Korrektur.
 # Freigabe pro Textart (0.15.0, docs/texte.md): Hängt jeder Befund fail an einer Textart und
 # hat der Teaser keinen, erscheinen Teaser und die übrigen Textarten; die gesperrte fehlt in
-# allen Sprachen. Gilt nur mit aktueller KI-Prüfung aus einer anderen Modellfamilie (wie K18).
+# allen Sprachen. Gilt nur mit aktueller KI-Prüfung aus einer anderen Modellfamilie (wie K18),
+# ausser die Textart braucht keine (0.19.5: jede Sprache aus ai_check.blocking_languages gültig
+# von Hand freigegeben; dann sperrt stattdessen eine fällige Übersetzung ohne Freigabe von Hand).
 # Ein Befund ohne Textart (z. B. quote_not_found, person_name in den Fakten) oder im Teaser
 # sperrt weiter das ganze Geschäft. Wintersession 2026, Stand 15.12.: 28 von 60 Geschäften
 # gesperrt, bei allen 28 nur Zusammenfassung oder einfache Sprache.
@@ -467,6 +477,7 @@ review:
     teaser_blocked: weil der Kurztext gesperrt ist
     position_missing: Antrag des Bundesrats fehlt in der einfachen Sprache, solange die Zusammenfassung gesperrt ist
     translation_missing: "Übersetzung fehlt ({languages})"
+    translation_stale: "Übersetzung älter als die Bearbeitung in de ({languages})"
     ai_check_missing: ohne KI-Prüfung
     ai_check_outdated: KI-Prüfung veraltet
     ai_check_same_family: KI-Prüfung aus derselben oder unbekannter Modellfamilie

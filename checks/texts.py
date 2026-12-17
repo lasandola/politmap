@@ -15,6 +15,12 @@ Voller Name (seit 0.19.0, nur mit Rohdaten): V(K) nach «Freigabe pro Textart»,
 der Form von raw.full_names aus denselben Einzelstimmen wie die Namensprüfung in invariants.py,
 nur im Speicher. Eine Textart aus V(K) ist gesperrt wie mit einem harten Befund person_name,
 den nichts aufhebt; ihre Sperre braucht dann keine KI-Prüfung.
+
+KI-Prüfung nur, wo sie sperren kann (seit 0.19.5, Entscheid K37): A(K) und S(K) nach «Freigabe
+pro Textart». Ist jede Sprache aus ai_check.blocking_languages in K gültig von Hand freigegeben,
+braucht K bei Datei fail keine aktuelle KI-Prüfung, und ai_check_outdated (an K oder ohne
+Textart) sperrt K nicht; dafür sperrt jede fällige Zielsprache ohne Freigabe von Hand, die
+S(K) aus review.history der Datei nachrechnet.
 """
 
 from __future__ import annotations
@@ -352,29 +358,95 @@ def fail_findings(stored: dict, cfg: dict) -> list[dict]:
     return out
 
 
-def _ai_shortfall(stored: dict, kind: str, langs: tuple[str, ...]) -> str | None:
-    """Schritt 5 der Freigaberegel: Was der KI-Prüfung für K fehlt, None wenn nichts.
+# Regel «KI-Prüfung ist älter als die Texte» (docs/texte.md, KI-Prüfung pro Textart)
+AI_OUTDATED = "ai_check_outdated"
+
+
+def _outdated_without_kind(findings: list[dict]) -> bool:
+    """Ein Befund fail ai_check_outdated ohne Textart (ältere Prüfung ohne kindHashes)."""
+    return any(x.get("check") == AI_OUTDATED and x.get("text") not in KINDS for x in findings)
+
+
+def _ai_shortfall(
+    stored: dict, kind: str, langs: tuple[str, ...], findings: list[dict]
+) -> str | None:
+    """Bedingung von Schritt 5 der Freigaberegel: Was der KI-Prüfung für K fehlt, None wenn
+    nichts. Geprüft in der Folge der Doku: fehlt, nicht aktuell, gleiche oder unbekannte Familie.
 
     Ohne kindHashes gilt die Prüfung als aktuell, wenn checks.ai.textsHash zu allen Texten
     passt. Wie textsHash gebildet wird, beschreibt die Doku nicht; passt er nicht, steht in der
-    Datei der Befund ai_check_outdated ohne Textart, und den prüft finding_blocks.
+    Datei der Befund ai_check_outdated ohne Textart (findings: Befunde fail F der Datei).
     """
     checks = stored.get("checks") or {}
     ai = checks.get("ai")
     if not isinstance(ai, dict) or not ai:
         return "ohne KI-Prüfung (checks.ai)"
+    hashes = ai.get("kindHashes")
+    if hashes is not None and (
+        not isinstance(hashes, dict) or hashes.get(kind) != kind_hash(stored, kind, langs)
+    ):
+        return "KI-Prüfung für diese Textart nicht aktuell (checks.ai.kindHashes)"
+    if hashes is None and _outdated_without_kind(findings):
+        return "KI-Prüfung nicht aktuell (ohne kindHashes, ai_check_outdated ohne Textart)"
     family = (ai.get("model") or {}).get("family")
     writer = ((stored.get("generated") or {}).get("writer") or {}).get("family")
     if not family:
         return "Modellfamilie der KI-Prüfung unbekannt"
     if family == writer:
         return "KI-Prüfung aus derselben Modellfamilie wie der Schreiber"
-    hashes = ai.get("kindHashes")
-    if hashes is not None and (
-        not isinstance(hashes, dict) or hashes.get(kind) != kind_hash(stored, kind, langs)
-    ):
-        return "KI-Prüfung für diese Textart nicht aktuell (checks.ai.kindHashes)"
     return None
+
+
+def _blocking_languages(cfg: dict) -> tuple[str, ...]:
+    """ai_check.blocking_languages: Sprachen, in denen ein Befund der KI sperren kann. Fehlt der
+    Eintrag, alle Sprachen; eine leere Liste bleibt leer (docs/texte.md, A(K))."""
+    given = (cfg.get("ai_check") or {}).get("blocking_languages")
+    return _languages(cfg) if given is None else tuple(str(x) for x in given)
+
+
+def needs_no_ai(cfg: dict, released: dict[str, list[str]], kind: str) -> bool:
+    """A(K) seit config/texts.yaml 0.19.5 (docs/texte.md, Freigabe pro Textart, Entscheid K37):
+    release.per_kind ist wahr und jede Sprache unter ai_check.blocking_languages steht in H(K).
+    Bei einer leeren Liste gilt A(K) für jede Textart."""
+    mine = set(released.get(kind) or [])
+    return _per_kind_release(cfg) and set(_blocking_languages(cfg)) <= mine
+
+
+def stale_translations(
+    stored: dict, kind: str, langs: tuple[str, ...], released: dict[str, list[str]]
+) -> list[str]:
+    """S(K) seit config/texts.yaml 0.19.5 (docs/texte.md, Freigabe pro Textart): die fälligen
+    Zielsprachen von K ohne gültige Freigabe von Hand, in der Folge der Konfiguration.
+
+    Zielsprachen: alle ausser B, der ersten Sprache. review.history in der Folge der Liste, mit
+    «fällig» leer: regenerated (gleich welche Textart) leert «fällig»; kind K, edited mit B unter
+    languages setzt «fällig» auf alle Zielsprachen; kind K, translated nimmt seine languages aus
+    «fällig»; alles andere (auch ein Eintrag, der kein Objekt ist) ändert nichts. Ohne
+    review.history leer.
+    """
+    history = (stored.get("review") or {}).get("history")
+    if not langs or not isinstance(history, list):
+        # Die Doku nennt nur «ohne review.history»; ein Verlauf, der keine Liste ist, gilt so
+        return []
+    base, targets = langs[0], langs[1:]
+    due: set[str] = set()
+    for entry in history:
+        if not isinstance(entry, dict):
+            continue
+        action = entry.get("action")
+        if action == "regenerated":
+            due = set()
+            continue
+        if entry.get("kind") != kind:
+            continue
+        given = entry.get("languages")
+        given = {x for x in given if isinstance(x, str)} if isinstance(given, list) else set()
+        if action == "edited" and base in given:
+            due = set(targets)
+        elif action == "translated":
+            due -= given
+    mine = released.get(kind) or []
+    return [lang for lang in targets if lang in due and lang not in mine]
 
 
 RESPONSE_FIELDS = ("responseProposal", "response")
@@ -444,6 +516,10 @@ def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg:
     H(K) steht; ein harter, wenn sein check in O(K, L) steht (seit 0.19.0), ohne lang in jeder
     Sprache. Ohne Textart braucht ein weicher K voll freigegeben, ein harter zusätzlich seinen
     check in O(K, L) jeder Sprache (die Sprache des Befunds zählt dafür nicht).
+
+    Seit 0.19.5 (K37): Gilt A(K), zählt ai_check_outdated an K und ohne Textart nicht (weich
+    oder hart), und Schritt 5 verlangt keine KI-Prüfung; ist ihre Bedingung nicht erfüllt,
+    sperrt stattdessen jede Sprache aus S(K) (translation_stale).
     """
     langs = _languages(cfg)
     reasons: list[str] = []
@@ -457,9 +533,14 @@ def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg:
     hard = _hard_checks(cfg)
     mine = released.get(kind) or []
     full = set(langs) <= set(mine)
+    no_ai = needs_no_ai(cfg, released, kind)
     rules = overridden_rules(stored, released, langs, not_overridable(cfg))[kind]
     for x in findings:
         code = x.get("check")
+        if code == AI_OUTDATED and no_ai:
+            # Schritt 3 und 4: an K oder ohne Textart aufgehoben (an einer anderen Textart
+            # betrifft er K ohnehin nicht)
+            continue
         is_hard = hard is None or code in hard
         target = x.get("text")
         if target in KINDS:
@@ -487,8 +568,16 @@ def finding_blocks(stored: dict, kind: str, released: dict[str, list[str]], cfg:
         elif not full:
             reasons.append(f"{code} (ohne Textart, weich, Textart nicht voll freigegeben)")
     if status == "fail" and not full:
-        short = _ai_shortfall(stored, kind, langs)
-        if short:
+        short = _ai_shortfall(stored, kind, langs, findings)
+        if short and no_ai:
+            # Ausnahme von Schritt 5: nur die fälligen Zielsprachen ohne Freigabe von Hand
+            stale = stale_translations(stored, kind, langs, released)
+            if stale:
+                reasons.append(
+                    f"translation_stale ({', '.join(stale)}, Übersetzung älter als die "
+                    f"Bearbeitung in {langs[0]}, ohne Freigabe von Hand; {short})"
+                )
+        elif short:
             reasons.append(short)
     return list(dict.fromkeys(reasons))
 
@@ -680,8 +769,8 @@ def _compare_file(
         if no_ai:
             # Ohne KI-Prüfung darf eine Textart nur gesperrt sein, wenn sie abgelehnt ist, Regel
             # 8 die einfache Sprache sperrt oder sie einen vollen Namen nennt (V(K), nur mit
-            # Rohdaten), oder die erschienenen voll von Hand freigegeben sind (sie brauchen dann
-            # keine).
+            # Rohdaten), oder jede erschienene voll von Hand freigegeben ist oder A(K) mit leerem
+            # S(K) erfüllt (seit 0.19.5; sie braucht dann keine).
             unexplained = [
                 kind
                 for kind in withheld
@@ -691,8 +780,15 @@ def _compare_file(
                     or (named is not None and named.get(kind))
                 )
             ]
-            full = all(set(langs) <= set(released.get(kind) or []) for kind in shown)
-            if unexplained and not full and named is None:
+            excused = all(
+                set(langs) <= set(released.get(kind) or [])
+                or (
+                    needs_no_ai(cfg, released, kind)
+                    and not stale_translations(stored, kind, langs, released)
+                )
+                for kind in shown
+            )
+            if unexplained and not excused and named is None:
                 # Ohne Rohdaten bleibt offen, ob ein voller Name sie sperrt: nur ein Hinweis,
                 # entschieden wird mit Rohdaten (Datenlauf und Website-Bau prüfen mit --raw)
                 findings.warning(
@@ -700,18 +796,20 @@ def _compare_file(
                     "text_withheld_unverified",
                     f"{where}.checks.aiCheck",
                     "Gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 "
-                    "gesperrt, und die erschienenen nicht voll von Hand freigegeben: ohne "
-                    "Rohdaten nicht entscheidbar, ob ein voller Name (V(K)) sie sperrt",
+                    "gesperrt, und nicht jede erschienene voll von Hand freigegeben oder mit "
+                    "A(K) und leerem S(K): ohne Rohdaten nicht entscheidbar, ob ein voller "
+                    "Name (V(K)) sie sperrt",
                     expected="Ausnahme mit Rohdaten nachgerechnet (--raw)",
                     actual=unexplained,
                 )
-            elif unexplained and not full:
+            elif unexplained and not excused:
                 err(
                     "text_withheld",
                     "checks.aiCheck",
                     "Gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 "
-                    "gesperrt noch mit vollem Namen (V(K)), und die erschienenen nicht voll "
-                    f"von Hand freigegeben (content/businesses; {', '.join(unexplained)})",
+                    "gesperrt noch mit vollem Namen (V(K)), und nicht jede erschienene voll von "
+                    "Hand freigegeben oder mit A(K) und leerem S(K) (content/businesses; "
+                    f"{', '.join(unexplained)})",
                     expected=True,
                     actual=checks.get("aiCheck"),
                 )

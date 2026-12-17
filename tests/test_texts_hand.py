@@ -176,7 +176,8 @@ def test_hard_finding_blocks_even_after_approval():
 
 def test_soft_finding_without_kind_needs_approval_in_all_languages():
     """ai_check_outdated ohne Textart (ältere Prüfung ohne kindHashes): sperrt jede Textart,
-    die nicht in allen Sprachen gültig von Hand freigegeben ist."""
+    die nicht in allen Sprachen gültig von Hand freigegeben ist, seit 0.19.5 ausser einer, die
+    keine KI-Prüfung braucht (de von Hand, test_texts_ai_needed.py)."""
     record = _checked(kind_hashes_=False)
     record["texts"]["de"]["summary"][0]["text"] = "Von Hand geändert."
     apply_rule_checks(record, SETTINGS)
@@ -184,9 +185,10 @@ def test_soft_finding_without_kind_needs_approval_in_all_languages():
     assert outdated and "text" not in outdated[0]
     assert released_kinds(record, SETTINGS)[0] == ()
     _approve(record, "teaser", LANGS)
-    _approve(record, "summary", ["de", "fr"])
+    _approve(record, "summary", ["fr", "it"])
     state = release_state(record, SETTINGS)
     assert state.released == ("teaser",)
+    assert state.kinds["summary"].langs["de"] == "blocked"
     assert state.kinds["summary"].langs["it"] == "blocked"
     assert state.kinds["teaser"].state == "hand"
 
@@ -203,9 +205,12 @@ def test_ai_check_is_current_per_kind():
     assert [(x.get("text"), x.get("lang")) for x in found] == [("summary", None)]
     apply_rule_checks(record, SETTINGS)
     assert released_kinds(record, SETTINGS)[0] == ("teaser", "summaryEasy")
-    # de bearbeitet und von Hand freigegeben: fr und it brauchen noch eine Freigabe
+    # de bearbeitet und von Hand freigegeben: fr und it brauchen noch eine Freigabe oder eine
+    # neue Übersetzung (seit 0.19.5 Grund translation_stale statt KI-Prüfung veraltet)
+    record["review"]["history"] = [{"kind": "summary", "action": "edited", "languages": ["de"]}]
     _approve(record, "summary", ["de"])
     assert "summary" not in released_kinds(record, SETTINGS)[0]
+    assert release_state(record, SETTINGS).kinds["summary"].reasons == ["translation_stale"]
     _approve(record, "summary", LANGS)
     assert released_kinds(record, SETTINGS)[0] == ("teaser", "summary", "summaryEasy")
     # ohne kindHashes: alles veraltet

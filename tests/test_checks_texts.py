@@ -341,9 +341,11 @@ def test_soft_finding_released_in_other_language_only(tmp_path):
 
 
 def test_soft_finding_without_lang_needs_all_languages(tmp_path):
+    """Seit 0.19.5 nicht mehr mit ai_check_outdated: Mit de in H(K) gilt A(K), dann zählt er
+    nicht (tests/test_checks_texts_ai_needed.py)."""
     file = stored(
         "fail",
-        [rule("ai_check_outdated", "summary")],  # ohne lang: gilt für jede Sprache
+        [rule("number_not_in_quotes", "summary")],  # ohne lang: gilt für jede Sprache
         kinds={"summary": approved("summary", ("de", "fr"))},
     )
     kinds = {"summary": {"date": "2026-12-16", "languages": ["de", "fr"]}}
@@ -779,15 +781,15 @@ def test_withheld_without_ai_check_when_shown_fully_released(tmp_path):
 
 
 def test_partial_release_needs_ai_check(tmp_path):
-    """Datei fail, weicher Befund in de freigegeben, aber keine KI-Prüfung: Die Textart ist nicht
-    voll freigegeben und darf nicht erscheinen."""
+    """Datei fail, weicher Befund in fr freigegeben, aber keine KI-Prüfung: Die Textart ist nicht
+    voll freigegeben, de nicht von Hand (A(K) gilt nicht), und darf nicht erscheinen."""
     file = stored(
         "fail",
-        [rule("number_not_in_quotes", "summary", "de")],
+        [rule("number_not_in_quotes", "summary", "fr")],
         ai={},
-        kinds={"summary": approved("summary", ("de",))},
+        kinds={"summary": approved("summary", ("fr",))},
     )
-    kinds = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["fr"]}}
     rep = report(export_texts(file, ai=False, review_kinds=kinds))
     found = errors(run(rep, file, tmp_path))
     assert set(found["text_withheld"]) == {
@@ -805,12 +807,14 @@ def test_partial_release_needs_ai_check(tmp_path):
     ids=["veraltet", "gleiche_familie", "familie_unbekannt"],
 )
 def test_ai_check_must_be_current_and_independent(tmp_path, mutate):
+    """Nur fr von Hand freigegeben (A(K) gilt nicht): Schritt 5 verlangt eine aktuelle
+    KI-Prüfung aus einer anderen Familie. Mit de von Hand: tests/test_checks_texts_ai_needed.py."""
     file = stored(
         "fail",
-        [rule("number_not_in_quotes", "summary", "de")],
-        kinds={"summary": approved("summary", ("de",))},
+        [rule("number_not_in_quotes", "summary", "fr")],
+        kinds={"summary": approved("summary", ("fr",))},
     )
-    kinds = {"summary": {"date": "2026-12-16", "languages": ["de"]}}
+    kinds = {"summary": {"date": "2026-12-16", "languages": ["fr"]}}
     rep = report(export_texts(file, review_kinds=kinds))
     assert errors(run(rep, file, tmp_path)) == {}
     mutate(file["checks"]["ai"])
@@ -1133,12 +1137,12 @@ def test_without_file_hash_only_findings(tmp_path):
 
 def test_without_file_hash_ai_check_still_needed(tmp_path):
     """Erster Punkt der Nachrechnung samt Schritt 5: Datei fail, Textart nur teilweise von
-    Hand freigegeben, ohne KI-Prüfung: auch ohne fileHash rot."""
+    Hand freigegeben (nur fr, A(K) gilt nicht), ohne KI-Prüfung: auch ohne fileHash rot."""
     file = stored(
         "fail",
-        [rule("number_not_in_quotes", "summary", "de")],
+        [rule("number_not_in_quotes", "summary", "fr")],
         ai={},
-        kinds={"summary": approved("summary", ("de",))},
+        kinds={"summary": approved("summary", ("fr",))},
     )
     rep = report(export_texts(file, ai=False))
     found = errors(run(rep, file, tmp_path, file_hash=None))

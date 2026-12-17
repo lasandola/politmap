@@ -22,8 +22,11 @@ from ..paths import ROOT
 from . import store
 from .budget import Budget
 from .checks import (
+    AI_OUTDATED,
     ai_current,
+    ai_waived,
     apply_rule_checks,
+    fail_findings,
     intervened_kinds,
     texts_hash,
     translate_blocked,
@@ -1264,7 +1267,12 @@ PUBLISH_REVIEW = ("unreviewed", "reviewed")
 
 def publish_reasons(record: dict | None, src: BusinessSource, settings: TextSettings) -> list[str]:
     """Gründe, warum ein Text nicht direkt online darf; leer = darf (Regel: docs/texte.md,
-    Direkte Veröffentlichung)."""
+    Direkte Veröffentlichung).
+
+    Seit 0.19.5 (K37) hält ai_check_outdated nur zurück, wo die Freigabe pro Textart die
+    KI-Prüfung verlangt: Eine Textart, die keine braucht und keine fällige Übersetzung ohne
+    Freigabe von Hand hat (ai_waived), zählt weder für status_fail noch für
+    ai_check_outdated."""
     if record is None or not record.get("texts"):
         return ["no_text"]
     reasons = []
@@ -1275,14 +1283,28 @@ def publish_reasons(record: dict | None, src: BusinessSource, settings: TextSett
     if (record.get("source") or {}).get("hash") != src.hash():
         reasons.append("source_changed")
     checks = record.get("checks") or {}
-    if checks.get("status") not in ("ok", "warn"):
+    waived = {k for k in TEXT_KINDS if ai_waived(record, k, settings)}
+
+    def waived_outdated(x: dict) -> bool:
+        # ai_check_outdated an K: K braucht keine Prüfung; ohne Textart: keine Textart braucht sie
+        if x.get("check") != AI_OUTDATED:
+            return False
+        kind = x.get("text")
+        return kind in waived if kind in TEXT_KINDS else waived >= set(TEXT_KINDS)
+
+    fails = fail_findings(record, settings)
+    lifted = checks.get("status") == "fail" and fails and all(waived_outdated(x) for x in fails)
+    if checks.get("status") not in ("ok", "warn") and not lifted:
         reasons.append("status_fail")
     ai = checks.get("ai")
     writer_family = ((record.get("generated") or {}).get("writer") or {}).get("family")
     if not ai:
         reasons.append("ai_check_missing")
     else:
-        if ai.get("textsHash") != texts_hash(record):
+        # Veraltet heisst: textsHash passt nicht, ausser die Prüfung ist nur für Textarten nicht
+        # aktuell, die keine brauchen (mindestens eine)
+        outdated = [k for k in TEXT_KINDS if not ai_current(record, k, settings)]
+        if ai.get("textsHash") != texts_hash(record) and not (outdated and set(outdated) <= waived):
             reasons.append("ai_check_outdated")
         if not writer_family or (ai.get("model") or {}).get("family") == writer_family:
             reasons.append("ai_check_same_family")
