@@ -1,0 +1,319 @@
+# KI-Texte zu Geschäft 22.4404, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224404
+number: '22.4404'
+title:
+  de: Verfahren beschleunigen. Rechtssicherheit erhöhen
+  fr: Accélérer les procédures pour accroître la sécurité juridique
+  it: Accelerare le procedure e aumentare la sicurezza giuridica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert Zeitlimits für Untersuchungen in Kartellverfahren.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass Untersuchungen in Kartellverfahren maximal ein Jahr dauern und die Entscheid-Phase der Wettbewerbskommission spätestens dann beginnt.
+      facts: [f1]
+    - text: Auf Antrag des Sekretariats könne die Kommission die Dauer um maximal ein weiteres Jahr verlängern.
+      facts: [f2]
+    - text: Laut Begründung gibt es derzeit keine Ordnungsfristen für die Untersuchungsphase.
+      facts: [f3]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert Zeitlimits für Untersuchungen in Kartellverfahren.
+      facts: [f1]
+    - text: Diese Untersuchungen sollen maximal ein Jahr dauern.
+      facts: [f1]
+    - text: Die Kommission kann die Zeit auf Antrag um maximal ein Jahr verlängern.
+      facts: [f2]
+    - text: Laut Begründung gibt es aktuell keine festen Fristen.
+      facts: [f3]
+    - text: Die Ablehnung der Motion wird beantragt.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande des délais pour les enquêtes dans les procédures de droit cartellaire.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les enquêtes dans les procédures de droit cartellaire durent au maximum un an et que la phase de décision de la Commission de la concurrence débute au plus tard à ce moment-là.
+      facts: [f1]
+    - text: À la demande du secrétariat, la Commission pourrait prolonger cette durée d'un an au maximum.
+      facts: [f2]
+    - text: Selon le développement, il n'y a actuellement pas de délais d'ordre pour la phase d'enquête.
+      facts: [f3]
+    - text: Le rejet de la motion est proposé.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande des délais pour les enquêtes sur les cartels.
+      facts: [f1]
+    - text: Ces enquêtes doivent durer un an au maximum.
+      facts: [f1]
+    - text: La Commission peut prolonger ce délai d'un an sur demande.
+      facts: [f2]
+    - text: Selon le développement, il n'y a pas de délais fixes actuellement.
+      facts: [f3]
+    - text: Le rejet de la motion est proposé.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede limiti di tempo per le investigazioni nelle procedure antitrust.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le investigazioni nelle procedure antitrust durino al massimo un anno e che la fase decisionale della Commissione della concorrenza inizi al più tardi in quel momento.
+      facts: [f1]
+    - text: Su richiesta della Segreteria, la Commissione potrebbe prorogare la durata di al massimo un ulteriore anno.
+      facts: [f2]
+    - text: Secondo la motivazione, attualmente non esistono scadenze ordinarie per la fase investigativa.
+      facts: [f3]
+    - text: Si propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede limiti di tempo per le investigazioni antitrust.
+      facts: [f1]
+    - text: Queste investigazioni devono durare al massimo un anno.
+      facts: [f1]
+    - text: La Commissione può prolungare il tempo di un anno su richiesta.
+      facts: [f2]
+    - text: Secondo la motivazione, attualmente non ci sono scadenze fisse.
+      facts: [f3]
+    - text: Si propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Untersuchungen in Kartellverfahren maximal ein Jahr dauern und die Entscheid-Phase der Wettbewerbskommission spätestens ein Jahr nach Beginn der Untersuchung starten muss.
+  quote: Der Bundesrat wird beauftragt, die Rechtsgrundlagen so anzupassen, dass die Untersuchungen in kartellverfahren maximal ein Jahr dauern. D.h. spätestens ein Jahr nach dem Datum des Beginns der Untersuchung durch das Sekretariat muss die Entscheid-Phase der Wettbewerbskommission beginnen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Dauer der Untersuchung soll auf Antrag des Sekretariats durch die Kommission um maximal ein weiteres Jahr verlängert werden können.
+  quote: Die Dauer darf auf Antrag des Sekretariats von der Kommission um maximal ein weiteres Jahr verlängert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es für die Untersuchungsphase in Kartellverfahren derzeit keine Ordnungsfristen gibt und diese daher unbestimmt lange dauern kann.
+  quote: Für die Untersuchungsphase - wie im Übrigen für alle Phasen des Kartellverfahrens - gibt es keine Ordnungsfristen, d.h., sie kann unbestimmt lange dauern.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 274ad7f35d50
+    kindHashes:
+      teaser: 6bc2ff0061e0
+      summary: 231842d803db
+      summaryEasy: 37a0db751d90
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10197
+      outputTokens: 4432
+      seconds: 40.9
+      calls: 6
+      chf: 0.019414
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«La Commission»: Der deutsche Satz sagt ''Die Kommission'', was sich auf die Wettbewerbskommission bezieht; die Übersetzung lässt offen, ob es dieselbe Kommission ist, aber ''La Commission'' ohne weitere Präzisierung ist im Kontext akzeptabel. Allerdings fehlt ''maximal'' – ''d''un an'' statt ''d''un an au maximum''. Warte, nochmals prüfen: Der deutsche Satz sagt ''um maximal ein Jahr'', die Übersetzung sagt ''d''un an'' ohne ''maximal''. Das ist eine Tatsachenänderung.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Segreteria»: Der deutsche Satz sagt «Auf Antrag des Sekretariats», die Übersetzung sagt «Su richiesta della Segreteria» – aber im Kontext des Kartellverfahrens ist «Sekretariat» das Sekretariat der Wettbewerbskommission, nicht eine allgemeine «Segreteria». Die amtliche italienische Bezeichnung wäre «Segreteria della Commissione della concorrenza» oder ähnlich, «Segreteria» allein ist unklar und potenziell irreführend.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«su richiesta»: Der deutsche Satz sagt «auf Antrag», was ein formeller Rechtsbegriff ist. «Su richiesta» ist weniger formell, aber die Übersetzung lässt auch aus, wer den Antrag stellt («des Sekretariats» fehlt). Allerdings ist «su richiesta» ohne Antragsteller eine neue Tatsache im Vergleich zum deutschen Satz, da der Antragsteller unbestimmt wird statt spezifiziert.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine verbindliche Frist von zwölf Monaten für die Arbeit des Sekretariats bis zur Stellung des Antrags an die Wettbewerbskommission für komplexe Verfahren offensichtlich zu kurz sein.
+  quote: 'Vor diesem Hintergrund ist eine einheitliche verbindliche Frist für die Arbeit des Sekretariats der WEKO ab Untersuchungseröffnung bis zur Stellung des Antrages an die WEKO von zwölf Monaten - auch unter Berücksichtigung der vorgeschlagenen Verlängerungsoption um ein weiteres Jahr - unangemessen: Für komplexe Verfahren (mit vielen Parteien, umstrittenem Sachverhalt, hohen Sanktionen etc.) ist sie offensichtlich viel zu kurz.'
+  reason: Zitat hat 428 Zeichen
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat im Rahmen einer Teilrevision des Kartellgesetzes vorgeschlagen, die Gesamtdauer von der Untersuchungseröffnung bis zur rechtskräftigen Entscheidung grundsätzlich auf fünf Jahre zu beschränken.
+  quote: Zur Erfüllung dieses Auftrages des Parlaments hat der Bundesrat in seiner Vernehmlassungsvorlage zur laufenden Teilrevision des Kartellgesetzes (KG; SR 251) vorgeschlagen, Ordnungsfristen für die Durchführung von Verwaltungsverfahren bei den Wettbewerbsbehörden und vor den Gerichten in das KG aufzunehmen. Die Höchstdauer - gerechnet von der Eröffnung einer formellen Untersuchung bis zu einer rechtskräftigen Entscheidung über alle Instanzen - soll grundsätzlich auf total fünf Jahre beschränkt werden.
+  reason: Zitat hat 504 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5207/20261211T151853Z
+  downloadedAt: '2026-12-11T15:19:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:dea7962a7b1bd25c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224404
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18944
+    outputTokens: 1788
+    seconds: 32.8
+    calls: 7
+    chf: 0.004504
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Der Bundesrat»: Das Zitat ''Ablehnung'' zeigt nicht, wer den Antrag stellt; die amtlichen Angaben nennen nur das WBF als zuständige Behörde, nicht den Bundesrat als Antragsteller.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Der Bundesrat»: Das Zitat ''Ablehnung'' zeigt nicht, wer den Antrag stellt; die amtlichen Angaben nennen nur das WBF als zuständige Behörde, nicht den Bundesrat als Antragsteller.'
+    previous:
+      de.summary.4: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.5: Der Bundesrat beantragt die Ablehnung der Motion.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.5, it.summary.4, it.summaryEasy.5]

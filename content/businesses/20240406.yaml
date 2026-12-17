@@ -1,0 +1,334 @@
+# KI-Texte zu Geschäft 24.406, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240406
+number: '24.406'
+title:
+  de: AHV-Renten von der Steuer befreien, um die Pensionierten in der Schweiz wirklich zu unterstützen
+  fr: Défiscaliser les rentes AVS, pour soutenir véritablement les retraités vivant en Suisse
+  it: Defiscalizzare le rendite AVS per dare un reale sostegno ai pensionati che vivono in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, AHV-Renten von der Steuer zu befreien.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung des Gesetzes über die direkte Bundessteuer sowie weiterer Bestimmungen, um AHV-Renten steuerfrei zu machen.
+      facts: [f1]
+    - text: Laut Begründung würden dadurch Rentner mit Wohnsitz in der Schweiz sowie Personen, die einer Nebenerwerbstätigkeit nachgehen, weniger benachteiligt.
+      facts: [f2, f3]
+    - text: Laut Begründung könnte die Finanzierung teilweise über eine Kürzung der Ergänzungsleistungen und andere Steuereinnahmen erfolgen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will AHV-Renten steuerfrei machen.
+      facts: [f1]
+    - text: Dafür sollen das Gesetz über die direkte Bundessteuer und andere Regeln geändert werden.
+      facts: [f1]
+    - text: Laut Begründung hilft dies Rentnern in der Schweiz und Personen mit einem Nebenjob.
+      facts: [f2, f3]
+    - text: Laut Begründung könnten andere Steuern und weniger Ergänzungsleistungen die Kosten decken.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande d'exonérer les rentes AVS de l'impôt.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande une adaptation de la loi sur l'impôt fédéral direct ainsi que d'autres dispositions afin de rendre les rentes AVS exonérées d'impôt.
+      facts: [f1]
+    - text: Selon le développement, les retraités domiciliés en Suisse ainsi que les personnes exerçant une activité lucrative accessoire seraient ainsi moins désavantagés.
+      facts: [f2, f3]
+    - text: Selon le développement, le financement pourrait être partiellement assuré par une réduction des prestations complémentaires et d'autres recettes fiscales.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut rendre les rentes AVS exonérées d'impôt.
+      facts: [f1]
+    - text: Pour cela, la loi sur l'impôt fédéral direct et d'autres règles doivent être changées.
+      facts: [f1]
+    - text: Selon le développement, cela aide les rentiers en Suisse et les personnes avec un emploi accessoire.
+      facts: [f2, f3]
+    - text: Selon le développement, d'autres impôts et moins de prestations complémentaires pourraient couvrir les coûts.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di esentare le rendite AVS dalle imposte.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede un adeguamento della legge sull'imposta federale diretta e di altre disposizioni per rendere esenti da imposte le rendite AVS.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò permetterebbe di ridurre la penalizzazione dei pensionati domiciliati in Svizzera e delle persone che esercitano un'attività lucrativa accessoria.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, il finanziamento potrebbe avvenire in parte tramite una riduzione delle prestazioni complementari e altri gettiti fiscali.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole rendere esenti da imposte le rendite AVS.
+      facts: [f1]
+    - text: Per questo servono modifiche alla legge sull'imposta federale diretta e ad altre regole.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò aiuta i pensionati in Svizzera e chi ha un lavoro secondario.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, altre tasse e meno prestazioni complementari potrebbero coprire i costi.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Anpassung des Gesetzes über die direkte Bundessteuer sowie weiterer Bestimmungen, um AHV-Renten steuerfrei zu machen.
+  quote: Das Bundesgesetz über die direkte Bundessteuer und sämtliche anderen relevanten rechtlichen Bestimmungen sind dahingehend anzupassen, dass die Renten der Alters- und Hinterlassenenversicherung von der Steuer befreit sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass im Ausland lebende Pensionierte durch die 13. AHV-Rente bevorteilt würden, während Rentner in der Schweiz Steuern zahlen.
+  quote: So werden im Ausland lebende Pensionierte bevorteilt, während Rentnerinnen und Rentner mit Wohnsitz in der Schweiz zur Kasse gebeten werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde eine Steuerbefreiung der Renten auch die Benachteiligung von Pensionierten verringern, die einer Nebenerwerbstätigkeit nachgehen.
+  quote: Zudem würde die Benachteiligung von Rentnerinnen und Rentnern, die nach der Pensionierung einer Nebenerwerbstätigkeit nachgehen, verringert, was in Zeiten des Fachkräftemangels sinnvoll ist.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, die Massnahme teilweise durch eine Kürzung der Ergänzungsleistungen und durch andere Steuereinnahmen zu finanzieren.
+  quote: Diese Massnahme könnte teilweise finanziert werden über eine Kürzung der Ergänzungsleistungen sowie über verschiedene von dieser Initiative nicht betroffene Steuereinnahmen
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 32c99d0c9fa2
+    kindHashes:
+      teaser: e55ebb250247
+      summary: fdee108134f9
+      summaryEasy: 7e6699e9b4eb
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«weniger benachteiligt»: Die Zitate sprechen von ''bevorteilt'' (im Ausland lebende Pensionierte) und ''Benachteiligung... verringert'', nicht von ''weniger benachteiligt'' für die genannten Gruppen. Die Rentner in der Schweiz werden als ''zur Kasse gebeten'' dargestellt, nicht als weniger benachteiligt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«hilft dies Rentnern in der Schweiz und Personen mit einem Nebenjob»: Die Zitate sagen, dass Rentner in der Schweiz ''zur Kasse gebeten werden'' (benachteiligt sind) und dass die Benachteiligung von Rentnern mit Nebenerwerbstätigkeit ''verringert'' würde – es wird nicht behauptet, dass die Initiative beiden Gruppen ''hilft''.'
+    usage:
+      inputTokens: 12371
+      outputTokens: 8350
+      seconds: 62.8
+      calls: 7
+      chf: 0.032473
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«ridurre la penalizzazione»: Der deutsche Satz sagt ''weniger benachteiligt'', nicht ''die Benachteiligung reduzieren'' – es geht um einen Vergleichszustand, nicht um eine aktive Reduktion einer Strafe.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:21+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:2203f3215c6af3ce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240406
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  usage:
+    inputTokens: 16559
+    outputTokens: 1952
+    seconds: 37.5
+    calls: 9
+    chf: 0.004093
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«weniger benachteiligt»: Die Zitate sprechen von «bevorteilt» bzw. «Benachteiligung ... verringert», nicht von «weniger benachteiligt» als Zustandsbeschreibung. Zudem fehlt der explizite Vergleich im Zitat zu Personen mit Nebenerwerbstätigkeit – dort steht nur, deren Benachteiligung würde verringert.'
+    previous:
+      de.summary.2: Laut Begründung würden dadurch Pensionierte mit Wohnsitz in der Schweiz sowie Personen mit einer Nebenerwerbstätigkeit weniger benachteiligt.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt eine Anpassung des Gesetzes über die direkte Bundessteuer sowie weiterer Bestimmungen, um AHV-Renten steuerfrei zu machen.
+      - Laut Begründung würden dadurch Rentner mit Wohnsitz in der Schweiz sowie Personen, die einer Nebenerwerbstätigkeit nachgehen, weniger benachteiligt.
+      - Laut Begründung könnte die Finanzierung teilweise über eine Kürzung der Ergänzungsleistungen und andere Steuereinnahmen erfolgen.
+      summaryEasy:
+      - Eine parlamentarische Initiative will AHV-Renten steuerfrei machen.
+      - Dafür sollen das Gesetz über die direkte Bundessteuer und andere Regeln geändert werden.
+      - Laut Begründung hilft dies Rentnern in der Schweiz und Personen mit einem Nebenjob.
+      - Laut Begründung könnten andere Steuern und weniger Ergänzungsleistungen die Kosten decken.
+    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 1966
+        outputTokens: 366
+        seconds: 7.4
+        calls: 1
+        chf: 0.00054
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

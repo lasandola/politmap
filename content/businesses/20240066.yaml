@@ -1,0 +1,394 @@
+# KI-Texte zu Geschäft 24.066, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240066
+number: '24.066'
+title:
+  de: Bundesgesetz über die Invalidenversicherung IVG (Intensive Frühintervention bei Autismus-Spektrum-Störungen, IFI). Änderung
+  fr: Loi fédérale sur l'assurance-invalidité LAI (intervention précoce intensive en cas de troubles du spectre de l'autisme, IPI). Modification
+  it: Legge federale sull'assicurazione per l'invalidità (Intervento precoce intensivo in caso di disturbi dello spettro autistico). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Kostenübernahme für die intensive Frühintervention bei Kindern mit schweren Autismus-Spektrum-Störungen verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt eine Anpassung des Bundesgesetzes über die Invalidenversicherung, um die finanzielle Beteiligung der IV an der Frühintervention dauerhaft zu verankern.
+      facts: [f3]
+    - text: Die intensive Frühintervention umfasst pädagogische und medizinische Massnahmen wie Logopädie, Psychotherapie, Psychologie, Ergotherapie und Sonderpädagogik.
+      facts: [f2]
+    - text: Die Gesamtkosten werden auf jährlich etwa 60 Millionen Franken geschätzt und gemeinsam von der IV und den Kantonen getragen, wobei die Kostenbeteiligung der IV auf maximal 30 Prozent beziehungsweise etwa 18 Millionen Franken begrenzt wird.
+      facts: [f4, f5]
+    - text: Sechs Jahre nach der Gesetzesänderung ist eine Evaluation vorgesehen.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will die Kosten für eine Frühintervention verbessern.
+      facts: [f1]
+    - text: Diese Hilfe ist für Kinder mit schweren Autismus-Spektrum-Störungen.
+      facts: [f1]
+    - text: Sie umfasst medizinische und pädagogische Massnahmen.
+      facts: [f2]
+    - text: Die IV und die Kantone zahlen die Kosten gemeinsam.
+      facts: [f4]
+    - text: Die IV zahlt maximal 30 Prozent der Kosten.
+      facts: [f5]
+    - text: Das sind pro Jahr maximal etwa 18 Millionen Franken.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer la prise en charge des interventions précoces intensives pour les enfants autistes.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose de modifier la Loi fédérale sur l'assurance-invalidité LAI afin d'ancrer durablement la participation financière de l'AI à l'intervention précoce.
+      facts: [f3]
+    - text: L'intervention précoce intensive comprend des mesures pédagogiques et médicales telles que la logopédie, la psychothérapie, la psychologie, l'ergothérapie et la pédagogie spécialisée.
+      facts: [f2]
+    - text: Les coûts totaux sont estimés à environ 60 millions de francs par an et sont assumés conjointement par l'AI et les cantons, la participation de l'AI étant limitée à 30% maximum, soit environ 18 millions de francs.
+      facts: [f4, f5]
+    - text: Une évaluation est prévue six ans après la modification de la loi.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer le financement d'une intervention précoce.
+      facts: [f1]
+    - text: Cette aide est pour les enfants avec des troubles du spectre de l'autisme sévères.
+      facts: [f1]
+    - text: Elle comprend des mesures médicales et pédagogiques.
+      facts: [f2]
+    - text: L'AI et les cantons paient les coûts ensemble.
+      facts: [f4]
+    - text: L'AI paie maximum 30% des coûts.
+      facts: [f5]
+    - text: Cela représente maximum environ 18 millions de francs par an.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare la presa a carico dell'intervento precoce intensivo per i bambini con gravi disturbi dello spettro autistico.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di modificare la legge federale sull'assicurazione per l'invalidità per ancorare in modo permanente la partecipazione finanziaria dell'AI all'intervento precoce.
+      facts: [f3]
+    - text: L'intervento precoce intensivo comprende misure pedagogiche e mediche come la logopedia, la psicoterapia, la psicologia, l'ergoterapia e la pedagogia speciale.
+      facts: [f2]
+    - text: I costi complessivi sono stimati a circa 60 milioni di franchi all'anno e sono sostenuti congiuntamente dall'AI e dai Cantoni, con una partecipazione dell'AI limitata al massimo al 30 per cento, ovvero a circa 18 milioni di franchi.
+      facts: [f4, f5]
+    - text: Una valutazione è prevista sei anni dopo la modifica di legge.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare i costi per un intervento precoce.
+      facts: [f1]
+    - text: Questo aiuto è per bambini con gravi disturbi dello spettro autistico.
+      facts: [f1]
+    - text: Comprende misure mediche e pedagogiche.
+      facts: [f2]
+    - text: L'AI e i Cantoni pagano i costi insieme.
+      facts: [f4]
+    - text: L'AI paga al massimo il 30 per cento dei costi.
+      facts: [f5]
+    - text: Si tratta di circa 18 milioni di franchi all'anno al massimo.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Kostenübernahme für die intensive Frühintervention (IFI) bei Kindern mit schweren Autismus-Spektrum-Störungen zu verbessern.
+  quote: Der Bundesrat will die Kostenübernahme der intensiven Frühintervention bei Kindern mit schweren Autismus-Spektrum-Störungen verbessern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die intensive Frühintervention umfasst pädagogische und medizinische Massnahmen wie Logopädie, Psychotherapie, Psychologie, Ergotherapie und Sonderpädagogik.
+  quote: Die IFI umfasst medizinische und pädagogische Massnahmen wie Psychotherapie, Ergotherapie, Logopädie, Sonderpädagogik und Psychologie.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt eine Anpassung des Bundesgesetzes über die Invalidenversicherung, um die finanzielle Beteiligung der IV an der Frühintervention dauerhaft zu verankern.
+  quote: Um die finanzielle Beteiligung der IV an der Frühintervention nach Auslaufen des Pilotversuchs zu verankern, beantragt der Bundesrat eine Anpassung des Bundesgesetzes über die Invalidenversicherung (IVG).
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Gesamtkosten der IFI werden auf jährlich etwa 60 Millionen Franken geschätzt und gemeinsam von der IV und den Kantonen getragen.
+  quote: Die Gesamtkosten der IFI werden auf rund 60 Millionen Franken pro Jahr geschätzt. Sie werden gemeinsam von Kantonen und IV getragen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kostenbeteiligung der IV wird auf maximal 30 Prozent der durchschnittlichen IFI-Kosten begrenzt, was jährlich etwa 18 Millionen Franken entspricht.
+  quote: Die Obergrenze der von der IV übernommenen Kosten wird jedoch bei 30 Prozent der durchschnittlichen IFI-Kosten festgesetzt, was pro Jahr maximal etwa 18 Millionen Franken entspricht.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Sechs Jahre nach der Gesetzesänderung ist eine Evaluation vorgesehen.
+  quote: Sechs Jahre nach Verabschiedung der Gesetzesänderung ist eine Evaluation geplant.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 643 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 638 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 148 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 647 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 70ab3999449c
+    kindHashes:
+      teaser: 6a0ecc9285d6
+      summary: a5d764136a6f
+      summaryEasy: 971a96a0fab8
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6010
+      outputTokens: 1156
+      seconds: 13.9
+      calls: 3
+      chf: 0.007074
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«la prise en charge des interventions précoces intensives»: Der deutsche Satz sagt ''Kostenübernahme'', die Übersetzung sagt allgemein ''prise en charge'' (Versorgung/Betreuung), nicht spezifisch die Finanzierung/Kostenübernahme'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«i costi»: Der deutsche Satz sagt ''die Kosten für eine Frühintervention verbessern'', nicht ''die Kosten verbessern''; die italienische Übersetzung fügt ''i costi'' als direktes Objekt hinzu, was im Deutschen nicht steht und sinnentstellend wirkt (es geht um die Kostenübernahme, nicht um die Kosten selbst)'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:14+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:44554976f28dfdc3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240066
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8840
+    outputTokens: 1942
+    seconds: 25.3
+    calls: 4
+    chf: 0.002545
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,310 @@
+# KI-Texte zu Geschäft 25.3008, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253008
+number: '25.3008'
+title:
+  de: Schweizer Depotbank für die Ausgleichfonds von AHV, IV und EO
+  fr: Banque dépositaire pour les fonds de compensation AVS/AI/APG
+  it: Banca depositaria svizzera per i fondi di compensazione AVS, AI e IPG
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Compenswiss eine Schweizer Bank als Depotbank für die Ausgleichsfonds wählt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, Compenswiss dazu zu bewegen, das Mandat der State Street Bank International GmbH aufzulösen und eine Schweizer Bank zu wählen.
+      facts: [f1]
+    - text: Falls dies rechtlich nicht möglich ist, soll der Bundesrat die Voraussetzungen dafür schaffen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    - text: Laut Bundesrat läge die Wahl der Depotbank ausschliesslich in der Kompetenz der Compenswiss.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Schweizer Bank für die Ausgleichsfonds.
+      facts: [f1]
+    - text: Compenswiss soll die State Street Bank International GmbH ersetzen.
+      facts: [f1]
+    - text: Der Bundesrat soll dies ermöglichen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    - text: Laut Bundesrat darf nur die Firma Compenswiss die Bank wählen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que Compenswiss choisisse une banque suisse comme banque dépositaire pour les fonds de compensation.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'encourager Compenswiss à résilier le mandat confié à la State Street Bank International GmbH et à choisir une banque suisse.
+      facts: [f1]
+    - text: Si cela n'est pas possible pour des raisons juridiques, le Conseil fédéral doit créer les conditions nécessaires.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, le choix de la banque dépositaire relève de la seule compétence de Compenswiss.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande une banque suisse pour les fonds de compensation.
+      facts: [f1]
+    - text: Compenswiss doit remplacer la State Street Bank International GmbH.
+      facts: [f1]
+    - text: Le Conseil fédéral doit rendre cela possible.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, seule Compenswiss peut choisir la banque.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che Compenswiss scelga una banca svizzera come banca depositaria per i fondi di compensazione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di sollecitare Compenswiss a revocare il mandato conferito alla State Street Bank International GmbH per affidarlo a una banca svizzera.
+      facts: [f1]
+    - text: Qualora ciò non fosse possibile per motivi legali, il Consiglio federale dovrebbe creare le condizioni legali per farlo.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, la scelta della banca depositaria sarebbe di esclusiva responsabilità di Compenswiss.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede una banca svizzera per i fondi di compensazione.
+      facts: [f1]
+    - text: Compenswiss dovrebbe sostituire la State Street Bank International GmbH.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe renderlo possibile.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, solo Compenswiss può scegliere la banca.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Compenswiss dazu zu bewegen, das Depotbankmandat der State Street Bank International GmbH aufzulösen und eine Schweizer Bank zu wählen.
+  quote: Der Bundesrat wird beauftragt, Compenswiss dazu anzuhalten, das Depotbankmandat der State Street Bank International GmbH aufzulösen und eine Schweizer Bank damit zu betrauen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Falls die Auflösung des Mandats rechtlich nicht möglich ist, soll der Bundesrat die entsprechenden Voraussetzungen schaffen.
+  quote: Sollte dies aus rechtlichen Gründen nicht möglich sein, wird der Bundesrat beauftragt, die rechtlichen Voraussetzungen dafür zu schaffen.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Einmischung in die operative Verantwortung des Verwaltungsrates der Compenswiss die gute Governance verletzen.
+  quote: Eine von der Motion geforderte Einmischung des Bundesrates in die operative Verantwortung des Verwaltungsrates würde aus ordnungspolitischer Sicht die gute Governance verletzen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass die Wahl der Depotbank ausschliesslich in der Kompetenz der Compenswiss liegt.
+  quote: Die Wahl der Depotbank liegt somit ausschliesslich in der Kompetenz der Compenswiss.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Wahl eines inländischen Anbieters teurer und technisch unterlegen sein, was zu Lasten der Versicherten ginge.
+  quote: Ein Zwang zur Wahl eines teureren und technisch unterlegenen inländischen Anbieters würde letztlich auf Kosten der Versicherten von AHV/IV/EO gehen und zusätzliche Risiken generieren.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass durch die Wahl der State Street Bank International GmbH über fünf Jahre etwa 3 bis 5 Millionen Franken eingespart werden können.
+  quote: Mit der Wahl der State Street Bank International GmbH werden die AHV/IV/EO-Ausgleichsfonds über fünf Jahre rund 3 bis 5 Millionen Franken einsparen können.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d668916e0450
+    kindHashes:
+      teaser: f38751d6f4c4
+      summary: 2fcdf72961ee
+      summaryEasy: 64e3b8e3f19f
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10075
+      outputTokens: 2399
+      seconds: 76.3
+      calls: 6
+      chf: 0.013242
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«seule Compenswiss peut choisir»: Der deutsche Satz sagt ''darf nur die Firma Compenswiss die Bank wählen'', was eine Beschränkung des Wahlrechts auf Compenswiss bedeutet. ''seule... peut choisir'' suggeriert jedoch eine Fähigkeit/Kompetenz (''kann wählen'') statt einer Erlaubnis/Einschränkung (''darf wählen''). Zudem fehlt ''Firma'' als Zusatz zu Compenswiss, aber entscheidender ist der Bedeutungsunterschied zwischen ''dürfen'' und ''können''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«solo Compenswiss può scegliere»: Der deutsche Satz sagt, die Wahl läge in der Kompetenz von Compenswiss, nicht dass nur Compenswiss die Bank wählen darf (Zuständigkeit vs. ausschliessliches Recht).'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:41+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:bbbe1dca46759ab3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253008
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17299
+    outputTokens: 1621
+    seconds: 36.1
+    calls: 7
+    chf: 0.004108
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Die Firma Compenswiss soll die State Street Bank International GmbH ersetzen»: Die Zitate sagen, dass Compenswiss das Mandat der State Street Bank auflösen und eine Schweizer Bank damit betrauen soll, nicht dass Compenswiss selbst die Bank ersetzt.'
+    previous:
+      de.summaryEasy.2: Die Firma Compenswiss soll die State Street Bank International GmbH ersetzen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

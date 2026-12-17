@@ -1,0 +1,255 @@
+# KI-Texte zu Geschäft 23.4118, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234118
+number: '23.4118'
+title:
+  de: Effizienz und Sicherheit der Patientinnen, Patienten und des Personals bei Klinikinformationssystemen
+  fr: Efficacité des systèmes informatiques hospitaliers et sécurité pour les patients et le personnel
+  it: Efficienza e sicurezza dei pazienti e del personale nei sistemi d'informazione delle cliniche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt einen Bericht über die Umsetzung gesetzlicher Grundlagen bei Klinikinformationssystemen.
+      facts: [f2]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie gesetzliche Grundlagen, insbesondere Artikel 58 KVG, verbindlich umgesetzt werden können.
+      facts: [f2]
+    - text: Es soll geprüft werden, ob die Bestimmungen genügen, ergänzt werden müssen oder Ziele per Verordnung verbindlicher umgesetzt werden können.
+      facts: [f3]
+    - text: Laut Begründung können unsachgemäss konzipierte Klinikinformationssysteme zu administrativem Zusatzaufwand und vermeidbaren Fehlern führen.
+      facts: [f1]
+    - text: Es wird die Ablehnung des Postulates beantragt.
+      facts: [f6]
+    summaryEasy:
+    - text: Das Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f2]
+    - text: Es geht um die gesetzlichen Regeln für Klinikinformationssysteme.
+      facts: [f2]
+    - text: Laut Begründung können schlechte Systeme zu Fehlern führen.
+      facts: [f1]
+    - text: Sie können auch mehr Arbeit verursachen.
+      facts: [f1]
+    - text: Es wird die Ablehnung beantragt.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande un rapport sur la mise en œuvre des bases légales pour les systèmes informatiques hospitaliers.
+      facts: [f2]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière dont les bases légales, en particulier l'art. 58 LAMal, peuvent être mises en œuvre de manière contraignante.
+      facts: [f2]
+    - text: Il s'agit d'examiner si les dispositions sont suffisantes, si elles doivent être complétées ou si les objectifs peuvent être atteints de manière plus contraignante par voie d'ordonnance.
+      facts: [f3]
+    - text: Selon le développement, des systèmes informatiques hospitaliers conçus de manière inadéquate peuvent entraîner un surcroît de travail administratif et des erreurs évitables.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Le postulat demande un rapport au Conseil fédéral.
+      facts: [f2]
+    - text: Il s'agit des règles légales pour les systèmes informatiques hospitaliers.
+      facts: [f2]
+    - text: Selon le développement, de mauvais systèmes peuvent mener à des erreurs.
+      facts: [f1]
+    - text: Ils peuvent aussi causer plus de travail.
+      facts: [f1]
+    - text: Le rejet est proposé.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede un rapporto sull'attuazione delle basi legali per i sistemi d’informazione delle cliniche.
+      facts: [f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come le basi legali, in particolare l’articolo 58 della legge federale sull’assicurazione malattie, possano essere attuate in modo vincolante.
+      facts: [f2]
+    - text: Deve essere verificato se le disposizioni di legge siano sufficienti, se debbano essere integrate o se gli obiettivi possano essere attuati in modo più vincolante tramite ordinanza.
+      facts: [f3]
+    - text: Secondo la motivazione, i sistemi d’informazione delle cliniche progettati in modo inappropriato possono portare a un elevato onere amministrativo supplementare e a errori evitabili.
+      facts: [f1]
+    - text: Si propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto al Consiglio federale.
+      facts: [f2]
+    - text: Riguarda le regole legali per i sistemi d’informazione delle cliniche.
+      facts: [f2]
+    - text: Secondo la motivazione, sistemi scadenti possono causare errori.
+      facts: [f1]
+    - text: Possono anche causare più lavoro.
+      facts: [f1]
+    - text: Si propone di respingere.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass unsachgemäss konzipierte Klinikinformationssysteme (KIS) zu administrativem Zusatzaufwand und vermeidbaren Fehlern führen können.
+  quote: Die Studie zeigt, dass mit unsachgemäss konzipierten, implementierten und angewendeten KIS deren Potenzial nicht ausgeschöpft werden kann. Das hat nicht nur einen hohen administrativen Zusatzaufwand zur Folge, sondern es treten gehäuft vermeidbare Fehler auf.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, wie die gesetzlichen Grundlagen insbesondere von Artikel 58 KVG verbindlich umgesetzt werden können.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, wie die gesetzlichen Grundlagen insbesondere von Artikel 58 KVG verbindlich umgesetzt werden können.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob die gesetzlichen Bestimmungen genügen, ergänzt werden müssen oder ob Ziele auf dem Verordnungsweg verbindlicher umgesetzt werden können.
+  quote: Der Bundesrat soll prüfen, ob für die Ziele die gesetzlichen Bestimmungen genügen, ob sie zu ergänzen sind oder ob die Ziele auf dem Verordnungsweg verbindlicher umgesetzt werden können.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat können Leistungserbringer ihre internen Prozesse und Klinikinformationssysteme durch ein geeignetes Qualitätsmanagementsystem (QMS) kontinuierlich verbessern.
+  quote: Mit einem geeigneten QMS können die Leistungserbringer ihre internen Prozesse sowie die zugrunde liegenden Klinikinformationssysteme (KIS) kontinuierlich verbessern.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf das Programm DigiSanté, dessen eine zentrale Zielsetzung die Standardisierung des sicheren und interoperablen Datenaustauschs ist.
+  quote: Eine zentrale Zielsetzung des Programms ist die Standardisierung, wobei der sichere und interoperable Datenaustausch (z. B. Identifikatoren) zwischen den Akteuren des Gesundheitswesens im Vordergrund steht.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 603 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f93364438f3c
+    kindHashes:
+      teaser: ef1ce34cebfa
+      summary: b641f79721ac
+      summaryEasy: 6d07bdce066f
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 9913
+      outputTokens: 2242
+      seconds: 11.9
+      calls: 6
+      chf: 0.012674
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les objectifs peuvent être atteints de manière plus contraignante par voie d''ordonnance»: Der deutsche Satz sagt, Ziele können per Verordnung verbindlicher umgesetzt werden können, nicht dass die Ziele selbst verbindlicher erreicht werden.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«obiettivi»: Der deutsche Satz sagt ''Ziele per Verordnung verbindlicher umgesetzt werden können'', die Übersetzung lässt ''per Verordnung/tramite ordinanza'' weg und sagt allgemeiner ''gli obiettivi possano essere attuati'''
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:25+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:1d827ef8f43602df
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234118
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15899
+    outputTokens: 1776
+    seconds: 32.7
+    calls: 7
+    chf: 0.00389
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Der Bundesrat beantragt»: Die amtlichen Angaben nennen keine Urheberschaft für den Antrag auf Ablehnung; das Zitat ''Ablehnung'' stammt aus ''responseProposal'' ohne Nennung des Bundesrats als Antragsteller.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Der Bundesrat will»: Die amtlichen Angaben nennen keine Urheberschaft für den Ablehnungsantrag; das Zitat ''Ablehnung'' stammt aus ''responseProposal'' ohne Nennung des Bundesrats.'
+    previous:
+      de.summary.4: Der Bundesrat beantragt die Ablehnung des Postulates.
+      de.summaryEasy.5: Der Bundesrat will das Postulat ablehnen.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.5, it.summary.4, it.summaryEasy.5]

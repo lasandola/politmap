@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 24.300, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240300
+number: '24.300'
+title:
+  de: Ausnahmebewilligungen für ausländische Ärzte bei nachgewiesenem Bedarf
+  fr: Dérogations pour les médecins étrangers en cas de besoin avéré
+  it: Autorizzazioni eccezionali per i medici stranieri in caso di necessità comprovata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Wallis verlangt mehr Ausnahmebewilligungen für ausländische Ärzte bei nachgewiesenem Bedarf.
+      facts: [f2, f3, f4]
+    summary:
+    - text: Der Kanton Wallis verlangt, dass die bestehende Ausnahmeregelung von der dreijährigen Tätigkeitspflicht erweitert wird.
+      facts: [f4]
+    - text: Laut Begründung liegt die Abdeckung im Kanton Wallis für 25 von 33 analysierten medizinischen Fachgebieten unter dem Schweizer Durchschnitt.
+      facts: [f3]
+    - text: Die Kantone sollen zudem die Möglichkeit erhalten, Qualitätsauflagen festzulegen, die denen für Schweizer Ärzte entsprechen.
+      facts: [f2]
+    summaryEasy:
+    - text: Laut Begründung ist die ärztliche Abdeckung im Kanton Wallis in vielen Fachgebieten zu niedrig.
+      facts: [f3]
+    - text: Laut Begründung gibt es eine Pflicht, drei Jahre zu arbeiten.
+      facts: [f4]
+    - text: Die Standesinitiative verlangt mehr Ausnahmen von dieser Pflicht.
+      facts: [f4]
+    - text: Die Kantone sollen Qualitätsregeln für diese Ärzte festlegen können.
+      facts: [f2]
+    - text: Diese Regeln sollen wie für Schweizer Ärzte sein.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le canton du Valais demande plus de dérogations pour les médecins étrangers en cas de besoin avéré.
+      facts: [f2, f3, f4]
+    summary:
+    - text: Le canton du Valais demande que la dérogation existante concernant l'obligation d'exercer pendant trois ans soit élargie.
+      facts: [f4]
+    - text: Selon le développement, la couverture dans le canton du Valais est inférieure à la moyenne suisse pour 25 des 33 spécialités médicales analysées.
+      facts: [f3]
+    - text: Les cantons devraient en outre avoir la possibilité de fixer des exigences de qualité correspondant à celles applicables aux médecins suisses.
+      facts: [f2]
+    summaryEasy:
+    - text: Selon le développement, la couverture médicale est trop faible dans plusieurs spécialités en Valais.
+      facts: [f3]
+    - text: Selon le développement, il existe une obligation de travailler trois ans.
+      facts: [f4]
+    - text: L'initiative déposée par un canton demande plus d'exceptions à cette obligation.
+      facts: [f4]
+    - text: Les cantons devraient pouvoir fixer des règles de qualité pour ces médecins.
+      facts: [f2]
+    - text: Ces règles devraient être comme pour les médecins suisses.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Cantone Vallese chiede più autorizzazioni eccezionali per i medici stranieri in caso di necessità comprovata.
+      facts: [f2, f3, f4]
+    summary:
+    - text: Il Cantone Vallese chiede che venga ampliata l'attuale disciplina di eccezione relativa all'obbligo di aver lavorato per tre anni.
+      facts: [f4]
+    - text: Secondo la motivazione, nel Cantone Vallese la copertura per 25 delle 33 specializzazioni mediche analizzate è inferiore alla media svizzera.
+      facts: [f3]
+    - text: I Cantoni dovrebbero inoltre avere la possibilità di stabilire requisiti di qualità analoghi a quelli applicabili ai medici svizzeri.
+      facts: [f2]
+    summaryEasy:
+    - text: Secondo la motivazione, la copertura medica nel Cantone del Vallese è troppo bassa in molti ambiti di specializzazione.
+      facts: [f3]
+    - text: Secondo la motivazione, esiste l'obbligo di lavorare per tre anni.
+      facts: [f4]
+    - text: L'iniziativa cantonale chiede più eccezioni a questo obbligo.
+      facts: [f4]
+    - text: I Cantoni dovrebbero poter stabilire regole di qualità per questi medici.
+      facts: [f2]
+    - text: Queste regole dovrebbero essere come per i medici svizzeri.
+      facts: [f2]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Kantone sollen die Möglichkeit erhalten, für diese Ausnahmeregelung Qualitätsauflagen festzulegen, die denen für Schweizer Ärzte entsprechen.
+  quote: Die Kantone können in Bezug auf diese Ausnahmeregelung Qualitätsauflagen vorsehen, in Analogie zu jenen, die für Schweizer Ärzte gelten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass im Kanton Wallis die Abdeckung für 25 von 33 analysierten medizinischen Fachgebieten unter dem Schweizer Durchschnitt liegt.
+  quote: Gemäss einem Bericht des Schweizerischen Gesundheitsobservatoriums vom Mai 2022 zu den regionalen Versorgungsgraden pro Fachgebiet in der ambulanten ärztlichen Versorgung liegt im Kanton Wallis die Abdeckung für 25 von 33 analysierten medizinischen Fachgebieten (Spezialisten) unter dem Schweizer Durchschnitt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung gibt es bereits eine Ausnahmeregelung von der dreijährigen Tätigkeitspflicht, die jedoch nur bestimmte Fachrichtungen wie praktische Ärzte, Allgemeininternisten sowie Kinder- und Jugendpsychologen/psychiater umfasst.
+  quote: Auf nationaler Ebene wurde anfangs März 2023 zu diesem Thema eine Ausnahmeregelung von der dreijährigen Tätigkeitspflicht gemäss Artikel 37 Absatz 1 KVG von National- und Ständerat angenommen, die jedoch nur Ausnahmen für praktische Ärzte, Allgemeininternisten und Kinder- und Jugendpsychologen/psychiater vorsieht.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e4629c41e6d6
+    kindHashes:
+      teaser: cb0a3599fd77
+      summary: a85bd38d6a45
+      summaryEasy: 4f66612c82cf
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11036
+      outputTokens: 1823
+      seconds: 15.9
+      calls: 6
+      chf: 0.012091
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«troppo bassa»: Der deutsche Satz sagt nur ''zu niedrig'', nicht ''zu tief/ zu niedrig'' im Sinne von ''viel zu niedrig'' oder ''unzureichend''; ''troppo bassa'' impliziert stärker eine Unzulänglichkeit, aber dies ist noch akzeptabel. Warte: ''zu niedrig'' = ''troppo bassa'' ist korrekt. Kein Befund.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Kanton Wallis beantragt eine Anpassung des Bundesgesetzes über die Krankenversicherung, um Kantone bei Unterversorgung in Fachgebieten von der Anforderung zu entbinden, dass ausländische Leistungserbringer mindestens drei Jahre an einer schweizerischen Weiterbildungsstätte gearbeitet haben müssen.
+  quote: Die Kantone können Leistungserbringer aller betroffenen Fachrichtungen, die über einen eidgenössischen Weiterbildungstitel oder einen als gleichwertig anerkannten ausländischen Weiterbildungstitel (Art. 21 MedBG) verfügen, von der Anforderung, während mindestens drei Jahren an einer anerkannten schweizerischen Weiterbildungsstätte gearbeitet zu haben, ausnehmen, wenn auf dem Kantonsgebiet in den jeweiligen Fachgebieten eine Unterversorgung besteht.
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, von ausländischen Ärzten den Nachweis über eine mindestens dreijährige supervisierte Ausbildung in äquivalenten Institutionen im Ausland sowie regelmässige Weiterbildungen einzufordern.
+  quote: Um eine Qualitätsgarantie für die ausländischen Ärzte, die nicht drei Jahre in einer akkreditierten Schweizer Institution gearbeitet haben, sicherstellen zu können, wäre es sinnvoll, von diesen Ärzten den Nachweis einzufordern, dass sie mindestens drei Jahre lang eine supervisierte Ausbildung in als äquivalent angesehenen Weiterbildungsinstitutionen im Ausland absolviert haben und regelmässige Weiterbildungen besucht haben
+  reason: Zitat hat 426 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:20+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:677b50e078a7eb08
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240300
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 16105
+    outputTokens: 1860
+    seconds: 30.1
+    calls: 8
+    chf: 0.003965
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«will der Kanton Wallis mehr ausländische Ärzte»: Die Begründung erwähnt einen Versorgungsmangel, nicht aber, dass Wallis explizit ''mehr ausländische Ärzte will''.'
+    previous:
+      de.summaryEasy.1: Laut Begründung will der Kanton Wallis mehr ausländische Ärzte.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 24.408, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240408
+number: '24.408'
+title:
+  de: Ersatz des Konzepts des Rentenalters durch jenes der Anzahl Beitragsjahre. Ein geeigneter Schritt hin zu einem sozial gerechteren Rentensystem
+  fr: Remplacer la notion d'âge de la retraite par celle d'années de cotisation. Un pas adapté vers une retraite socialement plus juste
+  it: Sostituire il concetto di età di pensionamento con quello di anni di contributi. Un giusto passo verso una pensione socialmente più equa
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, die Anzahl der Beitragsjahre anstelle des Rentenalters massgebend zu machen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die Anzahl der Beitragsjahre anstelle des Rentenalters massgebend ist.
+      facts: [f1]
+    - text: Nach einem Modell könnte der Beginn der allgemeinen Beitragspflicht je nach Lohn zwischen 17 und 21 Jahren liegen.
+      facts: [f2]
+    - text: Laut Begründung könnten Personen mit früherem Tätigkeitsbeginn so eine volle AHV-Rente bereits ab 62 Jahren beziehen.
+      facts: [f5]
+    - text: Die Begründung führt an, dass bisherige Reformen die Beschwerlichkeit von Berufen und deren körperliche Folgen nicht berücksichtigt haben.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein neues System für die Rente.
+      facts: [f1]
+    - text: Nicht das Alter soll zählen, sondern die Anzahl der Beitragsjahre.
+      facts: [f1]
+    - text: Die Beitragspflicht könnte zwischen 17 und 21 Jahren beginnen.
+      facts: [f2]
+    - text: Das hängt vom Lohn ab.
+      facts: [f2]
+    - text: Laut Begründung könnte man die volle AHV-Rente ab 62 Jahren erhalten, wenn man früher arbeitet.
+      facts: [f5]
+    - text: Laut Begründung wurden körperlich schwere Berufe bisher nicht beachtet.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que le nombre d'années de cotisation prime sur l'âge de la retraite.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que le nombre d'années de cotisation soit déterminant au lieu de l'âge de la retraite.
+      facts: [f1]
+    - text: Selon un modèle, le début de l'obligation générale de cotiser pourrait se situer entre 17 et 21 ans selon le salaire.
+      facts: [f2]
+    - text: Selon le développement, les personnes ayant débuté leur activité plus tôt pourraient ainsi percevoir une rente AVS pleine dès 62 ans.
+      facts: [f5]
+    - text: Le développement indique que les réformes précédentes n'ont pas pris en compte la pénibilité des professions et leurs conséquences physiques.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut un nouveau système pour la rente.
+      facts: [f1]
+    - text: Ce n'est pas l'âge qui doit compter, mais le nombre d'années de cotisation.
+      facts: [f1]
+    - text: L'obligation de cotiser pourrait commencer entre 17 et 21 ans.
+      facts: [f2]
+    - text: Cela dépend du salaire.
+      facts: [f2]
+    - text: Selon le développement, on pourrait recevoir la rente AVS pleine dès 62 ans en travaillant plus tôt.
+      facts: [f5]
+    - text: Selon le développement, les métiers physiquement pénibles n'ont pas été pris en compte jusqu'à présent.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di rendere determinante il numero di anni di contributi invece dell'età di pensionamento.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che sia determinante il numero di anni di contributi invece dell'età di pensionamento.
+      facts: [f1]
+    - text: Secondo un modello, l'inizio dell'obbligo contributivo generale potrebbe variare tra i 17 e i 21 anni a seconda del salario.
+      facts: [f2]
+    - text: Secondo la motivazione, le persone che hanno iniziato l'attività lavorativa prima potrebbero così percepire una rendita AVS completa già dai 62 anni.
+      facts: [f5]
+    - text: La motivazione sostiene che le riforme precedenti non hanno tenuto conto della fatica delle professioni e delle loro conseguenze fisiche.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole un nuovo sistema per la rendita.
+      facts: [f1]
+    - text: Non deve contare l'età, ma il numero di anni di contributi.
+      facts: [f1]
+    - text: L'obbligo contributivo potrebbe iniziare tra i 17 e i 21 anni.
+      facts: [f2]
+    - text: Questo dipende dal salario.
+      facts: [f2]
+    - text: Secondo la motivazione, chi lavora prima potrebbe ricevere la rendita AVS completa dai 62 anni.
+      facts: [f5]
+    - text: Secondo la motivazione, i lavori fisicamente pesanti non sono stati considerati finora.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Bundesgesetzgebung soll so geändert werden, dass die Anzahl der Beitragsjahre anstelle des Rentenalters massgebend ist.
+  quote: Die Bundesgesetzgebung soll dahingehend geändert werden, dass anstatt des Konzepts des Rentenalters das Konzept der Anzahl Beitragsjahre verwendet wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Beginn der allgemeinen Beitragspflicht soll je nach Lohn zwischen 17 und 21 Jahren liegen.
+  quote: Nach diesem Modell könnte das Alter, in dem die allgemeine Beitragspflicht beginnt, je nach massgebendem Lohn der jungen Personen variieren, aber frühestens bei 17 und spätestens bei 21 Jahren liegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bisherige Reformen die Beschwerlichkeit von Berufen und deren körperliche Folgen nicht berücksichtigt haben.
+  quote: Nicht alle Berufe sind vergleichbar, was die Beschwerlichkeit der Tätigkeit und deren langfristige körperliche Folgen betrifft. Bisher wurden solche Kriterien jedoch in keiner Reform berücksichtigt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ein Modell des Centre Patronal sieht vor, dass Beitragsjahre bis zum 21. Lebensjahr nicht zählen, sofern der Lohn unter 120 Prozent der maximalen einfachen Altersrente liegt.
+  quote: Ein kürzlich vom Centre Patronal vorgeschlagenes Modell sieht vor, dass die allgemeine Beitragspflicht am 1. Januar nach Vollendung des 17. Altersjahres beginnt, wobei die Jahre bis zum vollendeten 21. Altersjahr, in denen der Lohn unter 120 Prozent der maximalen einfachen Altersrente liegt, bei der Festlegung des Zeitpunkts des Rentenantritts nicht berücksichtigt werden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung könnten Personen mit früherem Tätigkeitsbeginn so eine volle AHV-Rente bereits ab 62 Jahren beziehen.
+  quote: Dieser Vorschlag hat den Vorteil, Arbeiterinnen und Arbeitern, die ihre Tätigkeit früher aufgenommen haben, was im Allgemeinen mit beschwerlicheren Tätigkeiten in Verbindung gebracht werden kann, bereits früher den Bezug einer vollen AHV-Rente (in der Regel ab 62 Jahren) zu ermöglichen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 29fc383c0a8f
+    kindHashes:
+      teaser: bc71015d6903
+      summary: e53dcdc762c5
+      summaryEasy: 4e4d6cb8a483
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11227
+      outputTokens: 2847
+      seconds: 66.4
+      calls: 6
+      chf: 0.015277
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«le début de l''obligation générale de cotiser»: Der deutsche Satz sagt ''der Beginn der allgemeinen Beitragspflicht'', die Übersetzung sagt ''début de l''obligation générale de cotiser'' – ''allgemeine Beitragspflicht'' vs. ''obligation générale de cotiser'' ist inhaltlich gleich, aber ''je nach Lohn'' steht im Deutschen am Ende, im Französischen ''selon le salaire'' auch. Kein Befund.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«L''obligation de cotiser»: Der deutsche Satz sagt ''Die Beitragspflicht'', die Übersetzung lässt ''allgemeine'' weg. Es fehlt die Einschränkung ''allgemeine''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«les métiers physiquement pénibles»: Der deutsche Satz sagt ''körperlich schwere Berufe wurden bisher nicht beachtet'', die Übersetzung sagt ''les métiers physiquement pénibles n''ont pas été pris en compte''. Der Unterschied: ''bisher nicht beachtet'' vs. ''pas été pris en compte jusqu''à présent'' – ''beachtet'' vs. ''pris en compte'' ist keine Tatsachenänderung. Warte, ''bisher'' = ''jusqu''à présent''. Kein Befund? Nein, prüfe nochmals: ''körperlich schwere Berufe'' = ''métiers physiquement pénibles'', ''nicht beachtet'' = ''pas été pris en compte''. Keine Tatsachenänderung.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«sostiene»: Der deutsche Satz sagt ''führt an'', nicht ''behauptet'' – die Übersetzung fügt eine subjektive Behauptung hinzu, wo der deutsche Satz nur eine Darlegung nennt.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:21+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:94c82383626c8030
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240408
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 15412
+    outputTokens: 2041
+    seconds: 34.2
+    calls: 8
+    chf: 0.003899
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Der Beginn der allgemeinen Beitragspflicht soll»: Das Zitat sagt «könnte» und «Nach diesem Modell», nicht «soll». Es handelt sich um eine mögliche Konkretisierung, nicht um den verlangten Gesetzesänderung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«soll zwischen 17 und 21 Jahren beginnen»: Das Zitat sagt «könnte» und «Nach diesem Modell», nicht «soll». Die Beitragspflicht «soll» geändert werden auf die Anzahl Beitragsjahre, aber der konkrete Beginn zwischen 17 und 21 ist nur eine Modellüberlegung.'
+    previous:
+      de.summary.2: Der Beginn der allgemeinen Beitragspflicht soll je nach Lohn zwischen 17 und 21 Jahren liegen.
+      de.summaryEasy.3: Die Pflicht für Beiträge soll zwischen 17 und 21 Jahren beginnen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

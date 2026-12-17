@@ -1,0 +1,281 @@
+# KI-Texte zu Geschäft 24.409, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240409
+number: '24.409'
+title:
+  de: Zweiter Versuch. Halbierung der Bezüge von Parlamentariern und Parlamentarierinnen
+  fr: Deuxième tentative. Diviser par deux les indemnités allouées aux parlementaires
+  it: 2° tentativo. Dimezzare la retribuzione dei parlamentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Änderung der Bezüge für eidgenössische Parlamentarier und Parlamentarierinnen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Anpassung der Bezüge gemäss dem Parlamentsressourcengesetz und der dazugehörigen Verordnung.
+      facts: [f1]
+    - text: Das Jahreseinkommen für die Vorbereitung der Ratsarbeit soll 13 000 steuerbare Franken betragen.
+      facts: [f2]
+    - text: Das Taggeld sowie die Entschädigung für Kommissionspräsidenten und Kommissionspräsidentinnen sollen jeweils 220 steuerbare Franken betragen.
+      facts: [f3]
+    - text: Die Entschädigung für Berichterstatter und Berichterstatterinnen soll 110 steuerbare Franken betragen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Bezüge für Parlamentarier ändern.
+      facts: [f1]
+    - text: Das Geld für die Vorbereitung der Ratsarbeit soll 13 000 steuerbare Franken sein.
+      facts: [f2]
+    - text: Das Taggeld soll 220 steuerbare Franken betragen.
+      facts: [f3]
+    - text: Die Entschädigung für Berichterstatter soll 110 steuerbare Franken betragen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une modification des indemnités des parlementaires fédéraux.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une adaptation des indemnités selon la loi sur les moyens alloués aux parlementaires et l'ordonnance y relative.
+      facts: [f1]
+    - text: L'indemnité annuelle versée au titre de la préparation des travaux parlementaires doit s'élever à 13 000 francs imposables.
+      facts: [f2]
+    - text: L'indemnité journalière ainsi que l'indemnité versée aux présidents des commissions doivent s'élever respectivement à 220 francs imposables.
+      facts: [f3]
+    - text: L'indemnité versée aux rapporteurs doit s'élever à 110 francs imposables.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer les indemnités des parlementaires.
+      facts: [f1]
+    - text: L'argent pour la préparation des travaux doit être de 13 000 francs imposables.
+      facts: [f2]
+    - text: L'indemnité journalière doit être de 220 francs imposables.
+      facts: [f3]
+    - text: L'indemnité pour les rapporteurs doit être de 110 francs imposables.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede una modifica delle retribuzioni per i parlamentari federali.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede un adeguamento delle retribuzioni secondo la Legge sulle indennità parlamentari e la relativa ordinanza.
+      facts: [f1]
+    - text: La retribuzione annua per i lavori preparatori deve essere di 13 000 franchi imponibili.
+      facts: [f2]
+    - text: La diaria e l'indennità per i presidenti delle commissioni devono essere di 220 franchi imponibili ciascuna.
+      facts: [f3]
+    - text: L'indennità per i relatori deve essere di 110 franchi imponibili.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare le retribuzioni dei parlamentari.
+      facts: [f1]
+    - text: I soldi per i lavori preparatori devono essere 13 000 franchi imponibili.
+      facts: [f2]
+    - text: La diaria deve essere di 220 franchi imponibili.
+      facts: [f3]
+    - text: L'indennità per i relatori deve essere di 110 franchi imponibili.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Änderung der Bezüge für eidgenössische Parlamentarier und Parlamentarierinnen gemäss dem Parlamentsressourcengesetz und der dazugehörigen Verordnung.
+  quote: Es seien die Bezüge der eidgenössischen Parlamentarier und Parlamentarierinnen beziehungsweise die entsprechenden Grundlagen gemäss Bundesgesetz über Bezüge und Infrastruktur der Mitglieder der eidgenössischen Räte und über die Beiträge an die Fraktionen (Parlamentsressourcengesetz, PRG) und die Verordnung der Bundesversammlung zum Parlamentsressourcengesetz (VPRG) wie folgt zu ändern
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Jahreseinkommen für die Vorbereitung der Ratsarbeit soll auf 13 000 steuerbare Franken festgelegt werden.
+  quote: 'Artikel 2 PRG, Jahreseinkommen für Vorbereitung der Ratsarbeit: 13 000 Franken steuerbar.'
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Das Taggeld sowie die Entschädigung für Kommissionspräsidenten und Kommissionspräsidentinnen sollen jeweils 220 steuerbare Franken betragen.
+  quote: |-
+    Artikel 3 und 8 PRG, Taggeld: 220 Franken steuerbar.
+    Artikel 9 PRG, Entschädigung für Kommissionspräsidenten und Kommissionspräsidentinnen: 220 Franken steuerbar.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Entschädigung für Berichterstatter und Berichterstatterinnen soll 110 steuerbare Franken betragen.
+  quote: 'Artikel 9 PRG, Entschädigung für Berichterstatter und Berichterstatterinnen: 110 Franken steuerbar.'
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Die Zulage für Ratspräsidenten und Ratspräsidentinnen soll 22 000 steuerfreie Franken betragen, während die Zulage für Vizepräsidenten und Vizepräsidentinnen auf 5500 steuerfreie Franken festgelegt werden soll.
+  quote: |-
+    Artikel 11 PRG, Artikel 9 VPRG, Zulage für Ratspräsidenten und Ratspräsidentinnen: 22 000 Franken steuerfrei.
+    Artikel 11 PRG, Artikel 9 VPRG, Zulage für Vizepräsidenten und Vizepräsidentinnen: 5500 Franken steuerfrei.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Entschädigung zu hoch sei und dazu führe, dass Parlamentarier vom Amt leben können.
+  quote: Die viel zu hohe Entschädigung führt dazu, dass man als Parlamentarier vom Amt leben kann.
+- id: f7
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll durch die Änderung der Vergütungspraxis der Milizgedanke wieder gefestigt werden.
+  quote: Um den Milizgedanken wieder zu festigen, ist deshalb eine Änderung der Vergütungspraxis angezeigt!
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0d80a3719960
+    kindHashes:
+      teaser: b2f880c4b121
+      summary: 8a8a36b98398
+      summaryEasy: cb40905d5ba1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5121
+      outputTokens: 1257
+      seconds: 53.0
+      calls: 3
+      chf: 0.006844
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«annuelle»: Der deutsche Satz sagt ''Jahreseinkommen'', die Übersetzung fügt explizit ''annuelle'' hinzu, was zwar synonym ist, aber im Französischen eine zusätzliche explizite Zeitangabe ist, die im Deutschen bereits im Wort ''Jahreseinkommen'' enthalten ist. Kein Befund – doch ''annuelle'' ist keine Tatsachenänderung, sondern stilistische Präzisierung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«pour les rapporteurs»: Der deutsche Satz sagt ''für Berichterstatter'', die Übersetzung sagt ''pour les rapporteurs''. Kein Befund – doch warten Sie, das ist identisch. Nein, Moment: Der deutsche Satz sagt ''Berichterstatter'', die französische Übersetzung sagt ''rapporteurs''. Das ist die korrekte Übersetzung. Doch der deutsche Satz in fr.summary.4 sagt ''Berichterstatter und Berichterstatterinnen'', hier in fr.summaryEasy.4 nur ''Berichterstatter''. Die französische Übersetzung ''les rapporteurs'' entspricht dem verkürzten deutschen ''Berichterstatter''. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per i lavori preparatori»: Der deutsche Satz sagt ''für die Vorbereitung der Ratsarbeit'', nicht ''für die Vorbereitungsarbeiten'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«I soldi per i lavori preparatori»: Der deutsche Satz sagt ''Das Geld für die Vorbereitung der Ratsarbeit'', nicht ''Das Geld für die Vorbereitungsarbeiten'''
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:22+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:f181aead3807f9c9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240409
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 7891
+    outputTokens: 1741
+    seconds: 35.7
+    calls: 4
+    chf: 0.002275
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

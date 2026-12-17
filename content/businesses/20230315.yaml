@@ -1,0 +1,373 @@
+# KI-Texte zu Geschäft 23.315, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230315
+number: '23.315'
+title:
+  de: KVG-Prämien in die Berechnung des Landesindexes der Konsumentenpreise aufnehmen, zweiter Versuch
+  fr: Introduire les primes LAMal dans le calcul de l'IPC, deuxième essai
+  it: Includere i premi LAMal nel calcolo dell'indice nazionale dei prezzi al consumo, secondo tentativo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Jura verlangt, dass die KVG-Prämien in den Landesindex der Konsumentenpreise aufgenommen werden.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Jura verlangt, dass die Prämien der Grundversicherung (KVG) in die Berechnung des Landesindex der Konsumentenpreise (LIK) aufgenommen werden.
+      facts: [f1]
+    - text: Laut Begründung führen steigende Prämien zu einem realen Kaufkraftverlust.
+      facts: [f2]
+    - text: Laut Begründung würden derzeit in der Kategorie Gesundheit nur Medikamentenpreise, Sanitätsmaterial, zahnärztliche Leistungen und Pflege zu Hause berücksichtigt.
+      facts: [f3]
+    - text: Gemäss Begründung mache die obligatorische Krankenversicherung wie die Miete einen grundlegenden Teil des Haushaltsbudgets aus.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Jura stellt eine Forderung.
+      facts: [f1]
+    - text: Die Prämien der Grundversicherung sollen in den Landesindex der Konsumentenpreise kommen.
+      facts: [f1]
+    - text: Laut Begründung führen höhere Prämien zu einem Verlust an Kaufkraft.
+      facts: [f2]
+    - text: Laut Begründung ist die Versicherung ein grundlegender Teil des Budgets.
+      facts: [f4]
+    - text: Laut Begründung fehlen die Prämien aktuell in der Berechnung.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Jura demande d'introduire les primes LAMal dans le calcul de l'IPC.
+      facts: [f1]
+    summary:
+    - text: Le Jura demande que les primes de l'assurance-maladie obligatoire (LAMal) soient introduites dans le calcul de l'indice suisse des prix à la consommation (IPC).
+      facts: [f1]
+    - text: Selon le développement, la hausse des primes entraîne une perte réelle de pouvoir d'achat.
+      facts: [f2]
+    - text: Selon le développement, seuls les prix des médicaments, du matériel sanitaire, des services dentaires et des soins à domicile sont actuellement pris en compte dans la catégorie santé.
+      facts: [f3]
+    - text: Selon le développement, l'assurance-maladie obligatoire constitue, tout comme le loyer, une part essentielle des budgets familiaux.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Jura formule une demande.
+      facts: [f1]
+    - text: Les primes LAMal doivent être intégrées au calcul de l'IPC.
+      facts: [f1]
+    - text: Selon le développement, des primes plus élevées réduisent le pouvoir d'achat.
+      facts: [f2]
+    - text: Selon le développement, l'assurance est une part essentielle du budget.
+      facts: [f4]
+    - text: Selon le développement, les primes manquent actuellement dans le calcul.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Cantone Giura chiede di includere i premi LAMal nel calcolo dell'indice nazionale dei prezzi al consumo.
+      facts: [f1]
+    summary:
+    - text: Il Cantone Giura chiede che i premi dell'assicurazione obbligatoria delle cure medico-sanitarie (LAMal) siano inclusi nel calcolo dell'indice nazionale dei prezzi al consumo (IPC).
+      facts: [f1]
+    - text: Secondo la motivazione, l'aumento dei premi comporta una reale perdita di potere d'acquisto.
+      facts: [f2]
+    - text: Secondo la motivazione, attualmente nella categoria della sanità vengono considerati solo i prezzi dei medicinali, del materiale sanitario, dei servizi dentali e delle cure a domicilio.
+      facts: [f3]
+    - text: Secondo la motivazione, l'assicurazione malattia obbligatoria costituisce, al pari della pigione, una voce fondamentale dei bilanci famigliari.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Cantone Giura formula una richiesta.
+      facts: [f1]
+    - text: I premi LAMal devono essere inclusi nell'indice nazionale dei prezzi al consumo.
+      facts: [f1]
+    - text: Secondo la motivazione, i premi più alti riducono il potere d'acquisto.
+      facts: [f2]
+    - text: Secondo la motivazione, l'assicurazione è una parte fondamentale del budget.
+      facts: [f4]
+    - text: Secondo la motivazione, i premi mancano attualmente nel calcolo.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Parlament des Kantons Jura fordert, dass die Prämien der Grundversicherung (KVG) in die Berechnung des Landesindex der Konsumentenpreise (LIK) aufgenommen werden.
+  quote: das Parlament des Kantons Jura die Bundesversammlung hiermit auf, die Prämien der Grundversicherung (KVG) in die Berechnung des Landesindex der Konsumentenpreise (LIK) aufzunehmen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die steigenden Gesundheitskosten und Krankenkassenprämien zu einem realen Kaufkraftverlust führen.
+  quote: Der Kaufkraftverlust aufgrund steigender Prämien ist real.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung werden bei der Berechnung des LIK in der Kategorie Gesundheit derzeit nur Medikamentenpreise, Sanitätsmaterial, zahnärztliche Leistungen und Pflege zu Hause berücksichtigt.
+  quote: Die sechste Ausgabenkategorie betrifft die Gesundheit. Unter diese Kategorie fallen aber nur Medikamentenpreise, Sanitätsmaterial, zahnärztliche Leistungen und Pflege zu Hause.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft argumentiert, dass die obligatorische Krankenversicherung wie die Miete einen grundlegenden Teil des Haushaltsbudgets ausmacht.
+  quote: Warum werden die Ausgaben für eine obligatorische Krankenversicherung, die – wie die Miete, die in der Berechnung des LIK berücksichtigt wird – einen grundlegenden Teil des Haushaltsbudgets ausmachen, nicht auch in die Berechnung der Teuerung miteinbezogen?
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 603 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e2b1d40ab3df
+    kindHashes:
+      teaser: 97c24da24ae2
+      summary: 024c909cb659
+      summaryEasy: a02d43a06c43
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«höhere Prämien»: Die Begründung spricht von ''steigende Prämien'', nicht ''höhere Prämien'' – ''steigend'' beschreibt einen Trend, ''höher'' einen Vergleich.'
+    usage:
+      inputTokens: 11071
+      outputTokens: 2431
+      seconds: 32.5
+      calls: 6
+      chf: 0.013936
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«sont actuellement pris en compte»: Der deutsche Satz sagt ''würden...berücksichtigt'' (Konjunktiv/hypothetisch), die Übersetzung sagt ''sont...pris en compte'' (Indikativ/Tatsache).'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«l''assicurazione»: Der deutsche Satz sagt ''die Versicherung'', meint aber spezifisch die obligatorische Krankenversicherung; die Übersetzung verkürzt zu ''l''assicurazione'', was eine allgemeinere Bedeutung hat, aber der entscheidende Punkt ist: Der deutsche Satz hat ''Laut Begründung'', die Übersetzung hat ''Secondo la motivazione'' – das ist korrekt. Warte, nochmals prüfen: Der deutsche Satz sagt ''die Versicherung'', nicht ''die obligatorische Krankenversicherung''. Die Übersetzung sagt ''l''assicurazione''. Das ist korrekt. Aber: Der deutsche Originalsatz in summary.4 sagt ''die obligatorische Krankenversicherung'', hier in summaryEasy.4 steht nur ''die Versicherung''. Das ist eine bewusste Vereinfachung im deutschen Easy-Text. Die Übersetzung folgt dem deutschen Easy-Text. Alles ok.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:06+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:3a228a40069fe0a8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230315
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19871
+    outputTokens: 2126
+    seconds: 30.6
+    calls: 9
+    chf: 0.004825
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: banned_term
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: wichtig
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«steigende Gesundheitskosten und Krankenkassenprämien»: Das Zitat nennt nur ''steigende Prämien'', nicht ''steigende Gesundheitskosten und Krankenkassenprämien''.'
+    previous:
+      de.summary.2: Laut Begründung führen steigende Gesundheitskosten und Krankenkassenprämien zu einem realen Kaufkraftverlust.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Der Kanton Jura stellt eine Forderung.
+      - Die Prämien der Grundversicherung sollen in den Landesindex der Konsumentenpreise kommen.
+      - Laut Begründung führen höhere Prämien zu einem Verlust an Kaufkraft.
+      - Laut Begründung ist die Versicherung ein grundlegender Teil des Budgets.
+      - Laut Begründung fehlen die Prämien aktuell in der Berechnung.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1779
+        outputTokens: 324
+        seconds: 6.4
+        calls: 1
+        chf: 0.000485
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

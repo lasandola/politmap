@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 24.4235, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244235
+number: '24.4235'
+title:
+  de: Plattform für den Schriftverkehr zwischen Lobbys und Parlamentsmitgliedern zugunsten der Transparenz
+  fr: Une plateforme transparente pour la correspondance entre les lobbys et les parlementaires
+  it: Una piattaforma trasparente per la corrispondenza tra lobby e deputati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Plattform für den Schriftverkehr zwischen Lobbys und Parlamentsmitgliedern.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass das Büro des Nationalrats Schritte für die Schaffung einer Plattform für den Schriftverkehr zwischen Lobbys und Parlamentarierinnen und Parlamentariern einleitet.
+      facts: [f1]
+    - text: Laut Begründung sollen auf der Plattform Dokumente wie Abstimmungsempfehlungen und Positionspapiere abgelegt und Beratungsgegenständen zugeordnet werden können.
+      facts: [f2]
+    - text: Die Begründung schlägt vor, die Plattform ganz oder teilweise öffentlich zu gestalten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will eine Plattform für den Schriftverkehr zwischen Lobbys und Parlamentarierinnen und Parlamentariern.
+      facts: [f1]
+    - text: Laut Begründung sollen Lobbys dort Positionspapiere hochladen können.
+      facts: [f2]
+    - text: Laut Begründung soll die Plattform ganz oder teilweise öffentlich sein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande une plateforme pour la correspondance entre les lobbys et les parlementaires.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Bureau Conseil national prenne des mesures pour la mise en place d'une plateforme destinée à la correspondance entre les lobbys et les parlementaires.
+      facts: [f1]
+    - text: Selon le développement, des documents tels que des recommandations de vote et des positions devraient pouvoir y être déposés et attribués à un objet du Parlement.
+      facts: [f2]
+    - text: Le développement propose que la plateforme soit publique, en tout ou en partie.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut une plateforme pour la correspondance entre lobbys et parlementaires.
+      facts: [f1]
+    - text: Selon le développement, les lobbys pourraient y charger des positions.
+      facts: [f2]
+    - text: Selon le développement, la plateforme doit être publique, totalement ou partiellement.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede una piattaforma per la corrispondenza tra lobby e membri del Parlamento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'Ufficio del Consiglio nazionale prenda provvedimenti per istituire una piattaforma per la corrispondenza tra lobby e parlamentari.
+      facts: [f1]
+    - text: Secondo la motivazione, sulla piattaforma dovrebbero poter essere depositati documenti come raccomandazioni di voto e prese di posizione, assegnandoli a un oggetto in Parlamento.
+      facts: [f2]
+    - text: La motivazione propone di rendere la piattaforma pubblica in tutto o in parte.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole una piattaforma per la corrispondenza tra lobby e parlamentari.
+      facts: [f1]
+    - text: Secondo la motivazione, le lobby dovrebbero poter caricare lì le prese di posizione.
+      facts: [f2]
+    - text: Secondo la motivazione, la piattaforma dovrebbe essere pubblica in tutto o in parte.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Büro des Nationalrats soll Schritte für die Schaffung einer Plattform für den Schriftverkehr zwischen Lobbys und Parlamentarierinnen und Parlamentariern einleiten.
+  quote: Das Büro des Nationalrats wird beauftragt, mit der Ausarbeitung eines Entwurfs für einen Erlass der Bundesversammlung oder dem Ergreifen einer Massnahme die nötigen Schritte einzuleiten für die Schaffung einer Plattform für den Schriftverkehr zwischen den Lobbys und den Parlamentarierinnen und Parlamentariern
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Auf der Plattform sollen Abstimmungsempfehlungen, Positionspapiere, Einladungen und weitere Dokumente abgelegt und Beratungsgegenständen zugeordnet werden können.
+  quote: Die Lobbys sollen ihre Abstimmungsempfehlungen und Positionspapiere auf der Plattform ablegen und sie einem bestimmten Beratungsgegenstand zuordnen können. Es sollen auch Einladungen zu Veranstaltungen und weitere Dokumente auf die Plattform hochgeladen werden können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, die Plattform ganz oder teilweise öffentlich zu gestalten, um die Transparenz der Lobbytätigkeit zu erhöhen.
+  quote: Da der aktuelle Schriftverkehr nicht vertraulich ist, kann die Plattform so ausgestaltet sein, dass sie ganz oder teilweise öffentlich ist (z.B. nur für akkreditierte Medienschaffende). Die Tätigkeit der Lobbys würde so an Transparenz gewinnen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte eine freiwillige Plattform unvollständig sein und die Arbeit der Ratsmitglieder zusätzlich erschweren.
+  quote: Es bestünde somit die Gefahr, dass eine solche Plattform unvollständig ist und bisweilen zu Doppelspurigkeiten führt. Auf jeden Fall aber würde sie die Arbeit der Ratsmitglieder zusätzlich erschweren
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht eine verpflichtende Nutzung der Plattform als problematisch im Hinblick auf die Meinungs- und Vereinigungsfreiheit sowie den Schutz der Privatsphäre an.
+  quote: Eine solche Massnahme wäre aus Sicht der Meinungs- und Vereinigungsfreiheit sowie des Schutzes der Privatsphäre problematisch.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d08459f5e589
+    kindHashes:
+      teaser: f3c65db0d76a
+      summary: 3b3ab10bf99d
+      summaryEasy: bf45ea0b3cc4
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6343
+      outputTokens: 1101
+      seconds: 39.5
+      calls: 4
+      chf: 0.007109
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«attribués à un objet du Parlement»: Der deutsche Satz sagt ''Beratungsgegenständen zugeordnet'', nicht ''objet du Parlement'' (Parlamentsgeschäft/Parlamentsgegenstand). Die Übersetzung fügt ''Parlement'' hinzu, was im Deutschen nicht steht.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les lobbys pourraient y charger»: Der deutsche Satz sagt ''sollen Lobbys dort Positionspapiere hochladen können'', die Übersetzung verwendet ''pourraient'' (Konditional) statt einer Verpflichtung/Aufforderung (''sollen''), was die Modalität ändert. Zudem fehlt ''Dokumente wie'' und ''Abstimmungsempfehlungen''.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c737c08ce5a66ec5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244235
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 11941
+    outputTokens: 1595
+    seconds: 30.4
+    calls: 5
+    chf: 0.003026
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

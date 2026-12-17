@@ -1,0 +1,273 @@
+# KI-Texte zu Geschäft 23.3887, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233887
+number: '23.3887'
+title:
+  de: Studie über die Gewalt von Kindern gegenüber ihren Eltern
+  fr: Evaluation de la violence d'enfants envers leurs parents
+  it: Valutazione della violenza dei figli nei confronti dei genitori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Gewalt von Kindern gegenüber ihren Eltern.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert einen Bericht über die Gewalt von Kindern gegenüber ihren Eltern sowie über Lösungsansätze und notwendige finanzielle Ressourcen.
+      facts: [f1]
+    - text: Laut Bundesrat liegen die Zuständigkeit für die Prävention, Beratungsangebote und deren Finanzierung bei den Kantonen.
+      facts: [f4]
+    - text: Der Bundesrat lehnt das Postulat ab.
+      facts: [f3]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über Gewalt von Kindern gegen Eltern.
+      facts: [f1]
+    - text: Der Bericht soll Lösungen und die Kosten dafür zeigen.
+      facts: [f1]
+    - text: Laut Bundesrat sind die Kantone für die Prävention und Beratung zuständig.
+      facts: [f4]
+    - text: Der Bundesrat lehnt das Postulat ab.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la violence d'enfants envers leurs parents.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande un rapport sur la violence d'enfants envers leurs parents ainsi que sur des solutions et les ressources financières nécessaires.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, la compétence pour la prévention, les offres de conseil et leur financement incombe aux cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur la violence d'enfants envers leurs parents.
+      facts: [f1]
+    - text: Le rapport doit montrer des solutions et les coûts.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, les cantons sont responsables de la prévention et du conseil.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla violenza dei figli nei confronti dei genitori.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede un rapporto sulla violenza dei figli nei confronti dei genitori, nonché sulle possibili soluzioni e sulle risorse finanziarie necessarie.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, la competenza per la prevenzione, l'offerta di consulenza e il relativo finanziamento spetta ai Cantoni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulla violenza dei figli verso i genitori.
+      facts: [f1]
+    - text: Il rapporto deve mostrare le soluzioni e i costi.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, i Cantoni sono responsabili di prevenzione e consulenza.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Vorstoss fordert den Bundesrat auf, einen Bericht über die Gewalt von Kindern gegenüber ihren Eltern zu erstellen, einschliesslich Lösungsansätzen und notwendiger finanzieller Ressourcen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht über die Gewalt von Kindern gegenüber ihren Eltern auszuarbeiten. Im Bericht sollen verschiedene Lösungsansätze und die finanziellen Ressourcen dargestellt werden, die notwendig sind um solcher Misshandlung vorzubeugen und sie einzudämmen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass Gewalt von Kindern gegenüber ihren Eltern verbaler, physischer, emotionaler, finanzieller oder sexueller Natur sein kann.
+  quote: Die GKE kann verbaler, physischer, emotionaler, finanzieller oder gar sexueller Natur sein.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat lehnt das Postulat ab.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Zuständigkeit für die Prävention von Gewalt von Kindern an ihren Eltern sowie für Beratungsangebote und deren Finanzierung bei den Kantonen.
+  quote: Die Prävention von Gewalt von Kindern an ihren Eltern sowie die Bereitstellung entsprechender Beratungsangebote inklusive deren Finanzierung liegt in der Zuständigkeit der Kantone.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass er subsidiär Finanzhilfen an national oder sprachregional tätige Familienorganisationen ausrichtet.
+  quote: Der Bund ist subsidiär tätig, indem er Familienorganisationen, die national oder sprachregional tätig sind, gestützt auf das Familienzulagengesetz (SR 836.2) Finanzhilfen ausrichtet.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 64d6480c141f
+    kindHashes:
+      teaser: 7834f9bc6289
+      summary: a73ca43a1f64
+      summaryEasy: c1df2119dad2
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13293
+      outputTokens: 2798
+      seconds: 19.1
+      calls: 9
+      chf: 0.01637
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doit montrer»: Der deutsche Satz sagt «soll zeigen», nicht «muss zeigen»'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:18+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:3d3bb76dc4a85385
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233887
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25434
+    outputTokens: 2055
+    seconds: 28.5
+    calls: 11
+    chf: 0.005909
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«laut Begründung»: Das Zitat stammt aus dem submittedText, nicht aus einer Begründung. Es gibt keine Begründung als separate Quelle.'
+    previous:
+      de.summary.2: Laut Begründung kann diese Gewalt verbaler, physischer, emotionaler, finanzieller oder sexueller Natur sein.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Das Postulat fordert einen Bericht über die Gewalt von Kindern gegenüber ihren Eltern sowie über Lösungsansätze und die notwendigen finanziellen Ressourcen.
+      - Gemäss dem Postulat kann diese Gewalt verbaler, physischer, emotionaler, finanzieller oder sexueller Natur sein.
+      - Der Bundesrat lehnt das Postulat ab.
+      summaryEasy:
+      - Ein Postulat fordert einen Bericht über Gewalt von Kindern gegen Eltern.
+      - Der Bericht soll Lösungen und die Kosten dafür zeigen.
+      - Diese Gewalt kann zum Beispiel körperlich oder finanziell sein.
+      - Der Bundesrat lehnt das Postulat ab.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7447
+        outputTokens: 695
+        seconds: 8.5
+        calls: 3
+        chf: 0.001767
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4489
+        outputTokens: 754
+        seconds: 6.0
+        calls: 3
+        chf: 0.004955
+        structuredOutput: json_schema

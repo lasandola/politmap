@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 23.3927, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233927
+number: '23.3927'
+title:
+  de: Familienzulagen. Unregelmässig Beschäftigten das Leben vereinfachen
+  fr: Allocations familiales. Simplifier la vie du personnel intermittent
+  it: Assegni familiari. Semplificare la vita dei lavoratori intermittenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Verbesserung der Familienzulagen für unregelmässig Beschäftigte.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Situation von unregelmässig Beschäftigten bei der Gewährung von Familienzulagen durch einen neuen Status oder administrative Vereinfachungen verbessert.
+      facts: [f1]
+    - text: Dies soll Personen zugutekommen, die wegen kurzer Arbeitseinsätze oder Wechsel zwischen Erwerbstätigkeit und Arbeitslosigkeit in einer prekären Lage sind.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will die Familienzulagen für unregelmässig Beschäftigte verbessern.
+      facts: [f1]
+    - text: Der Bundesrat soll einen neuen Status oder einfachere Regeln schaffen.
+      facts: [f1]
+    - text: Das soll Menschen helfen, die oft kurz arbeiten oder arbeitslos sind.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande l'amélioration des allocations familiales pour le personnel intermittent.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral améliore la situation des salariés-e-s intermittent-e-s quant à l'octroi des allocations familiales par la création d'un statut ou de simplifications administratives.
+      facts: [f1]
+    - text: Cela doit profiter aux personnes en situation précaire à cause de courtes périodes de travail ou alternant entre périodes d'activité et périodes de chômage.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut améliorer les allocations familiales pour le personnel intermittent.
+      facts: [f1]
+    - text: Le Conseil fédéral doit créer un nouveau statut ou des règles plus simples.
+      facts: [f1]
+    - text: Cela doit aider les personnes qui travaillent souvent peu ou sont au chômage.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede di migliorare gli assegni familiari per i lavoratori intermittenti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale migliori la situazione dei lavoratori intermittenti per quanto riguarda la concessione degli assegni familiari, introducendo uno statuto ad hoc o semplificazioni amministrative.
+      facts: [f1]
+    - text: Ciò dovrebbe favorire le persone in situazione precaria che accumulano periodi di lavoro di breve durata o alternano periodi di attività a periodi di disoccupazione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole migliorare gli assegni familiari per i lavoratori intermittenti.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe creare uno statuto ad hoc o regole più semplici.
+      facts: [f1]
+    - text: Ciò deve aiutare chi lavora spesso per brevi periodi o è disoccupato.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Situation von unregelmässig Beschäftigten bei der Gewährung von Familienzulagen durch einen neuen Status oder administrative Vereinfachungen verbessern.
+  quote: Der Bundesrat wird beauftragt, die Situation von unregelmässig Beschäftigten in Bezug auf die Gewährung von Familienzulagen zu verbessern. Dazu schafft er für diese Vertragsart einen Status oder administrative Vereinfachungen nach dem Grundsatz «Ein Kind, eine Zulage».
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Massnahmen sollen Personen zugutekommen, die aufgrund kurzer Arbeitseinsätze oder Wechsel zwischen Erwerbstätigkeit und Arbeitslosigkeit in einer prekären Lage sind.
+  quote: Die Verbesserung soll jenen Personen zugutekommen, die sich wegen kurzen Arbeitseinsätzen oder aufgrund dessen, dass sie zwischen Phasen der Erwerbstätigkeit und Phasen der Arbeitslosigkeit hin- und herwechseln, in einer prekären Lage befinden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Familienzulagengesetz für Personen mit stabilem Beschäftigungsstatus konzipiert ist.
+  quote: Das Familienzulagengesetz (FamZG) ist für Personen mit stabilem Beschäftigungsstatus konzipiert.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der Anspruch auf Familienzulagen an eine Erwerbstätigkeit und einen Lohnanspruch geknüpft.
+  quote: Der Anspruch auf Familienzulagen ist grundsätzlich an eine Erwerbstätigkeit und an einen Lohnanspruch geknüpft.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die Schaffung eines Sonderstatus oder administrativer Vereinfachungen für diese Vertragsart als unverhältnismässig.
+  quote: Für diese Vertragsart einen Sonderstatus oder administrative Vereinfachungen zu schaffen, scheint unverhältnismässig.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat spricht sich gegen Sonderregelungen für Berufsgruppen oder den Verzicht auf zentrale Grundsätze des Sozialversicherungsrechts aus.
+  quote: Er hat verschiedene Massnahmen zur Verbesserung der sozialen Sicherheit für Kulturschaffende vorgeschlagen, sich jedoch gegen Sonderregelungen für Berufsgruppen oder den Verzicht auf zentrale Grundsätze des Sozialversicherungsrechts ausgesprochen.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: verbessert
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.6, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b426e7216218
+    kindHashes:
+      teaser: 7aa9f082adac
+      summary: 33aaa78b6ab0
+      summaryEasy: 36e8829d1590
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4698
+      outputTokens: 958
+      seconds: 8.5
+      calls: 3
+      chf: 0.005693
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«salariés-e-s»: Der deutsche Satz sagt ''unregelmässig Beschäftigte'', nicht spezifisch ''Lohnempfänger'''
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«souvent peu»: Der deutsche Satz sagt ''oft kurz arbeiten'' (oft kurze Arbeitseinsätze), nicht ''oft wenig'' (niedriges Arbeitspensum)'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«favorire»: Der deutsche Satz sagt «zugutekommen» (nutzen, helfen), nicht «fördern» (befördern, voranbringen). «Favorire» impliziert eine aktive Förderung, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve aiutare»: Der deutsche Satz sagt «soll helfen» (Zweck, Zielsetzung), nicht «deve aiutare» (muss helfen). «Deve» drückt Notwendigkeit/Zwang aus, nicht die intendierte Zweckbestimmung von «soll».'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9020606d552a9dce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233927
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8834
+    outputTokens: 1418
+    seconds: 18.8
+    calls: 4
+    chf: 0.002334
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

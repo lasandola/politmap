@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 23.4131, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234131
+number: '23.4131'
+title:
+  de: Moratorium für neue Leistungen nach dem Krankenversicherungsgesetz
+  fr: Un moratoire sur les nouvelles prestations dans la loi sur l'assurance-maladie
+  it: Legge federale sull'assicurazione malattie. Una moratoria per le nuove prestazioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert ein zeitweiliges Verbot neuer Leistungen und Leistungserbringer im Krankenversicherungsgesetz.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass die Aufnahme neuer Leistungen und Leistungserbringer für einen bestimmten Zeitraum ausgesetzt wird.
+      facts: [f1]
+    - text: Eine Aufhebung dieses Moratoriums soll nur mit einer absoluten Mehrheit des Parlaments möglich sein.
+      facts: [f2]
+    - text: Laut Begründung sollen so die Kosten eingedämmt und der Prämienanstieg gedämpft werden, wobei innovative Leistungen ausgenommen bleiben sollen.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert, die Aufnahme neuer Leistungen in der Krankenversicherung auszusetzen.
+      facts: [f1]
+    - text: Dieses Verbot soll für eine bestimmte Zeit gelten.
+      facts: [f1]
+    - text: Nur eine absolute Mehrheit der Parlamentsmitglieder darf dies aufheben.
+      facts: [f2]
+    - text: Laut Begründung sollen innovative Leistungen erlaubt bleiben.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande un moratoire sur les nouvelles prestations et fournisseurs de prestations dans la LAMal.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'admission de nouvelles prestations et fournisseurs de prestations soit suspendue pendant une période déterminée.
+      facts: [f1]
+    - text: Une levée de ce moratoire ne doit être possible qu'avec une majorité absolue du Parlement.
+      facts: [f2]
+    - text: Selon le développement, cela doit permettre de maîtriser les coûts et de freiner la hausse des primes, tout en excluant les prestations innovantes.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de suspendre l'admission de nouvelles prestations dans l'assurance-maladie.
+      facts: [f1]
+    - text: Cette interdiction doit durer un certain temps.
+      facts: [f1]
+    - text: Seule une majorité absolue des membres du Parlement peut lever cette suspension.
+      facts: [f2]
+    - text: Selon le développement, les prestations innovantes doivent rester autorisées.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede un divieto temporaneo di nuove prestazioni e nuovi fornitori di prestazioni nella LAMal.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'introduzione di nuove prestazioni e nuovi fornitori di prestazioni sia sospesa per un determinato periodo.
+      facts: [f1]
+    - text: Una revoca di questa moratoria dovrebbe essere possibile soltanto con una maggioranza assoluta del Parlamento.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe contribuire a controllare i costi e a frenare l'aumento dei premi, mentre le prestazioni innovative dovrebbero restare escluse.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede di sospendere l'introduzione di nuove prestazioni nell'assicurazione malattie.
+      facts: [f1]
+    - text: Questo divieto deve valere per un certo tempo.
+      facts: [f1]
+    - text: Solo la maggioranza assoluta dei membri del Parlamento può revocare tale sospensione.
+      facts: [f2]
+    - text: Secondo la motivazione, le prestazioni innovative devono restare permesse.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes, um die Aufnahme neuer Leistungen und Leistungserbringer für einen bestimmten Zeitraum auszusetzen.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Krankenversicherung (KVG) dahingehend anzupassen, dass die Aufnahme neuer Leistungen und Leistungserbringer während eines bestimmten Zeitraums ausgesetzt wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Aufhebung eines solchen Moratoriums soll nur mit einer absoluten Mehrheit des Parlaments möglich sein.
+  quote: Eine Aufhebung des Moratoriums soll wie bei der Schuldenbremse nur mit einer absoluten Mehrheit der Parlamentsmitglieder möglich sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein mehrjähriges Moratorium die Kosten eindämmen und den Prämienanstieg dämpfen soll.
+  quote: Ein mehrjähriges Moratorium soll helfen, die Kosten einzudämmen und damit den Prämienanstieg zu dämpfen, sodass die Bevölkerung eine Verschnaufpause erhält.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Leistungen, die sich aufgrund ihres innovativen Charakters rechtfertigen, sollen nicht vom Katalog ausgeschlossen sein.
+  quote: Neue Leistungen, deren Aufnahme sich zum Beispiel aufgrund ihres innovativen Charakters rechtfertigt, sollen jedoch nicht vom Leistungskatalog ausgeschlossen sein.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein generelles Moratorium für neue Leistungen keine geeignete Massnahme.
+  quote: Ein generelles Moratorium für die Aufnahme neuer Leistungen wird nicht als geeignete Massnahme erachtet.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ecac260cb5b3
+    kindHashes:
+      teaser: c4b611c9d577
+      summary: 65f774545e9e
+      summaryEasy: 0db389028539
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10797
+      outputTokens: 2370
+      seconds: 14.1
+      calls: 7
+      chf: 0.013588
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«tout en excluant les prestations innovantes»: Der deutsche Satz sagt, innovative Leistungen sollen ausgenommen bleiben (d.h. nicht vom Moratorium betroffen sein), die Übersetzung sagt, sie sollen ausgeschlossen werden (d.h. vom Moratorium betroffen sein)'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«frenare l''aumento dei premi»: Der deutsche Satz sagt ''der Prämienanstieg gedämpft'', nicht ''frenare'' (aufhalten/bremsen). ''Dämpfen'' bedeutet abschwächen, nicht stoppen.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dei membri del Parlamento»: Der deutsche Satz sagt ''Nur eine absolute Mehrheit der Parlamentsmitglieder'', die Übersetzung impliziert, dass die absolute Mehrheit der Mitglieder erforderlich ist, was strenger ist als ''eine absolute Mehrheit'' (die sich auf die anwesenden Mitglieder bezieht).'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte weiterhin die Kompetenz behalten, den Leistungskatalog im Rahmen des KVG unter Berücksichtigung von Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit anzupassen.
+  quote: Um eine hochstehende medizinische Versorgung gemäss dem neusten Stand der Medizin gewährleisten zu können, sollen der Bundesrat und das zuständige Departement entsprechend weiterhin die Kompetenz behalten, im vom Bundesgesetz über die Krankenversicherung (KVG; SR 832.10) vorgegebenen Rahmen den Leistungskatalog unter Berücksichtigung der Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit anzupassen.
+  reason: Zitat hat 417 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:26+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2b6fcc0eff0c0599
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234131
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16690
+    outputTokens: 1812
+    seconds: 36.7
+    calls: 8
+    chf: 0.004063
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Verbot für neue Leistungen»: Das Zitat spricht von «Aussetzung der Aufnahme» während eines Zeitraums, nicht von einem «Verbot».'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Nur eine absolute Mehrheit des Parlaments»: Das Zitat sagt «absolute Mehrheit der Parlamentsmitglieder», nicht «des Parlaments».'
+    previous:
+      de.summaryEasy.1: Eine Motion fordert ein Verbot für neue Leistungen in der Krankenversicherung.
+      de.summaryEasy.3: Nur eine absolute Mehrheit des Parlaments darf das Verbot aufheben.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.1, fr.summaryEasy.3, it.summaryEasy.1, it.summaryEasy.3]

@@ -1,0 +1,457 @@
+# KI-Texte zu Geschäft 24.038, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240038
+number: '24.038'
+title:
+  de: Asylgesetz (Sicherheit und Betrieb in den Zentren des Bundes). Änderung
+  fr: Loi sur l'asile (Sécurité et fonctionnement des centres de la Confédération). Modification
+  it: Legge sull’asilo (Sicurezza ed esercizio nei centri della Confederazione). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Sicherheit für Asylsuchende und das Personal in den Bundesasylzentren steigern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Sicherheit von Mitarbeitenden und Asylsuchenden in den Bundesasylzentren verbessern.
+      facts: [f1]
+    - text: Das Asylgesetz soll neu die zentralen Aufgaben des Staatssekretariats für Migration in den Zentren und an Flughäfen definieren.
+      facts: [f3]
+    - text: Die Vorlage regelt die Bedingungen für polizeilichen Zwang durch das Staatssekretariat für Migration sowie die Delegation von Sicherheitskompetenzen.
+      facts: [f4, f5]
+    - text: Zudem soll die vorübergehende Festhaltung einer Person für maximal zwei Stunden zur Abwehr einer ernsten und unmittelbaren Gefahr geregelt werden.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will die Sicherheit in den Bundesasylzentren verbessern.
+      facts: [f1]
+    - text: Das Gesetz soll die Aufgaben des Staatssekretariats für Migration neu festlegen.
+      facts: [f3]
+    - text: Es regelt, wann das Staatssekretariat für Migration polizeilichen Zwang anwenden darf.
+      facts: [f4]
+    - text: Es regelt die Übergabe von Sicherheitsaufgaben an die Polizei oder Dienstleister.
+      facts: [f5]
+    - text: Eine Person darf zur Abwehr einer ernsten und unmittelbaren Gefahr maximal zwei Stunden festgehalten werden.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut renforcer la sécurité des requérants d'asile et du personnel dans les centres fédéraux.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut améliorer la sécurité du personnel et des requérants dans les centres fédéraux pour requérants d’asile.
+      facts: [f1]
+    - text: La loi sur l'asile devrait désormais définir les missions principales du Secrétariat d'État aux migrations dans les centres et aux aéroports.
+      facts: [f3]
+    - text: Le projet règle les conditions du recours à la contrainte policière par le Secrétariat d'État aux migrations ainsi que la délégation de compétences en matière de sécurité.
+      facts: [f4, f5]
+    - text: De plus, la rétention provisoire d'une personne pour une durée maximale de deux heures afin de prévenir un danger sérieux et imminent doit être réglementée.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer la sécurité dans les centres fédéraux pour requérants d’asile.
+      facts: [f1]
+    - text: La loi doit fixer les tâches du Secrétariat d'État aux migrations.
+      facts: [f3]
+    - text: Elle règle quand le Secrétariat d'État aux migrations peut utiliser la contrainte policière.
+      facts: [f4]
+    - text: Elle règle la délégation des tâches de sécurité à la police ou à des prestataires.
+      facts: [f5]
+    - text: Une personne peut être retenue maximum deux heures pour prévenir un danger sérieux et imminent.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole aumentare la sicurezza per i richiedenti l'asilo e il personale nei centri federali d'asilo.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole migliorare la sicurezza del personale e dei richiedenti l'asilo nei centri federali d'asilo.
+      facts: [f1]
+    - text: La legge sull'asilo dovrebbe definire ex novo i compiti principali della Segreteria di Stato della migrazione nei centri e negli aeroporti.
+      facts: [f3]
+    - text: La proposta disciplina le condizioni per l'applicazione della coercizione di polizia da parte della Segreteria di Stato della migrazione e la delega delle competenze in materia di sicurezza.
+      facts: [f4, f5]
+    - text: Inoltre, deve essere regolamentato il fermo di una persona per una durata massima di due ore per scongiurare un pericolo grave e immediato.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare la sicurezza nei centri federali d'asilo.
+      facts: [f1]
+    - text: La legge deve stabilire ex novo i compiti della Segreteria di Stato della migrazione.
+      facts: [f3]
+    - text: Regola quando la Segreteria di Stato della migrazione può applicare la coercizione di polizia.
+      facts: [f4]
+    - text: Regola il passaggio dei compiti di sicurezza alla polizia o a fornitori di prestazioni.
+      facts: [f5]
+    - text: Una persona può essere fermata per massimo due ore per evitare un pericolo grave e immediato.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Sicherheit für Asylsuchende und das Personal in den Bundesasylzentren zu steigern.
+  quote: Der Bundesrat will die Sicherheit von Mitarbeitenden und Asylsuchenden in den Bundesasylzentren verbessern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die geplanten Änderungen basieren auf Empfehlungen eines Berichts zur Sicherheit in den Bundesasylzentren.
+  quote: Gestützt auf Empfehlungen von Alt Bundesrichter Niklaus Oberholzer hat er an seiner Sitzung vom 24. April 2024 eine Botschaft zur Änderung des Asylgesetzes verabschiedet.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Asylgesetz soll künftig die zentralen Aufgaben des Staatssekretariats für Migration in den Bundesasylzentren und an Flughäfen definieren.
+  quote: Zur Schaffung einer klaren gesetzlichen Grundlage sollen neu die wichtigsten Aufgaben des SEM in den BAZ sowie an den Flughäfen im Asylgesetz geregelt werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht eine gesetzliche Regelung vor, unter welchen Bedingungen polizeilicher Zwang oder polizeiliche Massnahmen durch das SEM zulässig sind.
+  quote: Auch soll explizit geregelt werden, in welchen Bereichen das SEM zur Gewährleistung der Sicherheit und Ordnung polizeilichen Zwang anwenden oder polizeiliche Massnahmen ergreifen kann
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Es soll geregelt werden, wie Sicherheitskompetenzen an kantonale Polizeibehörden oder Sicherheitsdienstleister delegiert werden können.
+  quote: und wie die Kompetenzen im Sicherheitsbereich auf Sicherheitsdienstleister oder an die zuständigen kantonalen Polizeibehörden übertragen werden können.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Das Asylgesetz soll die vorübergehende Festhaltung einer Person für maximal zwei Stunden zur Abwehr einer unmittelbaren Gefahr regeln.
+  quote: Schliesslich soll die Möglichkeit der vorübergehenden Festhaltung einer Person während maximal zwei Stunden zur Abwehr einer ernsten und unmittelbaren Gefahr im AsylG geregelt werden.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: bfdf6ab7c7c9
+    kindHashes:
+      teaser: a63fb7eb4fb5
+      summary: c0a035e3b651
+      summaryEasy: dfe3a37542eb
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«zentralen Aufgaben»: Die Zitate sprechen von ''wichtigsten Aufgaben'', nicht von ''zentralen Aufgaben''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«neu festlegen»: Die Zitate sprechen von ''geregelt werden'', nicht von ''neu festlegen''. Die Aufgaben werden neu geregelt, nicht neu festgelegt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«darf»: Das Zitat sagt, dass die Möglichkeit ''geregelt werden'' soll, nicht dass eine Person ''darf'' festgehalten werden. Es geht um die Schaffung einer Rechtsgrundlage, nicht um eine bestehende Erlaubnis.'
+    usage:
+      inputTokens: 14883
+      outputTokens: 7945
+      seconds: 84.8
+      calls: 8
+      chf: 0.032765
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«missions principales»: Der deutsche Satz sagt ''zentrale Aufgaben'', nicht ''Hauptaufgaben'' oder ''missions principales''; zudem fehlt im Deutschen ''neu'' die explizite Einschränkung auf Hauptaufgaben'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«La loi doit fixer les tâches»: Der deutsche Satz sagt «neu festlegen», die Übersetzung lässt «neu» weg und behauptet damit nicht, dass es eine Neuregelung ist'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«la police ou à des prestataires»: Der deutsche Satz sagt ''an die Polizei oder Dienstleister'', aber die Übersetzung fügt explizit ''la police'' hinzu, was im deutschen Satz nicht steht – der deutsche Satz sagt nur ''Polizei oder Dienstleister'', was dasselbe ist; jedoch fehlt im Deutschen die explizite Nennung von ''police'' als eigene Kategorie, der deutsche Satz verwendet ''Polizei'' als möglichen Empfänger'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«La legge»: Der deutsche Satz sagt «Das Gesetz», nicht spezifisch «Das Asylgesetz» wie in den anderen Sätzen; hier fehlt die Spezifizierung, aber «La legge» ist allgemeiner als das implizierte Asylgesetz'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«fornitori di prestazioni»: Der deutsche Satz sagt «Dienstleister», was «fornitori di servizi» wäre; «fornitori di prestazioni» ist eine unübliche Formulierung, aber die Bedeutung ist ähnlich. Kein Befund wegen Bedeutungsgleichheit.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:11+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:053014bb32792ed2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240038
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16908
+    outputTokens: 2308
+    seconds: 40.4
+    calls: 8
+    chf: 0.004305
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«zur Abwehr einer unmittelbaren Gefahr»: Das Zitat spricht von einer ''ernsten und unmittelbaren Gefahr'', der Satz lässt ''ernsten'' weg.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«zur Abwehr einer Gefahr»: Das Zitat spricht von einer ''ernsten und unmittelbaren Gefahr'', der Satz lässt ''ernsten und unmittelbaren'' weg.'
+    previous:
+      de.summary.4: Zudem soll die vorübergehende Festhaltung einer Person für maximal zwei Stunden zur Abwehr einer unmittelbaren Gefahr geregelt werden.
+      de.summaryEasy.5: Eine Person darf zur Abwehr einer Gefahr maximal zwei Stunden festgehalten werden.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.5, it.summary.4, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Der Bundesrat will die Sicherheit von Mitarbeitenden und Asylsuchenden in den Bundesasylzentren verbessern.
+      - Das Asylgesetz soll neu die zentralen Aufgaben des Staatssekretariats für Migration in den Zentren und an Flughäfen definieren.
+      - Die Vorlage regelt die Bedingungen für polizeilichen Zwang durch das Staatssekretariat für Migration sowie die Delegation von Sicherheitskompetenzen.
+      - Zudem soll die vorübergehende Festhaltung einer Person für maximal zwei Stunden zur Abwehr einer ernsten und unmittelbaren Gefahr geregelt werden.
+      summaryEasy:
+      - Der Bundesrat will die Sicherheit in den Bundesasylzentren verbessern.
+      - Das Gesetz soll die Aufgaben des Staatssekretariats für Migration neu festlegen.
+      - Es regelt, wann das Staatssekretariat für Migration polizeilichen Zwang anwenden darf.
+      - Es regelt die Übergabe von Sicherheitsaufgaben an die Polizei oder Dienstleister.
+      - Eine Person darf zur Abwehr einer ernsten und unmittelbaren Gefahr maximal zwei Stunden festgehalten werden.
+    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 2126
+        outputTokens: 375
+        seconds: 5.4
+        calls: 1
+        chf: 0.000575
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

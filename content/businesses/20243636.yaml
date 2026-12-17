@@ -1,0 +1,289 @@
+# KI-Texte zu Geschäft 24.3636, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243636
+number: '24.3636'
+title:
+  de: Mindestfranchise den realen Gegebenheiten anpassen
+  fr: Adapter la franchise minimale aux conditions réelles
+  it: Adeguare la franchigia ordinaria alla situazione reale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die ordentliche Franchise die aktuelle Kostensituation in der obligatorischen Krankenpflegeversicherung besser abbildet.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die rechtlichen Rahmenbedingungen der Kostenbeteiligung ändert, damit die ordentliche Franchise die aktuelle Kostensituation in der obligatorischen Krankenpflegeversicherung besser abbildet.
+      facts: [f1]
+    - text: Laut Begründung sind die Bruttokosten der obligatorischen Krankenpflegeversicherung seit 1996 um mehr als das Dreifache gestiegen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung bei der Kostenbeteiligung.
+      facts: [f1]
+    - text: Die ordentliche Franchise soll die Kosten in der Krankenpflegeversicherung besser abbilden.
+      facts: [f1]
+    - text: Laut Begründung stiegen die Bruttokosten der OKP seit 1996 um mehr als das Dreifache.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que la franchise ordinaire reflète mieux les coûts actuels de l'assurance obligatoire des soins.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral modifie le cadre légal régissant la participation aux coûts afin que la franchise ordinaire reflète mieux le niveau actuel des coûts dans l’assurance obligatoire des soins.
+      facts: [f1]
+    - text: Selon le développement, les coûts bruts à la charge de l’assurance obligatoire des soins ont plus que triplé depuis 1996.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande un changement pour la participation aux coûts.
+      facts: [f1]
+    - text: La franchise ordinaire doit mieux refléter les coûts de l'assurance-maladie.
+      facts: [f1]
+    - text: Selon le développement, les coûts bruts de l'assurance obligatoire des soins ont plus que triplé depuis 1996.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che la franchigia ordinaria rispecchi meglio l'attuale situazione dei costi nell'AOMS.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale modifichi il quadro giuridico relativo alla partecipazione ai costi in modo che la franchigia ordinaria sia più rappresentativa della situazione attuale dei costi nell'assicurazione obbligatoria delle cure medico-sanitarie (AOMS).
+      facts: [f1]
+    - text: Secondo la motivazione, i costi lordi dell'assicurazione obbligatoria delle cure medico-sanitarie sono più che triplicati dal 1996.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede un cambiamento nella partecipazione ai costi.
+      facts: [f1]
+    - text: La franchigia ordinaria deve rispecchiare meglio i costi dell'assicurazione malattie.
+      facts: [f1]
+    - text: Secondo la motivazione, i costi lordi dell'AOMS sono più che triplicati dal 1996.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die rechtlichen Rahmenbedingungen der Kostenbeteiligung ändern, damit die ordentliche Franchise die aktuelle Kostensituation in der obligatorischen Krankenpflegeversicherung besser abbildet.
+  quote: Der Bundesrat wird beauftragt, bei der Kostenbeteiligung die rechtlichen Rahmenbedingungen so zu ändern, dass die ordentliche Franchise besser die aktuelle Kostensituation in der obligatorischen Krankenpflegeversicherung (OKP) abbildet.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Bruttokosten der obligatorischen Krankenpflegeversicherung seit 1996 um mehr als das Dreifache gestiegen sind.
+  quote: Seit dem Inkrafttreten des KVG 1996 sind die Bruttokosten zulasten der OKP um mehr als das Dreifache gestiegen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Für die Einführung eines regelmässigen Anpassungsmechanismus ist eine Änderung im Krankenversicherungsgesetz notwendig.
+  quote: Für eine regelmässige Anpassung im Sinne eines Mechanismus ist hingegen eine Änderung im KVG notwendig.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 147 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.5, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 42d087fb5dca
+    kindHashes:
+      teaser: 67c7941832be
+      summary: 7248c6a20910
+      summaryEasy: d94250997a0b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9849
+      outputTokens: 1488
+      seconds: 45.6
+      calls: 6
+      chf: 0.010373
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist eine Erhöhung und periodische Anpassung der Mindestfranchise angezeigt, wobei die Franchisen für Kinder nicht betroffen sein sollen.
+  quote: Eine Erhöhung der Mindestfranchise ist daher angezeigt und dabei periodisch anzupassen. Die Erhöhung der Franchise und der Anpassungsmechanismus sollen moderat ausfallen, damit über mehrere Jahre die gleichen Franchisen gewählt werden können. Die Stabilität des Prämiensystems ist damit gewährleistet. Die Prämien würden mit einer Franchisen-Erhöhung etwas sinken und eine zukünftige Prämienerhöhung dämpfen. Die Franchisen der Kinder unterliegen dem vorgeschlagenen Anpassungsmechanismus nicht.
+  reason: Zitat hat 495 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b904f4dee0baca8d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243636
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13433
+    outputTokens: 1507
+    seconds: 27.3
+    calls: 7
+    chf: 0.003289
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«die Kosten»: Die Zitate sprechen von «Bruttokosten zulasten der OKP», nicht allgemein von «den Kosten».'
+    previous:
+      de.summaryEasy.3: Laut Begründung stiegen die Kosten seit 1996 um mehr als das Dreifache.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

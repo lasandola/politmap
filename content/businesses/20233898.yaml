@@ -1,0 +1,319 @@
+# KI-Texte zu Geschäft 23.3898, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233898
+number: '23.3898'
+title:
+  de: Bessere Strukturierung der Rentenfinanzierung dank zuverlässigen Daten zu den Arbeitsmodellen, insbesondere Teilzeit
+  fr: Des données fiables sur les modes de travail, en particulier à temps partiel, pour mieux structurer le financement de nos retraites
+  it: Dati affidabili sui modelli di lavoro, in particolare sul lavoro a tempo parziale, per strutturare meglio il finanziamento delle pensioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Analyse der Auswirkungen von Teilzeitarbeit auf die AHV und neue Finanzierungsmodelle.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Daten vom BFS und SECO einholt, um die Auswirkungen der Teilzeitarbeit auf die AHV zu analysieren und neue Finanzierungsmodelle vorzuschlagen.
+      facts: [f1]
+    - text: Laut Begründung sollen die Daten Kriterien wie Alterskategorie, Geschlecht, Ausbildung und Lohnniveau berücksichtigen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert Daten über Teilzeitarbeit.
+      facts: [f1]
+    - text: Der Bundesrat soll prüfen, wie Teilzeitarbeit die AHV beeinflusst.
+      facts: [f1]
+    - text: Danach soll er neue Modelle für die Renten-Finanzierung vorschlagen.
+      facts: [f1]
+    - text: Laut Begründung sollen die Daten auch das Geschlecht und den Lohn berücksichtigen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande une analyse des effets du travail à temps partiel sur l'AVS et de nouveaux modèles de financement.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral récolte des données auprès de l'OFS et du SECO afin d'analyser les conséquences du travail à temps partiel sur l'AVS et de proposer de nouveaux modèles de financement.
+      facts: [f1]
+    - text: Selon le développement, les données doivent tenir compte de critères tels que la catégorie d'âge, le genre, la formation et le niveau de salaire.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande des données sur le travail à temps partiel.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner l'influence du temps partiel sur l'AVS.
+      facts: [f1]
+    - text: Ensuite, il doit proposer de nouveaux modèles pour le financement des retraites.
+      facts: [f1]
+    - text: Selon le développement, les données doivent aussi inclure le genre et le salaire.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede un'analisi degli effetti del lavoro a tempo parziale sull'AVS e nuovi modelli di finanziamento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale raccolga dati presso l'UST e la SECO per analizzare le conseguenze del lavoro a tempo parziale sull'AVS e proporre nuovi modelli di finanziamento delle pensioni.
+      facts: [f1]
+    - text: Secondo la motivazione, i dati dovrebbero tenere conto di criteri quali la fascia di età, il sesso, la formazione e il livello salariale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede dati sul lavoro a tempo parziale.
+      facts: [f1]
+    - text: Il Consiglio federale deve verificare l'influenza del lavoro a tempo parziale sull'AVS.
+      facts: [f1]
+    - text: Poi deve proporre nuovi modelli per il finanziamento delle pensioni.
+      facts: [f1]
+    - text: Secondo la motivazione, i dati devono considerare anche il sesso e il salario.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Daten vom BFS und SECO einholen, um die Auswirkungen der Teilzeitarbeit auf die AHV zu analysieren und neue Finanzierungsmodelle für Renten vorzuschlagen.
+  quote: Der Bundesrat wird beauftragt, beim BFS und beim SECO Daten einzuholen, um die Auswirkungen der Teilzeitarbeit auf die AHV zu analysieren und in der Folge neue Modelle zur Finanzierung unserer Renten vorzuschlagen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine gemeinsame Beschäftigungsstatistik von BFS und SECO zur Teilzeitarbeit notwendig ist, um die Finanzierungsmodelle der AHV besser zu strukturieren.
+  quote: Es scheint daher offensichtlich, dass es eine gemeinsame Beschäftigungsstatistik von BFS und SECO zur Teilzeitarbeit braucht, wenn die Finanzierungsmodelle der AHV besser strukturiert werden sollen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die geforderten Daten sollen multifaktorielle Kriterien wie Alterskategorie, Geschlecht, Ausbildung und Lohnniveau berücksichtigen.
+  quote: Diese sollen multifaktorielle Kriterien berücksichtigen, darunter Alterskategorie, Geschlecht, Ausbildung, Lohnniveau, Aufgabenteilung bei Paaren, Arbeitskräfte, Gesamtbeschäftigungsvolumen und so weiter.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Richtung der Auswirkungen der Teilzeiterwerbstätigkeit auf die AHV allgemein unklar.
+  quote: Allgemein ist die Richtung der Auswirkung der Teilzeiterwerbstätigkeit auf die AHV unklar.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass bereits Daten aus der Schweizerischen Arbeitskräfteerhebung und der Lohnstrukturerhebung vorliegen, die mit administrativen Daten verknüpft werden können.
+  quote: Gemäss dem im Rahmen von der Nationalen Datenbewirtschaftung (NaDB) festgelegten Once-Only-Prinzip und um eine erneute Befragung zu vermeiden, können die SAKE-Daten und die LSE- Daten mit administrativen Daten, wie AHV-IV-beitragspflichtige Einkommen und AHV-IV-Renten verknüpft werden und Schätzungen zur Auswirkung der Teilzeitarbeit auf die AHV gemacht werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ab3b786c287b
+    kindHashes:
+      teaser: 3f34ec0aceac
+      summary: 3f020cd3b1e8
+      summaryEasy: 5d7ac98cc403
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5316
+      outputTokens: 855
+      seconds: 3.8
+      calls: 3
+      chf: 0.005755
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«anche»: Der deutsche Satz sagt nicht «auch», es ist keine explizite Hervorhebung der zusätzlichen Berücksichtigung vorhanden.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ab8bc0c4502300a4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233898
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11934
+    outputTokens: 1623
+    seconds: 19.8
+    calls: 5
+    chf: 0.003036
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

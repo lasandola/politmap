@@ -1,0 +1,231 @@
+# KI-Texte zu Geschäft 23.3563, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233563
+number: '23.3563'
+title:
+  de: Deepfakes regulieren
+  fr: Réglementer les "deep fakes"
+  it: Regolamentare i deepfake
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Deepfakes im öffentlichen Raum reguliert.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Gesetzesänderungen im Zivil-, Straf- und Verwaltungsrecht vorlegt, um Deepfakes im öffentlichen Raum zu regulieren.
+      facts: [f1]
+    - text: Die Begründung schlägt unter anderem eine Offenlegungspflicht im Verwaltungsrecht sowie neue Straftatbestände im Strafrecht vor.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will Regeln für Deepfakes im öffentlichen Raum.
+      facts: [f1]
+    - text: Der Bundesrat soll Gesetze im Zivil-, Straf- und Verwaltungsrecht ändern.
+      facts: [f1]
+    - text: Die Begründung schlägt eine Pflicht zur Offenlegung von Deepfakes vor.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral réglemente les deep fakes dans l'espace public.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral propose des révisions législatives en droit civil, pénal et administratif pour réglementer les deep fakes dans l'espace public.
+      facts: [f1]
+    - text: Selon le développement, elle propose notamment une obligation de signalement en droit administratif ainsi que de nouvelles infractions en droit pénal.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut des règles pour les deep fakes dans l'espace public.
+      facts: [f1]
+    - text: Le Conseil fédéral doit changer des lois civiles, pénales et administratives.
+      facts: [f1]
+    - text: Selon le développement, elle propose l'obligation de signaler les deep fakes.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale regolamenti i deepfake nello spazio pubblico.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale proponga revisioni legislative in ambito civile, penale e amministrativo per regolamentare i deepfake nello spazio pubblico.
+      facts: [f1]
+    - text: Secondo la motivazione, si propone tra l'altro un obbligo di segnalazione in ambito amministrativo e nuove fattispecie penali in ambito penale.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole regole per i deepfake nello spazio pubblico.
+      facts: [f1]
+    - text: Il Consiglio federale deve cambiare le leggi civili, penali e amministrative.
+      facts: [f1]
+    - text: Secondo la motivazione, i deepfake devono essere segnalati.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll der Bundesversammlung Gesetzesänderungen im Zivil-, Straf- und Verwaltungsrecht vorlegen, um Deepfakes im öffentlichen Raum zu regulieren.
+  quote: Der Bundesrat wird beauftragt, der Bundesversammlung Gesetzesänderungen in den Bereichen des Zivil-, Straf- und Verwaltungsrechts vorzulegen, um die Verwendung von Deepfakes im öffentlichen Raum zu regulieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, im Verwaltungsrecht Definitionen für Deepfakes sowie eine Offenlegungspflicht zur Wahrung der Meinungsfreiheit einzuführen.
+  quote: Im Bereich des Verwaltungsrechts gilt es, festzulegen, was als Deepfake gilt, und zu regeln, welche Verwendungen erlaubt sind und welche nicht. Ausserdem sind regulatorische Instrumente zur Wahrung der Meinungsfreiheit vorzusehen, z. B. eine Pflicht zur Offenlegung jeglicher Inhalte, die Deepfakes sind.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Im Strafrecht wird die Schaffung neuer Straftatbestände für persönlichkeits- oder rufschädigende Deepfakes als unerlässlich erachtet.
+  quote: Im Bereich des Strafrechts scheint es unerlässlich, einen oder mehrere neue Straftatbestände zu schaffen für die Erzeugung und Verbreitung von Deepfakes, die z. B. persönlichkeits- oder rufschädigend sind.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine spezifische Regulierung für Deepfakes derzeit für die Schweiz nicht sinnvoll.
+  quote: Es erscheint für die Schweiz derzeit nicht sinnvoll, für «Deepfakes» eine spezifische Regulierung zu erlassen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass das schweizerische Strafgesetzbuch technologieneutral ausgestaltet ist und somit keine gesetzlichen Lücken durch Deepfakes entstehen.
+  quote: In strafrechtlicher Hinsicht ist der Bundesrat der Ansicht, dass durch den Gebrauch von Deepfake-Anwendungen keine gesetzlichen Lücken entstehen. Das schweizerische Strafgesetzbuch ist grundsätzlich technologieneutral ausgestaltet und bleibt unabhängig von der technologischen Vorgehensweise der Täterschaft anwendbar.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass im Zivilrecht insbesondere die Regelungen über Persönlichkeitsverletzungen und die Haftung für unerlaubte Handlungen anwendbar sind.
+  quote: Unabhängig von der technologischen Vorgehensweise sind insbesondere die Regelung über Persönlichkeitsverletzungen (insb. Recht am eigenen Bild und an der eigenen Stimme, Recht auf Achtung der Intim- und Privatsphäre, Recht auf Ehre) und damit die entsprechenden Rechtsbehelfe (namentlich Beseitigung, Unterlassung) anwendbar.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 43f0195d7b97
+    kindHashes:
+      teaser: 66a90ca7a16a
+      summary: c9a0e6472ab3
+      summaryEasy: cbf6c092a428
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4654
+      outputTokens: 1161
+      seconds: 10.5
+      calls: 3
+      chf: 0.006275
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«nouvelles infractions en droit pénal»: Der deutsche Satz sagt nur ''neue Straftatbestände'', nicht dass es sich um ''neue Straftaten'' handelt; ''nouvelles infractions'' suggeriert zusätzlich, dass neue Straftaten geschaffen werden, was über ''Straftatbestände'' hinausgeht. Zudem fehlt ''unter anderem'' nicht, ''notamment'' ist korrekt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«obligation de signaler les deep fakes»: Der deutsche Satz sagt ''Pflicht zur Offenlegung'', die französische Übersetzung präzisiert zu ''Pflicht, die Deepfakes zu signaler/melden'', was spezifischer ist als die allgemeine Offenlegungspflicht; zudem fehlt ''unter anderem''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in ambito penale»: Der deutsche Satz sagt ''neue Straftatbestände im Strafrecht'', die Übersetzung fügt redundant ''in ambito penale'' hinzu, was zwar keine inhaltliche Änderung, aber eine stilistische Überbetonung ist – jedoch liegt hier tatsächlich keine Tatsachenänderung vor. Korrektur: ok'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«i deepfake devono essere segnalati»: Der deutsche Satz schlägt eine Pflicht zur Offenlegung vor (die Betreffenden müssen offenlegen, dass es sich um Deepfakes handelt), die Übersetzung sagt, die Deepfakes selbst ''müssen gemeldet/gemeldet werden'' (segnalati), was eine andere Pflicht meint – nicht Selbstoffenlegung, sondern Meldung durch Dritte oder Behörden'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:dfde4c2064300550
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233563
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10308
+    outputTokens: 1503
+    seconds: 20.3
+    calls: 4
+    chf: 0.002663
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,386 @@
+# KI-Texte zu Geschäft 23.314, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230314
+number: '23.314'
+title:
+  de: Attraktiverer öffentlicher Verkehr
+  fr: Transports publics plus attractifs
+  it: Trasporti pubblici più attrattivi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Jura verlangt eine deutliche Preissenkung bei SBB-Angeboten wie Streckenbilletten oder Abonnements.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Jura verlangt die Ausarbeitung eines Entwurfs für eine deutliche Preissenkung bei SBB-Angeboten wie Streckenbilletten oder Abonnements.
+      facts: [f1]
+    - text: Laut Begründung stellen zu hohe Preise ein Hindernis für die Steigerung der Zahl der ÖV-Nutzenden dar.
+      facts: [f2]
+    - text: Die Urheberschaft verweist auf Österreich, das ein Jahresgeneralabonnement für 1095 Euro anbietet.
+      facts: [f3]
+    - text: Laut Begründung sei Ziel eines solchen Klimatickets, möglichst viele Menschen zur Nutzung des öffentlichen Verkehrs zu bewegen und den Verzicht auf das Auto zu fördern.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Jura verlangt tiefere Preise bei der SBB.
+      facts: [f1]
+    - text: Das betrifft Streckenbillette und Abonnemente.
+      facts: [f1]
+    - text: Zu hohe Preise hindern Menschen laut Begründung an der Nutzung des ÖV.
+      facts: [f2]
+    - text: Laut Begründung bietet Österreich ein Jahresgeneralabonnement für 1095 Euro an.
+      facts: [f3]
+    - text: Laut Begründung sollen so mehr Menschen den öffentlichen Verkehr nutzen.
+      facts: [f4]
+    - text: Sie sollen laut Begründung nach und nach auf das Auto verzichten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Jura demande une réduction significative du prix des offres CFF, comme les billets de parcours ou abonnements.
+      facts: [f1]
+    summary:
+    - text: Le Jura demande l'élaboration d'un projet visant à réduire significativement le prix des offres CFF, comme les billets de parcours ou abonnements.
+      facts: [f1]
+    - text: Selon le développement, des prix trop élevés constituent un obstacle à l'augmentation du nombre d'utilisateurs des transports publics.
+      facts: [f2]
+    - text: Selon le développement, l'auteur fait référence à l'Autriche, qui propose un abonnement général annuel pour 1095 euros.
+      facts: [f3]
+    - text: Selon le développement, l'objectif d'un tel «Klimatticket» serait d'inciter le plus grand nombre de personnes à utiliser les transports publics et à favoriser l'abandon de la voiture.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Jura demande des prix plus bas aux CFF.
+      facts: [f1]
+    - text: Cela concerne les billets de parcours et les abonnements.
+      facts: [f1]
+    - text: Selon le développement, des prix trop élevés empêchent les gens d'utiliser les transports publics.
+      facts: [f2]
+    - text: Selon le développement, l'Autriche propose un abonnement général annuel pour 1095 euros.
+      facts: [f3]
+    - text: Selon le développement, cela doit inciter plus de personnes à utiliser les transports publics.
+      facts: [f4]
+    - text: Selon le développement, elles doivent progressivement renoncer à la voiture.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Canton Giura chiede una riduzione sensibile dei prezzi delle offerte FFS, come biglietti di percorso o abbonamenti.
+      facts: [f1]
+    summary:
+    - text: Il Canton Giura chiede l'elaborazione di un progetto volto a ridurre sensibilmente il prezzo delle offerte delle FFS, come i biglietti di percorso e/o gli abbonamenti.
+      facts: [f1]
+    - text: Secondo la motivazione, i prezzi troppo elevati rappresentano un ostacolo all'aumento del numero di utenti dei trasporti pubblici.
+      facts: [f2]
+    - text: Secondo la motivazione, l'autore fa riferimento all'Austria, che offre un abbonamento annuale generale per 1095 euro.
+      facts: [f3]
+    - text: Secondo la motivazione, l'obiettivo di un simile KlimaTicket sarebbe quello di spingere il maggior numero possibile di persone a utilizzare i trasporti pubblici e a promuovere il rinuncio all'auto.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Canton Giura chiede prezzi più bassi per le FFS.
+      facts: [f1]
+    - text: Ciò riguarda i biglietti di percorso e gli abbonamenti.
+      facts: [f1]
+    - text: Secondo la motivazione, i prezzi troppo alti scoraggiano l'uso dei trasporti pubblici.
+      facts: [f2]
+    - text: Secondo la motivazione, l'Austria offre un abbonamento annuale generale per 1095 euro.
+      facts: [f3]
+    - text: Secondo la motivazione, così più persone userebbero i trasporti pubblici.
+      facts: [f4]
+    - text: Secondo la motivazione, queste dovrebbero rinunciare gradualmente all'auto.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Parlament des Kantons Jura fordert die Ausarbeitung eines Entwurfs für eine deutliche Preissenkung bei SBB-Angeboten wie Streckenbilletten oder Abonnements.
+  quote: fordert das Parlament des Kantons Jura die Bundesversammlung auf, einen Entwurf für eine deutliche Preissenkung bei den Angeboten der SBB (Streckenbillette und/oder Abonnemente) auszuarbeiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass zu hohe Preise für Billette und Abonnemente ein Hindernis für die Steigerung der Zahl der ÖV-Nutzenden darstellen.
+  quote: 'Die Hürde für diese Lösung ist ebenfalls bekannt: zu hohe Preise für Billette und Abonnemente.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft verweist auf Österreich, das ein Jahresgeneralabonnement für 1095 Euro anbietet.
+  quote: 'Zum Vergleich: Österreich bietet ein Jahresgeneralabonnement für 1095 Euro (also 1170 Schweizerfranken) an.'
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel eines solchen Klimatickets ist es, möglichst viele Menschen zur Nutzung des öffentlichen Verkehrs zu bewegen und den Verzicht auf das Auto zu fördern.
+  quote: Ziel dieses «Klimatickets» ist es, möglichst viele Menschen zur Benutzung des öffentlichen Verkehrs zu bewegen, sodass diese nach und nach auf das Auto verzichten.
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: deutlich
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: deutlich
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 614 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ffdb841f75f9
+    kindHashes:
+      teaser: 1c8725d404ce
+      summary: d8ffd8db5242
+      summaryEasy: 4d9b8bba9348
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Die Urheberschaft»: Die Urheberschaft ist der Kanton Jura, nicht Österreich. Österreich wird in der Begründung als Vergleich genannt.'
+    usage:
+      inputTokens: 11519
+      outputTokens: 2905
+      seconds: 42.3
+      calls: 6
+      chf: 0.015626
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«l''auteur»: Der deutsche Satz sagt ''Die Urheberschaft'', nicht ''der Autor''. ''Urheberschaft'' bezieht sich auf den Kanton Jura als Urheber der Initiative, ''l''auteur'' suggeriert eine Einzelperson.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«l''autore»: Der deutsche Satz sagt ''Die Urheberschaft'', nicht ''der Autor''.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«scoraggiano»: Der deutsche Satz sagt ''hindern'', nicht ''entmutigen/schrecken ab''.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:05+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:9542c7715886fedf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230314
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 17402
+    outputTokens: 2251
+    seconds: 31.6
+    calls: 9
+    chf: 0.004381
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Jahresabonnement»: Das Zitat sagt «Jahresgeneralabonnement», nicht «Jahresabonnement».'
+    previous:
+      de.summaryEasy.4: Laut Begründung bietet Österreich ein Jahresabonnement für 1095 Euro an.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Der Kanton Jura verlangt die Ausarbeitung eines Entwurfs für eine deutliche Preissenkung bei SBB-Angeboten wie Streckenbilletten oder Abonnements.
+      - Laut Begründung stellen zu hohe Preise ein Hindernis für die Steigerung der Zahl der ÖV-Nutzenden dar.
+      - Die Urheberschaft verweist auf Österreich, das ein Jahresgeneralabonnement für 1095 Euro anbietet.
+      - Laut Begründung sei Ziel eines solchen Klimatickets, möglichst viele Menschen zur Nutzung des öffentlichen Verkehrs zu bewegen und den Verzicht auf das Auto zu fördern.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1763
+        outputTokens: 359
+        seconds: 5.3
+        calls: 1
+        chf: 0.000496
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

@@ -1,0 +1,364 @@
+# KI-Texte zu Geschäft 23.310, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230310
+number: '23.310'
+title:
+  de: Verkehrsregime Gotthard-Transitstrassenverkehr
+  fr: Système de régulation du transport routier en transit par le Saint-Gothard
+  it: Regime del traffico stradale in transito attraverso il Gottardo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Uri verlangt eine bessere Steuerung des Verkehrsaufkommens auf der Gotthardtransitachse.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Uri fordert eine Anpassung der Rechtsgrundlagen, um das Verkehrsaufkommen auf der Gotthardtransitachse besser zu steuern.
+      facts: [f1]
+    - text: Es sollen Massnahmen zur Verflüssigung des Verkehrs ohne Kapazitätserhöhung sowie die Machbarkeit eines digitalen Slot-Systems geprüft werden.
+      facts: [f2, f4]
+    - text: Zudem verlangt die Standesinitiative, dass die Autobahn die Hauptroute für den Transitverkehr bleibt und die Problematik in Verhandlungen mit der EU eingebracht wird.
+      facts: [f3, f5]
+    - text: Zur Entlastung der Strasse sollen international koordinierte Massnahmen und konkurrenzfähige Angebote im Schienenverkehr entwickelt werden.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Kanton Uri will den Verkehr am Gotthard besser steuern.
+      facts: [f1]
+    - text: Der Verkehr im Tunnel soll flüssiger werden.
+      facts: [f2]
+    - text: Die Strasse soll dabei nicht ausgebaut werden.
+      facts: [f2]
+    - text: Ein digitales Buchungssystem soll geprüft werden.
+      facts: [f4]
+    - text: Die Autobahn soll die Hauptroute für den Transitverkehr bleiben.
+      facts: [f3]
+    - text: Das Thema soll in Verhandlungen mit der EU besprochen werden.
+      facts: [f5]
+    - text: Auch bessere Angebote im Schienenverkehr sollen die Strasse entlasten.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le canton d'Uri demande une meilleure régulation du volume de circulation sur l'axe de transit du Gothard.
+      facts: [f1]
+    summary:
+    - text: Le canton d'Uri demande une adaptation des bases légales afin de mieux réguler le volume de circulation sur l'axe de transit du Gothard.
+      facts: [f1]
+    - text: Des mesures pour fluidifier la circulation sans augmenter la capacité ainsi que la faisabilité d'un système numérique de créneaux doivent être examinées.
+      facts: [f2, f4]
+    - text: De plus, l'initiative déposée par un canton demande que l'autoroute reste l'itinéraire principal du transport routier en transit et que la problématique soit abordée lors de négociations avec l'UE.
+      facts: [f3, f5]
+    - text: Pour désengorger la route, des mesures coordonnées au niveau international et des offres ferroviaires compétitives doivent être développées.
+      facts: [f6]
+    summaryEasy:
+    - text: Le canton d'Uri veut mieux réguler le trafic au Gothard.
+      facts: [f1]
+    - text: La circulation dans le tunnel doit devenir plus fluide.
+      facts: [f2]
+    - text: La route ne doit pas être agrandie.
+      facts: [f2]
+    - text: Un système de réservation numérique doit être examiné.
+      facts: [f4]
+    - text: L'autoroute doit rester la route principale pour le transit.
+      facts: [f3]
+    - text: Le sujet doit être discuté lors de négociations avec l'UE.
+      facts: [f5]
+    - text: De meilleures offres ferroviaires doivent aussi désengorger la route.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Cantone Uri chiede una migliore gestione del volume di traffico sull'asse di transito del Gottardo.
+      facts: [f1]
+    summary:
+    - text: Il Cantone Uri chiede un adeguamento delle basi legali per poter meglio gestire il volume di traffico sull'asse di transito del Gottardo.
+      facts: [f1]
+    - text: Devono essere esaminate misure per rendere più fluida la circolazione senza aumentare la capacità della strada, nonché la fattibilità di un sistema di prenotazione digitale («slot»).
+      facts: [f2, f4]
+    - text: Inoltre, l'iniziativa cantonale chiede che l'autostrada rimanga la via principale per il traffico di transito e che la problematica venga affrontata nei negoziati con l'UE.
+      facts: [f3, f5]
+    - text: Per alleggerire il carico sulle strade, devono essere sviluppate misure coordinate a livello internazionale e offerte ferroviarie competitive.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Cantone Uri vuole gestire meglio il traffico al Gottardo.
+      facts: [f1]
+    - text: La circolazione nel tunnel deve diventare più fluida.
+      facts: [f2]
+    - text: La strada non deve essere ampliata.
+      facts: [f2]
+    - text: Deve essere esaminato un sistema di prenotazione digitale.
+      facts: [f4]
+    - text: L'autostrada deve restare la via principale per il traffico di transito.
+      facts: [f3]
+    - text: Il tema deve essere discusso nei negoziati con l'UE.
+      facts: [f5]
+    - text: Anche offerte ferroviarie migliori devono alleggerire la strada.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Kanton Uri ersucht die Bundesversammlung, die Rechtsgrundlagen oder das Strassenverkehrsgesetz so anzupassen, dass das Verkehrsaufkommen auf der Gotthardtransitachse besser gesteuert werden kann.
+  quote: Die Bundesversammlung wird ersucht, die Rechtsgrundlagen zu schaffen bzw. das eidgenössische Strassenverkehrsgesetz (SVG; SR 741.01) so zu ändern, dass es möglich wird, das Verkehrsaufkommen auf der Gotthardtransitachse über Massnahmen besser zu steuern
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es sollen Verkehrsmanagement-Massnahmen zur Verflüssigung des Verkehrs durch den Gotthardstrassentunnel ohne Kapazitätserhöhung geprüft werden.
+  quote: Es sind Verkehrsmanagement-Massnahmen zu treffen, um den Verkehr durch den Gotthardstrassentunnel zu verflüssigen, ohne die Kapazität der Strasse zu erhöhen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert Massnahmen, damit die Autobahn die Hauptroute für den Strassentransitverkehr bleibt und die Kantonsstrasse primär der innerkantonalen Erschliessung dient.
+  quote: Es sind Massnahmen zu treffen, damit die Autobahn die Hauptroute für den Strassentransitverkehr ist. Die Kantonsstrasse soll hauptsächlich der innerkantonalen Erschliessung dienen.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Machbarkeit eines digitalen Buchungssystems, eines sogenannten Slot-Systems, soll technisch und rechtlich abgeklärt werden.
+  quote: Insbesondere soll die Machbarkeit eines "Slot-Systems" für den Gotthardstrassenverkehr abgeklärt werden. Dies sowohl in technischer Hinsicht als auch in Bezug auf die Rechtmässigkeit eines solchen digitalen Buchungssystems.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Die Problematik des Strassentransitverkehrs über die Alpen soll in Verhandlungen zum Landverkehrsabkommen mit der EU oder in einem Paket Bilaterale III eingebracht werden.
+  quote: Die Problematik des Strassentransitverkehrs über die Alpen ist bei weiteren Verhandlungen zum Landverkehrsabkommen mit der Europäischen Union einzubringen. Diese Aufforderung gilt auch für ein allfälliges Verhandlungspaket "Bilaterale III".
+- id: f6
+  field: submittedText
+  lang: de
+  statement: Zur Entlastung der Strasse sollen international koordinierte Massnahmen und konkurrenzfähige Angebote im Schienenverkehr entwickelt werden.
+  quote: Es sind daher weiterhin, international koordinierte Massnahmen erforderlich, damit die Ziele der Verlagerungspolitik erreicht werden können. Dazu gehört auch die Entwicklung konkurrenzfähiger Angebote mit entsprechenden Kapazitäten im Schienenverkehr, welche mithelfen die Strasse zu entlasten.
+- id: f7
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führt das hohe Verkehrsaufkommen zu Staus, die die einheimische Bevölkerung sowie die Erreichbarkeit der Dörfer und den Tourismus im Urner Oberland belasten.
+  quote: Der Verkehrsstau auf der Autobahn und der damit einhergehende Ausweichverkehr, welcher die Kantonsstrasse in Beschlag nimmt, belastet die einheimische Bevölkerung und wirkt sich negativ auf die innerkantonale Erreichbarkeit der Dörfer aus. Ebenso wird der Tourismus, im speziellen im Urner Oberland, negativ in der Entwicklung behindert.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 629 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 636 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 7
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e83c5cd22e9b
+    kindHashes:
+      teaser: 0be451b5383c
+      summary: d79f318ce422
+      summaryEasy: 3342e22f8d85
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 6463
+      outputTokens: 1115
+      seconds: 8.8
+      calls: 3
+      chf: 0.007223
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«dans le tunnel»: Der deutsche Satz sagt allgemein ''Der Verkehr'', nicht spezifisch ''im Tunnel'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:15+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:11d41fc826084c6d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230310
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661022'
+    business: 20230310
+    de:
+      name: Uri
+      abbreviation: UR
+    fr:
+      name: Uri
+      abbreviation: UR
+    it:
+      name: Uri
+      abbreviation: UR
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121017'
+    business: 20254857
+    de:
+      name: Bundesamt für Raumentwicklung
+      abbreviation: ARE
+    fr:
+      name: Office fédéral du développement territorial
+      abbreviation: ARE
+    it:
+      name: Ufficio federale dello sviluppo territoriale
+      abbreviation: ARE
+  - field: drafts.competentOffices.office
+    key: '1121023'
+    business: 20204339
+    de:
+      name: Bundesamt für Strassen
+      abbreviation: ASTRA
+    fr:
+      name: Office fédéral des routes
+      abbreviation: OFROU
+    it:
+      name: Ufficio federale delle strade
+      abbreviation: USTRA
+  - field: drafts.competentOffices.office
+    key: '1121090'
+    business: 20230310
+    de:
+      name: Politische Direktion
+      abbreviation: PD
+    fr:
+      name: Direction politique
+      abbreviation: PD
+    it:
+      name: Direzione politica
+      abbreviation: PD
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10660
+    outputTokens: 2241
+    seconds: 24.5
+    calls: 4
+    chf: 0.003028
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

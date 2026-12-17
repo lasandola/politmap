@@ -1,0 +1,261 @@
+# KI-Texte zu Geschäft 24.3477, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243477
+number: '24.3477'
+title:
+  de: Die Kontrolle über Beyond Gravity zu behalten, ist von strategischem Interesse
+  fr: Conserver le contrôle de Beyond Gravity est d'intérêt stratégique
+  it: Mantenere il controllo su Beyond Gravity è d'interesse strategico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert den Bundesrat auf, den Verkauf von Beyond Gravity zu überdenken.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die gesetzlichen Grundlagen und Massnahmen schafft, um die Kontrolle oder das volle Eigentum an Beyond Gravity zu behalten.
+      facts: [f2]
+    - text: Laut Begründung würde ein Verkauf den Interessen des Landes und der Strategie des VBS widersprechen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert den Bundesrat auf, Beyond Gravity nicht zu verkaufen.
+      facts: [f1]
+    - text: Der Bundesrat soll die Kontrolle über das Unternehmen behalten.
+      facts: [f2]
+    - text: Laut Begründung ist dies im Interesse des Landes.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande au Conseil fédéral de reconsidérer la vente de Beyond Gravity.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral crée les bases légales et adopte les mesures nécessaires pour conserver le contrôle ou la pleine propriété de Beyond Gravity.
+      facts: [f2]
+    - text: Selon le développement, une vente irait à l'encontre de l'intérêt du pays et de la stratégie du DDPS.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande au Conseil fédéral de ne pas vendre Beyond Gravity.
+      facts: [f1]
+    - text: Le Conseil fédéral doit garder le contrôle de l'entreprise.
+      facts: [f2]
+    - text: Selon le développement, c'est dans l'intérêt du pays.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di riconsiderare la vendita di Beyond Gravity.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale crei le basi legali e adotti le misure necessarie per mantenere il controllo o la piena proprietà di Beyond Gravity.
+      facts: [f2]
+    - text: Secondo la motivazione, una vendita sarebbe contraria agli interessi del Paese e alla strategia del DDPS.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede al Consiglio federale di non vendere Beyond Gravity.
+      facts: [f1]
+    - text: Il Consiglio federale deve mantenere il controllo dell'azienda.
+      facts: [f2]
+    - text: Secondo la motivazione, questo è nell'interesse del Paese.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, seinen Entscheid vom 29. November 2023, BEYOND GRAVITY zu verkaufen, zu überdenken.
+  quote: Der Bundesrat wird deshalb aufgefordert, seinen Entscheid vom 29. November 2023, BEYOND GRAVITY zu verkaufen, zu überdenken.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der Motion ist es, dass der Bundesrat die gesetzlichen Grundlagen und Massnahmen schafft, um die Kontrolle oder das volle Eigentum an BEYOND GRAVITY zu behalten.
+  quote: Infolgedessen und mit dem Ziel, die Kontrolle oder das volle Eigentum an BEYOND GRAVITY zu behalten, wird der Bundesrat aufgefordert, die gesetzlichen Grundlagen zu schaffen und die notwendigen Massnahmen zu ergreifen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Verkauf von BEYOND GRAVITY den Interessen des Landes und der Strategie des VBS widersprechen würde.
+  quote: Der Verkauf von BEYOND GRAVITY widerspricht den Interessen des Landes und der vom VBS verfolgten Strategie.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hat im März 2023 beschlossen, Beyond Gravity bis Ende 2025 an einen westlichen Käufer zu veräussern.
+  quote: Im März 2023 beschloss der Bundesrat, Beyond Gravity im Rahmen eines Auktionsprozesses bis Ende 2025 an einen westlichen Käufer zu veräussern.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Privatisierung notwendig, damit das Unternehmen im Weltraummarkt langfristig erfolgreich sein kann.
+  quote: Nur eine privatisierte Beyond Gravity kann im umkämpften Weltraummarkt langfristig erfolgreich sein.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: a8f3e3655838
+    kindHashes:
+      teaser: 6d4d268a708b
+      summary: 179f9d4c92db
+      summaryEasy: 412a4dc7b7c8
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4613
+      outputTokens: 726
+      seconds: 19.6
+      calls: 3
+      chf: 0.004946
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7676a13b10ad713c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243477
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9765
+    outputTokens: 1233
+    seconds: 17.3
+    calls: 4
+    chf: 0.002446
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

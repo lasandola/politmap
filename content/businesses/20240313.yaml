@@ -1,0 +1,342 @@
+# KI-Texte zu Geschäft 24.313, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240313
+number: '24.313'
+title:
+  de: Missbrauchsbekämpfung durch die Aufhebung des Status S für Asylsuchende aus der Ukraine
+  fr: Lutter contre les abus en supprimant le statut S pour les requérantes et requérants d'asile d'Ukraine
+  it: Lotta agli abusi mediante la soppressione dello statuto S per i richiedenti l'asilo provenienti dall'Ucraina
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton St. Gallen verlangt die rasche Aufhebung des Schutzstatus S für Asylsuchende aus der Ukraine.
+      facts: [f1]
+    summary:
+    - text: Der Kanton St. Gallen fordert, den Schutzstatus S für Asylsuchende aus der Ukraine rasch aufzuheben und durch ein beschleunigtes Verfahren der bestehenden Asylgesetzgebung zu ersetzen.
+      facts: [f1, f2]
+    - text: Laut Begründung bestehe der Verdacht, dass der Status S durch eine steigende Zahl an Roma ausgenutzt werde.
+      facts: [f3]
+    - text: Laut Begründung könne der Status S zudem zu einer Verletzung der Rechtsgleichheit gegenüber Gesuchstellern aus anderen Ländern führen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton St. Gallen will den Schutzstatus S für Personen aus der Ukraine aufheben.
+      facts: [f1]
+    - text: Stattdessen fordert er ein schnelleres Verfahren nach dem Asylgesetz.
+      facts: [f2]
+    - text: Laut Begründung bestehe der Verdacht, dass eine steigende Zahl an Roma den Status S ausnutze.
+      facts: [f3]
+    - text: Laut Begründung ist die Gleichbehandlung von Personen aus anderen Ländern gefährdet.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le canton de Saint-Gall demande la suppression rapide du statut de protection S pour les requérants d'asile d'Ukraine.
+      facts: [f1]
+    summary:
+    - text: Le canton de Saint-Gall demande de supprimer rapidement le statut de protection S pour les requérants d'asile en provenance d'Ukraine et de le remplacer par une procédure accélérée selon la législation actuelle sur l'asile.
+      facts: [f1, f2]
+    - text: Selon le développement, il existerait un soupçon que le statut S soit exploité par un nombre croissant de Roms.
+      facts: [f3]
+    - text: Selon le développement, le statut S pourrait en outre conduire à une violation de l'égalité du droit envers les requérants issus d'autres pays.
+      facts: [f4]
+    summaryEasy:
+    - text: Le canton de Saint-Gall veut supprimer le statut de protection S pour les personnes d'Ukraine.
+      facts: [f1]
+    - text: Il demande à la place une procédure plus rapide selon la loi sur l'asile.
+      facts: [f2]
+    - text: Selon le développement, il y aurait le soupçon qu'un nombre croissant de Roms profite du statut de protection S.
+      facts: [f3]
+    - text: Selon le développement, l'égalité avec les personnes d'autres pays est menacée.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Cantone di San Gallo chiede la rapida soppressione dello statuto di protezione S per i richiedenti l'asilo provenienti dall'Ucraina.
+      facts: [f1]
+    summary:
+    - text: Il Cantone di San Gallo chiede di sopprimere rapidamente lo statuto di protezione S per i richiedenti l'asilo provenienti dall'Ucraina e di sostituirlo con una procedura accelerata secondo la legislazione vigente in materia d'asilo.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, vi sarebbe il sospetto che lo statuto S sia sfruttato da un numero crescente di rom.
+      facts: [f3]
+    - text: Secondo la motivazione, lo statuto S potrebbe inoltre portare a una violazione della parità di diritti nei confronti dei richiedenti l'asilo provenienti da altri Paesi.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Cantone di San Gallo vuole sopprimere lo statuto di protezione S per le persone provenienti dall'Ucraina.
+      facts: [f1]
+    - text: Invece chiede una procedura più rapida secondo la legge sull'asilo.
+      facts: [f2]
+    - text: Secondo la motivazione, vi è il sospetto che un numero crescente di rom sfrutti lo statuto S.
+      facts: [f3]
+    - text: Secondo la motivazione, è a rischio l'uguaglianza di trattamento per le persone di altri Paesi.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert die rasche Aufhebung des Schutzstatus S für Asylsuchende aus der Ukraine.
+  quote: Der Kantonsrat lädt die Bundesversammlung ein, den Schutzstatus S für Asylsuchende aus der Ukraine rasch aufzuheben
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Schutzstatus S soll durch ein beschleunigtes Verfahren der bestehenden Asylgesetzgebung ersetzt werden.
+  quote: und durch ein beschleunigtes Verfahren der bestehenden Asylgesetzgebung zu ersetzen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Verdacht besteht, der Schutzstatus S werde durch eine steigende Zahl an Roma ausgenutzt.
+  quote: Kombiniert mit auffälligen Merkmalen bei den Identitätsdokumenten erhärtet sich der Verdacht, dass der grosszügige Schutzstatus S durch eine steigende Zahl an Roma ausgenutzt wird.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung kann der Status S zu einer Verletzung der Rechtsgleichheit gegenüber Gesuchstellern aus anderen Ländern führen.
+  quote: Zudem kann der Status S für Staatsangehörige aus der Ukraine zunehmend zu einer Verletzung der Rechtsgleichheit gegenüber Gesuchstellern aus anderen Ländern führen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft schlägt vor, den Automatismus des aktuellen Status S durch eine vereinfachte Antragspflicht auf Basis der Asylgesetzgebung zu ersetzen.
+  quote: Der Automatismus gemäss dem heutigen Schutzstatus S sollte ersetzt werden durch eine Antragspflicht, die jedoch für Situationen - wie sie in der Ukraine aktuell herrscht - auf der Basis der bestehenden Asylgesetzgebung vereinfacht ausgestaltet werden könnte.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Der Kanton St. Gallen ist der Ansicht, dass der Bund sofort handeln muss, um den Missbrauch des Schutzstatus S zu beenden.
+  quote: Der Kanton St. Gallen ist der Auffassung, dass der Bund sofort handeln muss, um den Missbrauch des Schutzstatus S zu stoppen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.7, Richtwert 60
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 528a2933acae
+    kindHashes:
+      teaser: 6f996da51776
+      summary: 0fd6b9c106a5
+      summaryEasy: 7fb5b7a1e70c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12525
+      outputTokens: 7187
+      seconds: 60.1
+      calls: 7
+      chf: 0.029076
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«vi sarebbe il sospetto»: Der deutsche Satz sagt ''bestehe der Verdacht'' (Indikativ/Konjunktiv I als Indirekte Rede), die Übersetzung macht daraus Konditional ''vi sarebbe'' (es gäbe den Verdacht) – eine Nuance der Distanzierung/Zweifel, die im Deutschen nicht steht.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«vi è il sospetto»: Der deutsche Satz sagt ''bestehe der Verdacht'' (Indirekte Rede/Konjunktiv I), die Übersetzung macht daraus Indikativ ''vi è il sospetto'' (es gibt den Verdacht) – eine Nuance der Gewissheit, die im Deutschen nicht steht.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:20+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:4796dc3381312d1a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240313
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  usage:
+    inputTokens: 16546
+    outputTokens: 1724
+    seconds: 29.2
+    calls: 8
+    chf: 0.003999
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«von zu vielen Roma ausgenutzt»: Das Zitat spricht von einem ''Verdacht'' und einer ''steigenden Zahl'', nicht von einer festgestellten Ausnutzung durch ''zu viele'' Roma.'
+    previous:
+      de.summaryEasy.3: Laut Begründung wird der Status S von zu vielen Roma ausgenutzt.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

@@ -1,0 +1,266 @@
+# KI-Texte zu Geschäft 23.4054, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234054
+number: '23.4054'
+title:
+  de: Transparente Information und Wahlfreiheit mit der Organspendekarte
+  fr: Carte de donneur. Accroître la transparence et garantir le libre choix
+  it: Tessera di donatore. Informazione traparente e libera scelta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert mehr Wahlfreiheit und Information bei der Organspendekarte.
+      facts: [f1, f3]
+    summary:
+    - text: Die Motion verlangt, dass die Organspendekarte zwei zusätzliche Felder zur Unterscheidung zwischen Spenden nach Hirntod und nach permanentem Herz-Kreislauf-Stillstand erhält.
+      facts: [f1]
+    - text: Laut Begründung sollen potenzielle Spender über Websites und Broschüren transparent über die unterschiedlichen Abläufe informiert werden.
+      facts: [f3]
+    - text: Laut Bundesrat ist in der Schweiz unabhängig von der Spendenart eine sichere Todesfeststellung gewährleistet.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will Änderungen an der Organspendekarte.
+      facts: [f1]
+    - text: Spender sollen wählen können, ob sie nach einem Hirntod Organe geben.
+      facts: [f1]
+    - text: Sie sollen auch wählen können, ob sie nach einem Herz-Kreislauf-Stillstand Organe geben.
+      facts: [f1]
+    - text: Laut Begründung sollen Infos zu den Abläufen in Broschüren und auf Websites stehen.
+      facts: [f3]
+    - text: Der Bundesrat sagt, dass der Tod in der Schweiz immer sicher festgestellt wird.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande plus de liberté de choix et d'information pour la carte de donneur.
+      facts: [f1, f3]
+    summary:
+    - text: La motion demande que la carte de donneur comporte deux champs supplémentaires pour distinguer les dons après une mort cérébrale et ceux après un arrêt cardio-circulatoire persistant.
+      facts: [f1]
+    - text: Selon le développement, les donneurs potentiels doivent être informés de manière transparente des différents processus via des sites Internet et des brochures.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, la constatation du décès est garantie avec certitude en Suisse, quel que soit le type de don.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut modifier la carte de donneur.
+      facts: [f1]
+    - text: Les donneurs devraient pouvoir choisir de donner des organes après une mort cérébrale.
+      facts: [f1]
+    - text: Ils devraient aussi pouvoir choisir après un arrêt cardio-circulatoire.
+      facts: [f1]
+    - text: Selon le développement, des infos sur les processus doivent figurer dans des brochures et sur des sites Internet.
+      facts: [f3]
+    - text: Le Conseil fédéral dit que le décès est toujours constaté avec certitude en Suisse.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede maggiore libertà di scelta e informazione per la tessera di donatore.
+      facts: [f1, f3]
+    summary:
+    - text: La mozione chiede che la tessera di donatore riceva due campi aggiuntivi per distinguere tra donazioni dopo morte cerebrale e dopo arresto cardiocircolatorio persistente.
+      facts: [f1]
+    - text: Secondo la motivazione, i potenziali donatori dovrebbero essere informati in modo trasparente sui diversi processi tramite siti Internet e opuscoli.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, in Svizzera è garantito un accertamento sicuro della morte, indipendentemente dal tipo di donazione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la tessera di donatore.
+      facts: [f1]
+    - text: I donatori dovrebbero scegliere se donare organi dopo morte cerebrale.
+      facts: [f1]
+    - text: Dovrebbero scegliere se donare organi dopo un arresto cardiocircolatorio.
+      facts: [f1]
+    - text: Secondo la motivazione, le informazioni devono stare in opuscoli e siti Internet.
+      facts: [f3]
+    - text: Il Consiglio federale dice che la morte è sempre accertata con sicurezza.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass auf der Organspende-Karte zwei zusätzliche Felder eingefügt werden, um zwischen einer Spende nach Hirntod und einer Spende nach permanentem Herz-Kreislauf-Stillstand unterscheiden zu können.
+  quote: Der Bundesrat wird beauftragt, beim Bundesamt für Gesundheit (BAG), respektive bei Swisstransplant zu veranlassen, dass auf der Organspende-Karte zwei zusätzliche Felder eingefügt werden, wonach der Spender oder die Spenderin entscheiden kann, ob nach einem Hirntod infolge Hirnschädigung und/oder nach einem permanenten Herz-Kreislauf-Stillstand Organe gespendet werden möchten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Organentnahme nach permanentem Herz-Kreislauf-Stillstand ethisch umstritten sei, da die Todesfeststellung unsicher sei.
+  quote: Letztere ist in Fachkreisen ethisch umstritten, da die Todesfeststellung unsicher ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft fordert, dass potenzielle Spender über die Website und Broschüren transparent über die unterschiedlichen Abläufe informiert werden.
+  quote: Potenzielle Spenderinnen und Spender sollen vom BAG und Swisstransplant über deren Website und angepasste Broschüren über die unterschiedlichen Abläufe bei Organentnahme nach Hirntod, respektive nach einem Herz- Kreislauf-Stillstand transparent informiert werden
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist in der Schweiz unabhängig von der Art der Spende eine sichere Feststellung des Todes gewährleistet.
+  quote: ist in der Schweiz unabhängig von der Art der Spende – also auch nach Herz-Kreislaufstillstand – eine sichere Feststellung des Todes gewährleistet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass auf der Spendekarte und im zukünftigen Register zur Widerspruchsregelung keine Unterscheidung nach Art der Spende vorgesehen ist.
+  quote: Auf der Spendekarte wie auch im zukünftigen Register zur Widerspruchsregelung ist jedoch keine Unterscheidung nach Art der Spende vorgesehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d39f2c74a688
+    kindHashes:
+      teaser: db0ffc4c6005
+      summary: e3a26d05ba77
+      summaryEasy: c5f208100442
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5517
+      outputTokens: 1310
+      seconds: 8.8
+      calls: 3
+      chf: 0.00724
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«toujours»: Der deutsche Satz sagt ''immer sicher festgestellt wird'', was ''toujours'' entspricht – aber ''immer'' im Deutschen bezieht sich hier auf die Gewissheit (''sicher''), nicht auf die Häufigkeit. Die Übersetzung mit ''toujours'' suggeriert jedoch eine zeitliche Häufigkeit (''immer/stets''), während der deutsche Satz betont, dass die Feststellung stets mit Sicherheit erfolgt. Zudem fehlt in der Übersetzung ''in der Schweiz'' als expliziter Ort, wird aber durch ''en Suisse'' im vorherigen Satz impliziert. Die Hinzufügung von ''toujours'' als separate Bedeutungsebene ist nicht exakt gleichwertig.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dopo morte cerebrale»: Der deutsche Satz sagt ''nach einem Hirntod'', die Übersetzung ergänzt ''morte cerebrale'' (Hirntod) als feststehenden Begriff, aber der deutsche Satz sagt nicht explizit, dass es nur um Hirntod geht – doch eigentlich ist das dieselbe Bedeutung. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e30b5c3c80e64297
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234054
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11021
+    outputTokens: 1782
+    seconds: 25.2
+    calls: 5
+    chf: 0.002917
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

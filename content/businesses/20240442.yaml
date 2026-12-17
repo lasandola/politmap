@@ -1,0 +1,284 @@
+# KI-Texte zu Geschäft 24.442, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240442
+number: '24.442'
+title:
+  de: 'Bei Ausfall der Abstimmungsanlage im Nationalrat: Abstimmen ohne Namensaufruf wieder ermöglichen'
+  fr: Réintroduire le vote sans appel nominal en cas de panne du système de vote électronique au Conseil national
+  it: Consiglio nazionale. Consentire di nuovo la votazione senza appello nominale in caso di guasto dei dispositivi di voto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will das Abstimmen ohne Namensaufruf bei Ausfall der Abstimmungsanlage wieder ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass Abstimmungen ohne Namensaufruf bei Ausfall der Abstimmungsanlage oder bei geheimer Beratung wieder möglich sind.
+      facts: [f3]
+    - text: Das Abstimmen soll durch Aufstehen oder Zeichen geben erfolgen.
+      facts: [f1]
+    - text: Laut Vorlage sollen dreissig Ratsmitglieder mittels Ordnungsantrag eine Abstimmung unter Namensaufruf verlangen können.
+      facts: [f2]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Regeln für Abstimmungen im Nationalrat.
+      facts: [f3]
+    - text: Fällt die Technik aus, soll man wieder durch Aufstehen oder Zeichen geben abstimmen können.
+      facts: [f1]
+    - text: Das gilt auch bei einer geheimen Beratung.
+      facts: [f3]
+    - text: Dreissig Ratsmitglieder können mittels Ordnungsantrag eine Abstimmung mit Namensaufruf verlangen.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut permettre à nouveau le vote sans appel nominal en cas de panne du système de vote.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande que les votes sans appel nominal soient à nouveau possibles en cas de panne du système de vote ou en cas de délibérations à huis clos.
+      facts: [f3]
+    - text: Le vote doit s'effectuer par assis et levé ou par un autre signe.
+      facts: [f1]
+    - text: Selon le texte, trente membres du Conseil national devraient pouvoir exiger un vote à l'appel nominal au moyen d'une motion d'ordre.
+      facts: [f2]
+    summaryEasy:
+    - text: Une initiative parlementaire veut de nouvelles règles pour les votes au Conseil national.
+      facts: [f3]
+    - text: En cas de panne technique, on devrait pouvoir voter à nouveau par assis et levé ou par un autre signe.
+      facts: [f1]
+    - text: Cela vaut aussi pour les délibérations à huis clos.
+      facts: [f3]
+    - text: Trente membres du Conseil peuvent demander un vote à l'appel nominal par une motion d'ordre.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole consentire di nuovo la votazione senza appello nominale in caso di guasto dei dispositivi di voto.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede che le votazioni senza appello nominale siano nuovamente possibili in caso di guasto dei dispositivi di voto o di deliberazioni segrete.
+      facts: [f3]
+    - text: La votazione dovrebbe avvenire per alzata e seduta o mediante un gesto.
+      facts: [f1]
+    - text: Secondo il progetto, trenta membri del Consiglio dovrebbero poter chiedere la votazione per appello nominale presentando una mozione d'ordine.
+      facts: [f2]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole nuove regole per le votazioni nel Consiglio nazionale.
+      facts: [f3]
+    - text: In caso di guasto tecnico, si dovrebbe poter votare di nuovo per alzata e seduta o mediante un gesto.
+      facts: [f1]
+    - text: Questo vale anche per le deliberazioni segrete.
+      facts: [f3]
+    - text: Trenta membri del Consiglio possono chiedere la votazione per appello nominale con una mozione d'ordine.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Büro des Nationalrates beantragt, das Abstimmen ohne Namensaufruf durch Aufstehen oder Zeichen geben bei längerfristigem Ausfall der elektronischen Abstimmungsanlage wieder zu ermöglichen.
+  quote: Um das Funktionieren des Ratsbetriebes auch bei einem längerfristigen Ausfall der elektronischen Abstimmungsanlage gewährleisten zu können, beantragt das Büro des Nationalrates, auch das Abstimmen ohne Namensaufruf, und zwar durch Aufstehen oder Zeichen geben, wieder zu ermöglichen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Vorlage sollen dreissig Ratsmitglieder mittels Ordnungsantrag eine Abstimmung unter Namensaufruf verlangen können, um die Transparenz zu gewährleisten.
+  quote: Im Weiteren sollen, um die Transparenz der Abstimmungen im Nationalrat im Einzelfall zu gewährleisten, dreissig Ratsmitglieder mittels Ordnungsantrag eine Abstimmung unter Namensaufruf verlangen können, wie dies bis zur Wintersession 2018 möglich war.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Das Geschäftsreglement des Nationalrates soll so angepasst werden, dass Abstimmungen ohne Namensaufruf bei Ausfall der Abstimmungsanlage oder bei geheimer Beratung wieder möglich sind.
+  quote: Das Geschäftsreglement des Nationalrates (GRN) soll so angepasst werden, dass Abstimmungen ohne Namensaufruf im Nationalrat bei Ausfall der Abstimmungsanlage oder bei geheimer Beratung wieder möglich sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Regelung im Geschäftsreglement des Nationalrates bei einem Ausfall der elektronischen Abstimmungsanlage das Abstimmen durch Namensaufruf verlangt.
+  quote: Die aktuelle Regelung im GRN verlangt im Nationalrat bei einem Ausfall der elektronischen Abstimmungsanlage das Abstimmen durch Namensaufruf.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die geheime Beratung soll wieder im Geschäftsreglement erwähnt werden, da das Abstimmen durch Aufstehen für diesen Fall 2018 gestrichen wurde.
+  quote: Zudem hat die Revision von 2018 das Abstimmen durch Aufstehen für die geheime Beratung aus dem GRN gestrichen. Um für diesen Fall wieder gerüstet zu sein, soll die geheime Beratung wieder im GRN erwähnt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.3, Richtwert 60
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 90a49e58481c
+    kindHashes:
+      teaser: 93aa1c0b1c2d
+      summary: ab072a18c734
+      summaryEasy: 869b215e6a3f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11414
+      outputTokens: 7241
+      seconds: 166.4
+      calls: 7
+      chf: 0.028571
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon le texte»: Der deutsche Satz sagt «Laut Vorlage», die Übersetzung sagt «Selon le texte» – «Vorlage» ist der parlamentarische Antrag, «texte» ist zu allgemein und entspricht nicht der amtlichen Bezeichnung'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«du Conseil»: Der deutsche Satz sagt «Dreissig Ratsmitglieder», die Übersetzung spezifiziert «du Conseil» – aber «Ratsmitglieder» bezieht sich im Kontext des Geschäfts auf den Nationalrat, während «Conseil» ohne Zusatz beide Räte meinen könnte; zudem fehlt in der Übersetzung die Einschränkung «sollen»/«devraient» und die Übersetzung behauptet «peuvent» statt «soll...können»'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«possono»: Der deutsche Satz sagt ''können'' im Sinne einer Möglichkeit laut Initiative, aber das italienische ''possono'' stellt es als bestehende Tatsache dar, nicht als vom Gesetzentwurf vorgesehene Regelung.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:25+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:395a8b22bfe6ac69
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240442
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10001'
+    business: 20240442
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 13323
+    outputTokens: 1649
+    seconds: 23.7
+    calls: 7
+    chf: 0.003324
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«durch Aufstehen»: Das Zitat nennt ''durch Aufstehen oder Zeichen geben'', der Satz lässt ''Zeichen geben'' weg.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Dreissig Mitglieder können»: Das Zitat sagt ''dreissig Ratsmitglieder ... mittels Ordnungsantrag ... verlangen können'', der Satz lässt ''mittels Ordnungsantrag'' weg.'
+    previous:
+      de.summaryEasy.2: Fällt die Technik aus, soll man wieder durch Aufstehen abstimmen können.
+      de.summaryEasy.4: Dreissig Mitglieder können eine Abstimmung mit Namensaufruf verlangen.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.2, fr.summaryEasy.4, it.summaryEasy.2, it.summaryEasy.4]

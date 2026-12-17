@@ -1,0 +1,305 @@
+# KI-Texte zu Geschäft 24.083, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240083
+number: '24.083'
+title:
+  de: Gebietsveränderung zwischen den Kantonen Bern und Jura (Kantonswechsel der bernischen Gemeinde Moutier). Genehmigung
+  fr: Modification du territoire des cantons de Berne et du Jura (Transfert de la commune bernoise de Moutier). Approbation
+  it: Modifica territoriale tra i Cantoni di Berna e del Giura (trasferimento del Comune bernese di Moutier). Approvazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt die Genehmigung des Kantonswechsels der Gemeinde Moutier von Bern zum Kanton Jura.
+      facts: [f1, f4]
+    summary:
+    - text: Die Gemeinde Moutier soll vom Kanton Bern zum Kanton Jura wechseln.
+      facts: [f1]
+    summaryEasy:
+    - text: Die Gemeinde Moutier soll vom Kanton Bern zum Kanton Jura wechseln.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose l'approbation du changement de canton de la commune de Moutier de Berne au Jura.
+      facts: [f1, f4]
+    summary:
+    - text: La commune de Moutier doit passer du canton de Berne au canton du Jura.
+      facts: [f1]
+    summaryEasy:
+    - text: La commune de Moutier doit passer du canton de Berne au canton du Jura.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone di approvare il passaggio del Comune di Moutier da Berna al Canton Giura.
+      facts: [f1, f4]
+    summary:
+    - text: Il Comune di Moutier deve passare dal Cantone di Berna al Cantone del Giura.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Comune di Moutier deve passare dal Cantone di Berna al Cantone del Giura.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Gemeinde Moutier soll vom Kanton Bern zum Kanton Jura wechseln.
+  quote: Damit die Gemeinde Moutier vom Kanton Bern zum Kanton Jura wechseln kann, muss die Bundesversammlung dem Wechsel zustimmen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Stimmbevölkerung von Moutier hat am 28. März 2021 für den Wechsel zum Kanton Jura entschieden.
+  quote: Als einzige Gemeinde hat Moutier am 28. März 2021 entschieden, künftig dem Kanton Jura anzugehören.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Stimmbürgerinnen und Stimmbürger der Kantone Bern und Jura befürworteten den Wechsel am 22. September 2024.
+  quote: An der Volksabstimmung vom 22. September 2024 befürworteten auch die Stimmbürgerinnen und Stimmbürger der Kantone Bern und Jura den Kantonswechsel der Gemeinde Moutier.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Botschaft für einen entsprechenden Bundesbeschluss zuhanden des Parlaments verabschiedet.
+  quote: An seiner Sitzung vom 27. November 2024 hat der Bundesrat die Botschaft für den entsprechenden Bundesbeschluss zuhanden des Parlaments verabschiedet.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Wechsel der Gemeinde Moutier ist auf den 1. Januar 2026 terminiert.
+  quote: Der Kantonswechsel der Gemeinde Moutier ist für den 1. Januar 2026 geplant.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: fa2322a03e8d
+    kindHashes:
+      teaser: f0488cd20537
+      summary: f6b94af18bcf
+      summaryEasy: f6b94af18bcf
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 7868
+      outputTokens: 2266
+      seconds: 26.4
+      calls: 6
+      chf: 0.011519
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:19+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:fef4287c79cab921
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240083
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13281
+    outputTokens: 839
+    seconds: 12.8
+    calls: 7
+    chf: 0.002992
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«will»: Die Zitate sprechen davon, dass der Wechsel möglich sein soll («kann», «soll»), nicht davon, dass die Gemeinde ihn «will». Die amtlichen Angaben enthalten keine Information über den Willen der Gemeinde.'
+    previous:
+      de.summaryEasy.1: Die Gemeinde Moutier will vom Kanton Bern zum Kanton Jura wechseln.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

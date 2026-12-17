@@ -1,0 +1,232 @@
+# KI-Texte zu Geschäft 24.459, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240459
+number: '24.459'
+title:
+  de: Finanzierung des öffentlichen Verkehrs
+  fr: Financement des transports publics
+  it: Finanziamento dei trasporti pubblici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Konkretisierung des Begriffs «angemessen» im Personenbeförderungsgesetz.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert, den Begriff «angemessen» im Personenbeförderungsgesetz als Maximalgrenze zu konkretisieren.
+      facts: [f1]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung im Personenbeförderungsgesetz.
+      facts: [f1]
+    - text: Der Begriff «angemessen» soll als Maximalgrenze genau definiert werden.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande de concrétiser le terme « appropriée » dans la LTV.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande de concrétiser le terme « appropriée » sous forme de limite maximale dans la loi sur le transport de voyageurs (LTV).
+      facts: [f1]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la loi sur le transport de voyageurs.
+      facts: [f1]
+    - text: Le terme « appropriée » doit être défini comme une limite maximale.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di concretizzare il termine «adeguato» nella Legge federale sul trasporto di viaggiatori.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede di concretizzare il termine «adeguato» nella Legge federale sul trasporto di viaggiatori come limite massimo.
+      facts: [f1]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la Legge federale sul trasporto di viaggiatori.
+      facts: [f1]
+    - text: Il termine «adeguato» deve essere definito esattamente come limite massimo.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert, den Begriff «angemessen» im Personenbeförderungsgesetz als Maximalgrenze zu konkretisieren, um die Ziele des Pariser Klimaabkommens und eine schnellere Erhöhung des Modalsplits zu erreichen.
+  quote: Der in der Bundesverfassung in Art. 81 a Abs.2 zum Öffentlichen Verkehr verwendete Begriff «angemessen» ist im Personenbeförderungsgesetz (Bundesgesetz über die Personenbeförderung, Personenbeförderungsgesetz, PBG, SR 745.1) so als Maximalgrenze zu konkretisieren, dass die Ziele des Pariser Klimaabkommens und der Erhöhung des Modalsplits schneller erreicht werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der regionale Personenverkehr derzeit durch eine Mischfinanzierung von 50 % durch Kund:innen und 50 % durch Bund und Kantone getragen wird.
+  quote: 'Der regionale Personenverkehr (RPV) wird durch eine Mischfinanzierung getragen: 50 % von den Kund:innen, 50 % von Bund und Kantonen.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Schätzungen des Verbandes für öffentlichen Verkehr VöV wird bis 2035 ein Kostenanstieg von 30 % erwartet.
+  quote: Bis 2035 wird ein Kostenanstieg von 30 % erwartet. Dies führt laut Schätzungen des Verbandes für öffentlichen Verkehr VöV zu jährlichen Kostensteigerungen von ca. 3 %.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung hält fest, dass die Schweiz im Rahmen des Pariser Klimaabkommens zugesagt hat, die Treibhausgasemissionen bis 2030 um 50 % gegenüber 1990 zu senken.
+  quote: Im Rahmen des Pariser Klimaabkommens hat sich die Schweiz verpflichtet, ihre Treibhausgasemissionen bis 2030 um 50 % gegenüber dem Stand von 1990 zu senken.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass die Kostenverteilung so erfolgen soll, dass die Beiträge der Nutzer von den Gesamtkosten abgezogen werden, um den Beitrag der Besteller zu ermitteln.
+  quote: die Kostenverteilung hat grundsätzlich so zu erfolgen, dass der Beitrag der Besteller so ermittelt, indem die Beiträge der Nutzer von den Gesamtkosten abgezogen werden und nicht umgekehrt.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit -0.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 8bbb01a3d898
+    kindHashes:
+      teaser: 560b4ff0cf45
+      summary: 7b4baa10fafb
+      summaryEasy: 1fbac83ef55f
+    sentences: 12
+    findings: []
+    usage:
+      inputTokens: 4268
+      outputTokens: 372
+      seconds: 5.3
+      calls: 3
+      chf: 0.003677
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:26+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:506686ca28877d62
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240459
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  usage:
+    inputTokens: 7403
+    outputTokens: 1050
+    seconds: 15.8
+    calls: 4
+    chf: 0.001901
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

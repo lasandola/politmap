@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 23.4448, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234448
+number: '23.4448'
+title:
+  de: Schutz der Schweizer Landesgrenzen
+  fr: Protection des frontières nationales suisses
+  it: Protezione delle frontiere nazionali svizzere
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert systematische Kontrollen an der Schweizer Landesgrenze und die Verweigerung der Einreise ohne Titel.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt systematische Kontrollen an der Schweizer Landesgrenze sowie die Verweigerung der Einreise für Personen ohne gültigen Aufenthaltstitel oder Einreiseberechtigung.
+      facts: [f1]
+    - text: Laut Begründung stieg die Zahl der illegalen Aufenthalte von knapp 19'000 im Jahr 2021 auf 52'000 im Jahr 2022.
+      facts: [f2]
+    - text: Das Bundesamt für Zoll und Grenzsicherheit führt bereits risikobasierte Kontrollen im Grenzraum durch; der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert systematische Kontrollen an der Schweizer Landesgrenze.
+      facts: [f1]
+    - text: Personen ohne gültigen Aufenthaltstitel sollen nicht einreisen dürfen.
+      facts: [f1]
+    - text: Laut Begründung gab es im Jahr 2022 52'000 illegale Aufenthalte.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande des contrôles systématiques aux frontières et le refus d'entrée sans titre.
+      facts: [f1]
+    summary:
+    - text: La motion demande des contrôles systématiques aux frontières nationales suisses ainsi que le refus d'entrée aux personnes ne disposant pas d'un titre de séjour valable ou d'une autre autorisation d'entrée.
+      facts: [f1]
+    - text: Selon le développement, le nombre de séjours illégaux est passé de knapp 19 000 en 2021 à 52 000 en 2022.
+      facts: [f2]
+    - text: L’Office fédéral de la douane et de la sécurité des frontières effectue déjà des contrôles dans la zone frontalière en fonction des risques; le Conseil fédéral propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande des contrôles systématiques aux frontières suisses.
+      facts: [f1]
+    - text: Les personnes sans titre de séjour valable ne doivent pas entrer.
+      facts: [f1]
+    - text: Selon le développement, il y avait 52 000 séjours illégaux en 2022.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede controlli sistematici alla frontiera nazionale svizzera e il rifiuto dell'entrata senza titolo.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede controlli sistematici alla frontiera nazionale svizzera e il rifiuto dell'entrata per le persone prive di un titolo di soggiorno valido o di un'altra autorizzazione d'entrata.
+      facts: [f1]
+    - text: Secondo la motivazione, il numero di soggiorni illegali è passato da poco meno di 19'000 nel 2021 a 52'000 nel 2022.
+      facts: [f2]
+    - text: L'Ufficio federale della dogana e della sicurezza dei confini effettua già controlli in funzione del rischio nella zona di frontiera; il Consiglio federale propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede controlli sistematici alla frontiera nazionale svizzera.
+      facts: [f1]
+    - text: Chi non ha un titolo di soggiorno valido non deve poter entrare.
+      facts: [f1]
+    - text: Secondo la motivazione, nel 2022 c'erano 52'000 soggiorni illegali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert systematische Kontrollen an der Schweizer Landesgrenze sowie die Verweigerung der Einreise für Personen ohne gültigen Aufenthaltstitel oder Einreiseberechtigung.
+  quote: |-
+    Der Bundesrat wird beauftragt, folgende Massnahmenumzusetzen:
+    1. Einreisende Personen werden an der Schweizer Landesgrenze systematisch kontrolliert.
+    2. Personen ohne gültigen Aufenthaltstitel oder anderweitiger Einreiseberechtigung wird keine Einreise gewährt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zahl der illegalen Aufenthalte von knapp 19'000 im Jahr 2021 auf 52'000 im Jahr 2022 gestiegen ist.
+  quote: 'Die irreguläre Migration in die Schweiz explodiert: Während im Jahr 2021 etwas weniger als 19''000 illegale Aufenthalte gezählt wurden, stieg die Zahl im Jahr 2022 auf 52''000.'
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Voraussetzungen für die Einführung von Binnengrenzkontrollen nach Artikel 25 Schengener Grenzkodex derzeit nicht gegeben.
+  quote: ist er nach wie vor der Auffassung, dass die Voraussetzungen für die Einführung von Binnengrenzkontrollen nach Artikel 25 Schengener Grenzkodex für die Schweiz heute nicht gegeben sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass das Bundesamt für Zoll und Grenzsicherheit bereits risikobasierte Kontrollen im Grenzraum durchführt.
+  quote: Unbesehen davon ist das Bundesamt für Zoll und Grenzsicherheit im Grenzraum im Rahmen seiner Zollkontrollen präsent und führt risikobasierte Kontrollen durch.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: efa63454273e
+    kindHashes:
+      teaser: 75e74c322846
+      summary: 90f82806b57d
+      summaryEasy: 6dd089b91bec
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«der Bundesrat beantragt»: Die Zitate nennen nur «Ablehnung» als Antwortvorschlag, aber nicht, dass der Bundesrat selbst den Antrag stellt. Der Antragsteller der Motion ist nicht der Bundesrat.'
+    usage:
+      inputTokens: 15229
+      outputTokens: 3626
+      seconds: 65.0
+      calls: 9
+      chf: 0.020015
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«knapp 19 000»: Der deutsche Satz sagt ''knapp 19''000'', die Übersetzung gibt ''19 000'' ohne ''knapp'' wieder, was einen anderen Betrag darstellt.'
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«è passato da»: Der deutsche Satz sagt ''stieg'' (Zunahme), die Übersetzung ''è passato da'' impliziert einen Wechsel/Übergang, nicht unbedingt eine Zunahme – doch tatsächlich ist ''passare da... a...'' im Italienischen für Zahlen ebenfalls steigend. Bei genauerer Prüfung: ''è passato da poco meno di 19''000... a 52''000'' drückt dieselbe Zunahme aus. Kein Befund.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«nel 2022 c''erano»: Der deutsche Satz sagt ''im Jahr 2022 gab es 52''000 illegale Aufenthalte'' als Vergleichswert zur Entwicklung; die Übersetzung lässt den Bezug zur Entwicklung von 2021 weg und stellt die 52''000 als isolierte Jahreszahl dar. Allerdings ist dies keine Tatsachenänderung, sondern eine redaktionelle Kürzung. Kein Befund nach den strengen Kriterien.'
+      kind: omission
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass Grenzkontrollen kaum Einfluss auf die irreguläre Sekundärmigration hätten und die Lösung in der internationalen Zusammenarbeit liege.
+  quote: Der Bundesrat ist überzeugt, dass Kontrollen an den Binnengrenzen wenig oder keinen Ein-fluss auf die irreguläre Sekundärmigration haben. Dies hat sich in den letzten Jahren an vielen europäischen Grenzen gezeigt. Die Lösung liegt aber nicht in Grenzkontrollen, sondern in der internati-onalen Zusammenarbeit.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5207/20261211T151853Z
+  downloadedAt: '2026-12-11T15:19:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2e2b5bb2cf04d92c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234448
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22220
+    outputTokens: 2501
+    seconds: 47.8
+    calls: 10
+    chf: 0.005444
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat gibt an»: Der Bundesrat gibt an, dass bereits risikobasierte Kontrollen im Grenzraum durchgeführt werden – diese Aussage stammt nicht aus den Zitaten. Im Zitat (response) steht lediglich, dass das Bundesamt für Zoll und Grenzsicherheit risikobasierte Kontrollen durchführt, ohne dass der Bundesrat dies explizit ''angibt''.'
+    previous:
+      de.summary.3: Der Bundesrat gibt an, dass bereits risikobasierte Kontrollen im Grenzraum durchgeführt werden, und beantragt die Ablehnung der Motion.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion verlangt systematische Kontrollen an der Schweizer Landesgrenze sowie die Verweigerung der Einreise für Personen ohne gültigen Aufenthaltstitel oder Einreiseberechtigung.
+      - Laut Begründung stieg die Zahl der illegalen Aufenthalte von knapp 19'000 im Jahr 2021 auf 52'000 im Jahr 2022.
+      - Das Bundesamt für Zoll und Grenzsicherheit führt bereits risikobasierte Kontrollen im Grenzraum durch; der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6922
+        outputTokens: 733
+        seconds: 13.4
+        calls: 3
+        chf: 0.001678
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5137
+        outputTokens: 1311
+        seconds: 23.9
+        calls: 3
+        chf: 0.007015
+        structuredOutput: json_schema

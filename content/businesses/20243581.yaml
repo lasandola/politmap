@@ -1,0 +1,291 @@
+# KI-Texte zu Geschäft 24.3581, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243581
+number: '24.3581'
+title:
+  de: Für eine vereinfachte Auszahlung der Schlechtwetterentschädigung bei grosser Hitze
+  fr: Pour un versement simplifié des indemnités pour intempéries lors des jours de forte chaleur
+  it: Versamento semplificato delle indennità per intemperie per i giorni con temperature molto elevate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine vereinfachte Auszahlung der Schlechtwetterentschädigung bei grosser Hitze.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Erwerbszweige festlegt, für die bei grosser Hitze bestimmte Bestimmungen des Arbeitslosenversicherungsgesetzes nicht gelten.
+      facts: [f1]
+    - text: Laut Begründung erschwert die aktuelle Regelung die Auszahlung, wenn Temperaturen erst am Nachmittag kritisch werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will die Auszahlung der Schlechtwetterentschädigung bei grosser Hitze vereinfachen.
+      facts: [f1]
+    - text: Der Bundesrat soll festlegen, für welche Berufe bestimmte Regeln nicht gelten.
+      facts: [f1]
+    - text: Laut Begründung ist die aktuelle Regelung bei Hitze zu schwierig.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande un versement simplifié des indemnités pour intempéries lors des jours de forte chaleur.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral détermine les branches d'activité pour lesquelles certaines dispositions de la loi sur l'assurance-chômage ne s'appliquent pas en cas de forte chaleur.
+      facts: [f1]
+    - text: Selon le développement, la réglementation actuelle rend le versement difficile lorsque les températures ne deviennent critiques que l'après-midi.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut simplifier le versement des indemnités pour intempéries lors de fortes chaleurs.
+      facts: [f1]
+    - text: Le Conseil fédéral doit fixer les professions pour lesquelles certaines règles ne s'appliquent pas.
+      facts: [f1]
+    - text: Selon le développement, la règle actuelle est trop difficile en cas de chaleur.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede un versamento semplificato delle indennità per intemperie in caso di forte caldo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale determini i rami in cui, in caso di temperature molto elevate, non si applichino determinate disposizioni della legge sull'assicurazione contro la disoccupazione.
+      facts: [f1]
+    - text: Secondo la motivazione, la regolamentazione attuale rende difficile il versamento se le temperature diventano critiche solo nel pomeriggio.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole semplificare il versamento delle indennità per intemperie col caldo.
+      facts: [f1]
+    - text: Il Consiglio federale deve stabilire per quali professioni certe regole non valgono.
+      facts: [f1]
+    - text: Secondo la motivazione, la regola attuale è troppo difficile in caso di caldo.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion schlägt vor, dass der Bundesrat Erwerbszweige festlegt, für die bei grosser Hitze bestimmte Bestimmungen des Arbeitslosenversicherungsgesetzes nicht gelten.
+  quote: Der Bundesrat legt die Erwerbszweige fest, für die im Sommer bei grosser Hitze, die die Gesundheit der Arbeitnehmerinnen und Arbeitnehmer gefährdet, die Absätze 2, 3 und 4 nicht anwendbar sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Regelung eine Auszahlung bei Hitze erschwert, da Temperaturen oft erst am Nachmittag kritisch werden und Karenztage bei kurzen Hitzewellen hinderlich sind.
+  quote: Die derzeitige Regelung schliesst die Anwendung der Bestimmung bei Hitze aufgrund von ganz- oder halbtägigen Einstellungen praktisch aus, da die Temperatur oft erst am Nachmittag so hoch ist, dass es nötig ist, die Arbeit niederzulegen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat stellen wetterbedingte Arbeitsausfälle bei Arbeiten im Freien grundsätzlich ein normales Betriebsrisiko dar, dessen Abdeckung nicht Aufgabe der Arbeitslosenversicherung sei.
+  quote: Grundsätzlich stellen wetterbedingte Arbeitsausfälle ein normales Betriebsrisiko für Unternehmen dar, die Arbeiten im Freien durchführen. Die Abdeckung dieser Arbeitsausfälle ist daher nicht Aufgabe der Arbeitslosenversicherung.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keinen Grund für einen erleichterten Zugang zur Entschädigung, etwa durch den Verzicht auf Karenztage oder die Anrechnung einzelner Stunden bei Hitze.
+  quote: Ein erleichterter Zugang zur Schlechtwetterentschädigung durch einen vollständigen Verzicht auf Karenztage oder die Möglichkeit, bei Hitze einige Stunden anzurechnen, ist daher nicht gerechtfertigt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 071854a71c7f
+    kindHashes:
+      teaser: fc0b9d1c7227
+      summary: abe4dcd50a48
+      summaryEasy: 9f4de9a8202a
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5001
+      outputTokens: 851
+      seconds: 29.8
+      calls: 3
+      chf: 0.005554
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«règles»: Der deutsche Satz sagt ''bestimmte Regeln'' (bestimmte Regeln), die Übersetzung lässt ''bestimmte'' weg und sagt nur ''règles'' (Regeln allgemein).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Il Consiglio federale deve stabilire»: Der deutsche Satz sagt, der Bundesrat SOLL festlegen, nicht dass er es MÜSSEN (deve) tut. Es handelt sich um einen Antrag/Verlangen der Motion, nicht um eine bestehende Pflicht.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:df0e9af1cd600db7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243581
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9607
+    outputTokens: 1321
+    seconds: 21.7
+    calls: 4
+    chf: 0.00245
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

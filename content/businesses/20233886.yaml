@@ -1,0 +1,337 @@
+# KI-Texte zu Geschäft 23.3886, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233886
+number: '23.3886'
+title:
+  de: Die Schweiz braucht eine Taskforce "Asyl"
+  fr: La Suisse a besoin d'une task force "Asile"
+  it: La Svizzera necessita di una Taskforce "Asilo"
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einsetzung einer «Taskforce Asyl» zur Analyse von Herausforderungen und zur Krisenvermeidung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die rasche Einsetzung einer «Taskforce Asyl» aus Vertretern von Bundesbehörden, Kantonen, Gemeinden, Nichtregierungsorganisationen und Fachleuten zur Krisenvermeidung.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung, da bestehende Gremien diese Aufgaben bereits wahrnehmen.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion verlangt eine neue «Taskforce Asyl».
+      facts: [f1]
+    - text: Diese Gruppe soll Probleme im Asylbereich analysieren.
+      facts: [f1]
+    - text: Sie soll Massnahmen gegen Krisen vorschlagen.
+      facts: [f1]
+    - text: Mitglieder sollen Bund, Kantone, Gemeinden, NGOs und Fachleute sein.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande la mise en place d'une « Taskforce Asile » pour analyser les défis et éviter les crises.
+      facts: [f1]
+    summary:
+    - text: La motion demande la mise en place rapide d'une « Taskforce Asile » composée de représentants des autorités fédérales, des cantons, des communes, d'organisations non gouvernementales et d'experts pour éviter les crises.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le rejet, car des organes existants remplissent déjà ces tâches.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande une nouvelle « Taskforce Asile ».
+      facts: [f1]
+    - text: Ce groupe doit analyser les problèmes dans le domaine de l'asile.
+      facts: [f1]
+    - text: Il doit proposer des mesures contre les crises.
+      facts: [f1]
+    - text: Les membres doivent être la Confédération, les cantons, les communes, des ONG et des experts.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede l'istituzione di una «Taskforce Asilo» per analizzare le sfide ed evitare crisi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede la rapida istituzione di una «Taskforce Asilo» composta da rappresentanti delle autorità federali, dei Cantoni, dei Comuni, di organizzazioni non governative ed esperti per evitare crisi.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché gli organi esistenti svolgono già questi compiti.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede una nuova «Taskforce Asilo».
+      facts: [f1]
+    - text: Questo gruppo deve analizzare i problemi nel settore dell'asilo.
+      facts: [f1]
+    - text: Deve proporre misure contro le crisi.
+      facts: [f1]
+    - text: I membri dovrebbero essere della Confederazione, dei Cantoni, dei Comuni, di ONG ed esperti.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die rasche Einsetzung einer «Taskforce Asyl», die Herausforderungen im Asylbereich analysiert und Massnahmen zur Krisenvermeidung vorschlägt.
+  quote: Der Bundesrat wird beauftragt, rasch eine «Taskforce Asyl» einzusetzen, die sich mit den Herausforderungen im Asylbereich beschäftigt und geeignete Massnahmen zur Vermeidung von Krisen vorschlägt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Taskforce soll sich aus Vertretern von Bundesbehörden, Kantonen, Gemeinden, Nichtregierungsorganisationen und unabhängigen Fachleuten zusammensetzen.
+  quote: Die Taskforce soll aus ausgewählten Vertreterinnen und Vertretern der zuständigen Bundesbehörden, der Kantone, der Gemeinden und von Nichtregierungsorganisationen sowie aus unabhängigen Fachleuten bestehen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat übernimmt der im März 2022 eingesetzte Sonderstab Asyl (SONAS) bereits die Funktion als politisch-strategisches Führungsorgan zur Bewältigung ausserordentlicher Lagen im Asyl- und Zuwanderungsbereich.
+  quote: In Folge des russischen Angriffs auf die Ukraine wurde im März 2022 durch die damalige EJPD-Vorsteherin erstmals der Sonderstab Asyl (SONAS) eingesetzt. Er ist das politisch-strategische Führungsorgan des Bundes zur Bewältigung von besonderen und ausserordentlichen Lagen im Bereich Asyl und Zuwanderung.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Notwendigkeit für eine zusätzliche Taskforce, da die geforderten Aufgaben bereits durch bestehende Gremien erfüllt werden.
+  quote: Weil die von der Motionärin aufgelisteten Aufgaben bereits durch die bestehenden Gremien im Asylbereich wahrgenommen werden, erachtet der Bundesrat es nicht als notwendig, zusätzlich eine «Taskforce Asyl» einzurichten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 914d15e3e2ee
+    kindHashes:
+      teaser: 0ffabbf59e86
+      summary: 9b19546f3902
+      summaryEasy: 49322830f7a9
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10131
+      outputTokens: 2152
+      seconds: 22.4
+      calls: 6
+      chf: 0.012535
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Zu den Aufgaben der Taskforce gehören die Untersuchung der aktuellen Situation, die Stärkung der Koordination zwischen den Behörden, die Überwachung von Massnahmen sowie Vorschläge zur Anpassung der Asylgesetzgebung.
+  quote: |-
+    Die Taskforce hat folgende Aufgaben:
+    1. Die aktuelle Situation im Asylbereich umfassend untersuchen. Dazu gehört, dass Herausforderungen, Engpässe und Schwachstellen in den bestehenden Verfahren und Strukturen erkannt werden.
+    2. Die Zusammenarbeit und Koordination zwischen den zuständigen Behörden auf Bundes-, Kantons- und Gemeindeebene sowie mit betroffenen Nichtregierungsorganisationen und unabhängigen Fachleuten verstärken. Damit sollen die Herausforderungen ganzheitlich und koordiniert bewältigt werden.
+    3. Die Umsetzung der getroffenen Massnahmen überwachen und diese regelmässig beurteilen.
+    4. Auf der Grundlage der erzielten Ergebnisse notwendige Anpassungen in der Asylgesetzgebung vorschlagen; insbesondere, um die Verfahren effizienter zu gestalten, aber auch, um die Unterbringung und Integration schutzsuchender Personen zu gewährleisten.
+  reason: Zitat hat 855 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:20+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:506fb835d509a9e9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233886
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18465
+    outputTokens: 1804
+    seconds: 25.7
+    calls: 8
+    chf: 0.004415
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Personen vom Bund, aus Kantonen, Gemeinden und Fachleute»: Die Zitate nennen auch Nichtregierungsorganisationen als Mitglieder, der Satz lässt diese aus.'
+    previous:
+      de.summaryEasy.4: Mitglied sein sollen Personen vom Bund, aus Kantonen, Gemeinden und Fachleute.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

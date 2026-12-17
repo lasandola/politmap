@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 24.430, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240430
+number: '24.430'
+title:
+  de: Elektronische Überwachung bei teilbedingten Strafen. Die Gesamtdauer der Strafe ist massgeblich
+  fr: Surveillance électronique en cas de sursis partiel. Considérer la durée totale de la peine
+  it: Sorveglianza elettronica in caso di pene con condizionale parziale. La durata complessiva della pena è determinante
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Präzisierung zur elektronischen Überwachung bei teilbedingten Strafen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert, dass bei teilbedingten Strafen die Gesamtdauer der Strafe für die elektronische Überwachung massgeblich ist.
+      facts: [f1]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Es geht um die elektronische Überwachung bei Strafen.
+      facts: [f1]
+    - text: Die Gesamtdauer der Strafe soll dabei entscheidend sein.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une précision sur la surveillance électronique en cas de sursis partiel.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande qu'en cas de sursis partiel, la durée totale de la peine soit déterminante pour la surveillance électronique.
+      facts: [f1]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la loi.
+      facts: [f1]
+    - text: Il s'agit de la surveillance électronique pour les peines.
+      facts: [f1]
+    - text: La durée totale de la peine doit être déterminante.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede una precisazione sulla sorveglianza elettronica in caso di pene con condizionale parziale.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede che, in caso di pene con condizionale parziale, sia determinante la durata complessiva della pena per la sorveglianza elettronica.
+      facts: [f1]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una modifica della legge.
+      facts: [f1]
+    - text: Riguarda la sorveglianza elettronica per le pene.
+      facts: [f1]
+    - text: La durata complessiva della pena deve essere determinante.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Präzisierung des Strafgesetzbuchs, wonach bei teilbedingten Strafen die Gesamtdauer der Strafe für die elektronische Überwachung massgeblich ist.
+  quote: 'Art. 79b Abs 1 lit. a StGB (Elektronische Überwachung) enthält den Zusatz: Bei teilbedingten Strafen ist die Gesamtdauer der Strafe (bedingter und unbedingter Teil) massgeblich.'
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung kann die elektronische Überwachung gesetzlich bei einer Freiheitsstrafe von bis zu 12 Monaten angeordnet werden.
+  quote: Die elektronische Überwachung (Fussfessel) kann gemäss Gesetz angeordnet werden bei einer Freiheitsstrafe von bis zu 12 Monaten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch ein Bundesgerichtsurteil vom 18. März 2024 mittelschwere bis schwere Freiheitsstrafen eine massive Milderung erfahren.
+  quote: Durch ein neues Bundesgerichtsurteil vom 18. März 2024, welches zur Änderung der bisherigen, bewährten Bundesgerichtspraxis geführt hat, erfahren mittelschwere bis schwere Freiheitsstrafen eine massive Milderung.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der Präzisierung ist es, dass die Gesamtstrafe entscheidend bleibt, ob ein Vollzug mit elektronischer Überwachung möglich ist, und diese somit nicht höher als ein Jahr sein darf.
+  quote: Durch die obgenannte Präzisierung im Gesetz wird klar festgehalten, dass die Gesamtstrafe bei der Berechnung entscheidend ist, ob ein Vollzug mit Electronic Monitoring möglich ist, diese also nicht höher als ein Jahr sein darf.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: fd2eb27426d1
+    kindHashes:
+      teaser: 304cf1942ee4
+      summary: 7e257664c943
+      summaryEasy: f9c3a624c3dc
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 13182
+      outputTokens: 2932
+      seconds: 106.0
+      calls: 9
+      chf: 0.016705
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«pour les peines»: Der deutsche Satz sagt ''bei Strafen'', nicht ''für Strafen''; es geht spezifisch um teilbedingte Strafen, nicht um Strafen allgemein'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«per le pene»: Der deutsche Satz sagt «bei Strafen», die Übersetzung sagt «per le pene» (für die Strafen), was eine andere Bedeutung hat – es geht um die elektronische Überwachung im Kontext von Strafen, nicht um eine Überwachung für die Strafen selbst.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:24+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:06d2c622023168e5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240430
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  usage:
+    inputTokens: 21339
+    outputTokens: 1558
+    seconds: 31.3
+    calls: 11
+    chf: 0.004891
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«eine Regelung im Strafgesetzbuch ändern»: Das Zitat spricht von einem Zusatz zu Art. 79b StGB, nicht von einer Änderung einer bestehenden Regelung.'
+    previous:
+      de.summaryEasy.1: Eine parlamentarische Initiative will eine Regelung im Strafgesetzbuch ändern.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Eine parlamentarische Initiative fordert einen Zusatz im Strafgesetzbuch.
+      - Es geht um die elektronische Überwachung bei teilbedingten Strafen.
+      - Dabei soll die Gesamtdauer der Strafe entscheidend sein.
+      - Laut Begründung darf die Gesamtstrafe für diese Überwachung höchstens ein Jahr betragen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6109
+        outputTokens: 331
+        seconds: 7.2
+        calls: 3
+        chf: 0.001354
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4193
+        outputTokens: 598
+        seconds: 18.6
+        calls: 3
+        chf: 0.00431
+        structuredOutput: json_schema

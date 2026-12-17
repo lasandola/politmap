@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 24.3515, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243515
+number: '24.3515'
+title:
+  de: Asylsuchende, die ein sicheres Land durchqueren, sind keine Flüchtlinge
+  fr: Les requérants d'asile qui transitent par un pays sûr ne sont pas des réfugiés
+  it: I richiedenti l’asilo che transitano attraverso un Paese sicuro non sono rifugiati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, dass Personen, die einen sicheren Staat durchquert haben, nicht als Flüchtlinge gelten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Ergänzung des Asylgesetzes, wonach Personen, die einen sicheren Staat durchquert haben, in dem sie ein Asylgesuch hätten einreichen können, nicht als Flüchtlinge gelten.
+      facts: [f1]
+    - text: Laut Begründung soll die Anziehungswirkung auf Angehörige armer Staaten verringert werden, da sich viele Asylsuchende primär von wirtschaftlichen Aspekten leiten liessen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Die Motion will eine Änderung im Asylgesetz.
+      facts: [f1]
+    - text: Personen sollen nicht als Flüchtlinge gelten, wenn sie einen sicheren Staat durchquert haben.
+      facts: [f1]
+    - text: Dort hätten sie ein Asylgesuch einreichen können.
+      facts: [f1]
+    - text: Laut Begründung lassen sich viele Asylsuchende von wirtschaftlichen Aspekten leiten.
+      facts: [f2]
+    - text: Laut Begründung soll die Anziehungswirkung auf Menschen aus armen Staaten sinken.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande que les personnes ayant transité par un État sûr ne soient pas considérées comme des réfugiés.
+      facts: [f1]
+    summary:
+    - text: La motion demande un complément à la loi sur l'asile, selon lequel ne sont pas des réfugiés les personnes qui ont transité par un État sûr dans lequel elles auraient pu déposer une demande d'asile.
+      facts: [f1]
+    - text: Selon le développement, l'appel d'air pour les ressortissants de pays pauvres doit être réduit, car nombre de requérants d'asile seraient guidés avant tout par des motifs économiques.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: La motion veut une modification de la loi sur l'asile.
+      facts: [f1]
+    - text: Les personnes ne doivent pas être des réfugiés si elles ont transité par un État sûr.
+      facts: [f1]
+    - text: Elles auraient pu y déposer une demande d'asile.
+      facts: [f1]
+    - text: Selon le développement, nombre de requérants d'asile sont guidés par des motifs économiques.
+      facts: [f2]
+    - text: Selon le développement, l'appel d'air pour les personnes de pays pauvres doit diminuer.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede che le persone che hanno attraversato uno Stato sicuro non siano considerate rifugiati.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede un'integrazione della legge sull'asilo, secondo cui non sono rifugiati le persone transitate attraverso uno Stato sicuro nel quale avrebbero potuto depositare una domanda d'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, l'attrattiva per i cittadini di Stati poveri dovrebbe essere ridotta, poiché molti richiedenti l'asilo sarebbero guidati primariamente da aspetti economici.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: La mozione vuole un cambiamento nella legge sull'asilo.
+      facts: [f1]
+    - text: Le persone non devono essere considerate rifugiati se hanno attraversato uno Stato sicuro.
+      facts: [f1]
+    - text: Lì avrebbero potuto depositare una domanda d'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, molti richiedenti l’asilo sono guidati da aspetti economici.
+      facts: [f2]
+    - text: Secondo la motivazione, l'attrattiva per le persone di Stati poveri deve diminuire.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Ergänzung des Asylgesetzes, wonach Personen, die einen sicheren Staat durchquert haben, in dem sie ein Asylgesuch hätten einreichen können, nicht als Flüchtlinge gelten.
+  quote: Keine Flüchtlinge sind Personen, die einen sicheren Staat durchquert haben, in dem sie ein Asylgesuch einreichen konnten oder hätten einreichen können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Asylsuchende mehrere sichere Staaten durchqueren und sich dabei primär von wirtschaftlichen Aspekten leiten lassen.
+  quote: Diese Asylsuchenden lassen sich dabei vor allem von wirtschaftlichen Aspekten leiten; es handelt sich also häufig nicht mehr um eine letzte Möglichkeit, um das Überleben zu sichern
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die beantragte Gesetzesänderung soll die Anziehungswirkung auf Angehörige armer Staaten verringern.
+  quote: Dadurch kann die Anziehungswirkung, die durch diese Gesetzeslücke auf viele Angehörige von armen Staaten ausgeübt wird, weiter verringert werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5646167bc382
+    kindHashes:
+      teaser: 9c08b14abcda
+      summary: 6a61b512e703
+      summaryEasy: 29dc0a1806a3
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10593
+      outputTokens: 2459
+      seconds: 88.8
+      calls: 6
+      chf: 0.013733
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«sont guidés»: Der deutsche Satz sagt «lassen sich leiten» (Passiv/Reflexiv, suggeriert Einfluss von aussen), die Übersetzung sagt «sont guidés» (aktiv, suggeriert Selbststeuerung), was eine Nuance ändert.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«molti richiedenti l''asilo»: Der deutsche Satz sagt «viele Asylsuchende», nicht «viele Asylbewerber/Asylsuchende» – aber das ist keine Tatsachenänderung. Warte: Der deutsche Satz hat «liessen» (Konjunktiv/Konjunktiv II), das Italienische hat «sarebbero» (Konditional). Das ist korrekt. Aber: Der deutsche Satz sagt «soll... verringert werden», das Italienische hat «dovrebbe essere ridotta» – das ist korrekter Konjunktiv. Kein Befund. Warte nochmals: Der deutsche Satz hat «Angehörige armer Staaten», das Italienische hat «cittadini di Stati poveri» – «Bürger» statt «Angehörige». Das ist leicht anders, aber keine Tatsachenänderung. Hmm, aber «cittadini» = Staatsbürger, «Angehörige» = Personen, die zu einem Staat gehören. Das ist enger. Aber keine Tatsachenänderung im Sinne des Auftrags. OK.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5207/20261211T151853Z
+  downloadedAt: '2026-12-11T15:19:37+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9b0494db01e62ebb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243515
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14636
+    outputTokens: 1594
+    seconds: 33.2
+    calls: 8
+    chf: 0.003565
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«in die Schweiz»: Die Zitate sprechen von wirtschaftlichen Aspekten allgemein, nicht spezifisch von der Schweiz als Ziel.'
+    previous:
+      de.summaryEasy.4: Laut Begründung wollen viele Asylsuchende aus wirtschaftlichen Gründen in die Schweiz.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

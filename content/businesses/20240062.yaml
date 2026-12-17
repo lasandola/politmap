@@ -1,0 +1,258 @@
+# KI-Texte zu Geschäft 24.062, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240062
+number: '24.062'
+title:
+  de: Doppelbesteuerung. Abkommen mit Jordanien
+  fr: Doubles impositions. Convention avec la Jordanie
+  it: Doppie imposizioni. Convenzione con la Giordania
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will ein Doppelbesteuerungsabkommen mit Jordanien genehmigen.
+      facts: [f1]
+    summary:
+    - text: Das am 13. Dezember 2023 unterzeichnete Abkommen soll die Doppelbesteuerung von natürlichen und juristischen Personen bei Einkommenssteuern vermeiden.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Der Bundesrat will ein Abkommen mit Jordanien genehmigen.
+      facts: [f1]
+    - text: Es soll verhindern, dass Personen Steuern doppelt bezahlen müssen.
+      facts: [f2]
+    - text: Das Abkommen wurde am 13. Dezember 2023 unterzeichnet.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut approuver une convention contre les doubles impositions avec la Jordanie.
+      facts: [f1]
+    summary:
+    - text: La convention signée le 13 décembre 2023 doit éviter la double imposition des personnes physiques et morales en matière d'impôts sur le revenu.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut approuver une convention avec la Jordanie.
+      facts: [f1]
+    - text: Elle doit éviter que des personnes paient des impôts deux fois.
+      facts: [f2]
+    - text: La convention a été signée le 13 décembre 2023.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole approvare una convenzione per evitare le doppie imposizioni con la Giordania.
+      facts: [f1]
+    summary:
+    - text: La convenzione, firmata il 13 dicembre 2023, mira a evitare la doppia imposizione di persone fisiche e giuridiche nell'ambito dell'imposta sul reddito.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole approvare un accordo con la Giordania.
+      facts: [f1]
+    - text: L'accordo deve evitare che le persone paghino le tasse due volte.
+      facts: [f2]
+    - text: L'accordo è stato firmato il 13 dicembre 2023.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zur Genehmigung eines Doppelbesteuerungsabkommens (DBA) mit Jordanien verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 21. August 2024 die Botschaft zur Genehmigung eines Doppelbesteuerungsabkommens (DBA) mit Jordanien verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen soll die Doppelbesteuerung von natürlichen und juristischen Personen bei Einkommenssteuern vermeiden.
+  quote: Es vermeidet die Doppelbesteuerung von natürlichen und juristischen Personen mit internationalen Anknüpfungspunkten im Bereich der Einkommenssteuern, beispielsweise bei der Besteuerung von Dividenden, Zinsen und Lizenzgebühren.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sieht das DBA eine Missbrauchsklausel vor, um die Inanspruchnahme von Vergünstigungen durch Personen ohne Ansässigkeit in der Schweiz oder Jordanien zu verhindern.
+  quote: Es sieht namentlich eine Missbrauchsklausel vor. Diese soll verhindern, dass eine Person, die weder in der Schweiz noch in Jordanien ansässig ist, im DBA vorgesehene Vergünstigungen in Anspruch nimmt.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen enthält eine Amtshilfeklausel zum Informationsaustausch auf Ersuchen.
+  quote: Das DBA enthält ausserdem eine Amtshilfeklausel gemäss aktuellem internationalem Standard zum Informationsaustausch auf Ersuchen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das am 13. Dezember 2023 unterzeichnete Abkommen bedarf noch der Genehmigung durch die Eidgenössischen Räte sowie die zuständige Stelle in Jordanien.
+  quote: Es wurde am 13. Dezember 2023 unterzeichnet. Bevor das Abkommen in Kraft treten kann, muss es in der Schweiz noch von den Eidgenössischen Räten und in Jordanien von der zuständigen Stelle genehmigt werden.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: cd521a6d0f23
+    kindHashes:
+      teaser: feab460f5399
+      summary: 5b802da3002e
+      summaryEasy: 5e17bcc53967
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4333
+      outputTokens: 462
+      seconds: 5.9
+      calls: 3
+      chf: 0.003986
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:14+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f4490337786703b3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240062
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7021
+    outputTokens: 1034
+    seconds: 13.7
+    calls: 4
+    chf: 0.001818
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

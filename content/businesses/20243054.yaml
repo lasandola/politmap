@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 24.3054, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243054
+number: '24.3054'
+title:
+  de: Kürzung der Entschädigungen für Ratsmitglieder bei freiwilligen Abwesenheiten wie Auszeiten und Ferien ab 14 Tagen
+  fr: Réduction des indemnités et contributions allouées aux parlementaires en cas d'absence volontaire de 14 jours ou plus
+  it: Riduzione delle indennità versate ai membri parlamentari per assenze volontarie quali interruzione dell'attività e vacanze a partire da 14 giorni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Kürzung der Entschädigungen für Ratsmitglieder bei freiwilligen Abwesenheiten ab 14 Tagen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Anpassung der Verordnung der Bundesversammlung zum Parlamentsressourcengesetz, damit freiwillige Abwesenheiten ab 14 Tagen zu einer Kürzung der Jahreseinkommen und -entschädigungen führen.
+      facts: [f1]
+    - text: Laut Begründung sollen Steuerzahler nicht für freiwillige Auszeiten von Parlamentariern aufkommen.
+      facts: [f2]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion fordert eine Regelung für freiwillige Abwesenheiten.
+      facts: [f1]
+    - text: Wer 14 Tage oder länger fehlt, soll weniger Geld erhalten.
+      facts: [f1]
+    - text: Das betrifft die Jahreseinkommen und die Jahresentschädigungen.
+      facts: [f1]
+    - text: Laut Begründung sollen Steuerzahler diese Auszeiten nicht bezahlen.
+      facts: [f2]
+    - text: Die Ablehnung der Motion wird beantragt.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une réduction des indemnités des parlementaires en cas d'absence volontaire dès 14 jours.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de l’ordonnance de l’Assemblée fédérale relative à la loi sur les moyens alloués aux parlementaires afin que toute absence volontaire de 14 jours ou plus entraîne une réduction de l’indemnité annuelle et de la contribution annuelle aux dépenses.
+      facts: [f1]
+    - text: Selon le développement, les contribuables ne doivent pas supporter les coûts des absences volontaires des parlementaires.
+      facts: [f2]
+    - text: Le rejet de la motion est proposé.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion demande une règle pour les absences volontaires.
+      facts: [f1]
+    - text: Toute personne absente 14 jours ou plus recevrait moins d'argent.
+      facts: [f1]
+    - text: Cela concerne l'indemnité annuelle et la contribution annuelle aux dépenses.
+      facts: [f1]
+    - text: Selon le développement, les contribuables ne doivent pas payer ces absences.
+      facts: [f2]
+    - text: Le rejet de la motion est proposé.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una riduzione delle indennità per i membri del Parlamento in caso di assenze volontarie dai 14 giorni.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede un adeguamento dell'ordinanza dell'Assemblea federale concernente la legge sulle indennità parlamentari, affinché le assenze volontarie a partire da 14 giorni comportino una riduzione del reddito e delle indennità annui.
+      facts: [f1]
+    - text: Secondo la motivazione, i contribuenti non devono pagare per le pause volontarie dei parlamentari.
+      facts: [f2]
+    - text: Si propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione chiede una regola per le assenze volontarie.
+      facts: [f1]
+    - text: Chi manca per 14 giorni o più deve ricevere meno soldi.
+      facts: [f1]
+    - text: Questo riguarda il reddito e le indennità annui.
+      facts: [f1]
+    - text: Secondo la motivazione, i contribuenti non devono pagare queste pause.
+      facts: [f2]
+    - text: Si propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Verordnung der Bundesversammlung zum Parlamentsressourcengesetz, damit freiwillige Abwesenheiten ab 14 Tagen zu einer Kürzung der Jahreseinkommen und -entschädigungen führen.
+  quote: Das Büro wird beauftragt, Art. 12 der Verordnung der Bundesversammlung zum Parlamentsressourcengesetz entsprechend anzupassen, dass jegliche frewillige Abwesenheiten wie Auszeiten oder Ferien ab 14 Tagen zu einer Kürzung der Jahreseinkommen und -entschädigungen führen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Steuerzahler nicht für freiwillige Auszeiten von Parlamentariern aufkommen sollten.
+  quote: Dies sei allen Parlamentariern gegönnt - allerdings sollte nicht der Steuerzahler dafür aufkommen müssen.
+- id: f3
+  field: response
+  lang: de
+  statement: Aktuell sieht die Verordnung eine Kürzung der Einkommen und Entschädigungen vor, wenn ein Ratsmitglied ein Quartal oder länger aus anderen als Krankheits- oder Unfallgründen fehlt.
+  quote: Die Jahreseinkommen und –entschädigungen werden angemessen gekürzt, wenn ein Ratsmitglied während eines Quartals oder länger aus andern als Krankheits- oder Unfallgründen nicht an den Arbeiten seines Rates und der Kommissionen teilnimmt.
+- id: f4
+  field: response
+  lang: de
+  statement: Das Jahreseinkommen beträgt derzeit 26'000 CHF und die Jahresentschädigung 33'000 CHF.
+  quote: Das Jahreseinkommen für die Vorbereitung der Ratsarbeit beträgt gemäss Artikel 2 des Parlamentsressourcengesetzes (PRG; SR 171.21) aktuell 26'000 CHF, die Jahresentschädigung als Beitrag zur Deckung der Personal- und Sachausgaben, die zur Erfüllung des parlamentarischen Mandates dienen, beläuft sich auf 33'000 CHF (Art. 3a PRG).
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Das Büro beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6d9ad2229d4e
+    kindHashes:
+      teaser: 5f12fe8f2671
+      summary: 8cbc07939e9b
+      summaryEasy: d8208b7e35f9
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10025
+      outputTokens: 1943
+      seconds: 57.2
+      calls: 6
+      chf: 0.011844
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«contribution annuelle aux dépenses»: Der deutsche Satz nennt nur ''Jahresentschädigungen'', die französische Übersetzung fügt explizit ''contribution annuelle aux dépenses'' hinzu, was eine zusätzliche Kategorie darstellt'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«contribution annuelle aux dépenses»: Der deutsche Satz nennt nur ''Jahresentschädigungen'', die französische Übersetzung fügt ''contribution annuelle aux dépenses'' als zweite Kategorie hinzu'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Büro ist eine Kürzung bei Abwesenheiten ab 14 Tagen nicht praktikabel, da dies zu einem hohen administrativen Aufwand führen würde.
+  quote: Die Umsetzung einer Kürzung bei Abwesenheiten ab 14 Tage ist nach Ansicht des Büros zudem nicht praktikabel. [...] Die Kürzungen zu berechnen und die Pauschalen entsprechend zu kürzen, würde zu einem hohen administrativen Aufwand führen und die Grundidee dieser Pauschalen unterlaufen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5614ba1b35647a45
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243054
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: drafts.competentOrgans.organ
+    key: '10027'
+    business: 20250003
+    de:
+      name: Verwaltungsdelegation
+      abbreviation: VD
+    fr:
+      name: Délégation administrative
+      abbreviation: DA
+    it:
+      name: Delegazione amministrativa
+      abbreviation: VD
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 15465
+    outputTokens: 1757
+    seconds: 28.2
+    calls: 7
+    chf: 0.003796
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Das Büro»: Der Antragsteller der Ablehnung ist nicht genannt; laut Zitat steht nur «Ablehnung» ohne Akteursangabe.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Das Büro»: Der Antragsteller der Ablehnung ist nicht genannt; laut Zitat steht nur «Ablehnung» ohne Akteursangabe.'
+    previous:
+      de.summary.3: Das Büro beantragt die Ablehnung der Motion.
+      de.summaryEasy.5: Das Büro beantragt die Ablehnung der Motion.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]

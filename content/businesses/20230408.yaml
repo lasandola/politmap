@@ -1,0 +1,391 @@
+# KI-Texte zu Geschäft 23.408, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230408
+number: '23.408'
+title:
+  de: Limitierung der parlamentarischen Initiativen und Vorstösse
+  fr: Limitation du nombre d'initiatives et d'interventions parlementaires
+  it: Limitare le iniziative e gli interventi parlamentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Begrenzung der Anzahl der Vorstösse pro Parlamentarier.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass die Anzahl der parlamentarischen Initiativen und Vorstösse pro Parlamentarier und Legislatur auf höchstens 32 begrenzt wird.
+      facts: [f1]
+    - text: Von dieser Beschränkung sind Fraktionsvorstösse, Anfragen, aktuelle Fragen in der Fragestunde sowie Interpellationen nicht betroffen.
+      facts: [f2]
+    - text: Laut Begründung belaste die hohe Anzahl an Initiativen, Motionen und Postulaten den Nationalrat übermässig.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Anzahl der Vorstösse begrenzen.
+      facts: [f1]
+    - text: Ein Parlamentarier soll pro Legislatur höchstens 32 Vorstösse einreichen dürfen.
+      facts: [f1]
+    - text: Fraktionsvorstösse, Anfragen und Interpellationen gehören nicht zu dieser Grenze.
+      facts: [f2]
+    - text: Laut Begründung gibt es zu viele Initiativen, Motionen und Postulate.
+      facts: [f3]
+    - text: Laut Begründung belaste dies den Nationalrat zu stark.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande de limiter le nombre d'interventions par parlementaire.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande que le nombre d'initiatives parlementaires et d'interventions par parlementaire et par législature soit limité à 32 au maximum.
+      facts: [f1]
+    - text: Les interventions des groupes parlementaires, les questions, les questions posées dans le cadre de l'heure des questions ainsi que les Interpellation (Ip.) ne sont pas concernées par cette limitation.
+      facts: [f2]
+    - text: Selon le développement, le nombre élevé d'initiatives, de motions et de postulats surcharge le Conseil national.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut limiter le nombre d'interventions.
+      facts: [f1]
+    - text: Un parlementaire ne devrait pouvoir déposer que 32 interventions maximum par législature.
+      facts: [f1]
+    - text: Les interventions des groupes, les questions et les interpellations ne comptent pas.
+      facts: [f2]
+    - text: Selon le développement, il y a trop d'initiatives, de motions et de postulats.
+      facts: [f3]
+    - text: Selon le développement, cela surcharge trop le Conseil national.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di limitare il numero di interventi per parlamentare.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede che il numero di iniziative e interventi parlamentari per parlamentare e legislatura sia limitato a un massimo di 32.
+      facts: [f1]
+    - text: Da questa limitazione sono esclusi gli interventi dei gruppi parlamentari, le interrogazioni, le domande di attualità poste nell'ora delle domande e le interpellanze.
+      facts: [f2]
+    - text: Secondo la motivazione, l'elevato numero di iniziative parlamentari, mozioni e postulati sovraccarica eccessivamente il Consiglio nazionale.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole limitare il numero di interventi.
+      facts: [f1]
+    - text: Un parlamentare dovrebbe poter presentare al massimo 32 interventi per legislatura.
+      facts: [f1]
+    - text: Interventi dei gruppi, interrogazioni e interpellanze non contano in questo limite.
+      facts: [f2]
+    - text: Secondo la motivazione ci sono troppe iniziative parlamentari, mozioni e postulati.
+      facts: [f3]
+    - text: Secondo la motivazione ciò sovraccarica troppo il Consiglio nazionale.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Es wird vorgeschlagen, Artikel 25 des Geschäftsreglements des Nationalrats so zu ergänzen, dass die Anzahl der parlamentarischen Initiativen und Vorstösse pro Parlamentarier und Legislatur auf höchstens 32 begrenzt wird.
+  quote: Das Geschäftsreglements des Nationalrats (GRN) sei in Artikel 25 dahingehend zu ergänzen, dass ein Parlamentarier während einer Legislatur höchstens 32 parlamentarische Initiativen und Vorstösse einreichen darf.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bestimmte Vorstossarten wie Fraktionsvorstösse, Anfragen, aktuelle Fragen in der Fragestunde sowie Interpellationen sollen von dieser Beschränkung ausgenommen sein.
+  quote: Von dieser Beschränkung nicht betroffen sind Fraktionsvorstösse, Anfragen, aktuelle Fragen in der Fragestunde sowie Interpellationen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die hohe Anzahl an Initiativen, Motionen und Postulaten den Nationalrat übermässig belaste.
+  quote: Die ständig steigende Flut von parlamentarischen Initiativen, Motionen und Postulaten belastet den Nationalrat in unverantwortlichem Masse.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen Fragen der Fragestunde, Anfragen und Interpellationen nicht beschränkt werden, da sie geringere Kosten verursachen.
+  quote: Fragen der Fragestunde, Anfragen und Interpellationen sollen der Beschränkung nicht unterliegen, weil sie vergleichsweise geringe Kostenfolgen auslösen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, Fraktionsvorstösse nicht zu beschränken, da diese in der Regel übergeordnete politische Anliegen behandeln.
+  quote: Ebenfalls sollen die Fraktionsvorstösse nicht beschränkt werden, weil diese in der Regel übergeordnete politische Anliegen aufnehmen und darum grösseres Gewicht haben.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 50.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.6, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Postulat (Po.)»: amtlich «Postulat (Po.)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: '«Interpellation (Ip.)»: amtlich «Interpellation (Ip.)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: '«Interpellation (Ip.)»: amtlich «Interpellanza (Ip.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: '«Postulat (Po.)»: amtlich «Postulato (Po.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: '«Interpellation (Ip.)»: amtlich «Interpellanza (Ip.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Interpellation»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: dc44968e74b0
+    kindHashes:
+      teaser: 40a800f2ad21
+      summary: 4e218b8367e0
+      summaryEasy: ca288834f1d4
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11367
+      outputTokens: 3277
+      seconds: 54.3
+      calls: 7
+      chf: 0.016651
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les questions posées dans le cadre de l''heure des questions»: Der deutsche Satz nennt nur ''aktuelle Fragen in der Fragestunde'', nicht explizit ''Fragen, die im Rahmen der Fragestunde gestellt werden'' – aber dies ist im Kontext ähnlich. Jedoch: Die Übersetzung fügt ''questions'' als separate Kategorie hinzu, während der deutsche Satz nur ''aktuelle Fragen in der Fragestunde'' und ''Anfragen'' unterscheidet. Die Übersetzung listet ''questions'' und ''questions posées dans le cadre de l''heure des questions'' als zwei separate Punkte, was eine Aufspaltung der deutschen Kategorie ''Anfragen'' darstellt. Genauer: Der deutsche Satz hat ''Anfragen'' und ''aktuelle Fragen in der Fragestunde'' als zwei Elemente; die französische Übersetzung hat ''questions'', ''questions posées dans le cadre de l''heure des questions'' sowie die Interpellationen – dies sind drei Elemente statt vier im Deutschen. Die Kategorie ''Anfragen'' fehlt als solche; ''questions'' ist unklar. Warte – nein: Der deutsche Satz hat vier Elemente: Fraktionsvorstösse, Anfragen, aktuelle Fragen in der Fragestunde, Interpellationen. Die französische Übersetzung hat: interventions des groupes parlementaires, questions, questions posées dans le cadre de l''heure des questions, Interpellation (Ip.). Das sind auch vier Elemente. ''Anfragen'' = ''questions'', ''aktuelle Fragen in der Fragestunde'' = ''questions posées dans le cadre de l''heure des questions''. Dies ist eine sinnvolle Übersetzung. Aber: ''questions'' allein ist nicht ''Anfragen'' in der amtlichen Begriffsliste – die amtliche Übersetzung ist nicht gegeben, aber ''Anfrage'' ist nicht in der Begriffsliste. Dennoch ist ''questions'' für ''Anfragen'' akzeptabel. Allerdings: Die Übersetzung fügt ''questions posées dans le cadre de l''heure des questions'' hinzu, was ausführlicher ist als ''aktuelle Fragen in der Fragestunde''. Dies ist keine neue Tatsache, sondern nur ausführlichere Wiedergabe. Tatsächlich keine neue Tatsache. Aber warte – ich muss genauer prüfen: Der deutsche Satz sagt ''aktuelle Fragen in der Fragestunde''. Die französische Übersetzung sagt ''questions posées dans le cadre de l''heure des questions'' – das entspricht ''Fragen, die im Rahmen der Fragestunde gestellt werden''. ''Aktuelle Fragen'' sind eine spezifische Art von Fragen in der Fragestunde. Die Übersetzung lässt ''aktuelle'' weg und sagt allgemeiner ''Fragen, die im Rahmen der Fragestunde gestellt werden''. Das ist keine neue Tatsache, nur weniger spezifisch. Aber: Die Übersetzung hat zusätzlich ''questions'' als separate Kategorie vor den Fragestundenfragen. Sind ''questions'' und ''questions posées dans le cadre de l''heure des questions'' zwei verschiedene Dinge? Das würde bedeuten, dass ''Anfragen'' = ''questions'' und ''aktuelle Fragen in der Fragestunde'' = ''questions posées dans le cadre de l''heure des questions''. Das ist korrekt. Keine neue Tatsache. Ich ändere zu ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', aber die französische Übersetzung verwendet ''développement'' – dies ist jedoch die amtliche Bezeichnung laut Anweisung (''développement'' für Begründung). Kein Befund. Warte, ich prüfe erneut: Der deutsche Satz sagt ''Laut Begründung gibt es zu viele Initiativen, Motionen und Postulate.'' Die französische Übersetzung sagt ''Selon le développement, il y a trop d''initiatives, de motions et de postulats.'' Das ist korrekt. Aber: ''Postulate'' im Deutschen ist Plural von ''Postulat'', im Französischen ''postulats'' – korrekt. Kein Befund. Ich ändere zu ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«domande di attualità poste nell''ora delle domande»: Der deutsche Satz nennt nur ''aktuelle Fragen in der Fragestunde'', nicht dass diese ''gestellt'' werden'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:05+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:7f82f0c379cee89d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230408
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 15069
+    outputTokens: 1793
+    seconds: 25.9
+    calls: 8
+    chf: 0.003731
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«ausgenommen sein»: Die Zitate sagen, sie sind ''nicht betroffen'' (von der Beschränkung), nicht dass sie ''ausgenommen sein sollen''. Der Satz suggeriert, dass die Initiative eine Ausnahmeregelung vorsieht, während die Zitate sagen, dass diese Vorstösse gar nicht unter die Beschränkung fallen.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«darf»: Das Zitat sagt, das Geschäftsreglement ''sei zu ergänzen'', es ist ein Verlangen/Soll-Vorschlag. Der Satz behauptet mit ''darf'', es handle sich bereits um eine geltende Regelung.'
+    previous:
+      de.summary.2: Von dieser Beschränkung sollen Fraktionsvorstösse, Anfragen, aktuelle Fragen in der Fragestunde sowie Interpellationen ausgenommen sein.
+      de.summaryEasy.2: Ein Parlamentarier darf pro Legislatur höchstens 32 Vorstösse einreichen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]

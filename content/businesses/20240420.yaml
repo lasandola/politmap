@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 24.420, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240420
+number: '24.420'
+title:
+  de: AHV-Solidaritätsabgabe auf Millionen-Nachlässen
+  fr: Prélever un impôt solidaire sur les successions de plusieurs millions de francs pour financer l’AVS
+  it: Imposta di solidarietà sulle successioni multimilionarie per finanziare l’AVS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Steuer auf Millionen-Nachlässe zur Finanzierung der AHV.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass der Bund eine Steuer auf Millionen-Nachlässe natürlicher Personen zur Finanzierung der AHV erhebt.
+      facts: [f1]
+    - text: Die Kantone sollen die Steuer veranlagen und einziehen.
+      facts: [f2]
+    - text: Die Begründung schlägt einen Steuersatz von 10% mit einem Freibetrag von 5 Millionen Franken vor und sieht vor, dass die kantonale Steuerautonomie bei Erbschafts- und Schenkungssteuern erhalten bleibt.
+      facts: [f3, f4]
+    - text: Laut Begründung führt die 13. AHV-Rente ab 2032 zu Mehrausgaben von rund 5 Milliarden Franken.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Steuer.
+      facts: [f1]
+    - text: Diese Steuer gilt für Millionen-Nachlässe von natürlichen Personen.
+      facts: [f1]
+    - text: Das Geld soll die AHV finanzieren.
+      facts: [f1]
+    - text: Die Kantone sollen die Steuer einziehen.
+      facts: [f2]
+    - text: Die Begründung schlägt einen Steuersatz von 10% vor.
+      facts: [f3]
+    - text: Laut Begründung soll ein Betrag von 5 Millionen Franken steuerfrei bleiben.
+      facts: [f3]
+    - text: Laut Begründung soll die kantonale Steuerautonomie erhalten bleiben.
+      facts: [f4]
+    - text: Laut Begründung kostet die 13. AHV-Rente ab 2032 rund 5 Milliarden Franken mehr.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande un impôt sur les successions de plusieurs millions de francs pour l'AVS.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la Confédération prélève un impôt sur les successions de plusieurs millions de francs des personnes physiques pour financer l'AVS.
+      facts: [f1]
+    - text: Les cantons doivent fixer et lever cet impôt.
+      facts: [f2]
+    - text: Le développement propose un taux d'imposition de 10 % avec une franchise de 5 millions de francs et prévoit que l'autonomie fiscale des cantons en matière d'impôts sur les successions et les donations soit maintenue.
+      facts: [f3, f4]
+    - text: Selon le développement, la 13e rente AVS entraînera des dépenses supplémentaires d'environ 5 milliards de francs à partir de 2032.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut un nouvel impôt.
+      facts: [f1]
+    - text: Cet impôt concerne les successions de plusieurs millions de francs.
+      facts: [f1]
+    - text: L'argent doit financer l'AVS.
+      facts: [f1]
+    - text: Les cantons doivent lever cet impôt.
+      facts: [f2]
+    - text: Le développement propose un taux d'imposition de 10 %.
+      facts: [f3]
+    - text: Selon le développement, un montant de 5 millions de francs doit rester non imposable.
+      facts: [f3]
+    - text: Selon le développement, l'autonomie fiscale des cantons doit être maintenue.
+      facts: [f4]
+    - text: Selon le développement, la 13e rente AVS coûtera environ 5 milliards de francs de plus dès 2032.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un'imposta sulle successioni multimilionarie per finanziare l'AVS.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la Confederazione riscuota un'imposta sulle successioni multimilionarie delle persone fisiche per finanziare l'AVS.
+      facts: [f1]
+    - text: I Cantoni devono stabilire e riscuotere l'imposta.
+      facts: [f2]
+    - text: Secondo la motivazione, si propone un'aliquota del 10% con una franchigia di 5 milioni di franchi e si prevede che l'autonomia fiscale dei Cantoni in materia di imposte di successione e donazione rimanga garantita.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, la 13esima rendita AVS comporterà, a partire dal 2032, uscite supplementari per circa 5 miliardi di franchi.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova imposta.
+      facts: [f1]
+    - text: L'imposta riguarda le successioni multimilionarie di persone fisiche.
+      facts: [f1]
+    - text: Il denaro deve finanziare l'AVS.
+      facts: [f1]
+    - text: I Cantoni devono riscuotere l'imposta.
+      facts: [f2]
+    - text: Secondo la motivazione, si propone un'aliquota del 10%.
+      facts: [f3]
+    - text: Secondo la motivazione, un importo di 5 milioni di franchi deve restare esente.
+      facts: [f3]
+    - text: Secondo la motivazione, l'autonomia fiscale dei Cantoni deve restare garantita.
+      facts: [f4]
+    - text: Secondo la motivazione, la 13esima rendita AVS costerà circa 5 miliardi di franchi in più dal 2032.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, dass der Bund eine Steuer auf Millionen-Nachlässe natürlicher Personen zur Finanzierung der AHV erhebt.
+  quote: Der Bund erhebt zugunsten der Finanzierung der AHV eine Steuer auf Millionen-Nachlässe von natürlichen Personen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Veranlagung und Einziehung der Steuer soll durch die Kantone erfolgen.
+  quote: Die Steuer wird von den Kantonen veranlagt und eingezogen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt einen Steuersatz von 10% mit einem Freibetrag von 5 Millionen Franken vor.
+  quote: Vorstellbar wäre ein Steuersatz von 10%, wobei ein Freibetrag von 5 Millionen Franken unbesteuert bleiben würde.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll die kantonale Steuerautonomie bei Erbschafts- und Schenkungssteuern erhalten bleiben.
+  quote: Die Steuerautonomie der Kantone im Bereich der Erbschafts- und Schenkungssteuern bleibt unangetastet.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die 13. AHV-Rente ab 2032 zu Mehrausgaben von rund 5 Milliarden Franken führen wird.
+  quote: Die 13. AHV-Rente belastet die finanzielle Situation des Sozialwerks AHV zusätzlich, da mit Mehrausgaben von rund 5 Mia. CHF ab 2032 zu rechnen ist.
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 8
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 8
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 8
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 7eebae54256d
+    kindHashes:
+      teaser: bdac1fcdcca6
+      summary: ccd032a5e7ca
+      summaryEasy: 489ad9138e74
+    sentences: 39
+    findings: []
+    usage:
+      inputTokens: 5797
+      outputTokens: 1332
+      seconds: 33.7
+      calls: 3
+      chf: 0.007474
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«fixer et lever»: Der deutsche Satz sagt nur ''einziehen'', nicht auch ''veranlagen'' (fixer)'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«de plusieurs millions de francs»: Der deutsche Satz sagt nur ''Millionen-Nachlässe von natürlichen Personen'', nicht explizit ''de plusieurs millions'''
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«lever»: Der deutsche Satz sagt nur ''einziehen'', nicht auch ''veranlagen'' wie in fr.summary.2'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«stabilire e riscuotere»: Der deutsche Satz sagt nur ''einziehen'', nicht auch ''veranlagen'' (stabilire). Die Übersetzung fügt eine Tatsache hinzu.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:23+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:3e59c9613d3c5fea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240420
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  usage:
+    inputTokens: 10252
+    outputTokens: 1896
+    seconds: 33.8
+    calls: 5
+    chf: 0.002809
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
