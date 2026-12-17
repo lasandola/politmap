@@ -379,8 +379,9 @@ def main() -> None:
         "--snapshots-from",
         type=Path,
         help=(
-            "data/last_run.json eines früheren Laufs: genau dessen Snapshots nehmen, nichts "
-            "laden (Export wiederholen, z. B. mit --withhold-texts)"
+            "data/last_run.json eines früheren Laufs: genau dessen Snapshots, Sessionsliste "
+            "und Stichtag nehmen, nichts laden, kein API-Schlüssel (Export wiederholen, z. B. "
+            "mit --withhold-texts)"
         ),
     )
     due = sub.add_parser("due", help="Zeitplan: heute fällige Sessionen als JSON (stdout)")
@@ -521,7 +522,7 @@ def main() -> None:
         folder = parl_ws.latest_snapshot(c, args.session_id)
         _analyze(transform_parl_ws.load_session(folder, c), folder, withhold)
     elif args.command == "build":
-        from .build import build_legislature, reused_snapshots
+        from .build import build_legislature, reused_run
 
         c = council(args.council)
         withhold = _withhold(args.withhold_texts)
@@ -530,7 +531,7 @@ def main() -> None:
             if args.refresh:
                 raise SystemExit("--snapshots-from und --refresh schliessen sich aus")
             try:
-                reuse = reused_snapshots(args.snapshots_from, c)
+                reuse = reused_run(args.snapshots_from, c)
             except RuntimeError as e:
                 raise SystemExit(str(e)) from None
         # Export des letzten veröffentlichten Stands (im Workflow aus dem letzten Release der
