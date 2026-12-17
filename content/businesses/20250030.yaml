@@ -1,0 +1,333 @@
+# KI-Texte zu Geschäft 25.030, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250030
+number: '25.030'
+title:
+  de: Abkommen über Klimawandel, Handel und Nachhaltigkeit. Genehmigung
+  fr: Accord sur le changement climatique, le commerce et le développement durable. Approbation
+  it: Accordo sul cambiamento climatico, il commercio e la sostenibilità. Approvazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Abkommen über Klimawandel, Handel und Nachhaltigkeit genehmigen.
+      facts: [f1]
+    summary:
+    - text: Die Schweiz hat das Abkommen gemeinsam mit Costa Rica, Island und Neuseeland unterzeichnet.
+      facts: [f2]
+    - text: Das Abkommen nutzt handelspolitische Instrumente für den Übergang zu emissionsarmen, klimaresistenten und nachhaltigen Volkswirtschaften.
+      facts: [f3]
+    - text: Es sieht Verpflichtungen zur Handelsliberalisierung bei Umweltgütern und -dienstleistungen vor und untersagt neue Subventionen für fossile Energien.
+      facts: [f4, f5]
+    - text: Zudem stellt es unverbindliche Leitlinien zur Unterstützung von freiwilligen Umweltzeichen bereit, um Greenwashing zu vermeiden.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Schweiz hat ein Abkommen mit Costa Rica, Island und Neuseeland unterzeichnet.
+      facts: [f2]
+    - text: Das Abkommen nutzt den Handel für den Klimaschutz.
+      facts: [f3]
+    - text: Es will den Handel mit Umweltgütern und -dienstleistungen erleichtern.
+      facts: [f4]
+    - text: Neue Subventionen für fossile Energien sind verboten.
+      facts: [f5]
+    - text: Es gibt unverbindliche Leitlinien für Umweltzeichen gegen Greenwashing.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut approuver l'accord sur le changement climatique, le commerce et la durabilité.
+      facts: [f1]
+    summary:
+    - text: La Suisse a signé l'accord conjointement avec le Costa Rica, l'Islande et la Nouvelle-Zélande.
+      facts: [f2]
+    - text: L'accord utilise des instruments de politique commerciale pour la transition vers des économies à faibles émissions, résilientes face au changement climatique et durables.
+      facts: [f3]
+    - text: Il prévoit des engagements en matière de libéralisation du commerce des biens et services environnementaux et interdit toute nouvelle subvention aux énergies fossiles.
+      facts: [f4, f5]
+    - text: De plus, il prévoit des lignes directrices non contraignantes pour soutenir les labels écologiques volontaires afin d'éviter l'écoblanchiment.
+      facts: [f6]
+    summaryEasy:
+    - text: La Suisse a signé un accord avec le Costa Rica, l'Islande et la Nouvelle-Zélande.
+      facts: [f2]
+    - text: L'accord utilise le commerce pour la protection du climat.
+      facts: [f3]
+    - text: Il veut faciliter le commerce des biens et services environnementaux.
+      facts: [f4]
+    - text: Les nouvelles subventions aux énergies fossiles sont interdites.
+      facts: [f5]
+    - text: Il existe des lignes directrices non contraignantes pour les labels écologiques contre l'écoblanchiment.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole approvare l'Accordo sul cambiamento climatico, il commercio e la sostenibilità.
+      facts: [f1]
+    summary:
+    - text: La Svizzera ha firmato l'accordo insieme a Costa Rica, Islanda e Nuova Zelanda.
+      facts: [f2]
+    - text: L'accordo utilizza strumenti di politica commerciale per la transizione verso economie a basse emissioni, resilienti al cambiamento climatico e sostenibili.
+      facts: [f3]
+    - text: Prevede impegni per la liberalizzazione del commercio di beni e servizi ambientali e vieta nuovi sussidi per le energie fossili.
+      facts: [f4, f5]
+    - text: Inoltre, l'accordo fornisce linee guida non vincolanti per sostenere l'etichettatura ecologica volontaria, al fine di evitare il greenwashing.
+      facts: [f6]
+    summaryEasy:
+    - text: La Svizzera ha firmato un accordo con Costa Rica, Islanda e Nuova Zelanda.
+      facts: [f2]
+    - text: L'accordo usa il commercio per la protezione del clima.
+      facts: [f3]
+    - text: Vuole facilitare il commercio di beni e servizi ambientali.
+      facts: [f4]
+    - text: I nuovi sussidi per le energie fossili sono vietati.
+      facts: [f5]
+    - text: Esistono linee guida non vincolanti per le etichette ecologiche contro il greenwashing.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat das plurilaterale Abkommen über Klimawandel, Handel und Nachhaltigkeit (ACCTS) zur Genehmigung ans Parlament überwiesen.
+  quote: Der Bundesrat hat am 26. Februar 2025 das plurilaterale Abkommen über Klimawandel, Handel und Nachhaltigkeit (Agreement on Climate Change, Trade and Sustainability, ACCTS) zur Genehmigung ans Parlament überwiesen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz hat das Abkommen gemeinsam mit Costa Rica, Island und Neuseeland unterzeichnet.
+  quote: Die Schweiz hat dieses Abkommen gemeinsam mit Costa Rica, Island und Neuseeland unterzeichnet.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen nutzt handelspolitische Instrumente, um den Übergang zu nachhaltigen, klimaresistenten und emissionsarmen Volkswirtschaften zu unterstützen.
+  quote: Die von Costa Rica, Island, Neuseeland und der Schweiz vereinbarten Bestimmungen nutzen handelspolitische Instrumente zur Unterstützung des Übergangs zu emissionsarmen, klimaresistenten und nachhaltigen Volkswirtschaften.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das ACCTS sieht Verpflichtungen zur Handelsliberalisierung bei Umweltgütern und -dienstleistungen vor.
+  quote: Die mit dem ACCTS vereinbarten Verpflichtungen zur Handelsliberalisierung im Bereich von Umweltgütern und -dienstleistungen stärken den internationalen Handel und die internationalen Wertschöpfungsketten für umweltfreundliche Güter und Dienstleistungen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen untersagt neue Subventionen für fossile Energien und diszipliniert schädliche Subventionen in diesem Bereich.
+  quote: Zudem diszipliniert das Abkommen schädliche Subventionen für fossile Energien und untersagt die Einführung neuer Subventionen für fossile Energien, während bestehende, erlaubte Massnahmen nicht ausgeweitet werden dürfen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Zur Vermeidung von Greenwashing stellt das Abkommen unverbindliche Leitlinien für freiwillige Umweltzeichen bereit.
+  quote: Ferner stellt das ACCTS unverbindliche Leitlinien zur Unterstützung von freiwilligen Umweltzeichen (ecolabels) für Güter und Dienstleistungen zur Verfügung, damit die Qualität solcher Umweltzeichen gestärkt und sogenanntes Greenwashing vermieden werden kann.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f3838d9457d6
+    kindHashes:
+      teaser: 5112655e8b11
+      summary: 16bb5e058ea8
+      summaryEasy: 5153d5e71db8
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11496
+      outputTokens: 3081
+      seconds: 18.3
+      calls: 6
+      chf: 0.016141
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«avec»: Der deutsche Satz sagt nicht, dass die Schweiz das Abkommen ''mit'' den Ländern unterzeichnet hat, sondern nur dass sie es unterzeichnet hat und diese Länder gemeinsam dabei waren; ''gemeinsam mit'' im Deutschen bezieht sich auf das gleichzeitige Handeln, nicht unbedingt auf ein gemeinsames Abkommen zwischen allen. Die französische Übersetzung mit ''avec'' suggeriert ein Abkommen zwischen der Schweiz und diesen Ländern.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«per la protezione del clima»: Der deutsche Satz sagt ''für den Klimaschutz'', die Übersetzung sagt ''per la protezione del clima'' – das ist korrekt. Kein Befund. Warte: ''nutzt den Handel für den Klimaschutz'' vs ''usa il commercio per la protezione del clima'' – Bedeutungsgleich. Verdict ok.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«contro il greenwashing»: Der deutsche Satz sagt ''Leitlinien für Umweltzeichen gegen Greenwashing'', die Übersetzung sagt ''linee guida per le etichette ecologiche contro il greenwashing''. Das ist korrekt. Warte: ''gegen Greenwashing'' vs ''contro il greenwashing'' – Bedeutungsgleich. Verdict ok.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:57+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:99a3bb1cd0352f4d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250030
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17755
+    outputTokens: 1988
+    seconds: 29.9
+    calls: 8
+    chf: 0.004346
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«unverbindliche Leitlinien»: Die Zitate sagen ''Leitlinien'', nicht ''Regeln'' – aber der Satz sagt ''Leitlinien''. Warte: Der Satz sagt ''Leitlinien'', das Zitat sagt ''Leitlinien''. Aber der Satz sagt ''unverbindliche Leitlinien'', das Zitat sagt ''unverbindliche Leitlinien''. Korrektur: Der Satz sagt ''unverbindliche Leitlinien'', das Zitat sagt ''unverbindliche Leitlinien''. Der Fehler ist: Der Satz sagt ''Leitlinien'', das Zitat sagt ''Leitlinien''. Alles korrekt? Nein, warte – der Satz sagt ''unverbindliche Leitlinien'', das Zitat sagt ''unverbindliche Leitlinien''. Der Satz sagt ''zur Unterstützung von freiwilligen Umweltzeichen'', das Zitat sagt ''zur Unterstützung von freiwilligen Umweltzeichen''. Der Satz sagt ''um Greenwashing zu vermeiden'', das Zitat sagt ''damit... sogenanntes Greenwashing vermieden werden kann''. Das ist korrekt. Aber warte: Der Satz sagt ''Leitlinien'', das Zitat sagt ''Leitlinien''. Nein, ich muss nochmals prüfen. Der Satz: ''unverbindliche Leitlinien''. Das Zitat: ''unverbindliche Leitlinien''. Das stimmt überein. Aber der Satz sagt ''für freiwillige Umweltzeichen'', das Zitat sagt ''zur Unterstützung von freiwilligen Umweltzeichen''. Das ist eine sinngemäße Zusammenfassung. Der Satz sagt ''bereitstellt'', das Zitat sagt ''zur Verfügung stellt''. Das ist korrekt. Hmm, aber ''Leitlinien'' vs ''Leitlinien'' – das stimmt. Warte, ich lese nochmals: Der Satz sagt ''unverbindliche Leitlinien für freiwillige Umweltzeichen''. Das Zitat sagt ''unverbindliche Leitlinien zur Unterstützung von freiwilligen Umweltzeichen''. ''Für'' vs ''zur Unterstützung von'' – das ist eine sinngemäße Umformulierung. Aber warte – der Satz sagt ''Leitlinien'', nicht ''Regeln''. Das Zitat sagt ''Leitlinien''. Das ist korrekt. Ich muss prüfen: Sagt der Satz ''Regeln'' oder ''Leitlinien''? Der Satz sagt ''Leitlinien''. OK. Aber warte – bei summaryEasy.5 steht ''Regeln'', nicht ''Leitlinien''. Bei summary.4 steht ''Leitlinien''. Dann ist summary.4 korrekt. Lass mich nochmals summary.4 prüfen: ''Zudem stellt es unverbindliche Leitlinien für freiwillige Umweltzeichen bereit, um Greenwashing zu vermeiden.'' Zitat: ''unverbindliche Leitlinien zur Unterstützung von freiwilligen Umweltzeichen... zur Verfügung... damit... Greenwashing vermieden werden kann''. Das ist korrekt. OK, verdict ''ok''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«unverbindliche Regeln»: Die Zitate sprechen von ''unverbindlichen Leitlinien'', nicht von ''Regeln''.'
+    previous:
+      de.summary.4: Zudem stellt es unverbindliche Leitlinien für freiwillige Umweltzeichen bereit, um Greenwashing zu vermeiden.
+      de.summaryEasy.5: Es gibt unverbindliche Regeln für Umweltzeichen gegen Greenwashing.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.5, it.summary.4, it.summaryEasy.5]

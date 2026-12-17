@@ -1,0 +1,277 @@
+# KI-Texte zu Geschäft 24.4152, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244152
+number: '24.4152'
+title:
+  de: Gleiche Steuerabzüge für alle Familien
+  fr: Déductions fiscales équivalentes pour toutes les familles
+  it: Stesse deduzioni fiscali per tutte le famiglie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert gleiche Steuerabzüge für die Eigenbetreuung und die Fremdbetreuung von Kindern.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Gesetzesgrundlage, damit Eltern bei der Eigenbetreuung ihrer Kinder einen mindestens gleich hohen Steuerabzug erhalten wie bei der Fremdbetreuung.
+      facts: [f1]
+    - text: Laut Begründung können Eltern für externe Kinderbetreuungskosten seit 2023 bis zu 25'000 Franken pro Kind von der direkten Bundessteuer abziehen.
+      facts: [f2]
+    - text: Laut Bundesrat würde der Abzug zu erheblichen Steuerausfällen führen und den Erwerbsanreiz zugunsten einer Förderung der Eigenbetreuung aufgeben.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Laut Begründung gibt es Abzüge für externe Kinderbetreuung.
+      facts: [f2]
+    - text: Das sind laut Begründung bis zu 25'000 Franken pro Kind.
+      facts: [f2]
+    - text: Eine Motion fordert einen gleich hohen Abzug für Eltern, die Kinder selbst betreuen.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dies würde zu hohen Steuerausfällen führen.
+      facts: [f6]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande des déductions fiscales identiques pour la garde des enfants par les parents et par des tiers.
+      facts: [f1]
+    summary:
+    - text: La motion demande une base légale afin que les parents qui gardent eux-mêmes leurs enfants bénéficient d'une déduction fiscale au moins aussi élevée que celle accordée pour la garde par des tiers.
+      facts: [f1]
+    - text: Selon le développement, les parents peuvent depuis 2023 déduire de l'impôt fédéral direct jusqu'à 25 000 francs par enfant pour les frais de garde par des tiers.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la déduction entraînerait des pertes fiscales considérables et supprimerait l'incitation à travailler au profit d'une promotion de la garde des enfants par les parents eux-mêmes.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Selon le développement, il existe des déductions pour la garde d'enfants par des tiers.
+      facts: [f2]
+    - text: C'est selon le développement jusqu'à 25 000 francs par enfant.
+      facts: [f2]
+    - text: Une motion demande une déduction identique pour les parents qui gardent eux-mêmes leurs enfants.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que cela entraînerait des pertes fiscales élevées.
+      facts: [f6]
+    - text: Il propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede deduzioni fiscali uguali per la cura dei figli da parte dei genitori e da parte di terzi.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede una base giuridica affinché i genitori che si occupano personalmente dei propri figli abbiano diritto a una deduzione fiscale almeno pari a quella per la cura dei figli da parte di terzi.
+      facts: [f1]
+    - text: Secondo la motivazione, dal 2023 i genitori possono detrarre dall'imposta federale diretta fino a 25 000 franchi per figlio per i costi della cura dei figli da parte di terzi.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la deduzione comporterebbe ingenti perdite fiscali e l'abbandono dell'incentivo all'attività lucrativa a favore di una promozione della cura dei figli da parte dei genitori.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Secondo la motivazione esistono deduzioni per la cura dei figli da parte di terzi.
+      facts: [f2]
+    - text: Secondo la motivazione si tratta di massimo 25 000 franchi per figlio.
+      facts: [f2]
+    - text: Una mozione chiede una deduzione uguale per i genitori che curano i figli personalmente.
+      facts: [f1]
+    - text: Il Consiglio federale dice che ciò porterebbe a alte perdite fiscali.
+      facts: [f6]
+    - text: Propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesgrundlage, die Eltern bei der Eigenbetreuung ihrer Kinder einen mindestens gleich hohen Steuerabzug gewährt wie bei der Fremdbetreuung.
+  quote: Der Bundesrat wird beauftragt, eine Gesetzesgrundlage zu schaffen, damit Eltern, die ihre Kinder selber betreuen, für die Kinderbetreuung mindestens ein gleich hoher Steuerabzug gewährt wird wie Eltern, die ihre Kinder fremd betreuen lassen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Seit 2023 können Eltern für externe Kinderbetreuungskosten bis zu 25'000 Franken pro Kind von der direkten Bundessteuer abziehen.
+  quote: Für externe Kinder-Betreuungskosten können Eltern seit dem Jahr 2023 bis zu 25'000 Franken pro Kind von der direkten Bundessteuer abziehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es auf eidgenössischer Ebene keinen Eigenbetreuungsabzug gibt, was eine Ungleichbehandlung darstelle.
+  quote: Ein sogenannter Eigenbetreuungsabzug für Eltern, die ihre Kinder selber betreuen, gibt es auf eidgenössischer Ebene – im Gegensatz zu einigen Kantonen – allerdings nicht. Das ist eine unzeitgemässe Ungleichbehandlung
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Umsetzung der Motion den Erwerbsanreiz zugunsten einer Förderung der Eigenbetreuung aufgeben.
+  quote: Bei Umsetzung der Motion würde der Erwerbsanreiz zugunsten einer ausserfiskalisch motivierten Förderung der Eigenbetreuung der Kinder aufgegeben, wofür es nach Auffassung des Bundesrates keinen Bedarf gibt.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass der gewünschte Abzug zu erheblichen Steuerausfällen führen würde.
+  quote: Ferner würde der gewünschte Abzug auch zu erheblichen Steuerausfällen führen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 613 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 644 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 346ba0883669
+    kindHashes:
+      teaser: 9dd4ef6988cf
+      summary: 62ea0e5e5129
+      summaryEasy: 5c4ba0731c7e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10293
+      outputTokens: 2161
+      seconds: 15.8
+      calls: 6
+      chf: 0.012659
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«alte perdite fiscali»: Der deutsche Satz sagt ''hohe Steuerausfälle'', die Übersetzung sagt ''alte perdite fiscali'' (hohe Verluste). ''Alte'' bedeutet im Italienischen ''hoch/hochgelegen'', nicht ''hoch'' im Sinne von ''groß/beträchtlich''. Das Wort ''alto'' für ''hoch'' bei Verlusten ist unüblich; ''ingenti'' oder ''elevate'' wären üblich. Die Bedeutung ist aber verständlich.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7de3306cc686f6dc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244152
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18257
+    outputTokens: 1983
+    seconds: 24.5
+    calls: 8
+    chf: 0.004445
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«den Erwerbsanreiz aufgeben»: Die Zitate sagen, der Erwerbsanreiz würde ''zugunsten einer ausserfiskalisch motivierten Förderung der Eigenbetreuung der Kinder aufgegeben'', nicht einfach ''aufgeben'' ohne diesen Kontext; der Bundesrat sagt explizit, dass es keinen Bedarf dafür gibt.'
+    previous:
+      de.summary.3: Laut Bundesrat würde der Abzug zu erheblichen Steuerausfällen führen und den Erwerbsanreiz aufgeben.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

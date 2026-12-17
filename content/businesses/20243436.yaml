@@ -1,0 +1,341 @@
+# KI-Texte zu Geschäft 24.3436, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243436
+number: '24.3436'
+title:
+  de: Zeitgemässe, schweizweit einheitliche Rechtsgrundlagen für private Sicherheitsdienstleistungen
+  fr: Pour une modernisation et une harmonisation nationale des bases légales relatives aux prestations de sécurité privées
+  it: Basi legali moderne e uniformi in tutta la Svizzera per le prestazioni di sicurezza private
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Erbringung privater Sicherheitsdienstleistungen national regelt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Erbringung privater Sicherheitsdienstleistungen auf nationaler Ebene regelt.
+      facts: [f1]
+    - text: Laut Begründung gibt es einen kantonalen Wildwuchs, da regionale Lösungen wie die Konkordate gescheitert sind oder sich nicht durchgesetzt haben.
+      facts: [f3]
+    - text: Laut Begründung sieht das Binnenmarktgesetz erschwerend vor, dass private Sicherheitsfirmen ihre Dienstleistungen in der ganzen Schweiz nach dem Recht ihres Sitzkantons anbieten können.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion verlangt eine nationale Regelung für private Sicherheitsdienstleistungen.
+      facts: [f1]
+    - text: Laut Begründung gibt es zu viele verschiedene kantonale Regeln.
+      facts: [f3]
+    - text: Regionale Lösungen haben laut Begründung nicht funktioniert.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral règle la fourniture de prestations de sécurité privées au plan national.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral règle la fourniture de prestations de sécurité privées au plan national.
+      facts: [f1]
+    - text: Selon le développement, il existe un désordre à l'échelon cantonal, car des solutions régionales comme les concordats ont échoué ou ne se sont pas imposées.
+      facts: [f3]
+    - text: Selon le développement, la loi sur le marché intérieur aggrave la situation, étant donné qu’elle permet à une entreprise de sécurité privée de proposer ses services dans toute la Suisse sur la base du droit applicable dans le canton où elle a son siège.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande une réglementation nationale pour les prestations de sécurité privées.
+      facts: [f1]
+    - text: Selon le développement, il y a trop de règles cantonales différentes.
+      facts: [f3]
+    - text: Selon le développement, les solutions régionales n'ont pas fonctionné.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale disciplini a livello nazionale la fornitura di prestazioni di sicurezza private.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale disciplini a livello nazionale la fornitura di prestazioni di sicurezza private.
+      facts: [f1]
+    - text: Secondo la motivazione esiste una proliferazione a livello cantonale, poiché le soluzioni regionali come i concordati sono fallite o non si sono imposte.
+      facts: [f3]
+    - text: Secondo la motivazione, la legge federale sul mercato interno prevede, aggravando la situazione, che le società di sicurezza private possano offrire le loro prestazioni in tutta la Svizzera secondo il diritto del loro Cantone di sede.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede una disciplina nazionale per le prestazioni di sicurezza private.
+      facts: [f1]
+    - text: Secondo la motivazione ci sono troppe regole cantonali diverse.
+      facts: [f3]
+    - text: Secondo la motivazione, le soluzioni regionali non hanno funzionato.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Erbringung privater Sicherheitsdienstleistungen auf nationaler Ebene regeln.
+  quote: Der Bundesrat wird beauftragt, die Erbringung privater Sicherheitsdienstleistungen auf nationaler Ebene zu regeln.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass regionale Lösungen wie die Konkordate gescheitert sind oder nicht durchgesetzt wurden und ein kantonaler Wildwuchs besteht.
+  quote: Das Deutschschweizer Konkordat ist definitiv gescheitert, es wurde Ende 2021 definitiv aufgelöst. Das Westschweizer Konkordat ist nur eine regionale Lösung und hat sich ebenfalls nicht durchgesetzt. Damit bleibt der kantonale Wildwuchs bestehen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ermöglicht das Binnenmarktgesetz privaten Sicherheitsfirmen, ihre Dienste schweizweit nach dem Recht ihres Sitzkantons anzubieten.
+  quote: Das Binnenmarktgesetz sieht zudem erschwerend vor, dass private Sicherheitsfirmen ihre Dienstleistungen in der ganzen Schweiz nach dem Recht ihres Sitzkantons anbieten können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 807daa549211
+    kindHashes:
+      teaser: 9083f03aed97
+      summary: c2b4b09de76e
+      summaryEasy: d6ad46459a95
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10340
+      outputTokens: 1951
+      seconds: 9.1
+      calls: 6
+      chf: 0.012057
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«étant donné qu''elle permet»: Der deutsche Satz sagt nur, das Binnenmarktgesetz ''sieht erschwerend vor'', nicht dass es ''ermöglicht'' (permet). Die Übersetzung behauptet eine positive Ermöglichung statt einer erschwerenden Regelung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt es als allgemeine Tatsache dar.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Regelung soll Bereiche wie Bewilligungsvoraussetzungen, Aus- und Weiterbildung, Spezialbereiche, ein Register sowie die Behördenzusammenarbeit einheitlich abdecken.
+  quote: 'Dabei sollen folgende Teilbereiche einheitlich geregelt werden: Geltungsbereich, Bewilligungsvoraussetzungen und Ausschlussgründe, Mindestanforderungen an die Aus- und Weiterbildung des Sicherheitspersonals, Regelung von Spezialbereichen wie Diensthunde und Waffentragen, Führen eines Registers über die Sicherheitsfirmen und das Sicherheitspersonal, Zusammenarbeit der zuständigen Behörden inkl. Datenaustausch.'
+  reason: Zitat hat 412 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e243520faac0ee3e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243436
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15532
+    outputTokens: 1661
+    seconds: 27.6
+    calls: 8
+    chf: 0.003771
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«ermögliche»: Das Zitat sagt, das Binnenmarktgesetz ''sieht zudem erschwerend vor'', dass Firmen schweizweit nach Sitzkantonsrecht anbieten können – es erschwert, nicht ermöglicht.'
+    previous:
+      de.summary.3: Laut Begründung ermögliche das Binnenmarktgesetz privaten Sicherheitsfirmen, ihre Dienste schweizweit nach dem Recht ihres Sitzkantons anzubieten.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

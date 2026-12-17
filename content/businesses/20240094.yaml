@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 24.094, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240094
+number: '24.094'
+title:
+  de: Landwirtschaftsgesetz (Entschädigung im Scheidungsfall). Änderung
+  fr: Loi sur l’agriculture (indemnisation équitable en cas de divorce). Modification
+  it: Legge sull’agricoltura (Indennizzo in caso di divorzio). Modificazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die finanzielle Absicherung von mitarbeitenden Partnern in der Landwirtschaft bei Scheidungen verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will, dass Ehepartner sowie eingetragene Partner von Landwirten im Scheidungsfall eine angemessene finanzielle Entschädigung für ihre Arbeit erhalten.
+      facts: [f2]
+    summaryEasy:
+    - text: Partner in der Landwirtschaft sollen bei einer Scheidung mehr Geld bekommen.
+      facts: [f1, f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer la sécurité financière des partenaires collaborant dans l'agriculture en cas de divorce.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral souhaite que les conjoints ainsi que les partenaires enregistrés d'exploitants agricoles reçoivent une indemnisation financière équitable pour leur travail en cas de divorce.
+      facts: [f2]
+    summaryEasy:
+    - text: Les partenaires dans l'agriculture doivent recevoir plus d'argent en cas de divorce.
+      facts: [f1, f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare la copertura finanziaria dei partner che collaborano nell'agricoltura in caso di divorzio.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole che i coniugi e i partner registrati di agricoltori ricevano un indennizzo finanziario adeguato per il loro lavoro in caso di divorzio.
+      facts: [f2]
+    summaryEasy:
+    - text: I partner nell'agricoltura devono ricevere più soldi in caso di divorzio.
+      facts: [f1, f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Mitarbeitende Ehepartnerinnen und Ehepartner in der Landwirtschaft sollen bei einer Scheidung finanziell besser abgesichert werden.
+  quote: Mitarbeitende Ehepartnerinnen und Ehepartner in der Landwirtschaft sollen im Scheidungsfall finanziell besser abgesichert werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Ziel ist eine angemessene finanzielle Entschädigung für die Arbeit von Ehepartnern sowie eingetragenen Partnern von Landwirten im Scheidungsfall.
+  quote: Ehepartnerinnen und Ehepartner sowie eingetragene Partnerinnen und Partner von Landwirtinnen und Landwirten sollen bei einer Scheidung für ihre Arbeit finanziell angemessen entschädigt werden
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, eine gemeinsame Beratung und die Regelung der Mitarbeit als Bedingung für Finanzhilfen bei einzelbetrieblichen Strukturverbesserungen einzuführen.
+  quote: Bei verheirateten oder in eingetragener Partnerschaft lebenden Betriebsleiterinnen und Betriebsleitern soll künftig eine gemeinsame Beratung und die Regelung der Mitarbeit des oder der Partnerin auf dem Betrieb als Voraussetzung für die Gewährung von Finanzhilfen für einzelbetriebliche Strukturverbesserungen eingeführt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6b6d45caab85
+    kindHashes:
+      teaser: 3c626bfd1c1a
+      summary: cae1624cf389
+      summaryEasy: 6153740fdf75
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 4079
+      outputTokens: 282
+      seconds: 2.3
+      calls: 3
+      chf: 0.003293
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:35+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:681f78863caf6913
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240094
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6470
+    outputTokens: 683
+    seconds: 9.6
+    calls: 4
+    chf: 0.001567
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,344 @@
+# KI-Texte zu Geschäft 25.3533, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253533
+number: '25.3533'
+title:
+  de: Qualität sichern, Kosten sparen. Raschere Fallbeurteilung von psychologischen Psychotherapien
+  fr: Garantir la qualité, économiser des coûts. Evaluation plus rapide des psychothérapies pratiquées par des psychologues
+  it: Garantire la qualità, economizzare i costi. Valutazione più rapida dei casi nell’ambito della psicoterapia praticata da psicologi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Begrenzung der psychologischen Psychotherapie auf maximal 15 Sitzungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Bundesrat die Dauer der psychologischen Psychotherapie auf maximal 15 Sitzungen begrenzt.
+      facts: [f1]
+    - text: Danach sollen eine ärztliche Beurteilung und eine Kostengutsprache der Krankenversicherung nötig sein.
+      facts: [f2]
+    - text: Laut Begründung führte die Situation in diesem Bereich zu Mehrkosten von rund 350 Millionen Franken.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Regel für die psychologische Psychotherapie.
+      facts: [f1]
+    - text: Die Therapie soll maximal 15 Sitzungen dauern.
+      facts: [f1]
+    - text: Danach braucht es eine ärztliche Beurteilung.
+      facts: [f2]
+    - text: Auch die Krankenversicherung muss die Kosten dann genehmigen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande de limiter la psychothérapie pratiquée par des psychologues à 15 séances maximum.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral limite la durée de la psychothérapie pratiquée par des psychologues à 15 séances maximum.
+      facts: [f1]
+    - text: Ensuite, une évaluation par le professionnel de la santé prescripteur et une garantie de prise en charge de l'assurance-maladie devraient être nécessaires.
+      facts: [f2]
+    - text: Selon le développement, la situation dans ce domaine a entraîné des coûts supplémentaires d'environ 350 millions de francs.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande une nouvelle règle pour la psychothérapie pratiquée par des psychologues.
+      facts: [f1]
+    - text: La thérapie doit durer 15 séances maximum.
+      facts: [f1]
+    - text: Ensuite, une évaluation médicale est nécessaire.
+      facts: [f2]
+    - text: L'assurance-maladie doit aussi approuver les coûts.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede di limitare la psicoterapia praticata da psicologi a un massimo di 15 sedute.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale limiti la durata della psicoterapia praticata da psicologi a un massimo di 15 sedute.
+      facts: [f1]
+    - text: Successivamente dovrebbero essere necessarie una valutazione medica e una garanzia di assunzione dei costi da parte dell'assicurazione malattia.
+      facts: [f2]
+    - text: Secondo la motivazione, la situazione in questo settore ha comportato costi supplementari per circa 350 milioni di franchi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede una nuova regola per la psicoterapia praticata da psicologi.
+      facts: [f1]
+    - text: La terapia deve durare al massimo 15 sedute.
+      facts: [f1]
+    - text: Dopo serve una valutazione medica.
+      facts: [f2]
+    - text: Anche l'assicurazione malattia deve approvare i costi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass der Bundesrat die Dauer der psychologischen Psychotherapie auf maximal 15 Sitzungen begrenzt.
+  quote: Der Bundesrat begrenzt die Dauer der psychologischen Psychotherapie neu auf maximal 15 Sitzungen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Nach 15 Sitzungen sollen eine ärztliche Beurteilung und eine Kostengutsprache der Krankenversicherung erforderlich sein.
+  quote: Anschliessend ist eine Beurteilung durch die anordnende ärztliche Fachperson und die Kostengutsprache durch die Krankenversicherung notwendig.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Wechsel zum Anordnungsmodell in der psychologischen Psychotherapie zu Mehrkosten von rund 350 Millionen Franken geführt hat.
+  quote: Das hat bisher in diesem Bereich zu Mehrkosten von rund 350 Millionen Franken geführt – und die Kosten steigen weiter.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll eine schnellere Überprüfung dazu beitragen, die Mengenausweitung einzudämmen und nicht zugelassene Therapien zur Selbstentwicklung auszuschliessen.
+  quote: Eine schnellere Überprüfung von psychologischen Psychotherapien wird helfen, die Mengenausweitung einzudämmen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist derzeit nach 15 Sitzungen eine erneute Anordnung durch den Arzt nötig und nach 30 Sitzungen eine Kostengutsprache der Versicherer.
+  quote: So muss der anordnende Arzt bzw. die anordnende Ärztin nach 15 Sitzungen über eine erneute Anordnung entscheiden. Soll die Psychotherapie nach 30 Sitzungen fortgesetzt werden, ist eine Kostengutsprache der Versicherer erforderlich.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass ein Kostengutsprache-Gesuch bereits nach 15 Sitzungen den administrativen Aufwand für Leistungserbringer und Versicherungen erhöhen würde.
+  quote: Ein früheres Kostengutsprache-Gesuch bereits nach 15 anstatt erst nach 30 Sitzungen führt zu einem zusätzlichen administrativen Aufwand für die Leistungserbringer sowie für die Krankenversicherungen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6578d3e796ac
+    kindHashes:
+      teaser: 713acc854bdb
+      summary: b523353568c6
+      summaryEasy: 56b1dfc8ae08
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11526
+      outputTokens: 2377
+      seconds: 11.7
+      calls: 7
+      chf: 0.014047
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«par le professionnel de la santé prescripteur»: Der deutsche Satz sagt ''ärztliche Beurteilung'', die Übersetzung fügt hinzu, dass es sich um den ''verschreibenden Gesundheitsfachperson'' handelt, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dovrebbero essere necessarie»: Der deutsche Satz sagt «sollen...nötig sein» (sollen notwendig sein), die Übersetzung fügt mit «dovrebbero» («sollten») eine Vermutung oder Notwendigkeit hinzu, die im Deutschen nicht steht; zudem wird «und» zu «successivamente» (anschliessend), was eine zeitliche Abfolge suggeriert, die nicht im Deutschen steht'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f61c35210ff814b2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253533
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17953
+    outputTokens: 1675
+    seconds: 18.4
+    calls: 7
+    chf: 0.004261
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Wechsel zum Anordnungsmodell»: Das Zitat nennt nicht den Anordnungsmodell-Wechsel als Ursache, sondern sagt nur ''Das hat bisher in diesem Bereich zu Mehrkosten geführt'' ohne nähere Spezifizierung der Ursache.'
+    previous:
+      de.summary.3: Laut Begründung führte der Wechsel zum Anordnungsmodell zu Mehrkosten von rund 350 Millionen Franken.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

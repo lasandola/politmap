@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 25.3948, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253948
+number: '25.3948'
+title:
+  de: Erhalt der flächendeckenden Hauszustellung und Sicherung der postalischen Zustellqualität im Grundversorgungsauftrag
+  fr: Maintenir la distribution à domicile sur l'ensemble du territoire et garantir la qualité de la distribution postale dans le mandat de service universel
+  it: Mantenere una distribuzione a domicilio capillare e garantire la qualità del servizio postale nel mandato del servizio universale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert die Sicherung der flächendeckenden Hauszustellung und der aktuellen Qualitätsvorgaben der Post.
+      facts: [f1, f3]
+    summary:
+    - text: Die Motion fordert, die Hauszustellung für alle ganzjährig bewohnten Häuser zu gewährleisten und eine Beschränkung auf bestimmte Siedlungsdichten oder Zustellzeiten zu verhindern.
+      facts: [f1, f2]
+    - text: Zudem sollen die Qualitätsvorgaben für Laufzeiten von Briefen (97 %), Paketen und Tageszeitungen (95 %) nicht gesenkt werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will die Hauszustellung für alle bewohnten Häuser in der Schweiz sichern.
+      facts: [f1]
+    - text: Die Post soll die Briefe und Pakete nicht langsamer zustellen.
+      facts: [f3]
+    - text: Die Qualitätsvorgaben für Briefe sollen bei 97 % bleiben.
+      facts: [f3]
+    - text: Für Pakete und Zeitungen sollen sie bei 95 % bleiben.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande de garantir la distribution à domicile sur tout le territoire et les exigences de qualité actuelles de la Poste.
+      facts: [f1, f3]
+    summary:
+    - text: La motion demande de garantir la distribution à domicile pour toutes les maisons habitées à l'année et d'empêcher une limitation à certaines densités d'habitation ou à des délais de distribution.
+      facts: [f1, f2]
+    - text: De plus, les exigences de qualité concernant les délais d'acheminement des lettres (97 %), des colis et des quotidiens en abonnement (95 %) ne doivent pas être abaissées.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut garantir la distribution à domicile pour toutes les maisons habitées en Suisse.
+      facts: [f1]
+    - text: La Poste ne doit pas distribuer les lettres et les colis plus lentement.
+      facts: [f3]
+    - text: La qualité pour les lettres doit rester à 97 %.
+      facts: [f3]
+    - text: Pour les colis et les journaux, elle doit rester à 95 %.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede di garantire la distribuzione a domicilio capillare e gli attuali requisiti qualitativi della Posta.
+      facts: [f1, f3]
+    summary:
+    - text: La mozione chiede di garantire la distribuzione a domicilio per ogni casa abitata tutto l'anno e di evitare una limitazione a determinate densità di insediamento o tempi di consegna.
+      facts: [f1, f2]
+    - text: Inoltre, i requisiti qualitativi per i tempi di consegna di lettere (97 %), pacchi e quotidiani (95 %) non devono essere ridotti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole garantire la distribuzione a domicilio per tutte le case abitate in Svizzera.
+      facts: [f1]
+    - text: La Posta non deve consegnare lettere e pacchi più lentamente.
+      facts: [f3]
+    - text: I requisiti qualitativi per le lettere devono restare al 97 %.
+      facts: [f3]
+    - text: Per i pacchi e i giornali devono restare al 95 %.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, um die flächendeckende Hauszustellung für alle ganzjährig bewohnten Häuser in der Schweiz zu gewährleisten.
+  quote: die flächendeckende Hauszustellung von Postsendungen weiterhin für alle ganzjährig bewohnten Häuser in der Schweiz gewährleistet bleibt
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll verhindert werden, dass die Hauszustellung auf Siedlungen mit fünf Häusern pro Hektare oder eine maximale Zustellzeit von zwei Minuten beschränkt wird.
+  quote: Insbesondere ist sicherzustellen, dass die Hauszustellung nicht auf Siedlungen mit fünf Häusern pro Hektare oder einer maximalen Zustellzeit von zwei Minuten beschränkt wird
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass die Qualitätsvorgaben für Laufzeiten von Briefen (97 %), Paketen und Tageszeitungen (95 %) nicht gesenkt werden.
+  quote: dass die heutigen Qualitätsvorgaben für die Laufzeiten von Briefen, Paketen und abonnierten Tageszeitungen im Rahmen der postalischen Grundversorgung nicht gesenkt werden, sondern mindestens auf dem heutigen Niveau bleiben (97 % für Briefe, 95 % für Pakete und abonnierte Tageszeitungen)
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die vorgeschlagene Einschränkung der Hauszustellung insbesondere in ländlichen Gebieten, bei Einzelhöfen und Streusiedlungen zu einem Rückbau des Zustellnetzes führen würde.
+  quote: Die im Entwurf zur Teilrevision der Postverordnung vorgeschlagene Einschränkung der Hauszustellung würde faktisch zu einem Rückbau des bisherigen Zustellnetzes führen, insbesondere in ländlichen Gebieten, bei Einzelhöfen und Streusiedlungen
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht die Vernehmlassungsvorlage zur Revision der Postverordnung eine Vereinheitlichung der Laufzeitenvorgaben auf 90 Prozent sowie eine Rückkehr zum Siedlungsbegriff vor, wie er bis Ende 2020 galt.
+  quote: Die Vernehmlassungsvorlage sieht nebst der Erweiterung der Grundversorgung um neue digitale Angebote eine Lockerung von regulatorischen Vorgaben vor, welche die Post in der Zustellung aktuell stark einschränken. Es sind dies erstens die Herabsetzung und Vereinheitlichung der Laufzeitenvorgaben auf 90 Prozent und zweitens eine Rückkehr zum Siedlungsbegriff, wie er bis Ende 2020 galt
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat rechnet damit, dass diese Massnahmen der Post ab 2026 jährliche Kosteneinsparungen von bis zu 45 Millionen Franken ermöglichen.
+  quote: Diese Massnahmen sollen der Post ab 2026 Kosteneinsparungen von bis zu 45 Millionen Franken pro Jahr ermöglichen
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 92800b27da71
+    kindHashes:
+      teaser: 430701f619d5
+      summary: b3a0a346ae95
+      summaryEasy: 252d23384616
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12470
+      outputTokens: 2586
+      seconds: 20.7
+      calls: 7
+      chf: 0.01524
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«des quotidiens en abonnement»: Der deutsche Satz sagt ''Tageszeitungen'', nicht ''Tageszeitungen im Abonnement'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«in Svizzera»: Der deutsche Satz sagt ''in der Schweiz'' nicht; die Motion bezieht sich auf den Universaldienst-Mandat der Post, nicht explizit auf alle Häuser in der Schweiz. Allerdings: Der deutsche Satz sagt ''alle bewohnten Häuser'', der italienische ''tutte le case abitate in Svizzera''. Die Einschränkung ''in Svizzera'' ist eine hinzugefügte Tatsache, die im deutschen Satz nicht steht.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«lettere e pacchi»: Der deutsche Satz sagt ''die Briefe und Pakete'', was alle Briefe und Pakete meint; die Übersetzung sagt dasselbe. Aber: Der deutsche Originalsatz in summary.2 bezieht sich auf ''Laufzeiten'' und ''Qualitätsvorgaben'', nicht nur auf ''langsamer zustellen''. Der summaryEasy.2-Satz vereinfacht zu sehr: Es geht um Qualitätsvorgaben für Laufzeiten, nicht generell um langsamer Zustellen. Allerdings lautet der deutsche Satz hier ''Die Post soll die Briefe und Pakete nicht langsamer zustellen'' – das ist eine korrekte Vereinfachung. Prüfung: Der deutsche Satz ist ''Die Post soll die Briefe und Pakete nicht langsamer zustellen.'' – die Übersetzung stimmt. Aber: Es fehlt ''Tageszeitungen'' im Vergleich zu summary.2. Der deutsche Satz für summaryEasy.2 ist jedoch nur dieser eine Satz. Verdict: ok.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3401e9653b0a2223
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253948
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18177
+    outputTokens: 1917
+    seconds: 20.8
+    calls: 7
+    chf: 0.004402
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«eine Anpassung der gesetzlichen Grundlagen»: Die Zitate fordern die Gewährleistung der Hauszustellung und Verhinderung von Beschränkungen, erwähnen aber keine gesetzlichen Grundlagen oder deren Anpassung.'
+    previous:
+      de.summary.1: Die Motion verlangt eine Anpassung der gesetzlichen Grundlagen, um die Hauszustellung für alle ganzjährig bewohnten Häuser zu gewährleisten und eine Beschränkung auf bestimmte Siedlungsdichten oder Zustellzeiten zu verhindern.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

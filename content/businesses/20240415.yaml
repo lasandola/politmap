@@ -1,0 +1,273 @@
+# KI-Texte zu Geschäft 24.415, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240415
+number: '24.415'
+title:
+  de: Rehabilitierung der Schweizerinnen und Schweizer, die gegen den IS für die Demokratie gekämpft haben
+  fr: Réhabiliter les Suisses qui ont combattu l'EI pour défendre la démocratie
+  it: Riabilitazione dei cittadini svizzeri che hanno combattuto per la democrazia contro l'IS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung von Strafurteilen gegen Personen, die gegen den IS gekämpft haben.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung der Strafurteile gegen Schweizerinnen und Schweizer, die gegen den IS für die Demokratie gekämpft haben.
+      facts: [f1]
+    - text: Laut Begründung wurden Personen strafrechtlich verurteilt, obwohl sie sich für die grundlegenden Werte der schweizerischen Demokratie eingesetzt haben.
+      facts: [f2]
+    - text: Die Rehabilitation soll laut Begründung alle Schweizerinnen und Schweizer betreffen, die gegen die Terrormiliz IS gekämpft haben.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative fordert die Aufhebung von Strafurteilen.
+      facts: [f1]
+    - text: Es geht um Schweizerinnen und Schweizer.
+      facts: [f1]
+    - text: Laut Begründung kämpften sie im Syrischen Bürgerkrieg gegen den IS.
+      facts: [f3]
+    - text: Laut Begründung kämpften sie für Freiheit und Demokratie.
+      facts: [f2, f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'annulation de condamnations pénales contre des personnes ayant combattu l'EI.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande l'annulation des condamnations pénales contre des Suisses ayant combattu l'EI pour la démocratie.
+      facts: [f1]
+    - text: Selon le développement, des personnes ont été condamnées pénalement alors qu'elles se sont engagées pour les valeurs fondamentales de la démocratie suisse.
+      facts: [f2]
+    - text: La réhabilitation doit concerner, selon le développement, tous les Suisses ayant combattu la milice terroriste EI.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire demande l'annulation de condamnations pénales.
+      facts: [f1]
+    - text: Il s'agit de Suisses.
+      facts: [f1]
+    - text: Selon le développement, ils ont combattu l'EI pendant la guerre civile syrienne.
+      facts: [f3]
+    - text: Selon le développement, ils ont combattu pour la liberté et la démocratie.
+      facts: [f2, f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'annullamento delle sentenze penali contro chi ha combattuto contro l'IS.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede l'annullamento delle sentenze penali contro i cittadini svizzeri che hanno combattuto per la democrazia contro l'IS.
+      facts: [f1]
+    - text: Secondo la motivazione, alcune persone sono state condannate penalmente nonostante si siano impegnate per i valori fondamentali della democrazia svizzera.
+      facts: [f2]
+    - text: La riabilitazione dovrebbe riguardare, secondo la motivazione, tutti i cittadini svizzeri che hanno combattuto contro la milizia terrorista IS.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede l'annullamento di sentenze penali.
+      facts: [f1]
+    - text: Riguarda i cittadini svizzeri.
+      facts: [f1]
+    - text: Secondo la motivazione, hanno combattuto contro l'IS nella guerra civile siriana.
+      facts: [f3]
+    - text: Secondo la motivazione, hanno combattuto per la libertà e la democrazia.
+      facts: [f2, f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert die Aufhebung der Strafurteile gegen Schweizerinnen und Schweizer, die gegen den IS für die Demokratie gekämpft haben.
+  quote: Die Strafurteile gegen die Schweizerinnen und Schweizer, die gegen die IS für die Demokratie gekämpft haben, seien aufzuheben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen, die im Syrischen Bürgerkrieg gegen die Terrormiliz IS für Freiheit und Demokratie gekämpft haben, strafrechtlich verurteilt wurden.
+  quote: Trotz ihres selbstlosen Einsatzes für die grundlegende Werte der schweizerischen Demokratie wurden sie strafrechtlich verurteilt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Rehabilitation soll laut Begründung alle Schweizerinnen und Schweizer betreffen, die sich im Syrischen Bürgerkrieg für Freiheit und Demokratie engagiert und gegen die Terrormiliz IS gekämpft haben.
+  quote: Die Rehabilitation sollte sich auf alle Schweizerinnen und Schweizer erstrecken, die sich im Syrischen Bürgerkrieg für Freiheit und Demokratie engagiert haben und gegen die Terrormiliz IS gekämpft haben.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d474a9bf0f7b
+    kindHashes:
+      teaser: 44a1300fd170
+      summary: 40974af1c655
+      summaryEasy: ada3b99895ab
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9764
+      outputTokens: 2093
+      seconds: 12.9
+      calls: 6
+      chf: 0.012137
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pendant la guerre civile syrienne»: Der deutsche Satz erwähnt den Syrischen Bürgerkrieg nicht als Zeitrahmen, sondern nur dass sie gegen den IS kämpften.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Un''iniziativa parlamentare chiede l''annullamento di sentenze penali»: Der deutsche Satz sagt ''fordert die Aufhebung von Strafurteilen'', die Übersetzung sagt ''chiede'' (verlangt/bittet statt fordert), aber das ist Modus. Die Übersetzung lässt jedoch ''gegen Personen, die gegen den IS gekämpft haben'' weg – nein, das ist ein anderer Satz. Warte: Der deutsche Satz ist ''Eine parlamentarische Initiative fordert die Aufhebung von Strafurteilen.'' – die Übersetzung ist korrekt. ''fordert'' = ''chiede'' in diesem Kontext ist ok. Nein, ''chiede'' ist eher ''bittet'', aber im Kontext einer parlamentarischen Initiative ist das akzeptabel. Aber: Der deutsche Satz summaryEasy.1 ist kürzer als teaser.1. Lassen wir das prüfen: ''fordert'' vs ''chiede'' – in der Begriffsliste ist ''verlangt'' für ''chiede'' in anderen Sätzen verwendet. ''fordern'' und ''verlangen'' sind ähnlich. ''chiede'' = ''bittet/verlangt''. Eigentlich ok. Aber: ''sentenze penali'' vs ''Strafurteilen'' – ''sentenze'' ist Urteile, ''Strafurteile'' ist spezifischer. Aber ''sentenze penali'' = Strafurteile. OK.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«nella guerra civile siriana»: Der deutsche Satz sagt nur ''im Syrischen Bürgerkrieg'', die Übersetzung fügt explizit ''siriana'' (syrisch) hinzu, was im Deutschen nicht steht. Nein, warte: ''im Syrischen Bürgerkrieg'' = ''nella guerra civile siriana''. Das ist korrekt. ''Syrischen'' = ''siriana''. OK.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:37+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:c48b9e7d2812919c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240415
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 13497
+    outputTokens: 1385
+    seconds: 15.4
+    calls: 8
+    chf: 0.003253
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«im Syrischen Bürgerkrieg»: Das Zitat erwähnt den Syrischen Bürgerkrieg nicht; es spricht nur von ''selbstlosen Einsatz für die grundlegenden Werte der schweizerischen Demokratie'' und Strafverurteilungen.'
+    previous:
+      de.summary.2: Laut Begründung wurden Personen strafrechtlich verurteilt, obwohl sie sich im Syrischen Bürgerkrieg für Freiheit und Demokratie engagiert haben.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

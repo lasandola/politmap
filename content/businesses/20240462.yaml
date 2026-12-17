@@ -1,0 +1,248 @@
+# KI-Texte zu Geschäft 24.462, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240462
+number: '24.462'
+title:
+  de: Amnestie für Schweizer Kämpferinnen und Kämpfer gegen die russische Aggression in der Ukraine
+  fr: Pour une amnistie des Suisses qui se sont battus contre l'agression russe en Ukraine
+  it: Aggressione russa contro l'Ucraina. Amnistia per i combattenti svizzeri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Amnestie für Schweizer Kämpferinnen und Kämpfer in der Ukraine.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Amnestie für Schweizer Bürgerinnen und Bürger, die in der Ukraine gegen die russische Aggression kämpfen oder gekämpft haben.
+      facts: [f1]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative fordert eine Amnestie.
+      facts: [f1]
+    - text: Das betrifft Schweizer Bürgerinnen und Bürger in der Ukraine.
+      facts: [f1]
+    - text: Sie kämpfen oder haben gekämpft gegen die russische Aggression.
+      facts: [f1]
+    - text: Die Initiative verlangt den Verzicht auf Strafverfolgung und Strafvollzug.
+      facts: [f3]
+    - text: Laut Begründung drohen diesen Personen erhebliche Strafen.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une amnistie pour les Suisses combattant en Ukraine.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une amnistie pour les citoyens suisses qui combattent ou ont combattu en Ukraine contre l'agression russe.
+      facts: [f1]
+    summaryEasy:
+    - text: Une initiative parlementaire demande une amnistie.
+      facts: [f1]
+    - text: Cela concerne des citoyens suisses en Ukraine.
+      facts: [f1]
+    - text: Ils combattent ou ont combattu contre l'agression russe.
+      facts: [f1]
+    - text: L'initiative demande de renoncer aux poursuites pénales et à l'exécution de la peine.
+      facts: [f3]
+    - text: Selon le développement, ces personnes risquent des peines.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'amnistia per i combattenti svizzeri in Ucraina.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede l'amnistia per i cittadini svizzeri che combattono o hanno combattuto in Ucraina contro l'aggressione russa.
+      facts: [f1]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede l'amnistia.
+      facts: [f1]
+    - text: Riguarda i cittadini svizzeri in Ucraina.
+      facts: [f1]
+    - text: Combattono o hanno combattuto contro l'aggressione russa.
+      facts: [f1]
+    - text: L'iniziativa chiede di rinunciare all'azione penale e all'esecuzione della pena.
+      facts: [f3]
+    - text: Secondo la motivazione, queste persone rischiano pene severe.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Amnestie für Schweizer Bürgerinnen und Bürger, die in der Ukraine gegen die russische Aggression kämpfen oder gekämpft haben.
+  quote: Allen Schweizer Bürgerinnen und Bürgern, die in der Ukraine gegen die völkerrechtswidrige russische Aggression und somit für Freiheit, Demokratie, Unabhängigkeit, Souveränität und territoriale Integrität kämpfen oder gekämpft haben, ist eine Amnestie zu gewähren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass diesen Personen aufgrund von Artikel 94 des Militärstrafgesetzes erhebliche Strafen drohen.
+  quote: Trotzdem drohen diesen Bürgerinnen und Bürgern aufgrund von Artikel 94 des Militärstrafgesetzes erhebliche Strafen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative verlangt den Verzicht auf Strafverfolgung und Strafvollzug mittels einer Amnestie.
+  quote: Auf die entsprechende Strafverfolgung und auf den Strafvollzug ist mittels einer Amnestie gemäss Artikel 173 Absatz 1 Buchstabe k der Bundesverfassung und Artikel 232E ff des Militärstrafgesetzes zu verzichten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Amnestie soll alle Schweizerinnen und Schweizer einschliessen, die den ukrainischen Verteidigungskampf aktiv unterstützen oder unterstützt haben.
+  quote: Die Amnestie erstreckt sich auf alle Schweizerinnen und Schweizer, die den ukrainischen Verteidigungskampf gegen die russische Aggression aktiv unterstützen oder unterstützt haben.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.5, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e7a5c1f07d6a
+    kindHashes:
+      teaser: dcadc1045732
+      summary: 88b62f854370
+      summaryEasy: eb0ebdbacfe6
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4654
+      outputTokens: 798
+      seconds: 3.9
+      calls: 3
+      chf: 0.005186
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«des peines»: Der deutsche Satz sagt ''erhebliche Strafen'', die Übersetzung lässt ''erheblich'' weg'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», was eine direkte Quellenangabe ist; «secondo la motivazione» ist zwar ähnlich, aber im strengen Sinne eine leichte Nuance. Da jedoch «motivazione» die amtliche italienische Bezeichnung für «Begründung» ist (siehe Anweisung: «im Italienischen ''motivazione''»), ist dies korrekt. Kein Befund.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:40+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:b2dc9232226b42b9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240462
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  usage:
+    inputTokens: 6624
+    outputTokens: 1092
+    seconds: 11.3
+    calls: 4
+    chf: 0.001762
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

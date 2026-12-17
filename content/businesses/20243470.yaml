@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 24.3470, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243470
+number: '24.3470'
+title:
+  de: Statistik der Leistungen zulasten der Krankenversicherung. Nationalität der versicherten Personen berücksichtigen
+  fr: Statistique des prestations à la charge de l'assurance-maladie. Prendre en compte la nationalité des personnes assurées
+  it: Statistica delle prestazioni a carico dell'assicurazione malattia. Considerare la nazionalità delle persone assicurate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine neue Statistik über Leistungen der Krankenversicherung unter Berücksichtigung der Nationalität.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine neue Erhebung zur Statistik der Leistungen zulasten der Krankenversicherung einführt und dabei die Nationalität der versicherten Personen berücksichtigt. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Statistik über Kosten der Krankenversicherung.
+      facts: [f1]
+    - text: Dabei soll die Nationalität der versicherten Personen erfasst werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une nouvelle statistique des prestations à la charge de l'assurance-maladie selon la nationalité.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande que le Conseil fédéral mette en place un nouveau relevé pour la statistique des prestations à la charge de l'assurance-maladie en tenant compte de la nationalité des personnes assurées. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Une motion demande une nouvelle statistique sur les coûts de l'assurance-maladie.
+      facts: [f1]
+    - text: La nationalité des personnes assurées doit être enregistrée.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una nuova statistica sulle prestazioni dell'assicurazione malattie considerando la nazionalità.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede che il Consiglio federale introduca una nuova rilevazione per la statistica delle prestazioni a carico dell'assicurazione malattie, considerando la nazionalità delle persone assicurate. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Una mozione chiede una nuova statistica sui costi dell'assicurazione malattie.
+      facts: [f1]
+    - text: Deve essere registrata la nazionalità delle persone assicurate.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll den Anhang der Statistikerhebungsverordnung ergänzen und eine neue Erhebung zur Statistik der Leistungen zulasten der Krankenversicherung einführen.
+  quote: Der Bundesrat wird beauftragt, den Anhang der Statistikerhebungsverordnung zu ergänzen. Es wird eine neue Erhebung mit dem Titel "Erhebung für die Statistik der Leistungen zulasten der Krankenversicherung" eingeführt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Nationalität der versicherten Personen soll Teil der Variablen dieser Erhebung sein.
+  quote: Die Nationalität der versicherten Personen wird zu den Variablen der Erhebung gehören.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat erlauben die geltenden Rechtsgrundlagen dem Bundesamt für Statistik bereits die Erstellung von Statistiken zu den Kosten zulasten der Krankenversicherung.
+  quote: Die geltenden Rechtsgrundlagen erlauben es dem Bundesamt für Statistik (BFS) bereits, Statistiken zu den Kosten zulasten der Krankenversicherung zu erstellen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine Auswertung der Daten ausschliesslich unter Berücksichtigung der Staatsangehörigkeit für nicht sinnvoll.
+  quote: Des Weiteren ist der Bundesrat der Ansicht, dass es nicht sinnvoll ist, die Daten ausschliesslich unter Berücksichtigung der Staatsangehörigkeit auszuwerten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 38283bc3ae01
+    kindHashes:
+      teaser: e563f68e3900
+      summary: 75de5345a3a0
+      summaryEasy: 01e7864b44dc
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4471
+      outputTokens: 767
+      seconds: 5.2
+      calls: 3
+      chf: 0.004984
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«costi»: Der deutsche Satz sagt ''Kosten'', was im Kontext ''Leistungen zulasten der Krankenversicherung'' bedeutet, aber die Übersetzung vereinfacht zu ''costi'' ohne den wichtigen Aspekt der Leistungen; jedoch ist ''Kosten'' vs ''costi'' eigentlich ok. Korrektur: Der deutsche Satz sagt ''Kosten der Krankenversicherung'', die Übersetzung sagt ''costi dell''assicurazione malattie'' – das ist eigentlich gleichbedeutend. Doch ''Leistungen zulasten'' vs ''Kosten'' ist bereits im deutschen summaryEasy vereinfacht. Bei genauer Prüfung: Der deutsche summaryEasy-Satz sagt ''Kosten'', die Übersetzung sagt ''costi''. Das ist korrekt. Aber: Der deutsche Originalsatz in summary.1 und teaser.1 sagt ''Leistungen'', nicht ''Kosten''. Der summaryEasy.1 deutsche Satz lautet aber explizit ''Kosten''. Daher ist die Übersetzung ''costi'' für ''Kosten'' ok.'
+      kind: subject
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass das Bundesamt für Statistik jährlich obligatorische Daten zu Art, Kosten und Umfang der Leistungen sowie soziodemografischen Merkmalen der Versicherten erheben soll.
+  quote: |-
+    Zuständiges Organ: Bundesamt für Statistik
+    - Gegenstand: Daten der Leistungen zu Lasten der obligatorischen Krankenpflegeversicherung betreffend: Art, Kosten und Umfang der Leistungen; versicherte Personen, einschliesslich soziodemografischer Merkmale wie Alter, Geschlecht, Wohnregion und Nationalität; Leistungserbringer.
+    - Art und Methode: Abgleich bestehender Datenquellen
+    - Auskunft: obligatorisch
+    - Periodizität: jährlich
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ce7f6d67250fe99f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243470
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9880
+    outputTokens: 1182
+    seconds: 19.6
+    calls: 5
+    chf: 0.002449
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

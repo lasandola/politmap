@@ -1,0 +1,298 @@
+# KI-Texte zu Geschäft 25.3234, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253234
+number: '25.3234'
+title:
+  de: Trump-Regierung. Wie verortet sich die Schweiz und wie stellt sie ihren Wohlstand sicher?
+  fr: Quelles place et prospérité pour la Suisse avec l'administration Trump ?
+  it: Quale posto, e quale prosperità, per la Svizzera con l'amministrazione Trump?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat fordert einen strategischen Bericht über aussenpolitische Szenarien unter der Trump-Regierung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen strategischen Bericht über aussenpolitische Szenarien aufgrund der Situation unter der Trump-Regierung.
+      facts: [f1]
+    - text: Dieser Bericht soll die Aussenpolitische Strategie 2024-2027 ergänzen und darlegen, wie der Bundesrat die Schaffung einer neuen Task-Force zur Reaktion auf internationale Veränderungen beurteilt.
+      facts: [f2, f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Das Postulat fordert einen Bericht über die Aussenpolitik unter der Trump-Regierung.
+      facts: [f1]
+    - text: Dieser Bericht soll die Aussenpolitische Strategie 2024-2027 ergänzen.
+      facts: [f2]
+    - text: Der Bundesrat soll prüfen, ob eine neue Task-Force nötig ist.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande un rapport stratégique sur les scénarios de politique étrangère sous l'administration Trump.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport stratégique sur les scénarios de politique étrangère en raison de la situation sous l'administration Trump.
+      facts: [f1]
+    - text: Ce rapport devrait compléter la Stratégie 2024-2027 de politique extérieure et présenter l'appréciation du Conseil fédéral concernant la création d'une nouvelle « Task-Force » pour faire face aux évolutions internationales.
+      facts: [f2, f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Le postulat demande un rapport sur la politique étrangère sous l'administration Trump.
+      facts: [f1]
+    - text: Ce rapport doit compléter la Stratégie 2024-2027 de politique extérieure.
+      facts: [f2]
+    - text: Le Conseil fédéral doit examiner si une nouvelle Task-Force est nécessaire.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede un rapporto strategico sugli scenari di politica estera sotto l'amministrazione Trump.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto strategico sugli scenari di politica estera a causa della situazione sotto l'amministrazione Trump.
+      facts: [f1]
+    - text: Questo rapporto dovrebbe integrare la Strategia di politica estera 2024–2027 e illustrare come il Consiglio federale valuti la creazione di una nuova «task force» per reagire ai cambiamenti internazionali.
+      facts: [f2, f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto sulla politica estera sotto l'amministrazione Trump.
+      facts: [f1]
+    - text: Questo rapporto deve integrare la Strategia di politica estera 2024–2027.
+      facts: [f2]
+    - text: Il Consiglio federale deve verificare se serve una nuova task force.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert vom Bundesrat einen strategischen Bericht über aussenpolitische Szenarien aufgrund der Situation unter der Trump-Regierung.
+  quote: Ich beauftrage den Bundesrat, einen strategischen Bericht über die sich abzeichnenden aussenpolitischen Szenarien vorzulegen angesichts der neuen Situation, die die Trump-Regierung mit sich bringt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll die Aussenpolitische Strategie 2024-2027 des Bundesrates ergänzen.
+  quote: Mit diesem notwendigen Bericht soll die Aussenpolitische Strategie 2024-2027 des Bundesrates vom 30.01.2024 ergänzt werden.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll beurteilen, ob eine neue Task-Force zur Reaktion auf internationale Veränderungen geschaffen werden soll.
+  quote: Der Bericht soll darlegen, wie der Bundesrat die Schaffung eines neuen Organs vom Typ "Task-Force" beurteilt, wenn es darum geht, auf die allgemeinen Veränderungen im internationalen Kontext zu reagieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat er am 9. April 2025 eine unter der Leitung des EDA-Vorstehers stehende Steuerungsstruktur eingesetzt, die alle Departemente umfasst.
+  quote: Er hat dazu an seiner Sitzung vom 9. April 2025 eine Steuerungsstruktur eingesetzt. Diese steht unter der Leitung des EDA-Vorstehers umfasst alle Departemente
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 51.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 39ff6d922609
+    kindHashes:
+      teaser: bccf872e2b30
+      summary: 98e838e05856
+      summaryEasy: 1f703eddd241
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«ob eine neue Task-Force nötig ist»: Das Zitat verlangt nicht eine Prüfung der Nötigkeit, sondern die Darlegung, wie der Bundesrat die Schaffung eines solchen Organs beurteilt.'
+    usage:
+      inputTokens: 14115
+      outputTokens: 4486
+      seconds: 21.8
+      calls: 9
+      chf: 0.021927
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«présenter l''appréciation du Conseil fédéral concernant»: Der deutsche Satz sagt, der Bericht soll darlegen, wie der Bundesrat etwas beurteilt; die französische Übersetzung sagt, er soll die Bewertung des Bundesrates präsentieren, was eine zusätzliche explizite Tatsachenbehauptung ist, die im Deutschen als Funktion des Berichts, nicht als separate Präsentation formuliert ist. Zudem fehlt ''zur Reaktion auf'' / ''pour faire face à'' als Zweck der Task-Force nicht ganz exakt: ''pour faire face aux évolutions internationales'' ist ähnlich aber nicht identisch. Hauptbefund: ''présenter l''appréciation'' impliziert, die Bewertung sei bereits vorhanden und werde präsentiert, während ''darlegen, wie der Bundesrat ... beurteilt'' den Vorgang der Beurteilung beschreibt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«creazione di una nuova «task force»»: Der deutsche Satz sagt «die Schaffung einer neuen Task-Force», nicht «die Schaffung» als solche, sondern wie der Bundesrat die Schaffung beurteilt; die Übersetzung fügt implizit hinzu, dass es um die Bewertung der Erstellung geht, aber «valuti la creazione» ist eine leichte Verschiebung. Genauer: Der deutsche Satz sagt «wie der Bundesrat die Schaffung ... beurteilt», die Übersetzung sagt «illustrare come il Consiglio federale valuti la creazione» – dies ist korrekt. Kein Befund.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Inhaltlich soll der Bericht Fragen zu wirtschaftlichen Aussichten bei Zollschranken, zur Sicherstellung von Chip-Importen, zu Verteidigungspartnerschaften sowie zur Zukunft des internationalen Genf behandeln.
+  quote: 'Wirtschaft: Welche wirtschaftlichen Aussichten bestehen bei einer einseitigen Einführung von Zollschranken? Technologie und Forschung: Welche Neuausrichtungen und strategischen Partnerschaften sind nötig, um den Import von Chips und Halbleitern sicherzustellen? Sicherheit: Welche Perspektiven gibt es für dauerhafte Verteidigungspartnerschaften? Förderung des Multilateralismus: Welche Zukunft hat das internationale Genf vor dem Hintergrund einer starken Schwächung des Mulitlateralismus und wie soll das internationale Genf unterstützt werden?'
+  reason: Zitat hat 546 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:22:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f66a48bcc4de2ee6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253234
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24659
+    outputTokens: 2311
+    seconds: 31.5
+    calls: 10
+    chf: 0.005856
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«die Beurteilung einer neuen Task-Force zur Reaktion auf internationale Veränderungen»: Der Bericht soll darlegen, wie der Bundesrat die Schaffung eines neuen Organs beurteilt, nicht wie eine bereits bestehende Task-Force beurteilt wird.'
+    previous:
+      de.summary.2: Dieser Bericht soll die Aussenpolitische Strategie 2024-2027 ergänzen und die Beurteilung einer neuen Task-Force zur Reaktion auf internationale Veränderungen enthalten.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Das Postulat fordert einen Bericht über die Aussenpolitik unter der Trump-Regierung.
+      - Dieser Bericht soll die Aussenpolitische Strategie 2024-2027 ergänzen.
+      - Der Bundesrat soll prüfen, ob eine neue Task-Force nötig ist.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7535
+        outputTokens: 636
+        seconds: 7.3
+        calls: 3
+        chf: 0.001761
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4855
+        outputTokens: 964
+        seconds: 4.1
+        calls: 3
+        chf: 0.005805
+        structuredOutput: json_schema

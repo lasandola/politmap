@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 24.444, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240444
+number: '24.444'
+title:
+  de: Bewilligungspflicht für das gewerbsmässige Unterschriftensammeln
+  fr: Obligation de disposer d'une autorisation pour récolter des signatures à titre professionnel
+  it: Obbligo di autorizzazione per la raccolta di firme a titolo professionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Bewilligungspflicht für das gewerbsmässige Sammeln von Unterschriften.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Bundesgesetz über die politischen Rechte eine Bewilligungspflicht für das gewerbsmässige Sammeln von Unterschriften vorsieht.
+      facts: [f1]
+    - text: Laut Begründung besteht ein demokratiepolitisches Interesse an dieser Regulierung.
+      facts: [f2]
+    - text: Laut Begründung soll die Bewilligung es dem Bundesrat ermöglichen, auf Erkenntnisse aus Strafuntersuchungen zu reagieren.
+      facts: [f3]
+    - text: Gemäss Begründung seien mögliche Auflagen ein sichtbarer Sammelausweis und die Nennung des Namens durch die Sammelnden.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Regel für das Sammeln von Unterschriften.
+      facts: [f1]
+    - text: Wer dies gewerbsmässig tut, soll eine Bewilligung brauchen.
+      facts: [f1]
+    - text: Laut Begründung ist dies aus demokratischen Gründen nötig.
+      facts: [f2]
+    - text: Laut Begründung soll der Bundesrat so auf Strafuntersuchungen reagieren können.
+      facts: [f3]
+    - text: Laut Begründung sollen die Personen einen Ausweis und ihren Namen tragen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une obligation d'autorisation pour la récolte de signatures à titre professionnel.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi fédérale sur les droits politiques prévoie une obligation d'autorisation pour la récolte de signatures à titre professionnel.
+      facts: [f1]
+    - text: Selon le développement, il existe un intérêt démocratique à cette réglementation.
+      facts: [f2]
+    - text: Selon le développement, l'autorisation doit permettre au Conseil fédéral de réagir aux conclusions d'enquêtes pénales.
+      facts: [f3]
+    - text: Selon le développement, des conditions possibles seraient une carte de récolteur visible et la mention du nom par les personnes récoltant les signatures.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle règle pour la récolte de signatures.
+      facts: [f1]
+    - text: L'activité professionnelle doit être soumise à une autorisation.
+      facts: [f1]
+    - text: Selon le développement, cela est nécessaire pour des raisons démocratiques.
+      facts: [f2]
+    - text: Selon le développement, le Conseil fédéral doit pouvoir réagir aux enquêtes pénales.
+      facts: [f3]
+    - text: Selon le développement, les personnes doivent porter un badge et leur nom.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'obbligo di autorizzazione per la raccolta di firme a titolo professionale.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la legge federale sui diritti politici preveda un obbligo di autorizzazione per la raccolta di firme a titolo professionale.
+      facts: [f1]
+    - text: Secondo la motivazione, vi è un interesse di politica democratica in questa regolamentazione.
+      facts: [f2]
+    - text: Secondo la motivazione, l'autorizzazione dovrebbe permettere al Consiglio federale di reagire ai risultati delle inchieste penali.
+      facts: [f3]
+    - text: Secondo la motivazione, possibili oneri sarebbero un documento di certificazione visibile e l'indicazione del nome da parte di chi raccoglie le firme.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova regola per la raccolta di firme.
+      facts: [f1]
+    - text: Chi lo fa a titolo professionale dovrebbe avere un'autorizzazione.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò è necessario per motivi democratici.
+      facts: [f2]
+    - text: Secondo la motivazione, il Consiglio federale dovrebbe così poter reagire alle inchieste penali.
+      facts: [f3]
+    - text: Secondo la motivazione, le persone dovrebbero avere un documento e il proprio nome.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Bundesgesetz über die politischen Rechte soll dahingehend angepasst werden, dass eine Bewilligungspflicht für das gewerbemässige Sammeln von Unterschriften eingeführt wird.
+  quote: Das Bundesgesetz über die politischen Rechte (BPR, SR 161.1) soll so angepasst werden, dass für das gewerbemässige Sammeln von Unterschriften eine Bewilligungspflicht eingeführt wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein demokratiepolitisches Interesse bestehe, das Phänomen des gewerbsmässigen Sammelns mittels einer Bewilligungspflicht zu regulieren.
+  quote: Entsprechend besteht ein demokratiepolitisches Interesse, mit einer Bewilligungspflicht das Phänomen in geeigneter Weise zu regulieren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll es dem Bundesrat durch die Bewilligung auf Verordnungsstufe möglich sein, auf Erkenntnisse aus Strafuntersuchungen zu reagieren.
+  quote: Die Bewilligung kann auf Verordnungsstufe dann zudem geeigneten Auflagen versehen werden, womit es dem Bundesrat auch möglich ist, auf die Erkenntnisse der laufenden Strafuntersuchungen zu reagieren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Als mögliche Auflagen wird unter anderem genannt, dass gewerbsmässig Sammelnde einen sichtbaren Sammelausweis und ihren Namen tragen müssen.
+  quote: dass gewerbsmässig Sammelnde mit einem sichtbaren Sammelausweis und ihrem Namen gekennzeichnet sein müssen
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: a905279eea93
+    kindHashes:
+      teaser: 2e94cf3f0179
+      summary: 8ab23ad40c0b
+      summaryEasy: eb50d80249cd
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5410
+      outputTokens: 1505
+      seconds: 7.3
+      calls: 3
+      chf: 0.007761
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«aux enquêtes pénales»: Der deutsche Satz sagt ''auf Erkenntnisse aus Strafuntersuchungen'', die Übersetzung sagt ''aux enquêtes pénales'' (auf die Strafuntersuchungen selbst), nicht auf deren Erkenntnisse'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«possibili oneri»: Der deutsche Satz sagt «seien mögliche Auflagen» (Konjunktiv, hypothetisch), die Übersetzung sagt «possibili oneri» (Indikativ, als wären es tatsächliche mögliche Auflagen). Wichtiger: Der deutsche Satz sagt «die Sammelnden», die Übersetzung sagt «chi raccoglie le firme» im Allgemeinen, was nicht falsch ist. Aber «possibili oneri» als Übersetzung von «mögliche Auflagen» ist korrekt. Neubetrachtung: Der deutsche Satz sagt «die Nennung des Namens durch die Sammelnden», die Übersetzung sagt «l''indicazione del nome da parte di chi raccoglie le firme» – das ist gleichbedeutend. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«il proprio nome»: Der deutsche Satz sagt «ihren Namen tragen» (als Auflage, den Namen angeben/nennen), die Übersetzung sagt «il proprio nome» (ihren eigenen Namen). «Proprio» fügt hinzu, dass es der eigene Name sein muss – der deutsche Satz sagt dies nicht explizit, sondern nur «ihren Namen». Allerdings ist «ihren Namen» im Kontext implizit der eigene Name. Neubetrachtung: Der deutsche Satz sagt «einen Ausweis und ihren Namen tragen», die Übersetzung «un documento e il proprio nome». «Proprio» ist eine Verdeutlichung, die im Deutschen implizit ist. Kein Befund. Warte – der deutsche Satz sagt «die Personen», die Übersetzung «le persone». Der deutsche Satz sagt «sollen ... tragen» (Auflage), die Übersetzung «dovrebbero avere» (sollten haben). «Tragen» vs. «avere» ist eine Nuance, aber im Kontext von Ausweis und Name ist «haben» nicht gleich «tragen» (bei sich führen/anzeigen). Allerdings ist dies eher wording. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:38+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:c729234bf3abc05c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240444
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9192
+    outputTokens: 1621
+    seconds: 20.8
+    calls: 5
+    chf: 0.002487
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

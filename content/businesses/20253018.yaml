@@ -1,0 +1,336 @@
+# KI-Texte zu Geschäft 25.3018, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253018
+number: '25.3018'
+title:
+  de: Zahl der ausserparlamentarischen Kommissionen reduzieren
+  fr: Réduire le nombre de commissions extraparlementaires
+  it: Ridurre il numero delle commissioni extraparlamentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Zahl der ausserparlamentarischen Kommissionen um mindestens ein Viertel senkt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat bis Dezember 2026 ein Konzept vorlegt, um die Anzahl der ausserparlamentarischen Kommissionen für die nächste Legislatur um mindestens ein Viertel zu reduzieren.
+      facts: [f1]
+    - text: Das Konzept soll konkrete Vorschläge zur Aufhebung von Kommissionen sowie eine begründete Liste der zwingend notwendigen Gremien enthalten.
+      facts: [f2]
+    - text: Laut Begründung stellen diese Kommissionen einen Kostenfaktor dar.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f8]
+    summaryEasy:
+    - text: Eine Motion fordert eine Senkung der ausserparlamentarischen Kommissionen.
+      facts: [f1]
+    - text: Die Zahl soll für die nächste Legislatur um mindestens ein Viertel sinken.
+      facts: [f1]
+    - text: Der Bundesrat soll bis Dezember 2026 einen Plan dafür vorlegen.
+      facts: [f1]
+    - text: Laut Begründung kosten diese Kommissionen viel Geld.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral réduise le nombre de commissions extraparlementaires d'au moins un quart.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente, d'ici décembre 2026, une stratégie visant à réduire d'au moins un quart le nombre de commissions extraparlementaires pour la prochaine législature.
+      facts: [f1]
+    - text: La stratégie doit inclure une proposition concrète des commissions à supprimer, ainsi qu'une liste justifiée des commissions indispensables.
+      facts: [f2]
+    - text: Selon le développement, ces commissions représentent un coût.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f8]
+    summaryEasy:
+    - text: Une motion demande de réduire le nombre de commissions extraparlementaires.
+      facts: [f1]
+    - text: Le nombre doit baisser d'au moins un quart pour la prochaine législature.
+      facts: [f1]
+    - text: Le Conseil fédéral doit présenter un plan d'ici décembre 2026.
+      facts: [f1]
+    - text: Selon le développement, ces commissions coûtent beaucoup d'argent.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di ridurre il numero delle commissioni extraparlamentari di almeno un quarto.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sottoponga al Parlamento entro dicembre 2026 una strategia per ridurre di almeno un quarto il numero delle commissioni extraparlamentari per la prossima legislatura.
+      facts: [f1]
+    - text: Tale strategia dovrà includere una proposta concreta in merito alle commissioni da sciogliere nonché un elenco motivato dei gremi imperativamente necessari.
+      facts: [f2]
+    - text: Secondo la motivazione, queste commissioni rappresentano un elemento di spesa.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f8]
+    summaryEasy:
+    - text: Una mozione chiede di ridurre le commissioni extraparlamentari.
+      facts: [f1]
+    - text: Il numero deve scendere di almeno un quarto per la prossima legislatura.
+      facts: [f1]
+    - text: Il Consiglio federale deve presentare un piano entro dicembre 2026.
+      facts: [f1]
+    - text: Secondo la motivazione, queste commissioni costano molto denaro.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll bis Dezember 2026 ein Konzept vorlegen, um die Anzahl der ausserparlamentarischen Kommissionen für die nächste Legislatur um mindestens ein Viertel zu senken.
+  quote: Der Bundesrat wird beauftragt, dem Parlament bis Dezember 2026 ein Konzept vorzulegen, wie die Zahl der ausserparlamentarischen Kommissionen für die kommende Legislatur um mindestens einen Viertel reduziert werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das geforderte Konzept muss konkrete Vorschläge zur Aufhebung von Kommissionen sowie eine begründete Liste der zwingend notwendigen Gremien enthalten.
+  quote: Das Konzept soll einen konkreten Vorschlag enthalten, welche Kommissionen in diesem Fall aufgehoben würden, und ebenso eine Liste mit Begründung, welche Kommissionen auch in Zukunft zwingend notwendig sind.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Aufhebung einmal eingesetzter ausserparlamentarischer Kommissionen die grosse Ausnahme bleibe.
+  quote: Die Aufhebung einmal eingesetzter ausserparlamentarischer Kommissionen bleibt die grosse Ausnahme.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung stellen die ausserparlamentarischen Kommissionen einen Kostenfaktor dar, weshalb eine kritische Überprüfung im Rahmen der Sparbemühungen des Bundes nötig sei.
+  quote: Die ausserparlamentarischen Kommissionen ist nicht zuletzt auch ein Kostenfaktor, weshalb sich im Rahmen der Sparbemühungen des Bundes eine wirklich kritische Überprüfung umso mehr aufdrängt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass aktuell 104 ausserparlamentarische Kommissionen existieren.
+  quote: Inzwischen wurden alle diese Kommissionen aufgehoben; aktuell gibt es 104 ausserparlamentarische Kommissionen.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine pauschale Reduktion nicht angemessen, da sie die Besonderheiten nicht berücksichtige und nicht zwischen Behörden- und Verwaltungskommissionen unterscheide.
+  quote: Jedoch wird eine pauschale Reduktion den jeweiligen Besonderheiten nicht gerecht. Insbesondere unterscheidet die Motion nicht zwischen Behördenkommissionen und Verwaltungskommissionen.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, die Liste der aufzuhebenden Kommissionen bereits Ende 2025 zu verabschieden.
+  quote: Die Bundeskanzlei organisiert die entsprechende Überprüfung derzeit und wird sie vorziehen, sodass die Liste der aufzuhebenden Kommissionen bereits Ende 2025 vom Bundesrat verabschiedet werden kann.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 9cf0426429f8
+    kindHashes:
+      teaser: 34a8ac6c9905
+      summary: a26c35e57202
+      summaryEasy: 92b5594fb08d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5265
+      outputTokens: 1228
+      seconds: 5.9
+      calls: 3
+      chf: 0.006843
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«un coût»: Der deutsche Satz sagt ''einen Kostenfaktor'', die Übersetzung sagt ''un coût'' (eine Kosten), was schwächer ist, aber keine neue Tatsache. Warte: ''Kostenfaktor'' vs ''coût'' – das ist nur Wortwahl. Aber prüfe nochmals: ''représentent un coût'' vs ''stellen einen Kostenfaktor dar'' – keine neue Tatsache, nur Nuance. Korrektur: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«beaucoup d''argent»: Der deutsche Satz sagt ''kosten ... viel Geld'', die Übersetzung sagt ''coûtent beaucoup d''argent'' – warte, das ist identisch. Nein: Der deutsche Satz ist ''kosten diese Kommissionen viel Geld'', die Übersetzung ist ''ces commissions coûtent beaucoup d''argent''. Das ist identisch. Korrektur: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«molto denaro»: Der deutsche Satz sagt ''Kostenfaktor'', nicht ''viel Geld'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:95aa27804b9e7786
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253018
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10016'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Ständerat
+      abbreviation: GPK-S
+    fr:
+      name: Commission de gestion Conseil des États
+      abbreviation: CdG-E
+    it:
+      name: Commissione della gestione Consiglio degli Stati
+      abbreviation: CdG-S
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10664
+    outputTokens: 1710
+    seconds: 19.5
+    calls: 4
+    chf: 0.002817
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

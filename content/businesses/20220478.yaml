@@ -1,0 +1,395 @@
+# KI-Texte zu Geschäft 22.478, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220478
+number: '22.478'
+title:
+  de: Die Polizei vor Racheanzeigen und rechtlichen Schikanen schützen
+  fr: Protéger la police contre les chicanes et les dénonciations abusives
+  it: Proteggere la polizia dalle denunce abusive e dalle molestie giuridiche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Polizei vor Racheanzeigen und rechtlichen Schikanen schützen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative schlägt eine Änderung der Strafprozessordnung vor.
+      facts: [f2]
+    - text: Kantone sollen die Strafverfolgung von Polizisten bei im Amt begangenen Verbrechen oder Vergehen von der Ermächtigung einer nicht richterlichen Behörde abhängig machen können.
+      facts: [f2]
+    - text: Laut Begründung steigt die Zahl der Anzeigen gegen Polizisten stark an.
+      facts: [f3]
+    - text: Laut Begründung sollen offensichtlich schikanöse Strafanzeigen von einer unabhängigen Instanz abgewiesen werden können.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Polizei vor Schikanen schützen.
+      facts: [f1]
+    - text: Die Initiative will ein Gesetz ändern.
+      facts: [f2]
+    - text: Kantone sollen entscheiden können, ob eine Behörde die Strafverfolgung erlaubt.
+      facts: [f2]
+    - text: Dies gilt für Polizisten bei Taten im Amt.
+      facts: [f2]
+    - text: Laut Begründung gibt es immer mehr Anzeigen gegen Polizisten.
+      facts: [f3]
+    - text: Laut Begründung soll eine unabhängige Stelle mutwillige Anzeigen abweisen können.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut protéger la police contre les dénonciations abusives et les chicanes juridiques.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire propose une modification du code de procédure pénale.
+      facts: [f2]
+    - text: Les cantons devraient pouvoir subordonner l'ouverture d'une poursuite pénale contre des policiers, pour des crimes ou des délits commis dans l'exercice de leurs fonctions, à l'autorisation d'une autorité non judiciaire.
+      facts: [f2]
+    - text: Selon le développement, le nombre de dénonciations visant des policiers est en forte hausse.
+      facts: [f3]
+    - text: Selon le développement, des plaintes pénales manifestement chicanières devraient pouvoir être rejetées par une instance indépendante.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut protéger la police contre les chicanes.
+      facts: [f1]
+    - text: L'initiative veut changer une loi.
+      facts: [f2]
+    - text: Les cantons devraient pouvoir décider si une autorité autorise la poursuite pénale.
+      facts: [f2]
+    - text: Cela concerne les policiers pour des actes commis dans l'exercice de leurs fonctions.
+      facts: [f2]
+    - text: Selon le développement, il y a toujours plus de dénonciations contre les policiers.
+      facts: [f3]
+    - text: Selon le développement, une instance indépendante devrait pouvoir rejeter les dénonciations malintentionnées.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole proteggere la polizia dalle denunce per ritorsione e dalle molestie giuridiche.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare propone una modifica del codice di procedura penale.
+      facts: [f2]
+    - text: I Cantoni dovrebbero poter subordinare il perseguimento penale di poliziotti per crimini o delitti commessi nell'esercizio delle proprie funzioni all'autorizzazione di un'autorità extragiudiziaria.
+      facts: [f2]
+    - text: Secondo la motivazione, il numero delle denunce contro i poliziotti è in forte aumento.
+      facts: [f3]
+    - text: Secondo la motivazione, le denunce penali manifestamente abusive dovrebbero poter essere respinte da un'istanza indipendente.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole proteggere la polizia dalle molestie.
+      facts: [f1]
+    - text: L'iniziativa vuole cambiare una legge.
+      facts: [f2]
+    - text: I Cantoni dovrebbero poter decidere se un'autorità permetta il perseguimento penale.
+      facts: [f2]
+    - text: Questo vale per i poliziotti per atti commessi in servizio.
+      facts: [f2]
+    - text: Secondo la motivazione, ci sono sempre più denunce contro i poliziotti.
+      facts: [f3]
+    - text: Secondo la motivazione, un ufficio indipendente dovrebbe poter respingere le denunce mutwillige.
+      facts: [f4]
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Das Geschäft befasst sich mit dem Schutz der Polizei vor rechtlichen Schikanen und Racheanzeigen.
+  quote: Die Polizei vor Racheanzeigen und rechtlichen Schikanen schützen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Initiative schlägt eine Änderung der Strafprozessordnung vor, damit Kantone die Strafverfolgung von Polizisten bei im Amt begangenen Verbrechen oder Vergehen von der Ermächtigung einer nicht richterlichen Behörde abhängig machen können.
+  quote: 'Die Kantone können vorsehen, dass: b. die Strafverfolgung der Mitglieder ihrer Vollziehungs- und Gerichtsbehörden, sowie die Angehörigen der Polizei wegen im Amt begangener Verbrechen oder Vergehen von der Ermächtigung einer nicht richterlichen Behörde abhängt.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Anzahl der Anzeigen gegen Polizisten stark ansteige und Anzeigen wegen Amtsmissbrauch als Waffe genutzt würden.
+  quote: Die Zahl der Anzeigen, mit denen sich Polizisten konfrontiert sehen, ist stark im Steigen begriffen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen durch Ermächtigungserfordernisse mutwillige Strafanzeigen von einer unabhängigen Instanz abgewiesen werden können, um Behörden nicht lahmzulegen.
+  quote: Mit diesem Vorstoss sollen vor dem Hintergrund begrenzter Ressourcen offensichtlich schikanöse Strafanzeigen von einer unabhängigen Instanz abgewiesen werden können.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung weist darauf hin, dass die aktuelle Regelung in der Strafprozessordnung den Schutz vor gerichtlichen Schikanen nur Mitgliedern der Exekutive und Judikative gewährt.
+  quote: Der heute geltende Wortlaut von Artikel 7 Absatz 2 StPO gewährt den Kantonen nur die Möglichkeit, Mitglieder der Exekutive und der Judikative vor gerichtlichen Schikanen zu schützen.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: a28fa1de6ecd
+    kindHashes:
+      teaser: 3100f65a2f28
+      summary: 23ec2c84c379
+      summaryEasy: d6a51169e698
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Strafprozessordnung»: Die Zitate sprechen von einer Änderung, die die Kantone vorsehen können, nicht explizit von der Strafprozessordnung als geändertem Gesetz.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«mutwillige»: Das Zitat spricht von ''offensichtlich schikanösen'' Anzeigen, nicht von ''mutwilligen'' Anzeigen.'
+    usage:
+      inputTokens: 11126
+      outputTokens: 4856
+      seconds: 28.1
+      calls: 6
+      chf: 0.021244
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«crimes ou des délits»: Der deutsche Satz sagt ''Verbrechen oder Vergehen'', die Übersetzung vertauscht die Reihenfolge (''crimes ou des délits'' = Verbrechen oder Vergehen), aber das ist keine Tatsachenänderung. Warte: ''crimes'' = Verbrechen, ''délits'' = Vergehen. Die Reihenfolge ist anders, aber inhaltlich identisch. Prüfung: ''ouverture d''une poursuite pénale'' = Eröffnung einer Strafverfolgung, nicht ''Strafverfolgung'' allgemein. Aber ''Eröffnung'' ist implizit. Keine Tatsachenänderung. ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«les chicanes»: Der deutsche Satz sagt ''Schikanen'', die Übersetzung sagt ''les chicanes'' = die Schikanen. Aber im deutschen Titel steht ''rechtlichen Schikanen''. Hier fehlt ''rechtlichen'' bzw. ''juridiques''. Prüfung: Ist das eine Tatsachenänderung? ''Schikanen'' vs ''rechtlichen Schikanen'' - die Einschränkung fehlt. Art: ''subject'' wegen fehlender Einschränkung? Oder ''omission''? Laut Anweisung: Fehlt eine Einschränkung (''nur'', ''mindestens'', ''höchstens'', ''bis zu''), ist sie ''subject''. Aber ''rechtlichen'' ist keine quantitative Einschränkung. Es ist eine qualitative Einschränkung. ''subject'' passt besser: Der Gegenstand ist allgemeiner. Warte, die Anweisung sagt explizit: ''fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie «subject»''. ''rechtlichen'' ist nicht in dieser Liste. Aber es ist eine inhaltliche Einschränkung. Ich entscheide ''subject''.'
+      kind: omission
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«décider si une autorité autorise»: Der deutsche Satz sagt, die Kantone sollen die Strafverfolgung ''von der Ermächtigung einer nicht richterlichen Behörde abhängig machen können'' = die Bedingung stellen. Die Übersetzung sagt, die Kantone sollen ''décider si une autorité autorise'' = entscheiden können, ob eine Behörde erlaubt. Das ist inhaltlich anders: Nicht die Kantone entscheiden über die Erlaubnis, sondern sie machen die Strafverfolgung von der Ermächtigung abhängig. Die Übersetzung suggeriert, die Kantone hätten die Entscheidungsbefugnis selbst.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«dénonciations malintentionnées»: Der deutsche Satz sagt ''mutwillige Anzeigen'', die Übersetzung sagt ''dénonciations malintentionnées'' = boswillige/böswillige Denunziationen. ''Mutwillig'' = ''fait avec intention de nuire, par esprit de contradiction'' vs ''malintentionné'' = ''qui a de mauvaises intentions''. Das ist inhaltlich nah, aber ''mutwillig'' ist stärker als ''malintentionné''. Allerdings: Der deutsche Satz in fr.summary.4 sagt ''offensichtlich schikanöse Strafanzeigen'', hier in summaryEasy.6 sagt er ''mutwillige Anzeigen''. Das ist ein anderer deutscher Ausgangssatz! Der deutsche Satz für fr.summaryEasy.6 lautet: ''Laut Begründung soll eine unabhängige Stelle mutwillige Anzeigen abweisen können.'' ''Mutwillig'' = ''vorsätzlich und böswillig'', ''malintentionné'' = ''böswillig''. Das ist akzeptabel. Aber warte: In fr.summary.4 ist der deutsche Satz ''offensichtlich schikanöse Strafanzeigen'', die Übersetzung ''plaintes pénales manifestement chicanières'' - das passt. In fr.summaryEasy.6 ist der deutsche Satz ''mutwillige Anzeigen'', die Übersetzung ''dénonciations malintentionnées''. ''Mutwillig'' und ''malintentionné'' sind nicht identisch, aber keine Tatsachenänderung. ok? Nein, warte: ''mutwillig'' = ''mutwillig, vorsätzlich schädlich'', ''malintentionné'' = ''böswillig''. Das ist nah genug. Aber: ''Anzeigen'' = ''dénonciations'', ''abweisen'' = ''rejeter''. Das passt. Ich prüfe nochmals: Gibt es einen Unterschied zwischen ''mutwillig'' und ''malintentionné''? ''Mutwillig'' betont die Schikane, das Nichtige, das Böswillige. ''Malintentionné'' betont die schlechte Absicht. Im Kontext von Anzeigen gegen Polizisten ist ''mutwillig'' eher ''aus Rache, ohne Rechtsgrund''. ''Malintentionné'' ist ähnlich. Ich entscheide ''ok''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«I Cantoni dovrebbero poter decidere se un''autorità permetta»: Die Kantone sollen die Strafverfolgung von einer Behörde abhängig machen können, nicht entscheiden, ob eine Behörde die Strafverfolgung erlaubt.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«mutwillige»: Im Deutschen steht «mutwillige Anzeigen» als Substantivierung, im Italienischen ist «mutwillige» als Adjektiv nachgestellt und grammatisch fehlerhaft; die Bedeutung ist jedoch erkennbar dieselbe (mutwillige/malvagie Anzeigen).'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:28+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:6eec579bbcd2b133
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220478
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 21392
+    outputTokens: 2704
+    seconds: 35.1
+    calls: 10
+    chf: 0.00536
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Änderung der Strafprozessordnung»: Der Zitat-Text spricht von einer Ergänzung der Bundesverfassung (Art. 49a), nicht von einer Änderung der Strafprozessordnung.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Anzeigen wegen Amtsmissbrauch würden als Waffe genutzt»: Das Zitat spricht nur von stark steigenden Anzeigen, nicht von Amtsmissbrauch oder deren Nutzung als Waffe.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«durch Ermächtigungserfordernisse»: Das Zitat nennt den Vorstoss allgemein, nicht spezifisch Ermächtigungserfordernisse als Mechanismus für die Abweisung.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Strafprozessordnung»: Der Zitat-Text betrifft die Bundesverfassung (Art. 49a), nicht die Strafprozessordnung.'
+    previous:
+      de.summary.1: Die parlamentarische Initiative verlangt eine Änderung der Strafprozessordnung.
+      de.summary.3: Laut Begründung steige die Zahl der Anzeigen gegen Polizisten stark an und Anzeigen wegen Amtsmissbrauch würden als Waffe genutzt.
+      de.summary.4: Laut Begründung sollen durch Ermächtigungserfordernisse mutwillige Strafanzeigen von einer unabhängigen Instanz abgewiesen werden können.
+      de.summaryEasy.2: Die Initiative will die Strafprozessordnung ändern.
+    changedSentences: 4
+    retranslated: [fr.summary.1, fr.summary.3, fr.summary.4, fr.summaryEasy.2, it.summary.1, it.summary.3, it.summary.4, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    previous:
+      summary:
+      - Die parlamentarische Initiative schlägt eine Änderung der Strafprozessordnung vor.
+      - Kantone sollen die Strafverfolgung von Polizisten bei im Amt begangenen Verbrechen oder Vergehen von der Ermächtigung einer nicht richterlichen Behörde abhängig machen können.
+      - Laut Begründung steigt die Zahl der Anzeigen gegen Polizisten stark an.
+      - Laut Begründung sollen offensichtlich schikanöse Strafanzeigen von einer unabhängigen Instanz abgewiesen werden können.
+      summaryEasy:
+      - Eine parlamentarische Initiative will die Polizei vor Schikanen schützen.
+      - Die Initiative will ein Gesetz ändern.
+      - Kantone sollen entscheiden können, ob eine Behörde die Strafverfolgung erlaubt.
+      - Dies gilt für Polizisten bei Taten im Amt.
+      - Laut Begründung gibt es immer mehr Anzeigen gegen Polizisten.
+      - Laut Begründung soll eine unabhängige Stelle mutwillige Anzeigen abweisen können.
+    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 1916
+        outputTokens: 316
+        seconds: 4.0
+        calls: 1
+        chf: 0.00051
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

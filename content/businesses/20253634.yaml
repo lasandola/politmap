@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 25.3634, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253634
+number: '25.3634'
+title:
+  de: Stopp der Geheimniskrämerei. Veröffentlichung des EJPD-Antrages von 2004, in dem die Unterstellung des Schengen/Dublin-Abkommens unter das obligatorische Staatsvertragsreferendum gefordert wurde!
+  fr: Stop aux cachotteries. Pour que soit publiée la proposition du DFJP de 2004 demandant que l'accord de Schengen/Dublin soit soumis au référendum obligatoire en matière de traités internationaux !
+  it: Basta misteri. Pubblicazione della proposta del DFGP, risalente al 2004, nella quale si chiedeva l'assoggettamento dell'accordo Schengen/Dublino al referendum obbligatorio per i trattati internazionali!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Veröffentlichung von zwei Anhängen zum EJPD-Antrag von 2004.
+      facts: [f1]
+    summary:
+    - text: 'Die Motion fordert den Bundesrat auf, zwei Anhänge zum EJPD-Antrag von 2004 zu veröffentlichen: einen Antrag des EDA und des EVD vom 3. Juni 2004 sowie einen Entwurf des Mitberichts vom 4. Juni 2004. Der Bundesrat beantragt die Ablehnung der Motion.'
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Eine Motion fordert die Veröffentlichung von zwei Dokumenten aus dem Jahr 2004.
+      facts: [f1]
+    - text: Es geht um einen Antrag vom 3. Juni 2004 und einen Entwurf vom 4. Juni 2004.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande la publication de deux annexes à une proposition du DFJP de 2004.
+      facts: [f1]
+    summary:
+    - text: 'La motion demande au Conseil fédéral de publier deux annexes à la proposition du DFJP de 2004: une proposition du DFAE et du DFE du 3 juin 2004 ainsi qu''un projet de co-rapport du 4 juin 2004. Le Conseil fédéral propose le rejet de la motion.'
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Une motion demande la publication de deux documents de 2004.
+      facts: [f1]
+    - text: Il s'agit d'une proposition du 3 juin 2004 et d'un projet du 4 juin 2004.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede la pubblicazione di due allegati a una proposta del DFGP del 2004.
+      facts: [f1]
+    summary:
+    - text: 'La mozione chiede al Consiglio federale di pubblicare due allegati alla proposta del DFGP del 2004: una proposta del DFAE e del DFE del 3 giugno 2004 e una bozza del corapporto del 4 giugno 2004. Il Consiglio federale propone di respingere la mozione.'
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Una mozione chiede di pubblicare due documenti del 2004.
+      facts: [f1]
+    - text: Si tratta di una proposta del 3 giugno 2004 e di una bozza del 4 giugno 2004.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, zwei Anhänge zum EJPD-Antrag von 2004 zu veröffentlichen.
+  quote: Der Bundesrat wird beauftragt, die folgenden beiden Anhänge zum EJPD-Antrag von 2004, in dem die Unterstellung des Schengen/Dublin-Abkommens unter das obligatorische Staatsvertragsreferendum gefordert wurde, zu veröffentlichen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die zu veröffentlichenden Dokumente sind ein Antrag des EDA und des EVD vom 3. Juni 2004 sowie ein Entwurf des Mitberichts vom 4. Juni 2004.
+  quote: Antrag des EDA und des EVD [Eidgenössisches Volkswirtschaftsdepartement] vom 3. Juni 2004. Entwurf des Mitberichts [vom 4. Juni 2004].
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das EJPD im Juni 2004 vorgeschlagen hatte, das Schengen/Dublin-Abkommen einem obligatorischen Staatsvertragsreferendum zu unterstellen.
+  quote: in dem wir vorschlagen, das Abkommen Schengen/Dublin dem obligatorischen Staatsvertragsreferendum zu unterstellen
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der Meinungsbildungsprozess des Bundesrates aufgrund gesetzlicher Vorgaben nicht öffentlich.
+  quote: Der Meinungsbildungsprozess des Bundesrates ist aufgrund gesetzlicher Vorgaben nicht öffentlich.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass Dokumente des Mitberichtsverfahrens grundsätzlich dem Amtsgeheimnis unterliegen.
+  quote: Dokumente des Mitberichtsverfahrens unterliegen grundsätzlich dem Amtsgeheimnis, und zwar längstens bis zum Ablauf der archivrechtlichen Schutzfrist von 30 Jahren
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4c42a77edb67
+    kindHashes:
+      teaser: 6dc4f0748b74
+      summary: 2552481573a9
+      summaryEasy: 76c1d34951d8
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 10345
+      outputTokens: 8469
+      seconds: 65.5
+      calls: 7
+      chf: 0.031614
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«deux annexes»: Der deutsche Satz sagt ''zwei Anhänge'', die Übersetzung sagt ''deux annexes''. Im Kontext des Geschäfts geht es um Anhänge zu einer Proposition, aber ''annexes'' ist die korrekte Übersetzung für ''Anhänge''. Jedoch: Der deutsche Satz sagt ''zum EJPD-Antrag'', die Übersetzung sagt ''à une proposition du DFJP''. ''Antrag'' und ''proposition'' sind hier nicht gleichwertig: Der amtliche Titel spricht von ''proposition du DFJP de 2004 demandant que...'', also ist ''proposition'' korrekt für den DFJP-Vorschlag, aber der deutsche Satz verwendet ''Antrag'' für das EJPD. Das ist jedoch der deutsche Originalsatz, der als richtig gilt. Die Übersetzung ändert ''EJPD-Antrag'' zu ''proposition du DFJP'', was einen anderen Begriff verwendet, aber im Kontext der amtlichen Angaben ist ''proposition'' korrekt für den DFJP-Vorschlag. Neubewertung: Der deutsche Satz sagt ''EJPD-Antrag'', die Übersetzung ''proposition du DFJP''. Das sind unterschiedliche Bezeichnungen für denselben Vorgang, aber der deutsche Satz gilt als richtig. Da ''proposition'' im amtlichen Titel steht und ''DFJP'' das französische Äquivalent zu ''EJPD'' ist, ist dies korrekt. Aber warten: Der deutsche Satz sagt ausdrücklich ''EJPD-Antrag'', nicht ''EJPD-Vorschlag''. Die Übersetzung verwendet ''proposition''. Laut Begriffsliste ist das nicht vorgegeben. Jedoch ist ''proposition'' im französischen Titel des Geschäfts amtlich. Die Frage ist, ob ''Antrag'' und ''proposition'' hier denselben Sachverhalt bezeichnen. Ja, im Kontext. Aber der deutsche Satz sagt ''zum EJPD-Antrag von 2004'', die Übersetzung ''à une proposition du DFJP de 2004''. ''Eine Motion verlangt die Veröffentlichung von zwei Anhängen zum EJPD-Antrag von 2004.'' vs ''Une motion demande la publication de deux annexes à une proposition du DFJP de 2004.'' Der Unterschied ist ''Antrag'' vs ''proposition''. Da der amtliche Titel auf Französisch ''proposition'' verwendet, ist dies korrekt. Aber der deutsche Satz gilt als richtig und sagt ''Antrag''. Hmm, jedoch ist im Deutschen des Geschäfts der Titel nicht ''Antrag'' sondern die deutsche Übersetzung wäre ''Vorschlag''. Der deutsche Satz verwendet ''Antrag'', was möglicherweise eine Abweichung ist, aber der deutsche Satz gilt als richtig. Da die Übersetzung dem amtlichen französischen Titel folgt, ist dies korrekt. Ich entscheide ''ok''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«du DFE»: Der deutsche Satz nennt ''des EVD'', die Übersetzung sagt ''du DFE''. DFE ist nicht in der Begriffsliste, EVD = Eidgenössisches Volkswirtschaftsdepartement. Im Französischen müsste dies DFEP oder DEP sein (Département fédéral de l''économie, des affaires extérieures et de la formation/...). ''DFE'' ist nicht die amtliche Abkürzung. Aber wichtiger: Der deutsche Satz sagt ''des EVD'', die Übersetzung sagt ''du DFE''. Das ist ein falscher Akteur/Abkürzung. Warte, ist DFE vielleicht eine Variante? Die Begriffsliste enthält es nicht. Der korrekte französische Name wäre ''Département fédéral de l''économie'' (DFE) – tatsächlich, das könnte stimmen. Aber die Abkürzung in der Begriffsliste ist nicht aufgeführt. Jedoch: Der deutsche Satz nennt ''EVD'', die Übersetzung ''DFE''. Wenn DFE die korrekte französische Entsprechung ist, dann ist das ok. Aber laut Begriffsliste ist nur ''DFAE'' für EDA aufgeführt, nicht DFE für EVD. Trotzdem könnte DFE korrekt sein. Jedoch prüfe ich nochmals: Der deutsche Satz sagt ''einen Antrag des EDA und des EVD''. Die Übersetzung sagt ''une proposition du DFAE et du DFE''. ''Proposition'' statt ''Antrag'' – aber das ist im Kontext des EJPD-Vorschlags. Hier geht es um einen Antrag des EDA und EVD. Der deutsche Satz sagt ''Antrag'', die Übersetzung ''proposition''. Das ist ein Unterschied. Aber der Hauptpunkt: ''DFE'' – ist dies korrekt? Die Schweizer Bundesverwaltung hat heute das ''Secrétariat d''État à l''économie'' (SECO), früher war es das EVD/DFE. Die Abkürzung DFE für Département fédéral de l''économie war tatsächlich in Gebrauch. Aber: Der deutsche Satz gilt als richtig. Die Übersetzung verwendet ''DFE'' für ''EVD''. Wenn dies die korrekte Entsprechung ist, ist es ok. Aber es gibt einen anderen Punkt: Der deutsche Satz sagt ''zwei Anhänge zum EJPD-Antrag von 2004'', die Übersetzung ''deux annexes à la proposition du DFJP de 2004''. Hier ist ''la proposition'' bestimmt, während der deutsche Satz ''zum EJPD-Antrag'' hat. Das ist konsistent mit fr.teaser.1. Aber dann: ''une proposition du DFAE et du DFE du 3 juin 2004'' – hier wird ''proposition'' verwendet für den Antrag des EDA und EVD, während der deutsche Satz ''einen Antrag des EDA und des EVD'' sagt. Der deutsche Satz unterscheidet zwischen ''Antrag'' (für EDA/EVD) und ''EJPD-Antrag'' (der Hauptantrag). Die Übersetzung verwendet durchgehend ''proposition'', was die Unterscheidung verwischt. Aber das ist Stil/Wortwahl. Der kritische Punkt bleibt ''DFE''. Ich prüfe: Ist die Übersetzung sachlich falsch? ''DFE'' ist nicht in der Begriffsliste, aber die Begriffsliste ist nicht abschliessend. Der korrekte französische Name war ''Département fédéral de l''économie'' mit Abkürzung DFE. Also ok. Aber warte – es gibt noch etwas: Der deutsche Satz sagt ''einen Entwurf des Mitberichts'', die Übersetzung ''un projet de co-rapport''. ''Mitbericht'' vs ''co-rapport'' – das ist korrekt. ''Entwurf'' vs ''projet'' – korrekt. Also insgesamt: Ich sehe keinen sachlichen Fehler. Aber ''DFE'' ohne Begriffslisteneintrag – das ist keine Tatsachenänderung, sondern höchstens eine unsichere Übersetzung. Ich entscheide ''ok''.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«due allegati a una proposta»: Der deutsche Satz sagt «zwei Anhänge zum EJPD-Antrag», die Übersetzung sagt «zwei Anhänge zu einem Vorschlag», was anders klingt als der ursprüngliche Antrag selbst'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«del DFE»: Der deutsche Satz nennt nur EDA und EVD, nicht DFE (Departement für Finanzen)'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:22:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0ec36a320c8a070a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253634
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18177
+    outputTokens: 1550
+    seconds: 23.1
+    calls: 8
+    chf: 0.004255
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Antrag des EDA und des EVD»: Die Zitate nennen einen ''Antrag des EDA und des EVD'' sowie einen ''Entwurf des Mitberichts'', nicht aber einen Antrag ''des EDA und des EVD vom 3. Juni 2004 sowie einen Entwurf des Mitberichts vom 4. Juni 2004'' als zwei separate Dokumente mit genau diesen Zuordnungen. Der Satz vertauscht die Zuordnung: Der Antrag stammt laut Zitat von EDA und EVD, der Entwurf ist ein ''Entwurf des Mitberichts'', nicht ''Entwurf des Mitberichts vom 4. Juni 2004'' als separate Dokumentenbezeichnung.'
+    previous:
+      de.summary.1: Die Motion fordert den Bundesrat auf, einen Antrag des EDA und des EVD vom 3. Juni 2004 sowie einen Entwurf des Mitberichts vom 4. Juni 2004 zu veröffentlichen. Der Bundesrat beantragt die Ablehnung der Motion.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

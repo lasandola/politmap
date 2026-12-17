@@ -76,13 +76,13 @@ source:
   hash: sha256:b0a7fb9fa4659591
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20242038
 generated:
-  date: '2026-12-16'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.18.1
+  configVersion: 0.19.1
   promptVersion: '11'
   promptHash: 9a9f3c01ebac
   glossaryVersion: 0.1.0
@@ -162,7 +162,7 @@ generated:
   usage:
     inputTokens: 608
     outputTokens: 78
-    seconds: 1.2
+    seconds: 1.1
     calls: 1
     chf: 0.000153
     structuredOutput: json_schema

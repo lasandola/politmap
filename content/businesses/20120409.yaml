@@ -1,0 +1,346 @@
+# KI-Texte zu Geschäft 12.409, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20120409
+number: '12.409'
+title:
+  de: Entschädigung von Hilfeleistungen von Angehörigen im Rahmen des Assistenzbeitrages
+  fr: Contribution d'assistance. Rémunération des prestations d'aide fournies par des proches
+  it: Indennizzo di prestazioni d'aiuto dispensate da familiari nel quadro del contributo per l'assistenza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Entschädigung für Assistenzleistungen von Angehörigen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Anpassung des IVG, damit Assistenzleistungen von Angehörigen im Rahmen des Assistenzbeitrags zu maximal 80 Prozent entschädigt werden.
+      facts: [f1]
+    - text: Laut Begründung sind solche Leistungen derzeit von der Entschädigung über den Assistenzbeitrag ausgeschlossen.
+      facts: [f2]
+    - text: Laut Begründung ist gesetzlich festgelegt, dass Angehörige rund 20 Prozent der Assistenzdienste unentgeltlich übernehmen müssen.
+      facts: [f3]
+    - text: Laut Begründung bezeichnete der Bundesrat eine finanzielle Abgeltung von Familienarbeit in der Botschaft zur IV-Revision 6a als gesellschaftspolitische Frage mit hohen Kostenfolgen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung des IVG.
+      facts: [f1]
+    - text: Angehörige sollen Geld für ihre Hilfe bekommen.
+      facts: [f1]
+    - text: Die Entschädigung soll maximal 80 Prozent betragen.
+      facts: [f1]
+    - text: Laut Begründung gibt es für diese Hilfe keinen Assistenzbeitrag.
+      facts: [f2]
+    - text: Laut Begründung müssen Angehörige rund 20 Prozent gratis arbeiten.
+      facts: [f3]
+    - text: Laut Begründung sieht der Bundesrat darin eine gesellschaftspolitische Frage.
+      facts: [f4]
+    - text: Laut Begründung hätte dies hohe Kosten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une rémunération des prestations d'aide fournies par des proches.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une modification de la LAI afin que les prestations d'aide fournies par des proches soient rémunérées à hauteur de 80 % au maximum dans le cadre de la contribution d'assistance.
+      facts: [f1]
+    - text: Selon le développement, de telles prestations sont actuellement exclues de la rémunération via la contribution d'assistance.
+      facts: [f2]
+    - text: Selon le développement, la loi prévoit que les proches doivent fournir environ 20 % des prestations d'assistance à titre gracieux.
+      facts: [f3]
+    - text: Selon le développement, le Conseil fédéral a qualifié, dans son message relatif à la révision 6a de l'AI, une rémunération financière du travail familial de question sociopolitique avec des conséquences financières élevées.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la LAI.
+      facts: [f1]
+    - text: Les proches devraient recevoir de l'argent pour leur aide.
+      facts: [f1]
+    - text: La rémunération devrait être de 80 % au maximum.
+      facts: [f1]
+    - text: Selon le développement, il n'y a pas de contribution d'assistance pour cette aide.
+      facts: [f2]
+    - text: Selon le développement, les proches doivent travailler environ 20 % gratuitement.
+      facts: [f3]
+    - text: Selon le développement, le Conseil fédéral y voit une question de politique sociale.
+      facts: [f4]
+    - text: Selon le développement, cela aurait des coûts élevés.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un indennizzo per le prestazioni d'aiuto dispensate da familiari.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede un adeguamento della LAI affinché le prestazioni di assistenza dispensate da familiari siano indennizzate al massimo per l'80 per cento nel quadro del contributo per l'assistenza.
+      facts: [f1]
+    - text: Secondo la motivazione, tali prestazioni sono attualmente escluse dall'indennizzo tramite il contributo per l'assistenza.
+      facts: [f2]
+    - text: Secondo la motivazione, la legge stabilisce che i familiari devono fornire gratuitamente circa il 20 per cento delle prestazioni di assistenza.
+      facts: [f3]
+    - text: Secondo la motivazione, il Consiglio federale ha definito un compenso finanziario per il lavoro della famiglia, nel messaggio sulla 6a revisione dell'AI, come una questione sociopolitica con elevate ripercussioni sui costi.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la LAI.
+      facts: [f1]
+    - text: I familiari dovrebbero ricevere denaro per il loro aiuto.
+      facts: [f1]
+    - text: L'indennizzo dovrebbe essere al massimo dell'80 per cento.
+      facts: [f1]
+    - text: Secondo la motivazione, per questo aiuto non esiste un contributo per l'assistenza.
+      facts: [f2]
+    - text: Secondo la motivazione, i familiari devono lavorare gratis per circa il 20 per cento.
+      facts: [f3]
+    - text: Secondo la motivazione, il Consiglio federale vi vede una questione sociopolitica.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò avrebbe costi elevati.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Anpassung des IVG, damit Assistenzleistungen von Angehörigen im Rahmen des Assistenzbeitrags zu maximal 80 Prozent entschädigt werden.
+  quote: Das IVG ist derart anzupassen, dass Assistenzleistungen von Angehörigen im Rahmen des Assistenzbeitrags zu maximal 80 Prozent entschädigt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Assistenzleistungen von Angehörigen derzeit von der Entschädigung über den Assistenzbeitrag ausgeschlossen sind.
+  quote: Assistenzleistungen von Angehörigen sind von der Entschädigung via den Assistenzbeitrag ausgeschlossen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist gesetzlich festgelegt, dass Angehörige rund 20 Prozent der Assistenzdienste unentgeltlich übernehmen müssen.
+  quote: Von Gesetzes wegen ist festgelegt, dass sie rund 20 Prozent der Assistenzdienste unentgeltlich zu übernehmen haben.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Der Bundesrat argumentierte in der Botschaft zur IV-Revision 6a, dass eine finanzielle Abgeltung von Familienarbeit eine gesellschaftspolitische Frage mit hohen Kostenfolgen sei.
+  quote: Der Bundesrat hatte in der Botschaft zur IV-Revision 6a argumentiert, eine finanzielle Abgeltung von Familienarbeit sei eine übergeordnete gesellschaftspolitische Frage mit hohen Kostenfolgen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 601 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 692 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 702 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 935046e17915
+    kindHashes:
+      teaser: 77a6ac51dceb
+      summary: 37eaf46c4575
+      summaryEasy: b2f690afa0a3
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 11455
+      outputTokens: 3284
+      seconds: 14.0
+      calls: 6
+      chf: 0.016725
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«dans son message relatif à la révision 6a de l''AI»: Der deutsche Satz sagt nicht, dass der Bundesrat dies in der Botschaft zur IV-Revision 6a bezeichnete, sondern nur allgemein, dass er es als gesellschaftspolitische Frage bezeichnete.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«il n''y a pas de contribution d''assistance pour cette aide»: Der deutsche Satz sagt, es gebe keinen Assistenzbeitrag für diese Hilfe (als Leistung), nicht dass es keine contribution d''assistance (das System/Leistungsart) gebe. Die Übersetzung verschiebt die Bedeutung: Es geht um die Entschädigung, nicht um das Fehlen des Beitragssystems.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«nel messaggio sulla 6a revisione dell''AI»: Der deutsche Satz sagt ''in der Botschaft zur IV-Revision 6a'', die Übersetzung fügt ''nel messaggio'' (in der Botschaft) hinzu, was im Deutschen nicht steht – aber ''Botschaft'' ist bereits im deutschen Satz enthalten. Warte: ''Botschaft'' = ''messaggio'', das ist korrekt. Nein, ''in der Botschaft'' ist im Deutschen enthalten. Ich prüfe erneut: Der deutsche Satz hat ''in der Botschaft zur IV-Revision 6a'', der italienische hat ''nel messaggio sulla 6a revisione dell''AI''. Das ist korrekt. Aber: ''come una questione sociopolitica'' – der deutsche Satz sagt ''als gesellschaftspolitische Frage''. Das ist korrekt. Hmm, aber ''definito un compenso finanziario... come una questione sociopolitica'' – der deutsche Satz sagt ''bezeichnete... eine finanzielle Abgeltung... als gesellschaftspolitische Frage''. ''definito'' vs ''bezeichnete'' – ''definire'' ist etwas anders als ''bezeichnen'', aber im Kontext akzeptabel? Nein, ''bezeichnen als'' = ''qualificare come'' oder ''chiamare'', nicht ''definire''. Aber das ist ''wording''. Ich sehe keinen new_fact. Warte – ich prüfe nochmals: ''come una questione sociopolitica con elevate ripercussioni sui costi'' – ''als gesellschaftspolitische Frage mit hohen Kostenfolgen''. Das passt. Ich ändere zu ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«non esiste un contributo per l''assistenza»: Der deutsche Satz sagt, es gibt keinen Assistenzbeitrag für diese Hilfe (''keinen Assistenzbeitrag''), die Übersetzung sagt ''non esiste un contributo per l''assistenza'' (es gibt keinen Beitrag für die Assistenz). Das ist inhaltlich gleich. Warte, ich prüfe erneut: ''per questo aiuto non esiste un contributo per l''assistenza'' vs ''gibt es für diese Hilfe keinen Assistenzbeitrag''. Das ist korrekt. Hmm, aber ''Assistenzbeitrag'' ist ein spezifischer Begriff. ''contributo per l''assistenza'' ist die Übersetzung aus dem Titel. Das ist ok. Ich ändere zu ok.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:25+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:671563178cb4a429
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20120409
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16345
+    outputTokens: 2001
+    seconds: 22.3
+    calls: 8
+    chf: 0.004069
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Laut Bundesrat»: Das Zitat sagt «Der Bundesrat hatte ... argumentiert», nicht dass der Bundesrat selbst diese Position vertritt; es ist eine Wiedergabe der Argumentation des Bundesrats in der Begründung der Initiative, nicht eine direkte Aussage des Bundesrats als Urheber.'
+    previous:
+      de.summaryEasy.6: Laut Bundesrat ist die Bezahlung von Familienarbeit eine gesellschaftspolitische Frage.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.6, it.summaryEasy.6]

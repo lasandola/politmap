@@ -1,0 +1,320 @@
+# KI-Texte zu Geschäft 24.4039, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244039
+number: '24.4039'
+title:
+  de: Anreize für ein inklusives Arbeitsumfeld
+  fr: Incitations pour un monde du travail inclusif
+  it: Maggiori incentivi per un ambiente di lavoro inclusivo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt steuerliche Entlastungen für Arbeitgeber, die Menschen mit Behinderung beschäftigen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Gesetzgebung, um Arbeitgeber von Menschen mit Behinderung steuerlich zu entlasten.
+      facts: [f1]
+    - text: Die Entlastung soll pauschaliert und abhängig vom Bruttolohn, der Invalidenrente sowie dem Grad der Hilflosigkeit erfolgen.
+      facts: [f2]
+    - text: Laut Bundesrat gibt es bereits wirksame Instrumente der Invalidenversicherung; er beantragt die Ablehnung der Motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Die Motion will Steuern senken für Firmen, die Menschen mit Behinderung anstellen.
+      facts: [f1]
+    - text: Die Höhe der Entlastung soll vom Lohn und der Behinderung abhängen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, es gibt bereits andere Hilfen der Invalidenversicherung.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande des allègements fiscaux pour les employeurs qui engagent des personnes handicapées.
+      facts: [f1]
+    summary:
+    - text: La motion demande d’adapter la législation afin d’accorder un allègement fiscal aux employeurs de personnes handicapées.
+      facts: [f1]
+    - text: L’allègement s’effectuerait de manière forfaitaire en fonction du salaire brut, de la rente d’invalidité et du degré d’impotence.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, il existe déjà des instruments efficaces de l'assurance-invalidité; il propose le rejet de la motion.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: La motion veut baisser les impôts pour les entreprises qui engagent des personnes handicapées.
+      facts: [f1]
+    - text: Le montant de l'allègement dépendrait du salaire et du handicap.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'il existe déjà d'autres aides de l'assurance-invalidité.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede sgravi fiscali per i datori di lavoro che impiegano persone con disabilità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare le basi legali affinché i datori di lavoro di persone con disabilità possano beneficiare di sgravi fiscali.
+      facts: [f1]
+    - text: Lo sgravio dovrebbe essere concesso a titolo forfettario in base allo stipendio lordo, alla rendita d'invalidità e al grado di grande invalidità.
+      facts: [f2]
+    - text: Secondo il Consiglio federale esistono già strumenti efficaci dell'assicurazione invalidità; propone di respingere la mozione.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: La mozione vuole ridurre le tasse per le ditte che assumono persone con disabilità.
+      facts: [f1]
+    - text: L'importo dello sgravio deve dipendere dal salario e dalla disabilità.
+      facts: [f2]
+    - text: Il Consiglio federale dice che esistono già altri aiuti dell'assicurazione invalidità.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Gesetzgebung, um Arbeitgeber, die Menschen mit Behinderung beschäftigen, steuerlich zu entlasten.
+  quote: Der Bundesrat wird beauftragt, die Gesetzgebung so anzupassen, dass Arbeitgeber, die Menschen mit Behinderung beschäftigen, steuerlich entlastet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die vorgeschlagene steuerliche Entlastung soll pauschaliert und abhängig vom Bruttolohn, der Invalidenrente sowie dem Grad der Hilflosigkeit erfolgen.
+  quote: Die Entlastung gilt als geschäftsmässig begründet und erfolgt pauschaliert in Abhängigkeit vom arbeitsvertraglichen Bruttolohn, der Invalidenrente und dem Grad der Hilflosigkeit des Arbeitnehmenden
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Je nach Grad der Hilflosenentschädigung sollen 50%, 75% oder 100% des Bruttolohns als zusätzlicher Aufwand abziehbar sein.
+  quote: Für Arbeitnehmende, welche eine Hilflosenentschädigung leichten Grades oder eine Invalidenrente beziehen, kann 50% des arbeitsvertraglichen Bruttolohnes als zusätzlicher pauschaler Aufwand abgezogen werden. Bei einer Hilflosenentschädigung mittleren Grades beträgt der Abzug 75%, bei einer Hilflosenentschädigung schweren Grades 100% des arbeitsvertraglichen Bruttolohnes.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Arbeitgeber das finanzielle Risiko mit 65% als grösste Hürde für eine Eingliederung beurteilen.
+  quote: Als die grösste Hürde für eine Eingliederung beurteilen Arbeitgeber mit 65% das finanzielle Risiko (BSV-Arbeitgeberbefragung 2021).
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits wirksame Instrumente und Anreize der Invalidenversicherung für Arbeitgeber, wie etwa Einarbeitungszuschüsse oder Arbeitsversuche.
+  quote: Zum anderen bietet die IV zahlreiche Anreize für Arbeitgebende, die die Risiken einer Anstellung von Personen mit einer Behinderung reduzieren oder finanziell kompensieren wie beispielsweise Arbeitsversuche, während denen die IV ein Taggeld bezahlt, Einarbeitungszuschüsse und Entschädigungen für Beitragserhöhungen an die Arbeitgebenden sowie Kostenübernahmen für erstmalige berufliche Ausbildungen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keinen Bedarf für steuerliche Massnahmen und bezweifelt deren Wirkung, da viele Unternehmen keine Gewinnsteuern zahlen.
+  quote: Der Bundesrat erkennt vor diesem Hintergrund keinen Bedarf nach steuerlichen Massnahmen. Zudem dürfte die mit der Motion verlangte Massnahme nur eine beschränkte Wirkung nach sich ziehen. Die Möglichkeit eines zusätzlichen Steueraufwands würde bei Unternehmen, die keine Steuern zahlen, ins Leere laufen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 422ff72033c0
+    kindHashes:
+      teaser: ad075f75259b
+      summary: a170b87b3662
+      summaryEasy: d53a07fa089f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10056
+      outputTokens: 2102
+      seconds: 12.7
+      calls: 6
+      chf: 0.01234
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«du salaire et du handicap»: Der deutsche Satz nennt Lohn und Behinderung, die Übersetzung lässt die Invalidenrente und den Grad der Hilflosigkeit weg, die im deutschen Original enthalten sind (Bruttolohn, Invalidenrente, Grad der Hilflosigkeit). ''Handicap'' ist zudem ungenauer als ''Grad der Hilflosigkeit''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«grado di grande invalidità»: Der deutsche Satz sagt «Grad der Hilflosigkeit», nicht «Grado di grande invalidità» (Grad der grossen Invalidität). Es geht um den Hilflosigkeitsgrad, nicht um den Grad der Invalidität.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«disabilità»: Der deutsche Satz sagt «Behinderung», was im Kontext der Invalidenversicherung «invalidità» wäre; «disabilità» ist weiter gefasst. Zudem fehlt die Invalidenrente als zweiter Faktor neben dem Lohn.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e087f3e0c1673dcd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244039
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18270
+    outputTokens: 1798
+    seconds: 21.2
+    calls: 7
+    chf: 0.004373
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«weshalb er»: Die Zitate nennen keine Begründung für den Ablehnungsantrag; der Zusammenhang ''es gibt bereits Instrumente, weshalb er ablehnt'' ist eine Schlussfolgerung, die nicht in den Zitaten steht.'
+    previous:
+      de.summary.3: Laut Bundesrat gibt es bereits wirksame Instrumente der Invalidenversicherung, weshalb er die Ablehnung der Motion beantragt.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

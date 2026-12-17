@@ -1,0 +1,339 @@
+# KI-Texte zu Geschäft 24.4253, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244253
+number: '24.4253'
+title:
+  de: Hoogan-Abgleich beim Verkauf von Tickets für Sportveranstaltungen
+  fr: Consultation de Hoogan lors de la vente de billets pour des manifestations sportives
+  it: Consultazione di HOOGAN in occasione della vendita di biglietti per manifestazioni sportive
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, dass der Bund HOOGAN-Daten an Ticketverkaufsstellen für Sportveranstaltungen bekanntgibt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Revision von Artikel 24a BWIS, um dem Bund die Bekanntgabe von HOOGAN-Daten an Ticketverkaufsstellen für Sportveranstaltungen zu ermöglichen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Die Motion will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Ticketverkaufsstellen für Sportevents sollen HOOGAN-Daten prüfen dürfen.
+      facts: [f1, f2]
+    - text: So sollen registrierte Personen keine Tickets kaufen können.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande que la Confédération communique les données HOOGAN aux points de vente de billets pour des manifestations sportives.
+      facts: [f1]
+    summary:
+    - text: La motion demande une révision de l'art. 24a de la loi fédérale instituant des mesures visant au maintien de la sûreté intérieure afin de permettre à la Confédération de communiquer les données de HOOGAN aux points de vente de billets pour des manifestations sportives. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La motion veut un changement de la loi.
+      facts: [f1]
+    - text: Les points de vente de billets pour le sport pourraient consulter HOOGAN.
+      facts: [f1, f2]
+    - text: Ainsi, les personnes enregistrées ne pourraient plus acheter de billets.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che la Confederazione comunichi i dati di HOOGAN ai punti di vendita dei biglietti per manifestazioni sportive.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede una revisione dell'articolo 24a della LMSI per consentire alla Confederazione di comunicare i dati di HOOGAN ai punti di vendita dei biglietti per manifestazioni sportive. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La mozione vuole un cambiamento della legge.
+      facts: [f1]
+    - text: I punti vendita di biglietti per eventi sportivi dovrebbero poter consultare i dati di HOOGAN.
+      facts: [f1, f2]
+    - text: Così le persone registrate non potrebbero comprare i biglietti.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Revision von Artikel 24a BWIS, um dem Bund die Bekanntgabe von HOOGAN-Daten an Ticketverkaufsstellen für Sportveranstaltungen zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament eine Revision von Artikel 24a BWIS zu unterbreiten, mit welcher dem Bund die Kompetenz eingeräumt wird, HOOGAN-Daten gegenüber Ticketverkaufsstellen für Sportveranstaltungen bekanntzugeben.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, Ticketverkaufsstellen den Abgleich mit HOOGAN-Daten zu erlauben, um registrierten Personen den Ticketkauf zu verweigern.
+  quote: Die gesetzliche Grundlage soll den Ticketverkaufsstellen ermöglichen, beim Verkauf von Tickets einen HOOGAN-Abgleich vorzunehmen und Personen, welche mit einer Massnahme in HOOGAN registriert sind, den Ticketkauf zu verwehren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung lässt die aktuelle Regelung einen Abgleich beim Ticketkauf nicht zu, da Daten an Organisatoren, aber nicht an Verkaufsstellen weitergegeben werden können.
+  quote: Die aktuelle Regelung lässt dies nicht zu, da die HOOGAN-Daten zwar an Organisatoren von Sportveranstaltungen, nicht aber an Ticketverkaufsstellen weitergegeben werden können und so beim Kauf eines Tickets auch kein Abgleich stattfinden kann.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine Kontrolle beim Ticketverkauf für wenig wirkungsvoll, da die Kontrolle am Stadioneingang entscheidend sei.
+  quote: Demgegenüber scheint eine Kontrolle beim Verkauf der Tickets wenig wirkungsvoll. Entscheidend ist nicht, wer ein Ticket kauft, sondern wer am Eingang zum Stadion steht.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 25bd41192725
+    kindHashes:
+      teaser: f58c5e3c6a4a
+      summary: e4d8e4ab5813
+      summaryEasy: f75411d1281b
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 9534
+      outputTokens: 1265
+      seconds: 7.9
+      calls: 6
+      chf: 0.009515
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wirft die Ausweitung des Datenzugangs auf Verkaufsstellen Fragen zum Datenschutz und zur Informationssicherheit auf, da die Datenbank als System mit hohem Schutz eingestuft wird.
+  quote: Sie wirft insbesondere in Bezug auf den Datenschutz und die Informationssicherheit Fragen auf, weil die HOOGAN-Datenbank ein Informationssystem ist, das «VERTRAULICH» klassifizierte Informationen enthält (Art.19 lit. c Informationssicherheitsverordnung; ISV, SR 128.1), bzw. gemäss Informationssicherheitsgesetz als System der Sicherheitsstufe «hoher Schutz» (Art. 17 Abs. 2 Informationssicherheitsgesetz; ISG, SR 128) eingestuft wird.
+  reason: Zitat hat 435 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:88215c134d2cfe41
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244253
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17377
+    outputTokens: 1627
+    seconds: 20.2
+    calls: 8
+    chf: 0.004126
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«dürfen»: Die Zitate sagen, dass die Ticketverkaufsstellen die HOOGAN-Daten erhalten sollen und dann selbst den Abgleich vornehmen und den Kauf verwehren können sollen. Der Satz behauptet aber, die Motion fordere, dass die Verkaufsstellen den Abgleich ''dürfen'' – das ist eine andere Formulierung, die suggeriert, die Motion richte sich auf eine Erlaubnis/Ermächtigung der Verkaufsstellen, während es tatsächlich um die Bekanntgabe der Daten durch den Bund an die Verkaufsstellen geht, die dann eigenständig handeln.'
+    previous:
+      de.teaser.1: Die Motion fordert, dass Ticketverkaufsstellen für Sportveranstaltungen HOOGAN-Daten abgleichen dürfen.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]

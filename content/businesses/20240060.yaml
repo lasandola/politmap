@@ -1,0 +1,374 @@
+# KI-Texte zu Geschäft 24.060, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240060
+number: '24.060'
+title:
+  de: «200 Franken sind genug! (SRG-Initiative)». Volksinitiative
+  fr: «200 francs, ça suffit ! (initiative SSR)». Initiative populaire
+  it: «200 franchi bastano! (Iniziativa SSR)». Iniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «200 Franken sind genug! (SRG-Initiative)» fordert eine Senkung der Radio- und Fernsehabgabe.
+      facts: [f1]
+    summary:
+    - text: Die Volksinitiative verlangt, die Radio- und Fernsehabgabe für Haushalte auf 200 Franken pro Jahr zu senken und Unternehmen vollständig von der Abgabepflicht zu befreien.
+      facts: [f1]
+    - text: Laut Bundesrat würde der Abgabenanteil der SRG dadurch auf etwa 630 Millionen Franken sinken.
+      facts: [f2]
+    - text: Der Bundesrat schlägt stattdessen vor, die Haushaltsabgabe bis zum Jahr 2029 schrittweise auf 300 Franken zu senken und die Umsatzgrenze für die Unternehmensabgabe auf 1,2 Millionen Franken zu erhöhen.
+      facts: [f3, f5]
+    - text: Zudem verlängert er die aktuelle Konzession der SRG bis Ende 2028.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Volksinitiative will die Radio- und Fernsehabgabe für Haushalte auf 200 Franken pro Jahr senken.
+      facts: [f1]
+    - text: Unternehmen sollen gar keine Abgabe mehr zahlen.
+      facts: [f1]
+    - text: Der Bundesrat will die Abgabe für Haushalte bis 2029 auf 300 Franken senken.
+      facts: [f3]
+    - text: Er erhöht die Umsatzgrenze für die Unternehmensabgabe auf 1,2 Millionen Franken.
+      facts: [f5]
+    - text: Die aktuelle Konzession der SRG wird bis Ende 2028 verlängert.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: L'initiative populaire « 200 francs, ça suffit ! (initiative SSR) » demande une baisse de la redevance de radio-télévision.
+      facts: [f1]
+    summary:
+    - text: L'initiative populaire demande de baisser la redevance de radio-télévision des ménages à 200 francs par année et de libérer toutes les entreprises de l'assujettissement.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, la part de la redevance allouée à la SSR baisserait alors à environ 630 millions de francs.
+      facts: [f2]
+    - text: Le Conseil fédéral propose plutôt d'abaisser progressivement la redevance des ménages à 300 francs d'ici 2029 et de relever la limite de chiffre d'affaires pour la redevance des entreprises à 1,2 million de francs.
+      facts: [f3, f5]
+    - text: De plus, il prolonge la concession actuelle de la SSR jusqu'à fin 2028.
+      facts: [f6]
+    summaryEasy:
+    - text: L'initiative populaire veut baisser la redevance de radio-télévision des ménages à 200 francs par an.
+      facts: [f1]
+    - text: Les entreprises ne doivent plus payer de redevance.
+      facts: [f1]
+    - text: Le Conseil fédéral veut baisser la redevance des ménages à 300 francs d'ici 2029.
+      facts: [f3]
+    - text: Il relève la limite de chiffre d'affaires pour la redevance des entreprises à 1,2 million de francs.
+      facts: [f5]
+    - text: La concession actuelle de la SSR est prolongée jusqu'à fin 2028.
+      facts: [f6]
+  it:
+    teaser:
+    - text: L'iniziativa popolare «200 franchi bastano! (Iniziativa SSR)» chiede una riduzione del canone radiotelevisivo.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa popolare chiede di ridurre il canone radiotelevisivo a carico delle economie domestiche a 200 franchi all'anno e di esentare completamente le imprese dall'obbligo di pagare il canone.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, la quota del canone destinata alla SSR si ridurrebbe a circa 630 milioni di franchi.
+      facts: [f2]
+    - text: Il Consiglio federale propone invece di ridurre gradualmente il canone radiotelevisivo a carico delle economie domestiche a 300 franchi entro il 2029 e di aumentare il limite per il pagamento del canone a carico delle imprese a 1,2 milioni di franchi.
+      facts: [f3, f5]
+    - text: Inoltre, proroga l'attuale concessione della SSR sino a fine 2028.
+      facts: [f6]
+    summaryEasy:
+    - text: L'iniziativa popolare vuole ridurre il canone radiotelevisivo per le famiglie a 200 franchi all'anno.
+      facts: [f1]
+    - text: Le imprese non dovrebbero più pagare il canone.
+      facts: [f1]
+    - text: Il Consiglio federale vuole ridurre il canone per le famiglie a 300 franchi entro il 2029.
+      facts: [f3]
+    - text: Aumenta il limite di fatturato per il canone delle imprese a 1,2 milioni di franchi.
+      facts: [f5]
+    - text: L'attuale concessione della SSR è prorogata sino a fine 2028.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative fordert eine Senkung der Radio- und Fernsehabgabe für Haushalte auf 200 Franken pro Jahr sowie eine vollständige Befreiung von Unternehmen von der Abgabepflicht.
+  quote: Diese verlangt, die Radio- und Fernsehabgabe für Haushalte auf 200 Franken pro Jahr zu senken und Unternehmen gänzlich von der Abgabepflicht zu befreien.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat würde der Abgabenanteil der SRG durch die Initiative auf etwa 630 Millionen Franken sinken.
+  quote: 'Aus Sicht des Bundesrates geht diese Initiative zu weit: Der Abgabenanteil der SRG würde auf rund 630 Millionen Franken sinken.'
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, die jährliche Haushaltsabgabe schrittweise auf 300 Franken zu senken.
+  quote: Er hat daher entschieden, die Radio- und Fernsehabgabe für Haushalte bis zum Jahr 2029 schrittweise auf jährlich 300 Franken zu senken.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die geplante Senkung der Haushaltsabgabe erfolgt ab 2027 auf 312 Franken und ab 2029 auf 300 Franken.
+  quote: 'Deshalb hat er zum einen beschlossen, die jährliche Haushaltsabgabe schrittweise zu reduzieren: ab 2027 von 335 auf 312 Franken, ab 2029 auf 300 Franken.'
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat erhöht die Umsatzgrenze für die Unternehmensabgabe auf 1,2 Millionen Franken, wodurch ab 2027 etwa 80 Prozent der mehrwertsteuerpflichtigen Unternehmen befreit werden.
+  quote: Zum anderen erhöht der Bundesrat die Limite für die Entrichtung der Unternehmensabgabe von heute 500 000 Franken Jahresumsatz auf 1,2 Millionen Franken. Damit werden ab 2027 rund 80 Prozent der mehrwertsteuerpflichtigen Unternehmen von der Abgabe befreit.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat verlängert die aktuelle Konzession der SRG bis Ende 2028.
+  quote: Deshalb verlängert er die laufende SRG-Konzession bis Ende 2028.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 631 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 01bc68a56297
+    kindHashes:
+      teaser: 6d82cbe7685a
+      summary: c077f04da313
+      summaryEasy: 76a291068fad
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«bis zum Jahr 2029»: Das Zitat sagt «bis zum Jahr 2029», der Satz sagt dasselbe, aber «stattdessen» impliziert eine Alternative zur Initiative, was nicht falsch ist. Kein Widerspruch. Warte – «stattdessen» ist korrekt, da der Bundesrat eine Gegenentwürf-Alternative macht. Aber «bis zum Jahr 2029» steht im Zitat. Kein Problem.'
+    usage:
+      inputTokens: 17806
+      outputTokens: 3150
+      seconds: 13.3
+      calls: 9
+      chf: 0.020134
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la part de la redevance allouée à la SSR»: Der deutsche Satz sagt ''der Abgabenanteil der SRG'', nicht dass es sich um den der SRG zugewiesenen Anteil der Abgabe handelt'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:32+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:7754fb01fd102d80
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240060
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121010'
+    business: 20240060
+    de:
+      name: Bundesamt für Kommunikation
+      abbreviation: BAKOM
+    fr:
+      name: Office fédéral de la communication
+      abbreviation: OFCOM
+    it:
+      name: Ufficio federale delle comunicazioni
+      abbreviation: UFCOM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25948
+    outputTokens: 3226
+    seconds: 34.2
+    calls: 10
+    chf: 0.00648
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«bis 2029»: Das Zitat nennt ''bis zum Jahr 2029'', aber die amtlichen Angaben und der Kontext bestätigen dies. Die ''schrittweise'' Senkung und die Erhöhung auf 1,2 Millionen sind korrekt. Kein Widerspruch, aber ''bis 2029'' ist eine verkürzte Formulierung des Zitats ''bis zum Jahr 2029''.'
+    previous:
+      de.summary.3: Der Bundesrat schlägt stattdessen vor, die Haushaltsabgabe bis 2029 schrittweise auf 300 Franken zu senken und die Umsatzgrenze für die Unternehmensabgabe auf 1,2 Millionen Franken zu erhöhen.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Volksinitiative verlangt, die Radio- und Fernsehabgabe für Haushalte auf 200 Franken pro Jahr zu senken und Unternehmen vollständig von der Abgabepflicht zu befreien.
+      - Laut Bundesrat würde der Abgabenanteil der SRG dadurch auf etwa 630 Millionen Franken sinken.
+      - Der Bundesrat schlägt stattdessen vor, die Haushaltsabgabe bis zum Jahr 2029 schrittweise auf 300 Franken zu senken und die Umsatzgrenze für die Unternehmensabgabe auf 1,2 Millionen Franken zu erhöhen.
+      - Zudem verlängert er die aktuelle Konzession der SRG bis Ende 2028.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7962
+        outputTokens: 888
+        seconds: 9.6
+        calls: 3
+        chf: 0.001948
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5939
+        outputTokens: 1058
+        seconds: 4.9
+        calls: 3
+        chf: 0.006737
+        structuredOutput: json_schema

@@ -1,0 +1,595 @@
+# KI-Texte zu Geschäft 24.058, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240058
+number: '24.058'
+title:
+  de: «Für eine gute und bezahlbare familienergänzende Kinderbetreuung für alle (Kita-Initiative)». Volksinitiative
+  fr: «Pour un accueil extrafamilial des enfants qui soit de qualité et abordable pour tous (initiative sur les crèches) ». Initiative populaire
+  it: «Per una custodia di bambini complementare alla famiglia che sia di qualità e a prezzi abbordabili per tutti (Iniziativa sugli asili nido)». lniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Für eine gute und bezahlbare familienergänzende Kinderbetreuung für alle (Kita-Initiative)» will einen verfassungsmässigen Anspruch auf Kinderbetreuung schaffen.
+      facts: [f1]
+    summary:
+    - text: Die Initiative fordert einen Anspruch auf institutionelle familienergänzende Kinderbetreuung für Kinder ab drei Monaten bis zum Ende der Grundschule, sofern die Eltern dies wollen.
+      facts: [f1]
+    - text: Die Kosten für Eltern sollen auf maximal zehn Prozent ihres Einkommens begrenzt werden, wobei der Bund zwei Drittel der Kosten übernehmen müsste.
+      facts: [f2, f3]
+    - text: Der Bundesrat empfiehlt die Ablehnung ohne Gegenvorschlag, da die Initiative der Aufgabenteilung widerspreche und nicht tragbare Mehrkosten in Milliardenhöhe verursache.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Die Volksinitiative fordert einen Anspruch auf Kinderbetreuung.
+      facts: [f1]
+    - text: Das gilt ab drei Monaten bis zum Ende der Grundschule.
+      facts: [f1]
+    - text: Die Eltern sollen maximal zehn Prozent ihres Einkommens bezahlen.
+      facts: [f2]
+    - text: Der Bund müsste zwei Drittel der Kosten bezahlen.
+      facts: [f3]
+    - text: Der Bundesrat will die Initiative ablehnen.
+      facts: [f6]
+    - text: Laut Bundesrat wären die Kosten in Milliardenhöhe zu hoch.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: L'initiative populaire « Pour un accueil extrafamilial des enfants qui soit de qualité et abordable pour tous (initiative sur les crèches) » veut créer un droit constitutionnel à la garde d'enfants.
+      facts: [f1]
+    summary:
+    - text: L'initiative demande un droit à un accueil extrafamilial institutionnel pour les enfants dès l'âge de trois mois et jusqu'à la fin du degré primaire, pour autant que les parents le souhaitent.
+      facts: [f1]
+    - text: Les coûts pour les parents seraient limités à 10 % au maximum de leur revenu, tandis que la Confédération devrait prendre en charge les deux tiers des frais.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet sans contre-projet, car l'initiative irait à l'encontre de la répartition des tâches et causerait des coûts supplémentaires de plusieurs milliards de francs qui ne seraient pas supportables.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: L'initiative populaire demande un droit à l'accueil extrafamilial des enfants.
+      facts: [f1]
+    - text: Cela vaut dès trois mois jusqu'à la fin de l'école primaire.
+      facts: [f1]
+    - text: Les parents paieraient au maximum 10 % de leur revenu.
+      facts: [f2]
+    - text: La Confédération devrait payer les deux tiers des coûts.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter l'initiative.
+      facts: [f6]
+    - text: Selon le Conseil fédéral, les coûts en milliards seraient trop élevés.
+      facts: [f5]
+  it:
+    teaser:
+    - text: L'iniziativa popolare «Per una custodia di bambini complementare alla famiglia che sia di qualità e a prezzi abbordabili per tutti (Iniziativa sugli asili nido)» vuole creare un diritto costituzionale alla custodia di bambini.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa chiede un diritto alla custodia istituzionale di bambini complementare alla famiglia per i bambini dai tre mesi di età sino alla fine dell'istruzione scolastica di base, se i genitori lo desiderano.
+      facts: [f1]
+    - text: I costi per i genitori dovrebbero essere limitati al massimo al 10 per cento del loro reddito, mentre la Confederazione dovrebbe assumere due terzi dei costi.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere l'iniziativa senza controprogetto, poiché essa contraddirebbe la ripartizione dei compiti e causerebbe costi supplementari non sostenibili nell'ordine di miliardi.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: L'iniziativa popolare chiede il diritto alla custodia di bambini.
+      facts: [f1]
+    - text: Questo vale dai tre mesi fino alla fine della scuola dell'obbligo.
+      facts: [f1]
+    - text: I genitori dovrebbero pagare al massimo il 10 per cento del loro reddito.
+      facts: [f2]
+    - text: La Confederazione dovrebbe pagare due terzi dei costi.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere l'iniziativa.
+      facts: [f6]
+    - text: Secondo il Consiglio federale, i costi di miliardi sarebbero troppo alti.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Kita-Initiative will einen verfassungsmässigen Anspruch auf institutionelle familienergänzende Kinderbetreuung für Kinder ab drei Monaten bis zum Ende der Grundschule schaffen.
+  quote: Die Kita-Initiative fordert, dass jedes Kind ab dem Alter von drei Monaten bis Ende der Grundschule einen Anspruch auf eine institutionelle familienergänzende Kinderbetreuung hat, sofern die Eltern dieses Angebot in Anspruch nehmen wollen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Initiative sieht vor, die Kosten für die Eltern auf maximal zehn Prozent ihres Einkommens zu begrenzen.
+  quote: Die Initiative sieht ausserdem vor, die Kosten für die Eltern auf maximal zehn Prozent ihres Einkommens zu begrenzen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Gemäss der Initiative müsste der Bund zwei Drittel der Betreuungskosten übernehmen.
+  quote: Der Bund müsste gemäss Initiative zwei Drittel der Betreuungskosten übernehmen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat stünde eine Annahme der Initiative im Widerspruch zur Aufgabenteilung zwischen Bund, Kantonen und Gemeinden.
+  quote: Eine Annahme der Initiative stände im Widerspruch zur geltenden Aufgabenteilung zwischen Bund, Kantonen und Gemeinden
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat begründet seine Ablehnung mit nicht tragbaren Mehrkosten in Milliardenhöhe für den Bund.
+  quote: Die Annahme der Initiative hätte jährliche Mehrkosten für den Bund in Milliardenhöhe zur Folge. Mit Blick auf den angespannten Finanzhaushalt ist der Bundesrat der Ansicht, dass diese Ausgaben für den Bund nicht tragbar sind.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat empfiehlt dem Parlament, die Kita-Initiative ohne Gegenvorschlag abzulehnen.
+  quote: Aus diesem Grund schlägt der Bundesrat dem Parlament vor, die Kita-Initiative Volk und Ständen ohne Gegenvorschlag zur Ablehnung zu empfehlen.
+checks:
+  status: fail
+  rules:
+  - check: too_long
+    level: warn
+    lang: de
+    text: teaser
+    detail: 182 Zeichen, höchstens 150 (Ziel 120)
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 198 Zeichen, höchstens 150 (Ziel 120)
+  - check: unit_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 226 Zeichen, höchstens 150 (Ziel 120)
+  - check: unit_not_in_quotes
+    level: fail
+    lang: it
+    text: summary
+    sentence: 2
+    detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+  - check: unit_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [], nur fr: [''10 percent'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: it
+    text: summary
+    detail: 'nur de: [], nur it: [''10 percent'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: 'nur de: [], nur fr: [''10 percent'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: 'nur de: [], nur it: [''10 percent'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 95552979dfd1
+    kindHashes:
+      teaser: cb20e17a24ef
+      summary: 01b0f4026ae6
+      summaryEasy: 0c95b6730c9a
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 18920
+      outputTokens: 3448
+      seconds: 18.0
+      calls: 9
+      chf: 0.021696
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«scuola dell''obbligo»: Der deutsche Satz sagt «Grundschule», die Übersetzung sagt «scuola dell''obbligo» (obligatorische Schule), was in der Schweiz länger dauert als die Grundschule.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«sarebbero troppo alti»: Der deutsche Satz sagt nur, dass die Kosten in Milliardenhöhe zu hoch wären («zu hoch» = nicht tragbar), die Übersetzung fügt explizit «troppo alti» (zu hoch) als zusätzliche Bewertung hinzu, die im Deutschen bereits in «nicht tragbar» enthalten ist. Nein: «zu hoch» steht bereits im Deutschen. Prüfung: Der deutsche Satz hat «zu hoch», die Übersetzung hat «troppo alti» – das ist korrekt. Aber: Der deutsche Satz sagt «die Kosten in Milliardenhöhe zu hoch», die Übersetzung sagt «i costi di miliardi sarebbero troppo alti». Das ist inhaltlich gleich. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:22:20+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:66ecf8a5b13db4e9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240058
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 37914
+    outputTokens: 4516
+    seconds: 50.2
+    calls: 14
+    chf: 0.009389
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 2
+        detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''10 percent'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [], nur it: [''10 percent'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''10 percent'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [], nur it: [''10 percent'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, it.summary.1, it.summary.2, it.summary.3, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]
+      changedSentences: 9
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«für alle Kinder»: Die Zitate sagen «jedes Kind», aber mit Einschränkungen (ab 3 Monaten, bis Ende Grundschule, nur wenn Eltern wollen). «Für alle Kinder» ist eine Vereinfachung, die diese Einschränkungen weglässt.'
+    previous:
+      de.summaryEasy.1: Die Volksinitiative will eine Kinderbetreuung für alle Kinder.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 2
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+    - check: unit_not_in_quotes
+      lang: it
+      text: summary
+      sentence: 2
+    - check: unit_not_in_quotes
+      lang: it
+      text: summaryEasy
+      sentence: 3
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summaryEasy
+    previous:
+      summary:
+      - Die Initiative fordert einen Anspruch auf institutionelle familienergänzende Kinderbetreuung für Kinder ab drei Monaten bis zum Ende der Grundschule, sofern die Eltern dies wollen.
+      - Die Kosten für Eltern sollen auf maximal zehn Prozent ihres Einkommens begrenzt werden, wobei der Bund zwei Drittel der Kosten übernehmen müsste.
+      - Der Bundesrat empfiehlt die Ablehnung ohne Gegenvorschlag, da die Initiative der Aufgabenteilung widerspreche und nicht tragbare Mehrkosten in Milliardenhöhe verursache.
+      summaryEasy:
+      - Die Volksinitiative fordert einen Anspruch auf Kinderbetreuung.
+      - Das gilt ab drei Monaten bis zum Ende der Grundschule.
+      - Die Eltern sollen maximal zehn Prozent ihres Einkommens bezahlen.
+      - Der Bund müsste zwei Drittel der Kosten bezahlen.
+      - Der Bundesrat will die Initiative ablehnen.
+      - Laut Bundesrat wären die Kosten in Milliardenhöhe zu hoch.
+    translationCorrection:
+      before:
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 2
+        detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 10 percent'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''10 percent'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [], nur it: [''10 percent'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''10 percent'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [], nur it: [''10 percent'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, it.summary.1, it.summary.2, it.summary.3, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]
+      changedSentences: 10
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 14709
+        outputTokens: 1900
+        seconds: 19.5
+        calls: 5
+        chf: 0.003702
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6466
+        outputTokens: 991
+        seconds: 3.9
+        calls: 3
+        chf: 0.006853
+        structuredOutput: json_schema

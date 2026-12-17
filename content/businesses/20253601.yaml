@@ -1,0 +1,325 @@
+# KI-Texte zu Geschäft 25.3601, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253601
+number: '25.3601'
+title:
+  de: Resettlement aussetzen, bis das Asylsystem stabilisiert ist
+  fr: Suspendre le programme de réinstallation jusqu’à ce que le système d’asile soit stabilisé
+  it: Sospendere i reinsediamenti fino alla stabilizzazione del sistema d’asilo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert, das Resettlement-Programm auszusetzen, bis die Gesamtbestände im Asylprozess im Jahresmittel unter 50'000 Personen sinken.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, das Resettlement-Programm auszusetzen, bis die Gesamtbestände im Asylprozess im Jahresmittel auf unter 50'000 Personen gesunken sind.
+      facts: [f1]
+    - text: Laut Begründung hat der Bundesrat am 30. April 2025 beschlossen, das Programm zu reaktivieren und 1'600 Personen einzufliegen.
+      facts: [f3]
+    - text: Der Bundesrat sieht eine Kopplung an eine bestimmte Schwelle als nicht notwendig und nicht zielführend an und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert den Stopp des Resettlement-Programms.
+      facts: [f1]
+    - text: Dies gilt, bis die Gesamtbestände im Jahresmittel unter 50'000 Personen sinken.
+      facts: [f1]
+    - text: Der Bundesrat hält eine solche Grenze für nicht notwendig.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande de suspendre le programme de réinstallation jusqu'à ce que le nombre de personnes en procédure d'asile descende sous les 50 000 en moyenne annuelle.
+      facts: [f1]
+    summary:
+    - text: La motion demande de suspendre le programme de réinstallation jusqu'à ce que le nombre total de personnes en cours de procédure d'asile soit passé en dessous de 50 000 en moyenne annuelle.
+      facts: [f1]
+    - text: Selon le développement, le Conseil fédéral a décidé le 30 avril 2025 de réactiver le programme et de faire venir 1600 personnes par avion.
+      facts: [f3]
+    - text: Le Conseil fédéral considère qu'un couplage à un seuil déterminé n'est ni nécessaire ni utile et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande l'arrêt du programme de réinstallation.
+      facts: [f1]
+    - text: Cela s'applique jusqu'à ce que le nombre total descende sous les 50 000 personnes en moyenne annuelle.
+      facts: [f1]
+    - text: Le Conseil fédéral juge une telle limite non nécessaire.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di sospendere il programma di reinsediamento finché il numero di persone in procedura d’asilo non scenda sotto le 50 000 unità in media annua.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di sospendere il programma di reinsediamento fino a che il numero complessivo di persone in procedura d’asilo non sia sceso, in media annua, al di sotto delle 50 000 unità.
+      facts: [f1]
+    - text: Secondo la motivazione, il Consiglio federale ha deciso il 30 aprile 2025 di riattivare il programma e accogliere direttamente in Svizzera 1600 persone.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che un collegamento a una determinata soglia non sia necessario né opportuno e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede lo stop del programma di reinsediamento.
+      facts: [f1]
+    - text: Questo vale finché il numero medio annuo scende sotto le 50 000 persone.
+      facts: [f1]
+    - text: Il Consiglio federale ritiene tale limite non necessario.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, das Resettlement-Programm auszusetzen, bis die Bestände im Asylprozess im Jahresmittel unter 50'000 Personen gesunken sind.
+  quote: Der Bundesrat wird beauftragt, das Resettlement-Programm auszusetzen, bis die Gesamtbestände im Asylprozess (ohne anerkannte Flüchtlinge und abgewiesene Asylbewerber mit Rückkehrunterstützung) im Jahresmittel auf unter 50'000 Personen gesunken sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung der Motion wurde das Resettlement am 1. April 2023 suspendiert, um die Belastung des Asylsystems zu berücksichtigen.
+  quote: Per 1. April 2023 wurde das Resettlement suspendiert, um der starken Belastung des Schweizer Asylsystems Rechnung zu tragen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bundesrat am 30. April 2025 beschlossen hat, das Programm zu reaktivieren und 1'600 Personen einzufliegen.
+  quote: Obwohl das Asylsystem nach wie vor massiv überlastet ist und die Gesamtbestände im Asylbereich auf Rekordniveau liegen, hat der Bundesrat am 30. April 2025 beschlossen, das Resettlement-Programm zu reaktivieren und 1'600 Personen direkt in die Schweiz einzufliegen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht eine Kopplung des Programms an eine bestimmte Schwelle als nicht notwendig und nicht zielführend an.
+  quote: Eine Kopplung an eine bestimmte Schwelle, wie sie in der Motion gefordert wird, ist deshalb weder notwendig noch zielführend.
+- id: f5
+  field: response
+  lang: de
+  statement: Für die Jahre 2026 und 2027 plant der Bundesrat jährlich maximal bis zu 400 Aufnahmen.
+  quote: Für die Jahre 2026 und 2027 sind maximal bis zu 400 Aufnahmen jährlich vorgesehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 167 Zeichen, höchstens 150 (Ziel 120)
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 161 Zeichen, höchstens 150 (Ziel 120)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 33308dd27f71
+    kindHashes:
+      teaser: d337d2b9c174
+      summary: 231abafbdfc4
+      summaryEasy: c6eece63c2c5
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13018
+      outputTokens: 2737
+      seconds: 15.5
+      calls: 8
+      chf: 0.016022
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«direttamente in Svizzera»: Der deutsche Satz sagt nur ''einzufliegen'', nicht ''direkt in die Schweiz'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ac7f60745a2db73a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253601
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18082
+    outputTokens: 1907
+    seconds: 24.0
+    calls: 7
+    chf: 0.004379
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«bis die Bestände im Asylprozess unter 50''000 Personen sinken»: Das Zitat sagt «Gesamtbestände im Asylprozess (ohne anerkannte Flüchtlinge und abgewiesene Asylbewerber mit Rückkehrunterstützung) im Jahresmittel» – der Satz lässt die Einschränkungen «ohne...» und «im Jahresmittel» weg.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«bis weniger als 50''000 Personen im Asylprozess sind»: Das Zitat sagt «Gesamtbestände... im Jahresmittel auf unter 50''000 Personen gesunken sind» und schliesst «ohne anerkannte Flüchtlinge und abgewiesene Asylbewerber mit Rückkehrunterstützung» aus – der Satz lässt «Gesamtbestände», «im Jahresmittel» und die Ausnahmen weg.'
+    previous:
+      de.teaser.1: Eine Motion fordert, das Resettlement-Programm auszusetzen, bis die Bestände im Asylprozess unter 50'000 Personen sinken.
+      de.summaryEasy.2: Dies soll gelten, bis weniger als 50'000 Personen im Asylprozess sind.
+    changedSentences: 2
+    retranslated: [fr.teaser.1, fr.summaryEasy.2, it.teaser.1, it.summaryEasy.2]

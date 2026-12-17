@@ -1,0 +1,380 @@
+# KI-Texte zu Geschäft 25.034, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250034
+number: '25.034'
+title:
+  de: Bundesgesetz über die Finanzhilfen zugunsten des Instituts für Föderalismus
+  fr: Loi fédérale sur les aides financières en faveur de l'Institut du fédéralisme
+  it: Legge federale sugli aiuti finanziari a favore dell’Istituto del federalismo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt, auf ein Gesetz für Finanzhilfen zugunsten des Instituts für Föderalismus nicht einzutreten.
+      facts: [f2]
+    summary:
+    - text: Das Institut für Föderalismus wird von der Universität Freiburg geführt und leitet Projekte zur Stärkung des Föderalismus und guter Regierungsführung.
+      facts: [f1]
+    - text: Der Gesetzesentwurf sieht vor, dass der Bund Tätigkeiten im Bundesinteresse unterstützt, jedoch keine Finanzhilfen für Forschung und Weiterbildung gewährt.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt, auf die Vorlage nicht einzutreten und auf zusätzliche finanzielle Beteiligungen zu verzichten.
+      facts: [f2]
+    - text: Laut Bundesrat ist dies aufgrund des angespannten Bundeshaushalts notwendig.
+      facts: [f3]
+    summaryEasy:
+    - text: Das Institut für Föderalismus gehört zur Universität Freiburg.
+      facts: [f1]
+    - text: Es leitet Projekte für den Föderalismus und gute Regierungsführung.
+      facts: [f1]
+    - text: Ein Gesetzesentwurf will Finanzhilfen des Bundes für bestimmte Tätigkeiten.
+      facts: [f4]
+    - text: Forschung und Weiterbildung sollen keine Gelder erhalten.
+      facts: [f5]
+    - text: Der Bundesrat will dieses Gesetz nicht.
+      facts: [f2]
+    - text: Er will keine zusätzlichen Ausgaben tätigen.
+      facts: [f2]
+    - text: Der Grund ist laut Bundesrat der angespannte Bundeshaushalt.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose de ne pas entrer en matière sur une loi relative aux aides financières en faveur de l'Institut du fédéralisme.
+      facts: [f2]
+    summary:
+    - text: L'Institut du fédéralisme est dirigé par l'Université de Fribourg et mène des projets de promotion du fédéralisme et de bonne gouvernance.
+      facts: [f1]
+    - text: Le projet d'acte prévoit que la Confédération soutienne des activités relevant de l'intérêt du pays, mais n'octroie pas d'aides financières pour la recherche et la formation continue.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose de ne pas entrer en matière sur ce projet et de renoncer à des participations financières supplémentaires.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela est nécessaire en raison de la situation tendue des finances fédérales.
+      facts: [f3]
+    summaryEasy:
+    - text: L'Institut du fédéralisme appartient à l'Université de Fribourg.
+      facts: [f1]
+    - text: Il mène des projets pour le fédéralisme et la bonne gouvernance.
+      facts: [f1]
+    - text: Un projet de loi prévoit des aides financières de la Confédération pour certaines activités.
+      facts: [f4]
+    - text: La recherche et la formation continue ne doivent pas recevoir de fonds.
+      facts: [f5]
+    - text: Le Conseil fédéral ne veut pas de cette loi.
+      facts: [f2]
+    - text: Il ne veut pas effectuer de dépenses supplémentaires.
+      facts: [f2]
+    - text: La raison est, selon le Conseil fédéral, la situation tendue des finances fédérales.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone di non entrare in materia della legge federale sugli aiuti finanziari a favore dell¢Istituto del federalismo.
+      facts: [f2]
+    summary:
+    - text: L'Istituto del federalismo è gestito dall'Università di Friburgo e realizza progetti volti a rafforzare il federalismo e il buon governo.
+      facts: [f1]
+    - text: Il disegno del Consiglio federale prevede che la Confederazione sostenga attività nell'interesse della Svizzera, ma non conceda aiuti finanziari per la ricerca e la formazione continua.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di non entrare in materia della proposta e di rinunciare a ulteriori contributi finanziari.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ciò è necessario a causa del bilancio della Confederazione teso.
+      facts: [f3]
+    summaryEasy:
+    - text: L'Istituto del federalismo appartiene all'Università di Friburgo.
+      facts: [f1]
+    - text: Gestisce progetti per il federalismo e il buon governo.
+      facts: [f1]
+    - text: Un disegno del Consiglio federale prevede aiuti finanziari per certe attività.
+      facts: [f4]
+    - text: Ricerca e formazione continua non devono ricevere fondi.
+      facts: [f5]
+    - text: Il Consiglio federale non vuole questa legge.
+      facts: [f2]
+    - text: Non vuole sostenere spese aggiuntive.
+      facts: [f2]
+    - text: Il motivo, secondo il Consiglio federale, è il bilancio della Confederazione teso.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Institut für Föderalismus wird von der Universität Freiburg geführt und leitet Projekte zur Stärkung des Föderalismus und guter Regierungsführung.
+  quote: Das Institut für Föderalismus wird von der Universität Freiburg geführt und leitet Projekte zur Stärkung des Föderalismus und guter Regierungsführung auf nationaler und internationaler Ebene.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, auf die Gesetzesvorlage nicht einzutreten und auf eine zusätzliche finanzielle Beteiligung am Institut zu verzichten.
+  quote: Er beantragt jedoch dem Parlament, nicht auf die Gesetzesvorlage einzutreten und auf eine zusätzliche finanzielle Beteiligung am IFF zu verzichten.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist aufgrund des angespannten Bundeshaushalts auf zusätzliche Ausgaben zu verzichten.
+  quote: Der Bundesrat teilt die Haltung von vielen Teilnehmenden der Vernehmlassung, dass vor dem Hintergrund des angeschlagenen Bundeshaushalts auf die zusätzlichen Ausgaben zu verzichten sei.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Gesetzesentwurf sieht vor, dass der Bund Tätigkeiten unterstützt, die im Interesse des Bundes liegen, wie die Weiterentwicklung föderalistischer Strukturen.
+  quote: Der Bund soll insbesondere diejenigen Tätigkeiten unterstützen, die spezifisch im Interesse des Bundes liegen. Dies beinhaltet unter anderem die Weiterentwicklung der föderalistischen Strukturen in der Schweiz.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Im Rahmen des Gesetzes sollen keine finanziellen Unterstützungen für Forschungs- und Weiterbildungsaktivitäten erfolgen.
+  quote: Für Forschungs- und Weiterbildungsaktivitäten erhält das IFF im Rahmen dieses Gesetzes vom Bund hingegen keine finanzielle Unterstützung.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 885d7c0c6f20
+    kindHashes:
+      teaser: 78607c7a0a05
+      summary: d87122fa6813
+      summaryEasy: 41a8e785b62f
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 5995
+      outputTokens: 1356
+      seconds: 8.6
+      calls: 3
+      chf: 0.007665
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«appartient»: Der deutsche Satz sagt ''gehört zu'', was eine Zugehörigkeit ausdrückt, während ''appartient à'' im Französischen eigentlich ''gehört'' (Eigentum) bedeutet und stärker ist als ''gehört zu''.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«disegno del Consiglio federale»: Der deutsche Satz sagt «Gesetzesentwurf», nicht «Disegno del Consiglio federale» (Erlassentwurf des Bundesrates). Der Gesetzesentwurf stammt nicht vom Bundesrat, sondern ist Gegenstand des Geschäfts.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«appartiene»: Der deutsche Satz sagt «gehört zur», die Übersetzung sagt «appartiene» (gehört an/ist Eigentum von). «Gehört zur» ist weniger stark als «appartiene».'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«disegno del Consiglio federale»: Der deutsche Satz sagt «Ein Gesetzesentwurf will», nicht dass es sich um einen «Disegno del Consiglio federale» (Erlassentwurf des Bundesrates) handelt.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:06+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:c4f959edccb9b9b4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250034
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661007'
+    business: 20200332
+    de:
+      name: Freiburg
+      abbreviation: FR
+    fr:
+      name: Fribourg
+      abbreviation: FR
+    it:
+      name: Friburgo
+      abbreviation: FR
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8002
+    outputTokens: 1686
+    seconds: 19.9
+    calls: 4
+    chf: 0.002275
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

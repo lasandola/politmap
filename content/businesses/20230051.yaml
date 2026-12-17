@@ -1,0 +1,305 @@
+# KI-Texte zu Geschäft 23.051, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230051
+number: '23.051'
+title:
+  de: Energiegesetz. Änderung (Beschleunigungserlass)
+  fr: Loi sur l'énergie. Modification (projet de loi pour l’accélération des procédures)
+  it: Legge sull'energia. Modifica (Legge sull'accelerazione delle procedure)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Planungs- und Bauverfahren für grosse Kraftwerke für erneuerbare Energien verkürzen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will Bewilligungs- und Rechtsmittelverfahren für grosse Anlagen straffen und den Stromnetzausbau vereinfachen.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will den Bau von grossen Kraftwerken beschleunigen.
+      facts: [f1]
+    - text: Die Verfahren für Bewilligungen und Beschwerden sollen kürzer werden.
+      facts: [f2]
+    - text: Der Ausbau des Stromnetzes soll einfacher werden.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut raccourcir les procédures de planification et de construction des grandes centrales d’énergies renouvelables.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut simplifier les procédures d’autorisation et de recours pour les grandes installations et faciliter l’extension du réseau électrique.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut accélérer la construction de grandes centrales.
+      facts: [f1]
+    - text: Les procédures d'autorisation et de recours doivent être plus courtes.
+      facts: [f2]
+    - text: L'extension du réseau électrique doit devenir plus simple.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole abbreviare le procedure di pianificazione e costruzione di grandi impianti per energie rinnovabili.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole snellire le procedure di autorizzazione e di ricorso per i grandi impianti e semplificare l'espansione della rete elettrica.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole accelerare la costruzione di grandi centrali elettriche.
+      facts: [f1]
+    - text: Le procedure per autorizzazioni e ricorsi devono diventare più brevi.
+      facts: [f2]
+    - text: L'espansione della rete elettrica deve diventare più semplice.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Planungs- und Bauverfahren für grosse Kraftwerke für erneuerbare Energien zu verkürzen.
+  quote: Der Bundesrat will die Verfahren für die Planung und den Bau grosser Kraftwerke für erneuerbare Energien verkürzen, um den Ausbau der Produktion rasch voranzutreiben.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Beschleunigungserlass sieht eine Straffung von Bewilligungs- und Rechtsmittelverfahren für grosse Anlagen sowie eine Vereinfachung des Stromnetzausbaus vor.
+  quote: Der sogenannte Beschleunigungserlass sieht unter anderem vor, Bewilligungsverfahren und Rechtsmittelverfahren für grosse Anlagen zu straffen und den Planungsprozess für den Ausbau des Stromnetzes zu vereinfachen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll der Rechtsmittelweg verkürzt werden, indem auf kantonaler Ebene nur noch eine Beschwerde an das obere kantonale Gericht möglich ist.
+  quote: Der Rechtsmittelweg für die Planung und den Bau von Solar-, Wind- und Wasserkraftwerken soll verkürzt werden. Auf kantonaler Ebene wäre künftig nur noch eine Beschwerde an das obere kantonale Gericht möglich.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Lokale und kantonale Organisationen sollen künftig nicht mehr beschwerdeberechtigt sein.
+  quote: Zudem könnten lokale und kantonale Organisationen gegen solche Projekte keine Beschwerde mehr einreichen.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Beim Ausbau von Höchstspannungsleitungen will der Bund künftig direkt den Planungskorridor festlegen, ohne zuvor ein Planungsgebiet festzusetzen.
+  quote: Bei seiner Sachplanung würde der Bund künftig darauf verzichten, für sogenannte Höchstspannungsleitungen zuerst ein Planungsgebiet festzusetzen. Neu soll direkt der Planungskorridor dafür festgelegt werden.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e8e56297a66b
+    kindHashes:
+      teaser: 2d3d271e32de
+      summary: 5456c4a29bde
+      summaryEasy: d07789a38040
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4434
+      outputTokens: 1148
+      seconds: 7.4
+      calls: 3
+      chf: 0.006104
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«energie rinnovabili»: Der deutsche Satz sagt ''erneuerbare Energien'', die Übersetzung sagt ''energie rinnovabili'' – dies ist korrekt, aber ''Kraftwerke für erneuerbare Energien'' vs. ''impianti per energie rinnovabili'' ist inhaltlich gleich. Kein Befund. Warte: ''pianificazione e costruzione'' vs. ''Planungs- und Bauverfahren'' – ''Verfahren'' fehlt, aber ''procedure'' ist impliziert. Kein Befund.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«centrali elettriche»: Der deutsche Satz sagt ''Kraftwerke'', die Übersetzung sagt ''centrali elettriche'' (Elektrizitätswerke/Kraftwerke). ''Kraftwerke'' umfasst auch nicht-elektrische Kraftwerke, aber im Kontext der Energiegesetzgebung sind dies elektrische Kraftwerke. Dennoch ist ''centrali elettriche'' enger als ''Kraftwerke''. Prüfe: Der deutsche Satz sagt ''grosse Kraftwerke'', die Übersetzung ''grandi centrali elettriche''. Das ist eine Einschränkung auf elektrische Kraftwerke. Aber im Kontext der Energiegesetzgebung sind Kraftwerke typischerweise elektrisch. Kein klarer Befund. Warte: ''accelerare la costruzione'' vs. ''den Bau... beschleunigen'' – ''accelerare'' statt ''beschleunigen'', gleiche Bedeutung. Kein Befund. Aber: ''centrali elettriche'' ist eine Spezifizierung, die im Deutschen nicht steht. Jedoch im Kontext der Energiepolitik sind Kraftwerke elektrisch. Ich entscheide ''ok''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«centrali elettriche»: Der deutsche Satz sagt ''Kraftwerke'', die Übersetzung sagt ''centrali elettriche'' (Elektrizitätswerke). ''Kraftwerke'' ist weiter gefasst als ''centrali elettriche'', aber im Energiekontext synonym. Dennoch: Der deutsche Satz erwähnt nicht explizit ''elektrisch''. Prüfe nochmals: In der Schweizer Energiepolitik sind ''Kraftwerke'' in diesem Kontext stets elektrische Kraftwerke. Kein Befund. Aber streng genommen ist ''centrali elettriche'' eine Zusatzinformation. Ich bleibe bei ''ok''.'
+      kind: subject
+rejectedFacts:
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Für Solar- und Windenergieanlagen von nationalem Interesse sollen die Kantone ein konzentriertes Plangenehmigungsverfahren einführen, das innerhalb von 180 Tagen abgeschlossen werden soll.
+  quote: Für Solar- und Windenergieanlagen von nationalem Interesse sollen die Kantone ein konzentriertes Plangenehmigungsverfahren vorsehen. [...] Das konzentrierte Verfahren soll innert 180 Tagen abgeschlossen werden.
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen Eignungsgebiete für Solar- und Windenergieanlagen im Richtplan bezeichnen, wobei Schutzaspekte wie Landschaft und Biotope zu berücksichtigen sind.
+  quote: Die Kantone sollen im Richtplan Eignungsgebiete für Solar- und Windenergieanlagen bezeichnen. [...] Bei der Festlegung dieser Gebiete müssten die Kantone den Schutz von Landschaft, Biotopen, Wald, Kulturland und der Fruchtfolgeflächen berücksichtigen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:29+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:421b802d5a5be568
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230051
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8340
+    outputTokens: 1198
+    seconds: 13.1
+    calls: 4
+    chf: 0.002147
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

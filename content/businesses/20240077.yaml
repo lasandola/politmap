@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 24.077, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240077
+number: '24.077'
+title:
+  de: Zivilgesetzbuch (Gewaltfreie Erziehung). Änderung
+  fr: Code civil suisse (Éducation sans violence). Révision
+  it: Codice civile svizzero (Educazione non violenta). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Grundsatz der gewaltfreien Erziehung explizit im Gesetz festlegen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will im Zivilgesetzbuch festlegen, dass Eltern Kinder ohne Gewalt erziehen müssen.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Der Bundesrat will ein Gesetz zur gewaltfreien Erziehung.
+      facts: [f1]
+    - text: Eltern sollen Kinder ohne Gewalt erziehen.
+      facts: [f2]
+    - text: Laut Bundesrat sollen Eltern bei der Erziehung autonom bleiben.
+      facts: [f4]
+    - text: Der Zugang zu Beratungsangeboten für Eltern und Kinder soll besser werden.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut inscrire explicitement le principe de l’éducation sans violence dans la loi.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut inscrire dans le code civil que les parents doivent éduquer les enfants sans recourir à la violence.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une loi pour l’éducation sans violence.
+      facts: [f1]
+    - text: Les parents doivent éduquer les enfants sans violence.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les parents doivent rester autonomes dans l’éducation.
+      facts: [f4]
+    - text: L’accès aux offres de conseil pour les parents et les enfants doit être amélioré.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende sancire espressamente per legge il principio dell'educazione non violenta.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende stabilire nel Codice civile che i genitori devono educare i figli senza ricorrere alla violenza.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una legge per l'educazione non violenta.
+      facts: [f1]
+    - text: I genitori devono educare i figli senza violenza.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, i genitori devono restare autonomi nell'educazione.
+      facts: [f4]
+    - text: L'accesso ai servizi di consulenza per genitori e figli deve migliorare.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, den Grundsatz der gewaltfreien Erziehung explizit im Gesetz festzulegen.
+  quote: Der Bundesrat will den Grundsatz der gewaltfreien Erziehung ausdrücklich im Gesetz verankern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die geplante Bestimmung im Zivilgesetzbuch verpflichtet Eltern dazu, Kinder ohne Gewalt zu erziehen.
+  quote: Die vorgeschlagene Bestimmung verpflichtet die Eltern explizit, Kinder ohne Anwendung von Gewalt zu erziehen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die neue Regelung als Signal dienen, dass körperliche Bestrafungen und erniedrigende Behandlungen von Kindern nicht toleriert werden.
+  quote: 'Sie ist ein klares Signal an die Gesellschaft: Gewalt in der Erziehung, namentlich körperliche Bestrafungen und andere Formen erniedrigender Behandlung von Kindern werden nicht toleriert.'
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat betont, dass die Eltern weiterhin autonom bei der Erziehung ihrer Kinder bleiben sollen.
+  quote: Gleichzeitig betont der Bundesrat, dass die Eltern bei der Erziehung ihrer Kinder auch in Zukunft autonom bleiben sollen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Es wird vorgeschlagen, den Zugang zu niederschwelligen Beratungs- und Hilfsangeboten für Eltern und Kinder zu verbessern.
+  quote: Bereits bestehende, aber teilweise regional unterschiedliche und niederschwellige Beratungs- und Hilfsangebote für Eltern und Kinder sollen ausgebaut bzw. der Zugang dazu verbessert werden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen sicherstellen, dass ausreichend Beratungsstellen und Unterstützungsangebote bei Erziehungsschwierigkeiten vorhanden sind.
+  quote: Die Kantone sorgen dafür, dass bei Schwierigkeiten in der Erziehung für die Betroffenen ausreichend Beratungsstellen sowie weitere Unterstützungsangebote zur Verfügung stehen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d41da83c34d9
+    kindHashes:
+      teaser: d61da9b029b2
+      summary: 0ba35c2d8ec6
+      summaryEasy: 89c1c8c48218
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4379
+      outputTokens: 592
+      seconds: 2.8
+      calls: 3
+      chf: 0.004403
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«devono»: Der deutsche Satz sagt ''sollen'', nicht ''müssen'' – es handelt sich um einen Soll-Grundsatz, keine Pflicht.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:33+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:cddeef4ab65bd9fe
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240077
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7433
+    outputTokens: 1043
+    seconds: 17.1
+    calls: 4
+    chf: 0.001904
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

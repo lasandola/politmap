@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 25.3296, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253296
+number: '25.3296'
+title:
+  de: Welche Bedeutung haben die internationalen Organisationen für Bund und Kantone?
+  fr: Évaluer l'importance des organisations internationales pour la Confédération et les cantons
+  it: Valutare l'importanza delle organizzazioni internazionali per la Confederazione e i Cantoni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über die wirtschaftliche Bedeutung internationaler Organisationen für Bund und Kantone.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die wirtschaftliche Bedeutung internationaler Organisationen für die Schweiz und die Kantone.
+      facts: [f1]
+    - text: Laut Begründung wurde der wirtschaftlichen und finanziellen Rolle dieser Organisationen für Kantone und Unternehmen bisher wenig Beachtung geschenkt.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates, da ein weiterer Bericht keinen Mehrwert bringen würde.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um die wirtschaftliche Bedeutung internationaler Organisationen für die Schweiz und die Kantone.
+      facts: [f1]
+    - text: Laut Begründung wurde die wirtschaftliche und finanzielle Rolle bisher wenig beachtet.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur l'importance économique des organisations internationales pour la Confédération et les cantons.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur l'importance économique des organisations internationales pour la Suisse et les cantons.
+      facts: [f1]
+    - text: Selon le développement, le rôle économique et financier de ces organisations pour les cantons et les entreprises a jusqu'à présent été peu analysé.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat, car un rapport supplémentaire n'apporterait pas de valeur ajoutée.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de l'importance économique des organisations internationales pour la Suisse et les cantons.
+      facts: [f1]
+    - text: Selon le développement, le rôle économique et financier a été peu pris en compte.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sull'importanza economica delle organizzazioni internazionali per la Confederazione e i Cantoni.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sull'importanza economica delle organizzazioni internazionali per la Svizzera e i Cantoni.
+      facts: [f1]
+    - text: Secondo la motivazione, finora è stata prestata poca attenzione al ruolo economico e finanziario di queste organizzazioni per i Cantoni e le imprese.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato, poiché un ulteriore rapporto non apporterebbe alcun valore aggiunto.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda l'importanza economica delle organizzazioni internazionali per la Svizzera e i Cantoni.
+      facts: [f1]
+    - text: Secondo la motivazione, il ruolo economico e finanziario è stato poco considerato.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über die wirtschaftliche Bedeutung internationaler Organisationen für die Schweiz und die Kantone erstellen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht über die wirtschaftliche Bedeutung der internationalen Organisationen für die Schweiz und die Gesamtheit der Kantone zu erstellen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die finanzielle Rolle der internationalen Organisationen für Kantone und Unternehmen bisher wenig Beachtung geschenkt wurde.
+  quote: Doch während ihre Bedeutung für unsere Diplomatie regelmässig nachgewiesen wird, wird ihrer wirtschaftlichen und finanziellen Rolle für die Kantone und unsere Unternehmen im ganzen Land wenig Beachtung geschenkt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits verschiedene Informationsquellen zu den wirtschaftlichen Auswirkungen der Präsenz internationaler Organisationen in der Schweiz.
+  quote: Mehrere Informationsquellen geben bereits heute Auskunft über die wirtschaftlichen Auswirkungen der Präsenz internationaler Organisationen (IO), ständiger Missionen und Nichtregierungsorganisationen (NGO) sowie der Durchführung internationaler Konferenzen in der Schweiz.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates, da ein weiterer Bericht keinen Mehrwert bringen würde.
+  quote: Da es bereits verschiedene Berichte und Analysen zu den wichtigsten Wirtschaftsindikatoren gibt, würde ein weiterer Bericht keinen Mehrwert bringen. Der Bundesrat beantragt die Ablehnung des Postulates.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 32433346d5a2
+    kindHashes:
+      teaser: c2fb8cba039e
+      summary: c68e6b6c34e9
+      summaryEasy: 99b5c05f1743
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9404
+      outputTokens: 1959
+      seconds: 8.2
+      calls: 6
+      chf: 0.011519
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«le rôle économique et financier de ces organisations pour les cantons et les entreprises a jusqu''à présent été peu analysé»: Der deutsche Satz sagt, der Rolle wurde wenig Beachtung geschenkt (wenig beachtet), nicht dass sie wenig analysiert wurde'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le rôle économique et financier a été peu pris en compte»: Der deutsche Satz sagt, die Rolle wurde wenig beachtet (wenig Beachtung geschenkt), nicht dass sie wenig berücksichtigt wurde (peu pris en compte)'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«i Cantoni e le imprese»: Der deutsche Satz sagt ''Kantone und Unternehmen'', die Übersetzung sagt dasselbe, aber ''imprese'' für ''Unternehmen'' ist korrekt. Kein Befund – doch warte: Der deutsche Satz hat ''Kantone und Unternehmen'', der italienische ''Cantoni e imprese''. Das ist korrekt. Nein, ich muss prüfen: ''für Kantone und Unternehmen'' vs ''per i Cantoni e le imprese'' – das ist identisch. Kein Befund.'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll unter anderem die Auswirkungen auf die Beschäftigung, Steuereinnahmen des Bundes sowie Risiken durch US-Rückzugsentscheidungen analysieren.
+  quote: 'Der Bericht soll namentlich Folgendes enthalten: eine umfassende und aktuelle Bestandsaufnahme der Auswirkungen der internationalen Organisationen mit Sitz in der Schweiz auf die direkte und indirekte Beschäftigung und die wirtschaftliche Dynamik für den Bund und alle Kantone; die Angabe der Bundeseinnahmen aus direkten und indirekten Steuern (direkte Bundessteuer, MwSt und andere Steuern und Abgaben) von internationalen Organisationen; eine Schätzung des Beitrags, den die internationalen Organisationen zum Anteil des Kantons Genf am eidgenössischen Finanzausgleich leisten; eine Analyse der Risiken, die sich für die Schweiz aus den jüngsten Rückzugsentscheidungen der neuen US-Regierung ergeben.'
+  reason: Zitat hat 703 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:15dca4e736dfca16
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253296
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15040
+    outputTokens: 1660
+    seconds: 18.2
+    calls: 7
+    chf: 0.003672
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«finanziellen Rolle»: Das Zitat spricht von der «wirtschaftlichen und finanziellen Rolle», nicht nur von der «finanziellen Rolle».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«finanzielle Rolle»: Das Zitat spricht von der «wirtschaftlichen und finanziellen Rolle», nicht nur von der «finanziellen Rolle».'
+    previous:
+      de.summary.2: Laut Begründung wurde der finanziellen Rolle dieser Organisationen für Kantone und Unternehmen bisher wenig Beachtung geschenkt.
+      de.summaryEasy.3: Laut Begründung wurde die finanzielle Rolle für Kantone und Firmen bisher wenig beachtet.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

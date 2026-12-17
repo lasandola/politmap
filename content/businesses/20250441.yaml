@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 25.441, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250441
+number: '25.441'
+title:
+  de: Die Höchstbezugsdauer bei Kurzarbeit soll um zwölf statt um sechs Abrechnungsperioden verlängert werden können
+  fr: La durée maximale d'indemnisation du chômage partiel devrait pouvoir être prolongée de douze périodes de décompte au lieu de six
+  it: La durata massima dell'indennità per lavoro ridotto deve poter essere prolungata di 12 periodi di conteggio in luogo degli attuali 6
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine mögliche Verlängerung der Höchstbezugsdauer bei Kurzarbeit.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass der Bundesrat die Höchstbezugsdauer der Kurzarbeitsentschädigung befristet um maximal zwölf Abrechnungsperioden verlängern kann.
+      facts: [f1]
+    - text: Eine neue Rahmenfrist soll erst nach sechs Monaten Wartezeit möglich sein, wenn die Entschädigung 24 Monate ununterbrochen bezogen wurde.
+      facts: [f2]
+    - text: Laut Begründung soll dies Unternehmen der Schweizer Tech-Industrie und deren Zulieferern helfen, Arbeitsstellen zu retten.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Kurzarbeit ändern.
+      facts: [f1]
+    - text: Der Bundesrat soll die maximale Dauer der Entschädigung verlängern können.
+      facts: [f1]
+    - text: Die Verlängerung soll maximal zwölf Abrechnungsperioden betragen.
+      facts: [f1]
+    - text: Laut Begründung soll dies Arbeitsstellen in der Tech-Industrie retten.
+      facts: [f3, f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une possible prolongation de la durée maximale d'indemnisation en cas de réduction de l'horaire de travail.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que le Conseil fédéral puisse prolonger temporairement la durée maximale des indemnités en cas de réduction de l'horaire de travail de douze périodes de décompte au plus.
+      facts: [f1]
+    - text: Un nouveau délai-cadre ne serait possible qu'après un délai d'attente de six mois si l'indemnité a été exercée pendant 24 mois sans interruption.
+      facts: [f2]
+    - text: Selon le développement, cela doit aider les entreprises de l'industrie tech suisse et leurs fournisseurs à sauver des emplois.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la réduction de l'horaire de travail.
+      facts: [f1]
+    - text: Le Conseil fédéral doit pouvoir prolonger la durée maximale de l'indemnisation.
+      facts: [f1]
+    - text: La prolongation doit être de douze périodes de décompte au maximum.
+      facts: [f1]
+    - text: Selon le développement, cela doit sauver des emplois dans l'industrie tech.
+      facts: [f3, f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di poter prolungare la durata massima dell'indennità per lavoro ridotto.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che il Consiglio federale possa prolungare temporaneamente la durata massima dell'indennità per lavoro ridotto di al massimo 12 periodi di conteggio.
+      facts: [f1]
+    - text: Un nuovo termine quadro dovrebbe essere possibile solo dopo un periodo d'attesa di sei mesi, se l'indennità è stata riscossa per 24 mesi consecutivi.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe aiutare le aziende dell'industria tecnologica svizzera e i loro fornitori a salvare i posti di lavoro.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare il lavoro ridotto.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe poter prolungare la durata massima dell'indennità.
+      facts: [f1]
+    - text: Il prolungamento dovrebbe essere di massimo 12 periodi di conteggio.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve salvare i posti di lavoro nell'industria tecnologica.
+      facts: [f3, f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Arbeitslosenversicherungsgesetz soll so angepasst werden, dass der Bundesrat die Höchstbezugsdauer der Kurzarbeitsentschädigung befristet um maximal zwölf Abrechnungsperioden verlängern kann.
+  quote: Das Bundesgesetz über die obligatorische Arbeitslosenversicherung und die Insolvenzentschädigung (Arbeitslosenversicherungsgesetz, AVIG) ist dahingehend anzupassen, dass der Bundesrat die Höchstbezugsdauer der Kurzarbeitsentschädigung um höchstens zwölf Abrechnungsperioden befristet verlängern kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Nach einer ununterbrochenen Inanspruchnahme der Kurzarbeitsentschädigung über 24 Monate innerhalb der Zweijahresfrist soll eine neue Rahmenfrist erst nach sechs Monaten Wartezeit möglich sein.
+  quote: Nach ununterbrochener Inanspruchnahme der Kurzarbeitsentschädigung während 24 Monaten innerhalb der Zweijahresfrist gemäss Absatz 1 kann eine neue Rahmenfrist erst nach einer Wartezeit von sechs Monaten eröffnet werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Kommission will mit der Initiative insbesondere Unternehmen der Schweizer Tech-Industrie und deren Zulieferer unterstützen, die bereits Kurzarbeit eingeführt haben.
+  quote: In Umsetzung ihrer Initiative 25.441 will die Kommission namentlich Unternehmen in der Schweizer Tech-Industrie und deren Zulieferer unterstützen, die aufgrund konjunktureller Schwächen bereits Kurzarbeit eingeführt haben.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweizer Tech-Industrie unter der konjunkturellen Schwäche wichtiger Absatzmärkte, vor allem der EU und China, leidet.
+  quote: Die Schweizer Tech-Industrie leidet seit rund zwei Jahren unter der konjunkturellen Schwäche wichtiger Absatzmärkte, insbesondere der EU und China.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist eine Verlängerung der maximalen Bezugsdauer auf insgesamt 24 Monate notwendig, um Arbeitsstellen in der Schweiz zu retten und Planungssicherheit zu schaffen.
+  quote: Um den konjunkturell getroffenen Unternehmen Planungssicherheit zu geben, Lücken bei der Kurzarbeit zu vermeiden und deshalb Arbeitsstellen in der Schweiz zu retten, ist eine Verlängerung der maximalen Bezugsdauer von sechs auf 12 Monate, d.h. insgesamt um 24 Monate notwendig.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 144 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6d1ec9a90dcf
+    kindHashes:
+      teaser: 56e379d8d54b
+      summary: acae2396e4dd
+      summaryEasy: 6ff1f0876963
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 7096
+      outputTokens: 979
+      seconds: 6.7
+      calls: 4
+      chf: 0.007195
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«si l''indemnité a été exercée»: Der deutsche Satz sagt ''bezogen wurde'', nicht ''exercée'' (ausgeübt). ''Exercée'' impliziert eine aktive Handlung, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«industria tecnologica»: Der deutsche Satz sagt «Tech-Industrie», nicht «industria tecnologica» (Technologieindustrie). Im Deutschen ist «Tech-Industrie» ein etablierter Begriff für die IT-/Digitalbranche, während «tecnologica» breiter gefasst ist und nicht den spezifischen Sektor trifft.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:03+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:45a9e24a11301b73
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250441
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12038
+    outputTokens: 1584
+    seconds: 22.1
+    calls: 5
+    chf: 0.003041
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

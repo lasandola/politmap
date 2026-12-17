@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 24.4588, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244588
+number: '24.4588'
+title:
+  de: Von Schweden und Dänemark lernen, Asyl nicht mehr unbefristet gewähren. Zurück zum Kerngehalt des Asylrechts
+  fr: Revenir à l'essence du droit d'asile et, à l'instar de la Suède et du Danemark, ne plus accorder l'asile pour une durée indéterminée
+  it: 'Imparare dalla Svezia e dalla Danimarca: asilo a tempo determinato. Ritorno all''essenza del diritto d''asilo'
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, dass Asyl befristet gewährt und mit einer einheitlichen bundesrechtlichen Aufenthaltsbewilligung erteilt wird.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt, dass Asyl befristet für zwei Jahre gewährt und nach einer Überprüfung jeweils um zwei Jahre verlängert werden kann.
+      facts: [f1]
+    - text: Laut Begründung soll Asyl mit einer einheitlichen bundesrechtlichen Aufenthaltsbewilligung erteilt werden, um die Doppelspurigkeit zwischen Bund und Kantonen zu beseitigen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Die Motion fordert eine Befristung für Asyl auf zwei Jahre.
+      facts: [f1]
+    - text: Nach einer Prüfung soll die Zeit um zwei Jahre verlängert werden.
+      facts: [f1]
+    - text: Asyl soll mit einer einheitlichen Bewilligung vom Bund erteilt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande que l'asile soit accordé pour une durée limitée et via une autorisation de séjour fédérale uniforme.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande que l'asile soit accordé pour une durée limitée de deux ans et puisse être prolongé de deux ans en deux ans après réexamen.
+      facts: [f1]
+    - text: Selon le développement, l'asile devrait être accordé avec une autorisation de séjour uniformisée au niveau du droit fédéral afin de supprimer le doublon entre la Confédération et les cantons.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: La motion demande de limiter l'asile à deux ans.
+      facts: [f1]
+    - text: Après un examen, le délai serait prolongé de deux ans.
+      facts: [f1]
+    - text: L'asile serait accordé avec une autorisation unique de la Confédération.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede che l'asilo sia concesso a tempo determinato e con un unico permesso di dimora di diritto federale.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede che l'asilo sia concesso a tempo determinato per due anni e possa essere prorogato, previo riesame, di volta in volta di due anni.
+      facts: [f1]
+    - text: Secondo la motivazione, l'asilo dovrebbe essere accordato rilasciando un unico permesso di dimora di diritto federale per eliminare il doppione tra Confederazione e Cantoni.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: La mozione chiede l'asilo a tempo determinato per due anni.
+      facts: [f1]
+    - text: Dopo un controllo, il tempo deve essere prolungato di due anni.
+      facts: [f1]
+    - text: L'asilo deve essere dato con un unico permesso della Confederazione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Asyl befristet für zwei Jahre gewährt und nach einer Überprüfung jeweils um zwei Jahre verlängert werden kann.
+  quote: Asyl befristet für zwei Jahre gewährt wird und nach einer Überprüfung um jeweils zwei Jahre verlängert werden kann
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass Asyl mit einer einheitlichen bundesrechtlichen Aufenthaltsbewilligung erteilt wird.
+  quote: Asyl mit einer einheitlichen bundesrechtlichen Aufenthaltsbewilligung erteilt wird
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch eine bundesrechtliche Bewilligung die Doppelspurigkeit zwischen Bund und Kantonen bei Asylwiderrufen und Bewilligungsentzug beseitigt würde.
+  quote: Indem bei der Asylgewährung nur noch eine bundesrechtliche Bewilligung erteilt wird (wie bei vorläufigen Aufnahmen), wird die unnötige Doppelspurigkeit zwischen bundesrechtlicher Asylgewährung und kantonaler Aufenthaltsbewilligung beseitigt
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine systematische Überprüfung aller Asylgewährungen nach ein bis zwei Jahren mit einem unverhältnismässigen finanziellen und personellen Aufwand verbunden sein.
+  quote: Eine systematische Überprüfung aller «Asyl-Gewährungen» wie nach ein bis zwei Jahren Aufenthalt in Dänemark bzw. nach drei Jahren Aufenthalt in Schweden wäre mit einem unverhältnismässigen finanziellen und personellen Aufwand verbunden
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt die direkte Erteilung einer Aufenthaltsbewilligung durch das SEM ab, da die Kompetenzverteilung zwischen Bund und Kantonen der föderalistischen Struktur entspreche.
+  quote: Eine direkte Erteilung einer Aufenthaltsbewilligung durch das SEM bei einer Asyl-Gewährung lehnt der Bundesrat ab. Die Aufteilung der Kompetenzen bei der Bewilligungserteilung zwischen Bund und Kantonen trägt der föderalistischen Struktur der Schweiz Rechnung und hat sich in der Praxis bewährt
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 830183a31305
+    kindHashes:
+      teaser: e81dccac0aa2
+      summary: bbec7c3539f3
+      summaryEasy: bb97a09524e9
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4682
+      outputTokens: 726
+      seconds: 3.6
+      calls: 3
+      chf: 0.004987
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9b363bf719d24f59
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244588
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12992
+    outputTokens: 1486
+    seconds: 17.0
+    calls: 5
+    chf: 0.003193
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

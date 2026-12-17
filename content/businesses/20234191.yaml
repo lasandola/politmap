@@ -1,0 +1,330 @@
+# KI-Texte zu Geschäft 23.4191, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234191
+number: '23.4191'
+title:
+  de: Schutzkonzepte zur Prävention von Missbrauch bei Organisationen, die mit Kindern und Jugendlichen arbeiten
+  fr: Stratégies de protection pour la prévention des abus dans les organisations travaillant avec des enfants et des jeunes
+  it: Piani di protezione per prevenire gli abusi in organizzazioni che lavorano con bambini e giovani
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt professionelle Schutzkonzepte zur Prävention von Missbrauch bei Organisationen mit Kindern und Jugendlichen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass Massnahmen in den Bereichen Prävention, Wissen, Risiko, Personal, Meldung und Krisenmanagement professionell konkretisiert werden.
+      facts: [f2]
+    - text: Laut Bundesrat sind die Kantone für das Schul- und Kirchenwesen zuständig.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion aufgrund seiner eingeschränkten verfassungsmässigen Befugnisse.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Die Motion fordert professionelle Massnahmen gegen Missbrauch.
+      facts: [f2]
+    - text: Laut Begründung sollen Massnahmen gegen Missbrauch professioneller werden.
+      facts: [f2]
+    - text: Laut Bundesrat sind die Kantone für Schulen und Kirchen zuständig.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande des stratégies de protection professionnelles pour prévenir les abus dans les organisations travaillant avec des enfants et des jeunes.
+      facts: [f2]
+    summary:
+    - text: Selon le développement, la motion demande que les mesures dans les domaines de la prévention, des connaissances, des risques, du personnel, des signalements et de la gestion des crises soient concrétisées de manière professionnelle.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l’instruction publique et les affaires ecclésiastiques sont du ressort des cantons.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion en raison de ses compétences constitutionnelles limitées.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Selon le développement, la motion demande des mesures professionnelles contre les abus.
+      facts: [f2]
+    - text: Selon le développement, les mesures contre les abus doivent devenir plus professionnelles.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les cantons sont responsables des écoles et des églises.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Secondo la motivazione, la mozione richiede piani di protezione professionali per prevenire gli abusi nelle organizzazioni che lavorano con bambini e giovani.
+      facts: [f2]
+    summary:
+    - text: Secondo la motivazione, la mozione richiede che le misure nei settori della prevenzione, della gestione delle conoscenze, dei rischi, del personale, delle segnalazioni e delle crisi siano concretizzate in modo professionale.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, i Cantoni sono competenti per il settore scolastico e quello delle chiese.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione a causa delle sue limitate competenze costituzionali.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Secondo la motivazione, la mozione chiede misure professionali contro gli abusi.
+      facts: [f2]
+    - text: Secondo la motivazione, le misure contro gli abusi devono diventare più professionali.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, i Cantoni sono responsabili di scuole e chiese.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Massnahmen in den Bereichen Prävention, Wissen, Risiko, Personal, Meldung und Krisenmanagement professionell konkretisiert werden müssen.
+  quote: Massnahmen im Präventions-, Wissen-, Risiko-, Personal-, Melde- und Krisenmanagement müssen professionell ausgerichtet und konkretisiert werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Kantone für das Schul- und Kirchenwesen zuständig.
+  quote: Für das Kirchen- und für das Schulwesen sind gemäss Artikel 72 Absatz 1 und 62 Absatz 1 der Bundesverfassung die Kantone zuständig.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass Sportorganisationen künftig nur noch Finanzhilfen erhalten, wenn sie wirksame Massnahmen zur Verhinderung von Fehlverhalten und Missständen ergreifen.
+  quote: So erhalten Sportorganisationen künftig nur noch dann Finanzhilfen, wenn sie wirksame Massnahmen ergreifen, um Fehlverhalten, Missstände sowie Unfälle und Verletzungen zu verhindern und Prinzipien der Ethik-Charta des Schweizer Sports umzusetzen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung der Motion mit seinen eingeschränkten verfassungsmässigen Befugnissen in den genannten Bereichen.
+  quote: Aufgrund der eingeschränkten verfassungsmässigen Befugnisse des Bundes in erwähnten Bereichen beantragt der Bundesrat die Ablehnung der Motion.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 153 Zeichen, höchstens 150 (Ziel 120)
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 158 Zeichen, höchstens 150 (Ziel 120)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 1814bde53af6
+    kindHashes:
+      teaser: d01f52bd8b76
+      summary: 6be48f5c36e7
+      summaryEasy: 5961f2960932
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9656
+      outputTokens: 1569
+      seconds: 6.2
+      calls: 6
+      chf: 0.010501
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung des Vorstosses.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung des Vorstosses.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gesetzliche Grundlagen und einen Massnahmenplan zu schaffen, um Organisationen wie Schulen, Kirchen und Vereine zur Einführung standardisierter Schutzkonzepte gegen Missbrauch zu verpflichten.
+  quote: Der Bundesrat wird beauftragt die nötigen gesetzlichen Grundlagen sowie einen Massnahmenplan vorzulegen, um Organisationen, wie (Landes-)Kirchen, Schule und Vereinen , die mit Kindern und Jugendlichen arbeiten, zu verpflichten, standardisierte, verbindliche und dem gefährdungspotential angepasstes Schutzkonzepte zur Prävention von sexuellem, physischem und psychischem Missbrauch einzuführen, anzuwenden und ein Controlling zu garantieren.
+  reason: Zitat hat 441 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a060072be0a128a2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234191
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17844
+    outputTokens: 1567
+    seconds: 18.3
+    calls: 8
+    chf: 0.004196
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«einen besseren Schutz für Kinder und Jugendliche»: Die Zitate sprechen von professioneller Ausrichtung und Konkretisierung von Massnahmen, nicht von ''besserem Schutz'' als Ziel.'
+    previous:
+      de.summaryEasy.1: Die Motion will einen besseren Schutz für Kinder und Jugendliche.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

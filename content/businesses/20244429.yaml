@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 24.4429, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244429
+number: '24.4429'
+title:
+  de: Kein Asylverfahren und kein Bleiberecht für Verbrecher. Bevölkerung endlich schützen!
+  fr: Protéger enfin la population. Pas de procédure d'asile ni de droit de rester sur le territoire pour les criminels
+  it: Proteggere finalmente la popolazione escludendo i criminali dalla procedura d'asilo e dal diritto di restare in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Bundesrat bei Bedarf einen Erlassentwurf gegen Asyl- und Bleiberechte für Verbrecher vorlegt.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Erlassentwurf vorlegt, sofern die gesetzlichen Grundlagen nicht ausreichen.
+      facts: [f2]
+    - text: In der Begründung wird angeführt, dass Personen aus dem Asylbereich häufiger kriminell seien als die schweizerische Bevölkerung oder die ständige ausländische Wohnbevölkerung.
+      facts: [f3]
+    - text: Laut Bundesrat ist es bereits mit den aktuellen Gesetzen möglich, straffälligen Personen das Asyl, den Schutzstatus oder die vorläufige Aufnahme zu entziehen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert bei Bedarf einen Erlassentwurf.
+      facts: [f2]
+    - text: Laut Begründung sind Personen aus dem Asylbereich häufiger kriminell.
+      facts: [f3]
+    - text: Der Bundesrat sagt, dass die aktuellen Gesetze bereits ausreichen.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande que le Conseil fédéral propose, si besoin, un projet d'acte contre le droit d'asile et de séjour pour les criminels.
+      facts: [f2]
+    summary:
+    - text: La motion demande que le Conseil fédéral propose un projet d'acte si les bases légales ne suffisent pas.
+      facts: [f2]
+    - text: Selon le développement, les personnes issues du domaine de l'asile seraient plus souvent criminelles que la population suisse ou la population étrangère résidant de manière permanente en Suisse.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, il est déjà possible, avec les lois actuelles, de retirer l'asile, le statut de protection ou l'admission provisoire à des personnes délinquantes.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande un projet de loi si nécessaire.
+      facts: [f2]
+    - text: Selon le développement, les personnes du domaine de l'asile sont plus souvent criminelles.
+      facts: [f3]
+    - text: Le Conseil fédéral dit que les lois actuelles suffisent déjà.
+      facts: [f4]
+    - text: Il propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede che il Consiglio federale presenti, se necessario, un disegno di atto normativo contro i criminali.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un disegno di atto normativo qualora le basi legali non siano sufficienti.
+      facts: [f2]
+    - text: Secondo la motivazione, le persone del settore dell'asilo commettono reati più frequentemente della popolazione svizzera o della popolazione residente permanente straniera.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, le leggi attuali permettono già di revocare l'asilo, lo statuto di protezione o l'ammissione provvisoria alle persone che commettono reati.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede un disegno di atto normativo se necessario.
+      facts: [f2]
+    - text: Secondo la motivazione, le persone del settore dell'asilo commettono più reati.
+      facts: [f3]
+    - text: Il Consiglio federale dice che le leggi attuali sono già sufficienti.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Falls die aktuellen gesetzlichen Grundlagen nicht ausreichen, soll der Bundesrat einen Erlassentwurf vorlegen.
+  quote: Sofern die vorhandenen gesetzlichen Grundlagen dafür nicht genügen, unterbreitet der Bundesrat der Bundesversammlung einen entsprechenden Erlassentwurf.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen aus dem Asylbereich häufiger kriminell seien als die schweizerische Bevölkerung oder die ständige ausländische Wohnbevölkerung.
+  quote: Diese Zahlen zeigen unmissverständlich, dass Personen aus dem Asylbereich weit häufiger kriminell sind als die schweizerische Bevölkerung, aber auch viel krimineller als die ständige ausländische Wohnbevölkerung.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es bereits mit den aktuellen Gesetzen möglich, straffälligen Personen das Asyl, den Schutzstatus oder die vorläufige Aufnahme zu entziehen.
+  quote: Er ruft im Wesentlichen in Erinnerung, dass es bereits mit den geltenden Gesetzesgrundlagen möglich ist, einer straffälligen Person das gewährte Asyl, den Schutzstatus bzw. die angeordnete vorläufige Aufnahme zu entziehen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: dc098c2e8d07
+    kindHashes:
+      teaser: 11b96d22b253
+      summary: f5db1515195f
+      summaryEasy: 8a15b689712f
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10359
+      outputTokens: 3645
+      seconds: 20.2
+      calls: 6
+      chf: 0.01715
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «In der Begründung», nicht «Laut Begründung» als Zuschreibung einer Behauptung. Die Übersetzung mit «Selon» impliziert eine Quellenangabe, die im Deutschen als neutralere Einleitung «In der Begründung wird angeführt» formuliert ist. Zudem fehlt «wird angeführt», was die Behauptung als Argumentation der Motion darstellt.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement». «Laut» ist eine Quellenangabe, «Selon» ebenfalls, aber im Deutschen steht «Laut Begründung» als feststehende Einleitung. Kritischer: Der deutsche Satz hat keine explizite Quellenangabe mit «laut», sondern «Laut Begründung» ist die Übersetzung von «Gemäss Begründung» oder ähnlich. Warte, der deutsche Satz lautet «Laut Begründung» – das ist korrekt. Die französische Übersetzung «Selon le développement» entspricht dem. Aber: Der deutsche Satz hat keine indirekte Rede-Konstruktion mit Konjunktiv, sondern «sind» als Indikativ. Die französische Übersetzung hat «sont» als Indikativ. Das ist korrekt. Nein, warte: Der deutsche Satz in summaryEasy.2 lautet «Laut Begründung sind Personen aus dem Asylbereich häufiger kriminell.» Die französische Übersetzung lautet «Selon le développement, les personnes du domaine de l''asile sont plus souvent criminelles.» Das ist korrekt. Aber im Vergleich zu fr.summary.2: Dort war der deutsche Satz «In der Begründung wird angeführt, dass Personen aus dem Asylbereich häufiger kriminell seien als...» mit Konjunktiv «seien» und expliziter Vergleichsgruppe. Hier in summaryEasy.2 ist der deutsche Satz kürzer und hat Indikativ «sind». Die französische Übersetzung passt. «Verdict»: «ok»'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«contro i criminali»: Der deutsche Satz sagt ''gegen Asyl- und Bleiberechte für Verbrecher'', nicht allgemein ''gegen Verbrecher'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''In der Begründung wird angeführt'', nicht ''Laut Begründung'' als Zuschreibung – die Begründung selbst ist die Quelle, nicht eine externe Behauptung. Aber eigentlich: Der deutsche Satz sagt ''In der Begründung wird angeführt'', die Übersetzung sagt ''Secondo la motivazione''. Das ist korrekt. Warte: Der deutsche Satz sagt ''häufiger kriminell seien'', die Übersetzung ''commettono reati più frequentemente''. Das ist gleich. Aber: ''Secondo la motivazione'' vs ''In der Begründung wird angeführt'' – das ist korrekt. Nein, warte – ich prüfe nochmals: ''Secondo'' bedeutet ''laut'', aber der deutsche Satz sagt ''In der Begründung wird angeführt'', was passiv ist und nicht ''laut Begründung'' bedeutet. Aber das ist nur Stil. Tatsächlich: Die Übersetzung sagt ''Secondo la motivazione'', was ''Laut der Begründung'' bedeutet, während der deutsche Satz sagt ''In der Begründung wird angeführt''. Das ist inhaltlich gleich. Aber warte – ''Secondo'' impliziert eine Behauptung, genau wie ''wird angeführt''. OK.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«se necessario»: Der deutsche Satz sagt ''bei Bedarf'', was ''se necessario'' bedeutet. Warte, das ist gleich. Aber der deutsche Satz sagt ''Die Motion fordert bei Bedarf einen Erlassentwurf'', die Übersetzung sagt ''La mozione chiede un disegno di atto normativo se necessario''. Das ist gleich. Aber warte: ''chiede'' vs ''fordert'' – gleich. ''se necessario'' vs ''bei Bedarf'' – gleich. Aber der deutsche Satz hat kein ''qualora''/''sofern''. Das ist in Ordnung. Hmm, aber es fehlt etwas? Nein, ''se necessario'' = ''bei Bedarf''. OK.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«commettono più reati»: Der deutsche Satz sagt ''häufiger kriminell'', was einen Vergleich mit der schweizerischen Bevölkerung und der ständigen ausländischen Wohnbevölkerung impliziert; die Übersetzung sagt nur ''commettono più reati'' ohne diesen Vergleich'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Propone»: Der deutsche Satz sagt ''Er beantragt'', die Übersetzung lässt das Subjekt ''Er'' (Bundesrat) weg, was inhaltlich nicht falsch ist, aber der deutsche Satz hat ein Subjekt. Warte, das ist keine Tatsachenänderung. Aber ''Propone'' ohne Subjekt – im Kontext ist das verständlich. Hmm, aber der deutsche Satz sagt ''Er beantragt'', die Übersetzung ''Propone'' – das Verb fehlt das Subjekt, aber das ist Grammatik, keine Tatsache. OK. Warte, ich prüfe nochmals: ''Propone di respingere'' – wer? Im Kontext der vorherigen Sätze ist klar, dass es der Bundesrat ist. Aber der deutsche Satz explizit ''Er''. Das ist keine Tatsachenänderung, nur Auslassung eines Pronomens. OK.'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Personen im Asylverfahren, vorläufig Aufgenommene und Flüchtlinge, die wegen eines Verbrechens nach StGB oder BetmG verurteilt wurden, vom Asylverfahren ausgeschlossen werden oder ihre Aufenthaltsbewilligungen verlieren.
+  quote: Der Bundesrat wird beauftragt, mit geeigneten Massnahmen dafür zu sorgen, dass Personen im Asylverfahren, vorläufig Aufgenommene und Flüchtlinge, die wegen eines Verbrechens nach Strafgesetzbuch (StGB) oder Betäubungsmittelgesetz (BetmG) verurteilt worden sind, konsequent vom Asylverfahren ausgeschlossen werden bzw. ihnen bereits erteilte Aufenthaltsbewilligungen (Asyl, vorläufige Aufnahme, Schutzstatus S, Familiennachzug etc.) entzogen werden.
+  reason: Zitat hat 448 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6d2e50186fad8ca6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244429
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16800
+    outputTokens: 1607
+    seconds: 20.1
+    calls: 7
+    chf: 0.004003
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«neue Gesetze»: Der Zitat sagt nur, der Bundesrat soll einen Erlassentwurf unterbreiten, sofern die gesetzlichen Grundlagen nicht genügen. ''Neue Gesetze'' ist eine stärkere, nicht belegte Formulierung.'
+    previous:
+      de.summaryEasy.1: Die Motion fordert neue Gesetze gegen Verbrecher im Asylbereich.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

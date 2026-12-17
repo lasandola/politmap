@@ -1,0 +1,401 @@
+# KI-Texte zu Geschäft 25.3944, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253944
+number: '25.3944'
+title:
+  de: Rahmenregulierung im Bereich des assistierten Suizids
+  fr: Une réglementation-cadre en matière d'assistance au suicide
+  it: Regolamentazione quadro applicabile al suicidio assistito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Rahmenregulierung im Bereich des assistierten Suizids.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt eine Regulierung, um rechtliche Klarheit zu schaffen und die Interessen der Beteiligten zu wahren, ohne die Bedingungen zu verschärfen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    - text: Er ist der Ansicht, dass der rechtliche Rahmen bereits ausreichend klar ist und die Kantone grundsätzlich für die Regelung in Spitälern und Gesundheitssystemen zuständig sind.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion verlangt eine Rahmenregulierung für den assistierten Suizid.
+      facts: [f2]
+    - text: Das soll für rechtliche Klarheit sorgen.
+      facts: [f2]
+    - text: Die Bedingungen sollen dabei nicht strenger werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f3]
+    - text: Laut Bundesrat sind die aktuellen Regeln schon klar genug.
+      facts: [f4]
+    - text: Zudem seien meist die Kantone für die Regeln in Spitälern zuständig.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une réglementation-cadre en matière d'assistance au suicide.
+      facts: [f2]
+    summary:
+    - text: La motion demande une réglementation afin de créer une clarté juridique et de préserver les intérêts des parties concernées, sans pour autant durcir les conditions.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    - text: Il est d'avis que le cadre juridique est déjà suffisamment clair et que les cantons sont en principe compétents pour la réglementation dans les hôpitaux et les systèmes de santé.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande une réglementation-cadre en matière d'assistance au suicide.
+      facts: [f2]
+    - text: Cela doit apporter une clarté juridique.
+      facts: [f2]
+    - text: Les conditions ne doivent pas devenir plus strictes.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, les règles actuelles sont déjà assez claires.
+      facts: [f4]
+    - text: De plus, les cantons sont généralement responsables des règles dans les hôpitaux.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una regolamentazione quadro applicabile al suicidio assistito.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede una regolamentazione per creare chiarezza giuridica e tutelare gli interessi delle parti coinvolte, senza inasprire le condizioni.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    - text: È dell'avviso che il quadro normativo sia già sufficientemente chiaro e che i Cantoni siano in linea di principio competenti per la regolamentazione nei sistemi sanitari e negli ospedali.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede una regolamentazione quadro per il suicidio assistito.
+      facts: [f2]
+    - text: Questo deve garantire chiarezza giuridica.
+      facts: [f2]
+    - text: Le condizioni non devono diventare più severe.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f3]
+    - text: Secondo il Consiglio federale le regole attuali sono già abbastanza chiare.
+      facts: [f4]
+    - text: Inoltre, i Cantoni sono solitamente competenti per le regole negli ospedali.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Laut der Begründung soll mit der Regulierung rechtliche Klarheit geschaffen und die Interessen der Beteiligten gewahrt werden, ohne die Bedingungen zu verschärfen.
+  quote: Dabei soll es nicht darum gehen, die Voraussetzungen und die Bedingungen zu verschärfen, sondern lediglich darum, rechtliche Klarheit herzustellen und die Rechte und Interessen aller Beteiligten zu wahren.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates ist der rechtliche Rahmen für den assistierten Suizid bereits ausreichend klar.
+  quote: vertritt er jedoch die Ansicht, dass der rechtliche Rahmen des assistierten Suizids bereits heute hinreichend klar ist und kein weiterer gesetzgeberischer Handlungsbedarf besteht.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat bezweifelt, dass der Bund die Kompetenz besitzt, Non-Profit-Suizidhilfeorganisationen und deren Aufsicht allgemein zu regeln.
+  quote: Für eine allgemeine Regelung von Non-Profit-Suizidhilfeorganisationen und deren Aktivitäten, einschliesslich die diesbezügliche Aufsicht, ist eine Rechtssetzungskompetenz des Bundes nicht von vornherein ersichtlich.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind grundsätzlich die Kantone für die Regelung des assistierten Suizids in Spitälern und Gesundheitssystemen zuständig.
+  quote: Auch für die Regelung des assistierten Suizids in den Gesundheitssystemen und Spitälern sind grundsätzlich die Kantone zuständig.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: klar
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: klar
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 1828d5aff17a
+    kindHashes:
+      teaser: 6e324c35b243
+      summary: 1707eb5b52bc
+      summaryEasy: 4516ae7b51d9
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10910
+      outputTokens: 2979
+      seconds: 21.8
+      calls: 6
+      chf: 0.015483
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«solitamente»: Der deutsche Satz sagt ''meist'', was ''meistens'' bedeutet; ''solitamente'' bedeutet ''gewöhnlich/üblicherweise'', was eine andere Nuance ist. Allerdings: ''meist'' im Deutschen kann auch ''meistens'' (häufig) oder ''in den meisten Fällen'' bedeuten, was ''solitamente'' nahekommt. Bei genauerer Prüfung: ''meist'' im Kontext der indirekten Rede (''seien'') ist eine Übersetzung von ''in der Regel'' oder ''grundsätzlich'' aus it.summary.3. ''solitamente'' als ''gewöhnlich'' ist eine leichte Abschwächung, aber keine neue Tatsache. Doch ''meist'' = ''in den meisten Fällen'' vs ''solitamente'' = ''gewöhnlich/üblicherweise'' – dies ist eher ''ok''. Warte: Der deutsche Satz lautet ''meist die Kantone''. ''Meist'' bedeutet hier ''in den meisten Fällen'' oder ''hauptsächlich''. ''Solitamente'' bedeutet ''gewöhnlich''. Das ist inhaltlich nah genug. Aber: Im deutschen Original it.summary.3 steht ''grundsätzlich'', und in it.summaryEasy.6 wurde daraus ''meist'' im Deutschen. Die Rückübersetzung ins Italienische mit ''solitamente'' für das deutsche ''meist'' ist akzeptabel. Kein Befund.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Rahmenregulierung für den assistierten Suizid zu erstellen, welche Voraussetzungen, Verfahren und eine Aufsicht regelt.
+  quote: |-
+    Der Bundesrat wird damit beauftragt, eine Rahmenregulierung im Bereich des assistierten Suizids vorzulegen. Folgende Punkte sind zu regeln:
+    Umschreibung der Voraussetzungen, damit eine sterbewillige Person beim Suizid unterstützt und begleitet werden darf;
+    Definition des Verfahrens, das einzuhalten ist, damit der Sterbewunsch der betroffenen Person einwandfrei festgestellt wird;
+    Einrichtung einer Aufsicht, die die Einhaltung der gesetzlichen Sorgfaltspflichten sicherstellt.
+  reason: Zitat hat 478 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:23:00+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:dad2c051fe7e1bba
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253944
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '10025'
+    business: 20254395
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21865
+    outputTokens: 1642
+    seconds: 21.6
+    calls: 7
+    chf: 0.00503
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«neue Regeln»: Die Zitate sprechen von ''rechtliche Klarheit herzustellen'', nicht von ''neuen Regeln''. Die Motion will keine neuen Regeln schaffen, sondern Klarheit im bestehenden Rahmen.'
+    previous:
+      de.summaryEasy.1: Eine Motion will neue Regeln für den assistierten Suizid.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

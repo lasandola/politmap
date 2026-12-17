@@ -1,0 +1,341 @@
+# KI-Texte zu Geschäft 25.007, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250007
+number: '25.007'
+title:
+  de: Voranschlag 2025. Nachtrag I
+  fr: Budget 2025. Supplément I
+  it: Preventivo 2025. Prima aggiunta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt eine Erhöhung des laufenden Budgets um rund 675 Millionen Franken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt eine Erhöhung des laufenden Budgets um rund 675 Millionen Franken.
+      facts: [f1]
+    - text: Ein Nachtragskredit von 666 Millionen Franken ist als Pflichtbeitrag für EU-Programme für Forschung und Innovation vorgesehen.
+      facts: [f2, f4]
+    - text: Dies ermöglicht die Assoziierung an die EU-Programme Horizon Europe, Euratom sowie Digital Europe ab dem 1. Januar 2025.
+      facts: [f3]
+    - text: Weitere Nachträge betreffen den Funktionsaufwand bei Agroscope, Beihilfen für den Pflanzenbau sowie den Europarat Strassburg.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Budget um rund 675 Millionen Franken erhöhen.
+      facts: [f1]
+    - text: Ein Nachtragskredit von 666 Millionen Franken ist für EU-Programme vorgesehen.
+      facts: [f2, f4]
+    - text: Damit können Forschende ab dem 1. Januar 2025 an Programmen der EU teilnehmen.
+      facts: [f3, f4]
+    - text: Geld ist auch für Agroscope, den Pflanzenbau und den Europarat Strassburg geplant.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose d'augmenter le budget de l'exercice en cours d'environ 675 millions de francs.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose d'augmenter le budget de l'exercice en cours d'environ 675 millions de francs.
+      facts: [f1]
+    - text: Un crédit supplémentaire de 666 millions de francs est prévu comme contribution obligatoire pour les programmes de l'UE pour la recherche et l'innovation.
+      facts: [f2, f4]
+    - text: Cela permet l'association aux programmes de l'UE Horizon Europe, Euratom ainsi que Digital Europe dès le 1er janvier 2025.
+      facts: [f3]
+    - text: D'autres crédits supplémentaires concernent les charges de fonctionnement d'Agroscope, les aides à la production végétale ainsi que le Conseil de l'Europe à Strasbourg.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut augmenter le budget d'environ 675 millions de francs.
+      facts: [f1]
+    - text: Un crédit supplémentaire de 666 millions de francs est prévu pour des programmes de l'UE.
+      facts: [f2, f4]
+    - text: Ainsi, des chercheurs peuvent participer à des programmes de l'UE dès le 1er janvier 2025.
+      facts: [f3, f4]
+    - text: Des fonds sont aussi prévus pour Agroscope, la production végétale et le Conseil de l'Europe à Strasbourg.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone un aumento del preventivo attuale di circa 675 milioni di franchi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone un aumento del preventivo attuale di circa 675 milioni di franchi.
+      facts: [f1]
+    - text: È previsto un credito aggiuntivo di 666 milioni di franchi come contributo obbligatorio per i programmi dell'UE per la ricerca e l'innovazione.
+      facts: [f2, f4]
+    - text: Ciò permette l'associazione ai programmi dell'UE Orizzonte Europa, Euratom ed Europa digitale a partire dal 1° gennaio 2025.
+      facts: [f3]
+    - text: Altre aggiunte riguardano le spese di funzionamento di Agroscope, gli aiuti alla produzione vegetale e il Consiglio d'Europa di Strasburgo.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole aumentare il preventivo di circa 675 milioni di franchi.
+      facts: [f1]
+    - text: È previsto un credito aggiuntivo di 666 milioni di franchi per i programmi dell'UE.
+      facts: [f2, f4]
+    - text: Così i ricercatori possono partecipare ai programmi dell'UE dal 1° gennaio 2025.
+      facts: [f3, f4]
+    - text: Sono previsti fondi anche per Agroscope, la produzione vegetale e il Consiglio d'Europa di Strasburgo.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt eine Erhöhung des laufenden Budgets um rund 675 Millionen Franken.
+  quote: Er beantragt damit eine Erhöhung des laufenden Budgets um rund 675 Millionen Franken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Grossteil der beantragten Mittel ist für EU-Programme im Bereich Forschung und Innovation vorgesehen.
+  quote: Diese Mittel werden fast vollumfänglich für die EU-Programme für Forschung und Innovation benötigt (666 Mio.).
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die vorläufige Anwendung des EU-Programmabkommens ermöglicht die Assoziierung an die Programme Horizon Europe, Euratom sowie Digital Europe ab dem 1. Januar 2025.
+  quote: Das EU-Programmabkommen (EUPA) kann vorläufig angewendet werden und ermöglicht damit eine Assoziierung an die EU-Programme Horizon Europe, Euratom sowie Digital Europe ab dem 1.1.2025.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Mit einem Nachtragskredit von 666 Millionen Franken soll die Teilnahme von Forschenden und Innovatoren an den EU-Ausschreibungen des Jahres 2025 finanziert werden.
+  quote: Der Pflichtbeitrag für die erwähnten Programme wird in der Folge noch im laufenden Jahr geschuldet, weshalb der Bundesrat einen Nachtragskredit von 666 Millionen beantragt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Weitere Nachtragskredite betreffen den Funktionsaufwand bei Agroscope, Beihilfen für den Pflanzenbau sowie den Europarat Strassburg.
+  quote: Weitere Nachträge betreffen insbesondere den Funktionsaufwand bei Agroscope (3,25 Mio.), die Beihilfen Pflanzenbau (2,1 Mio.) und den Europarat Strassburg (1,8 Mio.).
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e4488c2dba9d
+    kindHashes:
+      teaser: 64f7dde0bddd
+      summary: cdd294c62bc6
+      summaryEasy: f4dafe9663d9
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12949
+      outputTokens: 7740
+      seconds: 53.8
+      calls: 7
+      chf: 0.030989
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«pour des programmes de l''UE»: Der deutsche Satz sagt ''für EU-Programme'', nicht ''für EU-Programme'' als unbestimmte Zweckangabe – aber eigentlich ist das gleich. Prüfung: ''Pflichtbeitrag'' fehlt in der Übersetzung, aber das war schon in summary.2 nicht drin. Hier: ''pour des programmes de l''UE'' entspricht ''für EU-Programme''. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«des chercheurs»: Der deutsche Satz sagt ''Forschende'' (alle forschenden Personen), die Übersetzung sagt ''des chercheurs'' (die Forscher/männliche Form), was eine Einschränkung auf männliche Forscher implizieren könnte, aber im Französischen ist ''chercheurs'' generisch maskulin üblich. Kein Befund nach den Regeln.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«per i programmi dell''UE»: Der deutsche Satz sagt ''für EU-Programme'', die Übersetzung lässt den Pflichtbeitrag weg, aber das ist keine Tatsachenänderung. Die Übersetzung lässt aber ''als Pflichtbeitrag'' weg, was eine wesentliche Einschränkung/Ergänzung ist – jedoch ist ''omission'' für fehlende Angaben ohne Falschheit vorgesehen. Prüfung: Der deutsche Satz sagt ''als Pflichtbeitrag für EU-Programme'', die Übersetzung sagt nur ''per i programmi dell''UE''. Der Pflichtcharakter fehlt. Art: ''subject'' (Einschränkung fehlt).'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«i ricercatori possono partecipare»: Der deutsche Satz sagt ''Damit können Forschende... an Programmen der EU teilnehmen'' – die Assoziierung ermöglicht die Teilnahme. Die Übersetzung sagt direkt ''i ricercatori possono partecipare'' (die Forscher können teilnehmen), was eine andere Gegenstandsangabe ist: Es geht nicht um die Assoziierung, sondern um die Teilnahme der Forscher. Zudem fehlt ''Horizon Europe, Euratom sowie Digital Europe'' – aber das ist summarisch ok. Die Änderung von ''Assoziierung'' zu ''ricercatori possono partecipare'' ist eine inhaltliche Verschiebung.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:02+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:4a1cdd063a7667d0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250007
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14265
+    outputTokens: 1860
+    seconds: 20.6
+    calls: 7
+    chf: 0.003597
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«die Teilnahme von Forschenden und Innovatoren an EU-Ausschreibungen»: Die Zitate sprechen von einem ''Pflichtbeitrag'' für ''EU-Programme für Forschung und Innovation'', nicht von Teilnahme an EU-Ausschreibungen durch Forschende und Innovatoren.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Davon sind»: Die Zitate sagen nicht, dass die 666 Millionen ''davon'' aus den 675 Millionen stammen; die 675 Millionen betreffen das laufende Budget, die 666 Millionen einen Nachtragskredit für EU-Programme.'
+    previous:
+      de.summary.2: Ein Nachtragskredit von 666 Millionen Franken soll die Teilnahme von Forschenden und Innovatoren an EU-Ausschreibungen des Jahres 2025 finanzieren.
+      de.summaryEasy.2: Davon sind 666 Millionen Franken für EU-Programme für Forschung und Innovation vorgesehen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]

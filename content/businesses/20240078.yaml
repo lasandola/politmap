@@ -1,0 +1,505 @@
+# KI-Texte zu Geschäft 24.078, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240078
+number: '24.078'
+title:
+  de: Änderung des Bundesgesetzes über die Alters- und Hinterlassenenversicherung (Anpassung der Hinterlassenenrenten)
+  fr: Modification de la loi fédérale sur l’assurance-vieillesse et survivants (Adaptation des rentes de survivants)
+  it: Modifica della legge federale sull’assicurazione per la vecchiaia e per i superstiti (Adeguamento delle rendite per superstiti)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Ungleichbehandlung von Männern und Frauen bei den AHV-Hinterlassenenrenten beenden.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will das System der Hinterlassenenrenten an gesellschaftliche Entwicklungen anpassen.
+      facts: [f1]
+    - text: Der hinterlassene Elternteil soll unabhängig vom Zivilstand eine Rente bis zum 25. Lebensjahr des jüngsten Kindes erhalten.
+      facts: [f2]
+    - text: Personen ohne unterhaltsberechtigte Kinder sollen bei Verwitwung eine zweijährige Übergangsrente bekommen.
+      facts: [f3]
+    - text: Die Reform führt bei einem Inkrafttreten im Jahr 2026 bis 2030 zu einer Verringerung der AHV-Ausgaben um rund 350 Millionen Franken.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will die AHV-Hinterlassenenrenten ändern.
+      facts: [f1]
+    - text: Männer und Frauen sollen gleich behandelt werden.
+      facts: [f1]
+    - text: Ein Elternteil erhält eine Rente bis zum 25. Lebensjahr des jüngsten Kindes.
+      facts: [f2]
+    - text: Das gilt unabhängig vom Zivilstand.
+      facts: [f2]
+    - text: Wer keine Kinder hat, erhält bei Verwitwung eine Rente für zwei Jahre.
+      facts: [f3]
+    - text: Die AHV-Ausgaben sinken dadurch bis 2030 um rund 350 Millionen Franken.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut éliminer les différences de traitement entre hommes et femmes en matière de rentes de survivants de l’AVS.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut adapter le système des rentes de survivants aux évolutions de la société.
+      facts: [f1]
+    - text: Le parent survivant devrait recevoir une rente jusqu'aux 25 ans de l'enfant le plus jeune, indépendamment de son état civil.
+      facts: [f2]
+    - text: Les personnes n'ayant plus d'enfants à charge devraient recevoir une rente de veuvage transitoire de deux ans.
+      facts: [f3]
+    - text: En cas d'entrée en vigueur en 2026, la réforme entraînera une diminution des dépenses de l'AVS d'environ 350 millions de francs d'ici 2030.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier les rentes de survivants de l’AVS.
+      facts: [f1]
+    - text: Les hommes et les femmes doivent être traités de manière égale.
+      facts: [f1]
+    - text: Un parent reçoit une rente jusqu’aux 25 ans du plus jeune enfant.
+      facts: [f2]
+    - text: Cela s’applique indépendamment de l’état civil.
+      facts: [f2]
+    - text: Sans enfant, on reçoit une rente pendant deux ans en cas de veuvage.
+      facts: [f3]
+    - text: Les dépenses de l'AVS baisseront ainsi d'environ 350 millions de francs d'ici 2030.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole eliminare la disparità di trattamento tra uomini e donne per le rendite per superstiti dell'AVS.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole adeguare il sistema delle rendite per superstiti all'evoluzione della società.
+      facts: [f1]
+    - text: Il genitore superstite dovrebbe ricevere una rendita fino al compimento dei 25 anni dell'ultimo figlio, indipendentemente dallo stato civile.
+      facts: [f2]
+    - text: Le persone senza figli a carico dovrebbero ricevere una rendita transitoria di due anni in caso di vedovanza.
+      facts: [f3]
+    - text: In caso di entrata in vigore nel 2026, la riforma porterà a una riduzione delle spese dell'AVS di circa 350 milioni di franchi entro il 2030.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare le rendite per superstiti dell'AVS.
+      facts: [f1]
+    - text: Uomini e donne devono essere trattati allo stesso modo.
+      facts: [f1]
+    - text: Un genitore riceve una rendita fino ai 25 anni dell'ultimo figlio.
+      facts: [f2]
+    - text: Questo vale indipendentemente dallo stato civile.
+      facts: [f2]
+    - text: Chi non ha figli riceve una rendita per due anni in caso di vedovanza.
+      facts: [f3]
+    - text: Le spese dell'AVS scenderanno di circa 350 milioni di franchi entro il 2030.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Ungleichbehandlung von Männern und Frauen bei den AHV-Hinterlassenenrenten zu beenden und das System an gesellschaftliche Entwicklungen anzupassen.
+  quote: Der Bundesrat will die Ungleichbehandlung von Männern und Frauen bei den AHV-Hinterlassenenrenten beseitigen und das System an die gesellschaftliche Entwicklung anpassen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, dass der hinterlassene Elternteil unabhängig vom Zivilstand eine Rente bis zum 25. Lebensjahr des jüngsten Kindes erhält.
+  quote: Die Vorlage sieht unter anderem vor, dass der hinterlassene Elternteil bis zum vollendeten 25. Altersjahr des jüngsten Kindes eine Hinterlassenenrente erhält, unabhängig vom Zivilstand der Eltern.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Personen ohne unterhaltsberechtigte Kinder sollen bei Verwitwung eine zweijährige Übergangsrente erhalten.
+  quote: zweijährige Übergangsrente bei Verwitwung zur Unterstützung von Hinterbliebenen ohne unterhaltsberechtigte Kinder.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laufende Renten für Witwen und Witwer, die bei Inkrafttreten das 55. Altersjahr vollendet haben, sollen beibehalten werden.
+  quote: Beibehaltung der laufenden Renten für Witwen und Witwer, die bei Inkrafttreten das 55. Altersjahr vollendet haben
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laufende Renten für Personen unter 55 Jahren ohne unterhaltsberechtigte Kinder sollen innerhalb von zwei Jahren nach Inkrafttreten aufgehoben werden.
+  quote: Aufhebung der Renten für Personen unter 55 Jahren innerhalb von zwei Jahren ab Inkrafttreten der Änderung, sofern sie keine unterhaltsberechtigten Kinder mehr haben
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat führt die Reform bei einem Inkrafttreten im Jahr 2026 bis 2030 zu einer Verringerung der AHV-Ausgaben um etwa 350 Millionen Franken.
+  quote: Tritt sie 2026 in Kraft, wird sie bis 2030 eine Verringerung der AHV-Ausgaben um rund 350 Millionen Franken ermöglichen, davon Einsparungen für den Bund von 70 Millionen Franken.
+checks:
+  status: fail
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [''2026–2030''], nur fr: [''2026'', ''2030'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: it
+    text: summary
+    detail: 'nur de: [''2026–2030''], nur it: [''2026'', ''2030'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 3c8690e5063b
+    kindHashes:
+      teaser: e70ad8152614
+      summary: 134bb2d0f989
+      summaryEasy: 347dca757bd8
+    sentences: 33
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Ein Elternteil»: Das Zitat sagt ''der hinterlassene Elternteil'', nicht ''ein Elternteil''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Die AHV-Ausgaben sinken»: Das Zitat sagt ''wird sie ... eine Verringerung ... ermöglichen'', nicht dass die Ausgaben tatsächlich sinken. Zudem fehlt die Bedingung ''Tritt sie 2026 in Kraft''.'
+    usage:
+      inputTokens: 22339
+      outputTokens: 12524
+      seconds: 72.3
+      calls: 11
+      chf: 0.050975
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«de veuvage»: Der deutsche Satz sagt nur ''Übergangsrente'', nicht explizit ''Witwenrente'' oder dass es sich um eine Rente bei Verwitwung handelt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Un parent»: Der deutsche Satz sagt ''Ein Elternteil'', die Übersetzung lässt den unbestimmten Artikel weg und suggeriert damit stärker, dass es sich um einen allgemeinen Fall handelt, aber ''Un parent'' ist noch akzeptabel. Warte: Der deutsche Satz sagt ''Ein Elternteil erhält'', die französische Übersetzung sagt ''Un parent reçoit'' – das ist inhaltlich identisch. Nein, der Befund ist: Der deutsche Satz sagt ''Ein Elternteil'', die französische Version sagt ''Un parent'' – das ist korrekt. Aber: Der deutsche Satz im Kontext von fr.summary.2 sagt ''Der hinterlassene Elternteil'', hier in fr.summaryEasy.3 fehlt ''hinterlassene''/''survivant''. Das ist eine Auslassung, aber keine falsche Tatsache. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«en cas de veuvage»: Der deutsche Satz sagt ''bei Verwitwung'', was korrekt übersetzt ist. Warte nochmals: ''Wer keine Kinder hat, erhält bei Verwitwung eine Rente für zwei Jahre'' – ''Sans enfant, on reçoit une rente pendant deux ans en cas de veuvage''. Das ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Le persone senza figli»: Der deutsche Satz sagt «Personen ohne unterhaltsberechtigte Kinder», nicht «Personen ohne Kinder» – es fehlt die Einschränkung «unterhaltsberechtigt»'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Un genitore»: Der deutsche Satz sagt «Ein Elternteil», was «un genitore» wäre, aber der Kontext aus it.summary.2 zeigt, dass es um den «hinterlassenen Elternteil» geht; hier fehlt «hinterlassen/superstite» und es wird nicht klar, dass es sich um den überlebenden Elternteil handelt'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Chi non ha figli»: Der deutsche Satz sagt «Wer keine Kinder hat», was wörtlich übersetzt ist, aber im Kontext von it.summary.3 fehlt die Einschränkung «unterhaltsberechtigte»'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Le spese dell''AVS scenderanno»: Der deutsche Satz sagt «sinken dadurch», also durch die Reform; die Übersetzung lässt «dadurch» weg und suggeriert, die Ausgaben sinken ohne ersichtlichen Grund'
+      kind: omission
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:34+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:fbaaf7432c6f75cf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240078
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 42212
+    outputTokens: 5380
+    seconds: 71.2
+    calls: 14
+    chf: 0.010594
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''2026–2030''], nur fr: [''2026'', ''2030'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''2026–2030''], nur it: [''2026'', ''2030'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4, it.summary.1, it.summary.2, it.summary.3, it.summary.4]
+      changedSentences: 4
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Laut Bundesrat»: Das Zitat sagt nicht ''Laut Bundesrat'', sondern stellt die Zahlen als Fakt dar. Die Zuschreibung ''Laut Bundesrat'' ist nicht im Zitat belegt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Laut Bundesrat»: Das Zitat sagt nicht ''Laut Bundesrat'', sondern stellt die Zahlen als Fakt dar. Die Zuschreibung ''Laut Bundesrat'' ist nicht im Zitat belegt.'
+    previous:
+      de.summary.4: Laut Bundesrat führt die Reform bei einem Inkrafttreten im Jahr 2026 bis 2030 zu einer Verringerung der AHV-Ausgaben um etwa 350 Millionen Franken.
+      de.summaryEasy.6: Laut Bundesrat sinken die AHV-Ausgaben dadurch bis 2030 um etwa 350 Millionen Franken.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.6, it.summary.4, it.summaryEasy.6]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summary
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    previous:
+      summary:
+      - Der Bundesrat will das System der Hinterlassenenrenten an gesellschaftliche Entwicklungen anpassen.
+      - Der hinterlassene Elternteil soll unabhängig vom Zivilstand eine Rente bis zum 25. Lebensjahr des jüngsten Kindes erhalten.
+      - Personen ohne unterhaltsberechtigte Kinder sollen bei Verwitwung eine zweijährige Übergangsrente bekommen.
+      - Die Reform führt bei einem Inkrafttreten im Jahr 2026 bis 2030 zu einer Verringerung der AHV-Ausgaben um rund 350 Millionen Franken.
+      summaryEasy:
+      - Der Bundesrat will die AHV-Hinterlassenenrenten ändern.
+      - Männer und Frauen sollen gleich behandelt werden.
+      - Ein Elternteil erhält eine Rente bis zum 25. Lebensjahr des jüngsten Kindes.
+      - Das gilt unabhängig vom Zivilstand.
+      - Wer keine Kinder hat, erhält bei Verwitwung eine Rente für zwei Jahre.
+      - Die AHV-Ausgaben sinken dadurch bis 2030 um rund 350 Millionen Franken.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''2026–2030''], nur fr: [''2026'', ''2030'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [''2026–2030''], nur it: [''2026'', ''2030'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [''2026–2030''], nur fr: [''2026'', ''2030'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [''2026–2030''], nur it: [''2026'', ''2030'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, fr.summaryEasy.7, fr.summaryEasy.8, it.summary.1, it.summary.2, it.summary.3, it.summary.4, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6, it.summaryEasy.7, it.summaryEasy.8]
+      changedSentences: 19
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 16954
+        outputTokens: 2823
+        seconds: 38.6
+        calls: 5
+        chf: 0.00452
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6870
+        outputTokens: 1568
+        seconds: 6.5
+        calls: 3
+        chf: 0.008826
+        structuredOutput: json_schema

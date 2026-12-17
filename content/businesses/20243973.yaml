@@ -1,0 +1,347 @@
+# KI-Texte zu Geschäft 24.3973, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243973
+number: '24.3973'
+title:
+  de: Der Steillagebeitrag ist nach dem Anteil der Mähwiese zu berechnen
+  fr: Calculer la contribution pour surfaces en forte pente selon la part de prairie de fauche
+  it: Il contributo per le zone in forte pendenza va calcolato in base alla quota dei prati da sfalcio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine neue Berechnungsgrundlage für den Steillagebeitrag.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Steillagebeitrag nur gewährt wird, wenn der Anteil dieser Flächen an den beitragsberechtigten Mähwiesen des Betriebs mindestens 30 Prozent beträgt.
+      facts: [f1]
+    - text: Die Umsetzung soll spätestens mit der Agrarpolitik 2030 erfolgen.
+      facts: [f2]
+    - text: Laut Begründung wird aktuell die gesamte landwirtschaftliche Fläche zur Berechnung herangezogen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert eine neue Regel für den Steillagebeitrag.
+      facts: [f1]
+    - text: Der Beitrag soll nur gezahlt werden, wenn die Steillagen mindestens 30 Prozent der Mähwiesen ausmachen.
+      facts: [f1]
+    - text: Das soll spätestens mit der Agrarpolitik 2030 geschehen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande une nouvelle base de calcul pour la contribution pour surfaces en forte pente.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la contribution pour surfaces en forte pente ne soit octroyée que lorsque la part de ces surfaces représente au moins 30 % de la surface totale de la prairie de fauche donnant droit à des contributions de l'exploitation.
+      facts: [f1]
+    - text: La mise en œuvre doit intervenir au plus tard dans le cadre de la PA 2030.
+      facts: [f2]
+    - text: Selon le développement, c'est actuellement la totalité de la surface agricole qui est utilisée pour le calcul.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande une nouvelle règle pour la contribution pour surfaces en forte pente.
+      facts: [f1]
+    - text: Le montant serait payé si les surfaces en forte pente font au moins 30 % des prairies de fauche.
+      facts: [f1]
+    - text: Cela doit se passer au plus tard avec la PA 2030.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede una nuova base di calcolo per il contributo per le zone in forte pendenza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il contributo per le zone in forte pendenza sia versato solo se la quota di tali superfici rispetto ai prati da sfalcio dell'azienda che danno diritto ai contributi ammonta ad almeno il 30 per cento.
+      facts: [f1]
+    - text: L'attuazione deve avvenire al più tardi con la Politica agricola 2030.
+      facts: [f2]
+    - text: Secondo la motivazione, attualmente per il calcolo viene considerata l'intera superficie agricola utile.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede una nuova regola per il contributo per le zone in forte pendenza.
+      facts: [f1]
+    - text: Il contributo deve essere versato se le zone in forte pendenza sono almeno il 30 per cento dei prati da sfalcio.
+      facts: [f1]
+    - text: Questo deve accadere al più tardi con la Politica agricola 2030.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung von Artikel 44 DZV, sodass der Steillagenbeitrag nur gewährt wird, wenn der Anteil dieser Flächen an den beitragsberechtigten Mähwiesen des Betriebs mindestens 30 Prozent beträgt.
+  quote: 'Den Artikel 44 DZV bezüglich der Entschädigung von Steillagenbewirtschaftung wie folgt anzupassen: 2 Er wird nur ausgerichtet, wenn der Anteil dieser Flächen an der gesamten Fläche der beitragsberechtigten Mähwiesen des Betriebs mindestens 30 Prozent beträgt.'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Umsetzung dieser Anpassung soll spätestens mit der Agrarpolitik 2030 erfolgen.
+  quote: Diese Anpassung ist spätestens mit der AP 2030 umzusetzen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass aktuell die gesamte landwirtschaftliche Fläche zur Berechnung des Anteils der Steillagen herangezogen wird.
+  quote: Zur Berechnung des Anteils der Steillagen wird aktuell die gesamte landwirtschaftliche Fläche angewendet.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Nach ersten Schätzungen würde die beantragte Änderung einen jährlichen Mittelbedarf von 5,3 Millionen Franken verursachen.
+  quote: Gemäss ersten Schätzungen beläuft sich der Mittelbedarf bei der beantragten Änderung 5.3 Mio. pro Jahr.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat steht die Motion im Widerspruch zu den beschlossenen Aufträgen an die Departemente bezüglich Mittelkürzungen und Aufgabenverzichten.
+  quote: Die Motion steht im Widerspruch zu den vom Bundesrat beschlossenen Aufträgen an die Departemente für Aufgabenverzichte und Mittelkürzungen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 21 Wörter, höchstens 18 (Ziel 15)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: c57e012571ce
+    kindHashes:
+      teaser: 0dfd85e26c85
+      summary: 832331bee9bb
+      summaryEasy: 8b9f53fa99fe
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10136
+      outputTokens: 2198
+      seconds: 13.4
+      calls: 6
+      chf: 0.012676
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Le montant serait payé»: Der deutsche Satz sagt ''Der Beitrag soll nur gezahlt werden'' – es geht um die Bedingung für die Zahlung, nicht um den Betrag (montant). Die Übersetzung suggeriert, es gehe um die Höhe des Betrags, während der deutsche Satz die Gewährung/Zahlung als solche meint.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve essere versato se»: Der deutsche Satz sagt «nur gezahlt werden», die Übersetzung lässt das «nur» weg und sagt nur «deve essere versato se»'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1d5b826f0c7d4f16
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243973
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21637
+    outputTokens: 2484
+    seconds: 28.8
+    calls: 9
+    chf: 0.005321
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Der Bundesrat beantragt»: Das Zitat ''Ablehnung'' stammt vom WBF, nicht vom Bundesrat. Die zuständige Behörde ist das Eidgenössische Departement für Wirtschaft, Bildung und Forschung (WBF).'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat beantragt»: Das Zitat ''Ablehnung'' stammt vom WBF, nicht vom Bundesrat. Die zuständige Behörde ist das Eidgenössische Departement für Wirtschaft, Bildung und Forschung (WBF).'
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.4: unverändert, der Befund verlangt eine Änderung)'
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Steillagebeitrag nur gewährt wird, wenn der Anteil dieser Flächen an den beitragsberechtigten Mähwiesen des Betriebs mindestens 30 Prozent beträgt.
+      - Die Umsetzung soll spätestens mit der Agrarpolitik 2030 erfolgen.
+      - Laut Begründung würde die Änderung einen jährlichen Mittelbedarf von 5,3 Millionen Franken verursachen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion fordert eine Änderung beim Steillagebeitrag.
+      - Dieser Beitrag soll nur gezahlt werden, wenn die Steillagen mindestens 30 Prozent der Mähwiesen ausmachen.
+      - Die Änderung soll spätestens mit der Agrarpolitik 2030 kommen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7886
+        outputTokens: 888
+        seconds: 10.4
+        calls: 3
+        chf: 0.001932
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5054
+        outputTokens: 961
+        seconds: 7.1
+        calls: 3
+        chf: 0.005915
+        structuredOutput: json_schema

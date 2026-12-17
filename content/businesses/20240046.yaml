@@ -1,0 +1,415 @@
+# KI-Texte zu Geschäft 24.046, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240046
+number: '24.046'
+title:
+  de: Bundesgesetz über die Transparenz juristischer Personen und die Identifikation der wirtschaftlich berechtigten Personen
+  fr: Loi fédérale sur la transparence des personnes morales et l’identification des ayants droit économiques
+  it: Legge sulla trasparenza delle persone giuridiche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Geldwäscherei-Bekämpfung durch ein Transparenzregister und neue Sorgfaltspflichten stärken.
+      facts: [f1, f2]
+    summary:
+    - text: Der Bundesrat schlägt ein nicht öffentlich zugängliches eidgenössisches Transparenzregister vor, in dem juristische Personen ihre wirtschaftlich Berechtigten eintragen müssen.
+      facts: [f2]
+    - text: Das Register wird vom Eidgenössischen Justiz- und Polizeidepartement (EJPD) geführt.
+      facts: [f3]
+    - text: Zudem sollen Sorgfaltspflichten für bestimmte Beratungstätigkeiten sowie für Barzahlungen im Immobilienhandel und ab 15'000 Franken im Edelmetallhandel gelten.
+      facts: [f4, f6]
+    - text: Ein Inkrafttreten wird frühestens für das Jahr 2026 erwartet.
+      facts: [f7]
+    summaryEasy:
+    - text: Der Bundesrat will die Bekämpfung von Geldwäscherei verbessern.
+      facts: [f1]
+    - text: Es soll ein eidgenössisches Transparenzregister geben.
+      facts: [f2]
+    - text: Firmen müssen dort ihre wirtschaftlich Berechtigten eintragen.
+      facts: [f2]
+    - text: Das Register ist nicht öffentlich.
+      facts: [f2, f3]
+    - text: Bestimmte Berater und Anwälte sollen neue Sorgfaltspflichten haben.
+      facts: [f4]
+    - text: Barzahlungen im Immobilienhandel sollen an Sorgfaltspflichten gebunden werden.
+      facts: [f6]
+    - text: Das gilt auch für Barzahlungen ab 15'000 Franken im Edelmetallhandel.
+      facts: [f6]
+    - text: Die Regeln gelten frühestens im Jahr 2026.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut renforcer la lutte contre le blanchiment d’argent via un registre de transparence et de nouvelles obligations de diligence.
+      facts: [f1, f2]
+    summary:
+    - text: Le Conseil fédéral propose un registre fédéral de transparence non public dans lequel les personnes morales doivent inscrire leurs ayants droit économiques.
+      facts: [f2]
+    - text: Le registre est tenu par le Département fédéral de justice et police (DFJP).
+      facts: [f3]
+    - text: En outre, des obligations de diligence doivent s’appliquer à certaines activités de conseil ainsi qu’aux paiements en espèces dans le commerce immobilier et dès 15 000 francs dans le négoce des métaux précieux.
+      facts: [f4, f6]
+    - text: L’entrée en vigueur est prévue au plus tôt pour l’année 2026.
+      facts: [f7]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer la lutte contre le blanchiment d’argent.
+      facts: [f1]
+    - text: Il doit y avoir un registre fédéral de transparence.
+      facts: [f2]
+    - text: Les entreprises doivent y inscrire leurs ayants droit économiques.
+      facts: [f2]
+    - text: Le registre n’est pas public.
+      facts: [f2, f3]
+    - text: Certains conseillers et avocats doivent avoir de nouvelles obligations de diligence.
+      facts: [f4]
+    - text: Les paiements en espèces dans l’immobilier doivent être soumis à des obligations de diligence.
+      facts: [f6]
+    - text: Cela vaut aussi pour les paiements en espèces dès 15 000 francs dans les métaux précieux.
+      facts: [f6]
+    - text: Les règles s’appliquent au plus tôt en 2026.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole rafforzare la lotta al riciclaggio di denaro con un registro per la trasparenza e nuovi obblighi di diligenza.
+      facts: [f1, f2]
+    summary:
+    - text: Il Consiglio federale propone un registro federale per la trasparenza non accessibile al pubblico, nel quale le persone giuridiche devono iscrivere i loro aventi economicamente diritto.
+      facts: [f2]
+    - text: Il registro sarà tenuto dal Dipartimento federale di giustizia e polizia (DFGP).
+      facts: [f3]
+    - text: Inoltre, dovrebbero valere obblighi di diligenza per determinate attività di consulenza, nonché per i pagamenti in contanti nel commercio di beni immobili e a partire da 15000 franchi nel commercio di metalli preziosi.
+      facts: [f4, f6]
+    - text: L'entrata in vigore è prevista al più presto per l'anno 2026.
+      facts: [f7]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare la lotta al riciclaggio di denaro.
+      facts: [f1]
+    - text: Deve essere creato un registro federale per la trasparenza.
+      facts: [f2]
+    - text: Le società devono iscrivervi i loro aventi economicamente diritto.
+      facts: [f2]
+    - text: Il registro non è pubblico.
+      facts: [f2, f3]
+    - text: Certi consulenti e avvocati devono avere nuovi obblighi di diligenza.
+      facts: [f4]
+    - text: I pagamenti in contanti negli immobili devono seguire obblighi di diligenza.
+      facts: [f6]
+    - text: Questo vale anche per i contanti da 15000 franchi nei metalli preziosi.
+      facts: [f6]
+    - text: Le regole valgono al più presto nel 2026.
+      facts: [f7]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt eine Verstärkung der Geldwäscherei-Bekämpfung vor, um die Integrität und Wettbewerbsfähigkeit des Finanz- und Wirtschaftsstandortes Schweiz zu stärken.
+  quote: Mit einem eidgenössischen Register der wirtschaftlich berechtigten Personen und Sorgfaltspflichten für besonders risikobehaftete Tätigkeiten in Rechtsberufen sowie weiteren Bestimmungen sollen die Integrität und die Wettbewerbsfähigkeit des Finanz- und Wirtschaftsstandortes Schweiz gestärkt werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Es soll ein nicht öffentlich zugängliches eidgenössisches Transparenzregister eingeführt werden, in dem juristische Personen ihre wirtschaftlich Berechtigten eintragen müssen.
+  quote: Es wird ein eidgenössisches Register (Transparenzregister) eingeführt, in welchem Gesellschaften und andere juristische Personen ihre wirtschaftlich Berechtigten eintragen müssen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Register wird vom Eidgenössischen Justiz- und Polizeidepartement geführt.
+  quote: Das Register wird nicht öffentlich zugänglich sein. Es wird vom Eidgenössischen Justiz- und Polizeidepartement (EJPD) geführt, um die bestehende Infrastruktur und das Know-how der Handelsregisterbehörden zu nutzen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Für bestimmte Beratungstätigkeiten, insbesondere im Bereich der Rechtsberatung, sollen künftig geldwäschereirechtliche Sorgfaltspflichten gelten.
+  quote: Bei der Ausübung von bestimmten Beratungstätigkeiten (insbesondere Rechtsberatung), die ein erhöhtes Risiko von Geldwäscherei bergen, sollen künftig geldwäschereirechtliche Sorgfaltspflichten gelten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Aufsicht über die Sorgfaltspflichten der betroffenen Anwälte soll durch Selbstregulierungsorganisationen der Geldwäscherei-Gesetzgebung erfolgen.
+  quote: Aufgrund von Rückmeldungen aus der Vernehmlassung soll die Aufsicht über die Ausübung der Sorgfaltspflichten durch die davon betroffenen Anwältinnen und Anwälte nicht den regionalen Anwaltskammern obliegen, sondern den Selbstregulierungsorganisationen (SRO) der Geldwäscherei-Gesetzgebung.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Barzahlungen im Immobilienhandel sowie ab 15'000 Franken im Edelmetallhandel sollen an Sorgfaltspflichten gebunden werden.
+  quote: Neu sind zudem Barzahlungen ab 15’000 Franken im Edelmetallhandel und unabhängig von der Höhe im Immobilienhandel zwar weiterhin möglich, werden aber an Sorgfaltspflichten gebunden.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Ein Inkrafttreten der Massnahmen wird frühestens für das Jahr 2026 erwartet.
+  quote: Mit dem Inkrafttreten ist frühestens 2026 zu rechnen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 147 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 7
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 33478cfdcbb7
+    kindHashes:
+      teaser: 9380847cc247
+      summary: 7bf65fc2a0ac
+      summaryEasy: 58b84de3638e
+    sentences: 39
+    findings: []
+    usage:
+      inputTokens: 13047
+      outputTokens: 3766
+      seconds: 19.1
+      calls: 6
+      chf: 0.019126
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«avocats»: Der deutsche Satz nennt nur ''Berater'', nicht auch ''Anwälte'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Dipartimento federale di giustizia e polizia (DFGP)»: Der deutsche Satz sagt EJPD, aber die amtlichen Angaben nennen als zuständige Behörde das EFD/DFF. Das EJPD/DFGP ist ein anderer Akteur als im deutschen Satz genannt.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«avvocati»: Der deutsche Satz nennt nur ''Berater'', nicht spezifisch ''Anwälte''. Die Übersetzung fügt eine konkrete Berufsgruppe hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 8
+      detail: '«valgono»: Der deutsche Satz sagt ''gelten frühestens'', die Übersetzung sagt ''valgono al più presto'' (gelten spätestens/frühestens). ''Al più presto'' bedeutet ''so bald wie möglich'', was im Kontext aber ''frühestens'' entspricht – jedoch ist ''valgono'' (gelten) gegenüber ''gelten frühestens'' ohne die Einschränkung irreführend. Korrektur: ''al più presto'' = ''frühestens'', also keine sachliche Änderung. Doch ''valgono'' ohne ''frühestens'' wäre falsch. Prüfung: ''al più presto per l''anno 2026'' = ''frühestens für das Jahr 2026''. Das ist korrekt.'
+      kind: direction
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:31+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:98c14722c904d241
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240046
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21507
+    outputTokens: 2460
+    seconds: 29.9
+    calls: 8
+    chf: 0.005285
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Eidgenössischen Justiz- und Polizeidepartement»: Das Zitat sagt EJPD, aber die amtlichen Angaben nennen das Eidgenössische Finanzdepartement (EFD) als zuständige Behörde.'
+    previous:
+      de.summary.2: Das Register wird vom Eidgenössischen Justiz- und Polizeidepartement geführt.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

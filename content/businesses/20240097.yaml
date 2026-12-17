@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 24.097, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240097
+number: '24.097'
+title:
+  de: Bundesgesetz über die Allgemeinverbindlicherklärung von Gesamtarbeitsverträgen. Änderung (Einsicht in die Jahresrechnung der für die gemeinsame Durchführung verantwortlichen Organe)
+  fr: Loi fédérale permettant d’étendre le champ d’application de la convention collective de travail. Modification (Consultation des comptes annuels des organes chargés de l’exécution commune)
+  it: Legge federale concernente il conferimento del carattere obbligatorio generale al contratto collettivo di lavoro. Modifica  (Consultazione dei conti annuali degli organi responsabili dell’esecuzione in comune)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Transparenz bei den finanziellen Mitteln der paritätischen Kommissionen erhöhen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, dass Arbeitgeber und Arbeitnehmer, die einem allgemeinverbindlich erklärten GAV unterstellt sind und Beiträge bezahlen, auf Verlangen ein kostenloses Einsichtsrecht in die Jahresrechnung der paritätischen Kommission erhalten.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will mehr Transparenz bei den Geldern der paritätischen Kommissionen.
+      facts: [f1]
+    - text: Arbeitgeber und Arbeitnehmer bezahlen Beiträge.
+      facts: [f3]
+    - text: Diese Personen sollen die Jahresrechnung kostenlos einsehen dürfen.
+      facts: [f3]
+    - text: Das geschieht auf Verlangen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut accroître la transparence sur les moyens financiers des commissions paritaires.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose que les employeurs et les travailleurs soumis à une convention collective de travail étendue et qui paient des contributions bénéficient, sur demande, d'un droit de consultation gratuit des comptes annuels de la commission paritaire.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut plus de transparence sur l'argent des commissions paritaires.
+      facts: [f1]
+    - text: Les employeurs et les travailleurs paient des contributions.
+      facts: [f3]
+    - text: Ces personnes doivent pouvoir consulter les comptes annuels gratuitement.
+      facts: [f3]
+    - text: Cela se fait sur demande.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole aumentare la trasparenza sui mezzi finanziari delle commissioni paritetiche.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone che i datori di lavoro e i lavoratori sottoposti a un contratto collettivo di lavoro di obbligatorietà generale e che pagano i contributi ricevano, su richiesta, il diritto di consultazione gratuita del conto annuale della commissione paritetica.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole più trasparenza sui soldi delle commissioni paritetiche.
+      facts: [f1]
+    - text: Datori di lavoro e lavoratori pagano dei contributi.
+      facts: [f3]
+    - text: Queste persone devono poter consultare gratuitamente il conto annuale.
+      facts: [f3]
+    - text: Ciò avviene su richiesta.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat fordert eine grössere Transparenz bezüglich der finanziellen Mittel der paritätischen Kommissionen.
+  quote: Darin wird eine grössere Transparenz hinsichtlich der finanziellen Mittel der paritätischen Kommissionen verlangt.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage ist die Umsetzung einer Motion, welche die Veröffentlichung der Jahresrechnungen über die Beiträge an die Vollzugskosten der GAV verlangt.
+  quote: Diese beauftragt den Bundesrat, die notwendigen Massnahmen vorzukehren, damit die paritätischen Kommissionen der für allgemeinverbindlich erklärten Gesamtarbeitsverträge (GAV) verpflichtet werden, ihre Jahresrechnungen über die Beiträge an die Vollzugskosten des GAV zu veröffentlichen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, dass unterstellte Arbeitgeber und Arbeitnehmer, die Beiträge bezahlen, auf Verlangen ein kostenloses Einsichtsrecht in die Jahresrechnung erhalten.
+  quote: Gemäss dem Antrag des Bundesrates soll Arbeitgebern und Arbeitnehmenden, die einem allgemeinverbindlich erklärten GAV unterstellt sind und Beiträge bezahlen, auf Verlangen das kostenlose Recht auf Einsicht in die Jahresrechnung der paritätischen Kommission erteilt werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat widerspricht die in der Motion geforderte Veröffentlichungspflicht mehreren Grundsätzen der Schweizer Rechtsordnung.
+  quote: Die Pflicht zur Veröffentlichung der Jahresrechnungen, wie sie die Motion verlangt, verstösst gegen mehrere Grundsätze der Schweizer Rechtsordnung.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b3443f5f296a
+    kindHashes:
+      teaser: 4d9b864a0ae5
+      summary: 46c4601ad5dd
+      summaryEasy: 5d27187cded0
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 9597
+      outputTokens: 1327
+      seconds: 7.4
+      calls: 6
+      chf: 0.009739
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«soumis à une convention collective de travail étendue»: Der deutsche Satz sagt ''allgemeinverbindlich erklärten GAV'', was zusätzlich die Allgemeinverbindlichkeitserklärung erfordert, nicht nur die Ausdehnung'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:36+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:dd8b917d06e5c584
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240097
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13044
+    outputTokens: 1316
+    seconds: 15.3
+    calls: 7
+    chf: 0.003135
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«unterstellte Arbeitgeber und Arbeitnehmer»: Die Zitate sprechen von Arbeitgebern und Arbeitnehmenden, die einem allgemeinverbindlich erklärten GAV unterstellt sind – nicht von ''unterstellten'' Arbeitgebern und Arbeitnehmern im Sinne einer Hierarchie.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«oft»: Die Zitate und amtlichen Angaben sagen nicht, dass Beiträge oft gezahlt werden, sondern nur, dass bestimmte Arbeitgeber und Arbeitnehmer Beiträge zahlen.'
+    previous:
+      de.summary.1: Der Bundesrat beantragt, dass unterstellte Arbeitgeber und Arbeitnehmer, die Beiträge bezahlen, auf Verlangen ein kostenloses Einsichtsrecht in die Jahresrechnung der paritätischen Kommission erhalten.
+      de.summaryEasy.2: Arbeitgeber und Arbeitnehmer bezahlen oft Beiträge.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]

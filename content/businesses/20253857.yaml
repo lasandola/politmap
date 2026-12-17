@@ -1,0 +1,242 @@
+# KI-Texte zu Geschäft 25.3857, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253857
+number: '25.3857'
+title:
+  de: Sicherheiten von Mieterinnen und Mietern. Klare Bedingungen für die Verzinsung durch Banken und andere Unternehmen
+  fr: Sûretés des locataires. Clarifier les conditions de rémunération par les banques et autres sociétés
+  it: Garanzie degli inquilini. Chiarire le condizioni di remunerazione da parte delle banche e di altre società
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über die Verzinsung von Mietkautionen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht zur Verzinsung von Sicherheiten, die Mieterinnen und Mieter leisten, sowie Massnahmen für eine faire Behandlung.
+      facts: [f1, f2]
+    - text: Laut Begründung werden die Mietzinsdepots bei Banken in Höhe von rund 8 Milliarden Franken schlecht oder gar nicht verzinst.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates, da er keine zusätzlichen Vorschriften für diesen privaten Markt für angezeigt hält.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über die Zinsen für Mietkautionen.
+      facts: [f1]
+    - text: Der Bericht soll Massnahmen für eine faire Behandlung von Mietern aufzeigen.
+      facts: [f2]
+    - text: Laut Begründung gibt es bei Banken Depots von rund 8 Milliarden Franken.
+      facts: [f3]
+    - text: Diese werden laut Begründung schlecht oder gar nicht verzinst.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur la rémunération des garanties de loyer.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la rémunération des sûretés fournies par les locataires, ainsi que des mesures pour garantir un traitement juste.
+      facts: [f1, f2]
+    - text: Selon le développement, les dépôts de garantie de loyer auprès des banques, d'un montant d'environ 8 milliards de francs, sont mal rémunérés ou ne le sont pas du tout.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet du postulat, car il n'est pas indiqué d'édicter des prescriptions supplémentaires pour ce marché privé.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les intérêts des garanties de loyer.
+      facts: [f1]
+    - text: Le rapport doit proposer des mesures pour un traitement juste des locataires.
+      facts: [f2]
+    - text: Selon le développement, il y a des dépôts d'environ 8 milliards de francs dans les banques.
+      facts: [f3]
+    - text: Ceux-ci sont selon le développement mal rémunérés ou pas rémunérés du tout.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sulla remunerazione delle garanzie fornite dagli inquilini.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla remunerazione delle garanzie fornite dagli inquilini e misure per un trattamento equo.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, i depositi cauzionali presso le banche, per un importo di circa 8 miliardi di franchi, sono remunerati scarsamente o per nulla.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere il postulato, poiché non ritiene opportuno emanare ulteriori prescrizioni per questo mercato privato.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sugli interessi per le garanzie affitti.
+      facts: [f1]
+    - text: Il rapporto deve indicare misure per un trattamento equo degli inquilini.
+      facts: [f2]
+    - text: Secondo la motivazione, presso le banche ci sono depositi per circa 8 miliardi di franchi.
+      facts: [f3]
+    - text: Questi sono remunerati scarsamente o per nulla, secondo la motivazione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht zur Verzinsung von Mietkautionen vorlegen, insbesondere bei gesperrten Bankkonten.
+  quote: Der Bundesrat wird beauftragt, einen Bericht vorzulegen zur Problematik der Verzinsung von Sicherheiten, die Mieterinnen und Mieter bei Abschluss von Mietverträgen leisten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll Massnahmen zur fairen Behandlung von Mieterinnen und Mietern bei der Hinterlegung von Kautionen aufzeigen.
+  quote: Er soll Massnahmen aufzeigen, die sicherstellen, dass Mieterinnen und Mieter bei der Hinterlegung von Mietkautionen bei Banken oder anderen Unternehmen fair behandelt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung belaufen sich die Sicherheiten in Form von Mietzinsdepots bei Banken auf rund 8 Milliarden Franken.
+  quote: beläuft sich die Summe der Sicherheiten in Form von Mietzinsdepots bei Banken immer noch auf rund 8 Milliarden Franken.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Sicherheiten durch Banken schlecht oder gar nicht verzinst werden.
+  quote: Die Sicherheiten werden durch die Banken jedoch schlecht oder aber gar nicht verzinst.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat können die Konditionen für die Hinterlegung der Mietzinssicherheit grundsätzlich frei vereinbart werden.
+  quote: Die für die Hinterlegung der Mietzinssicherheit geltenden Konditionen können grundsätzlich frei vereinbart werden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Notwendigkeit für zusätzliche Vorschriften in diesem privaten Markt.
+  quote: Der Bundesrat erachtet jedoch entsprechende Dienstleistungen nicht als öffentliche Aufgabe, zusätzliche Vorschriften für diesen privaten Markt nicht als angezeigt
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ed4227619ac7
+    kindHashes:
+      teaser: ee4651e447c1
+      summary: 77b41947e726
+      summaryEasy: 563cd31ba9d2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5058
+      outputTokens: 816
+      seconds: 3.2
+      calls: 3
+      chf: 0.005483
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:23:00+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e060bdc4d0253bc5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253857
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10164
+    outputTokens: 1480
+    seconds: 16.2
+    calls: 4
+    chf: 0.002625
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

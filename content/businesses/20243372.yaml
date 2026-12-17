@@ -1,0 +1,347 @@
+# KI-Texte zu Geschäft 24.3372, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243372
+number: '24.3372'
+title:
+  de: Öffentlich-rechtliche Pensionskassen dürfen nicht benachteiligt werden
+  fr: Les institutions de prévoyance de droit public ne doivent pas être désavantagées
+  it: Le casse pensioni di diritto pubblico non vanno penalizzate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Ergänzung der Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Ergänzung von Artikel 46 Absatz 3 der Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge.
+      facts: [f1]
+    - text: Laut Begründung bestehe eine Ungleichbehandlung, da Betriebseigene, Verbandseinrichtungen und Konzernpensionskassen bereits von einer Beschränkung ausgenommen seien.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will eine Änderung an einer Verordnung für die berufliche Vorsorge.
+      facts: [f1]
+    - text: Laut Begründung gibt es eine Ungleichbehandlung bei einer Beschränkung.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande un complément à l'ordonnance sur la prévoyance professionnelle vieillesse, survivants et invalidité.
+      facts: [f1]
+    summary:
+    - text: La motion demande un complément à l'art. 46, al. 3, de l'ordonnance sur la prévoyance professionnelle vieillesse, survivants et invalidité.
+      facts: [f1]
+    - text: Selon le développement, il existerait une inégalité de traitement, car les institutions de prévoyance propres à une entreprise, les institutions d’associations professionnelles et les institutions de prévoyance de groupe sont déjà exclues d'une restriction.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion veut modifier une ordonnance sur la prévoyance professionnelle.
+      facts: [f1]
+    - text: Selon le développement, il y a une inégalité de traitement pour une restriction.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede un'integrazione dell'ordinanza sulla previdenza professionale per la vecchiaia, i superstiti e l'invalidità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un'integrazione dell'articolo 46 capoverso 3 dell'ordinanza sulla previdenza professionale per la vecchiaia, i superstiti e l'invalidità.
+      facts: [f1]
+    - text: Secondo la motivazione esisterebbe una disparità di trattamento, poiché le casse pensioni aziendali, quelle di associazioni e quelle di gruppi aziendali sono già escluse da una limitazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole cambiare un'ordinanza sulla previdenza professionale.
+      facts: [f1]
+    - text: Secondo la motivazione c'è una disparità di trattamento per una limitazione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Ergänzung von Artikel 46 Absatz 3 der Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVV 2).
+  quote: Der Bundesrat wird beauftragt, Artikel 46 Absatz 3 der Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVV 2) (SR 831.441.1) zu ergänzen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Ungleichbehandlung bestehe, da Betriebseigene, Verbandseinrichtungen und Konzernpensionskassen bereits von der Beschränkung bei Leistungsverbesserungen ausgenommen sind.
+  quote: Betriebseigene Vorsorgeeinrichtungen, Verbandseinrichtungen und Vorsorgeeinrichtungen mit mehreren wirtschaftlich oder finanziell eng miteinander verbundenen Arbeitgebenden (Konzernpensionskassen) sind von dieser Beschränkung ausgenommen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat dürfen Sammel- und Gemeinschaftseinrichtungen Leistungsverbesserungen nur unter eingeschränkten Voraussetzungen gewähren, sofern Wertschwankungsreserven nicht vollständig geäufnet sind.
+  quote: Sammel- und Gemeinschaftseinrichtungen dürfen bei nicht vollständig geäufneten Wertschwankungsreserven nur unter eingeschränkten Voraussetzungen Leistungsverbesserungen gewähren
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6b2b884a1585
+    kindHashes:
+      teaser: ca042ac744f0
+      summary: 020fc066e062
+      summaryEasy: 8cc4f11ab590
+    sentences: 21
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Ungleichbehandlung»: Das Zitat nennt nur die Ausnahmen, nicht dass eine Ungleichbehandlung bestehe.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Ungleichbehandlung»: Das Zitat nennt nur die Ausnahmen, nicht dass eine Ungleichbehandlung bestehe.'
+    usage:
+      inputTokens: 13970
+      outputTokens: 2736
+      seconds: 15.4
+      calls: 9
+      chf: 0.01659
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«propres à une entreprise»: Der deutsche Satz sagt ''Betriebseigene'', nicht ''Betriebseigene einer Unternehmung'' – die Wendung ''propres à une entreprise'' fügt eine Spezifizierung hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Vorsorgeeinrichtungen öffentlich-rechtlicher Körperschaften sollen ausgenommen sein, wenn die Mehrheit der Versicherten gesetzlich oder per Dekret versichert ist, die Arbeitgebervertretenden im obersten Organ von der Körperschaft bestimmt werden oder die Arbeitgeber öffentliche Aufgaben wahrnehmen.
+  quote: |-
+    Es sollen auch Vorsorgeeinrichtungen öffentlich-rechtlicher Körperschaften ausgenommen sein,
+    a) bei der die Mehrheit der aktiv Versicherten per Gesetz oder Dekret bei ihr versichert sind, oder
+    b) bei der alle Arbeitgebervertretenden im obersten Organ von der öffentlich-rechtlichen Körperschaft bestimmt werden, oder
+    c) bei der alle angeschlossenen Arbeitgeber öffentliche Aufgaben der Körperschaft wahrnehmen.
+  reason: Zitat hat 410 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a4df820e2457f24e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243372
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25462
+    outputTokens: 2567
+    seconds: 36.1
+    calls: 11
+    chf: 0.006119
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Leistungsverbesserungen»: Das Zitat spricht von ''dieser Beschränkung'', nicht explizit von ''Beschränkungen bei Leistungsverbesserungen''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Leistungsverbesserungen»: Das Zitat spricht von ''dieser Beschränkung'', nicht explizit von ''Ungleichbehandlung bei Leistungsverbesserungen''.'
+    previous:
+      de.summary.2: Laut Begründung bestehe eine Ungleichbehandlung, da Betriebseigene, Verbandseinrichtungen und Konzernpensionskassen bereits von Beschränkungen bei Leistungsverbesserungen ausgenommen seien.
+      de.summaryEasy.2: Laut Begründung gibt es eine Ungleichbehandlung bei Leistungsverbesserungen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert eine Ergänzung von Artikel 46 Absatz 3 der Verordnung über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge.
+      - Laut Begründung bestehe eine Ungleichbehandlung, da Betriebseigene, Verbandseinrichtungen und Konzernpensionskassen bereits von einer Beschränkung ausgenommen seien.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Die Motion will eine Änderung an einer Verordnung für die berufliche Vorsorge.
+      - Laut Begründung gibt es eine Ungleichbehandlung bei einer Beschränkung.
+      - Der Bundesrat will die Motion ablehnen.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''2'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3]
+      changedSentences: 0
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 9792
+        outputTokens: 898
+        seconds: 12.0
+        calls: 4
+        chf: 0.002318
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4648
+        outputTokens: 980
+        seconds: 7.1
+        calls: 3
+        chf: 0.005729
+        structuredOutput: json_schema

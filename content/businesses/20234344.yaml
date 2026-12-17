@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 23.4344, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234344
+number: '23.4344'
+title:
+  de: Personen in Alters- und Pflegeheimen sollen ihren Wohnsitz behalten dürfen
+  fr: Les personnes admises dans un établissement médicosocial doivent pouvoir conserver leur domicile
+  it: Le persone ammesse in case per anziani o case di cura devono poter mantenere il loro domicilio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Personen beim Eintritt in ein Alters- oder Pflegeheim ihren Wohnsitz behalten dürfen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die gesetzlichen Grundlagen anpasst, damit Personen beim Eintritt in ein Alters- oder Pflegeheim ihren Wohnsitz behalten dürfen.
+      facts: [f1]
+    - text: Laut Begründung führt die aktuelle Rechtsprechung dazu, dass Personen bei einem freiwilligen Eintritt in ein Alters- oder Pflegeheim ihren zivilrechtlichen Wohnsitz verlegen und am neuen Ort steuerpflichtig werden.
+      facts: [f2, f3]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung der Gesetze.
+      facts: [f1]
+    - text: Menschen sollen ihren Wohnsitz behalten dürfen.
+      facts: [f1]
+    - text: Dies gilt beim Eintritt in ein Alters- oder Pflegeheim.
+      facts: [f1]
+    - text: Laut Begründung verlegen Personen bei einem freiwilligen Eintritt ihren Wohnsitz.
+      facts: [f2]
+    - text: Laut Begründung zahlen sie dann am neuen Ort Steuern.
+      facts: [f3]
+    - text: Die Motion soll abgelehnt werden.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les personnes admises dans un EMS puissent conserver leur domicile.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral adapte les bases légales de sorte que les personnes admises dans un établissement médico-social puissent conserver leur domicile.
+      facts: [f1]
+    - text: Selon le développement, la jurisprudence actuelle conduit les personnes qui intègrent volontairement un établissement médico-social à transférer leur domicile civil et à devenir imposables au nouveau lieu.
+      facts: [f2, f3]
+    - text: Le rejet de la motion est demandé.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut un changement des lois.
+      facts: [f1]
+    - text: Les personnes doivent pouvoir garder leur domicile.
+      facts: [f1]
+    - text: Cela concerne l'entrée dans un établissement médico-social.
+      facts: [f1]
+    - text: Selon le développement, les personnes transfèrent leur domicile en cas d'entrée volontaire.
+      facts: [f2]
+    - text: Selon le développement, elles paient alors des impôts au nouveau lieu.
+      facts: [f3]
+    - text: La motion doit être rejetée.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che le persone ammesse in case per anziani o case di cura possano mantenere il domicilio.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adegui le basi legali affinché le persone ammesse in case per anziani o case di cura possano mantenere il loro domicilio.
+      facts: [f1]
+    - text: Secondo la motivazione, l'attuale giurisprudenza comporta che le persone, in caso di ingresso volontario in una casa per anziani o di cura, trasferiscano il proprio domicilio civile e diventino assoggettate alle imposte nel nuovo luogo.
+      facts: [f2, f3]
+    - text: Viene chiesto di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole un cambiamento delle leggi.
+      facts: [f1]
+    - text: Le persone dovrebbero poter mantenere il proprio domicilio.
+      facts: [f1]
+    - text: Questo vale per l'ammissione in case per anziani o case di cura.
+      facts: [f1]
+    - text: Secondo la motivazione, le persone trasferiscono il domicilio in caso di ingresso volontario.
+      facts: [f2]
+    - text: Secondo la motivazione, pagano poi le tasse nel nuovo luogo.
+      facts: [f3]
+    - text: La mozione deve essere respinta.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die gesetzlichen Grundlagen anpassen, damit Personen beim Eintritt in ein Alters- oder Pflegeheim ihren Wohnsitz behalten dürfen.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen so anzupassen, dass Personen, die in ein Alters- oder Pflegeheim eintreten, ihren Wohnsitz behalten dürfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen, die freiwillig in ein Alters- oder Pflegeheim ziehen, laut Rechtsprechung ihren zivilrechtlichen Wohnsitz verlegen.
+  quote: Soll heissen, wer „freiwillig“ ins Alters- und Pflegeheim geht, verlegt seinen zivilrechtlichen Wohnsitz.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führt die Änderung des zivilrechtlichen Wohnsitzes dazu, dass die betroffene Person am neuen Ort steuerpflichtig wird.
+  quote: Ein weiterer Nachteil ist, dass wenn der zivilrechtliche Wohnsitz ändert, die Person am neuen Wohnsitz steuerpflichtig wird.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Einführung eines Wahlrechts für Personen, die in ein Alters- oder Pflegeheim eintreten, auf einem rein subjektiven Kriterium basieren.
+  quote: Bei Einführung eines Wahlrechtes von Personen, die in ein Alters- oder Pflegeheim eintreten, würde neu auf ein rein subjektives Kriterium abgestellt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 50243ed0fe19
+    kindHashes:
+      teaser: 175e9aad55eb
+      summary: 6467431dd70f
+      summaryEasy: 6c3126417f6a
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10492
+      outputTokens: 2056
+      seconds: 12.2
+      calls: 6
+      chf: 0.012463
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:22:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c628e5d7f26b6186
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234344
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20457
+    outputTokens: 1921
+    seconds: 21.5
+    calls: 8
+    chf: 0.00486
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«freiwilligen Umzug»: Die Zitate sprechen vom Eintritt ins Alters- und Pflegeheim, nicht allgemein von einem freiwilligen Umzug.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Die Zitate zeigen nur «Ablehnung», aber nicht wer dies beantragt; die amtlichen Angaben nennen nur die zuständige Behörde EJPD, nicht den Bundesrat als Antragsteller.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«oft»: Die Zitate sagen nicht, dass Personen oft ihren Wohnsitz verlegen müssen, sondern erklären die rechtliche Konsequenz des freiwilligen Eintritts.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Der Bundesrat will»: Die Zitate zeigen nur «Ablehnung», aber nicht wer die Ablehnung will; die amtlichen Angaben nennen nur die zuständige Behörde EJPD, nicht den Bundesrat als Antragsteller.'
+    previous:
+      de.summary.2: Laut Begründung führt die aktuelle Rechtsprechung dazu, dass Personen bei einem freiwilligen Umzug ihren zivilrechtlichen Wohnsitz verlegen und am neuen Ort steuerpflichtig werden.
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.4: Laut Begründung müssen Personen oft ihren Wohnsitz verlegen.
+      de.summaryEasy.6: Der Bundesrat will die Motion ablehnen.
+    changedSentences: 4
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.4, fr.summaryEasy.6, it.summary.2, it.summary.3, it.summaryEasy.4, it.summaryEasy.6]

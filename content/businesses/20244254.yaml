@@ -1,0 +1,359 @@
+# KI-Texte zu Geschäft 24.4254, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244254
+number: '24.4254'
+title:
+  de: Mit den Kantonen die aktuellen Mittel zur Bekämpfung des Hooliganismus evaluieren
+  fr: Evaluer avec les cantons les moyens de lutte actuels contre le hooliganisme
+  it: Valutare con i Cantoni i mezzi per lottare contro la tifoseria violenta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Prüfung, ob Gesetzesänderungen die Bekämpfung von Gewalt bei Sportveranstaltungen verbessern.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, gemeinsam mit den Kantonen zu prüfen, ob Gesetzesänderungen auf Bundesebene die Bekämpfung von Gewalt bei Sportveranstaltungen verbessern könnten.
+      facts: [f1]
+    - text: Laut Begründung könne der Föderalismus hinderlich sein, da gewalttätige Gruppierungen regelmässig landesweit reisen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert eine Prüfung von Gesetzesänderungen des Bundes.
+      facts: [f1]
+    - text: Damit soll Gewalt bei Sportveranstaltungen besser bekämpft werden.
+      facts: [f1]
+    - text: Laut Begründung reisen gewalttätige Gruppen oft durch das ganze Land.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande d'examiner si des modifications législatives pourraient améliorer la lutte contre la violence lors de manifestations sportives.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'évaluer, conjointement avec les cantons, si des modifications législatives au niveau fédéral pourraient renforcer la lutte contre la violence lors de manifestations sportives.
+      facts: [f1]
+    - text: Selon le développement, le fédéralisme pourrait être un obstacle, car des groupuscules violents se déplacent régulièrement à travers le pays.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande d'examiner des changements de lois fédérales.
+      facts: [f1]
+    - text: Le but est de mieux lutter contre la violence lors de manifestations sportives.
+      facts: [f1]
+    - text: Selon le développement, des groupes violents voyagent souvent dans tout le pays.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di valutare se modifiche legislative possano migliorare la lotta alla violenza negli sport.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di valutare, insieme ai Cantoni, se modifiche legislative a livello federale possano migliorare la lotta alla violenza durante le manifestazioni sportive.
+      facts: [f1]
+    - text: Secondo la motivazione, il federalismo potrebbe essere un ostacolo, poiché gruppi violenti viaggiano regolarmente in tutto il Paese.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede di valutare modifiche alle leggi della Confederazione.
+      facts: [f1]
+    - text: L'obiettivo è combattere meglio la violenza agli eventi sportivi.
+      facts: [f1]
+    - text: Secondo la motivazione, gruppi violenti viaggiano spesso in tutto il Paese.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gemeinsam mit den Kantonen zu prüfen, ob Gesetzesänderungen auf Bundesebene die Bekämpfung von Gewalt bei Sportveranstaltungen verbessern könnten.
+  quote: Der Bundesrat wird beauftragt, mittels gemeinsamer Arbeitsgruppe mit den Kantonen zu evaluieren, ob Gesetzesänderungen auf Bundesebene die Bekämpfung von Gewalt bei Sportveranstaltungen verstärken könnten
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Föderalismus hinderlich sein kann, da gewalttätige Gruppierungen regelmässig landesweit reisen.
+  quote: Angesichts der Art dieser Sportveranstaltungen, bei denen gewalttätige Gruppierungen regelmässig durch das ganze Land reisen, kann der Föderalismus der Schweiz allerdings hinderlich sein.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Hauptzuständigkeit für die öffentliche Sicherheit gemäss der verfassungsmässigen Ordnung bei den Kantonen.
+  quote: Die Hauptzuständigkeit liegt gemäss der verfassungsmässigen Ordnung bei den Kantonen, welche für die öffentliche Sicherheit in ihrem Gebiet zuständig sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht für den Bund eine Funktion in der Koordination und dem Betrieb der HOOGAN-Datenbank.
+  quote: Dem Bund kommt eine Dienstleistungs- und Koordinationsfunktion zu, indem er die HOOGAN-Datenbank betreibt und bei internationalen Sportveranstaltungen für den polizeilichen internationalen Informationsaustausch sorgt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 145 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 8a9f613757d7
+    kindHashes:
+      teaser: 02406cc1b807
+      summary: 38e8af1bd927
+      summaryEasy: 2c790723d877
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 14878
+      outputTokens: 2599
+      seconds: 11.8
+      calls: 9
+      chf: 0.016724
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Le but est»: Der deutsche Satz sagt ''Damit soll'', nicht dass dies der Zweck/Ziel der Motion ist; ''Le but est'' behauptet eine explizite Zwecksetzung, die im Deutschen nicht steht'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2be36f0777a1e680
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244254
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23171
+    outputTokens: 2152
+    seconds: 26.8
+    calls: 11
+    chf: 0.005495
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«über neue Gesetze»: Die Motion verlangt eine Evaluierung, ob Gesetzesänderungen die Bekämpfung von Gewalt verstärken könnten, nicht eine Prüfung ''über neue Gesetze'' im Sinne einer Gesetzgebung.'
+    previous:
+      de.summaryEasy.2: Der Bundesrat soll mit den Kantonen über neue Gesetze prüfen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion fordert den Bundesrat auf, gemeinsam mit den Kantonen zu prüfen, ob Gesetzesänderungen auf Bundesebene die Bekämpfung von Gewalt bei Sportveranstaltungen verbessern könnten.
+      - Laut Begründung könne der Föderalismus hinderlich sein, da gewalttätige Gruppierungen regelmässig landesweit reisen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Die Motion will Gewalt bei Sportveranstaltungen bekämpfen.
+      - Der Bundesrat soll Gesetzesänderungen mit den Kantonen prüfen.
+      - Laut Begründung reisen gewalttätige Gruppen oft durch das Land.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6844
+        outputTokens: 756
+        seconds: 8.5
+        calls: 3
+        chf: 0.001671
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4976
+        outputTokens: 782
+        seconds: 3.5
+        calls: 3
+        chf: 0.005332
+        structuredOutput: json_schema

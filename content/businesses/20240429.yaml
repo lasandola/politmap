@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 24.429, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240429
+number: '24.429'
+title:
+  de: Keine automatische Umsetzung von Urteilen des Europäischen Gerichtshofs für Menschenrechte (EGMR)
+  fr: Pas de mise en œuvre automatique des arrêts de la Cour européenne des droits de l’homme
+  it: No all’attuazione automatica delle sentenze della Corte europea dei diritti dell’uomo (Corte EDU)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die automatische Umsetzung von Urteilen des EGMR verhindern.
+      facts: [f1, f2]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass die gerichtliche Revision eines letztinstanzlichen schweizerischen Urteils aufgrund eines EGMR-Urteils die Zulassung durch die Bundesversammlung benötigt.
+      facts: [f1]
+    - text: Die Bundesversammlung soll zudem prüfen, ob Gesetzesänderungen angestrebt werden müssen; bleiben die Zulassung der Revision und eine Gesetzesänderung aus, gelten die bestehenden Gesetze weiter.
+      facts: [f2, f3]
+    - text: Laut Begründung nehme der EGMR eine Rolle als Gesetzgeber ein und die Umsetzung der Urteile handle von politischen Fragen.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative betrifft Urteile des EGMR.
+      facts: [f1]
+    - text: Die Bundesversammlung soll entscheiden, ob ein Urteil zu einer Revision führt.
+      facts: [f1]
+    - text: Sie soll prüfen, ob Gesetze geändert werden müssen.
+      facts: [f2]
+    - text: Passiert dies nicht, gelten die alten Gesetze weiter.
+      facts: [f3]
+    - text: Laut Begründung sind die Urteile politische Fragen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut empêcher la mise en œuvre automatique des arrêts de la Cour EDH.
+      facts: [f1, f2]
+    summary:
+    - text: L'initiative parlementaire demande que la révision judiciaire d'un jugement suisse de dernière instance sur la base d'un arrêt de la Cour EDH soit soumise à l'approbation de l'Assemblée fédérale.
+      facts: [f1]
+    - text: L'Assemblée fédérale doit en outre examiner s'il y a lieu de modifier la loi; si l'autorisation de la révision et une modification de la loi font défaut, le droit en vigueur continue de s'appliquer.
+      facts: [f2, f3]
+    - text: Selon le développement, la Cour EDH occupe un rôle de législateur et la mise en œuvre des arrêts concerne des questions politiques.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire concerne les arrêts de la Cour EDH.
+      facts: [f1]
+    - text: L'Assemblée fédérale doit décider si un arrêt mène à une révision.
+      facts: [f1]
+    - text: Elle doit examiner si des lois doivent être modifiées.
+      facts: [f2]
+    - text: Si ce n'est pas le cas, les anciennes lois continuent de s'appliquer.
+      facts: [f3]
+    - text: Selon le développement, les arrêts sont des questions politiques.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole impedire l'attuazione automatica delle sentenze della Corte EDU.
+      facts: [f1, f2]
+    summary:
+    - text: L'iniziativa parlamentare chiede che la revisione giudiziaria di una sentenza svizzera di ultima istanza sulla base di una sentenza della Corte EDU richieda l'approvazione dell'Assemblea federale.
+      facts: [f1]
+    - text: L'Assemblea federale dovrebbe inoltre valutare se sia necessario intraprendere modifiche legislative; se l'autorizzazione alla revisione e una modifica legislativa non intervengono, restano determinanti le leggi in vigore.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, la Corte EDU assume un ruolo di legislatore e l'attuazione delle sentenze riguarda questioni politiche.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare riguarda le sentenze della Corte EDU.
+      facts: [f1]
+    - text: L'Assemblea federale deve decidere se una sentenza porti a una revisione.
+      facts: [f1]
+    - text: Deve valutare se sia necessario cambiare le leggi.
+      facts: [f2]
+    - text: Se non succede, valgono le leggi attuali.
+      facts: [f3]
+    - text: Secondo la motivazione, le sentenze sono questioni politiche.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert, dass die gerichtliche Revision eines letztinstanzlichen schweizerischen Urteils aufgrund eines EGMR-Urteils die Zulassung durch die Bundesversammlung benötigt.
+  quote: Die gerichtliche Revision eines letztinstanzlichen schweizerischen Urteils aufgrund eines Urteils des Europäischen Gerichtshofs für Menschenrechte (EGMR) bedarf der Zulassung durch die Bundesversammlung.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Bundesversammlung soll prüfen, ob aufgrund eines Urteils des EGMR Gesetzesänderungen angestrebt werden müssen.
+  quote: Sie prüft, ob aufgrund des Urteils des EGMR Gesetzesänderungen anzustreben sind.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Bleiben die Zulassung der Revision und eine Gesetzesänderung aus, gelten weiterhin die bestehenden Gesetze.
+  quote: Falls sie die Revision nicht zulässt und auf eine Gesetzesänderung verzichtet, bleiben die geltenden Gesetze massgebend.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der EGMR durch eine aktivistische Rechtsprechung die Rolle eines Gesetzgebers einnehme.
+  quote: Mit dieser aktivistischen Rechtsprechung schwingt sich der EGMR zum Gesetzgeber auf – über die Bundesversammlung und das Volk.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Umsetzung von Urteilen des EGMR in der Legislative entschieden werden, da es sich um politische Fragen handle.
+  quote: 'Angesichts der hochpolitischen Aussagen des EGMR ist die Umsetzung seiner Urteile dort anzusiedeln, wo politische Fragen nach schweizerischem Verständnis zu entscheiden sind: in der Legislative.'
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 85d00d9167fc
+    kindHashes:
+      teaser: ad2a61718cbd
+      summary: 3be3cd25b51b
+      summaryEasy: e86bb31bde2c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10515
+      outputTokens: 3609
+      seconds: 20.6
+      calls: 6
+      chf: 0.017136
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«révision judiciaire»: Der deutsche Satz spricht von gerichtlicher Revision, die französische Übersetzung sagt ''révision judiciaire'' (richterliche/gerichtliche Überprüfung), aber ''judiciaire'' ist hier irreführend – es geht um die Revision als Rechtsbehelf, nicht um eine richterliche Überprüfung im Allgemeinen. Korrekt wäre ''révision'' allein.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«si l''autorisation de la révision et une modification de la loi font défaut»: Der deutsche Satz sagt ''bleiben die Zulassung der Revision und eine Gesetzesänderung aus'', die Übersetzung macht daraus ''si... font défaut'' (wenn die Erlaubnis der Revision und eine Gesetzesänderung fehlen). ''Autorisation'' ist falsch – es geht um ''Zulassung'' (admission), nicht um Erlaubnis. Zudem ist die Konstruktion unklar.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«les arrêts sont des questions politiques»: Der deutsche Satz sagt ''die Urteile handle von politischen Fragen'' bzw. ''sind politische Fragen'' im Sinne von ''die Umsetzung der Urteile betrifft politische Fragen''. Die Übersetzung sagt ''les arrêts sont des questions politiques'' (die Urteile sind politische Fragen), was eine falsche Aussage über die Natur der Urteile selbst trifft, statt über deren Umsetzung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Assemblea federale»: Der deutsche Satz sagt ''Bundesversammlung'', aber die Übersetzung sagt ''Assemblea federale'' – das ist korrekt. Warte, das ist die amtliche Übersetzung. Prüfung: ''Assemblea federale'' ist die korrekte amtliche Bezeichnung für Bundesversammlung. Aber der Befund: Der deutsche Satz sagt ''Zulassung'', die Übersetzung sagt ''approvazione'' (Genehmigung/Zustimmung). ''Zulassung'' = ''ammissione'', nicht ''approvazione''. Das ist ein Bedeutungsunterschied: Zulassung (Erlaubnis, dass das Verfahren stattfinden darf) vs. Genehmigung/Zustimmung (aktive Billigung).'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«autorizzazione alla revisione»: Der deutsche Satz sagt ''die Zulassung der Revision'', die Übersetzung sagt ''l''autorizzazione alla revisione''. ''Zulassung'' bedeutet, dass die Revision zugelassen wird (Admissibilität), ''autorizzazione'' bedeutet Genehmigung/Erlaubnis. Zudem: ''modifica legislativa'' im Singular, aber ''Gesetzesänderungen'' im Plural. Aber das ist geringfügig. Hauptpunkt: ''autorizzazione'' statt ''ammissione'' für ''Zulassung''.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la Corte EDU assume un ruolo di legislatore»: Der deutsche Satz sagt ''nehme der EGMR eine Rolle als Gesetzgeber ein'' (Konjunktiv/nehme an), die Übersetzung sagt ''assume'' (Indikativ/nimmt an). Das ist ein Modusunterschied, aber der deutsche Satz ist im Konjunktiv (indirekte Rede: ''Laut Begründung nehme...''), während die Übersetzung als Tatsachenbehauptung formuliert. Zudem: ''le sentenze'' (die Urteile) statt ''die Umsetzung der Urteile'' – die Übersetzung sagt, die Urteile selbst seien politische Fragen, nicht deren Umsetzung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«revisione»: Der deutsche Satz sagt ''zu einer Revision führt'', die Übersetzung sagt ''porti a una revisione''. Das scheint gleich. Warte: Der deutsche Satz sagt ''Die Bundesversammlung soll entscheiden, ob ein Urteil zu einer Revision führt'' – die Übersetzung sagt ''deve decidere se una sentenza porti a una revisione''. ''Deve'' ist Indikativ/Präsens, ''soll'' ist Konjunktiv/Futur. Aber das ist Modus/Zeitform, kein Befund. Prüfung: Kein Befund.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«le sentenze sono questioni politiche»: Der deutsche Satz sagt ''die Urteile sind politische Fragen'', die Übersetzung sagt ''le sentenze sono questioni politiche''. Das scheint gleich. Warte: Der deutsche Satz ist ''Laut Begründung sind die Urteile politische Fragen'' – aber im Original [it.summary.3] steht ''la Corte EDU assume un ruolo di legislatore e l''attuazione delle sentenze riguarda questioni politiche''. Hier in summaryEasy.5 fehlt ''l''attuazione'' (die Umsetzung)! Die Übersetzung sagt ''le sentenze sono questioni politiche'' (die Urteile sind politische Fragen), aber der deutsche Satz sagt ''die Urteile sind politische Fragen''. Hmm, das ist identisch. Aber: Im Kontext des Geschäfts geht es um die ''Umsetzung der Urteile'' als politische Fragen. Die summaryEasy.5 verkürzt korrekt. Kein Befund? Nein, warte: Der deutsche Satz in summaryEasy.5 ist ''Laut Begründung sind die Urteile politische Fragen'' – das ist eine Vereinfachung des Originals. Die Übersetzung ist korrekt. Aber: Vergleich mit summary.3 – dort wurde ''l''attuazione delle sentenze'' (Umsetzung der Urteile) zu ''le sentenze'' (die Urteile). Hier in summaryEasy.5 ist der deutsche Satz bereits verkürzt, also kein Befund.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:38+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:cee943f4539d336c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240429
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 13995
+    outputTokens: 1596
+    seconds: 17.4
+    calls: 7
+    chf: 0.003437
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«ansonsten gelten die bestehenden Gesetze weiter»: Die Zitate sagen, dass die geltenden Gesetze massgebend bleiben, wenn die Bundesversammlung DIE REVISION NICHT ZULÄSST und auf eine Gesetzesänderung verzichtet – nicht einfach, wenn sie nur prüft, ob Gesetzesänderungen angestrebt werden müssen.'
+    previous:
+      de.summary.2: Die Bundesversammlung soll zudem prüfen, ob Gesetzesänderungen angestrebt werden müssen, ansonsten gelten die bestehenden Gesetze weiter.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

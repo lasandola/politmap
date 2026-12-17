@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 25.3311, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253311
+number: '25.3311'
+title:
+  de: Unsere Demokratien sind in Gefahr. Die Schweiz soll sich am Europäischen Demokratiefonds beteiligen
+  fr: Nos démocraties sont en danger. La Suisse doit participer au Fonds européen pour la démocratie
+  it: Le nostre democrazie sono in pericolo. La Svizzera deve partecipare al Fondo europeo per la democrazia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass sich die Schweiz wieder am Europäischen Demokratiefonds beteiligen soll.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Bundesrat die Schweiz finanziell und durch eine Vertretung in den Organen wieder am Europäischen Demokratiefonds beteilige.
+      facts: [f1]
+    - text: Laut Begründung stärkt dieser Fonds demokratische Bewegungen und offene Gesellschaften in Osteuropa sowie im Nahen Osten und in Nordafrika.
+      facts: [f2]
+    - text: Der Bundesrat sieht keine Notwendigkeit für Mittel, da bereits andere Organisationen mit vergleichbaren Zielen unterstützt werden.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Beteiligung am Europäischen Demokratiefonds.
+      facts: [f1]
+    - text: Die Schweiz soll Geld zahlen und Personen in die Organe schicken.
+      facts: [f1]
+    - text: Laut Begründung stärkt der Fonds demokratische Bewegungen in Osteuropa, im Nahen Osten und in Nordafrika.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+    - text: Er unterstützt bereits andere Organisationen mit ähnlichen Zielen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que la Suisse participe à nouveau au Fonds européen pour la démocratie.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral fasse participer à nouveau la Suisse au Fonds européen pour la démocratie par un apport financier et une représentation dans ses organes.
+      facts: [f1]
+    - text: Selon le développement, ce fonds renforce les mouvements démocratiques et les sociétés ouvertes en Europe de l'Est ainsi qu'au Moyen-Orient et en Afrique du Nord.
+      facts: [f2]
+    - text: Le Conseil fédéral ne voit pas de nécessité d'allouer des fonds, car d'autres organisations ayant des objectifs comparables sont déjà soutenues.
+      facts: [f5]
+    - text: Il propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de participer au Fonds européen pour la démocratie.
+      facts: [f1]
+    - text: La Suisse doit verser de l'argent et envoyer des représentants.
+      facts: [f1]
+    - text: Selon le développement, le fonds aide les mouvements démocratiques en Europe de l'Est, au Moyen-Orient et en Afrique du Nord.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+    - text: Il soutient déjà d'autres organisations avec des buts similaires.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Svizzera partecipi nuovamente al Fondo europeo per la democrazia.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale faccia partecipare nuovamente la Svizzera al Fondo europeo per la democrazia tramite un contributo finanziario e una rappresentanza negli organi.
+      facts: [f1]
+    - text: Secondo la motivazione, questo fondo rafforza i movimenti democratici e le società aperte in Europa orientale, nonché in Medio Oriente e Nord Africa.
+      facts: [f2]
+    - text: Il Consiglio federale non vede la necessità di destinare fondi, poiché vengono già sostenute altre organizzazioni con obiettivi comparabili.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede la partecipazione al Fondo europeo per la democrazia.
+      facts: [f1]
+    - text: La Svizzera dovrebbe versare denaro e inviare persone negli organi.
+      facts: [f1]
+    - text: Secondo la motivazione, il fondo sostiene i movimenti democratici in Europa orientale, Medio Oriente e Nord Africa.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+    - text: Sostiene già altre organizzazioni con obiettivi simili.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Schweiz finanziell und durch eine Vertretung in den Organen wieder am Europäischen Demokratiefonds (EED) zu beteiligen.
+  quote: Der Bundesrat wird beauftragt, die notwendigen Massnahmen zu treffen, damit sich die Schweiz sowohl finanziell als auch mit einer Vertretung in den zuständigen Organen so rasch wie möglich wieder am Europäischen Demokratiefonds (EED) beteiligt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung stärkt der EED demokratische Bewegungen und offene Gesellschaften in Osteuropa sowie im Nahen Osten und in Nordafrika.
+  quote: Der EED leistet in Osteuropa und in der Nachbarschaft Europas ‒ im Nahen Osten und in Nordafrika ‒ wichtige Arbeit zur Stärkung demokratischer Bewegungen und zur Entwicklung offener, pluralistischer Gesellschaften.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Schweiz unterstützte den EED zwischen 2013 und 2015 mit einer Million Franken und war personell im Board of Governors vertreten.
+  quote: Bereits zwischen 2013 und 2015 unterstützte die Schweiz den EED mit einer Million Franken und brachte sich personell in seinem obersten Entscheidungsgremium (Board of Governors) ein.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass die Demokratieförderung eine Priorität der aussenpolitischen Strategie 2024-2027 ist und das EDA hierfür die Leitlinien Demokratie 2025-28 entwickelt hat.
+  quote: Diese ist eine thematische Priorität der aussenpolitischen Strategie 2024-2027. Um diese Priorität umzusetzen, entwickelte das EDA die «Leitlinien Demokratie 2025-28».
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat besteht keine Notwendigkeit, dem EED Mittel zur Verfügung zu stellen, da bereits andere Organisationen mit vergleichbaren Zielen unterstützt werden.
+  quote: Zudem unterstützt das EDA andere Organisationen mit vergleichbaren Zielen wie jenen des Europäischen Demokratiefonds. Der Bundesrat sieht daher keine Notwendigkeit, diesem Fonds Mittel zur Verfügung zu stellen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: stärkt
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: Notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stärkt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: '312920922370'
+    kindHashes:
+      teaser: 0c4f67232e17
+      summary: eaebcc449c6b
+      summaryEasy: ce838e2f9c97
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5055
+      outputTokens: 1016
+      seconds: 5.6
+      calls: 3
+      chf: 0.006081
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«la partecipazione»: Der deutsche Satz sagt ''eine Beteiligung'', die Übersetzung sagt ''die Beteiligung'' (bestimmter Artikel), was eine spezifischere, bereits bekannte Beteiligung impliziert. Allerdings: Nach genauer Prüfung ist dies nur Nuance.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:410a8dd0c4912f85
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253311
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10279
+    outputTokens: 1658
+    seconds: 17.2
+    calls: 5
+    chf: 0.002719
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

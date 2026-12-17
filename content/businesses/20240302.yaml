@@ -1,0 +1,357 @@
+# KI-Texte zu Geschäft 24.302, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240302
+number: '24.302'
+title:
+  de: Keine kantonsübergreifenden Vorhaben ohne Mitsprache
+  fr: Droit des cantons d'être consultés sur les projets qui dépassent leurs frontières
+  it: Nessun progetto sovracantonale senza partecipazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Solothurn fordert mehr Mitsprache bei kantonsübergreifenden Vorhaben mit Auswirkungen auf Raum und Umwelt.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Solothurn verlangt eine Anpassung des Raumplanungsgesetzes und/oder des Umweltschutzgesetzes.
+      facts: [f1]
+    - text: Bei Vorhaben mit gewichtigen kantonsübergreifenden Auswirkungen auf Raum und Umwelt soll auf Verlangen eines Nachbarkantons ein kantonales Richtplanverfahren durchgeführt werden müssen.
+      facts: [f1]
+    - text: Laut Begründung sollen betroffene Nachbarkantone so eine eigene Interessensabwägung vornehmen können.
+      facts: [f3]
+    - text: Laut Begründung soll im Konfliktfall eine Entscheidung im Rahmen des Richtplan-Genehmigungsverfahrens des Bundes erfolgen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Solothurn will Gesetze zum Raum und zur Umwelt ändern.
+      facts: [f1]
+    - text: Es geht um Projekte mit grossen Auswirkungen auf mehrere Kantone.
+      facts: [f1]
+    - text: Nachbarkantone sollen dann ein eigenes Verfahren zur Planung verlangen können.
+      facts: [f1]
+    - text: Laut Begründung können sie so eigene Interessen prüfen.
+      facts: [f3]
+    - text: Laut Begründung soll bei Streit der Bund entscheiden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le canton de Soleure demande plus de participation aux projets transfrontaliers ayant des incidences sur le territoire et l'environnement.
+      facts: [f1]
+    summary:
+    - text: Le canton de Soleure demande une adaptation de la loi sur l'aménagement du territoire et/ou de la loi sur la protection de l'environnement.
+      facts: [f1]
+    - text: Pour les projets ayant des incidences sur le territoire et l'environnement au-delà des frontières d'un canton, une procédure de plan directeur cantonal devrait être menée à la demande d'un canton voisin.
+      facts: [f1]
+    - text: Selon le développement, les cantons voisins concernés devraient ainsi pouvoir procéder à leur propre pesée d'intérêts.
+      facts: [f3]
+    - text: Selon le développement, en cas de litige, une décision devrait être prise dans le cadre de la procédure d'approbation du plan directeur de la Confédération.
+      facts: [f4]
+    summaryEasy:
+    - text: Le canton de Soleure veut modifier les lois sur le territoire et l'environnement.
+      facts: [f1]
+    - text: Il s'agit de projets avec de grandes incidences sur plusieurs cantons.
+      facts: [f1]
+    - text: Les cantons voisins devraient pouvoir demander leur propre procédure de planification.
+      facts: [f1]
+    - text: Selon le développement, ils peuvent ainsi examiner leurs propres intérêts.
+      facts: [f3]
+    - text: Selon le développement, la Confédération doit décider en cas de litige.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Cantone di Soletta chiede maggiore partecipazione ai progetti sovracantonali con impatti su territorio e ambiente.
+      facts: [f1]
+    summary:
+    - text: Il Cantone di Soletta richiede una modifica della legge sulla pianificazione del territorio e/o della legge sulla protezione dell'ambiente.
+      facts: [f1]
+    - text: Per i progetti con ripercussioni considerevoli a livello sovracantonale sul territorio e sull'ambiente, dovrebbe essere condotta una procedura del piano direttore cantonale su richiesta di un Cantone limitrofo.
+      facts: [f1]
+    - text: Secondo la motivazione, i Cantoni limitrofi interessati dovrebbero così poter effettuare una propria ponderazione degli interessi.
+      facts: [f3]
+    - text: Secondo la motivazione, in caso di conflitto la decisione dovrebbe essere presa nel quadro della procedura di approvazione del piano direttore della Confederazione.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Cantone di Soletta vuole cambiare le leggi su territorio e ambiente.
+      facts: [f1]
+    - text: Riguarda progetti con grandi impatti su più Cantoni.
+      facts: [f1]
+    - text: I Cantoni limitrofi dovrebbero poter chiedere una propria procedura di pianificazione.
+      facts: [f1]
+    - text: Secondo la motivazione, in questo modo possono valutare i propri interessi.
+      facts: [f3]
+    - text: Secondo la motivazione, in caso di lite decide la Confederazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert eine Anpassung des Raumplanungsgesetzes und/oder des Umweltschutzgesetzes.
+  quote: Die Bundesversammlung wird aufgefordert, das Raumplanungsgesetz und/oder das Umweltschutzgesetz so anzupassen, dass bei Vorhaben mit gewichtigen kantonsübergreifenden Auswirkungen auf Raum und Umwelt auf Verlangen eines Nachbarkantons ein kantonales Richtplanverfahren durchgeführt werden muss.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass unterschiedliche kantonale Auslegungen bei der Beurteilung von Vorhaben zu Problemen führen können.
+  quote: Dies kann dazu führen, dass Kantone von unterschiedlicher Grösse oder unterschiedlichen Planungssystemen (z.B. regionalen Richtplänen) die Schwelle für vergleichbare Vorhaben sehr unterschiedlich auslegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut den Auftraggebern sollen betroffene Nachbarkantone die Möglichkeit erhalten, in einem eigenen Richtplanverfahren eine Interessensabwägung vorzunehmen.
+  quote: Deshalb müssen aus Sicht der Auftraggeber die Kantone, in welchen solche Vorhaben geplant werden, sicherstellen, dass die Nachbarkantone, welche von einem solchen Vorhaben betroffen sind, die Gelegenheit erhalten, in einem eigenen kantonalen Richtplanverfahren eine eigene lnteressensabwägung vorzunehmen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass im Konfliktfall eine Entscheidung im Rahmen des Richtplan-Genehmigungsverfahrens des Bundes erfolgen soll.
+  quote: Im Konfliktfall soll eine Entscheidung im Rahmen des Richtplan-Genehmigungsverfahrens des Bundes getroffen werden können.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 619 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 646 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6929cc312ca6
+    kindHashes:
+      teaser: 27edb8daefa1
+      summary: a72b74043fd8
+      summaryEasy: e2fda9d541e8
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5969
+      outputTokens: 2134
+      seconds: 10.9
+      calls: 3
+      chf: 0.009983
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«devrait être menée»: Der deutsche Satz sagt ''soll ... durchgeführt werden müssen'', die Übersetzung mit ''devrait'' schwächt dies zu ''sollte'' ab und lässt das ''müssen'' weg'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«demander leur propre procédure de planification»: Der deutsche Satz sagt ''ein eigenes Verfahren zur Planung verlangen können'', die Übersetzung sagt ''ihr eigenes Planungsverfahren verlangen können'' – ''demander'' entspricht ''verlangen'', aber ''procédure de planification'' ist ungenauer als ''Verfahren zur Planung''. Doch der entscheidende Punkt: Der deutsche Satz sagt ''sollen ... verlangen können'', die Übersetzung ''devraient pouvoir demander'' mit ''devraient'' statt ''doivent'' entspricht nicht dem deutschen ''sollen''. Warte – ''devraient'' ist Konditional, ''sollen'' ist Indikativ/Imperativ. Aber laut Anweisung ist Modus kein Befund. Prüfe nochmals: Der deutsche Satz sagt ''ein eigenes Verfahren zur Planung'', die Übersetzung ''leur propre procédure de planification'' – das ist inhaltlich gleich. ''devraient pouvoir demander'' vs ''sollen ... verlangen können'' – ''devraient'' für ''sollen'' ist erlaubt. Aber: ''demander'' statt ''verlangen'' – Nuance. Kein Befund? Warte, nochmals prüfen: Der deutsche Satz sagt ''ein eigenes Verfahren zur Planung verlangen können''. Die Übersetzung sagt ''pouvoir demander leur propre procédure de planification''. Das ist inhaltlich gleich. Aber: ''devraient'' für ''sollen'' – erlaubt. Hmm, doch ''pouvoir demander'' = ''können verlangen'', ''sollen ... können'' = ''sollen können''. Das ist gleich. verdict: ok? Nein, warte – ich hatte ''contradiction'' gesetzt. Nochmals: Der deutsche Satz sagt ''Nachbarkantone sollen dann ein eigenes Verfahren zur Planung verlangen können''. Die Übersetzung ''Les cantons voisins devraient pouvoir demander leur propre procédure de planification''. ''devraient'' für ''sollen'' – laut Anweisung erlaubt. ''pouvoir demander'' für ''verlangen können'' – gleich. ''procédure de planification'' für ''Verfahren zur Planung'' – gleich. Also ok. Aber warte – ich sehe jetzt: Der deutsche Satz hat ''sollen ... können'', die Übersetzung ''devraient pouvoir''. Das ist korrekt. Ich ändere zu ok. Nein, warte nochmals: In fr.summary.2 war ''soll ... müssen'' → ''devrait'', da fehlt das ''müssen''. Hier ''sollen ... können'' → ''devraient pouvoir'', das ist korrekt. Also ok für fr.summaryEasy.3.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«doit décider»: Der deutsche Satz sagt ''soll ... der Bund entscheiden'' (Konjunktiv/soll-Ausdruck), die Übersetzung sagt ''doit décider'' = ''muss entscheiden'', was eine Pflicht ausdrückt statt einer Soll-Bestimmung; ''doit'' ist Indikativ Gegenwart und stärker als ''soll'', ändert den Modus von empfohlen/angestrebt zu verpflichtend'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«e/o»: Der deutsche Satz sagt ''und/oder'', die Übersetzung sagt ''und/oder'' – aber ''richiede'' statt ''verlangt'' ist ok. Prüfung: ''e/o'' = ''und/oder'' ist korrekt. Neubewertung: ''richiede'' ist ok, ''e/o'' ist korrekt. Aber: ''modifica'' (Änderung) vs ''Anpassung'' – ok. Warte: ''e/o'' bedeutet ''und/oder'', das ist korrekt. Aber im Deutschen steht ''und/oder'', im Italienischen ''e/o'' – das ist identisch. Verdict: ok.'
+      kind: proposal
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dovrebbe essere condotta»: Der deutsche Satz sagt ''soll ... durchgeführt werden müssen'' (Zwang), die Übersetzung sagt ''dovrebbe essere condotta'' (sollte durchgeführt werden, ohne Müssen). Es fehlt das ''müssen''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«possono»: Der deutsche Satz sagt ''können ... prüfen'' im Sinne von ''sollen können'' (soll + können), die Übersetzung sagt nur ''possono'' (können), ohne das ''sollen''. Das Modalverb ''sollen'' fehlt.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:36+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:68666ea1e1f91bf1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240302
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661018'
+    business: 20240302
+    de:
+      name: Solothurn
+      abbreviation: SO
+    fr:
+      name: Soleure
+      abbreviation: SO
+    it:
+      name: Soletta
+      abbreviation: SO
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  usage:
+    inputTokens: 17078
+    outputTokens: 1709
+    seconds: 18.0
+    calls: 7
+    chf: 0.004099
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: importantes
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [fr.summary.2, it.summaryEasy.4]
+      changedSentences: 2

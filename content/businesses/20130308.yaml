@@ -1,0 +1,360 @@
+# KI-Texte zu Geschäft 13.308, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20130308
+number: '13.308'
+title:
+  de: Freiwilliger Zivildienst für Frauen
+  fr: Ouvrir le service civil aux femmes sur une base volontaire
+  it: Aprire il servizio civile alle donne su base volontaria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Waadt verlangt, dass Frauen einen freiwilligen Zivildienst leisten können.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Waadt fordert Änderungen an der Bundesverfassung und am Bundesgesetz über den zivilen Ersatzdienst, damit Frauen einen freiwilligen Zivildienst leisten können.
+      facts: [f1]
+    - text: Laut Begründung kommt der fehlende direkte Zugang für Frauen einer Diskriminierung gleich.
+      facts: [f2]
+    - text: Laut Begründung soll der Zivildienst dadurch nicht mehr primär als Militärersatzdienst, sondern auch als Dienst zur Förderung der Bürgerverantwortung definiert werden.
+      facts: [f3]
+    - text: Die Initiative zielt darauf ab, Chancen für Frauen, die Wirtschaft, die Umwelt und den sozialen Zusammenhalt zu schaffen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Waadt verlangt eine Änderung der Gesetze.
+      facts: [f1]
+    - text: Frauen sollen einen freiwilligen Zivildienst leisten können.
+      facts: [f1]
+    - text: Laut Begründung ist das Fehlen dieses Zugangs eine Diskriminierung.
+      facts: [f2]
+    - text: Laut Begründung soll der Zivildienst auch die Bürgerverantwortung fördern.
+      facts: [f3]
+    - text: Laut Begründung schafft das Chancen für Frauen, Wirtschaft und Umwelt.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le canton de Vaud demande que les femmes puissent effectuer un service civil volontaire.
+      facts: [f1]
+    summary:
+    - text: Le canton de Vaud demande des modifications de la Constitution fédérale et de la loi fédérale sur le service civil afin que les femmes puissent effectuer un service civil volontaire.
+      facts: [f1]
+    - text: Selon le développement, l'absence d'accès direct pour les femmes équivaut à une discrimination.
+      facts: [f2]
+    - text: Selon le développement, le service civil ne devrait plus être défini principalement comme un service de remplacement à l'armée, mais aussi comme un service encourageant la responsabilité citoyenne.
+      facts: [f3]
+    - text: L'initiative vise à créer des opportunités pour les femmes, l'économie, l'environnement et la cohésion sociale.
+      facts: [f4]
+    summaryEasy:
+    - text: Le canton de Vaud demande un changement des lois.
+      facts: [f1]
+    - text: Les femmes devraient pouvoir faire un service civil volontaire.
+      facts: [f1]
+    - text: Selon le développement, l'absence de cet accès est une discrimination.
+      facts: [f2]
+    - text: Selon le développement, le service civil doit aussi promouvoir la responsabilité citoyenne.
+      facts: [f3]
+    - text: Selon le développement, cela crée des chances pour les femmes, l'économie et l'environnement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il cantone Vaud chiede che le donne possano prestare un servizio civile volontario.
+      facts: [f1]
+    summary:
+    - text: Il cantone Vaud chiede modifiche alla Costituzione federale e alla legge sul servizio civile affinché le donne possano prestare un servizio civile volontario.
+      facts: [f1]
+    - text: Secondo la motivazione, la mancanza di un accesso diretto per le donne equivale a una discriminazione.
+      facts: [f2]
+    - text: Secondo la motivazione, il servizio civile non dovrebbe più essere definito primariamente come servizio sostitutivo del servizio militare, bensì anche come servizio atto a promuovere la responsabilità civile.
+      facts: [f3]
+    - text: Secondo la motivazione, l'iniziativa mira a creare opportunità per le donne, l'economia, l'ambiente e la coesione sociale.
+      facts: [f4]
+    summaryEasy:
+    - text: Il cantone Vaud chiede una modifica delle leggi.
+      facts: [f1]
+    - text: Le donne dovrebbero poter prestare un servizio civile volontario.
+      facts: [f1]
+    - text: Secondo la motivazione, la mancanza di questo accesso è una discriminazione.
+      facts: [f2]
+    - text: Secondo la motivazione, il servizio civile dovrebbe promuovere anche la responsabilità civile.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò crea opportunità per le donne, l'economia e l'ambiente.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert Änderungen an der Bundesverfassung und am Bundesgesetz über den zivilen Ersatzdienst, damit Frauen einen freiwilligen Zivildienst leisten können.
+  quote: Die Bundesversammlung wird aufgefordert, Artikel 59 Absätze 1 und 2 der Bundesverfassung sowie mehrere Artikel des Bundesgesetzes vom 6. Oktober 1995 über den zivilen Ersatzdienst so zu ändern, dass Frauen einen freiwilligen Zivildienst absolvieren können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Frauen im Gegensatz zu Männern derzeit kein direkter Zugang zum Zivildienst möglich ist, was einer Diskriminierung gleichkomme.
+  quote: Während also Männer direkt in den Zivildienst eintreten können, ist den Frauen dieser direkte Zugang verwehrt, was gewissermaßen eine Diskriminierung gleichkommt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll der Zivildienst durch die Öffnung für Frauen nicht mehr primär als Militärersatzdienst, sondern als Dienst zur Förderung der Bürgerverantwortung definiert werden.
+  quote: Somit wäre der Zivildienst nicht mehr primär als Militärersatzdienst, sondern auch als Dienst zur Förderung der Bürgerverantwortung zu definieren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative zielt darauf ab, den Zivildienst für Frauen zugänglich zu machen, um Chancen für Frauen, die Wirtschaft, die Umwelt und den sozialen Zusammenhalt zu schaffen.
+  quote: Mit dieser Initiative soll der Zivildienst für Frauen zugänglich gemacht werden, was eine Chance für die Frauen, den sozialen Zusammenhalt, die Wirtschaft und die Umwelt darstellt.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 63d7cab38544
+    kindHashes:
+      teaser: 366aa4085df3
+      summary: 8cda469a227d
+      summaryEasy: f71265d4cdac
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«zielt darauf ab»: Das Zitat spricht von ''soll der Zivildienst für Frauen zugänglich gemacht werden'', nicht davon, dass die Initiative selbst darauf ''zielt'', Chancen zu schaffen. Der Zweck der Initiative ist der Zugang zum Zivildienst; die Chancen sind eine Folge, nicht das Ziel.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«das»: Das Zitat sagt, der Zivildienst für Frauen sei eine Chance; der Satz behauptet, ''das'' (die Initiative? die Änderung?) schaffe Chancen. Zudem lässt ''das'' den sozialen Zusammenhalt weg, der im Zitat explizit genannt ist.'
+    usage:
+      inputTokens: 10886
+      outputTokens: 2709
+      seconds: 13.6
+      calls: 6
+      chf: 0.014659
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«l''économie et l''environnement»: Der deutsche Satz nennt nur ''Frauen, Wirtschaft und Umwelt'', die Übersetzung fügt mit ''et'' eine Verknüpfung hinzu, die im Deutschen nicht steht; zudem fehlt ''sozialer Zusammenhalt'' aus fr.summary.4 vollständig, aber hier ist der Bezugssatz der deutsche mit nur drei Elementen'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keine Quellenangabe «laut Begründung».'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:26+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:d127c4afd9a7feee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20130308
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 18362
+    outputTokens: 2241
+    seconds: 26.1
+    calls: 9
+    chf: 0.004569
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«nicht mehr primär als Militärersatzdienst, sondern als Dienst zur Förderung der Bürgerverantwortung»: Das Zitat sagt ''nicht mehr primär als Militärersatzdienst, sondern auch als Dienst zur Förderung der Bürgerverantwortung'' – der Satz lässt ''auch'' weg und ersetzt es durch ''nicht mehr ..., sondern'', was ausschließt, dass der Militärersatzdienst weiter eine Funktion bleibt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«soll der Zivildienst die Bürgerverantwortung fördern»: Das Zitat sagt ''nicht mehr primär als Militärersatzdienst, sondern auch als Dienst zur Förderung der Bürgerverantwortung zu definieren'' – der Satz lässt den wesentlichen Zusatz ''auch'' und den Bezug ''nicht mehr primär als Militärersatzdienst'' weg, was den Sinn verändert.'
+    previous:
+      de.summary.3: Laut Begründung soll der Zivildienst dadurch nicht mehr primär als Militärersatzdienst, sondern als Dienst zur Förderung der Bürgerverantwortung definiert werden.
+      de.summaryEasy.4: Laut Begründung soll der Zivildienst die Bürgerverantwortung fördern.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Der Kanton Waadt fordert Änderungen an der Bundesverfassung und am Bundesgesetz über den zivilen Ersatzdienst, damit Frauen einen freiwilligen Zivildienst leisten können.
+      - Laut Begründung kommt der fehlende direkte Zugang für Frauen einer Diskriminierung gleich.
+      - Laut Begründung soll der Zivildienst dadurch nicht mehr primär als Militärersatzdienst, sondern auch als Dienst zur Förderung der Bürgerverantwortung definiert werden.
+      - Die Initiative zielt darauf ab, Chancen für Frauen, die Wirtschaft, die Umwelt und den sozialen Zusammenhalt zu schaffen.
+      summaryEasy:
+      - Der Kanton Waadt verlangt eine Änderung der Gesetze.
+      - Frauen sollen einen freiwilligen Zivildienst leisten können.
+      - Laut Begründung ist das Fehlen dieses Zugangs eine Diskriminierung.
+      - Laut Begründung soll der Zivildienst auch die Bürgerverantwortung fördern.
+      - Laut Begründung schafft das Chancen für Frauen, Wirtschaft und Umwelt.
+    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 1907
+        outputTokens: 352
+        seconds: 3.8
+        calls: 1
+        chf: 0.000522
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

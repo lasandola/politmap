@@ -1,0 +1,281 @@
+# KI-Texte zu Geschäft 25.3016, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253016
+number: '25.3016'
+title:
+  de: Verteidigungsfähigkeiten gegen Biowaffen stärken
+  fr: Renforcer les capacités de défense contre les armes biologiques
+  it: Rafforzare le capacità di difesa contro le armi biologiche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Prüfung der Ressourcen zur Früherkennung gegen biologische Kampfstoffe und Krankheitserreger.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung, ob die Ressourcen zur Früherkennung gegen biologische Kampfstoffe und gefährliche Krankheitserreger der Bedrohungslage entsprechen.
+      facts: [f1]
+    - text: Laut Begründung vereinfachen neue Biotechnologien die biologische Manipulation und sind zivile Einsatzkräfte oft mangelhaft ausgerüstet.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Das Postulat fordert eine Prüfung vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um die Früherkennung von biologischen Kampfstoffen.
+      facts: [f1]
+    - text: Es geht auch um gefährliche Krankheitserreger.
+      facts: [f1]
+    - text: Laut Begründung machen neue Techniken biologische Manipulation einfacher.
+      facts: [f2]
+    - text: Laut Begründung haben zivile Einsatzkräfte oft eine mangelhafte Ausrüstung.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande un examen des ressources de détection précoce contre les armes biologiques et les agents pathogènes.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner si les ressources de détection précoce contre les armes biologiques et les agents pathogènes dangereux sont adaptées à la situation en matière de menaces.
+      facts: [f1]
+    - text: Selon le développement, les nouvelles biotechnologies simplifient la manipulation biologique et les forces d'intervention civiles sont souvent mal équipées.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Le postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de la détection précoce d'armes biologiques.
+      facts: [f1]
+    - text: Il s'agit aussi d'agents pathogènes dangereux.
+      facts: [f1]
+    - text: Selon le développement, les nouvelles techniques simplifient la manipulation biologique.
+      facts: [f2]
+    - text: Selon le développement, les forces d'intervention civiles ont souvent un équipement insuffisant.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede un esame delle risorse per l'individuazione precoce di armi biologiche e agenti patogeni.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare se le risorse per l'individuazione precoce di armi biologiche e agenti patogeni pericolosi siano adeguate alla situazione di minaccia.
+      facts: [f1]
+    - text: Secondo la motivazione, le nuove biotecnologie semplificano la manipolazione biologica e le forze d'intervento civili sono spesso equipaggiate in modo insufficiente.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Il postulato chiede un esame al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda l'individuazione precoce di armi biologiche.
+      facts: [f1]
+    - text: Riguarda anche agenti patogeni pericolosi.
+      facts: [f1]
+    - text: Secondo la motivazione, nuove tecniche semplificano la manipolazione biologica.
+      facts: [f2]
+    - text: Secondo la motivazione, le forze d'intervento civili hanno spesso un'attrezzatura insufficiente.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob die Ressourcen zur Früherkennung gegen biologische Kampfstoffe und gefährliche Krankheitserreger der Bedrohungslage entsprechen.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit den Kantonen zu prüfen, ob die operativen Fähigkeiten und Ressourcen zur Antizipation aufkommender Risiken und zur Früherkennung gegen biologische Kampfstoffe und gefährliche Krankheitserreger der aktuellen Bedrohungslage angemessen sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass neue Biotechnologien wie KI und CRISPR die Möglichkeiten zur biologischen Manipulation vereinfachen.
+  quote: 'Die veränderte geopolitische Lage fällt in eine Zeit biotechnologischer Durchbrüche: KI, AlphaFold und CRISPR vereinfachen die Möglichkeiten zur biologischen Manipulation.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung hinkt der B-Schutz dem A- und C-Schutz hinterher und zivile Einsatzkräfte sind oft mangelhaft ausgerüstet.
+  quote: Der B-Schutz hinkt dem A- und C-Schutz jedoch hinterher. Zivile Einsatzkräfte sind oft mangelhaft für die Abwehr von Biowaffen ausgerüstet.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf die Teilnahme des Labors Spiez am BioHub-System der Weltgesundheitsorganisation seit 2021.
+  quote: Seit 2021 ist das Labor Spiez Teil des BioHub-Systems der Weltgesundheitsorganisation (WHO).
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde ein skalierbares Abwassermonitoring zur Stärkung der Früherkennung eingeführt.
+  quote: Aufgrund der Covid-Pandemie wurde ein auf die jeweilige Lage angepasstes, skalierbares Abwassermonitoring zur Überwachung der epidemiologischen Lage und damit einhergehend zur Stärkung der Früherkennung eingeführt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 41.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 97a6f7ff1f77
+    kindHashes:
+      teaser: 411a552b5f63
+      summary: 1e41a03031ec
+      summaryEasy: 7aa63991f76b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5420
+      outputTokens: 1333
+      seconds: 9.5
+      calls: 3
+      chf: 0.007251
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les forces d''intervention civiles sont souvent mal équipées»: Der deutsche Satz sagt, zivile Einsatzkräfte sind oft mangelhaft ausgerüstet (Zustand), die Übersetzung macht daraus einen Hauptsatz mit anderer Satzstruktur, aber ''sind'' statt ''sind...ausgerüstet'' ist inhaltlich gleich. Prüfung: Der deutsche Satz hat ''sind...mangelhaft ausgerüstet'', das Französische hat ''sont souvent mal équipées'' – inhaltlich identisch. Warte: Der deutsche Satz hat zwei Hauptsätze verbunden mit ''und'', wobei der zweite ''zivile Einsatzkräfte sind oft mangelhaft ausgerüstet'' ist. Das Französische hat ''les forces d''intervention civiles sont souvent mal équipées'' – das ist korrekt. Aber: Der deutsche Satz sagt ''Laut Begründung'' bezieht sich auf beide Teile, im Französischen steht ''Selon le développement'' nur am Anfang, was aber beide Teile abdeckt. Kein Befund. Warte nochmals: ''mal équipées'' vs ''mangelhaft ausgerüstet'' – synonym. Kein Befund.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«tecniche»: Der deutsche Satz sagt «neue Techniken» (Techniken/Verfahren), während «tecniche» im Italienischen eher «technische Fähigkeiten» oder «Techniken» bedeuten kann, aber «Biotechnologien» aus dem Original sind nicht mehr explizit genannt.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e8263b6ee7ffb928
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253016
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11993
+    outputTokens: 1608
+    seconds: 17.9
+    calls: 5
+    chf: 0.003042
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

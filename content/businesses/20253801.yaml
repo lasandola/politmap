@@ -1,0 +1,294 @@
+# KI-Texte zu Geschäft 25.3801, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253801
+number: '25.3801'
+title:
+  de: PFAS schrittweise reduzieren. Sektorielle Absenkpfade und Massnahmen definieren
+  fr: Réduire progressivement les PFAS. Définir des trajectoires de réduction et des mesures sectorielles
+  it: Ridurre gradualmente le PFAS. Definire percorsi e misure di riduzione settoriali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat PFAS schrittweise reduziert und Absenkpfade sowie Massnahmen definiert.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion verlangt die Definition von Absenkpfaden unter Berücksichtigung von Schweregrad, Persistenz, Nutzen und Ersetzbarkeit der Stoffe sowie sektorspezifische Massnahmen zur PFAS-Reduktion.
+      facts: [f2, f3]
+    - text: Laut Bundesrat ist die Definition solcher Absenkpfade für die tausenden PFAS-Varianten kaum praktikabel und ein Schweizer «Alleingang» nicht zielführend.
+      facts: [f5, f7]
+    - text: Der Bundesrat beabsichtigt, weiterhin mit dem EU-Recht abgestimmte Verbote zu übernehmen und beantragt die Ablehnung der Motion.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Eine Motion will die PFAS-Stoffe schrittweise reduzieren.
+      facts: [f2, f3]
+    - text: Der Bundesrat soll dafür Pläne und Massnahmen erstellen.
+      facts: [f2, f3]
+    - text: Laut Bundesrat ist das für die tausenden PFAS-Varianten kaum machbar.
+      facts: [f7]
+    - text: Er will weiterhin Verbote aus dem EU-Recht übernehmen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral réduise progressivement les PFAS et définisse des trajectoires de réduction.
+      facts: [f2, f3]
+    summary:
+    - text: La motion demande la définition de trajectoires de réduction tenant compte de la dangerosité, de la persistance, de l'utilité et de la possibilité de remplacement des substances, ainsi que des mesures sectorielles pour la réduction des PFAS.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, la définition de telles trajectoires de réduction pour les milliers de variantes de PFAS est hardly praticable et un « cavalier seul » de la Suisse ne serait pas pertinent.
+      facts: [f5, f7]
+    - text: Le Conseil fédéral a l'intention de continuer à reprendre des interdictions harmonisées avec le droit de l'UE et propose le rejet de la motion.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Une motion veut réduire progressivement les PFAS.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral doit créer des plans et des mesures.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, c'est peu réalisable pour les milliers de variantes de PFAS.
+      facts: [f7]
+    - text: Il veut continuer à reprendre des interdictions du droit de l'UE.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di ridurre gradualmente le PFAS e di definire percorsi e misure.
+      facts: [f2, f3]
+    summary:
+    - text: La mozione chiede la definizione di percorsi di riduzione tenendo conto della pericolosità, della persistenza, dell'utilità e della sostituibilità delle sostanze, nonché misure specifiche per settore per la riduzione delle PFAS.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, la definizione di tali percorsi di riduzione per le migliaia di varianti di PFAS è difficilmente praticabile e un «alleingang» svizzero non sarebbe efficace.
+      facts: [f5, f7]
+    - text: Il Consiglio federale intende continuare a recepire i divieti armonizzati con il diritto dell'UE e propone di respingere la mozione.
+      facts: [f6, f8]
+    summaryEasy:
+    - text: Una mozione vuole ridurre gradualmente le sostanze PFAS.
+      facts: [f2, f3]
+    - text: Il Consiglio federale dovrebbe creare piani e misure.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, questo è quasi impossibile per le migliaia di varianti di PFAS.
+      facts: [f7]
+    - text: Vuole continuare a recepire i divieti del diritto dell'UE.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f8]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Absenkpfade sollen Faktoren wie den Schweregrad, die Persistenz, den Nutzen und die Ersetzbarkeit der Stoffe berücksichtigen.
+  quote: Diese sollen den Schweregrad und Persistenz der eingesetzten Stoffe, ihren konkreten Nutzen und die Ersetzbarkeit (essential use) berücksichtigen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Zudem sollen sektorspezifische Massnahmen vorgeschlagen werden, um die PFAS-Reduktion verbindlich und wirkungsvoll voranzutreiben.
+  quote: Zusätzlich soll der Bundesrat sektorspezifische Massnahmen vorschlagen, um die Reduktion von PFAS gezielt, wirkungsvoll und verbindlich voranzutreiben.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein Schweizer Alleingang nicht zielführend, da PFAS-haltige Produkte oft importiert werden und Gehalte an der Grenze meist nicht erfasst werden können.
+  quote: Der Bundesrat erachtet einen Schweizer «Alleingang» als nicht zielführend, insbesondere da PFAS-haltige Gegenstände und Zubereitungen oft aus dem Ausland importiert werden und die PFAS-Gehalte beim Grenzübertritt meist nicht erfasst werden können.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat beabsichtigt, weiterhin chemikalienrechtliche Verbote zu übernehmen, die mit dem EU-Recht abgestimmt sind.
+  quote: Der Bundesrat will deshalb am eingeschlagenen Weg festhalten, mit dem EU-Recht abgestimmte chemikalienrechtliche Verbote für die Schweiz zu übernehmen.
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Definition differenzierter sektorspezifischer Absenkpfade für die tausenden PFAS-Varianten wissenschaftlich und administrativ kaum praktikabel.
+  quote: Weiter ist auch die Definition von differenzierten, untereinander kohärenten sektorspezifischen Absenkpfaden für die tausenden unterschiedlichen PFAS wissenschaftlich und administrativ äusserst aufwändig und kaum praktikabel.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e495e94a89b3
+    kindHashes:
+      teaser: 9c636bb02d2c
+      summary: 7f8ff240d33a
+      summaryEasy: 4c1c64e4b8c2
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Pläne und Massnahmen erstellen»: Die Zitate sprechen von ''sektorspezifische Massnahmen vorschlagen'' und Absenkpfaden definieren, nicht von ''Pläne und Massnahmen erstellen'''
+    usage:
+      inputTokens: 15667
+      outputTokens: 3509
+      seconds: 20.0
+      calls: 9
+      chf: 0.019927
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«définisse des trajectoires de réduction»: Der deutsche Satz sagt ''Absenkpfade sowie Massnahmen'', die Übersetzung lässt ''Massnahmen'' weg'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«hardly praticable»: Der deutsche Satz sagt ''kaum praktikabel'', die Übersetzung mischt Englisch und Französisch mit ''hardly praticable'' statt ''difficilement réalisable'' oder ähnlich'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«PFAS»: Der deutsche Satz sagt ''PFAS-Stoffe'', die Übersetzung lässt ''-Stoffe'' weg'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, für verschiedene Sektoren wie die Bauwirtschaft oder Landwirtschaft Absenkpfade für den Einsatz von PFAS zu definieren.
+  quote: Der Bundesrat wird beauftragt, für die verschiedenen Sektoren (z.… B. Bauwirtschaft, Landwirtschaft, Medizinaltechnik, Konsumgüterindustrie) Absenkpfade für den Einsatz von PFAS zu definieren.
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass PFAS aufgrund ihrer Stabilität kaum abgebaut werden und gesundheitliche Risiken wie krebserregende Wirkungen bergen können.
+  quote: PFAS gelten als „Ewigkeitschemikalien“, da sie extrem stabil sind, kaum abgebaut werden und sich weltweit in Umwelt, Tieren und Menschen anreichern. Viele dieser Substanzen sind toxisch und stehen in Verdacht, die Gesundheit zu gefährden (z.… B. krebserregend, hormonell wirksam).
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c54f2972f269421f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253801
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21663
+    outputTokens: 2594
+    seconds: 33.8
+    calls: 10
+    chf: 0.00537
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Bundesrat»: Die Zitate stammen aus der Antwort des Bundesrats, aber es ist kein explizites «Laut Bundesrat» als Zuschreibung in den Zitaten enthalten; der Satz macht jedoch eine korrekte Zuschreibung, die aus dem Kontext folgt. Allerdings behauptet der Satz «ein Schweizer Alleingang» als Position des Bundesrats, während das Zitat «einen Schweizer «Alleingang» als nicht zielführend» sagt – das ist korrekt übernommen. Die Formulierung «Laut Bundesrat» ist eine neue, nicht zitierte Zuschreibung.'
+    previous:
+      de.summary.2: Laut Bundesrat ist die Definition solcher Absenkpfade für die tausenden PFAS-Varianten kaum praktikabel und ein Schweizer Alleingang nicht zielführend.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summaryEasy:
+      - Eine Motion will die PFAS-Stoffe schrittweise reduzieren.
+      - Der Bundesrat soll dafür Pläne und Massnahmen erstellen.
+      - Laut Bundesrat ist das für die tausenden PFAS-Varianten kaum machbar.
+      - Er will weiterhin Verbote aus dem EU-Recht übernehmen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 6602
+        outputTokens: 562
+        seconds: 8.0
+        calls: 3
+        chf: 0.001545
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5134
+        outputTokens: 1220
+        seconds: 6.2
+        calls: 3
+        chf: 0.00674
+        structuredOutput: json_schema

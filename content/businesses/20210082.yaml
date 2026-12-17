@@ -1,0 +1,360 @@
+# KI-Texte zu Geschäft 21.082, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210082
+number: '21.082'
+title:
+  de: Zivilprozessordnung. Änderung
+  fr: Code de procédure civile. Modification
+  it: Codice di diritto processuale civile. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Verbandsklage in der Zivilprozessordnung anpassen und erweitern.
+      facts: [f1]
+    summary:
+    - text: Die Verbandsklage soll künftig alle Rechtsverletzungen abdecken und nicht mehr nur auf Persönlichkeitsverletzungen beschränkt sein.
+      facts: [f2]
+    - text: Verbände dürfen nicht gewinnorientiert sein, müssen seit mindestens 12 Monaten bestehen und von mindestens zehn betroffenen Personen ermächtigt werden.
+      facts: [f3, f4]
+    - text: Zudem sollen die Kantone ein öffentliches elektronisches Verzeichnis führen und kollektive Vergleiche möglich sein.
+      facts: [f5, f6]
+    - text: Auf eine Gruppenklage und ein separates Gruppenvergleichsverfahren sieht der Bundesrat verzichtet.
+      facts: [f7]
+    summaryEasy:
+    - text: Der Bundesrat will die Verbandsklage ändern.
+      facts: [f1]
+    - text: Bisher ging es nur um Persönlichkeitsverletzungen.
+      facts: [f2]
+    - text: Neu sollen alle Rechtsverletzungen eingeklagt werden können.
+      facts: [f2]
+    - text: Ein Verband darf keinen Gewinn machen.
+      facts: [f3]
+    - text: Er muss seit mindestens 12 Monaten bestehen.
+      facts: [f3]
+    - text: Mindestens zehn betroffene Personen müssen den Verband ermächtigen.
+      facts: [f4]
+    - text: Die Kantone sollen eine öffentliche Liste im Internet führen.
+      facts: [f5]
+    - text: Eine Gruppenklage will der Bundesrat nicht einführen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut adapter et étendre l'action des organisations dans le code de procédure civile.
+      facts: [f1]
+    summary:
+    - text: L'action des organisations devrait à l'avenir couvrir toutes les atteintes illicites et ne plus être limitée aux atteintes à la personnalité.
+      facts: [f2]
+    - text: Les organisations ne doivent pas avoir de but lucratif, doivent être constituées depuis douze mois au moins et être habilitées par dix personnes concernées au moins.
+      facts: [f3, f4]
+    - text: De plus, les cantons devraient tenir un registre électronique public et des transactions collectives devraient être possibles.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral renonce à une action de groupe et à une procédure distincte de transaction de groupe.
+      facts: [f7]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier l'action des organisations.
+      facts: [f1]
+    - text: Jusqu'ici, cela concernait seulement les atteintes à la personnalité.
+      facts: [f2]
+    - text: Désormais, toutes les atteintes illicites pourraient être attaquées en justice.
+      facts: [f2]
+    - text: Une organisation ne doit pas faire de profit.
+      facts: [f3]
+    - text: Elle doit exister depuis douze mois au moins.
+      facts: [f3]
+    - text: Dix personnes concernées au moins doivent habiliter l'organisation.
+      facts: [f4]
+    - text: Les cantons doivent tenir une liste publique sur internet.
+      facts: [f5]
+    - text: Le Conseil fédéral ne veut pas introduire d'action de groupe.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole adattare e ampliare l'azione collettiva nel Codice di procedura civile.
+      facts: [f1]
+    summary:
+    - text: L'azione collettiva dovrà in futuro coprire tutte le violazioni dei diritti e non essere più limitata alle lesioni della personalità.
+      facts: [f2]
+    - text: Le associazioni non potranno avere scopo di lucro, dovranno esistere da almeno 12 mesi ed essere autorizzate da almeno dieci persone interessate.
+      facts: [f3, f4]
+    - text: Inoltre, i Cantoni dovranno tenere un registro elettronico pubblico e dovranno essere possibili le transazioni giudiziarie collettive.
+      facts: [f5, f6]
+    - text: Il Consiglio federale rinuncia a introdurre un'azione di gruppo e una procedura separata per le transazioni di gruppo.
+      facts: [f7]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare l'azione collettiva.
+      facts: [f1]
+    - text: Finora riguardava solo le lesioni della personalità.
+      facts: [f2]
+    - text: In futuro si potranno fare azioni per tutte le violazioni dei diritti.
+      facts: [f2]
+    - text: Un'associazione non deve avere scopo di lucro.
+      facts: [f3]
+    - text: Deve esistere da almeno 12 mesi.
+      facts: [f3]
+    - text: Almeno dieci persone interessate devono autorizzare l'associazione.
+      facts: [f4]
+    - text: I Cantoni devono tenere un registro elettronico pubblico.
+      facts: [f5]
+    - text: Il Consiglio federale non vuole introdurre l'azione di gruppo.
+      facts: [f7]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt eine Anpassung und Erweiterung der bestehenden Verbandsklage in der Zivilprozessordnung vor.
+  quote: Konkret soll die bestehende Regelung der Verbandsklage in der Schweizerischen Zivilprozessordnung (ZPO) angepasst, respektive ausgeweitet werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Verbandsklage soll künftig nicht mehr nur auf Persönlichkeitsverletzungen beschränkt sein, sondern alle Rechtsverletzungen abdecken.
+  quote: Bisher ist die Verbandsklage in der ZPO auf Persönlichkeitsverletzungen beschränkt. Neu sollen alle Rechtsverletzungen so eingeklagt werden können.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat müssen Verbände künftig nicht gewinnorientiert sein und seit mindestens 12 Monaten bestehen, um klagen zu können.
+  quote: Namentlich darf der Verband nicht gewinnorientiert sein und er muss seit mindestens 12 Monaten bestehen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Verbände sollen Ersatzansprüche einklagen können, sofern mindestens zehn betroffene Personen sie vor Klageeinleitung ermächtigt haben.
+  quote: Voraussetzung für eine solche Verbandsklage ist, dass mindestens zehn betroffene Personen den Verband oder die Organisation vor Klageeinleitung zur Prozessführung ermächtigt haben.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen künftig ein öffentliches elektronisches Verzeichnis über rechtshängige oder entschiedene Verbandsklagen führen.
+  quote: Damit allgemein bekannt ist, welche Verbandsklagen rechtshängig oder entschieden sind, muss jeder Kanton künftig ein entsprechendes öffentliches elektronisches Verzeichnis führen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Im neuen Verfahren soll die Möglichkeit für einvernehmliche kollektive Vergleiche zwischen den Parteien geschaffen werden.
+  quote: Im neuen Verbandsklageverfahren soll auch die einvernehmliche kollektive Einigung zwischen den Parteien mit einem kollektiven Vergleich möglich sein.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat sieht von der Einführung einer Gruppenklage und eines separaten Gruppenvergleichsverfahrens ab.
+  quote: Auf die Schaffung eines separaten Gruppenvergleichsverfahrens und einer Gruppenklage will der Bundesrat verzichten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: becfd6f5d4b7
+    kindHashes:
+      teaser: 5b6d0462de8e
+      summary: 9cce455f82d6
+      summaryEasy: 786ee8f6014b
+    sentences: 39
+    findings: []
+    usage:
+      inputTokens: 5885
+      outputTokens: 1385
+      seconds: 5.7
+      calls: 3
+      chf: 0.007686
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Les organisations»: Der deutsche Satz sagt ''Verbände'', nicht ''Organisationen''. Die Übersetzung ändert den Gegenstand von spezifischen Verbänden auf Organisationen allgemein.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Une organisation»: Der deutsche Satz sagt ''Ein Verband'', nicht ''eine Organisation''. Die Übersetzung ändert den Gegenstand.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Elle»: Der deutsche Satz sagt ''Er'' (männlich, Verband), die Übersetzung verwendet ''Elle'' (sie, weiblich, Organisation). Der Bezug ist geändert.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«l''organisation»: Der deutsche Satz sagt ''den Verband'', nicht ''die Organisation''. Die Übersetzung ändert den Gegenstand.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«elettronico»: Der deutsche Satz sagt ''im Internet'', nicht ''elektronisch'' – das ist eine andere, spezifischere Angabe'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:28:57+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:9cdf2062a6eecf49
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210082
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13404
+    outputTokens: 1861
+    seconds: 20.2
+    calls: 6
+    chf: 0.003425
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 7
+        detail: 'Deutsches Wort in der Übersetzung: Internet'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 7
+        detail: 'Deutsches Wort in der Übersetzung: Internet'
+      sentences: [fr.summaryEasy.7, it.summaryEasy.7]
+      changedSentences: 2

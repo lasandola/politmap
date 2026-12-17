@@ -1,0 +1,316 @@
+# KI-Texte zu Geschäft 25.3531, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253531
+number: '25.3531'
+title:
+  de: Studie zur Quantifizierung der Steuervergünstigungen in Auftrag geben
+  fr: Commande d’une étude pour quantifier les allègements fiscaux
+  it: Studio per quantificare le agevolazioni fiscali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt eine Studie zum Umfang und zum Nutzen von Steuervergünstigungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat der Finanzkommission Nationalrat verlangt vom Bundesrat eine Studie, um den Umfang und den Nutzen von Steuervergünstigungen abzuschätzen. Der Bundesrat beantragt die Annahme.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Untersuchung zu Steuervergünstigungen.
+      facts: [f1]
+    - text: Der Bundesrat soll den Umfang und den Nutzen dieser Vergünstigungen schätzen.
+      facts: [f1]
+    - text: Laut Begründung war die letzte Untersuchung im Jahr 2011.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande une étude sur le volume et l'utilité des allègements fiscaux.
+      facts: [f1]
+    summary:
+    - text: Le postulat de la Commission des finances Conseil national demande au Conseil fédéral une étude pour évaluer le volume et l'utilité des allègements fiscaux. Le Conseil fédéral propose l'adoption.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Un postulat demande une étude sur les allègements fiscaux.
+      facts: [f1]
+    - text: Le Conseil fédéral doit estimer le volume et l'utilité de ces allègements.
+      facts: [f1]
+    - text: Selon le développement, la dernière étude date de 2011.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede uno studio sul volume e l'utilità delle agevolazioni fiscali.
+      facts: [f1]
+    summary:
+    - text: Il postulato della Commissione delle finanze Consiglio nazionale chiede al Consiglio federale uno studio per stimare il volume e l'utilità delle agevolazioni fiscali. Il Consiglio federale propone di accogliere il postulato.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Un postulato chiede un'indagine sulle agevolazioni fiscali.
+      facts: [f1]
+    - text: Il Consiglio federale deve stimarne il volume e l'utilità.
+      facts: [f1]
+    - text: Secondo la motivazione, l'ultima indagine risale al 2011.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Studie in Auftrag geben, um den Umfang und den Nutzen von Steuervergünstigungen abzuschätzen.
+  quote: Der Bundesrat wird beauftragt, analog zu 2011 eine Studie in Auftrag zu geben, um den Umfang und den Nutzen der Steuervergünstigungen abschätzen zu können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die letzte Erhebung der Steuervergünstigungen aus dem Jahr 2011 stammt.
+  quote: Die letzte Erhebung der Steuervergünstigungen datiert von 2011.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung konnte die Eidgenössische Steuerverwaltung im Januar 2025 die Quantität der Steuervergünstigungen aufgrund einer fehlenden Datenlage nicht beziffern.
+  quote: Auf Verlangen der Finanzkommission im Januar 2025 war es der Eidgenössischen Steuerverwaltung (ESTV) nicht möglich, die Quantität der Steuervergünstigungen zu beziffern. Es wird auf die fehlende Datenlage verwiesen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Datenlage insbesondere bei der direkten Bundessteuer begrenzt ist und relevante Informationen primär bei den Kantonen liegen.
+  quote: Der Bundesrat ist bereit, die Studie zu Steuervergünstigungen aus dem Jahr 2011 zu aktualisieren, weist jedoch auf die nach wie vor begrenzte Datenlage, insbesondere bei der direkten Bundessteuer, hin. Die meisten relevanten Informationen sind nur bei den Kantonen vorhanden und können vom Bund nicht eingefordert werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, die Liste der Vergünstigungen zu aktualisieren und die finanziellen Auswirkungen im Rahmen der verfügbaren Daten zu schätzen.
+  quote: Angesichts dieser Herausforderungen wird der Bundesrat primär die Liste der Vergünstigungen aktualisieren und deren finanzielle Auswirkungen schätzen, soweit die verfügbaren Daten dies zulassen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ee5b4491fa20
+    kindHashes:
+      teaser: 3c54efed6e76
+      summary: cc773bf729e8
+      summaryEasy: 710341475e95
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4386
+      outputTokens: 552
+      seconds: 2.7
+      calls: 3
+      chf: 0.004288
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d7f39837c32b8513
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253531
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10002'
+    business: 20253958
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9358
+    outputTokens: 1267
+    seconds: 13.6
+    calls: 5
+    chf: 0.002378
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,324 @@
+# KI-Texte zu Geschäft 24.4464, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244464
+number: '24.4464'
+title:
+  de: Eine Strategie gegen den Missbrauch unserer Bilder
+  fr: Pour une stratégie contre l'usage abusif de nos images
+  it: Una strategia contro l'uso abusivo delle nostre immagini
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Strategie gegen den Missbrauch von Bildmaterial und die Erpressung mit intimen Bildern.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Strategie gegen den Missbrauch von Bildmaterial und die Erpressung mit intimen Bildern vorlegt, wobei der Schutz von Kindern und Jugendlichen besonders berücksichtigt werden soll.
+      facts: [f1, f2]
+    - text: Laut Begründung ermöglichen künstliche Intelligenz und Bildmanipulationen die Erstellung von Fake-Nacktbildern zur Erpressung.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da die bestehenden Strukturen und Strafbestimmungen bereits ausreichend seien.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine Strategie gegen den Missbrauch von Bildern.
+      facts: [f1]
+    - text: Es geht um die Erpressung mit intimen Bildern.
+      facts: [f1]
+    - text: Kinder und Jugendliche sollen dabei besonders geschützt werden.
+      facts: [f2]
+    - text: Laut Begründung macht KI Fake-Nacktbilder möglich.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    - text: Er findet die aktuellen Strafbestimmungen ausreichend.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une stratégie contre l'usage abusif d'images et le chantage aux images intimes.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente une stratégie contre l'usage abusif des images et le chantage au moyen d'images intimes, en accordant une attention particulière à la protection des enfants et des jeunes.
+      facts: [f1, f2]
+    - text: Selon le développement, l'intelligence artificielle et les manipulations d'images permettent la création de fausses photos de nu à des fins d'extorsion.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car les structures et les dispositions pénales en vigueur seraient déjà suffisantes.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Une motion demande une stratégie contre l'usage abusif d'images.
+      facts: [f1]
+    - text: Il s'agit du chantage avec des images intimes.
+      facts: [f1]
+    - text: Les enfants et les jeunes doivent être mieux protégés.
+      facts: [f2]
+    - text: Selon le développement, l'IA permet de créer de fausses photos de nu.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    - text: Il juge les dispositions pénales actuelles suffisantes.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una strategia contro l'uso abusivo delle immagini e il ricatto tramite immagini intime.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti una strategia contro l'uso abusivo delle immagini e il ricatto tramite immagini intime, accordando particolare attenzione alla protezione dei bambini e dei giovani.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l'intelligenza artificiale e le manipolazioni di immagini permettono la creazione di false foto di nudo per il ricatto.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché ritiene che le strutture e le disposizioni penali vigenti siano già sufficienti.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Una mozione chiede una strategia contro l'uso abusivo delle immagini.
+      facts: [f1]
+    - text: Riguarda il ricatto con immagini intime.
+      facts: [f1]
+    - text: Bambini e giovani devono essere protetti in modo particolare.
+      facts: [f2]
+    - text: Secondo la motivazione, l'IA permette di creare false foto di nudo.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    - text: Ritiene sufficienti le attuali disposizioni penali.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, eine Strategie gegen den Missbrauch von Bildmaterial und die Erpressung mit intimen Bildern vorzulegen.
+  quote: Der Bundesrat wird aufgefordert, eine Strategie vorzulegen, die ein koordiniertes Vorgehen gegen den Missbrauch von Bildmaterial und die Erpressung mit intimen Bildern enthält
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei der Strategie soll der Schutz von Kindern und Jugendlichen besonders berücksichtigt werden.
+  quote: wobei der Schutz der Kinder und Jugendlichen besonders berücksichtigt werden soll
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass künstliche Intelligenz die Erstellung von Fake-Nacktbildern und Deepfake-Pornos zur Erpressung ermöglicht.
+  quote: Künstliche Intelligenz (KI) ermöglicht es, aus einem Bild ein Nacktbild zu machen. Oder aus wenigen Bildern ein Video. Fake-Nacktbilder oder Deepfake-Pornos werden zur Erpressung von Geld oder echtem, sexuell explizitem Bildmaterial eingesetzt
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung deckt die Nationale Cyberstrategie die Bildmanipulation und die Cyberpädokriminalität nicht ab.
+  quote: Die Nationale Cyberstrategie nimmt weder das Problem der zum Massenphänomen werdenden Bildmanipulation noch die Cyberpädokriminalität auf
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Strafverfolgung der in der Motion genannten Delikte grundsätzlich in der Zuständigkeit der Kantone.
+  quote: Die Strafverfolgung der Cyberkriminalität, insbesondere die in der Motion erwähnten Delikte, liegt in der Schweiz grundsätzlich in der Zuständigkeit der Kantone
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die bestehenden Strukturen und Strafbestimmungen bereits ausreichend sind.
+  quote: Der Bundesrat ist der Ansicht, dass mit den genannten Strukturen und den geltenden Strafbestimmungen bereits ein ausreichendes Instrumentarium zur Bekämpfung der Cyberkriminalität existiert
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 72558500a11d
+    kindHashes:
+      teaser: 4f0e9bab2cfe
+      summary: f41bc61541e2
+      summaryEasy: 83fcf6acbf8a
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5371
+      outputTokens: 951
+      seconds: 4.2
+      calls: 3
+      chf: 0.006076
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e le manipolazioni di immagini»: Der deutsche Satz erwähnt nur ''künstliche Intelligenz'', nicht zusätzlich ''Bildmanipulationen'' als separate Ursache.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ddea07dd6aedcb6c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244464
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12586
+    outputTokens: 1643
+    seconds: 18.9
+    calls: 5
+    chf: 0.003174
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

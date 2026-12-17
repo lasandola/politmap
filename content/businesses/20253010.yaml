@@ -1,0 +1,327 @@
+# KI-Texte zu Geschäft 25.3010, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253010
+number: '25.3010'
+title:
+  de: Prüfung der Wiedereinführung der Gewissensprüfung als Zulassungsvoraussetzung zum Zivildienst
+  fr: Réintroduction de l’examen de conscience comme condition d’admission au service civil. Examen
+  it: Valutare la reintroduzione dell’esame di coscienza quale condizione per l’ammissione al servizio civile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Prüfung zur Wiedereinführung der Gewissensprüfung für den Zivildienst.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, ob die Gewissensprüfung als Zulassungsvoraussetzung zum Zivildienst wieder eingeführt werden soll.
+      facts: [f1]
+    - text: Im Zuge der Revision des Zivildienstgesetzes soll ein Bericht über die Ergebnisse und mögliche Gesetzesänderungen folgen.
+      facts: [f2]
+    - text: Laut Begründung führte die Abschaffung der Prüfung im Jahr 2008 zu einem drastischen Anstieg der Zivildienstgesuche.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Das Postulat fordert eine Prüfung für den Zivildienst.
+      facts: [f1]
+    - text: Es geht um die Gewissensprüfung als Voraussetzung für die Zulassung.
+      facts: [f1]
+    - text: Laut Begründung wurde diese Prüfung 2008 abgeschafft.
+      facts: [f3]
+    - text: Laut Begründung stieg danach die Zahl der Gesuche stark an.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le postulat demande d'examiner la réintroduction de l'examen de conscience pour le service civil.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'analyser la possibilité de réintroduire l'examen de conscience comme condition d'admission au service civil.
+      facts: [f1]
+    - text: Dans le cadre de la révision de la loi sur le service civil, un rapport sur les résultats et les modifications possibles de la loi doit suivre.
+      facts: [f2]
+    - text: Selon le développement, l'abolition de l'examen en 2008 a entraîné une augmentation drastique des demandes d'admission au service civil.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Le postulat demande un examen pour le service civil.
+      facts: [f1]
+    - text: Il s'agit de l'examen de conscience comme condition d'admission.
+      facts: [f1]
+    - text: Selon le développement, cet examen a été aboli en 2008.
+      facts: [f3]
+    - text: Selon le développement, le nombre de demandes a fortement augmenté ensuite.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il postulato chiede di valutare la reintroduzione dell’esame di coscienza per il servizio civile.
+      facts: [f1]
+    summary:
+    - text: Il postulato incarica il Consiglio federale di esaminare se l’esame di coscienza debba essere reintrodotto quale condizione per l’ammissione al servizio civile.
+      facts: [f1]
+    - text: Nell’ambito della revisione della legge sul servizio civile, deve seguire un rapporto concernente i risultati e le possibili modifiche di legge.
+      facts: [f2]
+    - text: Secondo la motivazione, l’eliminazione dell’esame nel 2008 ha portato a un aumento drastico delle domande di ammissione al servizio civile.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Il postulato chiede un esame per il servizio civile.
+      facts: [f1]
+    - text: Riguarda l’esame di coscienza come condizione per l’ammissione.
+      facts: [f1]
+    - text: Secondo la motivazione, questo esame è stato eliminato nel 2008.
+      facts: [f3]
+    - text: Secondo la motivazione, dopo sono aumentate molto le domande.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob die Gewissensprüfung als Voraussetzung für die Zulassung zum Zivildienst wieder eingeführt werden soll.
+  quote: Der Bundesrat wird beauftragt zu prüfen, ob die Gewissensprüfung als Voraussetzung für die Zulassung zum Zivildienst wieder eingeführt werden soll.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Zuge der Revision des Zivildienstgesetzes soll ein Bericht über die Ergebnisse und mögliche Gesetzesänderungen vorgelegt werden.
+  quote: Im Rahmen der Zivildienstgesetzesrevision soll er dem Parlament einen Bericht mit den Ergebnissen sowie möglichen Gesetzesänderungen vorlegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Abschaffung der Gewissensprüfung im Jahr 2008 zu einem drastischen Anstieg der Zivildienstgesuche geführt hat.
+  quote: Im Jahr 2008 wurde die Gewissensprüfung als Voraussetzung für die Zulassung zum Zivildienst abgeschafft. Seither stieg die Zahl der Zivildienstgesuche drastisch von jährlich rund 1'300 auf 6'754 im Jahr 2023.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung gefährdet die aktuelle Bestandsentwicklung der Armee ab 2030 die Einsatzfähigkeit und die Sicherheit des Landes.
+  quote: Infolge der Abgänge können die Bestände der Armee ab 2030 mit dem aktuellen Modell nicht mehr gewährleistet werden. Dies gefährdet die Einsatzfähigkeit der Armee und damit die Sicherheit des Landes erheblich.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant sechs Massnahmen, um die Zulassungen zum Zivildienst zu senken und die fehlende Wahlfreiheit zwischen Militär- und Zivildienst durchzusetzen.
+  quote: Der Bundesrat will deshalb mit sechs Massnahmen die Zulassungen zum Zivildienst senken und der verfassungsrechtlichen Vorgabe Nachachtung verschaffen, dass keine Wahlfreiheit zwischen Militärdienst und zivilem Ersatzdienst (Zivildienst) besteht.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die Wiedereinführung der Gewissensprüfung im Rahmen der Gesetzesvorlage erneut geprüft und verworfen.
+  quote: Im Rahmen der Erarbeitung der Gesetzesvorlage wurde die Wiedereinführung der «Gewissensprüfung» erneut geprüft und verworfen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d761a789c120
+    kindHashes:
+      teaser: 6a3b19ff4f8e
+      summary: 63f81eb6eaa1
+      summaryEasy: 8449754b914b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5493
+      outputTokens: 903
+      seconds: 3.5
+      calls: 3
+      chf: 0.006005
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a3cf37686a1bdbfa
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253010
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12277
+    outputTokens: 1749
+    seconds: 19.2
+    calls: 5
+    chf: 0.003155
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

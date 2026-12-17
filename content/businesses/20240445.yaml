@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 24.445, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240445
+number: '24.445'
+title:
+  de: Für eine gesunde Demokratie. Schluss mit der bezahlten Unterschriftensammlung
+  fr: Pour une démocratie en bonne santé. Fin de la récolte de signatures rémunérées
+  it: Per una democrazia in buona salute. Basta con la raccolta di firme remunerata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein Verbot von Einnahmen aus der Sammlung von Unterschriften.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Änderung des Bundesgesetzes über die politischen Rechte, um Einnahmen aus der Sammlung von Unterschriften für Volksinitiativen oder Referenden zu verbieten.
+      facts: [f1]
+    - text: Ausgenommen sein sollen Sammlungen durch Angestellte von Organisationen, die zu einem Initiativ- oder Referendumskomitee gehören.
+      facts: [f2]
+    - text: Laut Begründung ist die Bezahlung für das Sammeln von Unterschriften gefährlich und führt zur Verwendung von vereinfachenden oder falschen Argumenten.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein Gesetz ändern.
+      facts: [f1]
+    - text: Es soll verboten sein, Geld mit dem Sammeln von Unterschriften zu verdienen.
+      facts: [f1]
+    - text: Das gilt für Volksinitiativen und Referenden.
+      facts: [f1]
+    - text: Angestellte von Organisationen aus einem Komitee dürfen weiterhin Unterschriften sammeln.
+      facts: [f2]
+    - text: Laut Begründung werden sonst oft falsche Argumente genutzt.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'interdiction des revenus liés à la récolte de signatures.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une modification de la loi fédérale sur les droits politiques afin d'interdire tout revenu lié à la récolte de signatures pour une initiative populaire ou un référendum populaire.
+      facts: [f1]
+    - text: Les récoltes effectuées par des personnes exerçant une activité salariée auprès d'organisations parties prenantes des comités d'initiative ou référendaires ne seraient pas concernées.
+      facts: [f2]
+    - text: Selon le développement, le fait de payer pour récolter des signatures est dangereux et conduit à l'utilisation d'arguments simplistes ou mensongers.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier une loi.
+      facts: [f1]
+    - text: Il serait interdit de gagner de l'argent en récoltant des signatures.
+      facts: [f1]
+    - text: Cela concerne les initiatives populaires et les référendums.
+      facts: [f1]
+    - text: Les employés d'organisations d'un comité peuvent continuer à récolter des signatures.
+      facts: [f2]
+    - text: Selon le développement, des arguments faux sont sinon souvent utilisés.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede il divieto di conseguire un reddito dalla raccolta di firme.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede una modifica della legge federale sui diritti politici per vietare qualsiasi atto finalizzato a conseguire un reddito nell'ambito della raccolta di firme per iniziative o referendum popolari.
+      facts: [f1]
+    - text: Sarebbero escluse le raccolte effettuate da persone che esercitano un'attività salariata presso organizzazioni che fanno parte dei comitati d'iniziativa o di referendum.
+      facts: [f2]
+    - text: Secondo la motivazione, il pagamento per la raccolta di firme è rischioso e induce all'uso di argomentazioni semplicistiche o non veritiere.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una legge.
+      facts: [f1]
+    - text: Deve essere vietato guadagnare denaro raccogliendo firme.
+      facts: [f1]
+    - text: Questo vale per iniziative e referendum popolari.
+      facts: [f1]
+    - text: I dipendenti di organizzazioni di un comitato possono ancora raccogliere firme.
+      facts: [f2]
+    - text: Secondo la motivazione, altrimenti vengono spesso usati argomenti falsi.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Änderung des Bundesgesetzes über die politischen Rechte, um die Generierung von Einnahmen aus der Sammlung von Unterschriften für Volksinitiativen oder Referenden zu verbieten.
+  quote: Das Bundesgesetz über die politischen Rechte (BPR, SR 161.1) ist dahingehend zu ändern, dass es alle Vorgehensweisen verbietet, die darauf abzielen, Einnahmen aus der Sammlung oder Abgabe von Unterschriften zu generieren, die für das Zustandekommen einer Volksinitiative oder eines Referendums erforderlich sind.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Von dem geplanten Verbot sollen Sammlungen ausgenommen sein, die von Angestellten von Organisationen durchgeführt werden, die zu einem Initiativ- oder Referendumskomitee gehören.
+  quote: Von diesem Verbot nicht betroffen sind Sammlungen, die von Personen organisiert oder durchgeführt werden, die bei Organisationen angestellt sind, welche zu einem Initiativ- oder Referendumskomitee gehören.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Bezahlung für das Sammeln von Unterschriften gefährlich sei und zu einem Unterschriftenmarkt geführt habe.
+  quote: Für das Sammeln von Unterschriften für Initiativen und Referenden zu bezahlen ist gefährlich. Diese offensichtliche Tatsache wurde einmal mehr nach den jüngsten Erklärungen der Bundesanwaltschaft deutlich, mit denen sie eine Untersuchung wegen des Verdachts auf Wahlbetrug bei zahlreichen Volksinitiativen angekündigt hat.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die gewinnorientierte Sammlung dazu, dass vereinfachende oder falsche Argumente genutzt werden, um die Anzahl der Unterschriften zu erhöhen.
+  quote: Dies hat unter anderem zur Folge, dass vereinfachende oder sogar falsche Argumente verwendet werden, um möglichst schnell möglichst viele Unterschriften zu sammeln.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 47.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6aa9d9d400a7
+    kindHashes:
+      teaser: 43c1bd770aa9
+      summary: 6eaaa24fd9a4
+      summaryEasy: 27bb49b1bb7c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11027
+      outputTokens: 2614
+      seconds: 13.8
+      calls: 6
+      chf: 0.014458
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«personnes exerçant une activité salariée»: Der deutsche Satz sagt ''Angestellte'', die Übersetzung sagt allgemeiner ''Personen mit einer Lohnaktivität'' (inkl. möglicherweise Selbstständige)'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«d''un comité»: Der deutsche Satz sagt ''aus einem Komitee'', die Übersetzung sagt ''d''un comité'' (genitivus possessivus statt ''zu einem Komitee gehörend'')'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«souvent»: Der deutsche Satz enthält ''oft'' nicht, die Übersetzung fügt ''souvent'' hinzu'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«atto finalizzato a»: Der deutsche Satz verbietet Einnahmen aus der Sammlung, die Übersetzung spricht von jedem ''Handeln'' (atto) zur Erlangung von Einkommen, was weiter gefasst ist als die deutsche Fassung.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«persone che esercitano un''attività salariata»: Der deutsche Satz spricht von ''Angestellten'', die Übersetzung von ''Personen, die eine entlohnte Tätigkeit ausüben'' – das ist weiter gefasst und kann auch Selbstständige umfassen, nicht nur Angestellte.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«altrimenti»: Der deutsche Satz sagt ''sonst'' (d.h. wenn bezahlt wird), die Übersetzung sagt ''altrimenti'' (sonst/andernfalls), was im Kontext eher ''im Gegenteil'' oder ''anderenfalls'' bedeuten kann; zudem fehlt in der Übersetzung das ''oft'' aus dem deutschen Satz, aber das ist keine Tatsachenänderung. Die Übersetzung lässt den kausalen Zusammenhang undeutlicher werden.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:39+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5c9f684de424843d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240445
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  usage:
+    inputTokens: 13158
+    outputTokens: 1609
+    seconds: 18.5
+    calls: 7
+    chf: 0.003275
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Unterschriftenmarkt»: Die Zitate erwähnen keinen ''Unterschriftenmarkt'', sondern sprechen von gefährlicher Bezahlung, Wahlbetrug und vereinfachenden/falschen Argumenten.'
+    previous:
+      de.summary.3: Laut Begründung führt die gewinnorientierte Sammlung zu einem Unterschriftenmarkt und zur Verwendung von vereinfachenden oder falschen Argumenten.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 24.4098, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244098
+number: '24.4098'
+title:
+  de: Die Stärkung des Grenzschutzes über den Sommer 2024 hinaus dauerhaft fortführen
+  fr: Poursuivre durablement le renforcement de la protection des frontières au-delà de l'été 2024
+  it: Mantenere in modo permanente il rafforzamento della protezione dei confini oltre l'estate 2024
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat fordert eine dauerhafte Fortführung der verstärkten Grenzkontrollen über den Sommer 2024 hinaus.
+      facts: [f3]
+    summary:
+    - text: Das Postulat verlangt eine Prüfung, wie das BAZG personell und materiell ausgestattet werden kann, um Aufgaben an allen Grenzstandorten risikobasiert wahrzunehmen. Es wird die Ablehnung beantragt.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt eine Prüfung vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um die Personalsituation und die Ausrüstung beim Grenzschutz.
+      facts: [f1, f2]
+    - text: Die Begründung fordert eine dauerhafte Verstärkung der Kontrollen an der Grenze.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande le maintien durable du renforcement de la protection des frontières au-delà de l'été 2024.
+      facts: [f3]
+    summary:
+    - text: Le postulat demande d'examiner comment doter l'OFDF de ressources en personnel et en matériel suffisantes pour accomplir ses tâches de manière risikobasée sur tous les sites frontaliers. Le rejet est proposé.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Un postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit du personnel et de l'équipement de la protection des frontières.
+      facts: [f1, f2]
+    - text: Selon le développement, on demande un renforcement durable des contrôles à la frontière.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede di mantenere in modo permanente il rafforzamento della protezione dei confini oltre l'estate 2024.
+      facts: [f3]
+    summary:
+    - text: Il postulato chiede di verificare come dotare l’Ufficio federale della dogana e della sicurezza dei confini di personale e mezzi sufficienti per svolgere i propri compiti in tutti i luoghi di confine in base al rischio. Viene proposto di respingere il postulato.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Un postulato chiede una verifica al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda il personale e l'equipaggiamento della protezione dei confini.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, i controlli alla frontiera devono essere rafforzati in modo permanente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, wie das BAZG personell ausgestattet werden kann, um Aufgaben an allen Grenzstandorten risikobasiert wahrzunehmen.
+  quote: Wie das BAZG personell so ausgestattet werden kann, dass es seine Aufgaben nach Massgabe der jeweils bestehenden Sicherheitssituation und entsprechend den Sicherheitsbedürfnissen der Bevölkerung an allen Grenzstandorten risikobasiert wahrnehmen kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, welche personellen Priorisierungen und Ausrüstungen nötig sind, um Herausforderungen bei Zoll-, Sicherheitsaufgaben und illegaler Migration zu bewältigen.
+  quote: Welche personellen Priorisierungen mit materiell zeitgemässer Ausrüstung und Infrastruktur vorzunehmen sind, damit das BAZG die wachsenden Herausforderungen heute und in Zukunft im Bereich seiner Zoll- und Sicherheitsaufgaben sowie der illegalen Migration zufriedenstellend erfüllen kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert, die im Sommer 2024 befristete Verstärkung der Kontrollen an der Schweizer Grenze dauerhaft weiterzuführen.
+  quote: Die ursprünglich zeitlich befristete und gezielte Verstärkung der Kontrollen an der Schweizer Grenze soll deshalb dauerhaft weitergeführt werden und so dauerhaft einen wichtigen Beitrag zur Bekämpfung der grenzüberschreitenden Kriminalität und des Terrorismus leisten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die befristete Verstärkung der Kontrollen am 8. September 2024 beendet.
+  quote: Die zeitlich befristete und gezielte Verstärkung der Kontrollen an der Schweizer Grenze wurde nach Abschluss der Paralympischen Sommerspiele am 8. September 2024 beendet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht aufgrund der Bedrohungslage keinen Grund für eine Verlängerung der Verstärkung.
+  quote: Der Bundesrat sieht aufgrund der aktuellen Bedrohungslage keinen Grund, die Verstärkung zu verlängern.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: c6685ef63600
+    kindHashes:
+      teaser: bc24f4d647ca
+      summary: 1383e24a3953
+      summaryEasy: 8a66f5a3e5d3
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 13240
+      outputTokens: 2677
+      seconds: 23.0
+      calls: 9
+      chf: 0.015975
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«de manière risikobasée»: Der deutsche Satz sagt nicht, dass die Aufgaben ''risikobasiert'' wahrgenommen werden sollen; dieses Wort fehlt im Deutschen.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt, die Begründung fordert; die Übersetzung sagt ''Selon le développement, on demande'', was eine anonyme oder allgemeine Forderung suggeriert statt einer Forderung der Begründung selbst.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«in tutti i luoghi di confine»: Der deutsche Satz sagt ''an allen Grenzstandorten risikobasiert'', nicht ''in tutti i luoghi di confine in base al rischio'' – ''in tutti i'' ist eine stärkere Betonung der Vollständigkeit, die im Deutschen nicht steht'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a9f4f6d86cc805e0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244098
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24447
+    outputTokens: 2261
+    seconds: 25.8
+    calls: 11
+    chf: 0.005794
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Der Bundesrat beantragt die Ablehnung»: Die Zitate enthalten keine Information darüber, wer die Ablehnung beantragt; das Zitat ''Ablehnung'' nennt keinen Akteur.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Das Zitat ''Ablehnung'' nennt nicht den Bundesrat als Antragsteller.'
+    previous:
+      de.summary.1: Das Postulat verlangt eine Prüfung, wie das BAZG personell und materiell ausgestattet werden kann, um Aufgaben an allen Grenzstandorten risikobasiert wahrzunehmen. Der Bundesrat beantragt die Ablehnung.
+      de.summaryEasy.3: Der Bundesrat beantragt die Ablehnung des Postulates.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.3, it.summary.1, it.summaryEasy.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Das Postulat fordert mehr Personal und Ausrüstung für den Grenzschutz.
+      - Laut Begründung sollen die verstärkten Kontrollen dauerhaft bleiben.
+      - Es wird die Ablehnung des Postulates beantragt.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6955
+        outputTokens: 680
+        seconds: 7.8
+        calls: 3
+        chf: 0.001663
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4539
+        outputTokens: 755
+        seconds: 3.8
+        calls: 3
+        chf: 0.004988
+        structuredOutput: json_schema

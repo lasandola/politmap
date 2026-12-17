@@ -1,0 +1,336 @@
+# KI-Texte zu Geschäft 25.3017, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253017
+number: '25.3017'
+title:
+  de: Spitalplanung durch interkantonale Spitallisten stärken
+  fr: Renforcer la planification hospitalière grâce à des listes d’hôpitaux intercantonales
+  it: Rafforzare la pianificazione ospedaliera attraverso elenchi intercantonali di ospedali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes zur Stärkung der interkantonalen Spitalplanung.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass Kantone Leistungsaufträge innerhalb von Versorgungsregionen gemeinsam abstimmen und erteilen.
+      facts: [f1]
+    - text: Laut Begründung sollen Planungskriterien zur Bedarfsnotwendigkeit ergänzt werden und der Bund bei Nichterfüllung subsidiär intervenieren können.
+      facts: [f2, f4]
+    - text: Laut Begründung würde dies das Überangebot an stationären Angeboten eindämmen und Kosten senken.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will das Gesetz über die Krankenversicherung ändern.
+      facts: [f1]
+    - text: Kantone sollen Leistungsaufträge für Spitäler gemeinsam planen und vergeben.
+      facts: [f1]
+    - text: Laut Begründung senkt dies Kosten und das Überangebot.
+      facts: [f3]
+    - text: Der Bund soll eingreifen, wenn die Kantone dies nicht tun.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande d'adapter la LAMal pour renforcer la planification hospitalière intercantonale.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les cantons coordonnent et attribuent conjointement les mandats de prestations au sein des régions d'approvisionnement en soins.
+      facts: [f1]
+    - text: Selon le développement, les critères de planification devraient être complétés par des critères relatifs à la nécessité du besoin et la Confédération devrait pouvoir intervenir à titre subsidiaire en cas de non-exécution.
+      facts: [f2, f4]
+    - text: Selon le développement, cela permettrait de contenir l'offre hospitalière résidentielle excédentaire et de réduire les coûts.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur l'assurance-maladie.
+      facts: [f1]
+    - text: Les cantons doivent planifier et attribuer ensemble les mandats des hôpitaux.
+      facts: [f1]
+    - text: Selon le développement, cela réduit les coûts et le surdosage de l'offre.
+      facts: [f3]
+    - text: La Confédération doit intervenir si les cantons ne le font pas.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede di adeguare la LAMal per rafforzare la pianificazione ospedaliera intercantonale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i Cantoni coordinino e attribuiscano congiuntamente i mandati di prestazione all'interno delle regioni di erogazione dei servizi sanitari.
+      facts: [f1]
+    - text: Secondo la motivazione, i criteri di pianificazione dovrebbero essere integrati da criteri relativi al fabbisogno di prestazioni e la Confederazione dovrebbe poter intervenire a titolo sussidiario in caso di inadempienza.
+      facts: [f2, f4]
+    - text: Secondo la motivazione, ciò consentirebbe di limitare l'attuale eccesso di offerta di servizi ospedalieri stazionari e di ridurre i costi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge sull'assicurazione malattie.
+      facts: [f1]
+    - text: I Cantoni devono pianificare e assegnare insieme i mandati per gli ospedali.
+      facts: [f1]
+    - text: Secondo la motivazione, questo riduce i costi e l'eccesso di offerta.
+      facts: [f3]
+    - text: La Confederazione deve intervenire se i Cantoni non lo fanno.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes, damit Kantone Leistungsaufträge innerhalb von Versorgungsregionen gemeinsam abstimmen und erteilen.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Krankenversicherung (KVG) dahingehend anzupassen, dass die Kantone neben der bestehenden Verpflichtung für die interkantonale Koordination der Spitalplanungen neu auch die Leistungsaufträge innerhalb von Versorgungsregionen aufeinander abstimmen und gemeinsam erteilen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei einer Nichterfüllung der Aufgaben durch die Kantone soll der Bund subsidiär intervenieren können.
+  quote: Falls die Kantone ihren Aufgaben nicht nachkommen, soll der Bund analog zu den Bestimmungen der hochspezialisierten Medizin subsidiär intervenieren können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine gemeinsame Erteilung von Leistungsaufträgen das Überangebot an stationären Angeboten eindämmen und Kosten senken würde.
+  quote: Eine interkantonale Spitalplanung sowie eine aufeinander abgestimmte gemeinsame Erteilung von Leistungsaufträgen (Spitalliste) würde das bestehende Überangebot an stationären Angeboten eindämmen und damit signifikant Kosten senken, gleichzeitig aber auch die Qualität stark fördern.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Planungskriterien sollen um Kriterien zur Bedarfsnotwendigkeit ergänzt werden, um regionale Überkapazitäten zu vermeiden.
+  quote: Damit die Kantone nicht über den Bedarf hinausgehende Leistungsaufträge erteilen und somit regionale Überkapazitäten schaffen, sollen die Planungskriterien zudem um Kriterien zur Bedarfsnotwendigkeit ergänzt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat verpflichten die bereits überarbeiteten Planungskriterien die Kantone, das Potenzial der Konzentration von Leistungen auch über Kantonsgrenzen hinaus zu beachten.
+  quote: Die überarbeiteten Planungskriterien verpflichten die Kantone im Rahmen der koordinierten Planung unter anderem dazu, das Potenzial der Konzentration von Leistungen nicht nur auf kantonaler Ebene, sondern auch über die Kantonsgrenzen hinaus zu beachten.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erarbeitet derzeit einen Bericht zur Spitalplanung, der voraussichtlich Ende 2025 vorliegen wird.
+  quote: Er erarbeitet derzeit einen Bericht, in welchem er sich mit diesen Anliegen im Bereich der Spitalplanung auseinandersetzt. Dieser Bericht wird voraussichtlich Ende 2025 vorliegen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 7bc864cd2cb4
+    kindHashes:
+      teaser: 5f8aabd7d9b5
+      summary: 4b249b0520ed
+      summaryEasy: 13ff5176fe29
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5626
+      outputTokens: 1158
+      seconds: 5.6
+      calls: 3
+      chf: 0.00685
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«réduit»: Der deutsche Satz sagt «senkt» (Präsens), die Übersetzung sagt «réduit» (Präsens). Beide sind im Präsens, aber der deutsche Satz «senkt dies Kosten und das Überangebot» beschreibt eine Wirkung als Tatsache, während «réduit» im Französischen eher als allgemeine Gegenwart funktioniert. Kein echter Befund – beide sind Präsens. Die Übersetzung ist korrekt.'
+      kind: direction
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«doit intervenir»: Der deutsche Satz sagt «soll eingreifen» (Soll-Vorschrift/Möglichkeit), die Übersetzung sagt «doit intervenir» (Muss-Vorschrift/Zwang). «Doit» ist zu stark für «soll».'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«a titolo sussidiario»: Der deutsche Satz sagt, der Bund soll intervenieren, nicht dass er subsidiär intervenieren soll'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:04+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:57aaa9971aa5951c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253017
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12550
+    outputTokens: 1813
+    seconds: 20.1
+    calls: 5
+    chf: 0.003235
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,272 @@
+# KI-Texte zu Geschäft 25.3197, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253197
+number: '25.3197'
+title:
+  de: Künstliche Intelligenz. Europäischen Effort und Zusammenarbeit stärken
+  fr: Intelligence artificielle. Renforcer l'effort européen et la coopération
+  it: Intelligenza artificiale. Rafforzare l'impegno e la cooperazione in Europa
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Prüfung der Schweizer Beteiligung an der EuroStack Initiative.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, eine Beteiligung der Schweiz an der EuroStack Initiative zu prüfen und deren Beitrag zur digitalen Souveränität Europas zu evaluieren.
+      facts: [f1]
+    - text: Laut Begründung will die EuroStack Initiative die Entwicklung einer öffentlichen digitalen Infrastruktur über einen EU Tech Fonds fördern.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats, da es sich laut ihm um eine private Initiative handle.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Das Postulat fordert eine Prüfung der Beteiligung der Schweiz an der EuroStack Initiative.
+      facts: [f1]
+    - text: Diese Initiative will eine öffentliche digitale Infrastruktur fördern.
+      facts: [f2]
+    - text: Laut Bundesrat ist die Initiative privat.
+      facts: [f3]
+    - text: Deshalb beantragt der Bundesrat die Ablehnung des Postulats.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le postulat demande d'examiner la participation de la Suisse à l'initiative EuroStack.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner la possibilité pour la Suisse de participer à l'initiative EuroStack et d'évaluer sa contribution à la souveraineté numérique de l'Europe.
+      facts: [f1]
+    - text: Selon le développement, l'initiative EuroStack veut encourager le développement d'une infrastructure numérique publique via un fonds technologique de l'UE.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat, car il s'agit selon lui d'une initiative privée.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Le postulat demande d'examiner la participation de la Suisse à l'initiative EuroStack.
+      facts: [f1]
+    - text: Selon le développement, cette initiative veut favoriser une infrastructure numérique publique.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'initiative est privée.
+      facts: [f3]
+    - text: C'est pourquoi le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il postulato chiede di esaminare una possibile partecipazione della Svizzera all'iniziativa EuroStack.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare una possibile partecipazione della Svizzera all’iniziativa EuroStack e di valutarne il contributo alla sovranità digitale dell’Europa.
+      facts: [f1]
+    - text: Secondo la motivazione, l’iniziativa EuroStack intende promuovere lo sviluppo di un’infrastruttura digitale pubblica attraverso un fondo tecnologico dell’UE.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato, poiché secondo lui si tratta di un’iniziativa privata.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Il postulato chiede di esaminare la partecipazione della Svizzera all'iniziativa EuroStack.
+      facts: [f1]
+    - text: Secondo la motivazione, questa iniziativa vuole promuovere un'infrastruttura digitale pubblica.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'iniziativa è privata.
+      facts: [f3]
+    - text: Per questo il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Beteiligung der Schweiz an der EuroStack Initiative prüfen und deren Beitrag zur digitalen Souveränität Europas evaluieren.
+  quote: Der Bundesrat wird beauftragt, eine Beteiligung der Schweiz an der EuroStack Initiative zu prüfen und zu evaluieren, wie sie zu einer Stärkung der digitalen Souveränität Europas beitragen kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die EuroStack Initiative die Entwicklung einer öffentlichen digitalen Infrastruktur über einen EU Tech Fonds fördern will.
+  quote: 'Dies will die EuroStack Initiative ändern: über einen EU Tech Fonds soll die Entwicklung einer öffentlichen digitalen Infrastruktur gefördert werden mit dem Ziel, die digitale Souveränität und Selbstbestimmung Europas zu stärken.'
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die EuroStack Initiative eine private Initiative, weshalb eine Beteiligung der Schweiz derzeit nicht infrage kommt.
+  quote: EuroStack ist eine private Initiative. Die Frage einer Beteiligung der Schweiz stellt sich daher zurzeit nicht.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.5, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 34.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 50.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b3d99128bbff
+    kindHashes:
+      teaser: 26c55a058b75
+      summary: 189c8bff5e6b
+      summaryEasy: 6f785c1527f4
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 15411
+      outputTokens: 2779
+      seconds: 12.2
+      calls: 10
+      chf: 0.017584
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz hat kein ''Laut Begründung'', sondern sagt nur ''Diese Initiative'' ohne Quellenangabe'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht «laut Begründung», sondern stellt es als Tatsache der Initiative dar.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1524246ce1d0f2b3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253197
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18067
+    outputTokens: 1950
+    seconds: 23.4
+    calls: 10
+    chf: 0.004393
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«komme eine Beteiligung derzeit nicht infrage»: Das Zitat sagt: ''Die Frage einer Beteiligung der Schweiz stellt sich daher zurzeit nicht.'' Das ist etwas anderes als ''komme nicht infrage'' – die Frage stellt sich nicht, weil die Initiative privat ist, nicht dass eine Beteiligung grundsätzlich ausgeschlossen wäre.'
+    previous:
+      de.summary.3: Da es sich laut Bundesrat um eine private Initiative handle, komme eine Beteiligung derzeit nicht infrage.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Das Postulat verlangt vom Bundesrat, eine Beteiligung der Schweiz an der EuroStack Initiative zu prüfen und deren Beitrag zur digitalen Souveränität Europas zu evaluieren.
+      - Laut Begründung will die Initiative die Entwicklung einer öffentlichen digitalen Infrastruktur über einen EU Tech Fonds fördern.
+      - Da es sich laut Bundesrat um eine private Initiative handle, stelle sich die Frage einer Beteiligung der Schweiz zurzeit nicht.
+      - Der Bundesrat beantragt die Ablehnung des Postulats.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5618
+        outputTokens: 560
+        seconds: 6.5
+        calls: 3
+        chf: 0.001348
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4647
+        outputTokens: 802
+        seconds: 3.9
+        calls: 3
+        chf: 0.005194
+        structuredOutput: json_schema

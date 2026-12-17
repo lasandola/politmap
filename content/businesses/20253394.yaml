@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 25.3394, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253394
+number: '25.3394'
+title:
+  de: Strafjustiz entlasten. Landesverweisungen den Migrationsbehörden übertragen?
+  fr: Décharger la justice pénale en transférant les expulsions aux autorités de migration
+  it: Sgravare la giustizia penale delegando le espulsioni alle autorità migratorie?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Übertragung von Landesverweisungen an Migrationsbehörden.
+      facts: [f2]
+    summary:
+    - text: Das Postulat fordert eine Prüfung, ob die Zuständigkeit für Landesverweisungen wieder den Migrationsbehörden übertragen werden kann.
+      facts: [f2]
+    - text: Laut Begründung führte die Übertragung der Aufgabe an die Strafgerichte im Jahr 2016 zu einer chronischen Überlastung der Strafjustiz.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f4]
+    summaryEasy:
+    - text: Das Postulat will prüfen, ob Migrationsbehörden wieder für Landesverweisungen zuständig sein sollen.
+      facts: [f2]
+    - text: Laut Begründung sind seit 2016 die Strafgerichte dafür zuständig.
+      facts: [f2]
+    - text: Laut Begründung führt das zu einer Überlastung der Strafjustiz.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le postulat demande au Conseil fédéral un rapport sur le transfert des expulsions aux autorités de migration.
+      facts: [f2]
+    summary:
+    - text: Le postulat demande d'examiner s'il est possible de transférer à nouveau la compétence des expulsions aux autorités de migration.
+      facts: [f2]
+    - text: Selon le développement, le transfert de cette tâche aux tribunaux pénaux en 2016 a entraîné une surcharge chronique de la justice pénale.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Le postulat veut examiner si les autorités de migration doivent être à nouveau compétentes pour les expulsions.
+      facts: [f2]
+    - text: Selon le développement, la justice pénale en est compétente depuis 2016.
+      facts: [f2]
+    - text: Selon le développement, cela mène à une surcharge de la justice pénale.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale un rapporto sul trasferimento delle espulsioni alle autorità migratorie.
+      facts: [f2]
+    summary:
+    - text: Il postulato chiede di esaminare se la competenza per le espulsioni possa essere nuovamente trasferita alle autorità migratorie.
+      facts: [f2]
+    - text: Secondo la motivazione, il trasferimento del compito ai tribunali penali nel 2016 ha portato a un sovraccarico cronico della giustizia penale.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Il postulato vuole esaminare se le autorità migratorie debbano essere nuovamente competenti per le espulsioni.
+      facts: [f2]
+    - text: Secondo la motivazione, dal 2016 ne sono competenti i tribunali penali.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò porta a un sovraccarico della giustizia penale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f4]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sind seit 2016 die Strafgerichte für die Landesverweisung zuständig, während dies zuvor Aufgabe der Migrationsämter war.
+  quote: Im Zuge der Umsetzung der Ausschaffungsinitiative wurde im Jahr 2016 die Landesverweisung im StGB eingeführt. War die Aufenthaltsbeendigung bis dahin Sache der Migrationsämter, sind seither die Strafgerichte dafür zuständig.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Verlagerung der Zuständigkeit zu einer chronischen Überlastung der Strafjustiz beigetragen hat.
+  quote: 'Die Verlagerung ist einer der Hauptgründe für die chronische Überlastung der Strafjustiz: Sie hat mit der Prüfung der Landesverweisung eine neue Aufgabe übernommen, die grossen Aufwand und hohe Kosten verursacht.'
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0abcd0756bfc
+    kindHashes:
+      teaser: 32625c4c3ff9
+      summary: c646d8365494
+      summaryEasy: b81f6c43312d
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9542
+      outputTokens: 1754
+      seconds: 8.7
+      calls: 6
+      chf: 0.010987
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«la justice pénale en est compétente»: Der deutsche Satz sagt, die Strafgerichte sind zuständig, nicht die Strafjustiz allgemein (la justice pénale).'
+      kind: actor
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob die Zuständigkeit für die Aufenthaltsbeendigung bei ausländischen Straftätern wieder den Migrationsbehörden übertragen werden soll.
+  quote: Der BR wird beauftragt, zu prüfen und Bericht zu erstatten, ob eine Gesetzesänderung zwecks Rückübertragung der Zuständigkeit zur Aufenthaltsbeendigung bei ausländischen Straftätern auf die Migrationsbehörden unter den Gesichtspunkten der Entlastung der Strafjustiz; der Verfahrensdauer; und der mit der Ausschaffungsinitiative beabsichtigten Verschärfung der Praxis; Optimierungspotenzial verspricht und daher angezeigt ist.
+  reason: Zitat hat 425 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:be5fdf8ef90654b2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253394
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19243
+    outputTokens: 2016
+    seconds: 27.8
+    calls: 10
+    chf: 0.004655
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.summaryEasy.3, it.summaryEasy.3]
+      changedSentences: 2
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: missing_attribution
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Das Postulat will einen Bericht über Landesverweisungen.
+      - Laut Begründung entscheiden seit 2016 Strafgerichte darüber.
+      - Zuvor machten das die Migrationsämter.
+      - Laut Begründung sind die Strafgerichte deshalb überlastet.
+      - Der Bundesrat beantragt die Annahme des Postulates.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5884
+        outputTokens: 555
+        seconds: 8.1
+        calls: 3
+        chf: 0.001399
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4721
+        outputTokens: 774
+        seconds: 3.7
+        calls: 3
+        chf: 0.005155
+        structuredOutput: json_schema

@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 25.3616, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253616
+number: '25.3616'
+title:
+  de: Zusammenarbeit mit europäischen Ländern zur Entwicklung und zum Bau von Verteidigungssystemen, die für die Schweiz von Nutzen sind
+  fr: Collaborer avec les pays européens pour développer et construire des systèmes de défense utiles à la Suisse
+  it: Collaborare con i Paesi europei per sviluppare e costruire sistemi di difesa utili alla Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt die Prüfung industrieller Kooperationen bei der Entwicklung von Rüstungs- und Sicherheitsmaterial.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, mögliche industrielle Kooperationen bei der Entwicklung und Produktion von Rüstungs- und Sicherheitsmaterial zu prüfen. Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Das Postulat fordert eine Prüfung von Kooperationen.
+      facts: [f1]
+    - text: Es geht um die Entwicklung von Rüstungs- und Sicherheitsmaterial.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le postulat demande l'examen de coopérations industrielles pour le développement de matériel de défense et de sécurité.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner les coopérations industrielles possibles pour le développement et la production de matériel de défense et de sécurité. Le Conseil fédéral propose le rejet du postulat.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Le postulat demande d'examiner des coopérations.
+      facts: [f1]
+    - text: Il s'agit du développement de matériel de défense et de sécurité.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il postulato chiede l'esame di collaborazioni industriali per lo sviluppo di materiale di difesa e sicurezza.
+      facts: [f1]
+    summary:
+    - text: Il postulato incarica il Consiglio federale di esaminare possibili collaborazioni industriali per lo sviluppo e la produzione di materiale di difesa e sicurezza. Il Consiglio federale propone di respingere il postulato.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Il postulato chiede di esaminare delle collaborazioni.
+      facts: [f1]
+    - text: Riguarda lo sviluppo di materiale di difesa e sicurezza.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll mögliche industrielle Kooperationen bei der Entwicklung und Produktion von Rüstungs- und Sicherheitsmaterial prüfen.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit den schweizerischen Berufsverbänden und den betroffenen europäischen Instanzen mögliche industrielle Kooperationen im Bereich der Entwicklung und Produktion von Rüstungs- und Sicherheitsmaterial zu prüfen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der Kooperationen ist die Belebung des Schweizer Rüstungssektors und die Sicherung einer technischen Basis für die Armee.
+  quote: dies, um den Rüstungssektor in der Schweiz neu zu beleben und gleichzeitig der Armee eine technische Basis zu verschaffen, die im Ernstfall Bestand haben kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Schweizer Rüstungsunternehmen ohne Exporte nicht überleben können.
+  quote: Man muss wissen, dass die Schweizer Rüstungsunternehmen ohne Exporte nicht überleben können.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung umfasst die Schweizer Rüstungs- und Dual-Use-Industrie mehr als 3000 Unternehmen und 140'000 Arbeitsplätze.
+  quote: Die Schweizer Rüstungs- und Dual-Use-Industrie, die laut Wirtschaftsforschungsinstitut BAK mehr als 3000 Unternehmen und 140'000 Arbeitsplätze umfasst, wird nicht ausreichend unterstützt.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht die Rüstungspolitische Strategie vor, die sicherheitsrelevante Technologie- und Industriebasis sowie die verteidigungskritische Industriebasis zu erhalten und zu stärken.
+  quote: Entsprechend zeigt die Strategie auf, dass die sicherheitsrelevante Technologie- und Industriebasis (STIB) und die verteidigungskritische Industriebasis (VIB) als deren Kern erhalten und gestärkt werden muss.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat eine interdepartementale Arbeitsgruppe aus VBS, EDA, EFD und WBF zur Umsetzung der Rüstungspolitischen Strategie eingesetzt.
+  quote: Hierzu wird eine interdepartementale Arbeitsgruppe bestehend aus VBS, EDA, EFD und WBF eingesetzt.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 48.4, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: cbc11205a060
+    kindHashes:
+      teaser: 14f28a93c806
+      summary: 72a418f8d99b
+      summaryEasy: a3cfff9ad134
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4462
+      outputTokens: 462
+      seconds: 2.8
+      calls: 3
+      chf: 0.004063
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:22:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:363fc220b267837b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253616
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121011'
+    business: 20240027
+    de:
+      name: Bundesamt für Kultur
+      abbreviation: BAK
+    fr:
+      name: Office fédéral de la culture
+      abbreviation: OFC
+    it:
+      name: Ufficio federale della cultura
+      abbreviation: UFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11199
+    outputTokens: 1198
+    seconds: 19.2
+    calls: 5
+    chf: 0.002719
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

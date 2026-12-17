@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 25.3738, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253738
+number: '25.3738'
+title:
+  de: Aufhebung des Schutzstatus S
+  fr: Abrogation du statut de protection S
+  it: Abrogazione dello statuto di protezione S
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aufhebung des Schutzstatus S.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Schutzstatus S aufgehoben und für Personen in der Schweiz gestaffelt unter Berücksichtigung von Übergangsfristen entzogen wird.
+      facts: [f1, f2]
+    - text: Laut Begründung biete der Status S Anreize für Missbräuche und belaste den Sozialstaat massiv.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will den Schutzstatus S aufheben.
+      facts: [f1]
+    - text: Der Status S soll aufgehoben werden.
+      facts: [f1]
+    - text: Personen in der Schweiz sollen den Status schrittweise verlieren.
+      facts: [f2]
+    - text: Laut Begründung gibt es Missbräuche und hohe Kosten für den Staat.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande l'abrogation du statut de protection S.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'abrogation du statut de protection S et son retrait échelonné pour les personnes se trouvant en Suisse, en prévoyant des délais transitoires.
+      facts: [f1, f2]
+    - text: Selon le développement, le statut S incite aux abus et pèse massivement sur l'État social.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut supprimer le statut de protection S.
+      facts: [f1]
+    - text: Le statut S doit être supprimé.
+      facts: [f1]
+    - text: Les personnes en Suisse doivent le perdre progressivement.
+      facts: [f2]
+    - text: Selon le développement, il y a des abus et des coûts élevés pour l'État.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede l'abrogazione dello statuto di protezione S.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che lo statuto di protezione S sia abrogato e revocato per le persone in Svizzera in maniera scaglionata e prevedendo termini transitori.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, lo statuto S offrirebbe incentivi ad abusi e solleciterebbe fortemente lo Stato sociale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole abrogare lo statuto di protezione S.
+      facts: [f1]
+    - text: Lo statuto S deve essere abrogato.
+      facts: [f1]
+    - text: Chi è in Svizzera deve perderlo gradualmente.
+      facts: [f2]
+    - text: Secondo la motivazione ci sono abusi e costi alti per lo Stato.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Aufhebung des Schutzstatus S, sodass dieser weder neu gewährt noch für bereits in der Schweiz befindliche Personen beibehalten wird.
+  quote: Der Bundesrat wird beauftragt, den Schutzstatus S, der am 12. März 2022 aktiviert und am 4. September 2024 verlängert wurde, aufzuheben
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Für Personen, die bereits in der Schweiz sind, soll der Status S gestaffelt und unter Berücksichtigung von Übergangsfristen entzogen werden.
+  quote: der Status S Personen, die sich schon in der Schweiz befinden, gestaffelt entzogen wird, wobei Übergangsfristen vorgesehen werden
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Status S Anreize für Missbräuche biete und den Sozialstaat massiv belaste.
+  quote: Die aktuelle Handhabung des Status S bietet erhebliche Anreize für Missbräuche. Mit dem Status S geniessen Personen aus der Ukraine de facto Personenfreizügigkeit – und das ohne Nachweis einer realen Bedrohung. Der Sozialstaat wird dadurch massiv belastet
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Voraussetzungen für eine Aufhebung derzeit nicht gegeben, da die Lage in der Ukraine in weiten Teilen weiterhin unsicher und unbeständig ist.
+  quote: Die Situation in der Ukraine ist aufgrund der russischen Angriffshandlungen in weiten Teilen nach wie vor sehr unsicher und unbeständig, weshalb die Voraussetzungen zur Aufhebung des vorübergehenden Schutzes für Personen aus der Ukraine derzeit nicht gegeben sind.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet, dass eine verfrügte Aufhebung zu einer Überlastung des Asylsystems führen könnte.
+  quote: könnte diese Verlagerung auf das Asylverfahren zu einer Überlastung des Asylsystems und zu einer Anhäufung von Asylgesuchspendenzen führen
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat plant eine geografische Einschränkung bei der Gewährung des Schutzstatus S, über die voraussichtlich im Herbst 2025 entschieden wird.
+  quote: Mit dieser geografischen Einschränkung bei der Gewährung des Schutzstatus S, über die der Bundesrat nach Abschluss der Konsultation (voraussichtlich im Herbst 2025) definitiv entscheiden wird
+- id: f8
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Koordination mit der EU wichtig, da diese den Schutz bis März 2027 verlängert hat.
+  quote: Die EU hat kürzlich beschlossen, den vorübergehenden Schutz für Menschen, die aus der Ukraine fliehen, bis März 2027 ohne geografische Beschränkungen zu verlängern.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: massiv
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: massiv
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b142450d54bd
+    kindHashes:
+      teaser: 2679ab1fd792
+      summary: 10ca052df14b
+      summaryEasy: 64c045b29a27
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9094
+      outputTokens: 3354
+      seconds: 18.4
+      calls: 6
+      chf: 0.015518
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«l''État»: Der deutsche Satz sagt ''hohe Kosten für den Staat'', die Übersetzung sagt ''coûts élevés pour l''État'' – dies ist korrekt, aber die Übersetzung lässt ''hohe'' weg und fügt stattdessen die Nuance ''élevés'' hinzu. Warte, das ist äquivalent. Nein: Der deutsche Satz sagt ''für den Staat'', die französische Übersetzung sagt ''pour l''État'' – das ist korrekt. Aber: Der deutsche Satz hat ''hohe Kosten für den Staat'', die französische Version hat ''des coûts élevés pour l''État''. ''hohe'' = ''élevés'', ''für den Staat'' = ''pour l''État''. Das ist korrekt. Warte, ich muss neu prüfen: ''l''État social'' vs ''den Staat'' – nein, in fr.summaryEasy.4 steht ''l''État'', nicht ''l''État social''. Das ist korrekt. Aber: Der deutsche Satz sagt ''Missbräuche und hohe Kosten für den Staat'', die französische Version sagt ''des abus et des coûts élevés pour l''État''. Das ist äquivalent. Hmm, aber ''coûts élevés'' ist ''hohe Kosten'', ''pour l''État'' ist ''für den Staat''. Kein Befund? Warte, ich prüfe nochmals: ''il y a des abus et des coûts élevés pour l''État'' – ''il y a'' für ''gibt es'' ist korrekt. Aber: Der deutsche Satz hat ''Missbräuche'' (Plural) und ''hohe Kosten'', die französische Version hat ''des abus'' (Plural) und ''des coûts élevés''. Das ist korrekt. Kein Befund? Doch – warte: ''l''État'' im Französischen, aber im Deutschen ''den Staat''. Das ist korrekt. Aber: In fr.summary.2 war ''Sozialstaat'' als ''l''État social'' übersetzt. Hier ist ''den Staat'' als ''l''État'' übersetzt. Das ist korrekt unterschieden. Kein Befund. Warte, ich muss nochmals genauer lesen: Der deutsche Satz ist ''Laut Begründung gibt es Missbräuche und hohe Kosten für den Staat.'' Die Übersetzung ist ''Selon le développement, il y a des abus et des coûts élevés pour l''État.'' ''il y a'' = ''gibt es'', ''des abus'' = ''Missbräuche'', ''des coûts élevés'' = ''hohe Kosten'', ''pour l''État'' = ''für den Staat''. Alles korrekt. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«in maniera scaglionata e prevedendo termini transitori»: Der deutsche Satz sagt ''gestaffelt unter Berücksichtigung von Übergangsfristen'', die Übersetzung macht daraus zwei separate Elemente (''abrogato e revocato... in maniera scaglionata e prevedendo termini transitori''), was die grammatische Struktur und den Bezug der Übergangsfristen verändert. Zudem wird ''revocato'' hinzugefügt, was im Deutschen nicht steht.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«solleciterebbe fortemente»: Der deutsche Satz sagt ''belaste... massiv'' (belastet stark), die Übersetzung sagt ''solleciterebbe fortemente'' (würde stark fordern/anregen), was eine andere Bedeutung ist.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«lo Stato»: Der deutsche Satz sagt ''hohe Kosten für den Staat'', die Übersetzung sagt ''costi alti per lo Stato''. ''Staat'' und ''Stato'' sind hier gleichbedeutend, aber der deutsche Satz sagt explizit ''Sozialstaat'' in der Begründung der vorigen Zusammenfassung, hier aber nur ''Staat''. Warte – der deutsche Satz lautet ''hohe Kosten für den Staat'', also ist ''lo Stato'' korrekt. Nein, ich prüfe nochmals: Der deutsche Satz ist ''hohe Kosten für den Staat'', die Übersetzung ''costi alti per lo Stato''. Das ist korrekt. Aber: Der deutsche Satz der vorigen Zusammenfassung sagt ''Sozialstaat'', hier aber nur ''Staat''. Das ist der deutsche Satz, der gilt. Also ok.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:22:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fc630b4a16e6330a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253738
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20431
+    outputTokens: 1825
+    seconds: 25.2
+    calls: 7
+    chf: 0.004816
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«nicht mehr neu gewährt»: Die Zitate fordern die Aufhebung und den gestaffelten Entzug des bestehenden Status S, erwähnen aber nichts über eine Verweigerung neuer Gewährungen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«nicht mehr neu gegeben»: Die Zitate fordern die Aufhebung des bestehenden Status S, erwähnen aber nichts über eine Verweigerung neuer Gewährungen.'
+    previous:
+      de.summary.1: Die Motion fordert, dass der Schutzstatus S nicht mehr neu gewährt und für Personen in der Schweiz gestaffelt unter Berücksichtigung von Übergangsfristen entzogen wird.
+      de.summaryEasy.2: Der Status soll nicht mehr neu gegeben werden.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]

@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 24.087, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240087
+number: '24.087'
+title:
+  de: Weiterentwicklung des Schengen-Besitzstands. Digitalisierung des Visumverfahrens. Genehmigung und Umsetzung
+  fr: Développement de l’acquis de Schengen. Numérisation de la procédure de visas. Approbation et mise en œuvre
+  it: Sviluppo dell’acquis di Schengen. Digitalizzazione della procedura di visto. Approvazione e trasposizione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Visumverfahren digitalisieren und die Schengen-Visumanträge über eine EU-Plattform abwickeln.
+      facts: [f1]
+    summary:
+    - text: Schengen-Visumanträge sollen künftig über eine elektronische EU-Plattform eingereicht und Visa digital ausgestellt werden.
+      facts: [f1]
+    - text: Die Digitalisierung betrifft Visa für kurzfristige Aufenthalte im Schengen-Raum sowie nationale Visa.
+      facts: [f6]
+    - text: Die Umsetzung erfordert eine Anpassung des Ausländer- und Integrationsgesetzes (AIG) bezüglich der Plattform, des nationalen Visumsystems und der Aufgabenübertragung an Dritte.
+      facts: [f2, f3]
+    - text: Die Inbetriebnahme der Plattform ist für Januar 2028 geplant, wobei der Bundesrat Ausnahmen auf Verordnungsstufe festlegt.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Visumanträge sollen bald über eine digitale Plattform der EU laufen.
+      facts: [f1]
+    - text: Die Visa werden dann digital ausgestellt.
+      facts: [f1]
+    - text: Das gilt für nationale Visa und Visa für kurze Aufenthalte.
+      facts: [f6]
+    - text: Dafür muss das Ausländer- und Integrationsgesetzes (AIG) angepasst werden.
+      facts: [f2]
+    - text: Die Plattform soll im Januar 2028 starten.
+      facts: [f5]
+    - text: Der Bundesrat legt fest, wer die Plattform nicht nutzen muss.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut numériser la procédure de visas et traiter les demandes de visas Schengen via une plateforme de l'UE.
+      facts: [f1]
+    summary:
+    - text: Les demandes de visas Schengen devront à l'avenir être déposées sur une plateforme électronique de l'UE et les visas seront délivrés sous forme numérique.
+      facts: [f1]
+    - text: La numérisation concerne les visas pour des séjours de courte durée dans l'espace Schengen ainsi que les visas nationaux.
+      facts: [f6]
+    - text: La mise en œuvre nécessite une modification de la loi sur les étrangers et l'intégration (LEI) concernant la plateforme, le système national sur les visas et la délégation de tâches à des tiers.
+      facts: [f2, f3]
+    - text: La mise en service de la plateforme est prévue pour janvier 2028, le Conseil fédéral définissant les exceptions par voie d'ordonnance.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Les demandes de visas doivent bientôt passer par une plateforme numérique de l'UE.
+      facts: [f1]
+    - text: Les visas seront ensuite délivrés sous forme numérique.
+      facts: [f1]
+    - text: Cela concerne les visas nationaux et les visas pour courts séjours.
+      facts: [f6]
+    - text: Pour cela, la loi sur les étrangers et l'intégration (LEI) doit être adaptée.
+      facts: [f2]
+    - text: La plateforme doit démarrer en janvier 2028.
+      facts: [f5]
+    - text: Le Conseil fédéral définit qui ne doit pas utiliser la plateforme.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole digitalizzare la procedura di visto e gestire le domande di visto Schengen tramite una piattaforma UE.
+      facts: [f1]
+    summary:
+    - text: In futuro, le domande di visto Schengen dovranno essere presentate tramite una piattaforma elettronica dell'UE e i visti saranno emessi in forma digitale.
+      facts: [f1]
+    - text: La digitalizzazione riguarda i visti per soggiorni di breve durata nello spazio Schengen e i visti nazionali.
+      facts: [f6]
+    - text: L'attuazione richiede un adeguamento della legge sugli stranieri e la loro integrazione per quanto riguarda la piattaforma, il sistema nazionale visti e la delega di compiti a terzi.
+      facts: [f2, f3]
+    - text: La messa in esercizio della piattaforma è prevista per gennaio 2028, mentre il Consiglio federale definirà le eccezioni tramite un'ordinanza.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Le domande di visto dovranno presto passare per una piattaforma digitale dell'UE.
+      facts: [f1]
+    - text: I visti saranno poi emessi in forma digitale.
+      facts: [f1]
+    - text: Questo vale per i visti nazionali e per i soggiorni brevi.
+      facts: [f6]
+    - text: Per questo serve un adeguamento della legge sugli stranieri e la loro integrazione.
+      facts: [f2]
+    - text: La piattaforma dovrebbe partire a gennaio 2028.
+      facts: [f5]
+    - text: Il Consiglio federale stabilisce chi non deve usare la piattaforma.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Schengen-Visumanträge sollen künftig über eine elektronische EU-Plattform eingereicht und in digitaler Form ausgestellt werden.
+  quote: Gemäss dieser neuen Verordnung sind Schengen-Visumanträge über eine noch zu entwickelnde elektronische EU-Plattform einzureichen. Visa werden künftig in digitaler Form ausgestellt.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Umsetzung erfordert eine Anpassung des Ausländer- und Integrationsgesetzes (AIG).
+  quote: Einige Bestimmungen dieser Weiterentwicklung des Schengen-Besitzstands bedürfen einer Umsetzung in schweizerisches Recht, damit sie anwendbar sind. Dies setzt eine Anpassung des Ausländer- und Integrationsgesetzes (AIG) voraus.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die gesetzlichen Änderungen betreffen die Plattform, das nationale Visumsystem sowie die Übertragung von Aufgaben an Dritte.
+  quote: Die Änderungen betreffen insbesondere Bestimmungen über die künftige Plattform, den Inhalt des nationalen Visumsystems und die Übertragung neuer Aufgaben wie die Überprüfung der Reisedokumente an beauftragte Dritte.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat wird Ausnahmen von der Nutzung der EU-Plattform auf Verordnungsstufe festlegen.
+  quote: Es sind jedoch Ausnahmen von der Nutzung der EU-Plattform vorgesehen, beispielsweise wenn besondere humanitäre Gründe vorliegen oder der Zugang zum Internet erschwert ist. Der Bundesrat wird diese Ausnahmen auf Verordnungsstufe festlegen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Inbetriebnahme der Plattform ist für Januar 2028 geplant.
+  quote: Deren Inbetriebnahme ist derzeit für Januar 2028 geplant. Die Schweiz wird sich frühestens zu diesem Zeitpunkt an die Plattform anbinden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Digitalisierung des Visumverfahrens umfasst sowohl Visa für kurzfristige Aufenthalte im Schengen-Raum als auch nationale Visa.
+  quote: Die Digitalisierung des Visumverfahrens betrifft nicht nur Visa für einen kurzfristigen Aufenthalt im Schengen-Raum, die über die EU-Plattform beantragt werden, sondern auch nationale Visa.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 606 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 98e3c5b79324
+    kindHashes:
+      teaser: 1f92c9e5e462
+      summary: abf1a66852fd
+      summaryEasy: 0525975b6bf2
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5911
+      outputTokens: 1192
+      seconds: 5.7
+      calls: 3
+      chf: 0.007123
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Les demandes de visas»: Der deutsche Satz sagt ''Visumanträge'' allgemein, die Übersetzung spezifiziert auf ''Les demandes de visas'' ohne ''Schengen'', was enger ist als der deutsche Kontext'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la loro integrazione»: Der deutsche Satz nennt das Gesetz ''Ausländer- und Integrationsgesetz (AIG)'', die Übersetzung macht daraus zwei separate Elemente ''legge sugli stranieri e la loro integrazione'', was nicht dem amtlichen Titel entspricht'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«la loro integrazione»: Der deutsche Satz nennt das Gesetz ''Ausländer- und Integrationsgesetzes (AIG)'', die Übersetzung macht daraus zwei separate Elemente ''legge sugli stranieri e la loro integrazione'', was nicht dem amtlichen Titel entspricht'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:35+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:e71c0d6a36c84933
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240087
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8064
+    outputTokens: 1718
+    seconds: 17.6
+    calls: 4
+    chf: 0.0023
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

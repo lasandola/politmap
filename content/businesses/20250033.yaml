@@ -1,0 +1,380 @@
+# KI-Texte zu Geschäft 25.033, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250033
+number: '25.033'
+title:
+  de: Zivildienstgesetz. Änderung
+  fr: Loi fédérale sur le service civil. Modification
+  it: Legge sul servizio civile. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Zulassungen zum Zivildienst durch sechs Massnahmen senken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will mit sechs Massnahmen die Zulassungen zum Zivildienst senken. Damit soll der verfassungsrechtlichen Vorgabe Nachachtung verschafft werden, dass keine Wahlfreiheit zwischen Militär- und Zivildienst besteht.
+      facts: [f1, f2]
+    - text: Neu sollen Personen nach bestandener Rekrutenschule mindestens 150 Zivildiensttage leisten müssen, während Personen mit allen absolvierten Ausbildungstagen der Armee nicht mehr zugelassen werden.
+      facts: [f3, f4]
+    - text: Zudem sieht der Bundesrat eine jährliche Einsatzpflicht ab dem Kalenderjahr nach der Zulassung vor.
+      facts: [f5]
+    - text: Ab dem 1. Januar 2026 wird ein Rückgang der Zulassungen auf 4'000 Personen pro Jahr erwartet.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will weniger Personen in den Zivildienst zulassen.
+      facts: [f1]
+    - text: Es soll keine freie Wahl zwischen Militär- und Zivildienst geben.
+      facts: [f2]
+    - text: Nach bestandener Rekrutenschule müssen Gesuchsteller mindestens 150 Tage leisten.
+      facts: [f3]
+    - text: Wer alle Ausbildungstage der Armee absolviert hat, kommt nicht mehr in den Zivildienst.
+      facts: [f4]
+    - text: Es gibt eine jährliche Pflicht für Einsätze.
+      facts: [f5]
+    - text: Diese Pflicht gilt ab dem Jahr nach der Zulassung.
+      facts: [f5]
+    - text: Ab dem 1. Januar 2026 wird ein Rückgang auf 4'000 Zulassungen pro Jahr angenommen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut réduire les admissions au service civil par six mesures.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut réduire le nombre d’admissions au service civil au moyen de six mesures. Il s'agit ainsi de faire appliquer la disposition constitutionnelle selon laquelle il n’y a pas de libre choix entre le service militaire et le service civil de remplacement.
+      facts: [f1, f2]
+    - text: Désormais, les personnes ayant effectué leur école de recrues devraient accomplir au moins 150 jours de service civil, tandis que les militaires ayant effectué tous leurs jours de service d'instruction ne seraient plus admis.
+      facts: [f3, f4]
+    - text: De plus, le Conseil fédéral prévoit l'obligation d'accomplir une période de service chaque année dès l'année civile qui suit l'admission.
+      facts: [f5]
+    - text: À partir du 1er janvier 2026, une diminution des admissions à 4000 personnes par année est attendue.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut réduire les admissions au service civil.
+      facts: [f1]
+    - text: Il ne doit pas y avoir de libre choix entre le service militaire et le service civil.
+      facts: [f2]
+    - text: Après l'école de recrues, les requérants doivent effectuer au moins 150 jours.
+      facts: [f3]
+    - text: Ceux qui ont fini tous leurs jours de service d'instruction ne sont plus admis.
+      facts: [f4]
+    - text: Il y a une obligation d'effectuer un service chaque année.
+      facts: [f5]
+    - text: Cette obligation commence l'année après l'admission.
+      facts: [f5]
+    - text: Dès le 1er janvier 2026, on prévoit une baisse à 4000 admissions par an.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole ridurre le ammissioni al servizio civile attraverso sei misure.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende ridurre le ammissioni al servizio civile attraverso sei misure. In questo modo si vuole garantire l'applicazione della disposizione costituzionale secondo cui non vi è libertà di scelta tra servizio militare e servizio civile.
+      facts: [f1, f2]
+    - text: In futuro, le persone che hanno superato la scuola reclute dovranno prestare almeno 150 giorni di servizio civile, mentre non saranno più ammesse le persone che hanno già assolto tutti i giorni d'istruzione dell'esercito.
+      facts: [f3, f4]
+    - text: Inoltre, il Consiglio federale prevede un obbligo d'impiego annuale a partire dall'anno civile successivo all'ammissione.
+      facts: [f5]
+    - text: A partire dal 1° gennaio 2026 è previsto un calo delle ammissioni a 4000 persone all'anno.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole ammettere meno persone al servizio civile.
+      facts: [f1]
+    - text: Non deve esserci libera scelta tra servizio militare e servizio civile.
+      facts: [f2]
+    - text: Dopo la scuola reclute i richiedenti devono prestare almeno 150 giorni.
+      facts: [f3]
+    - text: Chi ha assolto tutti i giorni d'istruzione dell'esercito non è più ammesso.
+      facts: [f4]
+    - text: Esiste un obbligo annuale per gli impieghi.
+      facts: [f5]
+    - text: Questo obbligo vale dall'anno dopo l'ammissione.
+      facts: [f5]
+    - text: Dal 1° gennaio 2026 si prevede un calo a 4000 ammissioni all'anno.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Zulassungen zum Zivildienst durch sechs Massnahmen zu senken.
+  quote: Er will mit sechs Massnahmen die Zulassungen zum Zivildienst senken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll verhindert werden, dass die Wahl zwischen Militär- und Zivildienst frei ist.
+  quote: Damit wird auch der verfassungsrechtlichen Vorgabe Nachachtung verschafft, dass keine Wahlfreiheit zwischen Militärdienst und zivilem Ersatzdienst (Zivildienst) besteht.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Für Personen, die die Rekrutenschule bestanden haben, soll eine Mindestleistung von 150 Zivildiensttagen gelten.
+  quote: Es soll neu der Grundsatz gelten, dass nach bestandener Rekrutenschule alle Gesuchsteller minimal 150 Zivildiensttage leisten müssen
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Personen, die sämtliche Ausbildungstage der Armee bereits absolviert haben, sollen nicht mehr zum Zivildienst zugelassen werden.
+  quote: Militärdienstpflichtige, die bereits alle Ausbildungstage der Armee geleistet haben, sollen nicht zum Zivildienst zugelassen werden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Es wird eine jährliche Einsatzpflicht ab dem Kalenderjahr nach der Zulassung eingeführt.
+  quote: Neu findet zudem eine Angleichung des Dienstleistungsrhythmus von Militär- und Zivildienst statt. Es gilt eine jährliche Einsatzpflicht ab dem Kalenderjahr nach der Zulassung.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat erwartet nach dem Inkrafttreten der Änderungen am 1. Januar 2026 einen Rückgang der Zulassungen auf jährlich 4'000 Personen.
+  quote: Mit Inkrafttreten der Änderungen des Zivildienstgesetzes per 01.01.2026 wird ein Rückgang der Zulassungen auf 4'000 Personen pro Jahr angenommen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 613 Zeichen, Ziel 600
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 736 Zeichen, Ziel 600
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 691 Zeichen, Ziel 600
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5d4b17e8869a
+    kindHashes:
+      teaser: f0e01d0bb2fc
+      summary: 1221c2e7c398
+      summaryEasy: d0d98e0c4331
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 12154
+      outputTokens: 2917
+      seconds: 16.2
+      calls: 6
+      chf: 0.016043
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«militaires»: Der deutsche Satz sagt ''Personen mit allen absolvierten Ausbildungstagen der Armee'', nicht ''Militärs'' als Berufsgruppe.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«requérants»: Der deutsche Satz sagt ''Gesuchsteller'', was korrekt wäre, aber ''requérants'' ist eine falsche Übersetzung – es müsste ''candidats'' oder ähnlich sein. Tatsächlich: Der deutsche Satz sagt ''Gesuchsteller'', die französische Übersetzung verwendet ''requérants'' statt der korrekten Bezeichnung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«richiedenti»: Der deutsche Satz sagt «Gesuchsteller», die Übersetzung sagt «richiedenti» (Antragsteller/Bewerber). Gemeint sind Personen, die bereits zugelassen sind und den Dienst leisten müssen, nicht diejenigen, die erst einen Antrag stellen.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:59+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:96b7415457217bcd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250033
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121028'
+    business: 20250033
+    de:
+      name: Bundesamt für Zivildienst
+      abbreviation: ZIVI
+    fr:
+      name: Office fédéral du service civil
+      abbreviation: CIVI
+    it:
+      name: Ufficio federale del servizio civile
+      abbreviation: CIVI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18084
+    outputTokens: 2335
+    seconds: 25.3
+    calls: 7
+    chf: 0.004551
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«um die fehlende Wahlfreiheit zwischen Militär- und Zivildienst zu gewährleisten»: Die Zitate sagen, dass keine Wahlfreiheit besteht (Tatsache), nicht dass der Bundesrat sie ''gewährleisten'' will (Zweck). Der Zweck der Massnahmen ist die Zulassungssenkung, nicht die Gewährleistung der fehlenden Wahlfreiheit.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Wer die Rekrutenschule bestanden hat»: Das Zitat sagt ''nach bestandener Rekrutenschule alle Gesuchsteller'', nicht ''wer die Rekrutenschule bestanden hat''. Es geht um den Zeitpunkt nach der RS, nicht um eine Bedingung des Bestehens für alle.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: '«sollen nur noch 4''000 Personen pro Jahr zugelassen werden»: Das Zitat sagt, ein Rückgang auf 4''000 ''wird angenommen'' (Erwartung/Prognose), nicht dass 4''000 ''zugelassen werden sollen'' (Ziel/Obergrenze).'
+    previous:
+      de.summary.1: Der Bundesrat will mit sechs Massnahmen die Zulassungen zum Zivildienst senken, um die fehlende Wahlfreiheit zwischen Militär- und Zivildienst zu gewährleisten.
+      de.summaryEasy.3: Wer die Rekrutenschule bestanden hat, muss mindestens 150 Tage leisten.
+      de.summaryEasy.7: Ab dem 1. Januar 2026 sollen nur noch 4'000 Personen pro Jahr zugelassen werden.
+    changedSentences: 3
+    retranslated: [fr.summary.1, fr.summaryEasy.3, fr.summaryEasy.7, it.summary.1, it.summaryEasy.3, it.summaryEasy.7]

@@ -17,7 +17,7 @@ facts:
 - id: f1
   field: title
   lang: de
-  statement: Das Geschäft befasst sich mit völkerrechtlichen Verpflichtungen im Zusammenhang mit der Lage in Palästina.
+  statement: Die Petition befasst sich mit völkerrechtlichen Verpflichtungen im Zusammenhang mit der Lage in Palästina.
   quote: Völkerrechtliche Verpflichtungen zur Lage in Palästina
 checks:
   status: fail
@@ -82,7 +82,7 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.18.1
+  configVersion: 0.19.1
   promptVersion: '11'
   promptHash: 9a9f3c01ebac
   glossaryVersion: 0.1.0
@@ -162,7 +162,7 @@ generated:
   usage:
     inputTokens: 591
     outputTokens: 63
-    seconds: 0.9
+    seconds: 0.8
     calls: 1
     chf: 0.000143
     structuredOutput: json_schema

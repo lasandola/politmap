@@ -1,0 +1,360 @@
+# KI-Texte zu Geschäft 25.3420, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253420
+number: '25.3420'
+title:
+  de: Einführung der Sicherheitsdienstpflicht
+  fr: Introduction de l'obligation de servir dans la sécurité
+  it: Introduzione dell'obbligo di prestare servizio di sicurezza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Sicherheitsdienstpflicht so schnell wie möglich einführt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt die schnellstmögliche Einführung der Sicherheitsdienstpflicht, um die Alimentierung von Armee und Zivilschutz zu sichern.
+      facts: [f1, f2]
+    - text: Laut Kommission und Kantonen ist die Variante der Sicherheitsdienstpflicht der bedarfsorientierten Dienstpflicht vorzuziehen.
+      facts: [f3]
+    - text: Der Bundesrat führt aus, dass dies zusätzliche Kosten und Aufgaben für Bund und Kantone hätte, und beantragt, die Motion abzulehnen.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert die Einführung der Sicherheitsdienstpflicht.
+      facts: [f1]
+    - text: Laut Kommission muss die Alimentierung von Armee und Zivilschutz gesichert werden.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass dies mehr Kosten und Arbeit für Bund und Kantone bedeutet.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral introduise l'obligation de servir dans la sécurité le plus rapidement possible.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'introduction le plus rapidement possible de l'obligation de servir dans la sécurité afin d'assurer l'alimentation de l'armée et de la protection civile.
+      facts: [f1, f2]
+    - text: Selon le développement, la variante de l'obligation de servir dans la sécurité est à privilégier par rapport à la variante de l'obligation de servir axée sur les besoins, d'après la commission et les cantons.
+      facts: [f3]
+    - text: Le Conseil fédéral explique que cela engendrerait des coûts et des tâches supplémentaires pour la Confédération et les cantons, et propose de rejeter la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande l'introduction de l'obligation de servir dans la sécurité.
+      facts: [f1]
+    - text: Selon le développement, la commission veut assurer l'alimentation de l'armée et de la protection civile.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que cela signifie plus de coûts et de travail pour la Confédération et les cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale introduca l'obbligo di prestare servizio di sicurezza al più presto.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede l'introduzione il più rapidamente possibile dell'obbligo di prestare servizio di sicurezza per garantire l'apporto di personale in seno all'esercito e alla protezione civile.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, la Commissione e i Cantoni ritengono che la variante «Obbligo di prestare servizio di sicurezza» sia da preferire alla variante «Obbligo di prestare servizio orientato al fabbisogno».
+      facts: [f3]
+    - text: Il Consiglio federale espone che ciò comporterebbe costi e compiti supplementari per la Confederazione e per i Cantoni e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede l'introduzione dell'obbligo di prestare servizio di sicurezza.
+      facts: [f1]
+    - text: Secondo la motivazione, la Commissione chiede di garantire il personale per l'esercito e la protezione civile.
+      facts: [f2]
+    - text: Il Consiglio federale dice che ciò comporta più costi e lavoro per Confederazione e Cantoni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Sicherheitsdienstpflicht so schnell wie möglich einführen.
+  quote: Der Bundesrat wird beauftragt, die Sicherheitsdienstpflicht schnellst möglichst einzuführen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Kommission begründet die Motion mit der Notwendigkeit, die Alimentierung von Armee und Zivilschutz dringend zu sichern.
+  quote: Die Alimentierung der Armee und des Zivilschutzes müssen dringend gesichert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Kommission und Rückmeldungen der Kantone ist die Variante der Sicherheitsdienstpflicht der bedarfsorientierten Dienstpflicht vorzuziehen.
+  quote: Aus Sicht der Kommission und Rückmeldung der Kantone ist die Dringlichkeit gegeben und die Variante "Sicherheitsdienstpflicht" der Variante "bedarfsorientierte Dienstpflicht" vorzuziehen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass die Sicherheitsdienstpflicht für Bund und Kantone zusätzliche Kosten und Aufgaben zur Folge hätte.
+  quote: Weil die Sicherheitsdienstpflicht sowohl für Bund als auch Kantone zusätzliche Aufgaben und Kosten zur Folge hätte, soll die Aufgabenteilung zwischen Bund und Kantonen in diesem Modell im Rahmen des Projekts «Entflechtung 27 – Aufgabenteilung Bund-Kantone» mit den Kantonen geprüft werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte zunächst die Auswirkungen von Revisionen des Bevölkerungs- und Zivilschutzgesetzes sowie des Zivildienstgesetzes abwarten.
+  quote: Er will abwarten, bis belastbare Erkenntnisse zur Auswirkung der Revisionen von Bevölkerungs- und Zivilschutzgesetz (BZG; SR 520.1) und Zivildienstgesetz (ZDG; SR 824.0) vorliegen, die darauf abzielen, die Alimentierung von Armee und Zivilschutz zu verbessern.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.1, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f8b090e6a822
+    kindHashes:
+      teaser: 1b7e1fe31eb7
+      summary: d45793fbd681
+      summaryEasy: 0ef8db1849a8
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Kantonen»: Das Zitat spricht von «Rückmeldung der Kantone», nicht dass die Kantone selbst eine Präferenz äussern. Die Kommission bevorzugt die Variante aufgrund der Rückmeldungen, nicht gemeinsam mit den Kantonen.'
+    usage:
+      inputTokens: 10214
+      outputTokens: 2724
+      seconds: 16.9
+      calls: 6
+      chf: 0.0143
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«d''après la commission et les cantons»: Der deutsche Satz sagt nur ''laut Kommission und Kantonen'' bzw. ''Laut Kommission'' – die Übersetzung fügt explizit ''d''après la commission et les cantons'' hinzu, was im Deutschen nicht steht. Im Deutschen steht ''Laut Kommission und Kantonen'', was bereits beide enthält. Die Übersetzung ist redundant aber nicht falsch. Warte: Der deutsche Satz lautet ''Laut Kommission und Kantonen ist die Variante...'' – das ist bereits im Deutschen. Die Übersetzung sagt ''d''après la commission et les cantons'', das entspricht ''Laut Kommission und Kantonen''. Aber die Übersetzung hat zusätzlich ''Selon le développement'' am Anfang. Der deutsche Satz hat ''Laut Kommission'' – nicht ''Laut Begründung''. Die Übersetzung fügt ''Selon le développement'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt nur ''Laut Kommission'', nicht ''Laut Begründung''. Die Übersetzung fügt ''Selon le développement'' hinzu, was im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«signifie»: Der deutsche Satz sagt ''bedeutet'', was ''signifie'' entspricht. Aber der deutsche Satz hat ''Der Bundesrat sagt, dass dies mehr Kosten und Arbeit... bedeutet'', während die Übersetzung ''Le Conseil fédéral dit que cela signifie plus de coûts et de travail...'' sagt. Das ist korrekt. Warte nochmals: Der deutsche Satz lautet ''Der Bundesrat sagt, dass dies mehr Kosten und Arbeit für Bund und Kantone bedeutet.'' Die Übersetzung sagt ''Le Conseil fédéral dit que cela signifie plus de coûts et de travail pour la Confédération et les cantons.'' ''signifie'' = ''bedeutet'', ''plus'' = ''mehr''. Das ist korrekt. Aber: Der deutsche Originaltext des Geschäfts sagt ''Der Bundesrat führt aus, dass dies zusätzliche Kosten und Aufgaben für Bund und Kantone hätte''. Der deutsche Satz hier ist ''Der Bundesrat sagt, dass dies mehr Kosten und Arbeit für Bund und Kantone bedeutet.'' Die Übersetzung entspricht dem deutschen Satz. Aber ''sagt'' statt ''führt aus'' und ''mehr Kosten und Arbeit'' statt ''zusätzliche Kosten und Aufgaben'' sind im deutschen Satz bereits so. Also ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«la Commissione chiede»: Der deutsche Satz sagt «laut Kommission» (Zuschreibung), nicht dass die Kommission selbst fordert.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5209/20261211T151955Z
+  downloadedAt: '2026-12-11T15:20:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0eabc8d08a856f2f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253420
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15893
+    outputTokens: 1982
+    seconds: 24.9
+    calls: 8
+    chf: 0.003971
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«bedarfsorientierten Dienstpflicht»: Die Zitate sagen, die Sicherheitsdienstpflicht sei der Variante «bedarfsorientierte Dienstpflicht» vorzuziehen, nicht dass sie selbst eine «bedarfsorientierte Dienstpflicht» ist.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«mehr Personal»: Die Zitate sprechen von «Alimentierung» und «dringend gesichert werden», nicht explizit von «mehr Personal».'
+    previous:
+      de.summary.2: Laut Kommission und Kantonen sei diese Variante der bedarfsorientierten Dienstpflicht vorzuziehen.
+      de.summaryEasy.2: Die Armee und der Zivilschutz brauchen laut Kommission mehr Personal.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt die schnellstmögliche Einführung der Sicherheitsdienstpflicht, um die Alimentierung von Armee und Zivilschutz zu sichern.
+      - Laut Kommission und Kantonen ist die Variante der Sicherheitsdienstpflicht der bedarfsorientierten Dienstpflicht vorzuziehen.
+      - Der Bundesrat führt aus, dass dies zusätzliche Kosten und Aufgaben für Bund und Kantone hätte, und beantragt, die Motion abzulehnen.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1947
+        outputTokens: 263
+        seconds: 4.2
+        calls: 1
+        chf: 0.000495
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

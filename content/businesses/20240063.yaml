@@ -1,0 +1,310 @@
+# KI-Texte zu Geschäft 24.063, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240063
+number: '24.063'
+title:
+  de: Ja zu einer unabhängigen, freien Schweizer Währung mit Münzen oder Banknoten (Bargeld ist Freiheit). Volksinitiative und direkter Gegenentwurf
+  fr: Oui à une monnaie suisse libre et indépendante sous forme de pièces ou de billets (l’argent liquide, c’est la liberté). Initiative populaire et contre-projet direct
+  it: Sì a una valuta svizzera indipendente e libera con monete o banconote (Il denaro contante è libertà). Iniziativa popolare e controprogetto diretto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative fordert die Sicherstellung der Bargeldversorgung und eine Abstimmung bei einem Währungswechsel.
+      facts: [f1, f2]
+    summary:
+    - text: Die Volksinitiative «Ja zu einer unabhängigen, freien Schweizer Währung mit Münzen oder Banknoten (Bargeld ist Freiheit)» verlangt, dass Münzen oder Banknoten stets in ausreichender Menge verfügbar sein müssen.
+      facts: [f1]
+    - text: Zudem soll ein allfälliger Ersatz des Schweizerfrankens durch eine andere Währung Volk und Ständen zur Abstimmung unterbreitet werden.
+      facts: [f2]
+    - text: Der Bundesrat lehnt die Initiative ab, schlägt jedoch einen direkten Gegenentwurf vor, der den Franken als Währung und die Bargeldversorgung neu in der Verfassung verankert.
+      facts: [f3, f4]
+    - text: Er beantragt, den Gegenentwurf zusammen mit der Initiative zur Abstimmung zu bringen.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Volksinitiative will genug Bargeld für alle.
+      facts: [f1]
+    - text: Ein Wechsel der Währung soll nur nach einer Abstimmung geschehen.
+      facts: [f2]
+    - text: Der Bundesrat lehnt die Initiative ab.
+      facts: [f3]
+    - text: Er schlägt einen eigenen Gegenentwurf vor.
+      facts: [f4]
+    - text: Dieser will den Franken und die Bargeldversorgung in der Verfassung festschreiben.
+      facts: [f3, f4]
+    - text: Der Bundesrat will beide Vorlagen zur Abstimmung bringen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: L'initiative populaire demande la garantie de l'approvisionnement en numéraire et un vote en cas de changement de monnaie.
+      facts: [f1, f2]
+    summary:
+    - text: L'initiative populaire « Oui à une monnaie suisse libre et indépendante sous forme de pièces ou de billets (l’argent liquide, c’est la liberté) » demande que les pièces de monnaie et les billets de banque soient toujours disponibles en quantité suffisante.
+      facts: [f1]
+    - text: De plus, tout projet de remplacement du franc suisse par une autre monnaie doit être soumis au vote du peuple et des cantons.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette l'initiative, mais propose un contre-projet direct qui inscrit le franc comme monnaie et l'approvisionnement en numéraire dans la Constitution.
+      facts: [f3, f4]
+    - text: Il propose de soumettre le contre-projet au vote du peuple et des cantons en même temps que l'initiative.
+      facts: [f5]
+    summaryEasy:
+    - text: L'initiative populaire veut assez d'argent liquide pour tous.
+      facts: [f1]
+    - text: Un changement de monnaie doit se faire après un vote.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette l'initiative.
+      facts: [f3]
+    - text: Il propose son propre contre-projet.
+      facts: [f4]
+    - text: Celui-ci veut inscrire le franc et le numéraire dans la Constitution.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral veut soumettre les deux projets au vote.
+      facts: [f5]
+  it:
+    teaser:
+    - text: L'iniziativa popolare chiede la garanzia dell'approvvigionamento in denaro contante e il voto in caso di cambio valuta.
+      facts: [f1, f2]
+    summary:
+    - text: L'iniziativa popolare «Sì a una valuta svizzera indipendente e libera con monete o banconote (Il denaro contante è libertà)» chiede che le monete o le banconote siano sempre disponibili in quantità sufficiente.
+      facts: [f1]
+    - text: Inoltre, l'eventuale sostituzione del franco svizzero con un'altra valuta deve essere sottoposta al voto del Popolo e dei Cantoni.
+      facts: [f2]
+    - text: Il Consiglio federale respinge l'iniziativa, ma propone un controprogetto diretto che iscrive nella Costituzione il franco come valuta e la garanzia dell'approvvigionamento in denaro contante.
+      facts: [f3, f4]
+    - text: Propone di sottoporre il controprogetto al voto unitamente all'iniziativa.
+      facts: [f5]
+    summaryEasy:
+    - text: L'iniziativa popolare vuole abbastanza denaro contante per tutti.
+      facts: [f1]
+    - text: Il cambio della valuta deve avvenire solo dopo una votazione.
+      facts: [f2]
+    - text: Il Consiglio federale respinge l'iniziativa.
+      facts: [f3]
+    - text: Propone un proprio controprogetto.
+      facts: [f4]
+    - text: Questo vuole fissare il franco e il denaro contante nella Costituzione.
+      facts: [f3, f4]
+    - text: Il Consiglio federale vuole sottoporre entrambi i testi al voto.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative fordert, dass Münzen oder Banknoten stets in ausreichender Menge verfügbar sein müssen.
+  quote: Die am 15. Februar 2023 eingereichte Volksinitiative «Ja zu einer unabhängigen, freien Schweizer Währung mit Münzen oder Banknoten (Bargeld ist Freiheit)» von der Freiheitlichen Bewegung Schweiz fordert, dass Münzen oder Banknoten stets in genügender Menge zur Verfügung stehen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Initiative verlangt, dass eine mögliche Ersetzung des Schweizerfrankens durch eine andere Währung einer Abstimmung durch Volk und Stände unterzogen wird.
+  quote: Ausserdem soll ein allfälliger Ersatz des Schweizerfrankens durch eine andere Währung Volk und Ständen zur Abstimmung unterbreitet werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen die Sicherstellung der Bargeldversorgung und der Franken als Währung der Schweiz neu in der Verfassung verankert werden.
+  quote: Er lehnt die Volksinitiative ab, sieht aber vor, die Sicherstellung der Bargeldversorgung und den Franken als Währung der Schweiz neu in der Verfassung zu verankern.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der direkte Gegenentwurf des Bundesrates sieht eine Ergänzung von Artikel 99 der Bundesverfassung durch zwei spezifische Sätze vor.
+  quote: 'Der Artikel soll basierend auf den Bestimmungen im NBG und dem WZG um zwei Sätze ergänzt werden: «Die schweizerische Währung ist der Franken» und «Die Schweizerische Nationalbank gewährleistet die Bargeldversorgung».'
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, den direkten Gegenentwurf zusammen mit der Initiative zur Abstimmung zu bringen und empfiehlt die Ablehnung der Initiative sowie die Zustimmung zum Gegenentwurf.
+  quote: Der Bundesrat beantragt den eidgenössischen Räten, den direkten Gegenentwurf gleichzeitig mit der Initiative Volk und Ständen zur Abstimmung zu unterbreiten mit der Empfehlung, die Volksinitiative abzulehnen und dem direkten Gegenentwurf zuzustimmen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 605 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 659 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 609 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 8fc47b94ea47
+    kindHashes:
+      teaser: 7b1eb863af4a
+      summary: 369e426a5509
+      summaryEasy: '161034283526'
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7677
+      outputTokens: 1149
+      seconds: 4.7
+      calls: 4
+      chf: 0.008053
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«propre»: Der deutsche Satz sagt nicht «eigenen»/«sein eigenes», sondern nur «einen Gegenentwurf». Das Wort «eigenen» ist eine Hinzufügung.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:32+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:76cdbe5fea5a7d91
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240063
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9329
+    outputTokens: 1715
+    seconds: 23.2
+    calls: 4
+    chf: 0.002552
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

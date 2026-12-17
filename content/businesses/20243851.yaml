@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 24.3851, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243851
+number: '24.3851'
+title:
+  de: Rasche Einführung der digitalen Unterschriftensammlung
+  fr: Introduction rapide de la récolte électronique de signatures
+  it: Rapida introduzione della raccolta elettronica delle firme
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt die Einführung digitaler Unterschriftensammlungen für Initiativen und Referenden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Unterschriftensammlungen für Initiativen und Referenden künftig über digitale Kanäle erfolgen sollen.
+      facts: [f1]
+    - text: Der Bundesrat soll dafür die rechtlichen Grundlagen schaffen und eine Technologieplattform einführen.
+      facts: [f2]
+    - text: Laut Bundesrat sollte die digitale Sammlung die papierbasierte Sammlung ergänzen und nicht ersetzen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert digitale Unterschriften für Initiativen und Referenden.
+      facts: [f1]
+    - text: Der Bundesrat soll die Gesetze und die Technik dafür schaffen.
+      facts: [f2]
+    - text: Der Bundesrat will Papier-Unterschriften behalten und nur ergänzen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande l'introduction de la récolte électronique de signatures pour les initiatives et les référendums.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les signatures à l'appui des initiatives populaires et des demandes de référendum soient récoltées à l'avenir au moyen de canaux numériques.
+      facts: [f1]
+    - text: Le Conseil fédéral doit créer les bases légales nécessaires à cet effet et introduire une plateforme technologique.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la récolte électronique devrait compléter la récolte sur papier et non la remplacer.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande des signatures numériques pour les initiatives et les référendums.
+      facts: [f1]
+    - text: Le Conseil fédéral doit créer les lois et la technique pour cela.
+      facts: [f2]
+    - text: Le Conseil fédéral veut garder le papier et seulement compléter.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede l'introduzione della raccolta elettronica delle firme per le iniziative e i referendum.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che la raccolta di firme per le iniziative e i referendum avvenga in futuro tramite canali digitali.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe creare le basi legali a tal fine e introdurre una piattaforma tecnologica.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la raccolta digitale dovrebbe integrare e non sostituire quella su carta.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede firme digitali per iniziative e referendum.
+      facts: [f1]
+    - text: Il Consiglio federale deve creare le leggi e la tecnica.
+      facts: [f2]
+    - text: Il Consiglio federale vuole mantenere le firme su carta.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Unterschriftensammlungen für Initiativen und Referenden künftig über digitale Kanäle erfolgen sollen.
+  quote: Unterschriftensammlungen für Initiativen und Referenden sollen künftig über digitale Kanäle stattfinden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die rechtlichen Grundlagen schaffen und die entsprechende Technologieplattform einführen.
+  quote: Der Bundesrat wird beauftragt, dafür die rechtlichen Grundlagen zu schaffen und die Technologieplattform bzw. die notwendigen digitalen Anwendungen einzuführen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das aktuelle System der handschriftlichen Sammlung veraltet, ineffizient und fehleranfällig sei.
+  quote: Das System ist veraltet, ineffizient, fehleranfällig und ermöglicht Missbräuche, etwa durch gefälschte Unterschriften.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung könnten zur Registrierung die E-ID, die AHV-Nummer oder das Scannen von ID/Pass genutzt werden.
+  quote: In Frage kommen etwa die Identifikation über eine E-ID, über die Angabe der AHV-Nummer oder über das Scannen von ID/Pass.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hat die Bundeskanzlei beauftragt, ein Vorprojekt für beschränkte praktische Versuche mit E-Collecting auszuarbeiten.
+  quote: Der Bundesrat hat als Folge der Erkenntnisse aus dem oben genannten Postulatsbericht die Bundeskanzlei beauftragt, ein Vorprojekt zu starten, das unter Einbezug von Kantonen und Gemeinden, interessierten Akteuren aus Politik und Zivilgesellschaft sowie der Wissenschaft und Fachkreisen die Grundlagen für beschränkte, praktische Versuche mit E-Collecting ausarbeitet
+- id: f6
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates sollte E-Collecting die papierbasierte Sammlung ergänzen und nicht ersetzen.
+  quote: Nach Ansicht des Bundesrates sollten allfällige Arbeiten im Zusammenhang mit E-Collecting unter den Prämissen aufgenommen werden, dass zunächst in begrenztem Umfang Erfahrungen mit E-Collecting gesammelt werden sollen und dass E-Collecting die Unterschriftensammlung auf Papier nicht ersetzen, sondern ergänzen würde.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 62340378f6a6
+    kindHashes:
+      teaser: b98d152125a6
+      summary: 404864eb61db
+      summaryEasy: 958af0aa930c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4875
+      outputTokens: 1372
+      seconds: 6.1
+      calls: 3
+      chf: 0.007041
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Une motion»: Der deutsche Satz sagt ''Eine Motion'', nicht ''Die Motion'' – aber das ist kein Befund. Kein Befund: ''digitale Unterschriften'' vs ''digitale Unterschriftensammlungen'' ist nur ungenau, keine neue Tatsache. Warte, prüfe nochmals: ''des signatures numériques'' = ''digitale Unterschriften'' vs ''digitale Unterschriftensammlungen''. Das ist eine leichte Bedeutungsverschiebung, aber keine neue Tatsache. Tatsächlich ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«seulement compléter»: Der deutsche Satz sagt ''nur ergänzen'', das Französische sagt ''seulement compléter'' – aber ''compléter'' ohne Objekt ist unklar. Warte: ''garder le papier et seulement compléter'' – ''nur ergänzen'' vs ''seulement compléter''. ''Compléter'' ohne Objekt ergibt ''nur ergänzen'', das ist gleich. Aber ''garder le papier'' = ''Papier behalten'' vs ''Papier-Unterschriften behalten''. Das ist leicht ungenau, aber kein Befund. Nein, warte: Der deutsche Satz sagt ''Der Bundesrat will Papier-Unterschriften behalten'', das Französische sagt ''Le Conseil fédéral veut garder le papier''. ''Le papier'' = ''das Papier'', nicht ''Papier-Unterschriften''. Aber das ist nur ungenau, keine neue Tatsache. Tatsächlich ok.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«vuole mantenere»: Der deutsche Satz sagt, der Bundesrat will Papier-Unterschriften ''behalten und nur ergänzen''; die Übersetzung lässt ''nur ergänzen'' weg und behauptet stattdessen, er wolle die Papierunterschriften ''mantenere'' (beibehalten), was den Ergänzungsaspekt ausblendet und eine andere Nuance suggeriert.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:999fd6cf38f1974e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243851
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9954
+    outputTokens: 1441
+    seconds: 16.0
+    calls: 4
+    chf: 0.002567
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

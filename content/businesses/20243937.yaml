@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 24.3937, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243937
+number: '24.3937'
+title:
+  de: Wegweisungsverfügungen sind rascher und konsequenter zu vollziehen
+  fr: Les décisions de renvoi doivent être exécutées plus rapidement et plus systématiquement
+  it: Esecuzione più rapida e sistematica delle decisioni di allontanamento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Wegweisungsverfügungen des SEM durch die Kantone innerhalb der Ausreisefristen vollzogen werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen, damit die Kantone Wegweisungsverfügungen des SEM innert der gesetzlichen Ausreisefristen vollziehen.
+      facts: [f1]
+    - text: Laut Begründung führt die Vollzugszuständigkeit der Kantone zu einer uneinheitlichen Umsetzung.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert den Vollzug von Wegweisungsverfügungen innerhalb der Ausreisefristen.
+      facts: [f1]
+    - text: Die Kantone sollen Wegweisungsverfügungen des SEM rechtzeitig vollziehen.
+      facts: [f1]
+    - text: Laut Begründung machen die Kantone dies nicht überall gleich.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que les décisions de renvoi du SEM soient exécutées par les cantons dans les délais de départ.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures pour que les cantons exécutent les décisions de renvoi du SEM dans les délais fixés par la loi.
+      facts: [f1]
+    - text: Selon le développement, la compétence d'exécution des cantons conduit à une mise en œuvre hétérogène.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande que les décisions de renvoi soient exécutées dans les délais de départ.
+      facts: [f1]
+    - text: Les cantons doivent exécuter les décisions de renvoi du SEM à temps.
+      facts: [f1]
+    - text: Selon le développement, les cantons ne le font pas partout de la même façon.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che i Cantoni eseguano le decisioni di allontanamento della SEM entro i termini di partenza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'adozione di misure affinché i Cantoni eseguano le decisioni di allontanamento della SEM entro i termini di partenza prescritti.
+      facts: [f1]
+    - text: Secondo la motivazione, la competenza cantonale in materia di esecuzione porta a un'attuazione non uniforme.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede l'esecuzione delle decisioni di allontanamento entro i termini di partenza.
+      facts: [f1]
+    - text: I Cantoni devono eseguire le decisioni di allontanamento della SEM in tempo.
+      facts: [f1]
+    - text: Secondo la motivazione, i Cantoni non lo fanno tutti allo stesso modo.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen ergreifen, damit die Kantone Wegweisungsverfügungen des SEM innerhalb der gesetzlichen Ausreisefristen vollziehen.
+  quote: Der Bundesrat wird beauftragt, die nötigen Massnahmen zu ergreifen, um sicherzustellen, dass die Wegweisungsverfügungen des SEM durch die Kantone innert der gesetzlich vorgegebenen Ausreisefristen vollzogen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Zuständigkeit für den Vollzug einer Wegweisungsverfügung liegt bei dem Kanton, dem die asylsuchende Person zugewiesen ist.
+  quote: Der Vollzug der Wegweisungsverfügung ist nicht mehr Aufgabe des SEM, sondern jenes Kantons, dem die betreffende asylsuchende Person zugewiesen ist
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Vollzugszuständigkeit der Kantone zu einer uneinheitlichen Umsetzung der Wegweisungsverfügungen führt.
+  quote: In der Praxis zeigt sich, dass die Vollzugszuständigkeit der Kantone dazu führt, dass Wegweisungsverfügungen nicht überall gleich vollzogen werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat richten sich die Ausreisefristen in den Wegweisungsverfügungen an die weggewiesenen Personen und nicht an die Kantone.
+  quote: Diese Fristen richten sich allerdings nicht an die Kantone, sondern an die weggewiesenen Personen selber.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine zwangsweise Rückführung erst erfolgt, wenn die betroffene Person die Ausreisefrist ungenutzt verstreichen lässt.
+  quote: Erst wenn die betroffene Person die ihr eigeräumte Ausreisefrist ungenutzt verstreichen lässt, wird eine Wegweisung zwangsweise vollzogen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bund kann Subventionen streichen, wenn ein Kanton seine Vollzugsaufgaben mangelhaft erfüllt und keine entschuldbaren Gründe vorliegen.
+  quote: Gestützt auf Artikel 89b AsylG kann der Bund die Subventionen streichen, wenn ein Kanton seine Vollzugsaufgaben nicht oder nur mangelhaft erfüllt und keine entschuldbaren Gründe vorliegen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 12425171432a
+    kindHashes:
+      teaser: 2b83d6fdb578
+      summary: a368ade4d683
+      summaryEasy: d26b9c5bc46e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13785
+      outputTokens: 2078
+      seconds: 10.5
+      calls: 9
+      chf: 0.014505
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«dans les délais de départ»: Der deutsche Satz sagt «innerhalb der Ausreisefristen», die Übersetzung sagt «dans les délais de départ» (innerhalb der Abreisefristen). «Ausreise» und «départ» sind nicht gleichbedeutend: «Ausreise» bedeutet Verlassen des Landes, «départ» bedeutet allgemein Abreise/Abfahrt. Zudem ist «dans les délais de départ» eine unübliche Formulierung, die eine andere Nuance suggeriert.'
+      kind: addition
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:444d27fe8c68124a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243937
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17463
+    outputTokens: 1508
+    seconds: 17.5
+    calls: 7
+    chf: 0.004096
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«schnellere Ausreisen von Personen»: Die Motion fordert, dass Kantone Wegweisungsverfügungen des SEM innerhalb der gesetzlichen Ausreisefristen vollziehen, nicht generell schnellere Ausreisen von Personen.'
+    previous:
+      de.summaryEasy.1: Eine Motion fordert schnellere Ausreisen von Personen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 25.3428, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253428
+number: '25.3428'
+title:
+  de: Landesverweisungen durch Strafbefehl
+  fr: Expulsion par ordonnance pénale
+  it: Espulsioni tramite decreto d'accusa
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, Landesverweisungen gegen Ausländer ohne Aufenthaltsrecht auch im Strafbefehlsverfahren zu ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Gesetzesanpassung, um Landesverweisungen gegen Ausländer ohne Aufenthaltsrecht auch im Strafbefehlsverfahren zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung würde dies die Justiz entlasten, während die Rechte der Beschuldigten durch die Einsprachemöglichkeit erhalten blieben.
+      facts: [f2, f3]
+    - text: Der Bundesrat lehnt die Motion ab, da die Sanktion für dieses Verfahren unangemessen schwer und kaum praktikabel sei.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Die Motion will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Ausländer ohne Aufenthaltsrecht sollen auch per Strafbefehl aus der Schweiz gewiesen werden.
+      facts: [f1]
+    - text: Laut Begründung soll das die Justiz entlasten.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+    - text: Er findet die Strafe für dieses Verfahren zu schwer.
+      facts: [f4]
+    - text: Zudem sei die Umsetzung kaum praktikabel.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande de permettre l'expulsion d'étrangers sans droit de séjour par ordonnance pénale.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification des bases légales afin de permettre l'expulsion d'étrangers sans droit de séjour par ordonnance pénale.
+      facts: [f1]
+    - text: Selon le développement, cela déchargerait la justice, tandis que les droits des prévenus seraient préservés par la possibilité de former opposition.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose de rejeter la motion, car la sanction serait trop lourde pour cette procédure et difficilement applicable en pratique.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: La motion veut un changement de la loi.
+      facts: [f1]
+    - text: Les étrangers sans droit de séjour seraient expulsés par ordonnance pénale.
+      facts: [f1]
+    - text: Selon le développement, cela doit décharger la justice.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+    - text: Il trouve la sanction trop lourde pour cette procédure.
+      facts: [f4]
+    - text: De plus, la mise en œuvre serait peu pratique.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di consentire l'espulsione di stranieri senza diritto di soggiorno anche tramite decreto d'accusa.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede una modifica delle basi legali per consentire di ordinare un'espulsione di stranieri senza diritto di soggiorno anche nella procedura di decreto d'accusa.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò sgraverebbe la giustizia, mentre i diritti degli imputati rimarrebbero garantiti grazie alla possibilità di interporre un'opposizione.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché la sanzione per questa procedura sarebbe eccessivamente severa e difficilmente praticabile.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: La mozione vuole una modifica della legge.
+      facts: [f1]
+    - text: Gli stranieri senza diritto di soggiorno dovrebbero essere espulsi anche per decreto d'accusa.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve sgravare la giustizia.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    - text: Ritiene che la pena sia troppo severa per questa procedura.
+      facts: [f4]
+    - text: Inoltre, l'attuazione sarebbe difficilmente praticabile.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesanpassung, um Landesverweisungen gegen Ausländer ohne Aufenthaltsrecht auch im Strafbefehlsverfahren zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, eine Anpassung der gesetzlichen Grundlagen vorzulegen, welche die Anordnung einer Landesverweisung gegenüber Ausländern ohne Aufenthaltsrecht auch im Strafbefehlsverfahren ermöglicht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch den Wegfall einer zwingenden Anklage vor Gericht die Justiz entlastet würde.
+  quote: Für die Schaffung dieser Möglichkeit spricht, dass in diesen Fällen eine Anklage vor Gericht nicht mehr zwingend erforderlich ist, wodurch die Justiz entlastet wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung bleibt die Möglichkeit der unbegründeten Einsprache innerhalb von 10 Tagen für die Beschuldigten bestehen.
+  quote: Die Rechte der Beschuldigten bleiben erhalten, weil ihnen weiterhin die Möglichkeit der unbegründeten Einsprache innerhalb von 10 Tagen gem. Art. 354 StPO zur Verfügung steht, um das ordentliche Verfahren in Gang zu setzen.
+- id: f4
+  field: response
+  lang: de
+  statement: Aus Sicht des Bundesrates ist die Landesverweisung eine für das Strafbefehlsverfahren unangemessen schwere Sanktion.
+  quote: Aus der Sicht des Bundesrates stellt sie daher eine für das Strafbefehlsverfahren unangemessen schwere Sanktion dar.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Regelung kaum praktikabel sei, da die Abklärung des rechtmässigen Aufenthalts zu Mehraufwand bei den Staatsanwaltschaften führen würde.
+  quote: Die vorgeschlagene Regelung ist daher bei Strafbefehlen, die in grosser Zahl erlassen werden, kaum praktikabel. Sie würde zu erhöhter Unsicherheit und zu einem Mehraufwand bei den Staatsanwaltschaften führen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 91030c157e83
+    kindHashes:
+      teaser: badf2de76709
+      summary: 94570421a58a
+      summaryEasy: d1d9ba889b66
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 12185
+      outputTokens: 2617
+      seconds: 16.2
+      calls: 7
+      chf: 0.015162
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«expulsés»: Der deutsche Satz sagt «aus der Schweiz gewiesen», die französische Übersetzung lässt «aus der Schweiz» weg.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«la pena»: Der deutsche Satz sagt ''die Strafe'', meint aber im Kontext die Sanktion (Landesverweis als Strafbefehlsfolge, nicht allgemein ''die Strafe'') – jedoch im Kontext der vorherigen Sätze ist dies konsistent. Nein, eigentlich ok: ''die Strafe'' = ''la pena'' im Kontext des Strafbefehlsverfahrens. Warte: Der deutsche Satz sagt ''die Strafe für dieses Verfahren'', die Übersetzung ''la pena sia troppo severa per questa procedura'' – das ist korrekt. Aber: Der deutsche Originalsatz [it.summary.3] sagt ''die Sanktion für dieses Verfahren''. Hier in [it.summaryEasy.5] steht im Deutschen ''die Strafe'', nicht ''Sanktion''. Das ist eine andere Wortwahl, aber ''Strafe'' ist im Kontext des Strafbefehlsverfahrens angemessen. Prüfung: [it.summary.3] ''Sanktion'' → [it.summaryEasy.5] ''Strafe''. Das ist eine leichte Verschiebung, aber im Kontext desselben Sachverhalts (Strafbefehlsverfahren) nicht falsch. Verdict: ok.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:dfcf32cd29568166
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253428
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19993
+    outputTokens: 1745
+    seconds: 21.1
+    calls: 8
+    chf: 0.004697
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«beantragt die Ablehnung»: Der Bundesrat ''beantragt'' nicht; er gibt eine Stellungnahme ab mit einem Antrag auf Ablehnung. Das Zitat responseProposal lautet nur «Ablehnung», ohne dass der Bundesrat als Antragsteller genannt wird. Die amtlichen Angaben nennen die Kommission für Rechtsfragen Nationalrat als Urheber der Motion, nicht den Bundesrat.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da die Sanktion für dieses Verfahren unangemessen schwer und kaum praktikabel sei.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

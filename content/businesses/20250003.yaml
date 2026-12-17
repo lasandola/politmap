@@ -1,0 +1,265 @@
+# KI-Texte zu Geschäft 25.003, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250003
+number: '25.003'
+title:
+  de: Staatsrechnung 2024
+  fr: Compte d'Etat 2024
+  it: Consuntivo di Stato 2024
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat legt die Staatsrechnung 2024 vor.
+      facts: [f1]
+    summary:
+    - text: Der Bund schliesst das Jahr 2024 mit einem Finanzierungsdefizit von 80 Millionen Franken ab.
+      facts: [f1]
+    - text: Im ordentlichen Haushalt wird ein Finanzierungsüberschuss von etwa 800 Millionen Franken ausgewiesen.
+      facts: [f3]
+    - text: Im Vergleich zum Vorjahr sind die Einnahmen um 5,8% und die Ausgaben um 4% gestiegen.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bund schliesst das Jahr 2024 mit einem Minus ab.
+      facts: [f1]
+    - text: Das Finanzierungsdefizit beträgt 80 Millionen Franken.
+      facts: [f1]
+    - text: Im ordentlichen Haushalt gibt es einen Überschuss von etwa 800 Millionen Franken.
+      facts: [f3]
+    - text: Die Einnahmen stiegen um 5,8% und die Ausgaben um 4%.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral présente le Compte d'Etat 2024.
+      facts: [f1]
+    summary:
+    - text: La Confédération clôt l'année 2024 avec un déficit de financement de 80 millions de francs.
+      facts: [f1]
+    - text: Au compte ordinaire, un excédent de financement d'environ 800 millions de francs est dégagé.
+      facts: [f3]
+    - text: Par rapport à l'année précédente, les recettes ont augmenté de 5,8 % et les dépenses de 4 %.
+      facts: [f2]
+    summaryEasy:
+    - text: La Confédération termine l'année 2024 avec un déficit.
+      facts: [f1]
+    - text: Le déficit de financement est de 80 millions de francs.
+      facts: [f1]
+    - text: Le compte ordinaire présente un excédent d'environ 800 millions de francs.
+      facts: [f3]
+    - text: Les recettes ont augmenté de 5,8 % et les dépenses de 4 %.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale presenta il Consuntivo di Stato 2024.
+      facts: [f1]
+    summary:
+    - text: La Confederazione chiude l'anno 2024 con un deficit di finanziamento di 80 milioni di franchi.
+      facts: [f1]
+    - text: Nel bilancio ordinario viene registrata un'eccedenza di finanziamento di circa 800 milioni di franchi.
+      facts: [f3]
+    - text: Rispetto all'anno precedente, le entrate sono aumentate del 5,8% e le uscite del 4%.
+      facts: [f2]
+    summaryEasy:
+    - text: La Confederazione chiude l'anno 2024 con un deficit.
+      facts: [f1]
+    - text: Il deficit di finanziamento è di 80 milioni di franchi.
+      facts: [f1]
+    - text: Nel bilancio ordinario c'è un'eccedenza di circa 800 milioni di franchi.
+      facts: [f3]
+    - text: Le entrate sono aumentate del 5,8% e le uscite del 4%.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bund schliesst das Jahr 2024 mit einem Finanzierungsdefizit von 80 Millionen Franken ab.
+  quote: Erstmals seit 2019 erzielt der Bund mit einem Finanzierungsdefizit von 80 Millionen Franken wieder ein fast ausgeglichenes Rechnungsergebnis.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Im Vergleich zum Vorjahr sind die Einnahmen um 5,8% und die Ausgaben um 4% gestiegen.
+  quote: Im Vergleich zum Vorjahr sind sowohl die Einnahmen (+5,8%) als auch die Ausgaben (+4%) stark gestiegen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Im ordentlichen Haushalt wird ein Finanzierungsüberschuss von etwa 800 Millionen Franken ausgewiesen.
+  quote: Im ordentlichen Haushalt verzeichnet der Bund einen Finanzierungsüberschuss von rund 800 Millionen Franken.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 3556d979f310
+    kindHashes:
+      teaser: 97d444987f72
+      summary: b55109d3b86e
+      summaryEasy: 201262b18552
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4662
+      outputTokens: 852
+      seconds: 5.1
+      calls: 3
+      chf: 0.005353
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Le entrate sono aumentate»: Der deutsche Satz sagt nicht «sind gestiegen» (passato prossimo), sondern «stiegen» (Präteritum/Imperfekt). Im Deutschen steht kein Hinweis auf einen Vergleich zum Vorjahr, im Italienischen impliziert «sono aumentate» einen Vergleich, der im deutschen Satz fehlt. Zudem fehlt im deutschen Satz der Bezug «Rispetto all''anno precedente» aus it.summary.3.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:01+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:6efd6ea119916db1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250003
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10027'
+    business: 20250003
+    de:
+      name: Verwaltungsdelegation
+      abbreviation: VD
+    fr:
+      name: Délégation administrative
+      abbreviation: DA
+    it:
+      name: Delegazione amministrativa
+      abbreviation: VD
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: organ.council
+    key: '1311002'
+    business: 20250003
+    de:
+      name: Vereinigte Bundesversammlung
+      abbreviation: VBV
+    fr:
+      name: Assemblée fédérale
+      abbreviation: AF
+    it:
+      name: Assemblea federale
+      abbreviation: AF
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6221
+    outputTokens: 1080
+    seconds: 12.9
+    calls: 4
+    chf: 0.001676
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

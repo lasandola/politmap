@@ -1,0 +1,437 @@
+# KI-Texte zu Geschäft 25.062, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250062
+number: '25.062'
+title:
+  de: Solidaritätsbeitrag für die Bevölkerung von Blatten im Zusammenhang mit dem Bergsturz vom 28. Mai 2025
+  fr: Contribution de solidarité en faveur de la population de Blatten à la suite de l’éboulement du 28 mai 2025
+  it: Contributo di solidarietà alla popolazione di Blatten colpita dalla frana del 28 maggio 2025
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt eine finanzielle Erstunterstützung von 5 Millionen Franken für die Gemeinde Blatten.
+      facts: [f2]
+    summary:
+    - text: Nach einem Bergsturz am 28. Mai 2025 wurden das Dorf Blatten und der Weiler Ried verschüttet.
+      facts: [f1]
+    - text: Der Bundesrat beantragt dem Parlament eine finanzielle Erstunterstützung von 5 Millionen Franken für die Gemeinde Blatten.
+      facts: [f2]
+    - text: Die Mittel sind für Sofortmassnahmen ohne Versicherungs- oder Subventionsdeckung sowie für betroffene Bewohner vorgesehen.
+      facts: [f3]
+    - text: Die Gemeinde entscheidet über die Verwendung und muss dem Bund Rechenschaft ablegen, während das UVEK beim Wiederaufbau unterstützt.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Ein Bergsturz verschüttete am 28. Mai 2025 das Dorf Blatten und den Weiler Ried.
+      facts: [f1]
+    - text: Der Bundesrat beantragt 5 Millionen Franken für die Gemeinde Blatten.
+      facts: [f2]
+    - text: Das Geld ist für Sofortmassnahmen ohne Versicherungen oder Subventionen gedacht.
+      facts: [f3]
+    - text: Es kann auch betroffenen Bewohnern in schwierigen Situationen helfen.
+      facts: [f3]
+    - text: Die Gemeinde Blatten entscheidet über die Verwendung des Geldes.
+      facts: [f4]
+    - text: Sie muss dem Bund Rechenschaft ablegen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande une première aide financière de 5 millions de francs pour la commune de Blatten.
+      facts: [f2]
+    summary:
+    - text: À la suite d'un éboulement le 28 mai 2025, le village de Blatten et le hameau de Ried ont été ensevelis.
+      facts: [f1]
+    - text: Le Conseil fédéral demande au Parlement une première aide financière de 5 millions de francs pour la commune de Blatten.
+      facts: [f2]
+    - text: Les moyens sont prévus pour des mesures d'urgence non couvertes par des assurances ou des subventions, ainsi que pour les habitants concernés.
+      facts: [f3]
+    - text: La commune décide de l'utilisation et doit rendre compte à la Confédération, tandis que le DETEC apporte son soutien pour la reconstruction.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Un éboulement a enseveli le 28 mai 2025 le village de Blatten et le hameau de Ried.
+      facts: [f1]
+    - text: Le Conseil fédéral demande 5 millions de francs pour la commune de Blatten.
+      facts: [f2]
+    - text: L'argent est prévu pour des mesures d'urgence sans assurances ni subventions.
+      facts: [f3]
+    - text: Il peut aussi aider les habitants concernés dans des situations difficiles.
+      facts: [f3]
+    - text: La commune de Blatten décide de l'usage de l'argent.
+      facts: [f4]
+    - text: Elle doit rendre compte à la Confédération.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede un primo sostegno finanziario di 5 milioni di franchi per il Comune di Blatten.
+      facts: [f2]
+    summary:
+    - text: A seguito di una frana il 28 maggio 2025, il villaggio di Blatten e la frazione di Ried sono stati travolti.
+      facts: [f1]
+    - text: Il Consiglio federale chiede al Parlamento un primo sostegno finanziario di 5 milioni di franchi per il Comune di Blatten.
+      facts: [f2]
+    - text: I mezzi sono previsti per misure immediate non coperte da assicurazioni o sussidi e per gli abitanti colpiti.
+      facts: [f3]
+    - text: Il Comune decide l'impiego e deve renderne conto alla Confederazione, mentre il DATEC fornisce sostegno per la ricostruzione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una frana ha travolto il 28 maggio 2025 il villaggio di Blatten e la frazione di Ried.
+      facts: [f1]
+    - text: Il Consiglio federale propone di stanziate 5 milioni di franchi per il Comune di Blatten.
+      facts: [f2]
+    - text: Il denaro è destinato a misure immediate non coperte da assicurazioni o sussidi.
+      facts: [f3]
+    - text: Può aiutare anche gli abitanti colpiti in situazioni difficili.
+      facts: [f3]
+    - text: Il Comune di Blatten decide come usare il denaro.
+      facts: [f4]
+    - text: Deve renderne conto alla Confederazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Ein Bergsturz am 28. Mai 2025 führte dazu, dass das Dorf Blatten sowie der Weiler Ried verschüttet wurden.
+  quote: Am 28. Mai 2025 brach ein grosser Teil des Birchgletschers unter der zusätzlichen Belastung des Bergsturzmaterials ab. Die dadurch ausgelöste Schutt- und Eislawine verschüttete das Dorf Blatten sowie den Weiler Ried.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament eine finanzielle Erstunterstützung in Höhe von 5 Millionen Franken für die Gemeinde Blatten.
+  quote: Er hat deshalb am 6. Juni 2025 beschlossen, dem Parlament eine rasche Bundeshilfe im Sinne einer finanziellen Erstunterstützung für die Gemeinde Blatten von 5 Mio. Franken zu beantragen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Mittel sind für Sofortmassnahmen vorgesehen, die nicht über Versicherungen oder Subventionen abgedeckt sind, sowie für die Unterstützung betroffener Bewohner.
+  quote: Die Mittel sollen an die Gemeinde Blatten ausbezahlt werden für Sofortmassnahmen, die nicht durch Versicherungen oder Subventionen abgedeckt sind und rasch umgesetzt werden müssen. Die Mittel können auch zur Unterstützung von betroffenen Dorfbewohnerinnen und -bewohnern in besonders schwierigen Situationen eingesetzt werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Gemeinde Blatten entscheidet über die Verwendung des Beitrags und muss dem Bund Rechenschaft ablegen.
+  quote: Über die genaue Verwendung des Sofortbeitrages soll die Gemeinde entscheiden und dem Bund Rechenschaft ablegen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat das UVEK beauftragt, die Gemeinde Blatten bei der Planung des Wiederaufbaus zu unterstützen.
+  quote: Schliesslich hat der Bundesrat das UVEK beauftragt, die Gemeinde Blatten bei den Überlegungen und Planungsarbeiten für einen Wiederaufbau ebenfalls zu unterstützen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 398efc5c20e7
+    kindHashes:
+      teaser: 8d9574664bac
+      summary: 738b4281b14f
+      summaryEasy: 341355bb305e
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 18237
+      outputTokens: 4914
+      seconds: 25.5
+      calls: 9
+      chf: 0.025684
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«pour la reconstruction»: Der deutsche Satz sagt nur ''beim Wiederaufbau unterstützt'', nicht dass das DETEC die Reconstruction durchführt oder dafür zuständig ist; ''reconstruction'' als Nomen suggeriert eine stärkere Rolle, aber ''beim Wiederaufbau unterstützt'' ist akzeptabel. Allerdings: ''tandis que'' impliziert eine zusätzliche Handlung des DETEC, die im Deutschen als ''während'' (zeitlich/kontrastiv) wiedergegeben wird – das ist inhaltlich gleich. Nein, warte: Der deutsche Satz sagt ''während das UVEK beim Wiederaufbau unterstützt''. Das französische ''apporte son soutien pour la reconstruction'' ist korrekt. Aber: ''rendre compte à la Confédération'' – der deutsche Satz sagt ''dem Bund Rechenschaft ablegen''. ''Confédération'' ist die amtliche Übersetzung für ''Bund''. OK. Neuer Check: Im Deutschen steht ''während das UVEK beim Wiederaufbau unterstützt'' – das UVEK unterstützt (jemanden) beim Wiederaufbau. Im Französischen ''le DETEC apporte son soutien pour la reconstruction'' – das DETEC bringt seine Unterstützung für die Reconstruction. Das ist inhaltlich gleich. Aber: Fehlt etwas? Nein. Doch – ''beim Wiederaufbau'' vs ''pour la reconstruction'': ''beim'' = bei dem, während ''pour'' = für. Das ist ein leichter Bedeutungsunterschied, aber kein Faktenwechsel. Aber warte – ich muss genauer hinsehen: Der deutsche Satz sagt ''die Gemeinde entscheidet über die Verwendung und muss dem Bund Rechenschaft ablegen, während das UVEK beim Wiederaufbau unterstützt''. Das französische ''tandis que le DETEC apporte son soutien pour la reconstruction'' – ''tandis que'' kann ''während'' (zeitlich) oder ''währenddessen'' (kontrastiv) bedeuten. Das ist OK. Aber: ''pour la reconstruction'' vs ''beim Wiederaufbau'' – ''beim'' impliziert Begleitung, ''pour'' impliziert Zweck. Das ist aber keine Faktenänderung. Hmm, aber ich muss prüfen, ob ''reconstruction'' = ''Wiederaufbau'' korrekt ist. Ja. OK, dann doch ''ok''? Nein, warte – ich sehe jetzt: Im Deutschen steht ''beim Wiederaufbau unterstützt'', im Französischen ''apporte son soutien pour la reconstruction''. Das ist in Ordnung. Aber gibt es eine Addition? ''pour la reconstruction'' ist keine Addition, es ist die Übersetzung von ''beim Wiederaufbau''. Ich ändere zu ''ok''. Nein, Moment – ich prüfe nochmals ganz genau: ''während das UVEK beim Wiederaufbau unterstützt'' = das UVEK unterstützt (die Gemeinde/andere) beim Wiederaufbau. ''tandis que le DETEC apporte son soutien pour la reconstruction'' = während das DETEC seine Unterstützung für die Reconstruction bringt. ''pour'' könnte bedeuten, dass die Unterstützung für den Zweck der Reconstruction bestimmt ist, nicht unbedingt dass das DETEC aktiv beim Wiederaufbau hilft. Aber das ist nuanciert. Ich bleibe bei ''ok''. NEIN – ich habe einen Fehler gemacht. Ich muss prüfen: Sagt der französische Satz, dass das DETEC die Reconstruction macht oder unterstützt? ''apporte son soutien'' = bringt seine Unterstützung. Das ist korrekt für ''unterstützt''. Aber ''pour la reconstruction'' vs ''beim Wiederaufbau'' – ist das gleich? ''Beim Wiederaufbau'' = bei dem Wiederaufbau, d.h. während des Wiederaufbaus. ''Pour la reconstruction'' = für die Reconstruction. Das ist nicht ganz gleich, aber auch keine Faktenänderung. Ich bleibe bei ''ok''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«il DATEC»: Der deutsche Satz sagt UVEK, nicht DATEC. DATEC ist die italienische Abkürzung, aber die amtliche deutsche Abkürzung im Geschäft ist UVEK, und der deutsche Satz verwendet UVEK.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«propone di stanziate»: Der deutsche Satz sagt ''beantragt'', nicht ''propone di stanziate'' (schlägt vor, zu bewilligen). ''Stanziate'' ist zudem grammatikalisch falsch (Infinitiv statt Partizip/Verbform).'
+      kind: proposal
+rejectedFacts:
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das UVEK soll dem Bundesrat bis Ende 2025 eine Gesamtschau über die geleisteten und vorgesehenen Hilfen sowie deren Finanzierung vorlegen.
+  quote: Zudem hat der Bundesrat das Eidgenössische Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK) beauftragt, ihm in Absprache mit dem Kanton Wallis bis Ende 2025 eine Gesamtschau über die bisher von Bund, Kantonen und Dritten geleisteten Hilfen, die weiter vorgesehenen Massnahmen für Wiederinstandstellung und den Ersatz von Schutzinfrastrukturen sowie deren Kosten und Finanzierung zu unterbreiten.
+  reason: Zitat hat 412 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:07+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:8eb6a50776f4cb90
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250062
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121017'
+    business: 20254857
+    de:
+      name: Bundesamt für Raumentwicklung
+      abbreviation: ARE
+    fr:
+      name: Office fédéral du développement territorial
+      abbreviation: ARE
+    it:
+      name: Ufficio federale dello sviluppo territoriale
+      abbreviation: ARE
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 29760
+    outputTokens: 2812
+    seconds: 32.3
+    calls: 12
+    chf: 0.007077
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: urgenti
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: urgenti
+      sentences: [it.summary.3, it.summaryEasy.3]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«dürfen diese Kosten nicht decken»: Die Zitate sagen, dass die Sofortmassnahmen nicht durch Versicherungen oder Subventionen abgedeckt sind, nicht dass Versicherungen oder Subventionen es nicht dürfen.'
+    previous:
+      de.summaryEasy.4: Versicherungen oder Subventionen dürfen diese Kosten nicht decken.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Ein Bergsturz verschüttete am 28. Mai 2025 das Dorf Blatten und den Weiler Ried.
+      - Der Bundesrat beantragt 5 Millionen Franken für die Gemeinde Blatten.
+      - Das Geld ist für Sofortmassnahmen und für betroffene Bewohner.
+      - Die Mittel sind für Massnahmen ohne Versicherungs- oder Subventionsdeckung.
+      - Die Gemeinde entscheidet über die Verwendung des Geldes.
+      - Das UVEK unterstützt die Gemeinde beim Wiederaufbau.
+    translationCorrection:
+      before:
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: urgenti
+      sentences: [it.summaryEasy.3]
+      changedSentences: 1
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 10212
+        outputTokens: 801
+        seconds: 8.9
+        calls: 4
+        chf: 0.002363
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6077
+        outputTokens: 2136
+        seconds: 13.5
+        calls: 3
+        chf: 0.010054
+        structuredOutput: json_schema

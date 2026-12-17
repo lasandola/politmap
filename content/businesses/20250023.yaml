@@ -1,0 +1,401 @@
+# KI-Texte zu Geschäft 25.023, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250023
+number: '25.023'
+title:
+  de: Bundesgesetz über die Zustellung von Sendungen an Wochenenden und Feiertagen
+  fr: Loi fédérale sur la distribution des envois durant les week-ends et les jours fériés
+  it: Legge federale sulla notificazione della posta nei fine settimana e nei giorni festivi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will, dass Fristen bei Postsendungen an Wochenenden erst am folgenden Werktag zu laufen beginnen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will, dass bei Postsendungen, die eine Frist auslösen und am Wochenende zugestellt werden, die Frist erst am folgenden Werktag zu laufen beginnt.
+      facts: [f1]
+    - text: Dieser Grundsatz gilt bereits in der Zivilprozessordnung und soll künftig im gesamten Bundesrecht gelten.
+      facts: [f2]
+    - text: Die Vorlage sieht Änderungen an verschiedenen Gesetzen vor, unter anderem am Verwaltungsverfahrensgesetz und dem Bundesgerichtsgesetz.
+      facts: [f4]
+    - text: Laut Bundesrat soll zudem eine einheitliche Regelung für die Zustellung von Steuersachen auf Bundes- und Kantonsebene gelten.
+      facts: [f5]
+    summaryEasy:
+    - text: Postsendungen können Fristen auslösen.
+      facts: [f1]
+    - text: Der Bundesrat will eine neue Regel.
+      facts: [f1]
+    - text: Die Frist beginnt erst am nächsten Werktag.
+      facts: [f1]
+    - text: Das gilt, wenn die Post am Wochenende kommt.
+      facts: [f1]
+    - text: Diese Regel soll im gesamten Bundesrecht gelten.
+      facts: [f2]
+    - text: Laut Bundesrat soll dies auch für Steuersachen auf Bundes- und Kantonsebene gelten.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut que les délais pour les envois postaux le week-end ne commencent à courir que le jour ouvrable suivant.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral souhaite que, pour les envois postaux déclenchant un délai et remis le week-end, le délai ne commence à courir que le premier jour ouvrable suivant.
+      facts: [f1]
+    - text: Ce principe s'applique déjà dans le code de procédure civile et doit désormais s'étendre à l'ensemble du droit fédéral.
+      facts: [f2]
+    - text: Le projet prévoit la modification de plusieurs lois, notamment la loi fédérale sur la procédure administrative et la loi sur le Tribunal fédéral.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, une réglementation uniforme pour la notification des objets fiscaux doit également s'appliquer aux niveaux fédéral et cantonal.
+      facts: [f5]
+    summaryEasy:
+    - text: Les envois postaux peuvent déclencher des délais.
+      facts: [f1]
+    - text: Le Conseil fédéral veut une nouvelle règle.
+      facts: [f1]
+    - text: Le délai ne commence que le jour ouvrable suivant.
+      facts: [f1]
+    - text: Cela s'applique si le courrier arrive le week-end.
+      facts: [f1]
+    - text: Cette règle doit s'appliquer à l'ensemble du droit fédéral.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, cela doit aussi s'appliquer aux objets fiscaux aux niveaux fédéral et cantonal.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole che i termini per le spedizioni postali nei fine settimana inizino il giorno feriale seguente.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole che, per gli invii postali che determinano la decorrenza di un termine e che vengono recapitati nel fine settimana, il termine inizi a decorrere soltanto il giorno feriale seguente.
+      facts: [f1]
+    - text: Questo principio è già sancito dal Codice di procedura civile e dovrà valere in futuro nell'intero diritto federale.
+      facts: [f2]
+    - text: La proposta prevede modifiche a diverse leggi, tra cui la legge federale sulla procedura amministrativa e la legge sul Tribunale federale.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, deve inoltre valere una disciplina uniforme per la notificazione in materia fiscale a livello federale e cantonale.
+      facts: [f5]
+    summaryEasy:
+    - text: Le spedizioni postali possono far decorrere dei termini.
+      facts: [f1]
+    - text: Il Consiglio federale vuole una nuova regola.
+      facts: [f1]
+    - text: Il termine inizia solo il giorno feriale seguente.
+      facts: [f1]
+    - text: Questo vale se la posta arriva nel fine settimana.
+      facts: [f1]
+    - text: Questa regola deve valere per l'intero diritto federale.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, ciò deve valere anche per le questioni fiscali a livello federale e cantonale.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat will, dass bei Postsendungen, die eine Frist auslösen und am Wochenende zugestellt werden, die Frist erst am folgenden Werktag zu laufen beginnt.
+  quote: Bei Postsendungen, die eine Frist auslösen und am Wochenende zugestellt werden, soll die Frist erst am folgenden Werktag zu laufen beginnen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziel ist es, den in der Zivilprozessordnung bereits verankerten Grundsatz auf das gesamte Bundesrecht zu übertragen.
+  quote: Dieser Grundsatz ist bereits in der Zivilprozessordnung (ZPO) verankert und soll gemäss dem Vorschlag des Bundesrats künftig im gesamten Bundesrecht gelten.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Um die Zustellungsfiktion im gesamten Bundesrecht zu etablieren, schlägt der Bundesrat vor, die Regelung explizit im Bundesgesetz über den Fristenlauf an Samstagen festzuhalten.
+  quote: Um sicherzustellen, dass die Zustellungsfiktion im gesamten Bundesrecht gilt und keine Rechtslücken bestehen, schlägt der Bundesrat ausserdem vor, die neue Regel im Bundesgesetz über den Fristenlauf an Samstagen explizit festzuhalten.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht Änderungen an verschiedenen Gesetzen vor, darunter das Verwaltungsverfahrensgesetz, das Bundesgerichtsgesetz und das Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts.
+  quote: Konkret betroffen sind das Verwaltungsverfahrensgesetz (VwVG), das Bundesgerichtsgesetz (BGG), das Militärstrafgesetz (MStG), der Militärstrafprozess (MStP), das Bundesgesetz über die direkte Bundessteuer (DBG) und das Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG).
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll durch die Einbeziehung des Steuerharmonisierungsgesetzes eine einheitliche Regelung für die Zustellung von Steuersachen auf Bundes- und Kantonsebene gelten.
+  quote: Damit soll künftig eine einheitliche Regelung für die Zustellung von Steuersachen an Wochenenden und Feiertagen auf Bundes- und Kantonsebene gelten.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 612 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 117b654e61af
+    kindHashes:
+      teaser: 80d7cf098548
+      summary: 3014c77230aa
+      summaryEasy: fa74856000e4
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«unter anderem»: Das Zitat nennt sechs konkrete Gesetze, aber nicht ''unter anderem''; es ist eine abschliessende Aufzählung. Die Formulierung ''unter anderem'' deutet an, es gäbe noch weitere, was weder in den Zitaten noch in den amtlichen Angaben steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Laut Bundesrat»: Das Zitat sagt ''Damit soll künftig'', nicht ''Laut Bundesrat soll''. Die Zuschreibung an den Bundesrat steht nicht im Zitat, sondern im vorhergehenden Satz des Zitats (''gemäss dem Vorschlag des Bundesrats''), der aber nicht als Zitat für diesen Satz angegeben ist.'
+    usage:
+      inputTokens: 17658
+      outputTokens: 4642
+      seconds: 21.1
+      calls: 9
+      chf: 0.024521
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«également»: Der deutsche Satz enthält kein «auch» oder «zudem» in der Bedeutung von «également»; «zudem» am Satzanfang bezieht sich auf den vorherigen Satz, nicht auf die Regelung selbst'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«aussi»: Der deutsche Satz enthält kein «auch»; «soll dies auch» wäre die entsprechende Übersetzung, aber «soll dies» ohne «auch» steht im Deutschen'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dovrà»: Der deutsche Satz sagt «soll», nicht «muss/wird müssen» - die Übersetzung behauptet eine stärkere Notwendigkeit/Zukunftspflicht als im Original'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la legge sul Tribunale federale»: Der deutsche Satz nennt das «Bundesgerichtsgesetz», nicht «das Gesetz über das Bundesgericht/Tribunale federale» - es handelt sich um ein Gesetz, nicht um eine Verfassungsbestimmung über das Gericht selbst'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:56+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:40cc28158299b1e6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250023
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22077
+    outputTokens: 2886
+    seconds: 44.3
+    calls: 10
+    chf: 0.00557
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Wochenenden und Feiertagen»: Die Zitate sprechen nur von Postsendungen, die am Wochenende zugestellt werden, nicht von Feiertagen.'
+    previous:
+      de.teaser.1: Der Bundesrat will den Fristenlauf bei Postsendungen an Wochenenden und Feiertagen im gesamten Bundesrecht vereinheitlichen.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 7
+    previous:
+      teaser:
+      - Der Bundesrat will den Fristenlauf bei Postsendungen an Wochenenden im gesamten Bundesrecht vereinheitlichen.
+      summaryEasy:
+      - Der Bundesrat will eine neue Regel für Postsendungen.
+      - Manche Briefe starten eine Frist.
+      - Werden diese am Wochenende zugestellt, beginnt die Frist erst am nächsten Werktag.
+      - Diese Regel gilt bereits in der Zivilprozessordnung.
+      - Nun soll sie für das gesamte Bundesrecht gelten.
+      - Mehrere Gesetze sollen deshalb geändert werden.
+      - Laut Bundesrat soll die Regel auch für Steuersachen in allen Kantonen gelten.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6918
+        outputTokens: 953
+        seconds: 13.1
+        calls: 3
+        chf: 0.001765
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5662
+        outputTokens: 1403
+        seconds: 6.7
+        calls: 3
+        chf: 0.007606
+        structuredOutput: json_schema

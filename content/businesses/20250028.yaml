@@ -1,0 +1,369 @@
+# KI-Texte zu Geschäft 25.028, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250028
+number: '25.028'
+title:
+  de: Bundesgesetz über die wirtschaftliche Landesversorgung (Unbefristete Anstellung der oder des Delegierten für wirtschaftliche Landesversorgung). Änderung
+  fr: Loi fédérale sur l'approvisionnement économique du pays (Engagement à durée indéterminée de la déléguée ou du délégué à l'approvisionnement économique du pays). Modification
+  it: Legge federale sull’approvvigionamento economico del Paese (Assunzione a tempo indeterminato del delegato all’approvvigionamento del Paese). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Stelle der oder des Delegierten für wirtschaftliche Landesversorgung in ein Vollamt umwandeln.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Stelle der oder des Delegierten für wirtschaftliche Landesversorgung von einem Nebenamt in ein Vollamt umwandeln.
+      facts: [f1]
+    - text: Dies erfordert eine Anpassung der organisationsrechtlichen Grundlagen im Landesversorgungsgesetz, um Verbindlichkeit bei Beschäftigungsdauer und -grad für Bewerber zu schaffen.
+      facts: [f2, f5]
+    - text: Da die interimistische Leitung bis spätestens Herbst 2025 ersetzt werden muss, beantragt der Bundesrat eine Beratung im beschleunigten Verfahren.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Der Bundesrat will eine Stelle ändern.
+      facts: [f1]
+    - text: Die Stelle für die wirtschaftliche Landesversorgung soll ein Vollamt werden.
+      facts: [f1]
+    - text: Dafür muss das Landesversorgungsgesetz angepasst werden.
+      facts: [f2]
+    - text: Das soll für Bewerber verbindlicher sein.
+      facts: [f5]
+    - text: Die aktuelle Leitung muss bis spätestens Herbst 2025 ersetzt werden.
+      facts: [f4]
+    - text: Deshalb will der Bundesrat eine schnelle Beratung im Parlament.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut transformer le poste de délégué à l’approvisionnement économique du pays en plein temps.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut transformer le poste de délégué à l’approvisionnement économique du pays, auparavant exercé à titre accessoire, en un poste à plein temps.
+      facts: [f1]
+    - text: Cela nécessite une adaptation des bases organisationnelles dans la loi sur l'approvisionnement du pays afin d'offrir aux candidats des garanties concernant la durée et le taux d'occupation.
+      facts: [f2, f5]
+    - text: Comme la direction intérimaire doit être remplacée au plus tard à l'automne 2025, le Conseil fédéral propose que l'objet soit traité dans le cadre d'une procédure accélérée.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier un poste.
+      facts: [f1]
+    - text: Le poste pour l'approvisionnement économique du pays doit devenir un plein temps.
+      facts: [f1]
+    - text: Pour cela, la loi sur l'approvisionnement du pays doit être adaptée.
+      facts: [f2]
+    - text: Cela doit être plus contraignant pour les candidats.
+      facts: [f5]
+    - text: La direction actuelle doit être remplacée au plus tard à l'automne 2025.
+      facts: [f4]
+    - text: C'est pourquoi le Conseil fédéral souhaite une discussion rapide au Parlement.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole trasformare la funzione di delegato all’approvvigionamento economico del Paese in un impiego a tempo pieno.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole trasformare la funzione di delegato all’approvvigionamento economico del Paese da un impiego a tempo parziale in un impiego a tempo pieno.
+      facts: [f1]
+    - text: Ciò richiede un adeguamento delle basi giuridiche organizzative nella legge federale sull’approvvigionamento del Paese, per offrire ai candidati garanzie vincolanti sulla durata e sul grado di occupazione.
+      facts: [f2, f5]
+    - text: Poiché la direzione ad interim deve essere sostituita entro l'autunno 2025, il Consiglio federale chiede che l'oggetto sia discusso in una procedura accelerata.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare un posto di lavoro.
+      facts: [f1]
+    - text: La funzione di delegato all’approvvigionamento economico del Paese deve diventare un impiego a tempo pieno.
+      facts: [f1]
+    - text: Per questo serve una modifica della legge federale sull’approvvigionamento del Paese.
+      facts: [f2]
+    - text: Questo deve essere più vincolante per i candidati.
+      facts: [f5]
+    - text: La direzione attuale deve essere sostituita entro l'autunno 2025.
+      facts: [f4]
+    - text: Per questo il Consiglio federale vuole una discussione rapida nel Parlamento.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Stelle der oder des Delegierten für wirtschaftliche Landesversorgung soll von einem Nebenamt in ein Vollamt umgewandelt werden.
+  quote: Die Stelle der oder des Delegierten für wirtschaftliche Landesversorgung (WL) soll vom Nebenamt zum Vollamt aufgewertet werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Diese Änderung erfordert eine Anpassung der organisationsrechtlichen Grundlagen im Landesversorgungsgesetz.
+  quote: Das bedingt eine Revision der organisationsrechtlichen Grundlagen im Landesversorgungsgesetz.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, die Vorlage im beschleunigten Verfahren zu beraten.
+  quote: Der Bundesrat hat die Botschaft dazu an seiner Sitzung vom 19. Februar 2025 verabschiedet und beantragt dem Parlament eine Beratung im beschleunigten Verfahren.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die interimistische Leitung der wirtschaftlichen Landesversorgung muss bis spätestens Herbst 2025 ersetzt werden.
+  quote: Diese interimistische Leitung muss spätestens im Herbst 2025 abgelöst werden können.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Anpassung des Landesversorgungsgesetzes soll Verbindlichkeit hinsichtlich der Beschäftigungsdauer und des Beschäftigungsgrads für Bewerber schaffen.
+  quote: Um für die Interessentinnen und Interessenten bezüglich Beschäftigungsgrad und -dauer eine möglichst hohe Verbindlichkeit zu schaffen, muss das Landesversorgungsgesetz (LVG) kurzfristig angepasst werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 1f1a7588fcc6
+    kindHashes:
+      teaser: 0c198a89a46e
+      summary: 4c72a3458314
+      summaryEasy: 55a51d5f04bc
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11335
+      outputTokens: 3200
+      seconds: 16.4
+      calls: 6
+      chf: 0.016401
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«aux candidats»: Der deutsche Satz sagt ''für Bewerber'', nicht spezifisch ''den Kandidaten'' als Zielgruppe der Garantien; zudem fehlt ''Verbindlichkeit'' als Kernbegriff, stattdessen ''garanties'''
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«plus contraignant»: Der deutsche Satz sagt ''verbindlicher'', nicht ''mehr verbindlich'' oder ''strenger''; ''plus contraignant'' suggeriert einen Vergleich oder eine Verstärkung, die nicht im Deutschen steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«La direction actuelle»: Der deutsche Satz sagt ''Die aktuelle Leitung'' als Übersetzung von ''die interimistische Leitung'', aber ''actuelle'' bedeutet ''gegenwärtig'', nicht ''interimistisch''; es fehlt der wichtige Hinweis auf die Interimsnatur'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«direzione ad interim»: Der deutsche Satz sagt «interimistische Leitung», nicht «interimistische Leitung» als allgemeine Direktion; es geht um die Stelle der oder des Delegierten, nicht um eine allgemeine «direzione».'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Questo deve essere più vincolante»: Der deutsche Satz sagt «Das soll für Bewerber verbindlicher sein» – die Übersetzung fügt «Questo» (dies) als Subjekt hinzu, was nicht im Deutschen steht; zudem ist «più vincolante» (mehr verbindlich) eine Steigerung, die im Deutschen nicht enthalten ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«direzione attuale»: Der deutsche Satz sagt «die aktuelle Leitung» im Sinne der interimistischen Leitung der Delegiertenstelle, «direzione attuale» suggeriert eine allgemeine aktuelle Direktion. Zudem fehlt «interimistisch».'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«nel Parlamento»: Der deutsche Satz sagt «eine schnelle Beratung» ohne Erwähnung des Parlaments als Ort; «im Parlament» ist hinzugefügt.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:04+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:0b15fb8b4d811395
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250028
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121026'
+    business: 20250085
+    de:
+      name: Bundesamt für wirtschaftliche Landesversorgung
+      abbreviation: BWL
+    fr:
+      name: Office fédéral pour l'approvisionnement économique du pays
+      abbreviation: OFAE
+    it:
+      name: Ufficio federale dell’approvvigionamento economico
+      abbreviation: UFAE
+  - field: drafts.competentOffices.office
+    key: '1121028'
+    business: 20250033
+    de:
+      name: Bundesamt für Zivildienst
+      abbreviation: ZIVI
+    fr:
+      name: Office fédéral du service civil
+      abbreviation: CIVI
+    it:
+      name: Ufficio federale del servizio civile
+      abbreviation: CIVI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13452
+    outputTokens: 1688
+    seconds: 21.7
+    calls: 7
+    chf: 0.003366
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«vollzeit arbeiten»: Die Zitate sprechen von ''Vollamt'', nicht von ''vollzeit arbeiten''. Ein Vollamt ist eine Amtsausübung in Vollzeitpflicht, aber ''vollzeit arbeiten'' ist eine umgangssprachliche Formulierung, die nicht wörtlich in den Zitaten steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«klarer sein»: Die Zitate sprechen von ''möglichst hohe Verbindlichkeit'', nicht von ''klarer sein''. ''Klarer'' ist eine andere Aussage als ''verbindlich''.'
+    previous:
+      de.summaryEasy.2: Die Person für die wirtschaftliche Landesversorgung soll nun vollzeit arbeiten.
+      de.summaryEasy.4: Das soll für Bewerber klarer sein.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.2, fr.summaryEasy.4, it.summaryEasy.2, it.summaryEasy.4]

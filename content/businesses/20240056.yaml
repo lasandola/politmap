@@ -1,0 +1,344 @@
+# KI-Texte zu Geschäft 24.056, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240056
+number: '24.056'
+title:
+  de: UVG (Umsetzung der Motion 11.3811 Darbellay «Rechtslücke in der Unfallversicherung schliessen»). Änderung
+  fr: LAA (Mise en œuvre de la motion 11.3811 Darbellay « Pour combler les lacunes de l'assurance-accidents »). Modification
+  it: LAINF (Attuazione della mozione 11.3811 Darbellay «Colmare le lacune giuridiche nell’assicurazione contro gli infortuni»). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Schutz für Personen verbessern, die vor dem Versicherungsalter verunfallt sind.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will sicherstellen, dass Taggelder gezahlt werden, wenn die Arbeitsunfähigkeit auf Rückfälle oder Spätfolgen eines im Jugendalter erlittenen, damals nicht versicherten Unfalls beruht.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will den Schutz bei Unfällen verbessern.
+      facts: [f1]
+    - text: Es geht um Unfälle vor Vollendung des 25. Altersjahrs.
+      facts: [f3]
+    - text: Die Versicherung soll Taggelder zahlen, wenn es Spätfolgen gibt.
+      facts: [f2]
+    - text: Diese Taggelder gibt es für höchstens 720 Tage.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer la protection des personnes accidentées avant l’âge d’être assurées.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut garantir le versement d'indemnités journalières lorsque l'incapacité de travail est due à une rechute ou aux séquelles tardives d'un accident survenu durant la jeunesse et qui n'était pas assuré à l'époque.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer la protection en cas d'accidents.
+      facts: [f1]
+    - text: Il s'agit d'accidents survenus avant l'âge de 25 ans.
+      facts: [f3]
+    - text: L'assurance doit payer des indemnités journalières en cas de séquelles.
+      facts: [f2]
+    - text: Ces indemnités sont versées pendant 720 jours au plus.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare la tutela delle persone che hanno subito un infortunio prima dell'età assicurativa.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole garantire il versamento di indennità giornaliere quando l'incapacità lavorativa è determinata da ricadute o da postumi tardivi di un infortunio subito in gioventù, all'epoca non assicurato.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare la tutela in caso di infortuni.
+      facts: [f1]
+    - text: Si tratta di infortuni avvenuti prima dei 25 anni.
+      facts: [f3]
+    - text: L'assicurazione deve pagare indennità giornaliere in caso di postumi.
+      facts: [f2]
+    - text: Queste indennità sono previste per massimo 720 giorni.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, den Schutz für Personen zu verbessern, die vor dem Versicherungsalter verunfallt sind und später Rückfälle oder Spätfolgen erleiden.
+  quote: Der Bundesrat möchte vor dem Versicherungsalter verunfallte Personen besser schützen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Änderung des UVG soll sicherstellen, dass Taggelder gezahlt werden, wenn die Arbeitsunfähigkeit auf Rückfälle oder Spätfolgen eines im Jugendalter erlittenen, damals nicht versicherten Unfalls beruht.
+  quote: Diese Änderung gewährleistet die Entrichtung von Taggeldern der Unfallversicherung in Fällen, in denen die Arbeitsunfähigkeit einer versicherten Person auf Rückfälle oder Spätfolgen im Zusammenhang mit einem im Jugendalter erlittenen und daher noch nicht nach UVG versicherten Unfall zurückzuführen ist.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen Unfälle, die vor dem 25. Lebensjahr passierten und nicht nach UVG versichert waren, bei Rückfällen oder Spätfolgen als Nichtberufsunfälle gelten.
+  quote: Künftig sollen Rückfälle oder Spätfolgen im Zusammenhang mit einem Unfall, der nicht nach UVG versichert war und sich vor Vollendung des 25. Altersjahrs ereignet hat, als Nichtberufsunfälle gelten
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Anspruch auf Taggelder soll in diesen Fällen für maximal 720 Tage bestehen.
+  quote: und einen Anspruch auf Taggelder für höchstens 720 Tage begründen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kosten für dieses neue Risiko werden auf höchstens 17 Millionen Franken geschätzt und über eine leichte Anpassung der UVG-Prämien finanziert.
+  quote: Die Kosten dieses neuen Risikos zulasten der Versicherer werden auf maximal 17 Millionen Franken geschätzt. Die Finanzierung erfolgt durch eine geringfügige Anpassung der UVG-Prämien.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 24d0f83e9aef
+    kindHashes:
+      teaser: 7b7834268ed0
+      summary: dd921251e4da
+      summaryEasy: 127ad3c2a8c9
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 9448
+      outputTokens: 1470
+      seconds: 10.1
+      calls: 6
+      chf: 0.010079
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«avant l''âge de 25 ans»: Der deutsche Satz sagt ''vor Vollendung des 25. Altersjahrs'', was vor dem 25. Geburtstag bedeutet, nicht ''vor dem 25. Lebensjahr'' (was bis zum 24. Geburtstag wäre). ''Avant l''âge de 25 ans'' ist jedoch die korrekte Übersetzung von ''vor Vollendung des 25. Altersjahrs'' im französischen Schweizer Rechtssystem.'
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«25 anni»: Der deutsche Satz sagt «vor Vollendung des 25. Altersjahrs», d.h. vor dem 25. Geburtstag, nicht «vor den 25 Jahren»'
+      kind: number
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:31+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:dfd8c4376d8eb362
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240056
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13704
+    outputTokens: 1286
+    seconds: 16.4
+    calls: 7
+    chf: 0.003255
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«vor dem 25. Lebensjahr»: Die Zitate sprechen von ''vor dem Versicherungsalter'' bzw. ''vor Vollendung des 25. Altersjahrs'', nicht von ''vor dem 25. Lebensjahr''. Das Versicherungsalter ist das Alter, in dem die obligatorische Unfallversicherung beginnt (üblicherweise bei Eintritt ins Erwerbsleben), nicht das 25. Lebensjahr.'
+    previous:
+      de.summaryEasy.2: Es geht um Unfälle vor dem 25. Lebensjahr.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

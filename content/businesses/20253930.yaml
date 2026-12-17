@@ -1,0 +1,225 @@
+# KI-Texte zu Geschäft 25.3930, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253930
+number: '25.3930'
+title:
+  de: Abgabe auf sämtliche PFAS an der Quelle
+  fr: Pour le prélèvement d'une taxe à la source sur tous les PFAS
+  it: Tassa alla fonte su tutte le PFAS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Abgabe auf alle per- und polyfluorierten Alkylsubstanzen (PFAS) an der Quelle.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Abgabe auf sämtliche per- und polyfluorierten Alkylsubstanzen (PFAS) erhebt, um einen Fonds für langfristige externe Kosten zu schaffen.
+      facts: [f1]
+    - text: Die Höhe der Abgabe soll sich nach der Menge und dem Risiko der Substanzen richten.
+      facts: [f2]
+    - text: Laut Bundesrat würde die Abgabe die Schweizer Wirtschaft gegenüber der Europäischen Union benachteiligen und einen hohen administrativen Aufwand verursachen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine Abgabe auf alle PFAS-Stoffe.
+      facts: [f1]
+    - text: Mit dem Geld soll ein Fonds für Kosten in der Zukunft entstehen.
+      facts: [f1]
+    - text: Die Höhe der Abgabe soll von der Menge und dem Risiko abhängen.
+      facts: [f2]
+    - text: Der Bundesrat sieht Nachteile für die Schweizer Wirtschaft gegenüber der EU.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande le prélèvement d'une taxe à la source sur tous les PFAS.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral prélève une taxe sur toutes les substances per- et polyfluoroalkylées (PFAS) pour alimenter un fonds destiné à couvrir les coûts externes à long terme.
+      facts: [f1]
+    - text: Le montant de la taxe doit être fixé en fonction de la quantité et du risque des substances.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la taxe désavantagerait l'économie suisse par rapport à l'Union européenne et entraînerait une charge administrative élevée.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande une taxe sur tous les PFAS.
+      facts: [f1]
+    - text: L'argent doit servir à créer un fonds pour les coûts futurs.
+      facts: [f1]
+    - text: Le montant de la taxe doit dépendre de la quantité et du risque.
+      facts: [f2]
+    - text: Le Conseil fédéral voit des désavantages pour l'économie suisse face à l'UE.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'applicazione di una tassa alla fonte su tutte le PFAS.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale applichi una tassa su tutte le PFAS per alimentare un fondo per i costi esterni a lungo termine.
+      facts: [f1]
+    - text: L'importo della tassa dovrebbe essere calcolato in base alla quantità e al rischio delle sostanze.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la tassa svantaggerebbe l'economia svizzera rispetto all'Unione europea e causerebbe elevati oneri amministrativi.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede una tassa su tutte le PFAS.
+      facts: [f1]
+    - text: Il denaro servirebbe per un fondo per i costi futuri.
+      facts: [f1]
+    - text: La tassa dipenderebbe dalla quantità e dal rischio.
+      facts: [f2]
+    - text: Il Consiglio federale vede svantaggi per l'economia svizzera rispetto all'UE.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Abgabe an der Quelle auf alle per- und polyfluorierten Alkylsubstanzen (PFAS) einführen, um einen Fonds für langfristige externe Kosten zu schaffen.
+  quote: Der Bundesrat wird beauftragt, eine Abgabe an der Quelle auf sämtliche per- und polyfluorierten Alkylsubstanzen (PFAS) zu erheben und damit einen Fonds zu äufnen, zur Deckung der antizipierten langfristigen externen Kosten aus der Anwendung dieser Substanzen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Höhe der geplanten Abgabe soll sich nach der Menge und dem Risiko der Substanzen richten und regelmässig überprüft werden.
+  quote: Die Höhe der Abgabe soll sich an der Menge und am Risiko der entsprechenden Substanzen bemessen, kostendeckend festgelegt sowie regelmässig überprüft und wenn nötig angepasst werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die geschätzten Sanierungskosten in den kommenden 20 Jahren 26 Milliarden Franken erreichen könnten.
+  quote: Die geschätzten Sanierungskosten könnten in den nächsten 20 Jahren 26 Milliarden Franken betragen, in den nächsten 20 Jahren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine solche Abgabe die Schweizer Wirtschaft gegenüber der Europäischen Union benachteiligen und einen hohen administrativen Aufwand verursachen.
+  quote: Durch eine Abgabe auf PFAS würde die Schweizer Wirtschaft, insbesondere gegenüber derjenigen in der Europäischen Union, benachteiligt. Zudem wäre eine Abgabe auf PFAS mit einem hohen administrativen Aufwand verbunden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass für die vorgeschlagene Abgabe zunächst eine Grundlage in der Bundesverfassung geschaffen werden müsste, da es sich um eine Steuer handeln würde.
+  quote: Bei der vorgeschlagenen Abgabe würde es sich überdies um eine Steuer handeln, für die zunächst eine Grundlage in der Bundesverfassung geschaffen werden müsste.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte stattdessen chemikalienrechtliche Verbote übernehmen, die mit dem EU-Recht abgestimmt sind.
+  quote: Stattdessen will er am eingeschlagenen Weg festhalten, mit dem EU-Recht abgestimmte chemikalienrechtliche Verbote für die Schweiz zu übernehmen
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5caa953acf3e
+    kindHashes:
+      teaser: 8d38a8bf6841
+      summary: 6471569a6c91
+      summaryEasy: 3a0dc11655cc
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5104
+      outputTokens: 1167
+      seconds: 4.7
+      calls: 3
+      chf: 0.006563
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«à long terme»: Der deutsche Satz sagt ''langfristige externe Kosten'', nicht ''Kosten in der Zukunft'' oder explizit ''à long terme'' als separate Kategorie – jedoch prüft: ''langfristige'' = ''à long terme'', passt. Kein Befund. Warte: ''fonds destiné à couvrir les coûts externes à long terme'' – der deutsche Satz sagt ''einen Fonds für langfristige externe Kosten''. ''à long terme'' bezieht sich auf ''externe Kosten'', nicht auf ''futurs''. Kein Befund. Doch: ''futurs'' steht nicht im Deutschen. Korrektur: ''langfristige'' = ''à long terme'', aber ''futurs'' ist nicht im Deutschen. Die Übersetzung hat ''coûts futurs'' nicht, sondern ''coûts externes à long terme''. Vergleiche erneut: de ''langfristige externe Kosten'', fr ''coûts externes à long terme'' – das passt. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:14+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3362bce189b09858
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253930
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8459
+    outputTokens: 1785
+    seconds: 21.5
+    calls: 4
+    chf: 0.002406
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

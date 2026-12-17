@@ -1,0 +1,376 @@
+# KI-Texte zu Geschäft 25.3020, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253020
+number: '25.3020'
+title:
+  de: KMU entlasten. Klartext bei Gebühren für bargeldlose Zahlungsmittel
+  fr: Soulager les PME. Plus de transparence concernant les frais liés aux moyens de paiement sans espèces
+  it: Sgravare le PMI. Maggiore chiarezza in merito alle commissioni legate ai mezzi di pagamento elettronici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt mehr Transparenz bei den Gebühren für bargeldlose Zahlungsmittel gegenüber Händlern.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine gesetzliche Regelung für mehr Transparenz bei den Gebührenkomponenten von Acquirer gegenüber Händlern unterbreitet.
+      facts: [f1]
+    - text: Die Händlergebühr soll zumindest in Entgelte an den Acquirer, den Kartenherausgeber und den Zahlungssystembetreiber aufgeschlüsselt werden.
+      facts: [f3]
+    - text: Laut Begründung soll dies den Wettbewerb verbessern, damit insbesondere KMU vorteilhaftere Angebote wählen können.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Klarheit bei Gebühren für bargeldlose Zahlungen.
+      facts: [f1]
+    - text: Firmen, die Zahlungen abwickeln, sollen die Kosten genau auflisten.
+      facts: [f2]
+    - text: Die Kosten sollen in drei Teile aufgeteilt werden.
+      facts: [f3]
+    - text: Laut Begründung soll das kleinen Firmen helfen, günstigere Angebote zu finden.
+      facts: [f5]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande plus de transparence concernant les frais liés aux moyens de paiement sans espèces pour les commerçants.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral soumette une réglementation légale pour plus de transparence concernant les composants des frais des acquéreurs envers les commerçants.
+      facts: [f1]
+    - text: La commission commerçant devrait être ventilée, au moins, en rémunérations versées à l'acquéreur, à l'émetteur de la carte et à l'exploitant du système de paiement.
+      facts: [f3]
+    - text: Selon le développement, cela devrait améliorer la concurrence afin que les PME, en particulier, puissent choisir des offres plus avantageuses.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande plus de clarté sur les frais des paiements sans espèces.
+      facts: [f1]
+    - text: Les entreprises qui gèrent les paiements doivent lister les coûts précisément.
+      facts: [f2]
+    - text: Les coûts doivent être divisés en trois parties.
+      facts: [f3]
+    - text: Selon le développement, cela doit aider les petites entreprises à trouver des offres moins chères.
+      facts: [f5]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede maggiore trasparenza per i commercianti sulle commissioni dei mezzi di pagamento elettronici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sottoponga una normativa per garantire maggiore trasparenza riguardo alle componenti delle commissioni che gli acquirer addebitano ai commercianti.
+      facts: [f1]
+    - text: La commissione a carico dei commercianti dovrebbe essere suddivisa almeno in compensi per l'acquirer, l'emittente della carta e il gestore del sistema di pagamento.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò dovrebbe migliorare la concorrenza, affinché in particolare le PMI possano scegliere offerte più vantaggiose.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede più chiarezza sulle commissioni per i pagamenti elettronici.
+      facts: [f1]
+    - text: Chi gestisce i pagamenti deve elencare i costi in modo preciso.
+      facts: [f2]
+    - text: I costi devono essere divisi in tre parti.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò deve aiutare le piccole imprese a trovare offerte più economiche.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine gesetzliche Regelung für mehr Transparenz bei den Gebührenkomponenten unterbreiten, die Acquirer bei bargeldlosen Zahlungsmitteln gegenüber Händlern anwenden.
+  quote: Der Bundesrat wird beauftragt, den eidgenössischen Räten eine gesetzliche Regelung zu unterbreiten für mehr Transparenz bei den Gebührenkomponenten, die Acquirer beim Einsatz bargeldloser Zahlungsmittel gegenüber den Händlern anwenden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Acquirer sollen verpflichtet werden, Händlern vor und während der Vertragslaufzeit nachvollziehbare Angaben über die tatsächlich belasteten Gebührenkomponenten zu geben.
+  quote: Acquirer müssen verpflichtet werden, den Händlern gut und einfach nachvollziehbare Angaben über die Höhe der tatsächlich belasteten Gebührenkomponenten vor Vertragsabschluss und während der Vertragslaufzeit zur Verfügung zu stellen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Händlergebühr soll mindestens in Entgelte an den Acquirer, den Kartenherausgeber und den Zahlungssystembetreiber aufgeschlüsselt werden.
+  quote: Dabei ist die Händlergebühr zumindest in Entgelt an den Acquirer, Entgelt an den Kartenherausgeber und Entgelt an den Zahlungssystembetreiber aufzuschlüsseln.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Preistransparenz durch das Bündeln der Gebühren eingeschränkt wird, was die Vergleichbarkeit und die freie Wahl von Angeboten behindert.
+  quote: Die Preistransparenz wird durch das Bündeln der Gebühren («Blending») eingeschränkt, wodurch auch die Vergleichbarkeit und die freie Wahl von Angeboten eingeschränkt wird.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der Motion ist ein besser funktionierender Wettbewerb, damit insbesondere KMU das vorteilhafteste Angebot auswählen können.
+  quote: Damit soll ein wirkungsvolles Instrument geschaffen werden, dass auch KMU künftig in voller Kenntnis der Marktlage das für sie vorteilhafteste Angebot auswählen können. Das Ziel ist ein besser funktionierender Wettbewerb, der die erwünschte Preisdynamik mit sich bringt.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein Markteingriff ohne vorgängige Prüfung nicht sinnvoll, da Transparenzvorschriften die Acquirer zur Offenlegung ihrer Kostenstruktur zwingen würden.
+  quote: Die geforderten Transparenzvorschriften würden die Acquirer zwingen, ihre Kostenstruktur offenzulegen. Ein solcher Markteingriff zugunsten einer Marktseite ohne vorgängige Prüfung ist nach Ansicht des Bundesrates nicht sinnvoll.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 1d685dddd6d6
+    kindHashes:
+      teaser: aeae90a46df7
+      summary: 1cbc9a7acbd7
+      summaryEasy: b35edf217d19
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 12354
+      outputTokens: 2539
+      seconds: 16.9
+      calls: 7
+      chf: 0.015029
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les entreprises qui gèrent les paiements»: Der deutsche Satz nennt keine spezifischen Akteure, sondern sagt allgemein ''Firmen, die Zahlungen abwickeln'' – die französische Übersetzung präzisiert dies zu ''Les entreprises qui gèrent les paiements'', was eine Eingrenzung darstellt, aber noch im Rahmen bleibt'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4240ec125572a091
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253020
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20684
+    outputTokens: 1966
+    seconds: 25.4
+    calls: 8
+    chf: 0.004923
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«mindestens»: Die Zitate sagen «zumindest», nicht «mindestens» – beide Begriffe bedeuten ähnliches, aber «mindestens» impliziert eine Untergrenze ohne Obergrenze, während «zumindest» eine Mindestanforderung mit möglicher weiterer Differenzierung ausdrückt.'
+    previous:
+      de.summary.2: Acquirer sollen die Gebühren mindestens in Entgelte an den Acquirer, den Kartenherausgeber und den Zahlungssystembetreiber aufschlüsseln.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 24.3959, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243959
+number: '24.3959'
+title:
+  de: Sanierung der Bundesfinanzen durch Dividenden der Postfinance
+  fr: Assainissement des finances fédérales au moyen des dividendes de Postfinance
+  it: Risanare le finanze federali attraverso i dividendi di Postfinance
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, die PostFinance AG als eigenes bundesnahes Unternehmen aus der Schweizerischen Post AG herauszulösen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass die PostFinance AG aus der Schweizerischen Post AG herausgelöst und als eigenes bundesnahes Unternehmen geführt wird.
+      facts: [f1]
+    - text: Laut Begründung sollen die Dividenden so direkt an die Eidgenossenschaft fliessen, um die Bundesfinanzen zu sanieren.
+      facts: [f2]
+    - text: Der Bundesrat sieht darin einen verschärften Zielkonflikt zwischen seiner Rolle als Regulierungsbehörde und dem Gewinnstreben für den Haushalt.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung bei der PostFinance AG.
+      facts: [f1]
+    - text: Die PostFinance AG soll ein eigenes Unternehmen des Bundes werden.
+      facts: [f1]
+    - text: Laut Begründung sollen die Dividenden direkt an den Bund fliessen.
+      facts: [f2]
+    - text: Laut Begründung soll dies die Bundesfinanzen sanieren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande de détacher PostFinance SA de La Poste Suisse SA pour en faire une entreprise fédérale.
+      facts: [f1]
+    summary:
+    - text: La motion demande que PostFinance SA soit détachée de La Poste Suisse SA et gérée comme une entreprise fédérale.
+      facts: [f1]
+    - text: Selon le développement, les dividendes devraient ainsi revenir directement à la Confédération pour assainir les finances fédérales.
+      facts: [f2]
+    - text: Le Conseil fédéral y voit un conflit d'objectifs accru entre son rôle d'autorité de régulation et la recherche de recettes pour le budget.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande un changement pour PostFinance SA.
+      facts: [f1]
+    - text: PostFinance SA doit devenir une entreprise propre du Bund.
+      facts: [f1]
+    - text: Selon le développement, les dividendes devraient revenir directement à la Confédération.
+      facts: [f2]
+    - text: Selon le développement, cela doit assainir les finances fédérales.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di scorporare PostFinance SA da La Posta Svizzera SA come azienda parastatale autonoma.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che PostFinance SA sia scorporata da La Posta Svizzera SA e gestita come un'azienda parastatale autonoma.
+      facts: [f1]
+    - text: Secondo la motivazione, i dividendi dovrebbero così fluire direttamente alla Confederazione per risanare le finanze federali.
+      facts: [f2]
+    - text: Il Consiglio federale vi vede un conflitto di obiettivi aggravato tra il suo ruolo di autorità di regolamentazione e la ricerca di entrate per il bilancio.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede un cambiamento per PostFinance SA.
+      facts: [f1]
+    - text: PostFinance SA dovrebbe diventare un'azienda autonoma della Confederazione.
+      facts: [f1]
+    - text: Secondo la motivazione, i dividendi dovrebbero fluire direttamente alla Confederazione.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe risanare le finanze federali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die PostFinance AG aus der Schweizerischen Post AG herausgelöst und als eigenes bundesnahes Unternehmen geführt wird.
+  quote: Die PostFinance AG wird aus Die Schweizerische Post AG herausgelöst und zukünftig als eigenes bundesnahes Unternehmen auf gleicher Stufe wie Die Schweizerische Post AG geführt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Dividenden der PostFinance AG durch diese Massnahme direkt an die Eidgenossenschaft fliessen sollen, um die Bundesfinanzen zu sanieren.
+  quote: Durch die Herauslösung der PostFinance AG aus Die Schweizerische Post AG fliessen die Dividenden von Die PostFinance AG zukünftig direkt an die Eidgenossenschaft und tragen dort zur Sanierung der Bundesfinanzen bei
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine direkte Beteiligung des Bundes an PostFinance nur einen geringen Beitrag zur Haushaltsanierung leisten.
+  quote: Vor diesem Hintergrund würde eine direkte Beteiligung des Bundes an PostFinance somit keinen oder nur einen bescheidenen Beitrag an die Sanierung des Haushalts leisten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht einen verschärften Zielkonflikt zwischen der Rolle des Bundes als Regulierungsbehörde und dem Gewinnstreben für den Haushalt bei einer Übernahme.
+  quote: Zudem würde die direkte Übernahme von PostFinance durch den Bund den problematischen Zielkonflikt zwischen der Rolle des Bundes als Aufsichts- und Regulierungsbehörde für die Finanzmärkte und dem Gewinnstreben zur Erzielung von Einnahmen für den Bundeshaushalt weiter verschärfen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b8f6cfa6090a
+    kindHashes:
+      teaser: e3cd35f93812
+      summary: 6c461a8aa5fc
+      summaryEasy: 435176c8aa36
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 9734
+      outputTokens: 2507
+      seconds: 13.6
+      calls: 6
+      chf: 0.013361
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«la recherche de recettes pour le budget»: Der deutsche Satz sagt «Gewinnstreben», nicht «Recherche de recettes» (Einnahmenbeschaffung). Die Nuance ist anders: Gewinnstreben betont Profitmaximierung, nicht nur Budgeteinnahmen.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per risanare le finanze federali»: Der deutsche Satz sagt nur, dass die Dividenden direkt an die Eidgenossenschaft fliessen sollen; der Zweck ''um die Bundesfinanzen zu sanieren'' steht im deutschen Satz nicht als Zweckangabe bei ''sollen'', sondern ist nur im Titel des Geschäfts enthalten. Hier wird es als direkter Zweck der Dividendenfluss-Regelung behauptet.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«ricerca di entrate»: Der deutsche Satz sagt ''Gewinnstreben'' (Profitstreben), nicht ''ricerca di entrate'' (Einnahmesuche/Ertragsuche). Gewinnstreben ist ein aktives, möglicherweise risikobereites Streben nach Gewinn; ''ricerca di entrate'' ist neutraler und meint die Suche nach Einnahmen für den Haushalt, was den Zielkonflikt anders darstellt.'
+      kind: direction
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fd836aa792acd61a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243959
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19709
+    outputTokens: 1704
+    seconds: 22.2
+    calls: 10
+    chf: 0.004623
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: Bund'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: Bund'
+      sentences: [fr.summaryEasy.3, it.summaryEasy.3]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Gewinne»: Die Zitate sprechen von ''Dividenden'', nicht von ''Gewinnen''.'
+    previous:
+      de.summaryEasy.3: Laut Begründung sollen die Gewinne direkt an den Bund fliessen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

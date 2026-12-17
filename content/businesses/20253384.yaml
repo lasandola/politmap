@@ -1,0 +1,319 @@
+# KI-Texte zu Geschäft 25.3384, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253384
+number: '25.3384'
+title:
+  de: Die Schweiz und Europa. Verstärkte Zusammenarbeit für Demokratie, Wohlstand, Sicherheit und Klimaschutz
+  fr: La Suisse et l'Europe. Coopérer plus pour assurer la démocratie, la prospérité, la sécurité et la protection du climat
+  it: La Svizzera e l'Europa. Maggiore cooperazione per garantire democrazia, prosperità, sicurezza e protezione del clima
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat den Beziehungen zu europäischen Staaten und Institutionen höchste Priorität einräumt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Beziehungen zu europäischen Staaten sowie Institutionen wie dem Europarat oder der EU höchste Priorität einzuräumen.
+      facts: [f1]
+    - text: Laut Begründung soll die Zusammenarbeit über alle Bereiche hinweg erfolgen, insbesondere im Umweltschutz, in der Sicherheit und im Kampf gegen feindliche ausländische Einmischungen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert den Bundesrat auf.
+      facts: [f1]
+    - text: Die Beziehungen zu Europa sollen höchste Priorität haben.
+      facts: [f1]
+    - text: Das gilt für Staaten und Institutionen wie die EU.
+      facts: [f1]
+    - text: Laut Begründung soll die Zusammenarbeit beim Umweltschutz und der Sicherheit steigen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral accorde une priorité maximale aux relations avec les États et institutions européens.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'accorder une priorité maximale aux relations avec les États européens ainsi qu'aux institutions telles que le Conseil de l'Europe ou l'UE.
+      facts: [f1]
+    - text: Selon le développement, la coopération doit s'étendre à tous les secteurs, notamment la protection de l'environnement, la sécurité et la lutte contre les ingérences étrangères hostiles.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion interpelle le Conseil fédéral.
+      facts: [f1]
+    - text: Les relations avec l'Europe doivent être prioritaires.
+      facts: [f1]
+    - text: Cela concerne les États et des institutions comme l'UE.
+      facts: [f1]
+    - text: Selon le développement, la coopération doit augmenter pour l'environnement et la sécurité.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale dia la massima priorità alle relazioni con gli Stati e le istituzioni europee.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di attribuire la massima priorità alle relazioni con gli Stati europei e con istituzioni come il Consiglio d'Europa o l'UE.
+      facts: [f1]
+    - text: Secondo la motivazione, la cooperazione deve avvenire in tutti i settori, in particolare nella protezione dell'ambiente, nella sicurezza e nella lotta contro le interferenze straniere ostili.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione interroga il Consiglio federale.
+      facts: [f1]
+    - text: Le relazioni con l'Europa devono avere la massima priorità.
+      facts: [f1]
+    - text: Questo vale per gli Stati e istituzioni come l'UE.
+      facts: [f1]
+    - text: Secondo la motivazione, deve aumentare la cooperazione per l'ambiente e la sicurezza.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Beziehungen zu europäischen Staaten sowie politischen Institutionen wie dem Europarat oder der EU höchste Priorität einzuräumen.
+  quote: der Bundesrat beauftragt, der gezielten Stärkung der Beziehungen zu den europäischen Staaten und den europäischen politischen Institutionen wie dem Europarat oder der Europäischen Union höchste Priorität einzuräumen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht eine verstärkte Zusammenarbeit in allen Bereichen vor, insbesondere im Umweltschutz, in der Sicherheit und im Kampf gegen ausländische Einmischungen.
+  quote: Die Zusammenarbeit muss über alle Bereiche hinweg erfolgen, einschliesslich Umweltschutz und Sicherheit, wobei der Fokus auf dem Kampf gegen feindliche ausländische Einmischungen liegen soll.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die europäische Dimension der Schweizer Aussenpolitik aufgrund des veränderten weltpolitischen und weltwirtschaftlichen Rahmens gestärkt werden.
+  quote: soll die europäische Dimension der Schweizer Aussenpolitik aufgrund des veränderten weltpolitischen und weltwirtschaftlichen Rahmens in den kommenden Jahren gestärkt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, die Beziehungen mit der EU weiter zu stabilisieren und zu entwickeln.
+  quote: Hierfür stabilisiert und entwickelt der Bundesrat einerseits die Beziehungen mit der EU weiter.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 2b12ce80e824
+    kindHashes:
+      teaser: 7e3bbf4ece92
+      summary: 2e1707b90b60
+      summaryEasy: 289766ccf0b7
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«beim Umweltschutz und der Sicherheit steigen»: Das Zitat sagt, die Zusammenarbeit muss über alle Bereiche hinweg erfolgen, einschliesslich Umweltschutz und Sicherheit, wobei der Fokus auf dem Kampf gegen feindliche ausländische Einmischungen liegen soll – nicht, dass sie nur bei Umweltschutz und Sicherheit steigen soll.'
+    usage:
+      inputTokens: 9632
+      outputTokens: 4407
+      seconds: 25.0
+      calls: 6
+      chf: 0.019
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la lutte contre les ingérences étrangères hostiles»: Der deutsche Satz nennt nur ''Kampf gegen feindliche ausländische Einmischungen'', die Übersetzung fügt ''la lutte contre'' hinzu, was nicht im deutschen Satz steht – allerdings ist dies inhaltlich identisch. Korrektur: Die Übersetzung fügt keine neue Tatsache hinzu, sondern entspricht dem deutschen Satz. Neubewertung: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«augmenter»: Der deutsche Satz sagt ''soll steigen'', was eine Steigerung impliziert, aber ''augmenter'' ist stärker als ''steigen''. Warte – ''steigen'' und ''augmenter'' sind äquivalent. Neubewertung: Der deutsche Satz sagt ''soll die Zusammenarbeit ... steigen'', die Übersetzung sagt ''doit augmenter''. ''doit'' für ''soll'' ist erlaubt. Aber: Der deutsche Satz sagt ''soll die Zusammenarbeit beim Umweltschutz und der Sicherheit steigen'' – die Zusammenarbeit soll steigen. Die Übersetzung sagt ''la coopération doit augmenter pour l''environnement et la sécurité''. ''pour'' ist ungenau für ''beim'', aber keine neue Tatsache. Allerdings: Der deutsche Satz sagt explizit ''beim Umweltschutz'', die Übersetzung sagt ''pour l''environnement''. ''Umweltschutz'' vs ''environnement'' – das ist eine leichte Ungenauigkeit, aber keine neue Tatsache. Neubewertung: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«interroga»: Der deutsche Satz sagt «fordert auf», nicht «befragt» – die Übersetzung suggeriert eine Frage statt einer Aufforderung/Anforderung.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«deve aumentare»: Der deutsche Satz sagt «soll steigen», was eine Zielrichtung angibt; «deve aumentare» suggeriert zudem eine Notwendigkeit/desiderates («muss steigen»), die stärker ist als das deutsche «soll».'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:33:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:82dd4cc0791bd9e5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253384
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18811
+    outputTokens: 1772
+    seconds: 24.0
+    calls: 9
+    chf: 0.004471
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«in allen Bereichen»: Das Zitat sagt ''über alle Bereiche hinweg'', nicht ''in allen Bereichen''; der Unterschied ist subtil, aber ''in allen Bereichen'' impliziert eine vollständige Durchdringung jedes einzelnen Bereichs, während ''über alle Bereiche hinweg'' eine breite Abdeckung meint. Zudem fehlt im Satz ''feindliche'' vor ''ausländische Einmischungen''.'
+    previous:
+      de.summary.2: Laut Begründung soll die Zusammenarbeit in allen Bereichen erfolgen, insbesondere im Umweltschutz, in der Sicherheit und im Kampf gegen ausländische Einmischungen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Eine Motion fordert den Bundesrat auf.
+      - Die Beziehungen zu Europa sollen höchste Priorität haben.
+      - Das gilt für Staaten und Institutionen wie die EU.
+      - Laut Begründung soll die Zusammenarbeit beim Umweltschutz und der Sicherheit steigen.
+      - Der Bundesrat will die Motion ablehnen.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1823
+        outputTokens: 285
+        seconds: 3.5
+        calls: 1
+        chf: 0.000479
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

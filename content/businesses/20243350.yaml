@@ -1,0 +1,256 @@
+# KI-Texte zu Geschäft 24.3350, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243350
+number: '24.3350'
+title:
+  de: Gaza. Aussetzung der militärischen Zusammenarbeit mit den am Konflikt beteiligten Staaten
+  fr: Gaza. Suspendre la coopération militaire avec les Etats impliqués dans le conflit
+  it: Gaza. Sospendere la cooperazione militare con gli Stati coinvolti nel conflitto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aussetzung jeglicher militärischer Zusammenarbeit mit den am Gaza-Konflikt beteiligten Staaten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die militärische Zusammenarbeit mit den am Gaza-Konflikt beteiligten Staaten bis zum Ende des Konflikts auszusetzen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Massnahme.
+      facts: [f1]
+    - text: Er soll die militärische Zusammenarbeit mit den Staaten im Gaza-Konflikt stoppen.
+      facts: [f1]
+    - text: Dies soll bis zum Ende des Konflikts gelten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande de suspendre toute coopération militaire avec les États impliqués dans le conflit à Gaza.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de suspendre la coopération militaire avec les États impliqués dans le conflit à Gaza jusqu'à la fin du conflit. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une motion demande une mesure.
+      facts: [f1]
+    - text: Il doit stopper la coopération militaire avec les États du conflit à Gaza.
+      facts: [f1]
+    - text: Cela doit durer jusqu'à la fin du conflit.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di sospendere ogni cooperazione militare con gli Stati coinvolti nel conflitto a Gaza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di sospendere la cooperazione militare con gli Stati coinvolti nel conflitto a Gaza fino alla fine del conflitto. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione chiede una misura.
+      facts: [f1]
+    - text: Deve fermare la cooperazione militare con gli Stati nel conflitto a Gaza.
+      facts: [f1]
+    - text: Questo deve valere fino alla fine del conflitto.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, jegliche militärische Zusammenarbeit mit den am Gaza-Konflikt beteiligten Staaten bis zum Ende des Konflikts auszusetzen.
+  quote: Der Bundesrat wird beauftragt, bis zur Beendigung des Konflikts in Gaza jegliche militärische Zusammenarbeit – einschliesslich der Beschaffung und Lieferung von Waffen sowie von Dual-Use- und besonderen militärischen Gütern – mit den beteiligten Staaten auszusetzen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweiz besondere militärische Güter ausführe, primär nach Israel, und dort Rüstungsgüter beziehe.
+  quote: Die Schweiz führt nämlich trotz des Konflikts seit vielen Jahren besondere militärische Güter aus, in erster Linie nach Israel. Ausserdem kauft sie dort Rüstungsgüter (ADS15-Drohnen und INTAF-System des Herstellers Elbit).
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat beschränkt sich die militärische Interaktion mit Israel derzeit auf einen Informationsaustausch zur Streitkräfteentwicklung im Rahmen von Beschaffungsprojekten.
+  quote: Aufgrund der aktuellen Lage beschränkt die Schweiz die militärischen Kontakte mit Israel auf einen Informationsaustausch zu Themen der Streitkräfteentwicklung. Dies erfolgt inbesondere im Kontext laufender Beschaffungsprojekte der Armee.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Aussetzung laufender Beschaffungen die Verteidigungsfähigkeit der Schweiz behindern und zu finanziellen sowie juristischen Folgen führen würde.
+  quote: Gerade in der aktuellen geopolitischen Lage wäre es für die Sicherheit der Schweiz kontraproduktiv, laufende Beschaffungen auszusetzen und damit nicht absehbare zeitliche Verzögerungen oder gar Projektabbrüche in verschiedenen Beschaffungen zu akzeptieren. Die notwendige Stärkung der Verteidigungsfähigkeit der Schweiz würde damit massgeblich behindert.
+- id: f5
+  field: response
+  lang: de
+  statement: Gemäss Bundesrat werden definitive Ausfuhren von Kriegsmaterial nach Israel sowie zu anderen involvierten Endempfängern bereits heute abgelehnt.
+  quote: Wie der Bundesrat bereits in seinen Antworten auf die Interpellation 23.4467 und die Dringliche Anfrage 21.1039 festgehalten hat, verlangen die Bewilligungskriterien des Kriegsmaterialgesetzes bereits heute die Ablehnung von definitiven Ausfuhren von Kriegsmaterial nach Israel sowie zu anderen in den Nahostkonflikt involvierten Endempfängern.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d32761ac533f
+    kindHashes:
+      teaser: 949672b9f35d
+      summary: 7567dcd8dd64
+      summaryEasy: 42857ea9b343
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 8619
+      outputTokens: 1196
+      seconds: 6.0
+      calls: 6
+      chf: 0.008759
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:89f0650eede465ca
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243350
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17535
+    outputTokens: 1422
+    seconds: 27.1
+    calls: 8
+    chf: 0.004076
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«den Bundesrat»: Die Zitate nennen nicht, an wen die Motion gerichtet ist; der Bundesrat wird erst im Zitat als Adressat der Beauftragung erwähnt, aber nicht als derjenige, der aufgefordert wird.'
+    previous:
+      de.summaryEasy.1: Eine Motion fordert den Bundesrat auf.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

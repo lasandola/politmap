@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 24.3226, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243226
+number: '24.3226'
+title:
+  de: Für nationale Zentren zur unabhängigen medizinischen Begutachtung
+  fr: Pour des centres nationaux d'expertises médicales indépendantes
+  it: Per centri peritali nazionali indipendenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt gesetzliche Grundlagen für nationale Zentren zur unabhängigen medizinischen Begutachtung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Schaffung nationaler Zentren, welche Gutachten für Sozial- und Privatversicherungen sowie für Haftpflicht- und Staatshaftungsfälle erstellen sollen. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Die Motion will nationale Zentren für medizinische Gutachten.
+      facts: [f1]
+    - text: Diese Zentren sollen Gutachten für Versicherungen und Haftpflichtfälle schreiben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande des bases légales pour des centres nationaux d'expertises médicales indépendantes.
+      facts: [f1]
+    summary:
+    - text: La motion demande la création de centres nationaux chargés d'établir des expertises pour les assurances sociales et privées ainsi que pour les cas de responsabilité civile et étatique. Le Conseil fédéral propose le rejet.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: La motion veut des centres nationaux pour les expertises médicales.
+      facts: [f1]
+    - text: Ces centres doivent faire des expertises pour les assurances et la responsabilité civile.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede basi legali per centri nazionali per l'allestimento di perizie mediche indipendenti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'istituzione di centri nazionali per l'allestimento di perizie per le assicurazioni sociali e private, nonché per i casi di responsabilità civile e statale. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: La mozione vuole centri nazionali per perizie mediche.
+      facts: [f1]
+    - text: Questi centri devono fare perizie per assicurazioni e casi di responsabilità.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gesetzliche Grundlagen für nationale Zentren zur unabhängigen medizinischen Begutachtung zu schaffen.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit der Versicherungsbranche die gesetzlichen Grundlagen für die Einrichtung von Zentren zur unabhängigen medizinischen Begutachtung in der Schweiz zu schaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Zentren sollen Gutachten für Sozial- und Privatversicherungen sowie für Haftpflicht- und Staatshaftungsfälle erstellen.
+  quote: Diese Zentren sollen Gutachten im Bereich der Sozial- und Privatversicherungen und zu Haftpflicht- und Staatshaftungsfällen erstellen können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass solche Zentren sinnvoll seien, wenn Gutachten in Frage gestellt werden oder keine Einigung über Experten besteht.
+  quote: Ohne das System komplett in Frage zu stellen, erscheint es sinnvoll, dass es ein unabhängiges Zentrum für medizinische Begutachtung für Fälle gibt, in denen ein Gutachten in Frage gestellt werden soll oder in denen sich die Parteien nicht auf eine Expertin oder einen Experten einigen können.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Finanzierung könnte nach dem Modell von Ombudsstellen durch die gesamte Versicherungsbranche erfolgen.
+  quote: Seine Finanzierung könnte nach dem Vorbild der Ombudsstellen von der gesamten Versicherungsbranche sichergestellt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Schaffung solcher Zentren Anpassungen im Sozial-, Privat-, Staatshaftungs- und Haftpflichtrecht sowie im Verfahrensrecht erfordern.
+  quote: Es wären Anpassungen im Sozial-, Privat-, Staatshaftungs- und Haftpflichtrecht sowie im Verfahrensrecht nötig, um diese Zentren und die entsprechenden Verfahren zu etablieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.4, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: a982c8cdb268
+    kindHashes:
+      teaser: 597020ca9813
+      summary: 437e3a015926
+      summaryEasy: 8f4859a3358f
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4308
+      outputTokens: 556
+      seconds: 3.1
+      calls: 3
+      chf: 0.004253
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«per l''allestimento di perizie»: Der deutsche Satz sagt, die Zentren sollen Gutachten erstellen, nicht dass sie sie ''allestire'' (ausstellen/anfertigen in spezifischer Bedeutung). Die Formulierung ''per l''allestimento di perizie'' ist unüblich und suggeriert eine andere Tätigkeit als ''erstellen''.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:22:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:28c531948087fff5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243226
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10897
+    outputTokens: 1103
+    seconds: 11.9
+    calls: 5
+    chf: 0.002621
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

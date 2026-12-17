@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 25.3001, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253001
+number: '25.3001'
+title:
+  de: Eine robuste und resiliente Gesundheitsversorgung in allen Lagen
+  fr: Une couverture sanitaire solide et résiliente en toutes circonstances
+  it: Assistenza sanitaria solida e resiliente in tutte le circostanze
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Strategie für eine robuste Gesundheitsversorgung in Krisen-, Katastrophen- und Kriegszeiten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat mit den Kantonen eine Strategie für die Gesundheitsversorgung in Krisen-, Katastrophen- und Kriegszeiten entwickelt.
+      facts: [f1]
+    - text: Dabei sollen die Voraussetzungen für die Leistungserbringung sowie die Kostenfrage geklärt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion fordert eine Strategie für die Gesundheit in Krisen und Kriegen.
+      facts: [f1]
+    - text: Die Strategie soll klären, wer die Kosten trägt.
+      facts: [f2]
+    - text: Sie soll auch die Bedingungen für die Hilfe klären.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande une stratégie pour une couverture sanitaire solide en cas de crise, de catastrophe ou de guerre.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore, avec les cantons, une stratégie pour la couverture sanitaire en cas de crise, de catastrophe ou de guerre.
+      facts: [f1]
+    - text: Les conditions pour la fourniture de prestations ainsi que la question des coûts doivent être clarifiées.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: La motion demande une stratégie pour la santé en cas de crises et de guerres.
+      facts: [f1]
+    - text: La stratégie doit clarifier qui supporte les coûts.
+      facts: [f2]
+    - text: Elle doit aussi clarifier les conditions pour l'aide.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede una strategia per un'assistenza sanitaria solida in caso di crisi, catastrofi o guerre.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori insieme ai Cantoni una strategia per l'assistenza sanitaria in caso di crisi, catastrofi o guerre.
+      facts: [f1]
+    - text: In tale contesto devono essere chiariti i requisiti per la fornitura delle prestazioni e la questione dei costi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: La mozione chiede una strategia per la salute in caso di crisi e guerre.
+      facts: [f1]
+    - text: La strategia deve chiarire chi paga i costi.
+      facts: [f2]
+    - text: Deve chiarire anche le condizioni per l'aiuto.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll mit den Kantonen eine Strategie für eine robuste Gesundheitsversorgung in Krisen-, Katastrophen- und Kriegszeiten entwickeln.
+  quote: Der Bundesrat wird beauftragt, gemeinsam mit den Kantonen eine Strategie zu erarbeiten, wie das Gesundheitswesen im Krisen-, Katastrophen- und Kriegsfall eine robuste und resiliente Versorgung von uns allen sicherstellen kann
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Strategie soll die Voraussetzungen für die Leistungserbringung sowie die Kostenfrage klären.
+  quote: welche Voraussetzungen für die Leistungserbringung erfüllt werden müssen und wer die Kosten trägt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die zivilen Spitäler schweizweit nur etwa fünfzig polytraumatische Patienten gleichzeitig behandeln können.
+  quote: Die zivilen Spitäler können schweizweit etwa fünfzig polytraumatische Patientinnen und Patienten aufs Mal behandeln.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist die Armee bei der Notfallversorgung auf zivile Leistungen angewiesen.
+  quote: Bei der sanitätsdienstlichen Versorgung ist die Armee deshalb stark auf die Leistungen des zivilen Gesundheits- und Veterinärwesens angewiesen, also von zivilen Rettungsdiensten, Spitälern oder Arztpraxen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird voraussichtlich 2025 ein Bericht zur Ausgangslage und zu notwendigen Anpassungen für die Bewältigung von Ausnahmesituationen verabschiedet.
+  quote: Der Bundesrat wird voraussichtlich noch 2025 einen Bericht verabschieden, der im Sinne einer Auslegeordnung die Ausgangslage und notwendigen Anpassungen für die Stärkung des Gesundheitswesens im Hinblick auf die Bewältigung von Ausnahmesituationen darlegen wird.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat plant die Erarbeitung eines Nationalen Aktionsplans über fünf Jahre mit konkreten Massnahmen und Ressourcen.
+  quote: Unter engem Einbezug der Kantone soll anschliessend ein Nationaler Aktionsplan über fünf Jahre erarbeitet werden, der konkrete Massnahmen inklusive Zuweisung der dafür notwendigen Ressourcen festlegt.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 8df480a40a29
+    kindHashes:
+      teaser: cecd9ec5360d
+      summary: 662ae6e3264e
+      summaryEasy: 3f93a57cea3d
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6140
+      outputTokens: 1123
+      seconds: 6.1
+      calls: 4
+      chf: 0.007053
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«crises et de guerres»: Der deutsche Satz sagt ''Krisen und Kriegen'', die Übersetzung lässt ''Katastrophen'' weg, die im Deutschen durch ''Krisen'' als Oberbegriff impliziert sind, aber die deutsche Formulung ''Krisen-, Katastrophen- und Kriegszeiten'' enthält drei Elemente, während die französische nur zwei nennt. Allerdings ist ''crises'' im Französischen weiter gefasst. Prüfung: Der deutsche Satz ist ''Krisen und Kriegen'' – nein, der deutsche Originalsatz lautet tatsächlich ''Krisen und Kriegen'' in der summaryEasy, nicht ''Krisen-, Katastrophen- und Kriegszeiten''. Die summaryEasy ist eine vereinfachte Version. Der deutsche Satz ''Die Motion fordert eine Strategie für die Gesundheit in Krisen und Kriegen'' wird korrekt mit ''crises et de guerres'' wiedergegeben.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«l''aiuto»: Der deutsche Satz sagt ''Bedingungen für die Hilfe'' nicht allgemein, sondern ''die Bedingungen für die Leistungserbringung'' (aus it.summary.2: ''fornitura delle prestazioni''). Die Übersetzung verallgemeinert zu ''Hilfe''.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c0d099286e0239ce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253001
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8086
+    outputTokens: 1353
+    seconds: 15.8
+    calls: 4
+    chf: 0.002158
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
