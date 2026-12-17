@@ -1,6 +1,6 @@
 # Betrieb: Website, Sicherheit, Wartung
 
-Stand: 16. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Upload per FTPS).
+Stand: 17. Dezember 2026. Gilt für das Hosting bei Metanet (Plesk, Apache, Upload per FTPS).
 
 ## Ablauf
 
@@ -84,7 +84,7 @@ Das Passwort ist nur im Job «upload» sichtbar. Dieser Job nutzt keine fremden 
 `web/public/.htaccess` (landet mit dem Build im Web-Ordner):
 
 - Nur HTTPS (Umleitung), dazu HSTS für ein Jahr.
-- Content-Security-Policy: nur eigene Dateien und die Besucherstatistik `https://analytics.sario.li` (Matomo, eigener Server; in `script-src`, `connect-src`, `img-src`). Ein Test hält CSP und die Adresse im Build (`VITE_MATOMO_URL` in `deploy.yml`) gleich. Inline-Skripte nur mit Hash (Platzhalter `__INLINE_SCRIPT_HASHES__`, beim Upload ersetzt). Ein neues Inline-Skript in `web/index.html` ist erlaubt, der Hash kommt automatisch; ein Test prüft, dass Platzhalter und Skript zusammenpassen.
+- Content-Security-Policy: nur eigene Dateien und von der Besucherstatistik (Matomo, eigener Server, M15) genau zwei Dateien: `script-src` nur `https://analytics.sario.li/matomo.js`, `connect-src` und `img-src` nur `https://analytics.sario.li/matomo.php` (Zählung per `sendBeacon` oder `fetch`, Bild als Rückfall; Suchparameter zählen bei CSP-Pfaden nicht, nach einer Weiterleitung prüft der Browser nur noch den Server, nicht den Pfad). Ein Test hält CSP und die Adresse im Build (`VITE_MATOMO_URL` in `deploy.yml`, Dateinamen in `web/src/lib/analytics.ts`) gleich. Inline-Skripte nur mit Hash (Platzhalter `__INLINE_SCRIPT_HASHES__`, beim Upload ersetzt). Ein neues Inline-Skript in `web/index.html` ist erlaubt, der Hash kommt automatisch; ein Test prüft, dass Platzhalter und Skript zusammenpassen.
 - Einbettung in andere Seiten über HTTPS ist erlaubt (`?theme=` für Einbettungen).
 - Cache: Dateien in `assets/` ein Jahr, Seiten und Daten immer neu nachfragen.
 - Fehlende Dateien in `assets/` und `data/` geben 404 statt der App.
@@ -125,15 +125,23 @@ Automatisch:
 | --- | --- | --- |
 | Prüfen (`pruefen.yml`) | an Sessionstagen alle 15 Minuten (Auslöser auf dem Hosting) | Nur Kennungen der Abstimmungen abfragen; bei neuen den Zeitplan starten (unten, «Prüfen alle 15 Minuten») |
 | Releases aufräumen (Job in `zeitplan.yml`) | nach jedem Zeitplan-Lauf mit `publish` | Ältere Zwischenstände löschen (unten, «Zwischenstände aufräumen») |
-| Überwachung (`ueberwachung.yml`) | täglich gegen 07:30 (aus dem Zeitplan nach dem Abruf von 07:00), nach jedem Upload | Seite erreichbar, Zertifikat noch mindestens 14 Tage gültig, Datenstand höchstens 8 Tage alt, Kennzahlen im Browser sichtbar auf Startseite und Bilanz (über den Link «Zur Bilanz» oder die Weiterleitung), Deutsch und Französisch |
-| Sicherheit (`audit.yml`) | Montag 06:15, bei PRs mit neuen Abhängigkeiten oder Workflows | Bekannte Schwachstellen in Python- und Website-Paketen (pip-audit, npm audit), Workflows (zizmor) |
+| Überwachung (`ueberwachung.yml`) | nach jedem festen Termin (aus dem Zeitplan: täglich nach 07:00, an Sessionstagen auch nach 13:30 und 20:30), nach jedem Upload | Seite erreichbar, Zertifikat noch mindestens 14 Tage gültig, Datenstand höchstens 8 Tage alt, Kennzahlen im Browser sichtbar auf Startseite und Bilanz (über den Link «Zur Bilanz» oder die Weiterleitung), Deutsch und Französisch; an Sessionstagen pro Rat der letzte feste Termin online (unten, «Frische pro Rat») |
+| Sicherheit (`audit.yml`) | Montag 06:15, bei jedem PR auf `main` (ausser nur `content/businesses/`, M16) | Bekannte Schwachstellen in Python- und Website-Paketen (pip-audit, npm audit), Workflows (zizmor) |
 | Dependabot (`.github/dependabot.yml`) | monatlich, gebündelt | Update-PRs für Python, Website und Actions, pro Bereich höchstens einer für kleine Updates und einer für grosse Versionssprünge; neue Versionen erst nach 7 Tagen. Sicherheitsupdates sofort, sobald eingeschaltet (Einrichtung, Schritt 9) |
 
 Jeder rote Lauf kommt per E-Mail an das GitHub-Konto, das den Workflow zuletzt geändert hat, sofern dort unter Settings → Notifications → Actions «Only notify for failed workflows» per E-Mail eingeschaltet ist (bei der Einrichtung prüfen). Dependabot-PRs gehen wie alle PRs durch die Supervision und brauchen eine Freigabe.
 
 Besucherstatistik (Matomo): zählt nur im Build des Workflows «Website». In Matomo unter Administration → Websites → Globale Einstellungen den User-Agent `HeadlessChrome` ausschliessen, sonst zählt die Überwachung täglich und nach jedem Upload mit (Supervision BI4). Die Überwachung lädt Matomo weiter und bemerkt so, wenn die CSP die Zählung blockiert.
 
-Sicherheit der Besucherstatistik (Supervision BK1): Die CSP vertraut Skripten von `analytics.sario.li`. Würde der Matomo-Server übernommen, könnte ein veränderter `matomo.js` auf politmap.ch Zahlen verfälschen. Darum Matomo automatisch aktualisieren lassen und für alle Matomo-Konten die Zwei-Faktor-Anmeldung einschalten. Wer es enger will: `script-src` nur `https://analytics.sario.li/matomo.js`, `connect-src` und `img-src` nur `https://analytics.sario.li/matomo.php` (Test in `tests/test_deploy.py` dann anpassen).
+Sicherheit der Besucherstatistik (Supervision BK1, M15): Die CSP vertraut vom Matomo-Server nur noch `matomo.js` (Skript) und `matomo.php` (Zählung), nicht mehr dem ganzen Server. Würde der Matomo-Server übernommen, könnte ein veränderter `matomo.js` trotzdem Zahlen auf der Seite verfälschen. Darum Matomo automatisch aktualisieren lassen und für alle Matomo-Konten die Zwei-Faktor-Anmeldung einschalten. Blockiert die CSP die Zählung (z. B. weil Matomo den Pfad ändert), meldet die Überwachung «CSP blockiert …».
+
+**Frische pro Rat** (M8, `python3 -m deploy freshness`, `deploy/freshness.py`): Liest `data/status.json` und `data/abruf.json` der Website und über die API (Rechte `contents: read`, `actions: read`) die Läufe des Zeitplans auf `main` und die Releases.
+
+- Nur für Räte mit laufender Session in `abruf.json`, an deren Sessionstagen wie im Zeitplan (erster bis letzter Tag und der Tag danach).
+- Massgebend ist der letzte feste Termin (07:00, 13:30, 20:30), der mindestens `monitoring.online_delay_minutes` (90, `config/schedule.yaml`) zurückliegt. Die Überwachung im Zeitplan läuft vor dem Upload ihres eigenen Termins und prüft so den vorherigen; jeder Termin wird spätestens beim nächsten geprüft.
+- Online ist der Termin, wenn ein Release des Rats online ist, dessen Abruf nach dem Termin begann, oder wenn ein Zeitplan-Lauf seit dem Termin den Rat grün abgerufen hat (Job «<rat> Legislatur <n> / run» grün, «… / release» nicht rot): Ohne neue Abstimmungen entsteht kein Release, der alte gilt weiter.
+- Zusätzlich muss jeder Release des Rats aus diesen Zeitplan-Läufen online sein, sobald er länger als die Toleranz veröffentlicht ist.
+- Ist die API nicht lesbar, zählt nur der Release online (Warnung). Fehlt `abruf.json`, ist der Lauf rot. Mit `DEPLOY_PAUSED` (Rollback) entfällt die Prüfung.
 
 Von Hand:
 
@@ -250,8 +258,12 @@ Der Workflow «Prüfer messen» (`pruefer-messen.yml`) nutzt dieselben Secrets, 
 
 1. **Infomaniak:** Im Manager das Produkt AI Tools öffnen und die Produkt-ID notieren. Unter API-Token einen Token nur für AI Tools erstellen.
 2. **Ausgabengrenze bei Infomaniak:** Falls das Produkt eine Ausgabengrenze oder ein begrenztes Guthaben anbietet, einstellen (Vorschlag: wenig über dem geplanten Monatsbetrag). Der Kostendeckel im Code ist nur eine Schätzung aus den Tokens und schützt nicht vor einem gestohlenen Token.
-3. **Secrets** (Settings → Secrets and variables → Actions → Secrets): `INFOMANIAK_API_KEY` (Token) und `INFOMANIAK_PRODUCT_ID` (Produkt-ID). Nur der Schritt, der das Modell aufruft, sieht sie. Fehlen sie, bricht der Lauf mit einer Meldung ab.
-4. **Nur für `publish: pr` – Pull Requests durch Actions erlauben:** Settings → Actions → General → Workflow permissions → «Allow GitHub Actions to create and approve pull requests» einschalten. Ohne diese Einstellung pusht der Lauf den Branch trotzdem, endet rot und zeigt in der Zusammenfassung den Link, um den Pull Request von Hand zu öffnen.
+3. **Secrets** (Settings → Secrets and variables → Actions → Secrets): `INFOMANIAK_API_KEY` (Token) und `INFOMANIAK_PRODUCT_ID` (Produkt-ID). Nur der Schritt, der das Modell aufruft, sieht sie. Fehlen sie, bricht der Lauf in der Vorabprobe (unten) ab, bevor etwas geladen oder bezahlt wird.
+4. **Nur für `publish: pr` – Pull Requests durch Actions erlauben:** Settings → Actions → General → Workflow permissions → «Allow GitHub Actions to create and approve pull requests» einschalten. Fehlt die Einstellung, meldet die Vorabprobe sie mit diesem Namen. Erkennt die Probe sie nicht, pusht der Lauf den Branch, endet rot, nennt die Einstellung und zeigt in der Zusammenfassung den Link, um den Pull Request von Hand zu öffnen.
+
+**Vorabprobe** (M4, Job «vorabprobe», einige Sekunden vor allem anderen): Sind die beiden Secrets gesetzt (nur ob, nie der Wert)? Bei `run` mit `publish: pr` zusätzlich: Darf Actions Pull Requests anlegen? Die Einstellung selbst kann der Lauf nicht lesen (die API dafür verlangt das Recht Administration, das `GITHUB_TOKEN` nie hat). Darum fragt er einen Pull Request auf einen Branch an, den es nicht gibt: Antwortet GitHub mit «GitHub Actions is not permitted to create or approve pull requests», fehlt die Einstellung; jede andere Antwort (erwartet: ungültiger Branch) gilt als bestanden. Angelegt wird dabei nichts. Was fehlt, steht als Liste in der Zusammenfassung. «Inhalte» prüft ebenso zuerst die Nummer des Entwurfs und die Variable `SITE_URL`.
+
+**Pull Requests `texte/…` und CI:** Pull Requests, die «KI-Texte» mit `GITHUB_TOKEN` öffnet, starten keine Workflows; GitHub legte dafür trotzdem Läufe ohne Jobs an, die beim Schliessen rot wurden (bis 17.12.2026). CI, CI Web und Sicherheit lassen Pull Requests nur mit `content/businesses/` darum aus (M5); die Prüfungen laufen in «KI-Texte» vor dem Push, nach dem Merge prüft CI den Push auf `main`.
 5. **Variablen für den Zeitplan (optional):** `TEXTE_PUBLISH` = `direct` (leer gilt als `direct`), `pr` oder `aus` (kein automatischer Start). `TEXTE_MAX_NEW` = höchstens so viele Geschäfte ohne Text pro Lauf, über alle Sessionen des Laufs (leer = 10).
 
 **Start:** Actions → KI-Texte → Run workflow (nur auf `main`).

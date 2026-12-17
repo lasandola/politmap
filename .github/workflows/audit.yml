@@ -1,21 +1,20 @@
 name: Sicherheit
 
-# Wöchentlicher Sicherheits-Scan (Betrieb, docs/betrieb.md): bekannte Schwachstellen in den
-# Abhängigkeiten von Pipeline und Website, dazu die Workflows selbst. Läuft auch bei Pull
-# Requests, die Abhängigkeiten oder Workflows ändern. Ein Befund färbt den Lauf rot, GitHub
-# meldet ihn per E-Mail. Werkzeuge: pip-audit (Apache-2.0), npm audit, zizmor (MIT).
+# Sicherheits-Scan (Betrieb, docs/betrieb.md): bekannte Schwachstellen in den Abhängigkeiten
+# von Pipeline und Website, dazu die Workflows selbst. Wöchentlich und bei jedem Pull Request
+# auf main (M16, 17.12.2026; unter zwei Minuten, im öffentlichen Repo ohne Kosten), ausser bei
+# Pull Requests nur mit KI-Texten (texte/… aus texte.yml, nur content/businesses/): Mit
+# GITHUB_TOKEN geöffnet, bekämen sie Läufe ohne Jobs, die beim Schliessen rot werden (M5).
+# Ein Befund färbt den Lauf rot, GitHub meldet ihn per E-Mail. Werkzeuge: pip-audit
+# (Apache-2.0), npm audit, zizmor (MIT).
 
 on:
   schedule:
     - cron: "15 5 * * 1"  # Montag, 06:15 Zürcher Winterzeit
   pull_request:
-    paths:
-      - "uv.lock"
-      - "pyproject.toml"
-      - "web/package.json"
-      - "web/package-lock.json"
-      - ".github/workflows/**"
-      - ".github/dependabot.yml"
+    branches: [main]
+    paths-ignore:
+      - "content/businesses/**"
   workflow_dispatch:
 
 permissions:

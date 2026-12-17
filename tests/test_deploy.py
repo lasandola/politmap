@@ -181,15 +181,26 @@ def test_check_release_rejects_wrong_council_field(tmp_path):
     assert errors == ["daten-nr-leg52-20261207T091528Z: nr-5216.json nennt Rat SR, erwartet NR"]
 
 
-def test_matomo_origin_in_csp_matches_deploy_build():
+def test_matomo_paths_in_csp_match_deploy_build():
+    """M15: Die CSP erlaubt von Matomo nur matomo.js (Skript) und matomo.php (Zählung, Bild),
+    genau unter der Adresse des Builds (web/src/lib/analytics.ts hängt die Namen an)."""
     workflow = (ROOT / ".github" / "workflows" / "deploy.yml").read_text("utf-8")
     url = re.search(r"VITE_MATOMO_URL:\s*(\S+)", workflow).group(1)
+    base = url if url.endswith("/") else url + "/"
     origin = re.match(r"https://[^/]+", url).group(0)
     htaccess = (ROOT / "web" / "public" / ".htaccess").read_text("utf-8")
     csp = next(line for line in htaccess.splitlines() if "Content-Security-Policy" in line)
-    for directive in ("script-src", "connect-src", "img-src"):
-        part = re.search(rf"{directive} ([^;]+);", csp).group(1)
-        assert origin in part.split(), f"{origin} fehlt in {directive}"
+    want = {
+        "script-src": {base + "matomo.js"},
+        "connect-src": {base + "matomo.php"},
+        "img-src": {base + "matomo.php"},
+    }
+    for directive in re.findall(r"([a-z-]+-src) ([^;]+)", csp):
+        name, sources = directive[0], set(directive[1].split())
+        matomo = {s for s in sources if s.startswith(origin)}
+        assert matomo == want.get(name, set()), f"{name}: {matomo}"
+    analytics = (ROOT / "web" / "src" / "lib" / "analytics.ts").read_text("utf-8")
+    assert "${cfg.url}matomo.php" in analytics and "${cfg.url}matomo.js" in analytics
 
 
 def _editor_build(
@@ -650,7 +661,7 @@ def test_release_keep_hours_from_schedule_matches_yaml(tmp_path):
     schedule = ROOT / "config" / "schedule.yaml"
     data = yaml.safe_load(schedule.read_text("utf-8"))
     assert release_keep_hours(schedule) == data["releases"]["keep_hours"] == RELEASE_KEEP_HOURS
-    assert data["version"] == "1.1.0"
+    assert data["version"] == "1.2.0"
     other = tmp_path / "s.yaml"
     other.write_text("checks:\n  keep_hours: 5\nreleases:\n  # Kommentar\n  keep_hours: 24\n")
     assert release_keep_hours(other) == 24
@@ -908,3 +919,90 @@ def test_deploy_writes_abruf_next_to_status():
         s for s in wf["jobs"]["build"]["steps"] if s.get("name") == "Server-Regeln und Status"
     )
     assert "deploy abruf" in step["run"] and "web/dist/data/abruf.json" in step["run"]
+
+
+def _glob(pattern: str) -> re.Pattern:
+    """Muster der paths-Filter von GitHub: ** über Ordner, * innerhalb eines Namens."""
+    out = re.escape(pattern).replace(r"\*\*/", "(.*/)?").replace(r"\*\*", ".*")
+    return re.compile("^" + out.replace(r"\*", "[^/]*") + "$")
+
+
+def _pr_triggers(trigger: dict, files: list[str]) -> bool:
+    if trigger is None:
+        return True
+    if "paths-ignore" in trigger:
+        return any(not any(_glob(p).match(f) for p in trigger["paths-ignore"]) for f in files)
+    if "paths" not in trigger:
+        return True
+
+    def included(path: str) -> bool:
+        hit = False
+        for pattern in trigger["paths"]:  # das letzte passende Muster entscheidet
+            negated = pattern.startswith("!")
+            if _glob(pattern.lstrip("!")).match(path):
+                hit = not negated
+        return hit
+
+    return any(included(f) for f in files)
+
+
+def test_pull_requests_with_only_business_texts_start_no_workflow():
+    """M5: Pull Requests texte/… (nur content/businesses/, mit GITHUB_TOKEN geöffnet) bekamen
+    Läufe ohne Jobs, die beim Schliessen rot wurden. Kein Workflow startet mehr dafür; Code
+    startet CI und Sicherheit weiter, der Push auf main prüft die Texte."""
+    texts = ["content/businesses/20264901.yaml"]
+    started = {}
+    for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        on = _workflow(path.name)[True]
+        if "pull_request" in on:
+            started[path.name] = _pr_triggers(on["pull_request"], texts)
+    assert set(started) == {"audit.yml", "checks.yml", "ci.yml", "ci-web.yml"}
+    assert not any(started.values()), started
+    code = {"ci.yml": "pipeline/cli.py", "ci-web.yml": "web/src/App.tsx", "audit.yml": "uv.lock"}
+    for name, path in code.items():
+        on = _workflow(name)[True]
+        assert _pr_triggers(on["pull_request"], [path, *texts]), name
+    ci = _workflow("ci.yml")[True]
+    assert _pr_triggers(ci["pull_request"], ["web/src/data/types.ts"])
+    assert not _pr_triggers(ci["pull_request"], ["web/src/App.tsx", "docs/betrieb.md"])
+    assert _pr_triggers(ci["push"], texts)  # nach dem Merge prüft CI die Texte auf main
+
+
+def test_security_scan_on_every_pull_request_and_weekly():
+    """M16: Sicherheit bei jedem Pull Request auf main, weiterhin wöchentlich."""
+    on = _workflow("audit.yml")[True]
+    assert on["schedule"] == [{"cron": "15 5 * * 1"}]
+    assert on["pull_request"]["branches"] == ["main"]
+    assert "paths" not in on["pull_request"]
+    for files in (["README.md"], ["web/src/App.tsx"], ["deploy/site.py"]):
+        assert _pr_triggers(on["pull_request"], files), files
+
+
+SETTING = "Allow GitHub Actions to create and approve pull requests"
+NOT_PERMITTED = "not permitted to create or approve pull requests"
+
+
+def test_texte_vorabprobe_before_expensive_steps():
+    """M4: Secrets (nur ob gesetzt) und die Einstellung für Pull Requests vor allem anderen."""
+    wf = _workflow("texte.yml")
+    probe = wf["jobs"]["vorabprobe"]
+    assert probe["permissions"] == {"contents": "read", "pull-requests": "write"}
+    assert probe["timeout-minutes"] <= 5 and "uses" not in str(probe["steps"])
+    assert wf["jobs"]["erzeugen"]["needs"] == "vorabprobe"
+    (step,) = probe["steps"]
+    env = step["env"]
+    assert env["HAS_KEY"] == "${{ secrets.INFOMANIAK_API_KEY != '' }}"
+    assert env["HAS_PRODUCT"] == "${{ secrets.INFOMANIAK_PRODUCT_ID != '' }}"
+    assert not any(v == "${{ secrets.INFOMANIAK_API_KEY }}" for v in env.values())  # nie der Wert
+    run = step["run"]
+    assert NOT_PERMITTED in run and SETTING in run
+    assert 'head="vorabprobe-ohne-branch-$RUN_ID"' in run and "git push" not in run
+    pr = wf["jobs"]["pull-request"]["steps"][-1]["run"]
+    assert NOT_PERMITTED in pr and SETTING in pr and "pr-error.txt" in pr
+
+
+def test_inhalte_vorabprobe_first():
+    steps = _workflow("inhalte.yml")["jobs"]["pruefen"]["steps"]
+    assert steps[0]["name"] == "Vorabprobe"
+    assert steps[0]["env"]["HAS_SITE_URL"] == "${{ vars.SITE_URL != '' }}"
+    assert "uses" in steps[1] and "checkout" in steps[1]["uses"]

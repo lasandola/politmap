@@ -56,8 +56,10 @@ RewriteRule ^ index.html [L]
   # Nur eigene Dateien, keine fremden Server. Stile inline erlaubt (Grafiken setzen Positionen
   # und Farben per style; geringes Risiko, die Seite hat keine Nutzereingaben). Einbettung in
   # andere Seiten über HTTPS ist gewollt (?theme=), darum frame-ancestors https: und kein
-  # X-Frame-Options.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.sario.li __INLINE_SCRIPT_HASHES__; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://analytics.sario.li; font-src 'self'; connect-src 'self' https://analytics.sario.li; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors https:; upgrade-insecure-requests"
+  # X-Frame-Options. Besucherstatistik (Matomo) nur mit genau zwei Pfaden statt des ganzen
+  # Servers (M15, Supervision BK1): matomo.js als Skript, matomo.php für Zählung (sendBeacon,
+  # fetch) und Bild-Fallback; Suchparameter zählen bei CSP-Pfaden nicht.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytics.sario.li/matomo.js __INLINE_SCRIPT_HASHES__; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://analytics.sario.li/matomo.php; font-src 'self'; connect-src 'self' https://analytics.sario.li/matomo.php; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors https:; upgrade-insecure-requests"
 
   # Dateien mit Hash im Namen ändern sich nie: ein Jahr im Cache. Alles andere (Seiten,
   # Daten) fragt jedes Mal nach, weil der Zeitplan die Daten bis dreimal täglich erneuert.

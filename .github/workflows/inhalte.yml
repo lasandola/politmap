@@ -21,6 +21,9 @@ name: Inhalte
 #   der Website erst mit dem nächsten Datenlauf (Export); der Website-Lauf frischt das
 #   Dashboard auf.
 # - Textänderungen gehen ohne Pull Request und ohne Review online (Entscheid 7.12.2026).
+# - Vorabprobe (M4, 17.12.2026): Der erste Schritt prüft vor allem anderen die Nummer des
+#   Entwurfs und ob die Variable SITE_URL gesetzt ist (nur ob, nicht der Wert) und nennt, was
+#   fehlt. Secrets braucht der Workflow nicht, Pull Requests legt er keine an.
 
 on:
   workflow_dispatch:
@@ -44,6 +47,24 @@ jobs:
     outputs:
       changed: ${{ steps.patch.outputs.changed }}
     steps:
+      - name: Vorabprobe
+        env:
+          ENTWURF: ${{ inputs.entwurf }}
+          HAS_SITE_URL: ${{ vars.SITE_URL != '' }}
+        run: |
+          missing=()
+          [[ "$ENTWURF" =~ ^[0-9a-f]{32}$ ]] || missing+=("gültige Nummer des Entwurfs (32 Zeichen 0-9, a-f, vom Redaktionszugang)")
+          [ "$HAS_SITE_URL" = true ] || missing+=("Variable SITE_URL (Settings → Secrets and variables → Actions → Variables, docs/betrieb.md)")
+          if [ ${#missing[@]} -gt 0 ]; then
+            {
+              echo "## Vorabprobe: es fehlt"
+              printf -- '- %s\n' "${missing[@]}"
+              echo
+              echo "Nichts übernommen, main unverändert."
+            } >> "$GITHUB_STEP_SUMMARY"
+            for item in "${missing[@]}"; do echo "::error title=Vorabprobe::Fehlt: $item"; done
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -52,6 +73,7 @@ jobs:
           ENTWURF: ${{ inputs.entwurf }}
           SITE_URL: ${{ vars.SITE_URL }}
         run: |
+          # Geprüft in «Vorabprobe»; hier noch einmal, weil die Nummer in die Adresse kommt.
           [[ "$ENTWURF" =~ ^[0-9a-f]{32}$ ]] || { echo "::error::Nummer des Entwurfs ungültig"; exit 1; }
           [ -n "$SITE_URL" ] || { echo "::error::Variable SITE_URL fehlt"; exit 1; }
           # Kurz nach einem Upload lässt das Hosting Verbindungen von GitHub einige Minuten nicht

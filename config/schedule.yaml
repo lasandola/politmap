@@ -3,7 +3,7 @@
 # (deploy/zeitplan-ausloeser.php, SLOTS müssen gleich sein, ein Test prüft das). Die Website zeigt
 # damit die nächste Aktualisierung an (Export: updates). Jede Änderung erhöht die Version.
 
-version: "1.1.0"
+version: "1.2.0"
 timezone: Europe/Zurich
 # Während einer Session und am Tag nach ihrem Ende (Schlusslauf). Ratsschluss meist 13, 19
 # oder 20 Uhr; abends vor Redaktionsschluss.
@@ -28,3 +28,11 @@ checks:
 # Export; deploy/ liest den Wert ohne YAML-Bibliothek: Blockschreibweise beibehalten.
 releases:
   keep_hours: 48
+# Überwachung pro Rat (M8, 17.12.2026): An Sessionstagen muss pro Rat der letzte feste Termin
+# (session_times) online sein. Ein Termin zählt erst online_delay_minutes nach seiner Uhrzeit
+# (Abruf, Prüfung und Upload brauchen Zeit; die Überwachung im Zeitplan läuft vor dem Upload
+# ihres eigenen Termins und prüft so den vorherigen). Ebenso lange darf ein veröffentlichter
+# Release fehlen, bevor die Überwachung ihn meldet. Betrieb, nicht im Export; deploy/ liest den
+# Wert ohne YAML-Bibliothek (deploy/freshness.py): Blockschreibweise beibehalten.
+monitoring:
+  online_delay_minutes: 90
