@@ -11,6 +11,7 @@ trotzdem, mit dem Hinweis zum Nachrechnen zuoberst (Review R3). Dazu die Eingabe
 
 from __future__ import annotations
 
+import ast
 import os
 import re
 import shutil
@@ -190,6 +191,12 @@ def test_rule_paths_are_exactly_what_findings_depend_on():
     assert deps, "keine Abhängigkeiten gefunden (Muster veraltet?)"
     assert {"pipeline/paths.py", "config/texts.yaml", "config/glossary.yaml"} <= deps
     assert [d for d in sorted(deps) if not covered(d)] == []
+    # pipeline/__init__.py lädt jeder Import von pipeline.texts mit (Nach-Review R15): Sie darf
+    # nur einen Docstring enthalten, sonst gehört sie unter TEXTE_REGELN.
+    init = ast.parse((ROOT / "pipeline" / "__init__.py").read_text("utf-8"))
+    assert all(
+        isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) for node in init.body
+    ), "pipeline/__init__.py enthält Code: in TEXTE_REGELN aufnehmen"
 
 
 def test_rule_paths_cover_code_rules_and_test():
@@ -659,10 +666,9 @@ def test_recheck_run_and_queue():
     assert '[ "$FORCE" != recheck ] || args+=(--recheck)' in script
     # --recheck kommt in den Aufruf pro Session, nicht in den Prüfsatz
     assert script.index("args+=(--recheck)") > script.index('args=(run --session "$session"')
-    # Eigene gemeinsame Warteschlange: kein Lauf in «texte» verdrängt eine wartende Neuprüfung
+    # Ein Lauf nach dem anderen (Entscheid vom 17.12.2026): Neuprüfung in der Gruppe «texte»
     group = " ".join(TEXTE["concurrency"]["group"].split())
-    assert "inputs.force == 'recheck' && 'texte-recheck'" in group
-    assert group.index("'translate'") < group.index("'recheck'") < group.index("|| 'texte' }}")
+    assert "recheck" not in group and group.endswith("|| 'texte' }}")
     assert TEXTE["concurrency"]["cancel-in-progress"] is False
     trigger = TEXTE.get("on", TEXTE.get(True))  # PyYAML liest «on» als True
     assert "recheck" in trigger["workflow_dispatch"]["inputs"]["force"]["description"]

@@ -48,7 +48,7 @@ name: KI-Texte
 #   sind und eine ältere Prüfung haben, und schreibt keine Texte (`--recheck`): eine oder
 #   mehrere Sessionen, ids optional (wie sonst nur mit einer Session), ohne kinds, publish
 #   direct oder pr. Regelprüfungen, checks texts, Freigabeliste K18 und Übernahme wie immer.
-#   Eigene Warteschlange (concurrency unten). Leer: wie immer.
+#   Warteschlange wie jeder Lauf (concurrency unten). Leer: wie immer.
 # - mode compare: Blindvergleich (Bewertungsseite und Schlüssel) als Artefakt für 7 Tage,
 #   kein Commit, kein Pull Request.
 # - In Commit, Pull Request und Zusammenfassung kommen nur eigene Meldungen des Workflows und
@@ -141,17 +141,13 @@ permissions:
 # force translate (Übersetzung nach einer Bearbeitung im Dashboard) hat für jeden Lauf eine
 # eigene Gruppe: Er wartet nicht hinter langen Läufen, verdrängt keinen wartenden Lauf und wird
 # von keinem verdrängt (eine gemeinsame Gruppe hielte nur einen wartenden und verwürfe bezahlte
-# Übersetzungen). force recheck (Neuprüfung, 17.12.2026) hat die gemeinsame Gruppe
-# texte-recheck: In «texte» verdrängte jeder spätere Start (auch «KI-Texte anstossen» im
-# Zeitplan, der nicht auf wartende Läufe achtet) eine wartende Neuprüfung ohne Meldung
-# (Klasse C), und eine Neuprüfung verdrängte einen wartenden Lauf des Zeitplans. So wartet sie
-# nur hinter einer anderen Neuprüfung und läuft neben normalen Läufen. Gleichzeitige Läufe
-# übernehmen nach main Datei für Datei, nur Dateien, die main seit ihrem Start nicht geändert
-# hat, mit mehreren Versuchen (Job «uebernehmen»).
+# Übersetzungen). force recheck (Neuprüfung, 17.12.2026) wartet wie jeder Lauf in «texte»
+# (ein Lauf nach dem anderen, Entscheid vom 17.12.2026): Ein späterer Start verdrängt eine
+# wartende Neuprüfung; sie prüft nur, was noch offen ist, und lässt sich ohne Verlust neu starten.
 concurrency:
   group: >-
     ${{ inputs.force == 'translate' && format('texte-translate-{0}', github.run_id)
-    || inputs.force == 'recheck' && 'texte-recheck' || 'texte' }}
+    || 'texte' }}
   cancel-in-progress: false
 
 env:
@@ -648,7 +644,8 @@ jobs:
           out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               print(
-                  f"\n### Direkt (K18): {kept} übernommen, {len(stored_fail)} mit fail gespeichert, "
+                  f"\n### Direkt (K18): {kept} freigegeben (checks texts unten kann noch zurückhalten), "
+                  f"{len(stored_fail)} mit fail gespeichert, "
                   f"{len(held)} zurückgehalten\n",
                   file=f,
               )

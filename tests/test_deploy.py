@@ -1183,7 +1183,7 @@ def test_texte_and_inhalte_check_texts_before_commit():
     # Review R5: nach K18 und dem Nachrechnen, damit checks die endgültigen Dateien sieht
     assert names.index("Direkt nur Geschäfte der Freigabeliste (K18)") < m1
     assert names.index("Befunde mit dem Code des neusten main nachrechnen") < m1
-    assert m1 < names.index("Änderungen als Patch")
+    assert names.index("Änderungen als Patch") == m1 + 1  # checks texts zuletzt vor dem Patch
     run = texte[m1]["run"]
     assert "checks texts" in run and "textbefunde neu" in run and "git checkout" in run
     assert texte[m1]["if"] == "inputs.mode == 'run'"  # auch bei publish pr: Branch ist öffentlich
