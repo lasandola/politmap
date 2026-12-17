@@ -1,0 +1,322 @@
+# KI-Texte zu Geschäft 23.085, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230085
+number: '23.085'
+title:
+  de: Schweizerisches Zivilgesetzbuch. Änderung (Besitzesschutz bei verbotener Eigenmacht an Grundstücken)
+  fr: Code civil suisse. Modification (Protection contre les atteintes à la possession d'un immeuble)
+  it: Codice civile svizzero. Modifica  (Protezione del possesso contro gli atti di usurpazione di fondi)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Position von Grundstückbesitzern bei Hausbesetzungen verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will das Selbsthilferecht stärken und die Frist für die Wegweisung von Hausbesetzern präzisieren.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will Grundstückbesitzern bei Hausbesetzungen helfen.
+      facts: [f1]
+    - text: Die Frist für die Wegweisung von Hausbesetzern soll präzisiert werden.
+      facts: [f2]
+    - text: Die Räumung gegen unbekannte Personen soll einfacher werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer le statut des possesseurs d’immeubles en cas d’occupation illicite.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut renforcer le droit de défense et préciser le délai pour expulser les occupants illicites.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut aider les possesseurs d’immeubles en cas d’occupation illicite.
+      facts: [f1]
+    - text: Le délai pour l'expulsion des occupants illicites doit être précisé.
+      facts: [f2]
+    - text: L'évacuation contre des personnes inconnues doit devenir plus simple.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende migliorare la posizione dei possessori di fondi in caso di occupazioni di immobili.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende rafforzare il diritto all'autotutela e precisare il termine per l'espulsione degli occupanti di immobili.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole aiutare i possessori di fondi in caso di occupazioni di immobili.
+      facts: [f1]
+    - text: Il termine per l'espulsione degli occupanti di immobili deve essere precisato.
+      facts: [f2]
+    - text: Lo sgombero contro persone ignote deve diventare più semplice.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Position von Grundstückbesitzern bei Hausbesetzungen zu verbessern.
+  quote: Der Bundesrat will die Position von Grundstückbesitzerinnen und Grundstückbesitzern bei Hausbesetzungen verbessern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Selbsthilferecht soll gestärkt werden, insbesondere durch eine Präzisierung der Frist für die Wegweisung von Hausbesetzern.
+  quote: Insbesondere soll das Selbsthilferecht gestärkt werden. Im Gesetz soll präzisiert werden, ab welchem Zeitpunkt die Frist läuft, innert welcher die Besitzerin oder der Besitzer die Hausbesetzer mittels verhältnismässiger Gewalt wegweisen und sich des Grundstücks wieder bemächtigen darf.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Selbsthilfefrist beginnen, sobald der Besitzer von der Besetzung erfährt, sofern er nicht früher hätte davon wissen können.
+  quote: Massgebend soll jener Zeitpunkt sein, in welchem die Besitzerin oder der Besitzer von der Hausbesetzung erfährt. Allerdings nur dann, wenn sie oder er bei gebotener Sorgfalt nicht bereits früher von der Besetzung hätte Kenntnis erlangen können.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat will die Räumung gegen unbekannte Hausbesetzer durch eine gerichtliche Verfügung vereinfachen.
+  quote: Neu soll ausserdem die Möglichkeit einer gerichtlichen Verfügung die Räumung gegen unbekannte Hausbesetzerinnen und Hausbesetzer vereinfachen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, dass Einsprachen gegen eine solche gerichtliche Verfügung begründet werden müssen.
+  quote: Im Vergleich zum Vorentwurf sieht der Bundesrat nun ausserdem vor, dass die Einsprache gegen eine solche Verfügung begründet werden muss.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Es ist vorgesehen, dass Gerichte auf Antrag anordnen können, dass Behörden die gerichtliche Verfügung am Grundstück anbringen.
+  quote: Weiter soll das Gericht zum Schutz der Besitzerinnen und Besitzer auf Antrag anordnen können, dass sie oder er die gerichtliche Verfügung nicht selbst am Grundstück anbringen muss, sondern dass dies durch eine Behörde erledigt wird.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 9fe5edbdb827
+    kindHashes:
+      teaser: 57e399204407
+      summary: bc1b75b92eb5
+      summaryEasy: 03b696e81b66
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 8684
+      outputTokens: 973
+      seconds: 5.6
+      calls: 6
+      chf: 0.008129
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:10+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:52de561d27f9341d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230085
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15190
+    outputTokens: 1176
+    seconds: 13.4
+    calls: 7
+    chf: 0.003508
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«schneller»: Die Zitate sprechen von einer Präzisierung, ab wann die Frist läuft, nicht von einer Verkürzung oder Beschleunigung der Frist selbst.'
+    previous:
+      de.summaryEasy.2: Besitzer sollen Hausbesetzer schneller mit Gewalt wegweisen dürfen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

@@ -1,0 +1,352 @@
+# KI-Texte zu Geschäft 23.4222, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234222
+number: '23.4222'
+title:
+  de: Anstieg der Ertrinkungsfälle in offenen Gewässern. Welche Möglichkeiten der Prävention und Verbesserung gibt es?
+  fr: Hausse des noyades en eaux libres. Quelles pistes de prévention et d'amélioration ?
+  it: Aumento degli annegamenti in acque libere. Che cosa si può fare per prevenirli e migliorare la situazione?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat fordert einen Bericht über die Prävention gegen das Ertrinken in offenen Gewässern.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über den Bedarf und die Mittel für eine verbesserte Prävention gegen das Ertrinken in offenen Gewässern.
+      facts: [f1]
+    - text: Insbesondere sollen die Gründe für den Anstieg der Ertrinkungsfälle bei den 61- bis 75-Jährigen und den 75- bis 90-Jährigen beleuchtet werden.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass bereits ausreichend Präventionsanstrengungen existieren, und beantragt die Ablehnung des Postulates.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Das Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um den Schutz vor dem Ertrinken in offenen Gewässern.
+      facts: [f1]
+    - text: Der Bericht soll Gründe für den Anstieg der Fälle bei 61- bis 90-Jährigen prüfen.
+      facts: [f2]
+    - text: Der Bundesrat findet, dass es schon genug Prävention gibt.
+      facts: [f7]
+    - text: Er beantragt die Ablehnung des Postulates.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Le postulat demande un rapport sur la prévention des noyades en eaux libres.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les besoins et les moyens pour une meilleure prévention contre les noyades en eaux libres.
+      facts: [f1]
+    - text: Le rapport devrait notamment éclaircir les raisons de l'augmentation des cas de noyade chez les 61-75 ans et les 75-90 ans.
+      facts: [f2]
+    - text: Le Conseil fédéral estime que des efforts de prévention suffisants existent déjà et propose le rejet du postulat.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Le postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de la protection contre les noyades en eaux libres.
+      facts: [f1]
+    - text: Le rapport doit examiner les raisons de la hausse des cas chez les 61-90 ans.
+      facts: [f2]
+    - text: Le Conseil fédéral estime qu'il y a déjà assez de prévention.
+      facts: [f7]
+    - text: Il propose le rejet du postulat.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Il postulato chiede un rapporto sulla prevenzione degli annegamenti in acque libere.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sul fabbisogno e i mezzi per una migliore prevenzione degli annegamenti in acque libere.
+      facts: [f1]
+    - text: In particolare dovrebbero essere chiarite le ragioni dell'aumento dei casi di annegamento tra le persone di età compresa tra 61 e 75 anni e tra 75 e 90 anni.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che esistano già sufficienti sforzi di prevenzione e propone di respingere il postulato.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda la protezione contro l'annegamento in acque libere.
+      facts: [f1]
+    - text: Il rapporto deve esaminare le cause dell'aumento dei casi tra i 61 e i 90 anni.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che ci sia già sufficiente prevenzione.
+      facts: [f7]
+    - text: Propone di respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert vom Bundesrat einen Bericht über den Bedarf und die Mittel für eine verbesserte Prävention gegen das Ertrinken in offenen Gewässern.
+  quote: Darum beauftrage ich den Bundesrat, einen Bericht vorzulegen, der den Bedarf und die notwendigen Mittel für eine bessere Prävention und einen besseren Schutz der Bevölkerung vor den Gefahren des Ertrinkens in offenen Gewässern aufzeigt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll insbesondere die Gründe für den Anstieg der Ertrinkungsfälle bei den 61- bis 90-Jährigen beleuchten.
+  quote: Wie lässt sich also der Anstieg bei den 61- bis 75-Jährigen und den 75- bis 90-Jährigen erklären?
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut SLRG gab es im Jahr 2022 insgesamt 63 Todesopfer durch Ertrinkungsunfälle.
+  quote: Wie die SLRG am 17. August dieses Jahres bekannt gab (1), fielen 2022 "63 Personen einem tödlichen Ertrinkungsunfall zum Opfer, davon waren 12 (19%) weiblichen und 51 (81%) männlichen Geschlechts.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Mehrheit der Ertrinkungsunfälle ereignet sich in offenen Gewässern, wobei Seen und Fliessgewässer die Hauptorte sind.
+  quote: doch der grösste Teil der Ertrinkungsunfälle ereignet sich in offenen Gewässern (57 % in Seen, 38 % in Fliessgewässern und 5 % beim Tauchen).
+- id: f5
+  field: response
+  lang: de
+  statement: Laut BFU könnten medizinische Probleme und eine Überschätzung der körperlichen Leistungsfähigkeit Gründe für Unfälle bei den 61- bis 90-Jährigen sein.
+  quote: In dieser Alterskategorie können aber auch vermehrt medizinische Probleme bei gleichzeitigem Überschätzen der körperlichen Leistungsfähigkeit eine Rolle spielen
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht einen Zusammenhang zwischen hohen Temperaturen, vielen Sonnenstunden und der Anzahl tödlicher Ertrinkungsunfälle.
+  quote: Zudem besteht ein Zusammenhang zwischen hohen Temperaturen sowie vielen Sonnenstunden in der Sommersaison und der Zahl an tödlichen Ertrinkungsunfällen.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass bereits ausreichend Präventionsanstrengungen existieren und kein Bericht notwendig ist.
+  quote: Der Bundesrat ist der Auffassung, dass bereits sehr viele Präventionsanstrengungen unternommen werden und kein Anlass besteht, einen Bericht zu erstellen
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: verbessert
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 841d5e698a08
+    kindHashes:
+      teaser: 299d0a2b6374
+      summary: 2120a4b5c93b
+      summaryEasy: 9e0a3e90c468
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14703
+      outputTokens: 3194
+      seconds: 18.5
+      calls: 9
+      chf: 0.018404
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«61-75 ans et les 75-90 ans»: Der deutsche Satz nennt 61- bis 75-Jährige und 75- bis 90-Jährige, die Übersetzung teilt in 61-75 und 75-90 auf, wobei die Grenze bei 75 doppelt vorkommt und 90 fehlt (statt 75-90).'
+      kind: number
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«61-90 ans»: Der deutsche Satz nennt 61- bis 90-Jährige als zusammenhängende Gruppe, die Übersetzung suggeriert eine einzelne Altersgruppe 61-90 ohne Unterteilung, die im Deutschen nicht steht.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e tra 75 e 90 anni»: Der deutsche Satz nennt ''61- bis 75-Jährigen und den 75- bis 90-Jährigen'' als zwei getrennte Gruppen; die Übersetzung suggeriert durch ''e tra'' drei Gruppen (61-75, 75-90, und eine implizite dritte), aber tatsächlich ist die Abgrenzung identisch. Kein Befund – die Altersgruppen sind dieselben.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«tra i 61 e i 90 anni»: Der deutsche Satz nennt zwei getrennte Altersgruppen ''61- bis 75-Jährigen'' und ''75- bis 90-Jährigen''; die Übersetzung fasst diese zu einer einzigen Gruppe ''61 e i 90 anni'' zusammen, was eine andere Tatsache behauptet.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cf8862b3ff682b9f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234222
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121021'
+    business: 20260054
+    de:
+      name: Bundesamt für Sport
+      abbreviation: BASPO
+    fr:
+      name: Office fédéral du sport
+      abbreviation: OFSPO
+    it:
+      name: Ufficio federale dello sport
+      abbreviation: UFSPO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 28613
+    outputTokens: 2669
+    seconds: 33.4
+    calls: 10
+    chf: 0.00679
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«61- bis 90-Jährigen»: Die Zitate nennen zwei getrennte Altersgruppen: «61- bis 75-Jährigen» und «75- bis 90-Jährigen», nicht eine einzige Gruppe von 61- bis 90-Jährigen.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«zwischen 61 und 90 Jahren»: Die Zitate nennen zwei getrennte Altersgruppen: «61- bis 75-Jährigen» und «75- bis 90-Jährigen», nicht eine durchgängige Spanne von 61 bis 90 Jahren.'
+    previous:
+      de.summary.2: Insbesondere sollen die Gründe für den Anstieg der Ertrinkungsfälle bei den 61- bis 90-Jährigen beleuchtet werden.
+      de.summaryEasy.2: Der Bericht soll zeigen, warum mehr Menschen zwischen 61 und 90 Jahren ertrinken.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summaryEasy
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summaryEasy:
+      - Das Postulat fordert einen Bericht über den Schutz vor dem Ertrinken in offenen Gewässern.
+      - Der Bericht soll zeigen, warum mehr 61- bis 75- und 75- bis 90-Jährige ertrinken.
+      - Der Bundesrat findet, dass es schon genug Massnahmen zur Vorbeugung gibt.
+      - Er beantragt die Ablehnung des Postulates.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8708
+        outputTokens: 769
+        seconds: 9.1
+        calls: 3
+        chf: 0.002049
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5014
+        outputTokens: 1214
+        seconds: 6.2
+        calls: 3
+        chf: 0.00665
+        structuredOutput: json_schema

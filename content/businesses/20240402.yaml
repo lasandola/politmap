@@ -1,0 +1,264 @@
+# KI-Texte zu Geschäft 24.402, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240402
+number: '24.402'
+title:
+  de: Streichung von Artikel 3 des Bundesgesetzes über Besoldung und berufliche Vorsorge der Magistratspersonen
+  fr: Abrogation de l'article 3 de la loi fédérale concernant les traitements et la prévoyance professionnelle des magistrats
+  it: Abrogazione dell'articolo 3 della legge federale concernente la retribuzione e la previdenza professionale dei magistrati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung der Vorsorge für Magistratspersonen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt eine Anpassung des Bundesgesetzes über Besoldung und berufliche Vorsorge der Magistratspersonen sowie der entsprechenden Verordnung.
+      facts: [f1]
+    - text: Magistratspersonen sollen vorsorgerechtlich wie andere Versicherte behandelt werden.
+      facts: [f1]
+    - text: Die geänderte Regelung soll neu dem Referendum unterstellt werden.
+      facts: [f2]
+    - text: Laut Begründung wurde die lebenslängliche Ruhegehaltsregelung in der Höhe einer halben Besoldung als überholter Anachronismus in Frage gestellt.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein Gesetz ändern.
+      facts: [f1]
+    - text: Es geht um die Vorsorge für Magistratspersonen.
+      facts: [f1]
+    - text: Diese Personen sollen wie andere Versicherte behandelt werden.
+      facts: [f1]
+    - text: Die neue Regelung soll dem Referendum unterstellt werden.
+      facts: [f2]
+    - text: Laut Begründung ist die aktuelle Regelung für Ruhegelder veraltet.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une adaptation de la prévoyance pour les magistrats.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une adaptation de la loi fédérale concernant les traitements et la prévoyance professionnelle des magistrats ainsi que de l'ordonnance correspondante.
+      facts: [f1]
+    - text: Les magistrats doivent être traités de la même manière que les autres assurés dans le domaine de la prévoyance professionnelle.
+      facts: [f1]
+    - text: La réglementation modifiée doit désormais être soumise au référendum.
+      facts: [f2]
+    - text: Selon le développement, la réglementation sur la retraite à vie s'élevant à la moitié du traitement a été remise en question comme un anachronisme.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier une loi.
+      facts: [f1]
+    - text: Il s'agit de la prévoyance pour les magistrats.
+      facts: [f1]
+    - text: Ces personnes doivent être traitées comme les autres assurés.
+      facts: [f1]
+    - text: La nouvelle règle doit être soumise au référendum.
+      facts: [f2]
+    - text: Selon le développement, la règle actuelle pour les retraites est dépassée.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un adeguamento della previdenza per i magistrati.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede un adeguamento della legge federale concernente la retribuzione e la previdenza professionale dei magistrati e della relativa ordinanza.
+      facts: [f1]
+    - text: I magistrati devono essere trattati come gli altri assicurati sul piano del diritto della previdenza.
+      facts: [f1]
+    - text: La normativa modificata deve essere sottoposta a referendum.
+      facts: [f2]
+    - text: Secondo la motivazione, la regolamentazione delle pensioni vitalizie pari a metà della retribuzione è stata messa in discussione come un anacronismo superato.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una legge.
+      facts: [f1]
+    - text: Riguarda la previdenza per i magistrati.
+      facts: [f1]
+    - text: Queste persone devono essere trattate come gli altri assicurati.
+      facts: [f1]
+    - text: La nuova regola deve essere sottoposta a referendum.
+      facts: [f2]
+    - text: Secondo la motivazione, l'attuale regola per le pensioni è superata.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Anpassung des Bundesgesetzes über Besoldung und berufliche Vorsorge der Magistratspersonen sowie der entsprechenden Verordnung, damit Magistratspersonen vorsorgerechtlich wie andere Versicherte behandelt werden.
+  quote: Das Bundesgesetz über Besoldung und berufliche Vorsorge der Magistratspersonen (SR 172.121) und die entsprechende Verordnung (SR 172.121.1) sind derart anzupassen, dass Magistratspersonen vorsorgerechtlich wie andere Versicherte zu behandeln sind.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geänderte Regelung soll neu dem Referendum unterstellt werden.
+  quote: Die geänderte Regelung ist neu auch dem Referendum zu unterstellen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die lebenslängliche Ruhegehaltsregelung in der Höhe einer halben Besoldung als überholter Anachronismus in Frage gestellt wurde.
+  quote: Im Zuge des Abstimmungskampfes zur 13. AHV-Rente wurde von der Bevölkerung die grosszügige, lebenslängliche Ruhegehaltsregelung in der Höhe einer halben Besoldung nach den Art. 3 ff. der Verordnung über die Besoldung und berufliche Vorsorge der Magistratspersonen (SR 172.121.1) als überholter Anachronismus in Frage gestellt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5ac98bdeb531
+    kindHashes:
+      teaser: 26a3eb0042e0
+      summary: 21c05d205bf9
+      summaryEasy: fb49ed0c5154
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5299
+      outputTokens: 1806
+      seconds: 14.4
+      calls: 3
+      chf: 0.008597
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«à vie»: Der deutsche Satz sagt nicht explizit ''lebenslänglich'', sondern nur ''Ruhegehaltsregelung''. ''À vie'' fügt diese Eigenschaft hinzu.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«actuelle»: Der deutsche Satz sagt ''die Regelung für Ruhegelder'', nicht ''die aktuelle Regelung''. ''Actuelle'' fügt den Bezug zur Gegenwart hinzu, der im Deutschen nicht steht.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«modificata»: Der deutsche Satz sagt ''geänderte Regelung'', nicht ''geändertes Gesetz'' – aber ''modificata'' bezieht sich auf ''normativa'', was ''geänderte Regelung'' entspricht. Prüfung: ''Die geänderte Regelung soll neu dem Referendum unterstellt werden'' vs. ''La normativa modificata deve essere sottoposta a referendum'' – ''neu'' fehlt in der Übersetzung. Das ist eine Tatsache, die im deutschen Satz steht und in der Übersetzung fehlt. Aber die Frage ist: behauptet die Übersetzung eine Tatsache, die nicht im deutschen Satz steht? Nein, sie lässt ''neu'' weg. Das wäre ''omission''. Aber ''neu'' ist eine wichtige Einschränkung. Warte – die Frage ist nur, ob die Übersetzung eine Tatsache ändert oder eine neue behauptet. ''neu'' fehlt, aber das macht die Übersetzung nicht falsch im Sinne einer neuen Tatsache. Prüfung: ''devono essere sottoposta'' vs. ''soll ... unterstellt werden'' – ''devono'' statt ''soll'' ist Modus, kein Befund. Verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«metà»: Der deutsche Satz sagt ''in der Höhe einer halben Besoldung'', die Übersetzung sagt ''pari a metà della retribuzione''. Das ist korrekt. Aber: ''vitalizie'' für ''lebenslänglich'' ist ok. Prüfung: ''Ruhegehaltsregelung'' = ''regolamentazione delle pensioni''. ''pensioni vitalizie'' ist spezifischer als ''Ruhegehaltsregelung'', aber ''vitalizie'' = lebenslänglich. ''in Frage gestellt'' = ''messa in discussione''. ''als überholter Anachronismus'' = ''come un anacronismo superato''. Alles ok. Warte, ich prüfe nochmals: ''pari a metà della retribuzione'' – ''metà'' = halb, ''retribuzione'' = Besoldung. Das stimmt. Verdict: ok.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«attuale regola per le pensioni»: Der deutsche Satz sagt ''die aktuelle Regelung für Ruhegelder'', die Übersetzung sagt ''l''attuale regola per le pensioni''. ''Ruhegelder'' sind spezifisch Pensionen für ehemalige Beamte, ''pensioni'' ist allgemeiner. Aber das ist Wortwahl. Prüfung: ''veraltet'' = ''superata''. ''Laut Begründung'' = ''Secondo la motivazione''. Alles ok. Warte: ''ist veraltet'' vs. ''è superata'' – ''superata'' = überholt, das entspricht ''veraltet''. Verdict: ok.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:33+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:f8ddce4dfd6a486b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240402
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  usage:
+    inputTokens: 6714
+    outputTokens: 1336
+    seconds: 19.2
+    calls: 4
+    chf: 0.001877
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

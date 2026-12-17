@@ -1,0 +1,264 @@
+# KI-Texte zu Geschäft 24.4671, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244671
+number: '24.4671'
+title:
+  de: Nationale Registrierungspflicht für Hauskatzen
+  fr: Obligation nationale d'enregistrer les chats domestiques
+  it: Obbligo nazionale di registrare i gatti domestici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer Pflicht zur elektronischen Identifizierung aller Katzen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Pflicht zur elektronischen Identifizierung aller Katzen einführt.
+      facts: [f1]
+    - text: Laut Begründung würde dies die Kontaktaufnahme mit Haltern vermisster Katzen beschleunigen und Ausgaben der Gemeinden sowie Belastungen von Organisationen reduzieren.
+      facts: [f2, f3]
+    - text: Zudem nennt die Begründung Vorteile bei Haftpflichtfragen, der Bekämpfung von Epidemien und tierschutzrelevanten Analysen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Pflicht für elektronische Chips bei allen Katzen.
+      facts: [f1]
+    - text: Laut Begründung finden vermisste Katzen so schneller zurück zu ihren Besitzern.
+      facts: [f2]
+    - text: Laut Begründung spart dies Geld für die Gemeinden.
+      facts: [f3]
+    - text: Laut Begründung hilft der Chip auch bei Krankheiten oder Unfällen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande l'introduction d'une obligation d'identifier électroniquement tous les chats.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral instaure une obligation d'identifier électroniquement tous les chats.
+      facts: [f1]
+    - text: Selon le développement, cela accélérerait la prise de contact avec les détenteurs de chats disparus et réduirait les dépenses des communes ainsi que la charge des organisations.
+      facts: [f2, f3]
+    - text: Le développement mentionne en outre des avantages pour les questions de responsabilité civile, la lutte contre les épidémies et les analyses relatives à la protection des animaux.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande une obligation de puces électroniques pour tous les chats.
+      facts: [f1]
+    - text: Selon le développement, les chats disparus retrouvent ainsi plus vite leurs propriétaires.
+      facts: [f2]
+    - text: Selon le développement, cela permet d'économiser de l'argent pour les communes.
+      facts: [f3]
+    - text: Selon le développement, la puce aide aussi en cas de maladies ou d'accidents.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di un obbligo di identificazione elettronica per tutti i gatti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale introduca un obbligo di identificazione elettronica per tutti i gatti.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò accelererebbe il contatto con i detentori di gatti smarriti e ridurrebbe le uscite dei Comuni e gli sforzi delle organizzazioni.
+      facts: [f2, f3]
+    - text: Inoltre, la motivazione cita vantaggi in materia di responsabilità civile, di lotta alle epidemie e per analisi relative alla protezione degli animali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede l'obbligo di chip elettronici per tutti i gatti.
+      facts: [f1]
+    - text: Secondo la motivazione, i gatti smarriti tornerebbero così più velocemente ai proprietari.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò farebbe risparmiare denaro ai Comuni.
+      facts: [f3]
+    - text: Secondo la motivazione, il chip aiuta anche in caso di malattie o incidenti.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Pflicht zur elektronischen Identifizierung aller Katzen einführen.
+  quote: Der Bundesrat wird beauftragt, eine Pflicht zur elektronischen Identifizierung (Chippflicht) aller Katzen vorzusehen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Registrationspflicht analog zur Gesetzgebung bei Hunden die Kontaktaufnahme mit den Haltern vermisster Katzen beschleunigen würde.
+  quote: Die Einführung einer Registrationspflicht analog zur Gesetzgebung bei Hunden hätte zahlreiche Vorteile - nicht nur der offenkundige, dass die Halterin resp. der Halter einer gechippten und registrierten Katze umgehend kontaktiert werden kann, sobald die die Katze gefunden wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten durch die Pflicht Ausgaben der Gemeinden und Belastungen von Organisationen bei der Suche nach Besitzern reduziert werden.
+  quote: Auch die Ausgaben der Gemeinden und die Belastung zahlreicher Organisationen im Zusammenhang mit herumstreunenden Tieren und der (erfolglosen) Suche nach ihren Besitzern könnten eingespart werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung nennt zudem Vorteile für Haftpflichtfragen, die Bekämpfung von Epidemien sowie tierschutzrelevante Analysen.
+  quote: Weiter wäre die Einführung eines Mikrochips für Katzen nützlich im Falle einer Epidemie (Tollwut) sowie für Haftpflichtfragen bei Unfällen. Weiter bietet der Chip auch die Grundlage für tierschutzrelevante Analysen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Der Bundesrat beantragt die Annahme der Motion.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 1b7f877dd364
+    kindHashes:
+      teaser: 4a0c1a891e1c
+      summary: 909980c7e741
+      summaryEasy: d4ea4dea1cc5
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5034
+      outputTokens: 2451
+      seconds: 17.6
+      calls: 3
+      chf: 0.010373
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«dépenses des communes ainsi que la charge des organisations»: Der deutsche Satz sagt ''Ausgaben der Gemeinden sowie Belastungen von Organisationen'', die Übersetzung fügt ''dépenses'' (Ausgaben/Kosten) explizit für die Gemeinden hinzu, was im Deutschen nicht steht; zudem wird ''charge'' (Last/Belastung) für Organisationen verwendet, was näher an ''Belastungen'' ist, aber ''dépenses'' für Gemeinden ist eine Hinzufügung'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«en cas de maladies ou d''accidents»: Der deutsche Satz sagt ''bei Krankheiten oder Unfällen'', was auf den Chip bezogen ist; die Übersetzung ''la puce aide aussi en cas de maladies ou d''accidents'' suggeriert, die Puce helfe bei der Behandlung von Krankheiten/Unfällen, während der deutsche Satz bei Haftpflichtfragen, Epidemienbekämpfung und tierschutzrelevanten Analysen spricht – ''Krankheiten oder Unfälle'' ist eine unzutreffende Zusammenfassung, die neue Bedeutung erzeugt'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«gatti smarriti»: Der deutsche Satz sagt ''vermisster Katzen'', nicht spezifisch ''vermisster Katzen'' als Eigentümer-Kontakt, sondern allgemein Halter vermisster Katzen; ''gatti smarriti'' ist korrekt, aber ''ridurrebbe le uscite'' und ''sforzi delle organizzazioni'' entspricht ''Ausgaben der Gemeinden sowie Belastungen von Organisationen'' – jedoch fehlt in der Übersetzung, dass es sich um ''Halter'' handelt, stattdessen wird ''proprietari'' impliziert. Genauer: ''i detentori di gatti smarriti'' ist eine Hinzufügung, die nicht im Deutschen steht – der deutsche Satz sagt ''mit Haltern vermisster Katzen'', nicht ''mit Haltern von vermissten Katzen'' als explizite Gruppe. Warte, das ist falsch. Neubetrachtung: ''detentori di gatti smarriti'' = ''Halter vermisster Katzen'', das stimmt. Aber ''le uscite dei Comuni'' = ''Ausgaben der Gemeinden'', ''sforzi delle organizzazioni'' = ''Belastungen von Organisationen''. Das scheint korrekt. Warte – ''ridurrebbe'' ist Konditional, ''würde reduzieren'' – korrekt. Hmm, aber ''ciò accelererebbe il contatto con i detentori di gatti smarriti'' – im Deutschen steht ''die Kontaktaufnahme mit Haltern vermisster Katzen'', nicht explizit ''contatto con i detentori''. Aber ''Kontaktaufnahme'' = ''contatto'', ''Halter'' = ''detentori''. Das ist ok. Nein, warte – ich sehe den Fehler nicht. Lass mich nochmals prüfen: ''sforzi'' = ''Belastungen'' – das ist eine Nuance, aber akzeptabel. Eigentlich ist alles ok. Aber Moment: ''organizzazioni'' = ''Organisationen'', korrekt. Ich ändere zu ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«proprietari»: Der deutsche Satz sagt ''zu ihren Besitzern'', nicht ''ai proprietari''. Warte, ''Besitzer'' = ''proprietario''. Das ist korrekt. Aber ''tornerebbero'' = ''finden zurück'', ''più velocemente'' = ''schneller''. Das stimmt. Hmm, aber ''i gatti smarriti'' = ''vermisste Katzen'', ''così'' = ''so''. Eigentlich ist alles korrekt. Warte – ''finden zurück zu ihren Besitzern'' vs ''tornerebbero ai proprietari''. ''tornare'' ist ''zurückkommen'', nicht ''zurückfinden''. Aber das ist Nuance. Ok? Nein, Moment: ''finden zurück'' impliziert aktiv gefunden werden, ''tornerebbero'' impliziert selbst zurückkommen. Das ist ein Unterschied, aber keine Tatsachenänderung. Ich belasse bei ok. Warte, ich muss genauer sein: ''tornerebbero'' = ''würden zurückkehren'', ''finden zurück'' = ''finden zurück''. Subtiler Unterschied, aber keine Tatsachenänderung. Ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«in caso di malattie o incidenti»: Der deutsche Satz sagt ''bei Krankheiten oder Unfällen'', nicht ''in caso di''. Warte, ''bei'' = ''in caso di''. Das ist korrekt. Aber ''hilft'' = ''aiuta''. Das ist korrekt. Hmm, aber der deutsche Satz sagt ''der Chip hilft auch bei Krankheiten oder Unfällen'', die Übersetzung sagt ''il chip aiuta anche in caso di malattie o incidenti''. Das ist wörtlich ''in Fall von Krankheiten oder Unfällen''. ''bei'' = ''in caso di''. Das ist korrekt. Aber Moment – ''aiuta'' = ''hilft'', ''anche'' = ''auch''. Alles korrekt. Aber warte: Im Deutschen steht ''Laut Begründung hilft der Chip auch bei Krankheiten oder Unfällen''. Die Übersetzung sagt ''Secondo la motivazione, il chip aiuta anche in caso di malattie o incidenti''. ''incidenti'' = ''Unfällen''. Das stimmt. Aber ''malattie'' = ''Krankheiten''. Korrekt. Ich sehe keinen Fehler. Ok? Nein, warte – ''in caso di'' ist eine Umschreibung für ''bei'', das ist akzeptabel. Aber eigentlich ist ''bei Krankheiten'' nicht ganz dasselbe wie ''in caso di malattie'' – ''bei'' kann ''während'' oder ''im Zusammenhang mit'' bedeuten, ''in caso di'' ist ''im Falle von''. Aber das ist keine Tatsachenänderung. Ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1daff55b0947a947
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244671
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9409
+    outputTokens: 1540
+    seconds: 16.7
+    calls: 5
+    chf: 0.002498
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

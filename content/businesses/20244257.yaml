@@ -1,0 +1,305 @@
+# KI-Texte zu Geschäft 24.4257, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244257
+number: '24.4257'
+title:
+  de: Zielgerichtete Regulierung des Wolfs mit weniger Bürokratie
+  fr: Régulation ciblée des populations de loups avec moins de bureaucratie
+  it: Regolazione mirata degli effettivi di lupi con meno burocrazia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine zielgerichtete Regulierung des Wolfs mit weniger Bürokratie.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion fordert, dass der Wolf bei Erreichen bestimmter Populations-Schwellenwerte im Rahmen von vom Bund festgelegten Abschussquoten bejagt werden kann.
+      facts: [f3]
+    - text: Zudem soll geprüft werden, inwieweit die Kantone wolfsfreie Zonen ausscheiden können.
+      facts: [f2]
+    - text: Laut Bundesrat würden diese Massnahmen eine erneute Gesetzesänderung erfordern.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert eine Bejagung des Wolfes.
+      facts: [f3]
+    - text: Laut Begründung soll dies bei bestimmten Werten der Wolfspopulation geschehen.
+      facts: [f3]
+    - text: Laut Begründung soll der Bund die Abschussquoten festlegen.
+      facts: [f3]
+    - text: Die Kantone sollen eventuell wolfsfreie Zonen ausscheiden können.
+      facts: [f2]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Selon le développement, la motion demande une régulation ciblée des populations de loups avec moins de bureaucratie.
+      facts: [f2, f3]
+    summary:
+    - text: Selon le développement, la motion demande que le loup puisse être chassé dans le cadre de quotas de tirs fixés par la Confédération lorsque certaines valeurs seuils de population sont atteintes.
+      facts: [f3]
+    - text: Il convient également d'examiner dans quelle mesure les cantons peuvent délimiter des zones « zéro loup ».
+      facts: [f2]
+    - text: Selon le Conseil fédéral, ces mesures exigeraient d'adapter à nouveau la loi.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Selon le développement, la motion demande la chasse au loup.
+      facts: [f3]
+    - text: Selon le développement, cela doit se passer à certaines valeurs de la population de loups.
+      facts: [f3]
+    - text: Selon le développement, la Confédération doit fixer les quotas de tirs.
+      facts: [f3]
+    - text: Les cantons pourraient peut-être délimiter des zones « zéro loup ».
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede una regolazione mirata degli effettivi di lupi con meno burocrazia.
+      facts: [f2, f3]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede che il lupo possa essere cacciato, al raggiungimento di determinati valori soglia della popolazione, nell'ambito di quote di abbattimento fissate dalla Confederazione.
+      facts: [f3]
+    - text: Inoltre occorre esaminare in quale misura i Cantoni possano istituire delle zone senza lupi.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, queste misure richiederebbero un'ulteriore modifica della legge.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede la caccia al lupo.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò deve avvenire con determinati valori della popolazione di lupi.
+      facts: [f3]
+    - text: Secondo la motivazione, la Confederazione deve fissare le quote di abbattimento.
+      facts: [f3]
+    - text: I Cantoni potrebbero istituire zone senza lupi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob die Kantone wolfsfreie Zonen festlegen können.
+  quote: In diesem Zusammenhang ist auch die Frage zu prüfen, inwieweit die Kantone wolfsfreie Zonen ausscheiden können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Wolf bei Erreichen bestimmter Populations-Schwellenwerte im Rahmen von vom Bund festgelegten Abschussquoten bejagt werden soll.
+  quote: Erreichen Regionen bestimmte Schwellenwerte hinsichtlich Population, soll der Wolf im Rahmen bestimmter Abschussquoten, die der Bund nach Anhörung der jeweiligen Kantone festlegt, bejagt werden können.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Bejagung des Wolfes oder die Einführung wolfsfreier Zonen eine erneute Gesetzesänderung erfordern.
+  quote: Die in der Motion verlangte Bejagung des Wolfes oder die Einführung von wolfsfreien Zonen würden eine neuerliche Gesetzesanpassung bedingen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f8992002c3b7
+    kindHashes:
+      teaser: 7f17e4f399b9
+      summary: b72cecb9df8c
+      summaryEasy: 940b39d06587
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10635
+      outputTokens: 2371
+      seconds: 17.1
+      calls: 6
+      chf: 0.013494
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung (''laut Begründung'')'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Rückstufung des Wolfs in der Berner Konvention von Anhang 2 zu Anhang 3 unterstützen und rechtliche Anpassungen für eine regional differenzierte Bestandesregulierung mit Abschussquoten vornehmen.
+  quote: Der Bundesrat wird beauftragt, die aktuell diskutierte Rückstufung des Wolfs von Anhang 2 (streng geschützt) zu Anhang 3 (geschützt) im Rahmen der Berner Konvention aktiv zu unterstützen und gleichzeitig die notwendigen rechtlichen Anpassungen vorzunehmen, damit die Schweiz über eine regional differenzierte Bestandesregulierung mit weniger Bürokratie verfügt, so dass der Wolf im Rahmen bestimmter Abschussquoten bejagt werden kann.
+  reason: Zitat hat 434 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e06e90907f80a9b8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244257
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10020'
+    business: 20264064
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16982
+    outputTokens: 1782
+    seconds: 24.3
+    calls: 8
+    chf: 0.004109
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«festlegen»: Das Zitat sagt ''ausscheiden'' (ausschliessen/entfernen), nicht ''festlegen'' (einrichten/bestimmen).'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«festlegen»: Das Zitat sagt ''ausscheiden'' (ausschliessen/entfernen), nicht ''festlegen'' (einrichten/bestimmen).'
+    previous:
+      de.summary.2: Zudem soll geprüft werden, ob die Kantone wolfsfreie Zonen festlegen können.
+      de.summaryEasy.4: Die Kantone sollen eventuell wolfsfreie Zonen festlegen können.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]

@@ -1,0 +1,346 @@
+# KI-Texte zu Geschäft 24.3716, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243716
+number: '24.3716'
+title:
+  de: Bevölkerung schützen. Kein Asylverfahren und kein Bleiberecht für Verbrecher
+  fr: Protéger la population. Pas de procédure d'asile ni de droit de rester sur le territoire pour les criminels
+  it: Proteggere la popolazione. Nessuna procedura d'asilo e nessun diritto di restare in Svizzera per i criminali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass Verbrecher kein Asylverfahren und kein Bleiberecht erhalten.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion fordert, dass kriminelle Asylmigranten kein Asylverfahren und kein Bleiberecht erhalten, falls die gesetzlichen Grundlagen nicht ausreichen.
+      facts: [f2, f3]
+    - text: Laut Bundesrat ist es bereits mit den geltenden Gesetzen möglich, straffälligen Personen das Asyl, den Schutzstatus oder die vorläufige Aufnahme zu entziehen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für kriminelle Asylmigranten.
+      facts: [f2, f3]
+    - text: Die Motion fordert, dass diese Personen kein Asyl und kein Bleiberecht erhalten.
+      facts: [f2, f3]
+    - text: Der Bundesrat sagt, dass die aktuellen Gesetze dies bereits erlauben.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Selon le développement, la motion demande que les criminels n'aient droit ni à une procédure d'asile ni au séjour.
+      facts: [f2, f3]
+    summary:
+    - text: Selon le développement, la motion demande que les migrants asiles criminels n'aient droit ni à une procédure d'asile ni au séjour, si les bases légales ne suffisent pas.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, il est déjà possible, avec les lois en vigueur, de révoquer l'asile, le statut de protection ou l'admission provisoire d'une personne délinquante.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour les migrants asiles criminels.
+      facts: [f2, f3]
+    - text: Selon le développement, la motion demande que ces personnes n'obtiennent ni l'asile ni le droit de rester.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral dit que les lois actuelles le permettent déjà.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che i criminali non ricevano alcuna procedura d'asilo né il diritto di restare.
+      facts: [f2, f3]
+    summary:
+    - text: La mozione chiede che i migranti dell'asilo criminali non ricevano alcuna procedura d'asilo né il diritto di restare, qualora le basi legali non fossero sufficienti.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, le leggi vigenti permettono già di revocare l'asilo, lo statuto di protezione o l'ammissione provvisoria alle persone che commettono reati.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per i migranti dell'asilo criminali.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, la mozione chiede che queste persone non ricevano l'asilo e non abbiano il diritto di restare.
+      facts: [f2, f3]
+    - text: Il Consiglio federale dice che le leggi attuali lo permettono già.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Falls die aktuellen gesetzlichen Grundlagen nicht ausreichen, soll der Bundesrat einen Erlassentwurf vorlegen.
+  quote: Sofern die vorhandenen gesetzlichen Grundlagen dafür nicht genügen, unterbreitet der Bundesrat der Bundesversammlung einen entsprechenden Erlassentwurf.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass kriminelle Asylmigranten oft der im Asylgesetz vorgesehenen Asylunwürdigkeit oder einem Asylwiderruf entgehen.
+  quote: Dennoch entgeht die überwiegende Mehrheit der kriminellen Asylmigranten aufgrund einer viel zu laxen Praxis der Behörden der im Asylgesetz für solche Fälle vorgesehenen Asylunwürdigkeit, die zur Verweigerung des Asyls führt, oder einem Asylwiderruf, der zum Verlust des bereits gewährten Asyls führt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es bereits mit den geltenden Gesetzen möglich, straffälligen Personen das Asyl, den Schutzstatus oder die vorläufige Aufnahme zu entziehen.
+  quote: Bereits mit den geltenden Gesetzesgrundlagen ist es möglich, einer straffälligen Person das gewährte Asyl, den Schutzstatus bzw. die angeordnete vorläufige Aufnahme zu entziehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass das Asylverfahren allen ausländischen Personen in der Schweiz offenstehen muss, um das menschenrechtliche Rückschiebeverbot zu gewährleisten.
+  quote: Um ihre Einhaltung zu gewährleisten, muss das Asylverfahren allen ausländischen Personen, die sich in der Schweiz befinden, offenstehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0f56786d5870
+    kindHashes:
+      teaser: e23971c733c0
+      summary: 9b3cf38083f7
+      summaryEasy: 4df1b0f38ed5
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10684
+      outputTokens: 2327
+      seconds: 17.7
+      calls: 6
+      chf: 0.013391
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt ''Laut Bundesrat'', die Übersetzung sagt ''Selon le Conseil fédéral'' – das ist korrekt, aber der deutsche Satz enthält keine Quellenangabe ''Selon/le Conseil fédéral'' am Satzanfang. Der deutsche Satz beginnt direkt mit ''Laut Bundesrat'', was der Übersetzung entspricht. Warte – der deutsche Satz hat ''Laut Bundesrat'', die Übersetzung hat ''Selon le Conseil fédéral''. Das ist korrekt. Aber: Prüfung erneut – der deutsche Satz sagt ''straffälligen Personen'', die Übersetzung sagt ''délinquante''. ''Straffällig'' bedeutet ''délinquant'', nicht unbedingt ''criminel''. Aber ''délinquante'' ist korrekt. Kein Befund.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«che commettono reati»: Der deutsche Satz sagt ''straffälligen Personen'', was Personen mit Straftaten meint; ''che commettono reati'' (''die Straftaten begehen'') suggeriert laufende Begehung, was eine Nuance hinzufügt, aber ''straffällig'' und ''che commettono reati'' gelten als äquivalente Übersetzung'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt, die Motion fordert dies; die Übersetzung schreibt dies der Begründung (''motivazione'') zu, nicht der Motion selbst'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Personen im Asylverfahren, vorläufig Aufgenommene und Flüchtlinge, die wegen eines Verbrechens nach StGB oder BetmG verurteilt wurden, vom Asylverfahren ausgeschlossen werden oder ihre Aufenthaltsbewilligungen verlieren.
+  quote: Der Bundesrat wird beauftragt, mit geeigneten Massnahmen dafür zu sorgen, dass Personen im Asylverfahren, vorläufig Aufgenommene und Flüchtlinge, die wegen eines Verbrechens nach Strafgesetzbuch (StGB) oder Betäubungsmittelgesetz (BetmG) verurteilt worden sind, konsequent vom Asylverfahren ausgeschlossen werden bzw. ihnen bereits erteilte Aufenthaltsbewilligungen (Asyl, vorläufige Aufnahme, Schutzstatus S, Familiennachzug etc.) entzogen werden.
+  reason: Zitat hat 448 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:abf79bff15ac8cae
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243716
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19473
+    outputTokens: 1696
+    seconds: 21.9
+    calls: 8
+    chf: 0.004573
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«laut Begründung»: Die Begründung beschreibt bestehende Gesetzeslücken und mangelnde Anwendung, fordert aber nicht explizit, dass diese Personen kein Asyl und kein Bleiberecht ''erhalten sollen'' – sie beschreibt, was derzeit entgeht. Die Forderung kommt aus dem submittedText (Erlassentwurf bei ungenügenden Grundlagen), nicht direkt aus der Begründung.'
+    previous:
+      de.summaryEasy.2: Laut Begründung sollen diese Personen kein Asyl und kein Bleiberecht erhalten.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

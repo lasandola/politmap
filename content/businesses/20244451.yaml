@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 24.4451, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244451
+number: '24.4451'
+title:
+  de: Den Freitag der letzten Sessionswoche für Vorstösse aufwenden
+  fr: Consacrer le vendredi de la dernière semaine de session aux interventions parlementaires
+  it: Dedicare il venerdì dell’ultima settimana di sessione agli interventi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert, den Freitag der letzten Sessionswoche bis spätestens 13 Uhr für Vorstösse im Nationalrat zu nutzen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, den Freitag der letzten Sessionswoche bis spätestens 13 Uhr für die Abarbeitung von Vorstössen im Nationalrat zu verwenden.
+      facts: [f1]
+    - text: Laut Begründung müssten dadurch weniger Vorstösse unbehandelt abgeschrieben werden.
+      facts: [f2]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Zeit für Vorstösse.
+      facts: [f1]
+    - text: Der Freitag der letzten Sessionswoche soll bis 13 Uhr für Vorstösse genutzt werden.
+      facts: [f1]
+    - text: Laut Begründung müssten dann weniger Vorstösse ohne Behandlung gelöscht werden.
+      facts: [f2]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande de consacrer le vendredi de la dernière semaine de session aux interventions au Conseil national jusqu'à 13 h au plus tard.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le vendredi de la dernière semaine de session soit consacré au traitement des interventions au Conseil national jusqu'à 13 h au plus tard.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait de réduire le nombre d'interventions classées sans avoir été traitées.
+      facts: [f2]
+    - text: Le rejet de la motion est proposé.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande plus de temps pour les interventions.
+      facts: [f1]
+    - text: Le vendredi de la dernière semaine de session doit servir aux interventions jusqu'à 13 h.
+      facts: [f1]
+    - text: Selon le développement, moins d'interventions seraient alors supprimées sans traitement.
+      facts: [f2]
+    - text: Le rejet de la motion est proposé.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede di dedicare il venerdì dell’ultima settimana di sessione agli interventi nel Consiglio nazionale fino alle 13 al più tardi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il venerdì dell’ultima settimana di sessione sia dedicato alla trattazione di interventi nel Consiglio nazionale fino alle 13 al più tardi.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò permetterebbe di ridurre il numero di interventi che vengono tolti dal ruolo senza essere stati trattati.
+      facts: [f2]
+    - text: Si propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede più tempo per gli interventi.
+      facts: [f1]
+    - text: Il venerdì dell’ultima settimana di sessione deve servire per gli interventi fino alle 13.
+      facts: [f1]
+    - text: Secondo la motivazione, così meno interventi verrebbero cancellati senza essere trattati.
+      facts: [f2]
+    - text: Si propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, den Freitag der letzten Sessionswoche bis spätestens 13 Uhr für die Abarbeitung von Vorstössen im Nationalrat zu nutzen.
+  quote: Der Freitag in der letzten Sessionswoche soll bis spätestens 13 Uhr für die Abarbeitung von Vorstössen im Nationalrat verwendet werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch diese Massnahme weniger Vorstösse unbehandelt abgeschrieben werden müssten.
+  quote: Die Zeit bis am Mittag sollte dafür verwendet werden, Vorstösse abzuarbeiten. Damit müssten weniger Vorstösse unbehandelt abgeschrieben werden.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Das Büro beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Büro würde die Massnahme quantitativ wenig bringen, da im besten Fall nur rund 20 bis 30 Vorstösse behandelt werden könnten.
+  quote: Mit den wenigen zusätzlichen Stunden des letzten Sessionsfreitages könnten im besten Fall rund 20 bis 30 Vorstösse behandelt werden, was drei bis vier Prozent der behandlungsreifen Vorstösse entspricht.
+- id: f5
+  field: response
+  lang: de
+  statement: Das Büro gibt zu bedenken, dass eine Änderung der Sitzungszeiten eine Revision des Geschäftsreglementes erfordern würde.
+  quote: Diese Zeiten sind in Artikel 34 GRN festgelegt. Jedwede Änderung bedürfte daher einer Revision des Geschäftsreglementes, wofür wiederum eine parlamentarische Initiative eingereicht werden müsste.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 264f2377c74d
+    kindHashes:
+      teaser: c3efc484a007
+      summary: 659ae333aa7f
+      summaryEasy: 75edb0aa922b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 8935
+      outputTokens: 2553
+      seconds: 24.6
+      calls: 6
+      chf: 0.01302
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«permettrait de réduire»: Der deutsche Satz sagt «müssten... weniger», die Übersetzung sagt «würde es ermöglichen zu reduzieren» – das ist schwächer und fügt ein «ermöglichen» hinzu, das nicht im Deutschen steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«seraient alors supprimées»: Der deutsche Satz sagt «müssten... gelöscht werden», die Übersetzung sagt «würden dann gelöscht» – das «müssten» (Notwendigkeit) fehlt, stattdessen steht nur «würden» (Vermutung/Konsequenz).'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«permetterebbe di ridurre»: Der deutsche Satz sagt ''müssten'' (notwendige Folge), die Übersetzung sagt ''permetterebbe di ridurre'' (würde erlauben zu reduzieren) - eine Möglichkeit statt einer notwendigen Folge, außerdem fehlt die Verneinung ''weniger...müssten'' als notwendige Konsequenz'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«più tempo»: Der deutsche Satz fordert ''mehr Zeit für Vorstösse'', die Übersetzung sagt allgemein ''più tempo per gli interventi'' ohne den Bezug zu Vorstössen; ''interventi'' ist hier irreführend, da es im Kontext ''più tempo'' suggeriert, es gehe um längere Redebeiträge statt um mehr Zeit für die Abarbeitung von Vorstössen'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ec35d6aa3279d5d3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244451
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 15174
+    outputTokens: 1498
+    seconds: 19.5
+    calls: 7
+    chf: 0.003634
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Das Büro»: Die amtlichen Angaben nennen keine Urheberschaft für den Antrag auf Ablehnung; das Zitat gibt nur «Ablehnung» ohne Angabe, wer dies beantragt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Änderung der Sitzungszeiten»: Die Zitate sprechen von der Verwendung des Freitags für Vorstösse, nicht von einer Änderung der Sitzungszeiten allgemein.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Das Büro»: Die amtlichen Angaben nennen keine Urheberschaft für den Antrag auf Ablehnung; das Zitat gibt nur «Ablehnung» ohne Angabe, wer dies beantragt.'
+    previous:
+      de.summary.3: Das Büro beantragt die Ablehnung der Motion.
+      de.summaryEasy.1: Eine Motion fordert eine Änderung der Sitzungszeiten.
+      de.summaryEasy.4: Das Büro beantragt die Ablehnung der Motion.
+    changedSentences: 3
+    retranslated: [fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.4, it.summary.3, it.summaryEasy.1, it.summaryEasy.4]

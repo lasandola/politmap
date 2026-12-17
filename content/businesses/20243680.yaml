@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 24.3680, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243680
+number: '24.3680'
+title:
+  de: Bundesfinanzen stabilisieren. Mehrwertsteuer im Flugverkehr
+  fr: Stabiliser les finances fédérales. TVA dans le transport aérien
+  it: Stabilizzare le finanze federali. Imposta sul valore aggiunto nel traffico aereo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aufhebung der Mehrwertsteuerbefreiung für Zulieferer der internationalen Luftfahrt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Aufhebung der Mehrwertsteuerbefreiung für Lieferungen und Dienstleistungen von Zulieferern der internationalen Luftfahrt. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Die Motion fordert eine Änderung bei der Mehrwertsteuer.
+      facts: [f1]
+    - text: Zulieferer der internationalen Luftfahrt sollen keine Steuerbefreiung mehr erhalten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande la suppression de l'exonération de la TVA pour les sous-traitants de l'aviation internationale.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'abolition de l'exonération de la TVA pour les livraisons et les prestations de services des sous-traitants de l'aviation internationale. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La motion demande un changement pour la TVA.
+      facts: [f1]
+    - text: Les sous-traitants de l'aviation internationale ne doivent plus être exonérés de l'impôt.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di sopprimere l'esenzione dall'IVA per i fornitori dell'aviazione internazionale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di sopprimere l'esenzione dall'imposta sul valore aggiunto (IVA) per le forniture e le prestazioni di fornitori dell'aviazione internazionale. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La mozione chiede un cambiamento per l'IVA.
+      facts: [f1]
+    - text: I fornitori dell'aviazione internazionale non devono più avere l'esenzione fiscale.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Aufhebung der Mehrwertsteuerbefreiung für Lieferungen und Dienstleistungen von Zulieferern der internationalen Luftfahrt gemäss Art. 23 Absatz 2 Ziffer 8 MWST.
+  quote: Der Bundesrat wird beauftragt, die Mehrwertsteuerbefreiung in Art. 23 Absatz 2 Ziffer 8 MWST für Lieferungen und Dienstleistungen von Zulieferern der internationalen Luftfahrt aufzuheben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Steuerbefreiung zu ungleichen Wettbewerbsvoraussetzungen gegenüber anderen Verkehrsträgern führt.
+  quote: Diese indirekte Subvention führt zu ungleichen Wettbewerbsvoraussetzungen gegenüber anderen Verkehrsträgern.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen durch die Streichung der Befreiung Steuerpotenziale ausgeschöpft und Steuergerechtigkeit hergestellt werden.
+  quote: Dieses Steuerpotenzial soll durch Streichung von Art. 23 Abs. 2 Buchst. 8 MWST ausgeschöpft und gleichzeitig Steuergerechtigkeit zwischen den Verkehrsträgern hergestellt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient die Steuerbefreiung primär der administrativen Entlastung von Unternehmen im internationalen Luftverkehr und nicht als Steuervergünstigung.
+  quote: die Mehrwertsteuerbefreiung nach Artikel 23 Absatz 2 Ziffer 8 des Mehrwertsteuergesetzes (MWSTG; SR 621.20) nicht eine Steuervergünstigung, sondern eine administrative Entlastung von Unternehmen bezweckt, die gewerbsmässig Luftfahrt betreiben und überwiegend im internationalen Luftverkehr tätig sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Aufhebung der Befreiung die Wettbewerbsfähigkeit von inländischen Luftverkehrsunternehmen und Flughäfen beeinträchtigen würde.
+  quote: Dies würde zu einer Einbusse von Wettbewerbsfähigkeit der im Inland ansässigen Luftverkehrs-unternehmen und Flughäfen gegenüber ihren ausländischen Mitbewerbern führen
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 934572a7f829
+    kindHashes:
+      teaser: 49d3015a943a
+      summary: e81d3ce70008
+      summaryEasy: 659910d5855e
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4051
+      outputTokens: 462
+      seconds: 3.0
+      calls: 3
+      chf: 0.003817
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8c60fc56bf8f10dc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243680
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10633
+    outputTokens: 1175
+    seconds: 14.2
+    calls: 5
+    chf: 0.002597
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

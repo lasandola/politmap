@@ -1,0 +1,239 @@
+# KI-Texte zu Geschäft 23.3634, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233634
+number: '23.3634'
+title:
+  de: Privatjets. Es reicht
+  fr: Jets privés. Cela suffit
+  it: Jet privati. Ora basta!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen Massnahmenplan zur Reduktion der Privatjet-Flugbewegungen an allen Schweizer Flughäfen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Massnahmenplan vorlegt, um die Anzahl der Flugbewegungen von Privatjets an allen Flughäfen des Landes zu reduzieren.
+      facts: [f1]
+    - text: Laut Begründung belasten Privatflüge die Umwelt deutlich stärker als kommerzielle Flüge oder Zugfahrten.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert weniger Flüge von Privatjets an allen Schweizer Flughäfen.
+      facts: [f1]
+    - text: Laut Begründung schaden diese Flüge der Umwelt sehr stark.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande un plan de mesures pour réduire les mouvements des jets privés dans tous les aéroports suisses.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral propose un plan de mesures pour réduire le nombre de mouvements des jets privés dans tous les aéroports du pays.
+      facts: [f1]
+    - text: Selon le développement, les vols privés pèsent beaucoup plus lourdement sur l'environnement que les vols commerciaux ou les trajets en train.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande moins de vols de jets privés dans tous les aéroports suisses.
+      facts: [f1]
+    - text: Selon le développement, ces vols nuisent fortement à l'environnement.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede un piano di misure per ridurre i movimenti di jet privati in tutti gli aeroporti svizzeri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un piano di misure volto a ridurre il numero di movimenti di jet privati in tutti gli aeroporti del Paese.
+      facts: [f1]
+    - text: Secondo la motivazione, i voli privati gravano sull'ambiente in modo significativamente maggiore rispetto ai voli commerciali o ai viaggi in treno.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede meno voli di jet privati in tutti gli aeroporti svizzeri.
+      facts: [f1]
+    - text: Secondo la motivazione, questi voli danneggiano molto l'ambiente.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Massnahmenplan zur Reduktion der Privatjet-Flugbewegungen an allen Schweizer Flughäfen vorlegen.
+  quote: Der Bundesrat wird beauftragt, einen Massnahmenplan vorzulegen, um die Anzahl der Flugbewegungen von Privatjets an allen Flughäfen des Landes zu reduzieren
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Privatflüge die Umwelt deutlich stärker belasten als kommerzielle Flüge oder Zugfahrten.
+  quote: Die Studie des Verbands «Verkehrs-Club der Schweiz» zeigt, dass eine Reise mit einem Privatflugzeug die Umwelt etwa 4- bis 14-mal stärker belastet als ein kommerzieller Flug und sogar 50-mal stärker als eine Zugfahrt.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurden im Jahr 2022 in der Schweiz rund 69 000 Flugbewegungen in der Sparte Business Aviation registriert.
+  quote: Im Jahr 2022 wurden in der Schweiz rund 69 000 Flugbewegungen in dieser Sparte registriert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf das Klima- und Innovationsgesetz, welches eine Reduktion der Treibhausgasemissionen auf Netto-Null bis 2050 vorsieht.
+  quote: Dieses sieht vor, dass die Schweiz bis 2050 ihre Treibhausgasemissionen auf Netto-Null reduziert, das gilt auch für sämtliche Bereiche der Luftfahrt.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: deutlich
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b7b93d0bced7
+    kindHashes:
+      teaser: a9c27d9a1529
+      summary: 9264c0a4355d
+      summaryEasy: 89ea38f3f386
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4436
+      outputTokens: 693
+      seconds: 3.0
+      calls: 3
+      chf: 0.004741
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«questi»: Der deutsche Satz sagt «diese Flüge» nicht, sondern nur «diese» impliziert durch Kontext; «questi voli» macht den Bezug explizit, was im Deutschen nicht steht'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a37d8c4b8b54262e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233634
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8605
+    outputTokens: 1147
+    seconds: 13.6
+    calls: 4
+    chf: 0.00218
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -22,8 +22,8 @@ facts:
 - id: f2
   field: statementOfReasons
   lang: de
-  statement: Die Begründung führt an, dass dies der Bundeskanzlei und den Gemeindeverwaltungen helfen soll, verantwortliche Personen bei Verdacht auf Unregelmässigkeiten ausfindig zu machen.
-  quote: Damit die Gemeindeverwaltungen und die Bundeskanzlei bei der Prüfung der Gültigkeit der Unterschriften beim Verdacht auf Unregelmässigkeiten die verantwortliche Person ausfindig machen können
+  statement: Die Begründung führt an, dass dies der Gemeindeverwaltung und der Bundeskanzlei helfen soll, verantwortliche Personen bei Verdacht auf Unregelmässigkeiten ausfindig zu machen.
+  quote: Damit die Gemeindeverwaltungen und die Bundeskanzlei bei der Prüfung der Gültigkeit der Unterschriften beim Verdacht auf Unregelmässigkeiten die verantwortliche Person ausfindig machen können, ist es sinnvoll
 checks:
   status: fail
   rules:
@@ -166,8 +166,8 @@ generated:
       abbreviation: Caf
   usage:
     inputTokens: 1877
-    outputTokens: 516
-    seconds: 6.0
+    outputTokens: 518
+    seconds: 6.4
     calls: 2
-    chf: 0.000582
+    chf: 0.000583
     structuredOutput: json_schema

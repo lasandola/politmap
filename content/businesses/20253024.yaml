@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 25.3024, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253024
+number: '25.3024'
+title:
+  de: Keine Weitergabe von Steuerdaten ohne Anonymisierung
+  fr: Pas de transmission de données fiscales sans anonymisation
+  it: Nessuna trasmissione di dati fiscali senza anonimizzazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Steuerdaten für statistische Zwecke vor der Übermittlung an den Bund anonymisiert werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Bundesstatistikverordnung, damit Steuerdaten vor der Übermittlung an den Bund anonymisiert werden.
+      facts: [f1]
+    - text: Laut Begründung würde eine nicht anonymisierte Übermittlung das Vertrauensverhältnis zwischen Steuerpflichtigen und kantonalen Steuerverwaltungen schädigen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert den Schutz von Steuerdaten.
+      facts: [f1]
+    - text: Steuerdaten sollen anonymisiert werden, bevor der Bund sie erhält.
+      facts: [f1]
+    - text: Sonst sinkt laut Begründung das Vertrauen in die Steuerverwaltungen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que les données fiscales soient anonymisées avant leur transmission à la Confédération.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'adapter l'ordonnance sur la statistique fédérale afin que les données fiscales soient anonymisées avant leur transmission à la Confédération.
+      facts: [f1]
+    - text: Selon le développement, une transmission non anonymisée nuirait au lien de confiance entre les contribuables et les administrations fiscales cantonales.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande la protection des données fiscales.
+      facts: [f1]
+    - text: Les données fiscales doivent être anonymisées avant d'être transmises à la Confédération.
+      facts: [f1]
+    - text: Sinon, la confiance dans les administrations fiscales diminue selon le développement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che i dati fiscali per scopi statistici siano anonimizzati prima della trasmissione alla Confederazione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento dell'ordinanza sulla statistica federale affinché i dati fiscali siano anonimizzati prima di essere trasmessi alla Confederazione.
+      facts: [f1]
+    - text: Secondo la motivazione, una trasmissione non anonimizzata comprometterebbe il rapporto di fiducia tra i contribuenti e le amministrazioni fiscali cantonali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede la protezione dei dati fiscali.
+      facts: [f1]
+    - text: I dati fiscali devono essere anonimizzati prima che la Confederazione li riceva.
+      facts: [f1]
+    - text: Altrimenti, secondo la motivazione, diminuisce la fiducia nelle amministrazioni fiscali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, den Entwurf der Bundesstatistikverordnung so anzupassen, dass Steuerdaten für statistische Zwecke vor der Übermittlung an den Bund anonymisiert werden.
+  quote: Der Bundesrat wird beauftragt, seinen Entwurf der Bundesstatistikverordnung dahingehend anzupassen, dass die für statistische Zwecke erhobenen Steuerdaten vor der Übermittlung an den Bund anonymisiert werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut dem Entwurf für eine Verordnung über die Bundesstatistik sollen die Kantone verpflichtet werden, Steuerdaten natürlicher Personen nicht anonymisiert an den Bund zu übermitteln.
+  quote: Im Entwurf für eine Verordnung über die Bundesstatistik, der im Dezember 2023 in die Vernehmlassung geschickt wurde, sieht der Bundesrat vor, die Kantone zu verpflichten, dem Bund Steuerdaten natürlicher Personen in nicht anonymisierter Form zu übermitteln.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die zu übermittelnden Daten umfassen laut Entwurf Informationen zu Einkommen, Vermögen, Berufskosten, Kirchensteuern sowie Abzüge für Krankheitskosten oder politische Parteien.
+  quote: Der Entwurf sieht nämlich vor, dass Informationen über Einkommen, Vermögen, Abzüge für Krankheitskosten oder politische Parteien, Berufskosten, Kirchensteuern usw. zu übermitteln sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die nicht anonymisierte Übermittlung das Vertrauensverhältnis zwischen Steuerpflichtigen und kantonalen Steuerverwaltungen schädigen würde.
+  quote: Die nicht anonymisierte Übermittlung von Steuerdaten an den Bund würde dem Vertrauensverhältnis zwischen den Steuerpflichtigen und den kantonalen Steuerverwaltungen schaden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Nach Ansicht des Bundesrates überwiegt das öffentliche Interesse an der Statistikproduktion gegenüber dem Steuergeheimnis.
+  quote: Nach Meinung des Bundesrates ist das öffentliche Interesse an der Statistikproduktion höher zu gewichten als das Steuergeheimnis.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit, eine formell-gesetzliche Grundlage für die Bedingungen der Erhebung kantonaler Steuerdaten durch den Bund zu erarbeiten.
+  quote: Der Bundesrat anerkennt das mehrfach geäusserte Anliegen für eine formell-gesetzliche Grundlage zu den Bedingungen, unter denen der Bund die für statistische Vorhaben erforderlichen kantonalen Steuerdaten erheben kann. Deshalb ist er bereit, eine entsprechende Bestimmung zu erarbeiten.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 7f894ee851eb
+    kindHashes:
+      teaser: 925e3d706da7
+      summary: f246b625a45b
+      summaryEasy: 88f6b5ab6894
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 7604
+      outputTokens: 6125
+      seconds: 63.2
+      calls: 5
+      chf: 0.022937
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«avant leur transmission à la Confédération»: Der deutsche Satz sagt ''für statistische Zwecke'', die Übersetzung lässt diesen Zweck weg und behauptet stattdessen nur die Übermittlung ''an die Confédération'', was eine andere Tatsache ist – der Zweck ''statistische Zwecke'' fehlt völlig'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«dans les administrations fiscales»: Der deutsche Satz sagt ''das Vertrauen in die Steuerverwaltungen'', die französische Übersetzung fügt ''dans'' hinzu, was ''innerhalb der Steuerverwaltungen'' impliziert statt Vertrauen zu ihnen'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«diminuisce»: Der deutsche Satz sagt ''sinkt'' (neutraler Zustandswechsel), während ''diminuisce'' eine aktive Abnahme suggeriert; zudem fehlt in der Übersetzung ''laut Begründung'' als Zuschreibung, was jedoch ''actor'' wäre. Hauptbefund: ''diminuisce'' impliziert einen allgemeinen Rückgang, während ''sinkt'' im Kontext der Begründung einen konkreten kausalen Zusammenhang beschreibt. Die Übersetzung lässt die Zuschreibung weg und verändert die Nuance der Aussage.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c5aeb4e9fd408543
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253024
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8600
+    outputTokens: 1600
+    seconds: 17.0
+    calls: 4
+    chf: 0.00236
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

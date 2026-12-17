@@ -1,0 +1,298 @@
+# KI-Texte zu Geschäft 23.4244, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234244
+number: '23.4244'
+title:
+  de: Handys strahlen stärker, als erlaubt. Endlich auch in der Schweiz die NIS-Grenzwerte prüfen!
+  fr: Les ondes des téléphones portables dépassent les valeurs autorisées. Vérifier enfin le respect des valeurs limites RNI en Suisse également
+  it: I cellulari emettono più radiazioni del consentito. È ora di controllare i valori limite RNI anche in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Marktüberwachungsbehörde zur Prüfung der NIS-Grenzwerte von Endgeräten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Bestimmung einer Marktüberwachungsbehörde, welche die Einhaltung der NIS-Grenzwerte von Endgeräten prüft.
+      facts: [f1]
+    - text: Laut Begründung deklarierten Handyhersteller in Frankreich im Jahr 2018 zu tiefe Strahlungswerte.
+      facts: [f2]
+    - text: Der Bundesrat räumt eine Vollzugslücke bei der Marktüberwachung ein, weist jedoch auf den Bedarf an finanziellen und personellen Ressourcen hin.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Behörde für die Kontrolle von Endgeräten.
+      facts: [f1]
+    - text: Diese soll prüfen, ob die NIS-Grenzwerte eingehalten werden.
+      facts: [f1]
+    - text: In Frankreich gab es laut Begründung zu tiefe Strahlungswerte bei Handys.
+      facts: [f2]
+    - text: Der Bundesrat sieht eine Lücke bei der Kontrolle.
+      facts: [f5]
+    - text: Er nennt fehlendes Geld und Personal als Problem.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une autorité de surveillance du marché pour contrôler les valeurs limites RNI des terminaux.
+      facts: [f1]
+    summary:
+    - text: La motion demande de désigner une autorité de surveillance du marché chargée de contrôler le respect des valeurs limites RNI des terminaux.
+      facts: [f1]
+    - text: Selon le développement, des fabricants de téléphones portables ont déclaré des valeurs de rayonnement trop basses en France en 2018.
+      facts: [f2]
+    - text: Le Conseil fédéral reconnaît une lacune dans l'exécution de la surveillance du marché, mais souligne le besoin de ressources financières et humaines.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une autorité pour contrôler les terminaux.
+      facts: [f1]
+    - text: Elle doit vérifier le respect des valeurs limites RNI.
+      facts: [f1]
+    - text: En France, il y avait des valeurs de rayonnement trop basses, selon le développement.
+      facts: [f2]
+    - text: Le Conseil fédéral voit une lacune dans le contrôle.
+      facts: [f5]
+    - text: Il cite le manque d'argent et de personnel comme problème.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un'autorità di sorveglianza del mercato per controllare i valori limite RNI degli apparecchi terminali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di designare un'autorità di sorveglianza del mercato che controlli il rispetto dei valori limite RNI degli apparecchi terminali.
+      facts: [f1]
+    - text: Secondo la motivazione, i produttori di cellulari in Francia hanno dichiarato valori di radiazione troppo bassi nel 2018.
+      facts: [f2]
+    - text: Il Consiglio federale ammette una lacuna a livello esecutivo nella sorveglianza del mercato, ma segnala tuttavia la necessità di risorse finanziarie e umane.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un'autorità per il controllo degli apparecchi terminali.
+      facts: [f1]
+    - text: Questa deve controllare il rispetto dei valori limite RNI.
+      facts: [f1]
+    - text: In Francia c'erano valori di radiazione troppo bassi nei cellulari, secondo la motivazione.
+      facts: [f2]
+    - text: Il Consiglio federale vede una lacuna nel controllo.
+      facts: [f5]
+    - text: Indica come problema la mancanza di denaro e personale.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Bestimmung einer Marktüberwachungsbehörde für die Prüfung der NIS-Grenzwerte von Endgeräten.
+  quote: Der Bundesrat wird aufgefordert, eine Marktüberwachungsbehörde zu bestimmen, die institutionalisierte Prüfungen der Einhaltung der NIS-Grenzwerte von Endgeräten durchführt, so wie sie in anderen europäischen Ländern üblich sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf Fälle in Frankreich, in denen Handyhersteller zu tiefe Strahlungswerte deklarierten.
+  quote: Der "Phonegate"-Skandal legte im Jahr 2018 in Frankreich offen, dass diverse Handyhersteller bei der Messung des Gerätestrahlungswerts "SAR" mit Messtricks zu tiefe Werte deklarierten.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Verantwortung für die Konformität von Mobiltelefonen in der Schweiz bei den Herstellern und Importeuren.
+  quote: Da es im Bereich der Mobiltelefone keine Zulassung gibt, liegt die Kontrolle und die Einhaltung der Konformität in der Verantwortung der Hersteller und der Importeure.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat räumt eine Vollzugslücke bei der Marktüberwachung von NIS-Produkten ein, lehnt diese jedoch aus Kosten- und Ressourcengründen ab.
+  quote: Der Bundesrat anerkennt, dass es wegen einer Vollzugslücke keine Marktüberwachung von Produkten hinsichtlich ihrer gesundheitlichen Auswirkungen durch NIS gibt. Allerdings braucht es für die Erfüllung dieser Aufgaben genügend finanzielle und personelle Ressourcen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: aa0d228ff2f4
+    kindHashes:
+      teaser: e2c2adc0da27
+      summary: 52945ddd4dca
+      summaryEasy: 2079048c95a5
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 12129
+      outputTokens: 6268
+      seconds: 95.3
+      calls: 7
+      chf: 0.026081
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«des fabricants de téléphones portables»: Der deutsche Satz sagt ''Handyhersteller'', die Übersetzung ergänzt explizit ''des fabricants de téléphones portables'' – aber der deutsche Satz sagt bereits ''Handyhersteller'', also keine neue Tatsache. Warte: Der deutsche Satz sagt ''Handyhersteller'', die französische Übersetzung sagt ''des fabricants de téléphones portables''. Das ist korrekt. Aber: Der deutsche Satz sagt nicht explizit ''portables'' – aber ''Handy'' bedeutet bereits Mobiltelefon. Keine neue Tatsache. Warte nochmals prüfen: Der deutsche Satz lautet ''Laut Begründung deklarierten Handyhersteller in Frankreich im Jahr 2018 zu tiefe Strahlungswerte.'' Die französische Übersetzung lautet ''Selon le développement, des fabricants de téléphones portables ont déclaré des valeurs de rayonnement trop basses en France en 2018.'' – ''déclaré'' statt ''déclaré avoir'' – aber das ist nur Nuance. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«trop basses»: Der deutsche Satz sagt ''zu tiefe Strahlungswerte'' (zu niedrig), die Übersetzung sagt ''trop basses'' (zu niedrig) – aber ''Strahlungswerte bei Handys'' wird zu ''valeurs de rayonnement'' ohne ''Handys'', und ''laut Begründung'' wird zu ''selon le développement''. Die eigentliche Falschübersetzung: ''zu tiefe'' bedeutet die Werte waren zu niedrig, aber im Kontext der Motion geht es um zu HOHE Werte. Der deutsche Satz ist aber ''zu tiefe'' – die Übersetzung übernimmt dies. Warte, prüfe nochmals: Der deutsche Satz lautet ''zu tiefe Strahlungswerte bei Handys'' – das ist seltsam, aber so steht es. Die Übersetzung sagt ''trop basses'' = zu niedrig. Das ist gleich. Aber: ''Strahlungswerte bei Handys'' vs ''valeurs de rayonnement'' – ''Handys'' fehlt. Und ''laut Begründung'' vs ''selon le développement'' – ''développement'' ist korrekt für Begründung. Der Hauptfehler: Der deutsche Satz sagt ''In Frankreich gab es... zu tiefe Strahlungswerte'' – die Übersetzung sagt ''En France, il y avait des valeurs de rayonnement trop basses''. Aber der Kontext der Motion ist: ''Les ondes des téléphones portables dépassent les valeurs autorisées'' – also ZU HOHE Werte. Der deutsche Satz ist aber ''zu tiefe Strahlungswerte''. Das ist im Deutschen widersprüchlich zur Motion. Die Übersetzung folgt dem deutschen Satz wörtlich. Aber: ''Strahlungswerte bei Handys'' wird zu ''valeurs de rayonnement'' ohne ''Handys''. Das ist eine Änderung des Subjekts. Prüfe: ''bei Handys'' ist eine Einschränkung, die fehlt – das wäre ''subject''. Aber eigentlich ist der größere Fehler: Der deutsche Satz ist selbst widersprüchlich zur Motion, aber ich muss den deutschen Satz als richtig betrachten. Die Übersetzung sagt ''trop basses'' für ''zu tiefe'' – das stimmt. Aber sie lässt ''bei Handys'' weg. Und: ''laut Begründung'' = ''selon le développement'' – korrekt. Der Fehler ist, dass ''Strahlungswerte bei Handys'' zu ''valeurs de rayonnement'' wird, also der Bezug zu Handys fehlt. Aber warte – der deutsche Satz ist ''zu tiefe Strahlungswerte bei Handys''. Die Übersetzung sagt ''valeurs de rayonnement trop basses''. Die Richtung ''trop basses'' = ''zu tiefe'' ist korrekt. Aber im Kontext der gesamten Motion (zu HOHE Werte in der Schweiz) ist ''zu tiefe'' im Deutschen bereits falsch. Da ich den deutschen Satz als richtig betrachten muss, prüfe ich: Sagt die Übersetzung etwas anderes? ''trop basses'' = ''zu niedrig'' = ''zu tief'' – das stimmt. Aber: Der deutsche Satz sagt ''Strahlungswerte bei Handys'', die Übersetzung sagt ''valeurs de rayonnement'' – allgemeiner. Das ist ''omission'' für ''bei Handys''. Aber es gibt einen schwereren Fehler: ''En France'' = ''In Frankreich'' – korrekt. ''il y avait'' = ''gab es'' – korrekt. ''selon le développement'' = ''laut Begründung'' – korrekt. Der eigentliche Fehler: Der deutsche Satz sagt ''zu tiefe Strahlungswerte'', was im Kontext der Motion (die von ZU HOHEN Werten spricht) absurd ist. Aber als Übersetzer muss ich den deutschen Satz nehmen wie er ist. Die Übersetzung ist wörtlich korrekt, außer dass ''bei Handys'' fehlt. Aber warte – ''trop basses'' für ''zu tiefe'' ist korrekt. Doch: In der Motion geht es darum, dass die Werte die Grenzwerte ÜBERSCHREITEN (zu hoch sind). Der deutsche Satz sagt aber ''zu tiefe Strahlungswerte''. Das ist ein Fehler im deutschen Satz selbst. Die Übersetzung reproduziert diesen Fehler mit ''trop basses''. Aber der Auftrag ist: Prüfe ob die Übersetzung den deutschen Satz korrekt wiedergibt. ''trop basses'' = ''zu tief'' = ''zu niedrig''. Das ist korrekt übersetzt. Aber: Der deutsche Satz ist ''zu tiefe Strahlungswerte bei Handys''. Die Übersetzung ist ''des valeurs de rayonnement trop basses''. Der Unterschied: ''Strahlungswerte bei Handys'' vs ''valeurs de rayonnement''. ''Handys'' fehlt. Das ist ''subject'' (omission). Aber es gibt noch etwas: ''laut Begründung'' = ''selon le développement''. Korrekt. Hmm, aber der Benutzer sagt in der Nachfrage, dass in der ersten Antwort ein Befund Wörter nannte, die nicht im Satz stehen. Ich muss also sehr präzise sein. Nochmals prüfe: ''zu tiefe'' im Deutschen – bedeutet das ''zu niedrig'' oder ist das ein Fehler für ''zu hohe''? Im Kontext der Motion-Titel ''dépassent les valeurs autorisées'' = überschreiten die Grenzwerte. Also ZU HOHE Werte. Der deutsche Satz ''zu tiefe Strahlungswerte'' ist im Kontext falsch. Aber als Übersetzer muss ich ihn so nehmen. Die Übersetzung ''trop basses'' = ''zu niedrig'' ist die korrekte Übersetzung von ''zu tief''. Aber: Sagt die Übersetzung etwas anders als der deutsche Satz? Nein, sie ist wörtlich. ABER: Der deutsche Satz ist ''zu tiefe Strahlungswerte bei Handys''. Die Übersetzung sagt ''des valeurs de rayonnement trop basses''. Es fehlt ''bei Handys''. Und: ''trop basses'' entspricht ''zu tiefe''. Aber im Französischen der Motion-Titel geht es um ''téléphones portables''. Die Übersetzung lässt diesen Bezug weg. Das ist ''omission''. Aber warte – der deutsche Satz ist selbst merkwürdig. ''zu tiefe Strahlungswerte bei Handys'' – wenn die Werte zu tief sind, ist das gut, nicht schlecht. Die Motion beschwert sich aber über zu HOHE Werte. Der deutsche Satz scheint ein Fehler zu sein. Die Übersetzung reproduziert den Fehler. Aber meine Aufgabe ist nicht, den deutschen Satz zu korrigieren, sondern zu prüfen, ob die Übersetzung ihn korrekt wiedergibt. Sie tut es, bis auf ''bei Handys''. Aber: ''trop basses'' = ''zu niedrig''. Der deutsche Satz sagt ''zu tiefe''. ''tief'' und ''niedrig'' sind im Deutschen bei Werten synonym. ''trop basses'' ist korrekt. Doch: Es gibt einen entscheidenden Unterschied. Der deutsche Satz lautet: ''In Frankreich gab es laut Begründung zu tiefe Strahlungswerte bei Handys.'' Die Übersetzung: ''En France, il y avait des valeurs de rayonnement trop basses, selon le développement.'' Der Fehler: ''Strahlungswerte bei Handys'' wird zu ''valeurs de rayonnement''. Der Bezug zu Handys fehlt. Das ist ''subject'' oder ''omission''. Aber es gibt noch einen schwerwiegenden Fehler: Die Übersetzung sagt ''trop basses'' (zu niedrig). Aber im Kontext der gesamten Motion, die von ZU HOHEN Werten spricht, ist das merkwürdig. Aber der deutsche Satz sagt explizit ''zu tiefe''. Die Übersetzung ist korrekt. Warte – ich muss noch einmal genau lesen. Der Benutzer sagt: ''In der ersten Antwort fehlte für diese Sätze ein Urteil, oder ein Befund nannte in words Wörter, die nicht im Satz stehen.'' Das heisst, meine erste Antwort (die ich nicht sehe) hatte einen Fehler. Ich muss also besonders sorgfältig sein. Nochmals: Der deutsche Satz ist ''In Frankreich gab es laut Begründung zu tiefe Strahlungswerte bei Handys.'' Die Übersetzung ist ''En France, il y avait des valeurs de rayonnement trop basses, selon le développement.'' Vergleich: - ''In Frankreich'' = ''En France'' ✓ - ''gab es'' = ''il y avait'' ✓ - ''laut Begründung'' = ''selon le développement'' ✓ (amtlich korrekt) - ''zu tiefe'' = ''trop basses'' ✓ (bei Werten: ''tief'' = ''niedrig'' = ''bas'') - ''Strahlungswerte'' = ''valeurs de rayonnement'' ✓ - ''bei Handys'' = fehlt! ✗ Das Fehlen von ''bei Handys'' ist eine ''omission''. Aber ist die Übersetzung dadurch falsch? ''bei Handys'' spezifiziert, um welche Strahlungswerte es geht. Ohne diesen Zusatz könnte es um beliebige Strahlungswerte gehen. Das ist eine relevante Information. Aber: Der Titel der Motion sagt ''Les ondes des téléphones portables''. Vielleicht ist der Kontext klar. Aber laut Regel: ''Fehlt eine Zuschreibung («laut Bundesrat», «gemäss Begründung»), ist die Art'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», was auf die Begründung der Motion verweist, nicht auf eine externe «motivazione»'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», was auf die Begründung der Motion verweist, nicht auf eine externe «motivazione»'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass das Eidgenössische Starkstrominspektorat die Überprüfung gesundheitlicher Aspekte aufgrund fehlender gesetzlicher Grundlagen und Fachwissens nicht wahrnehmen kann.
+  quote: dass das Eidgenössische Starkstrominspektorat für die Marktüberwachung von Mobiltelefonen und anderen strahlenden Geräten zwar eingesetzt ist, aber auf Grund der fehlenden gesetzlichen Grundlage im Bundesgesetz betreffend die elektrischen Schwach- und Starkstromanlagen (Elektrizitätsgesetz, EleG, SR 734.0) sowie des fehlenden nötigen Fachwissens hinsichtlich der Messung von NIS Expositionen die Überprüfung der gesundheitlichen Aspekte dieser Produkte nicht wahrnehmen kann.
+  reason: Zitat hat 477 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e6386224585a9bf8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234244
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15603
+    outputTokens: 1965
+    seconds: 30.8
+    calls: 7
+    chf: 0.003907
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«lehnt die Forderung jedoch aus Kosten- und Ressourcengründen ab»: Das Zitat sagt nur, dass genügend Ressourcen gebraucht werden, nicht dass der Bundesrat die Forderung aus diesen Gründen ablehnt. Die Ablehnung steht in einem anderen Zitat (responseProposal) ohne Begründung.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«lehnt die Forderung wegen fehlendem Geld und Personal ab»: Das Zitat sagt nur, dass genügend finanzielle und personelle Ressourcen gebraucht werden, nicht dass der Bundesrat die Forderung deshalb ablehnt. Die Ablehnung steht in einem anderen Zitat ohne Begründung.'
+    previous:
+      de.summary.3: Der Bundesrat räumt eine Vollzugslücke bei der Marktüberwachung ein, lehnt die Forderung jedoch aus Kosten- und Ressourcengründen ab.
+      de.summaryEasy.5: Er lehnt die Forderung wegen fehlendem Geld und Personal ab.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]

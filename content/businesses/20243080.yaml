@@ -1,0 +1,356 @@
+# KI-Texte zu Geschäft 24.3080, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243080
+number: '24.3080'
+title:
+  de: Berücksichtigung der Forderungen der Basis der praktizierenden Landwirtschaft in der Ausarbeitung der Agrarpolitik 2030
+  fr: Prise en compte des revendications des agriculteurs dans l'élaboration de la politique agricole 2030
+  it: Tenere in considerazione le richieste degli agricoltori nell'elaborazione della politica agricola 2030
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Forderungen der praktizierenden Landwirtschaft in der Agrarpolitik 2030 berücksichtigt werden.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass die Forderungen der praktizierenden Landwirtschaft in der Agrarpolitik 2030 berücksichtigt werden, da das Tempo der Anpassungen laut Begründung nicht mehr umsetzbar sei.
+      facts: [f2]
+    - text: Der Bundesrat plant, im Rahmen der AP30+ Vorschläge zur Reduktion des administrativen Aufwandes zu unterbreiten.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Beachtung für die praktizierende Landwirtschaft in der Agrarpolitik 2030.
+      facts: [f2]
+    - text: Laut Begründung sind die politischen Änderungen zu schnell.
+      facts: [f2]
+    - text: Der Bundesrat will den administrativen Aufwand senken.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que les revendications des agriculteurs soient prises en compte dans la politique agricole 2030.
+      facts: [f2]
+    summary:
+    - text: La motion demande que les revendications des agriculteurs soient prises en compte dans la politique agricole 2030, car le rythme des adaptations ne serait plus applicable selon le développement.
+      facts: [f2]
+    - text: Le Conseil fédéral prévoit de soumettre, dans le cadre de la PA30+, des propositions de réduction de la charge administrative.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande plus d'attention pour les agriculteurs dans la politique agricole 2030.
+      facts: [f2]
+    - text: Selon le développement, les changements politiques sont trop rapides.
+      facts: [f2]
+    - text: Le Conseil fédéral veut réduire la charge administrative.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che le richieste degli agricoltori siano tenute in considerazione nella politica agricola 2030.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che le richieste degli agricoltori siano tenute in considerazione nella politica agricola 2030, poiché secondo la motivazione il ritmo degli adeguamenti non sarebbe più attuabile.
+      facts: [f2]
+    - text: Il Consiglio federale intende presentare proposte per la riduzione dell'onere amministrativo nel quadro della PA30+.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede più attenzione per l'agricoltura nella politica agricola 2030.
+      facts: [f2]
+    - text: Secondo la motivazione, i cambiamenti politici sono troppo rapidi.
+      facts: [f2]
+    - text: Il Consiglio federale vuole ridurre l'onere amministrativo.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Tempo der politischen Anpassungen für die praktizierende Landwirtschaft nicht mehr umsetzbar sei.
+  quote: Das aktuelle Tempo der politischen Anpassungen im Bereich der Agrarpolitik ist enorm und für die praktizierende Landwirtschaft nicht mehr verfolgbar und umsetzbar.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll er bis Ende 2027 eine Botschaft zur Weiterentwicklung der Agrarpolitik ab 2030 (AP30+) unterbreiten.
+  quote: Das Parlament hat den Bundesrat mit der Motion 22.4251 «Bericht zur zukünftigen Ausrichtung der Agrarpolitik. Konkretisierung des Konzepts» beauftragt, bis Ende 2027 eine Botschaft zur Weiterentwicklung der Agrarpolitik ab 2030 (AP30+) zu unterbreiten.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, im Rahmen der AP30+ Vorschläge zur Reduktion des administrativen Aufwandes zu unterbreiten.
+  quote: Zur Erfüllung des Auftrags gemäss Buchstabe d) wird der Bundesrat dem Parlament im Rahmen der AP30+ Vorschläge zur Reduktion des administrativen Aufwandes unterbreiten.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat können Forderungen nach längeren Planungshorizonten bei gesetzlichen Anpassungen nicht erfüllt werden, da das Parlament über den Zeitpunkt entscheidet.
+  quote: Die Forderung nach längeren Planungshorizonten kann, was die gesetzlichen Anpassungen betrifft, nicht im Rahmen der Ausarbeitung der AP30+ erfüllt werden, da das Parlament über den Zeitpunkt von Gesetzesanpassungen entscheidet.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Möglichkeit, die Wertschätzung der Landwirtschaft durch eine Gesetzesanpassung zu erhöhen.
+  quote: Der Bundesrat sieht keine Möglichkeiten, wie die Wertschätzung der Landwirtschaft mit einer Gesetzesanpassung erhöht werden kann.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0ab5daf9cd78
+    kindHashes:
+      teaser: 5a4303199395
+      summary: 3d9717a0f97a
+      summaryEasy: 4d406e687a32
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9967
+      outputTokens: 2290
+      seconds: 14.3
+      calls: 6
+      chf: 0.01285
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«ne serait plus applicable»: Der deutsche Satz sagt ''nicht mehr umsetzbar'', die Übersetzung sagt ''ne serait plus applicable'' (nicht mehr anwendbar/zutreffend), was eine andere Nuance ist; zudem fehlt die Zuschreibung ''laut Begründung'' als solche – aber Hauptbefund: ''ne serait plus applicable'' ist schwächer als ''nicht mehr umsetzbar'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«nel quadro della PA30+»: Im Deutschen steht ''im Rahmen der AP30+'', was eine Rahmenbedingung angibt; die italienische Übersetzung mit ''nel quadro'' ist korrekt, aber ''intende presentare'' statt ''plant... zu unterbreiten'' ist keine Tatsachenänderung. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«più attenzione»: Der deutsche Satz sagt ''mehr Beachtung'', die Übersetzung sagt ''più attenzione'' – beides bedeutet ''mehr Aufmerksamkeit/Beachtung''. Keine Tatsachenänderung. Warte: ''più attenzione per l''agricoltura'' vs ''mehr Beachtung für die praktizierende Landwirtschaft'' – ''praktizierende'' fehlt. Aber das ist keine Tatsachenänderung, nur eine Vereinfachung. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«vuole ridurre»: Der deutsche Satz sagt ''will... senken'', die Übersetzung sagt ''vuole ridurre''. ''Will'' und ''vuole'' sind gleich, ''senken'' und ''ridurre'' sind gleich. Aber im Deutschen steht ''Der Bundesrat will den administrativen Aufwand senken'', im Italienischen ''Il Consiglio federale vuole ridurre l''onere amministrativo''. Die fehlende Einschränkung, dass dies ''im Rahmen der AP30+'' geschieht, ist eine Tatsachenänderung? Nein, der deutsche summaryEasy.3-Satz hat diese Einschränkung nicht. Die Übersetzung ist korrekt. Kein Befund.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, vier Hauptforderungen aus aktuellen Protestaktionen in die Agrarpolitik zu integrieren, darunter mehr Planungssicherheit, weniger administrativer Aufwand, bessere Marktbedingungen und angemessene Wertschätzung.
+  quote: 'Der Bundesrat wird gebeten, die vier Hauptforderungen aus den aktuellen Protestaktionen für die Ausarbeitung der Agrarpolitik umfassend zu integrieren und zu berücksichtigen: 1. Mehr Planungssicherheit durch längere agrarpolitische Planungshorizonte 2. Weniger administrativer Aufwand 3. Bessere Marktbedingungen für bessere Preise 4. Angemessene Wertschätzung für die Arbeit und Produkte aus der Landwirtschaft'
+  reason: Zitat hat 411 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:61f5d793ba100688
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243080
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17151
+    outputTokens: 1716
+    seconds: 19.9
+    calls: 7
+    chf: 0.004117
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«im Rahmen der Weiterentwicklung der Agrarpolitik ab 2030»: Die Zitate sagen, der Bundesrat wird Vorschläge im Rahmen der AP30+ unterbreiten, nicht ''im Rahmen der Weiterentwicklung der Agrarpolitik ab 2030''. Die AP30+ ist eine konkrete Botschaft bis Ende 2027, nicht allgemein ''die Weiterentwicklung ab 2030''.'
+    previous:
+      de.summary.2: Der Bundesrat plant, im Rahmen der Weiterentwicklung der Agrarpolitik ab 2030 Vorschläge zur Reduktion des administrativen Aufwandes zu unterbreiten.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

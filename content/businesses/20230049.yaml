@@ -1,0 +1,366 @@
+# KI-Texte zu Geschäft 23.049, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230049
+number: '23.049'
+title:
+  de: Tabakproduktegesetz (TabPG). Teilrevision
+  fr: Loi sur les produits du tabac (LPTab). Révision partielle
+  it: Legge sui prodotti del tabacco (LPTab). Revisione parziale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Werbung für Tabakprodukte und elektronische Zigaretten an Orten und in Medien verbieten, die für Jugendliche zugänglich sind.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will Werbung für Tabakprodukte und elektronische Zigaretten in Printmedien sowie an öffentlich zugänglichen Orten wie Verkaufsstellen und Festivals untersagen.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will Werbung für Tabakprodukte und elektronische Zigaretten verbieten.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut interdire la publicité pour les produits du tabac et les cigarettes électroniques dans les lieux et médias accessibles aux jeunes.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut interdire la publicité pour les produits du tabac et les cigarettes électroniques dans la presse écrite ainsi que dans les lieux accessibles au public, tels que les points de vente et les festivals.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut interdire la publicité pour les produits du tabac et les cigarettes électroniques.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole vietare la pubblicità di prodotti del tabacco e sigarette elettroniche per i giovani.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole vietare la pubblicità per i prodotti del tabacco e le sigarette elettroniche nella stampa scritta e nei luoghi accessibili al pubblico, come i punti di vendita e i festival.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole vietare la pubblicità per i prodotti del tabacco e le sigarette elettroniche.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, Werbung für Tabakprodukte und elektronische Zigaretten an Orten und in Medien zu verbieten, die für Jugendliche zugänglich sind.
+  quote: Der Bundesrat möchte Jugendliche vor dem Tabakkonsum schützen. Nach Annahme der Volksinitiative "Kinder und Jugendliche ohne Tabakwerbung" hat er an seiner Sitzung vom 24. Mai 2023 beschlossen, die Werbung für Tabakprodukte und elektronische Zigaretten an Orten und in Medien, zu denen Jugendliche Zugang haben, zu verbieten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Werbung für Tabakprodukte oder elektronische Zigaretten soll in Printmedien sowie an öffentlich zugänglichen Orten wie Verkaufsstellen und Festivals untersagt werden.
+  quote: In Zukunft darf keine Werbung für Tabakprodukte oder elektronische Zigaretten mehr in den Printmedien platziert werden. Auch an öffentlich zugänglichen Orten wie Verkaufsstellen und Festivals, die von Minderjährigen aufgesucht werden können, wird sie untersagt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Sponsoring von Veranstaltungen, zu denen Minderjährige Zugang haben, soll nicht mehr möglich sein.
+  quote: Darüber hinaus wird das Sponsoring von Veranstaltungen, zu denen Minderjährige Zugang haben, nicht mehr möglich sein.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Online-Werbung bleibt unter der Bedingung eines Alterskontrollsystems zulässig.
+  quote: Online-Werbung bleibt zulässig, sofern ein System zur Alterskontrolle sicherstellt, dass Minderjährige keine Seiten aufrufen können, die solche Werbung enthalten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Ein Alterskontrollsystem soll zudem für den Verkauf über Automaten oder das Internet eingeführt werden.
+  quote: Ein solches Alterskontrollsystem wird auch für den Verkauf von Produkten über das Internet oder über Automaten eingeführt.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Tabakindustrie wird verpflichtet, ihre Werbeausgaben offenzulegen.
+  quote: Die Tabakindustrie muss zudem ihre Werbeausgaben offenlegen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 144 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 17.9, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 154 Zeichen, höchstens 150 (Ziel 120)
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 43.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: af04712ed4f6
+    kindHashes:
+      teaser: cc34d6ceaaac
+      summary: 7f80508b903e
+      summaryEasy: 786c6b372541
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 8643
+      outputTokens: 1138
+      seconds: 8.4
+      calls: 6
+      chf: 0.0086
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«la presse écrite»: Der deutsche Satz sagt ''Printmedien'', die Übersetzung spezifiziert ''la presse écrite'' (geschriebene Presse), was enger ist als Printmedien; zudem fehlt ''Medien'' als Oberbegriff, aber die wesentliche Abweichung ist die Hinzufügung der Spezifizierung, die eine Tatsache suggeriert, die so nicht im Deutschen steht – allerdings ist ''la presse écrite'' eine Übersetzung von ''Printmedien''. Neubewertung: Die Übersetzung ändert nicht die Tatsache, ''Printmedien'' = ''la presse écrite'' ist akzeptabel. Aber ''dans la presse écrite'' statt ''in Printmedien'' – doch das ist Wortwahl. Kein Befund. Warte: Der deutsche Satz hat ''in Printmedien sowie an öffentlich zugänglichen Orten'', die Übersetzung hat ''dans la presse écrite ainsi que dans les lieux accessibles au public''. ''Printmedien'' = ''presse écrite'' ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«per i giovani»: Der deutsche Satz sagt ''an Orten und in Medien, die für Jugendliche zugänglich sind'', nicht allgemein ''für Jugendliche'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:09+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ec26db0969a8c73b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230049
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14354
+    outputTokens: 1036
+    seconds: 13.5
+    calls: 7
+    chf: 0.003285
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Werbung für Tabakprodukte»: Die Zitate nennen ausdrücklich auch Werbung für elektronische Zigaretten, nicht nur Tabakprodukte.'
+    previous:
+      de.summaryEasy.1: Der Bundesrat will Werbung für Tabakprodukte verbieten.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

@@ -1,0 +1,271 @@
+# KI-Texte zu Geschäft 23.3855, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233855
+number: '23.3855'
+title:
+  de: Regenwasser. Eine nachhaltige Ressource
+  fr: Les eaux de pluie, une ressource durable
+  it: L'acqua piovana. Una risorsa sostenibile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, die Bewirtschaftung von Regenwasser im Gewässerschutzgesetz zu verankern.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, die Rückhaltung, Versickerung und Nutzung von Regenwasser für Zwecke ohne Trinkwasserqualität im Gewässerschutzgesetz festzulegen.
+      facts: [f1]
+    - text: Laut Begründung soll so die Nutzung von Trinkwasser für Zwecke wie die Gartenbewässerung reduziert und die Gefahr von Überschwemmungen gemindert werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da eine nationale Regelung auf Gesetzesstufe nicht notwendig sei.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für Regenwasser im Gewässerschutzgesetz.
+      facts: [f1]
+    - text: Regenwasser soll zurückgehalten, versickert oder genutzt werden.
+      facts: [f1]
+    - text: Laut Begründung soll das Trinkwasser sparen und Überschwemmungen verhindern.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    - text: Laut Bundesrat reichen die heutigen Gesetze aus.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande d'ancrer la gestion des eaux de pluie dans la loi fédérale sur la protection des eaux.
+      facts: [f1]
+    summary:
+    - text: La motion demande de fixer dans la loi fédérale sur la protection des eaux la rétention, l'infiltration et l'utilisation des eaux de pluie pour des fins qui ne demandent pas la qualité élevée de l'eau potable.
+      facts: [f1]
+    - text: Selon le développement, cela devrait réduire l'utilisation d'eau potable pour des besoins tels que l'arrosage des jardins et diminuer le risque d'inondations.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car une réglementation nationale au niveau de la loi n'est pas nécessaire.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour les eaux de pluie dans la loi fédérale sur la protection des eaux.
+      facts: [f1]
+    - text: L'eau de pluie doit être retenue, infiltrée ou utilisée.
+      facts: [f1]
+    - text: Selon le développement, cela doit économiser l'eau potable et éviter les inondations.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, les lois actuelles suffisent.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di integrare la gestione dell'acqua piovana nella legge federale sulla protezione delle acque.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di stabilire nella legge federale sulla protezione delle acque la ritenuta, l'infiltrazione e l'utilizzazione dell'acqua piovana per scopi che non richiedono i livelli qualitativi dell'acqua potabile.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe ridurre l'uso di acqua potabile per scopi come l'irrigazione dei giardini e diminuire il rischio di inondazioni.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché una regolamentazione nazionale a livello di legge non sarebbe necessaria.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per l'acqua piovana nella legge federale sulla protezione delle acque.
+      facts: [f1]
+    - text: L'acqua piovana deve essere ritenuta, infiltrata o utilizzata.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò serve a risparmiare acqua potabile e prevenire inondazioni.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, le leggi attuali sono sufficienti.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, die Bewirtschaftung von Regenwasser, einschliesslich Rückhaltung, Versickerung und Nutzung für Zwecke ohne Trinkwasserqualität, im Gewässerschutzgesetz zu verankern.
+  quote: Der Bundesrat wird beauftragt, die Bewirtschaftung des Regenwassers in das Gewässerschutzgesetz aufzunehmen. Diese Bewirtschaftung umfasst die Rückhaltung und Versickerung von Regenwasser sowie dessen Nutzung für Zwecke, die nicht die hohe Qualität von Trinkwasser erfordern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Trinkwasser derzeit für Zwecke verwendet wird, für die keine hohe Qualität nötig ist, wie etwa die Gartenbewässerung oder die WC-Spülung.
+  quote: Zurzeit wird Trinkwasser zu Zwecken verwendet, für die es eigentlich keine so hohe Wasserqualität braucht, wie die Bewässerung von Gärten und Grünflächen, das Autowaschen, das Befüllen von Schwimmbädern, die WC-Spülung und gewisse industrielle Aktivitäten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Steuerung von Rückhaltung und Versickerung von Regenwasser verbessert werden, um Überschwemmungs- und Erosionsgefahren zu mindern.
+  quote: Darüber hinaus gilt es, die Rückhaltung und Versickerung von Regenwasser besser zu steuern, um die Erosions- und Überschwemmungsgefahr zu verringern.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine nationale Regelung zur Regenwassernutzung auf Gesetzesstufe nicht notwendig, da die heutige Gesetzgebung dies bereits abdeckt.
+  quote: Die Regenwassernutzung ist bereits mit der heutigen Gesetzgebung abgedeckt und wird umgesetzt. Bund, Kantone und Fachverbände unterstützen die Gemeinden und Privateigentümer mit Empfehlungen. Damit kann beurteilt werden, wo und wie eine Regenwassernutzung Sinn macht. Eine nationale Regelung zur Regenwassernutzung auf Gesetzesstufe ist aus Sicht des Bundesrates nicht notwendig.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 084ce0e5380b
+    kindHashes:
+      teaser: fccead772992
+      summary: 9d087a60c5de
+      summaryEasy: a4c1ca6ac9e0
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5465
+      outputTokens: 1265
+      seconds: 8.3
+      calls: 3
+      chf: 0.007074
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«économiser l''eau potable»: Der deutsche Satz sagt ''das Trinkwasser sparen'', nicht ''Trinkwasser sparen/économiser'' im Sinne von einsparen; die Übersetzung ist akzeptabel. Aber ''économiser'' impliziert stärker das Einsparen als Ressource. Prüfung: ''das Trinkwasser sparen'' = ''épargner l''eau potable'' oder ''économiser l''eau potable''. Kein Befund. Warte: Der deutsche Satz sagt ''soll das Trinkwasser sparen und Überschwemmungen verhindern''. Das Französische sagt ''cela doit économiser l''eau potable et éviter les inondations''. ''Cela'' bezieht sich auf die Massnahmen, im Deutschen ''soll das Trinkwasser sparen''. Das Subjekt ist leicht verschoben: Im Deutschen ist das Subjekt das Sparen selbst (''das Trinkwasser sparen'' als Nominalisierung), im Französischen ''cela'' (die Massnahme). Kein Befund. Nein, warte: ''das Trinkwasser sparen'' ist hier eine Aktivität, die geschehen soll. ''Cela doit économiser l''eau potable'' sagt, die Massnahme spart Wasser. Das ist inhaltlich gleich. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«serve a risparmiare»: Der deutsche Satz sagt ''soll das Trinkwasser sparen'', nicht ''dient dazu, Trinkwasser zu sparen''. ''Serve a'' behauptet einen Zweck/Zielzusammenhang, der im Deutschen als beabsichtigte Wirkung (''soll'') formuliert ist.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5ff70c180172cdce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233855
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11123
+    outputTokens: 1593
+    seconds: 19.1
+    calls: 5
+    chf: 0.002862
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

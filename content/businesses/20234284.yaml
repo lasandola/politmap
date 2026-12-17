@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 23.4284, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234284
+number: '23.4284'
+title:
+  de: Intelligente Spitalplanung
+  fr: Planification hospitalière intelligente
+  it: Pianificazione ospedaliera intelligente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein differenziertes Gesundheitsversorgungssystem inklusive Spitalplanung.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat gemeinsam mit den Kantonen ein differenziertes Gesundheitsversorgungssystem inklusive Spitalplanung erarbeitet und implementiert.
+      facts: [f1]
+    - text: Ziel ist laut Begründung eine effiziente Versorgung ohne Überkapazitäten oder doppelte Planung.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion fordert eine neue Planung für die Gesundheitsversorgung.
+      facts: [f1]
+    - text: Der Bundesrat soll dies zusammen mit den Kantonen tun.
+      facts: [f1]
+    - text: Laut Begründung soll die Versorgung effizient sein.
+      facts: [f3]
+    - text: Laut Begründung soll es keine Überkapazitäten geben.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande un système de santé différencié, y compris la planification hospitalière.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore et mette en place, en collaboration avec les cantons, un système de santé différencié qui tienne compte de la planification, y compris hospitalière.
+      facts: [f1]
+    - text: L'objectif est, selon le développement, de parvenir à une couverture médicale efficace, sans doublons dans la planification et sans surcapacités.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion demande une nouvelle planification pour les soins de santé.
+      facts: [f1]
+    - text: Le Conseil fédéral doit faire cela avec les cantons.
+      facts: [f1]
+    - text: Selon le développement, les soins doivent être efficaces.
+      facts: [f3]
+    - text: Selon le développement, il ne doit pas y avoir de surcapacités.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un sistema differenziato di assistenza sanitaria, inclusa la pianificazione ospedaliera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori e implementi, in collaborazione con i Cantoni, un sistema differenziato di assistenza sanitaria, inclusa la pianificazione ospedaliera.
+      facts: [f1]
+    - text: L'obiettivo, secondo la motivazione, è un'assistenza efficiente senza sovraccapacità o doppie pianificazioni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione chiede una nuova pianificazione per l'assistenza sanitaria.
+      facts: [f1]
+    - text: Il Consiglio federale deve farlo insieme ai Cantoni.
+      facts: [f1]
+    - text: Secondo la motivazione, l'assistenza deve essere efficiente.
+      facts: [f3]
+    - text: Secondo la motivazione, non devono esserci sovraccapacità.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gemeinsam mit den Kantonen ein differenziertes Gesundheitsversorgungssystem inklusive Spitalplanung erarbeiten und implementieren.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit den Kantonen ein differenziertes Gesundheitsversorgungssystem inklusive Spitalplanung zu erarbeiten und zu implementieren
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine differenzierte Betrachtung nötig ist, da regionale Planung bei häufigen Krankheiten sinnvoll sei, während bei komplexen oder seltenen Fällen eine Zusammenarbeit oder internationale Kooperation angebracht ist.
+  quote: Bei häufigen Krankheiten sind eine regionale Planung und Bereitstellung von Leistungen sinnvoll und angemessen, für komplexere und seltenere Situationen ist eine Zusammenarbeit – auch für grössere Kantone – zwingend, bei einigen sehr seltenen Krankheiten ist sogar eine internationale Kooperation angebracht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der Vorlage ist eine effiziente Versorgung ohne Überkapazitäten oder doppelte Planung.
+  quote: Ziel ist eine ausgewogene und effiziente Versorgung, die ohne doppelte Planung oder Überkapazitäten auskommt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Kantone verfassungsmässig für die Gesundheitsversorgung zuständig.
+  quote: Zu beachten ist dabei die verfassungsmässige Kompetenzausscheidung zwischen Bund und Kantonen, wonach die Kantone für die Gesundheitsversorgung zuständig sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Kantone seit dem 1. Januar 2022 verpflichtet sind, das Potenzial der Leistungskonzentration auch über Kantonsgrenzen hinweg zu beachten.
+  quote: Die Kantone sind seit dem 1. Januar 2022 verpflichtet, bei der Spitalplanung das Potenzial der Konzentration von Leistungen nicht nur auf kantonaler Ebene, sondern auch über die Kantonsgrenzen hinaus zu beachten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 47b5bfce936f
+    kindHashes:
+      teaser: 65123eec4240
+      summary: 0085d452a88b
+      summaryEasy: 4d2bac1324e1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4738
+      outputTokens: 1027
+      seconds: 5.7
+      calls: 3
+      chf: 0.005924
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«sans doublons dans la planification»: Der deutsche Satz sagt ''ohne doppelte Planung'', die Übersetzung sagt ''ohne Dopplungen in der Planung'' – das ist eine leicht verschobene Bedeutung, aber das Hauptproblem ist die Hinzufügung von ''et sans surcapacités'' als zusätzliche negative Formulierung statt ''oder doppelte Planung'' als Alternative. Der deutsche Satz nennt ''ohne Überkapazitäten oder doppelte Planung'' als zwei gleichwertige negative Bedingungen, die Übersetzung macht daraus drei Elemente mit ''sans doublons'' und ''sans surcapacités'' als getrennte Punkte. Genauer: ''sans doublons dans la planification'' ist eine Umdeutung von ''doppelte Planung'' zu ''Dopplungen in der Planung''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6d8ce8096d4f0066
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234284
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11040
+    outputTokens: 1431
+    seconds: 18.6
+    calls: 5
+    chf: 0.00278
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

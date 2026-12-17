@@ -1,0 +1,265 @@
+# KI-Texte zu Geschäft 24.468, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240468
+number: '24.468'
+title:
+  de: Schutz gegen die Auswirkungen von Strassenlärm. Eine Frage der öffentlichen Gesundheit und eine Verantwortung auf Bundesebene
+  fr: Protéger des effets du bruit routier. Une question de santé publique, une responsabilité fédérale
+  it: Proteggere dagli effetti del rumore stradale. Un problema di sanità pubblica e una responsabilità della Confederazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Priorisierung der Strassensanierung nach gesundheitlicher Dringlichkeit.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Änderung von Artikel 16 des Umweltschutzgesetzes, um die Sanierung von Strassen nach der Anzahl der betroffenen Personen zu priorisieren.
+      facts: [f1]
+    - text: Laut Begründung trägt Lärm zu chronischen Krankheiten wie Bluthochdruck oder Diabetes bei.
+      facts: [f2]
+    - text: Zur Sanierung des Strassennetzes nennt die Begründung Massnahmen wie Geschwindigkeitsbegrenzungen, lärmarme Beläge oder Lärmschutzwände.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Umweltschutzgesetz ändern.
+      facts: [f1]
+    - text: Strassen sollen dort zuerst saniert werden, wo viele Menschen unter Lärm leiden.
+      facts: [f1]
+    - text: Laut Begründung kann Lärm zu Krankheiten wie Bluthochdruck führen.
+      facts: [f2]
+    - text: Laut Begründung sind mögliche Massnahmen lärmarme Beläge oder Lärmschutzwände.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande de prioriser l'assainissement des routes selon l'urgence sanitaire.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une modification de l'article 16 de la Loi fédérale sur la protection de l'environnement afin de prioriser l'assainissement des routes en fonction du nombre de personnes touchées.
+      facts: [f1]
+    - text: Selon le développement, le bruit contribue à des maladies chroniques comme l'hypertension ou le diabète.
+      facts: [f2]
+    - text: Pour l'assainissement du réseau routier, le développement mentionne des mesures telles que des limitations de vitesse, des revêtements silencieux ou des parois anti-bruit.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la Loi fédérale sur la protection de l'environnement.
+      facts: [f1]
+    - text: Les routes doivent être assainies d'abord là où beaucoup de gens souffrent du bruit.
+      facts: [f1]
+    - text: Selon le développement, le bruit peut mener à des maladies comme l'hypertension.
+      facts: [f2]
+    - text: Selon le développement, des revêtements silencieux ou des parois anti-bruit sont des mesures possibles.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di dare priorità al risanamento stradale in base all'urgenza sanitaria.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede una modifica dell'articolo 16 della legge federale sulla protezione dell'ambiente per dare priorità al risanamento delle strade in base al numero di persone colpite.
+      facts: [f1]
+    - text: Secondo la motivazione, il rumore contribuisce a malattie croniche come l'ipertensione o il diabete.
+      facts: [f2]
+    - text: Per il risanamento della rete stradale, la motivazione cita misure come le limitazioni di velocità, i pavimenti fonoassorbenti o le pareti antirumore.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole modificare la legge federale sulla protezione dell'ambiente.
+      facts: [f1]
+    - text: Le strade devono essere risanate prima dove molte persone soffrono per il rumore.
+      facts: [f1]
+    - text: Secondo la motivazione, il rumore può causare malattie come l'ipertensione.
+      facts: [f2]
+    - text: Secondo la motivazione, possibili misure sono i pavimenti fonoassorbenti o le pareti antirumore.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Änderung von Artikel 16 des Umweltschutzgesetzes, um die Sanierung von Strassen nach der gesundheitlichen Dringlichkeit zu priorisieren.
+  quote: Artikel 16 (Sanierungspflicht) des Umweltschutzgesetzes (USG) wird so geändert, dass die Sanierung von Strassen nach der gesundheitlichen Dringlichkeit priorisiert wird, das heisst nach der Anzahl der Personen, die übermässigem und andauerndem Lärm ausgesetzt sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Lärm zu chronischen Krankheiten wie Herz-Kreislauf-Störungen, Bluthochdruck und Diabetes beiträgt.
+  quote: Ein permanent hoher Lärmpegel führt zu Herz-Kreislauf-Störungen, hohem Blutdruck, Diabetes (jährlich 2500 neue Fälle in der Schweiz), Schlafstörungen und einer allgemeinen Verminderung der Lebensqualität.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut dem Bundesamt für Umwelt sind in der Schweiz weiterhin viele Menschen schädlichem oder lästigem Strassenlärm ausgesetzt.
+  quote: Laut dem Bundesamt für Umwelt sind «trotz der unternommenen Anstrengungen immer noch viele Menschen in der Schweiz schädlichem oder lästigem Strassenlärm ausgesetzt».
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung nennt Massnahmen an der Quelle wie Verkehrsberuhigung, Geschwindigkeitsbegrenzungen, lärmarme Beläge oder Lärmschutzwände zur Sanierung des Strassennetzes.
+  quote: Mit einer Sanierung des Strassennetzes durch Massnahmen an der Quelle wie Verkehrsberuhigung, Geschwindigkeitsbegrenzungen, lärmarme Beläge oder, wo dies möglich ist, durch Lärmschutzwände, kann wirksam gehandelt werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 51.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6f25a36250ef
+    kindHashes:
+      teaser: eb71ac461642
+      summary: 71d196967648
+      summaryEasy: c07c9065ae8b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5447
+      outputTokens: 726
+      seconds: 2.8
+      calls: 3
+      chf: 0.005446
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:38+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5f218690778243d1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240468
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121017'
+    business: 20254857
+    de:
+      name: Bundesamt für Raumentwicklung
+      abbreviation: ARE
+    fr:
+      name: Office fédéral du développement territorial
+      abbreviation: ARE
+    it:
+      name: Ufficio federale dello sviluppo territoriale
+      abbreviation: ARE
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  usage:
+    inputTokens: 9777
+    outputTokens: 1452
+    seconds: 19.0
+    calls: 5
+    chf: 0.002536
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,363 @@
+# KI-Texte zu Geschäft 24.3907, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243907
+number: '24.3907'
+title:
+  de: Pilotbetrieb für E-Collecting mit der E-ID-Vertrauensinfrastruktur
+  fr: Essai pilote de récolte électronique de signatures au moyen de l'infrastructure de confiance mise en place pour l'identité électronique
+  it: Progetto pilota per la raccolta elettronica delle firme con l'infrastruttura di fiducia dell'Id-e
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Pilotprojekt zum elektronischen Sammeln von Unterschriften für Volksinitiativen und Referenden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat ein Pilotprojekt für das elektronische Sammeln von Unterschriften (E-Collecting) initiiert.
+      facts: [f1]
+    - text: Als technische Basis soll die E-ID-Vertrauensinfrastruktur genutzt werden, wobei die Umsetzung dezentral, quelloffen, datensparsam und als minimal funktionsfähiges Produkt erfolgen soll.
+      facts: [f2, f3, f4]
+    - text: Laut Begründung kann dies die Sicherheit bei der Unterschriftabgabe erhöhen und die Beglaubigung in den Gemeinden vereinfachen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert ein Testprojekt für digitale Unterschriften.
+      facts: [f1]
+    - text: Das gilt für Volksinitiativen und Referenden.
+      facts: [f1]
+    - text: Die technische Basis soll die E-ID-Vertrauensinfrastruktur sein.
+      facts: [f2]
+    - text: Die Umsetzung soll datensparsam und einfach sein.
+      facts: [f3, f4]
+    - text: Laut Begründung wird die Unterschriftabgabe so sicherer.
+      facts: [f5]
+    - text: Laut Begründung wird die Arbeit in den Gemeinden einfacher.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande un projet pilote pour la récolte électronique de signatures pour les initiatives et référendums.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral lance un projet pilote pour la récolte électronique de signatures (E-Collecting).
+      facts: [f1]
+    - text: L'infrastructure de confiance mise en place pour l'identité électronique doit servir de base technique, avec une mise en œuvre décentralisée, à code source ouvert, dataspare et sous forme de produit minimum viable.
+      facts: [f2, f3, f4]
+    - text: Selon le développement, cela peut renforcer la sécurité du processus de signature et simplifier la légalisation dans les communes.
+      facts: [f5]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un projet test pour les signatures numériques.
+      facts: [f1]
+    - text: Cela concerne les initiatives populaires et les référendums.
+      facts: [f1]
+    - text: La base technique doit être l'infrastructure de confiance pour l'identité électronique.
+      facts: [f2]
+    - text: La mise en œuvre doit être simple et utiliser peu de données.
+      facts: [f3, f4]
+    - text: Selon le développement, le dépôt des signatures devient plus sûr.
+      facts: [f5]
+    - text: Selon le développement, le travail dans les communes devient plus simple.
+      facts: [f5]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede un progetto pilota per la raccolta elettronica delle firme per iniziative e referendum.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale avvii un progetto pilota per la raccolta elettronica delle firme (e-collecting).
+      facts: [f1]
+    - text: L'infrastruttura di fiducia dell'Id-e deve essere utilizzata come base tecnica, con un'attuazione decentralizzata, open source, basata sulla minimizzazione dei dati e come prodotto minimo funzionante.
+      facts: [f2, f3, f4]
+    - text: Secondo la motivazione, ciò può aumentare la sicurezza della firma e semplificare l'attestazione nei Comuni.
+      facts: [f5]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede un progetto pilota per le firme digitali.
+      facts: [f1]
+    - text: Questo vale per iniziative popolari e referendum.
+      facts: [f1]
+    - text: La base tecnica deve essere l'infrastruttura di fiducia dell'Id-e.
+      facts: [f2]
+    - text: L'attuazione deve essere semplice e minimizzare i dati.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, la firma diventa così più sicura.
+      facts: [f5]
+    - text: Secondo la motivazione, il lavoro nei Comuni diventa più semplice.
+      facts: [f5]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll ein Pilotprojekt zum elektronischen Sammeln von Unterschriften für Volksinitiativen und Referenden initiieren.
+  quote: Der Bundesrat wird beauftragt, gestützt auf das Bundesgesetz über die politischen Rechte (BPR) und den Artikel 27q der dazugehörigen Verordnung über die politischen Rechte (VPR), ein Pilotprojekt zu initiieren, um das elektronische Sammeln von Unterschriften für Volksinitiativen und Referenden (E-Collecting) zu erproben.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Als technische Basis für das Vorhaben soll die E-ID-Vertrauensinfrastruktur genutzt werden.
+  quote: Die E-ID-Vertrauensinfrastruktur soll dazu als technische Grundlage dienen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Umsetzung soll dezentral, quelloffen und datensparsam erfolgen, um Cyber-Risiken und Datenschutzprobleme zu minimieren.
+  quote: Um datenschützerische und andere Cyber-Risiken zu minimieren, soll die Umsetzung datensparsam, dezentral und quelloffen erfolgen.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die technische Umsetzung soll als minimal funktionsfähiges Produkt gestaltet werden.
+  quote: Ebenfalls soll die technische Umsetzung möglichst einfach, im Sinne eines minimal funktionsfähigen Produkts (MVP), gehalten werden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass E-Collecting die Sicherheit bei der Unterschriftabgabe erhöhen und die Beglaubigung in den Gemeinden vereinfachen kann.
+  quote: E-Collecting kann die Sicherheit bei der Unterschriftabgabe substanziell erhöhen und damit das Vertrauen in die Wahrnehmung der politischen Rechte wiederherstellen. Gleichzeitig kann die derzeit äusserst aufwändige Beglaubigung der Unterschriften in den Gemeinden vereinfacht werden.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die E-ID-Vertrauensinfrastruktur soll voraussichtlich ab 2026 zur Verfügung stehen und bereits ab 2025 für Tests genutzt werden können.
+  quote: Ab 2026 wird dem Bund voraussichtlich die E-ID-Vertrauensinfrastruktur zur Verfügung stehen, die unter anderem darauf abzielt, die Ausübung der politischen Rechte verstärkt auch auf digitalem Weg zu ermöglichen. Bereits ab 2025 wird die Infrastruktur für Testzwecke einsetzbar sein.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.8, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: renforc
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b9ac8167a08f
+    kindHashes:
+      teaser: b7465abe5314
+      summary: e4cc724ca018
+      summaryEasy: 105f40ac35f2
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 5893
+      outputTokens: 1519
+      seconds: 9.7
+      calls: 3
+      chf: 0.008093
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«sous forme de produit minimum viable»: Der deutsche Satz sagt ''als minimal funktionsfähiges Produkt'', nicht ''als Minimum Viable Product'' im Sinne einer Produktentwicklungsmethode; ''produit minimum viable'' ist eine methodische Ergänzung'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«signatures numériques»: Der deutsche Satz sagt ''digitale Unterschriften'' im Sinne von elektronisch gesammelten Unterschriften, nicht ''signatures numériques'' als kryptographische Signaturen'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«simple»: Der deutsche Satz sagt nur ''datensparsam'', nicht ''einfach'' oder ''simple''; ''einfach'' im deutschen Original bezieht sich auf ''Beglaubigung'' in fr.summaryEasy.6'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Selon le développement»: Der deutsche Satz hat kein ''Laut Begründung'', sondern sagt definitiv ''wird... sicherer''; die Einschränkung fehlt'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«open source»: Der deutsche Satz sagt ''quelloffen'', was nicht dasselbe wie ''open source'' ist; ''quelloffen'' ist weiter gefasst, ''open source'' ist eine spezifische Lizenzierung.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«firme digitali»: Der deutsche Satz sagt ''digitale Unterschriften'' im Sinne von elektronisch gesammelten Unterschriften für Initiativen/Referenden, nicht ''digitale Signaturen'' im technischen Sinn von qualifizierten elektronischen Signaturen.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«semplice»: Der deutsche Satz sagt ''datensparsam und einfach'', wobei ''einfach'' sich auf das ''minimal funktionsfähiges Produkt'' bezieht; die Übersetzung lässt ''minimal funktionsfähiges Produkt'' weg und sagt nur ''semplice'', was die Bedeutung verschiebt.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2692474c49812632
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243907
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10348
+    outputTokens: 1844
+    seconds: 33.0
+    calls: 5
+    chf: 0.002807
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

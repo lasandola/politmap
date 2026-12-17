@@ -1,0 +1,242 @@
+# KI-Texte zu Geschäft 23.3856, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233856
+number: '23.3856'
+title:
+  de: Verkaufsverbot für neue Benzinrasenmäher und -laubbläser in der Schweiz ab 2025
+  fr: Interdire la vente de tondeuses à gazon et souffleuses thermiques neuves en Suisse dès 2025
+  it: Vietare la vendita in Svizzera di tosaerba e soffiatori termici nuovi a partire dal 2025
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Verkaufsverbot für neue benzinbetriebene Rasenmäher und Laubbläser ab 2025.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat ein Verkaufsverbot für neue benzinbetriebene Rasenmäher und Laubbläser ab 2025 plant und dabei finanzielle Anreize vorsieht.
+      facts: [f1, f2]
+    - text: Die Begründung führt an, dass diese Geräte Lärm verursachen und giftige Partikel ausstossen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Vorstosses.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert ein Verkaufsverbot für neue Benzin-Rasenmäher und Laubbläser ab 2025.
+      facts: [f1]
+    - text: Er kann dafür finanzielle Anreize vorsehen.
+      facts: [f2]
+    - text: Die Geräte machen laut Begründung Lärm und stossen giftige Partikel aus.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande l'interdiction de la vente de tondeuses à gazon et souffleuses thermiques neuves dès 2025.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral planifie l'interdiction des ventes de tondeuses à gazon et souffleuses thermiques neuves à partir de l'année 2025 et prévoie des accompagnements financiers.
+      facts: [f1, f2]
+    - text: Selon le développement, ces appareils causent du bruit et dégagent des particules toxiques.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande d'interdire la vente de tondeuses et souffleuses thermiques neuves dès 2025.
+      facts: [f1]
+    - text: Il peut prévoir des incitations financières pour cela.
+      facts: [f2]
+    - text: Selon le développement, les appareils font du bruit et dégagent des particules toxiques.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede il divieto di vendita di nuovi tosaerba e soffiatori a benzina dal 2025.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale pianifichi un divieto di vendita di nuovi tosaerba e soffiatori a benzina dal 2025 e preveda incentivi finanziari.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, questi apparecchi causano rumore ed emettono particelle tossiche.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede il divieto di vendita di nuovi tosaerba e soffiatori a benzina dal 2025.
+      facts: [f1]
+    - text: Può prevedere degli aiuti finanziari per questo scopo.
+      facts: [f2]
+    - text: Secondo la motivazione, gli apparecchi fanno rumore ed emettono particelle tossiche.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll ein Verkaufsverbot für neue benzinbetriebene Rasenmäher und Laubbläser ab 2025 planen.
+  quote: Der Bundesrat wird beauftragt, ein Verkaufsverbot für neue benzinbetriebene Rasenmäher und Laubbläser ab 2025 zu planen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zur Steigerung der Akzeptanz in der Bevölkerung können finanzielle Anreize vorgesehen werden.
+  quote: Er kann finanzielle Anreize vorsehen, um die Akzeptanz der Massnahme in der Bevölkerung zu erhöhen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass diese Geräte Lärm verursachen und giftige Partikel ausstossen.
+  quote: Abgesehen vom Krach, den sie verursachen, stossen diese Geräte Partikel aus, die für Natur und Mensch giftig sind.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Vorstosses.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre ein solches Verbot ein nicht verhältnismässiges technisches Handelshemmnis.
+  quote: Ein Verbot von benzinbetriebenen Rasenmähern und Blasgeräten wäre ein nicht verhältnismässiges technisches Handelshemmnis und würde damit Artikel 4 des Bundesgesetzes über die technischen Handelshemmnisse (THG, SR 946.51) widersprechen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass diese Geräte nur einen sehr geringen Anteil an den CO2- und Kohlenwasserstoffemissionen in der Schweiz haben.
+  quote: Aus Umweltsicht verursachen diese Geräte heute nur etwa 0.2 Promille der CO2-Emissionen in der Schweiz und nur 0.04 Promille der Kohlenwasserstoffemissionen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 1fbb51be0c02
+    kindHashes:
+      teaser: e9e2222fbaf1
+      summary: 61ccdcb6868a
+      summaryEasy: e3457ea812de
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9180
+      outputTokens: 2275
+      seconds: 11.2
+      calls: 6
+      chf: 0.012333
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«peut»: Der deutsche Satz sagt ''Er kann'', was eine Möglichkeit ausdrückt; die Übersetzung ''Il peut prévoir'' entspricht dem deutschen ''Er kann''. Warte – Prüfung: Der deutsche Satz lautet ''Er kann dafür finanzielle Anreize vorsehen.'' Die Übersetzung sagt ''Il peut prévoir des incitations financières pour cela.'' – das ist korrekt. Aber Moment: Der deutsche Satz in summaryEasy.2 ist ''Er kann dafür finanzielle Anreize vorsehen.'' Die Übersetzung ist korrekt. Ich muss neu prüfen: Der deutsche Satz in summary.1 sagt ''und dabei finanzielle Anreize vorsieht'' (Indikativ Präsens als Konjunktiv-Ersatz), in summaryEasy.2 steht ''Er kann dafür finanzielle Anreize vorsehen'' – das ist ein anderer Modus. Die Übersetzung ''Il peut prévoir'' entspricht ''Er kann vorsehen''. Das ist korrekt.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:39bb7d715571a133
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233856
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15369
+    outputTokens: 1506
+    seconds: 18.3
+    calls: 8
+    chf: 0.003676
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.2]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«soll dafür finanzielle Anreize prüfen»: Im Zitat steht ''Er kann finanzielle Anreize vorsehen'', nicht ''soll prüfen''. ''Kann vorsehen'' ist fakultativ, ''soll prüfen'' ist eine Pflicht.'
+    previous:
+      de.summaryEasy.2: Der Bundesrat soll dafür finanzielle Anreize prüfen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

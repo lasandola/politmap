@@ -1,0 +1,286 @@
+# KI-Texte zu Geschäft 24.4378, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244378
+number: '24.4378'
+title:
+  de: Verpackungen. Rahmenbedingungen schaffen, die die Wiederverwendung fördern
+  fr: Emballages. Mettre en place des conditions-cadres qui favorisent leur réutilisation
+  it: Imballaggi. Creare le condizioni quadro per promuoverne il riutilizzo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat Lösungen zur Förderung der Wiederverwendung von Verpackungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, am Beispiel von Glasflaschen Lösungen vorzuschlagen, welche die Wiederverwendung von Verpackungen gegenüber der stofflichen Verwertung fördern.
+      facts: [f1]
+    - text: Laut Begründung könnte eine Befreiung von der Pfandpflicht Unternehmen helfen, die Glasflaschen wieder in Umlauf bringen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat neue Lösungen für Verpackungen.
+      facts: [f1]
+    - text: Glasflaschen sollen öfter wiederverwendet werden.
+      facts: [f1]
+    - text: Laut Begründung stört das Pfand manche Firmen bei der Wiederverwendung.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le postulat demande au Conseil fédéral des solutions pour favoriser la réutilisation des emballages.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral de proposer, à l'exemple des bouteilles en verre, des solutions qui favorisent la réutilisation des emballages plutôt que leur valorisation matière.
+      facts: [f1]
+    - text: Selon le développement, une exemption de la consigne obligatoire pourrait aider les entreprises qui remettent les bouteilles en verre en circulation.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande au Conseil fédéral de nouvelles solutions pour les emballages.
+      facts: [f1]
+    - text: Les bouteilles en verre doivent être plus souvent réutilisées.
+      facts: [f1]
+    - text: Selon le développement, la consigne gêne certaines entreprises pour la réutilisation.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale soluzioni per promuovere il riutilizzo degli imballaggi.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di proporre, prendendo come esempio le bottiglie in vetro, soluzioni che promuovano il riutilizzo degli imballaggi rispetto alla loro valorizzazione materiale.
+      facts: [f1]
+    - text: Secondo la motivazione, un'esenzione dall'obbligo di riscossione di un deposito potrebbe aiutare le imprese a rimettere in circolazione le bottiglie in vetro.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale nuove soluzioni per gli imballaggi.
+      facts: [f1]
+    - text: Le bottiglie in vetro devono essere riutilizzate più spesso.
+      facts: [f1]
+    - text: Secondo la motivazione, il deposito ostacola alcune imprese nel riutilizzo.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll am Beispiel von Glasflaschen Lösungen zur Förderung der Wiederverwendung von Verpackungen gegenüber der stofflichen Verwertung prüfen.
+  quote: Anhand des Beispiels der Glasflaschen wird der Bundesrat beauftragt, Lösungen vorzuschlagen, die die Wiederverwendung von Verpackungen anstelle ihrer stofflichen Verwertung nach einmaligem Gebrauch fördern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das obligatorische Pfand für Mehrwegverpackungen die Entwicklung von Unternehmen behindern kann, die Systeme zur Wiederverwendung von Glasflaschen einführen wollen.
+  quote: Dieses Pfand kann jedoch die Entwicklung von Unternehmen behindern, die ein System zur Wiederverwendung von Glasflaschen einführen möchten, z. B. indem sie diese nach dem Sammeln und Waschen wieder in Umlauf bringen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Es wird vorgeschlagen, Unternehmen, die Glasflaschen wieder in Umlauf bringen, von der Pfandpflicht zu befreien.
+  quote: So könnte man z. B. Unternehmen, die sich verpflichten, Glasflaschen wieder in Umlauf zu bringen, anstatt sie im Ausland zu recyceln, von dem heute obligatorischen Pfand befreien.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll voraussichtlich im ersten Halbjahr 2025 eine Vernehmlassung zur Förderung von Mehrwegverpackungen aus Glas eröffnet werden.
+  quote: Zur Förderung von Mehrwergverpackungen aus Glas wird voraussichtlich im ersten Halbjahr 2025 eine Vernehmlassung eröffnet.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: df729abfea0d
+    kindHashes:
+      teaser: c547f448bfa8
+      summary: 81b7e1d09825
+      summaryEasy: a75532186e86
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«neue»: Die Zitate sprechen von ''Lösungen'' allgemein, nicht von ''neuen Lösungen''.'
+    usage:
+      inputTokens: 14125
+      outputTokens: 2741
+      seconds: 13.7
+      calls: 9
+      chf: 0.016698
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«di riscossione»: Der deutsche Satz sagt «Pfandpflicht», nicht «Pfanderhebungspflicht» – die Übersetzung fügt das Element der Erhebung/Eintreibung hinzu, das im Deutschen nicht explizit steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuove»: Der deutsche Satz sagt «Lösungen», nicht «neue Lösungen».'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ce0b0c6d7ca1109f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244378
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18071
+    outputTokens: 2336
+    seconds: 30.1
+    calls: 10
+    chf: 0.004549
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Befreiung von der Pfandpflicht»: Die Zitate sprechen von einer Befreiung vom ''heute obligatorischen Pfand'', nicht von einer ''Pfandpflicht''. Der Satz verwendet einen anderen Begriff, der nicht in den Zitaten vorkommt.'
+    previous:
+      de.summary.2: Laut Begründung könnte eine Befreiung von der Pfandpflicht Unternehmen helfen, die Glasflaschen wieder in Umlauf bringen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser, summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      teaser:
+      - Das Postulat verlangt vom Bundesrat die Prüfung von Lösungen zur Förderung der Wiederverwendung von Verpackungen.
+      summary:
+      - Das Postulat verlangt vom Bundesrat, am Beispiel von Glasflaschen Lösungen zur Förderung der Wiederverwendung von Verpackungen gegenüber der stofflichen Verwertung zu prüfen.
+      - Laut Begründung könnte eine Befreiung vom obligatorischen Pfand Unternehmen helfen, die Glasflaschen wieder in Umlauf bringen.
+      - Der Bundesrat beantragt die Annahme des Postulates.
+      summaryEasy:
+      - Ein Postulat fordert den Bundesrat zu einer Prüfung.
+      - Es geht um die Wiederverwendung von Verpackungen.
+      - Als Beispiel dienen Glasflaschen.
+      - Der Bundesrat beantragt die Annahme.
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 5978
+        outputTokens: 963
+        seconds: 10.5
+        calls: 3
+        chf: 0.001581
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4758
+        outputTokens: 845
+        seconds: 4.1
+        calls: 3
+        chf: 0.00539
+        structuredOutput: json_schema

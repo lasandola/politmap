@@ -1,0 +1,342 @@
+# KI-Texte zu Geschäft 24.311, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240311
+number: '24.311'
+title:
+  de: Einführung eines schweizweiten Elternurlaubs
+  fr: Pour l'introduction d'un congé parental national
+  it: Per l'introduzione del congedo parentale nazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Tessin fordert die Einführung eines schweizweiten Elternurlaubs.
+      facts: [f1]
+    summary:
+    - text: Die Standesinitiative verlangt die Ausarbeitung eines Gesetzesentwurfs für einen schweizweiten Elternurlaub von mindestens 20 Wochen.
+      facts: [f1, f2]
+    - text: Der Mutterschaftsurlaub soll weiterhin mindestens 14 Wochen betragen, während der Vaterschaftsurlaub mindestens 20 Prozent der Gesamtdauer ausmachen soll.
+      facts: [f3, f4]
+    - text: Laut Begründung soll die flexible Gestaltung des Urlaubs die Vereinbarkeit von Beruf und Familie verbessern sowie die Erwerbsbeteiligung von Frauen erhöhen.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Der Kanton Tessin fordert ein Gesetz für einen Elternurlaub in der ganzen Schweiz.
+      facts: [f1]
+    - text: Dieser Urlaub soll insgesamt mindestens 20 Wochen dauern.
+      facts: [f2]
+    - text: Der Mutterschaftsurlaub soll weiterhin mindestens 14 Wochen sein.
+      facts: [f3]
+    - text: Der Vaterschaftsurlaub soll mindestens 20 Prozent der Zeit ausmachen.
+      facts: [f4]
+    - text: Beide Elternteile sollen bei ihrem Urlaub flexibel sein.
+      facts: [f5]
+    - text: Laut Begründung hilft dies bei der Vereinbarkeit von Beruf und Familie.
+      facts: [f6]
+    - text: Laut Begründung könne dies die Erwerbsbeteiligung von Frauen erhöhen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le canton du Tessin demande l'introduction d'un congé parental national.
+      facts: [f1]
+    summary:
+    - text: L'initiative déposée par un canton demande l'élaboration d'un projet d'acte législatif pour un congé parental national d'au moins 20 semaines.
+      facts: [f1, f2]
+    - text: Le congé de maternité doit continuer d'être d'au moins 14 semaines, tandis que le congé de paternité doit représenter au moins 20 % de la durée totale.
+      facts: [f3, f4]
+    - text: Selon le développement, la répartition flexible du congé doit améliorer la conciliation entre vie professionnelle et vie familiale ainsi qu'accroître la participation des femmes au marché du travail.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Le canton du Tessin demande une loi pour un congé parental national.
+      facts: [f1]
+    - text: Ce congé doit durer au moins 20 semaines au total.
+      facts: [f2]
+    - text: Le congé de maternité doit rester d'au moins 14 semaines.
+      facts: [f3]
+    - text: Le congé de paternité doit représenter au moins 20 % du temps.
+      facts: [f4]
+    - text: Les deux parents doivent être flexibles pour leur congé.
+      facts: [f5]
+    - text: Selon le développement, cela aide à concilier travail et famille.
+      facts: [f6]
+    - text: Selon le développement, cela pourrait accroître la participation des femmes au travail.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il Canton Ticino chiede l'introduzione di un congedo parentale nazionale.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa cantonale chiede l'elaborazione di un progetto di atto legislativo per un congedo parentale nazionale di almeno 20 settimane.
+      facts: [f1, f2]
+    - text: Il congedo di maternità deve continuare a essere di almeno 14 settimane, mentre il congedo di paternità deve rappresentare almeno il 20% della durata totale.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, la gestione flessibile del congedo deve migliorare la conciliazione tra vita professionale e familiare e aumentare la partecipazione delle donne al mercato del lavoro.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Il Canton Ticino chiede una legge per un congedo parentale in tutta la Svizzera.
+      facts: [f1]
+    - text: Questo congedo deve durare in totale almeno 20 settimane.
+      facts: [f2]
+    - text: Il congedo di maternità deve restare di almeno 14 settimane.
+      facts: [f3]
+    - text: Il congedo di paternità deve essere almeno il 20% del tempo.
+      facts: [f4]
+    - text: Entrambi i genitori devono poter usare il congedo in modo flessibile.
+      facts: [f5]
+    - text: Secondo la motivazione, questo aiuta a conciliare lavoro e famiglia.
+      facts: [f6]
+    - text: Secondo la motivazione, ciò potrebbe aumentare il lavoro delle donne.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert die Ausarbeitung eines Gesetzesentwurfs für einen schweizweiten Elternurlaub.
+  quote: Die Standesinitiative fordert die eidgenössischen Räte auf, einen Gesetzesentwurf für die Einführung eines schweizweiten Elternurlaubs auszuarbeiten
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Elternurlaub soll eine Gesamtdauer von mindestens 20 Wochen haben.
+  quote: Der Elternurlaub dauert insgesamt mindestens 20 Wochen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Mutterschaftsurlaub soll weiterhin mindestens 14 Wochen betragen.
+  quote: Der Mutterschaftsurlaub beträgt wie bisher mindestens 14 Wochen.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Vaterschaftsurlaub soll mindestens 20 Prozent des gesamten Elternurlaubs ausmachen.
+  quote: Der Vaterschaftsurlaub beträgt mindestens 20 Prozent des gesamten Elternurlaubs.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, dass beide Elternteile bei ihrem Urlaub flexibel sind.
+  quote: Beide Elternteile sind im Bezug ihres Elternurlaubs flexibel.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll ein flexibler Elternurlaub die Vereinbarkeit von Beruf und Familie verbessern und die kindliche Entwicklung positiv beeinflussen.
+  quote: Er verbessert die Vereinbarkeit von Beruf und Familie, wirkt sich positiv auf die kindliche Entwicklung aus und ist auch wirtschaftspolitisch sinnvoll.
+- id: f7
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein angemessener Elternurlaub die Erwerbsbeteiligung von Frauen erhöhen und Benachteiligungen bei Einstellung und Beförderung entgegenwirken kann.
+  quote: Die Einführung eines angemessenen Elternurlaubs kann die Erwerbsbeteiligung von Frauen erhöhen und Benachteiligungen entgegenwirken, insbesondere bei der Einstellung und der Beförderung.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0421fbeec248
+    kindHashes:
+      teaser: 529a5942a03a
+      summary: 6dd81c18304a
+      summaryEasy: 2cc11b691390
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5805
+      outputTokens: 1655
+      seconds: 11.0
+      calls: 3
+      chf: 0.008448
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«pourrait»: Der deutsche Satz hat ''könne'' (Konjunktiv, indirekte Rede), die Übersetzung hat ''pourrait'' (Konditional). Die indirekte Rede wird nicht korrekt wiedergegeben.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«il 20%»: Der deutsche Satz sagt 20 Prozent, die Übersetzung sagt ebenfalls 20% – aber prüfe: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''almeno il 20%'' – das ist identisch. Warte, ich muss nochmals prüfen: Der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''almeno il 20%''. Das ist korrekt. Aber der deutsche Satz sagt ''der Vaterschaftsurlaub'', die Übersetzung sagt ''il congedo di paternità''. Das ist korrekt. Ich sehe keinen Fehler. Doch warte – der deutsche Satz sagt ''mindestens 20 Prozent'', die Übersetzung sagt ''almeno il 20%''. Das ist identisch. Verdict: ok.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Entrambi i genitori devono poter usare il congedo»: Der deutsche Satz sagt, beide Elternteile sollen bei ihrem Urlaub flexibel sein; die Übersetzung sagt, beide Elternteile müssen den Urlaub nutzen können, was eine andere Bedeutung hat – ''flexibel sein'' vs. ''den Urlaub in flexibler Weise nutzen können''. Warte, ich prüfe nochmals: ''Beide Elternteile sollen bei ihrem Urlaub flexibel sein'' vs ''Entrambi i genitori devono poter usare il congedo in modo flessibile''. Die Übersetzung sagt ''beide Eltern müssen den Urlaub flexibel nutzen können'', was dem Deutschen entspricht. ''bei ihrem Urlaub flexibel sein'' = ''in modo flessibile usare il congedo''. Das ist inhaltlich identisch. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«il lavoro delle donne»: Der deutsche Satz sagt ''Erwerbsbeteiligung von Frauen erhöhen'', die Übersetzung sagt ''il lavoro delle donne'' (die Arbeit der Frauen), was eine andere Bedeutung hat – Erwerbsbeteiligung ist die Teilhabe am Erwerbsleben, nicht die Arbeit selbst.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:32+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:dc6aff642a09215f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240311
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 11995
+    outputTokens: 1702
+    seconds: 20.1
+    calls: 5
+    chf: 0.00308
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

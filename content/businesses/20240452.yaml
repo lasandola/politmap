@@ -1,0 +1,367 @@
+# KI-Texte zu Geschäft 24.452, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240452
+number: '24.452'
+title:
+  de: Teure Therapierungen nur bei guten Erfolgsaussichten
+  fr: N'ordonner de thérapie onéreuse que si les chances de succès sont élevées
+  it: Trattamenti costosi soltanto in caso di buone probabilità di successo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will stationäre Massnahmen nur bei hoher Erfolgswahrscheinlichkeit zulassen.
+      facts: [f3]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine höhere Schwelle für die Anordnung stationärer Massnahmen.
+      facts: [f3]
+    - text: Laut Begründung sollen stationäre Massnahmen für psychisch schwer gestörte Täter nur noch bei hoher Wahrscheinlichkeit erfolgversprechend sein, um weiteren Taten zu begegnen.
+      facts: [f3, f4]
+    - text: Laut Begründung sollen so der Bevölkerungsschutz erhöht und die Kosten im Massnahmenvollzug massiv gesenkt werden.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Regeln für stationäre Massnahmen.
+      facts: [f3]
+    - text: Laut Begründung sollen Täter nur in stationäre Massnahmen kommen, wenn diese Erfolg versprechen.
+      facts: [f3]
+    - text: Das soll die Gefahr weiterer Taten senken.
+      facts: [f4]
+    - text: Laut Begründung schützt dies die Bevölkerung besser.
+      facts: [f5]
+    - text: Laut Begründung sollen die Kosten massiv sinken.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut limiter les mesures institutionnelles aux cas où les chances de succès sont élevées.
+      facts: [f3]
+    summary:
+    - text: Selon le développement, l'initiative parlementaire demande un seuil plus élevé pour l'ordonnance de mesures institutionnelles.
+      facts: [f3]
+    - text: Selon le développement, les mesures institutionnelles pour les auteurs d'infractions souffrant de graves troubles mentaux ne devraient être ordonnées que si elles sont hautement probables pour éviter de nouvelles infractions.
+      facts: [f3, f4]
+    - text: Selon le développement, cela permettrait d'augmenter la protection de la population et de réduire massivement les coûts de l'exécution des mesures.
+      facts: [f5]
+    summaryEasy:
+    - text: Selon le développement, une initiative parlementaire veut de nouvelles règles pour les mesures institutionnelles.
+      facts: [f3]
+    - text: Selon le développement, les auteurs d'infractions ne doivent être soumis à des mesures institutionnelles que si elles sont prometteuses.
+      facts: [f3]
+    - text: Cela doit réduire le risque de nouvelles infractions.
+      facts: [f4]
+    - text: Selon le développement, cela protège mieux la population.
+      facts: [f5]
+    - text: Selon le développement, les coûts doivent baisser massivement.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole consentire misure stazionarie solo in caso di alta probabilità di successo.
+      facts: [f3]
+    summary:
+    - text: L'iniziativa parlamentare chiede una soglia più elevata per la disposizione di misure stazionarie.
+      facts: [f3]
+    - text: Secondo la motivazione, le misure stazionarie per autori di reato affetti da gravi turbe psichiche dovrebbero essere ammesse solo se è altamente probabile che abbiano successo, per contrastare nuovi reati.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, ciò dovrebbe aumentare la protezione della popolazione e ridurre massicciamente i costi di esecuzione delle misure.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole nuove regole per le misure stazionarie.
+      facts: [f3]
+    - text: Secondo la motivazione, gli autori di reato devono andare in misure stazionarie solo se queste promettono successo.
+      facts: [f3]
+    - text: Ciò deve ridurre il rischio di nuovi reati.
+      facts: [f4]
+    - text: Secondo la motivazione, questo protegge meglio la popolazione.
+      facts: [f5]
+    - text: Secondo la motivazione, i costi devono diminuire massicciamente.
+      facts: [f5]
+facts:
+- id: f1
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass psychisch schwer gestörte Straftäter derzeit auch bei geringen Therapierungschancen in stationäre Massnahmen kommen.
+  quote: Psychisch schwer gestörte Straftäter kommen heute selbst bei sehr geringen Therapierungschancen in eine stationäre Massnahme
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führen Therapierungen im Vergleich zu Verwahrungen zu massiven Kostenfolgen.
+  quote: Das ist nicht nur ein Sicherheitsrisiko, sondern auch mit massiven Kostenfolgen verbunden, da Therapierungen viel teurer sind als Verwahrungen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative will die Schwelle für die Anordnung einer stationären Massnahme anheben, sodass diese nur bei hoher Wahrscheinlichkeit erfolgversprechend ist.
+  quote: Inskünftig sollen psychisch schwer gestörte Täter daher nur noch dann einer stationären Massnahme zugeführt werden, wenn diese mit hoher Wahrscheinlichkeit erfolgversprechend ist.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Das Strafgesetzbuch soll so geändert werden, dass eine stationäre Massnahme eine hohe Wahrscheinlichkeit voraussetzt, um der Gefahr weiterer Taten zu begegnen.
+  quote: eine hohe Wahrscheinlichkeit besteht, dadurch lasse sich der Gefahr weiterer mit seiner psychischen Störung in Zusammenhang stehender Taten begegnen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der Änderung ist es, den Bevölkerungsschutz zu erhöhen und die Kosten im Massnahmenvollzug massiv zu senken.
+  quote: Mit dieser Gewichtsverlagerung zu Gunsten der Verwahrung wird der Schutz der Bevölkerung erhöht. Zugleich können die Kosten im Massnahmenvollzug massiv gesenkt werden.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: massiv
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: massiv
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: massiv
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: massiv
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: massicci
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: massicci
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 105dc6e24876
+    kindHashes:
+      teaser: 5bf7ac72d495
+      summary: 3d2fde43b3b4
+      summaryEasy: a6ae610220f7
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10252
+      outputTokens: 2943
+      seconds: 18.1
+      calls: 6
+      chf: 0.01498
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«pour éviter de nouvelles infractions»: Der deutsche Satz sagt ''um weiteren Taten zu begegnen'', was allgemeiner ist als ''pour éviter de nouvelles infractions'' (neue Straftaten verhindern); die Übersetzung spezifiziert auf ''neue'' Straftaten, was im Deutschen nicht steht'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les auteurs d''infractions»: Der deutsche Satz sagt ''Täter'', die französische Übersetzung spezifiziert auf ''les auteurs d''infractions'' (Straftäter); im Kontext der PI geht es spezifisch um psychisch schwer gestörte Täter, was hier fehlt'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«protège mieux»: Der deutsche Satz sagt ''schützt dies die Bevölkerung besser'' als Ziel/Vorhaben (''sollen'' in fr.summary.3), hier wird es als bereits geltende Tatsache/Feststellung dargestellt (''protège'') statt als beabsichtigte Wirkung'
+      kind: proposal
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per contrastare nuovi reati»: Der deutsche Satz sagt ''um weiteren Taten zu begegnen'', nicht ''um neue Straftaten zu bekämpfen'' – die Übersetzung fügt ''contrastare'' (bekämpfen) hinzu, was stärker ist als ''begegnen'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«gli autori di reato devono andare in misure stazionarie»: Der deutsche Satz sagt, Täter sollen nur in stationäre Massnahmen kommen, wenn diese Erfolg versprechen; die Übersetzung sagt, Täter müssen in stationäre Massnahmen gehen (Zwang statt Zulassung), und die Bedingung betrifft nur das ''dürfen'' nicht'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:36+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:fb0c2514d1a3b5d3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240452
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 15897
+    outputTokens: 1736
+    seconds: 21.8
+    calls: 8
+    chf: 0.003874
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Änderung des Strafgesetzbuchs»: Das Zitat erwähnt keine Änderung des Strafgesetzbuchs, sondern nur eine Wahrscheinlichkeitsbedingung. Auch die amtlichen Angaben nennen den Strafgesetzbuch nicht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«das Strafgesetzbuch ändern»: Das Zitat erwähnt keine Änderung des Strafgesetzbuchs. Auch die amtlichen Angaben nennen das Strafgesetzbuch nicht.'
+    previous:
+      de.summary.1: Die parlamentarische Initiative verlangt eine Änderung des Strafgesetzbuchs.
+      de.summaryEasy.1: Eine parlamentarische Initiative will das Strafgesetzbuch ändern.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.1, it.summary.1, it.summaryEasy.1]

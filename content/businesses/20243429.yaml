@@ -1,0 +1,326 @@
+# KI-Texte zu Geschäft 24.3429, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243429
+number: '24.3429'
+title:
+  de: Geschlossene Asylzentren für straffällige Asylsuchende
+  fr: Centres fermés pour les requérants d'asile ayant commis des infractions pénales
+  it: Centri chiusi per i richiedenti l'asilo che commettono reati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert geschlossene Zentren oder ständige Überwachung für straffällige Asylsuchende.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass straffällige Asylsuchende in geschlossenen Zentren untergebracht oder ständig überwacht werden.
+      facts: [f1]
+    - text: Laut Begründung könne dies Wiederholungstaten verhindern und abschrecken.
+      facts: [f2]
+    - text: Der Bundesrat hält eine entsprechende Regelung für verfassungswidrig und mit erheblichen Zusatzkosten verbunden.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert geschlossene Zentren für straffällige Asylsuchende.
+      facts: [f1]
+    - text: Oder diese Personen sollen ständig überwacht werden.
+      facts: [f1]
+    - text: Laut Bundesrat wäre dies verfassungswidrig.
+      facts: [f5]
+    - text: Es würden auch hohe Zusatzkosten entstehen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: La motion demande des centres fermés ou une surveillance permanente pour les requérants d'asile délinquants.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les requérants d'asile ayant commis une infraction pénale soient placés dans des centres fermés ou soumis à une surveillance permanente.
+      facts: [f1]
+    - text: Selon le développement, cela pourrait prévenir et dissuader les récidives.
+      facts: [f2]
+    - text: Le Conseil fédéral considère qu'une telle réglementation serait anticonstitutionnelle et entraînerait des surcoûts considérables.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande des centres fermés pour les requérants d'asile délinquants.
+      facts: [f1]
+    - text: Ou ces personnes doivent être surveillées en permanence.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, cela serait anticonstitutionnel.
+      facts: [f5]
+    - text: Cela entraînerait aussi des coûts supplémentaires élevés.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: La mozione chiede centri chiusi o sorveglianza permanente per i richiedenti l'asilo che commettono reati.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i richiedenti l'asilo che hanno commesso un reato vengano collocati in centri chiusi o sottoposti a una sorveglianza permanente.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò potrebbe prevenire e dissuadere le recidive.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che una regolamentazione del genere sia incostituzionale e comporti costi supplementari considerevoli.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede centri chiusi per i richiedenti l'asilo che commettono reati.
+      facts: [f1]
+    - text: Oppure queste persone dovrebbero essere sorvegliate costantemente.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, ciò sarebbe incostituzionale.
+      facts: [f5]
+    - text: Sorgerebbero anche alti costi supplementari.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass straffällige Asylsuchende in geschlossenen Zentren untergebracht oder ständig überwacht werden.
+  quote: Der Bundesrat wird beauftragt, dafür zu sorgen, dass Asylsuchende, die eine Straftat begangen haben, in geschlossenen Asylzentren untergebracht oder auf eine adäquate Art ständig überwacht werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Isolation von Straftätern in geschlossenen Zentren Wiederholungstaten verhindern und abschrecken könne.
+  quote: Indem die Verantwortlichen von Straftaten in geschlossenen Zentren isoliert werden, kann die Gesellschaft Wiederholungstaten besser verhindern und vor weiteren Delikten abschrecken.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind grundsätzlich die Kantone für die Verfolgung von Straftaten sowie den Straf- und Massnahmenvollzug zuständig.
+  quote: In der Schweiz sind grundsätzlich die Kantone für die Verfolgung von Straftaten sowie den Straf- und Massnahmenvollzug zuständig.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine Unterbringung in geschlossenen Zentren durch das SEM für verfassungswidrig und mit erheblichen Zusatzkosten verbunden.
+  quote: Eine entsprechende Regelung wäre nicht nur mit erheblichen Zusatzkosten verbunden, sondern auch verfassungswidrig und käme einer Verletzung der Grundrechte der betroffenen Person gleich.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat können unter gewissen Voraussetzungen ausländerrechtliche Zwangsmassnahmen zur Einschränkung der Bewegungsfreiheit von Asylsuchenden genutzt werden.
+  quote: Auch wenn die ausländerrechtlichen Zwangsmassnahmen nicht der Gewährleistung der Sicherheit der Bevölkerung oder als Schutzmassnahmen vor Gewalt oder Kriminalität dienen, erlauben es diese unter gewissen Voraussetzungen, die Bewegungsfreiheit von Asylsuchenden, welche die öffentliche Ordnung und Sicherheit stören oder gefährden, einzuschränken.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 35ffdab16763
+    kindHashes:
+      teaser: 8f5460984ceb
+      summary: b9d846c8b38a
+      summaryEasy: ec07ceb9b3ca
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«könne»: Das Zitat sagt ''kann'', nicht ''könne''. Der Konjunktiv ''könne'' suggeriert eine indirekte Rede/Berichterstattung, aber das Zitat steht im Indikativ in der Originalbegründung.'
+    usage:
+      inputTokens: 15743
+      outputTokens: 3987
+      seconds: 17.9
+      calls: 10
+      chf: 0.021407
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die amtliche französische Bezeichnung ist zwar «développement», aber hier wird die Zuschreibung zur Begründung des Vorstosses geändert – im Deutschen steht explizit «Begründung» als Quellenangabe, nicht «développement» als allgemeine Bezeichnung. Allerdings: Gemäss Hinweis in der Anweisung ist «développement» die amtliche Bezeichnung für «Begründung» im Französischen. Daher ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», nicht «laut Motivierung». Die amtliche Bezeichnung ist «motivazione», aber hier geht es um die Herkunft der Aussage: «Begründung» bezieht sich auf die Begründung der Motion, nicht auf eine allgemeine «motivazione». Dennoch: «motivazione» ist die amtliche italienische Entsprechung für «développement»/Begründung. Warte – die Anweisung sagt: «Im Italienischen heisst die Begründung eines Vorstosses amtlich ''motivazione''». Also ist das korrekt.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«alti costi supplementari»: Der deutsche Satz sagt «hohe Zusatzkosten», die Übersetzung sagt «alti costi supplementari». Das ist korrekt. Warte – es gibt keinen Unterschied. «erheblich» vs «hoch»? Nein, in it.summary.4 steht «alti» (hoch), der deutsche Satz sagt «hohe». Also ok.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:137d720534af53bb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243429
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23000
+    outputTokens: 2512
+    seconds: 33.8
+    calls: 10
+    chf: 0.005605
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«laut Begrünung»: Das Zitat stammt aus der Motion-Begründung, nicht aus einer separaten «Begrünung». Der Satz suggeriert fälschlich eine externe Quelle mit Schreibfehler im Wort.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«durch das Staatssekretariat für Migration»: Das Zitat nennt das Staatssekretariat für Migration nicht; es spricht allgemein von «einer entsprechenden Regelung».'
+    previous:
+      de.summary.2: Laut Begrünung könne dies Wiederholungstaten verhindern und abschrecken.
+      de.summary.3: Der Bundesrat hält eine Unterbringung durch das Staatssekretariat für Migration für verfassungswidrig und mit erheblichen Zusatzkosten verbunden.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summary.3, it.summary.2, it.summary.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt, dass straffällige Asylsuchende in geschlossenen Zentren untergebracht oder ständig überwacht werden.
+      - Laut Begründung könne dies Wiederholungstaten verhindern und abschrecken.
+      - Der Bundesrat hält eine entsprechende Regelung für verfassungswidrig und mit erheblichen Zusatzkosten verbunden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7023
+        outputTokens: 654
+        seconds: 9.9
+        calls: 3
+        chf: 0.001666
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5822
+        outputTokens: 1367
+        seconds: 6.1
+        calls: 4
+        chf: 0.007594
+        structuredOutput: json_schema

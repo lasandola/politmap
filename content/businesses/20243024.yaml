@@ -1,0 +1,272 @@
+# KI-Texte zu Geschäft 24.3024, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243024
+number: '24.3024'
+title:
+  de: Die Einholung eines Sonderprivatauszuges über sich selbst muss möglich sein!
+  fr: Extrait spécial du casier judiciaire destiné à des particuliers. Chacun doit pouvoir se procurer un extrait le concernant lui-même!
+  it: Deve essere possibile ottenere il proprio estratto specifico per privati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht darüber, ob Privatpersonen einen Sonderprivatauszug über sich selbst einholen können.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert eine Prüfung, ob Privatpersonen einen Sonderprivatauszug über sich selbst einholen können.
+      facts: [f1]
+    - text: Laut Bundesrat gibt dieser Auszug Auskunft über Verbote von Tätigkeiten mit Minderjährigen, schutzbedürftigen Personen oder im Gesundheitsbereich.
+      facts: [f3]
+    - text: Der Bundesrat begründet, dass ein selbst ausgefülltes Formular die Kontrollfunktion beeinträchtigen würde.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht darum, ob Personen einen Sonderprivatauszug über sich selbst bekommen können.
+      facts: [f1]
+    - text: Dieser Auszug zeigt Verbote für die Arbeit mit Kindern oder Kranken.
+      facts: [f3]
+    - text: Der Bundesrat sagt, dass dies die Kontrolle stören würde.
+      facts: [f4]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la possibilité pour des particuliers d'obtenir un extrait spécial du casier judiciaire destiné à des particuliers les concernant eux-mêmes.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande d'examiner s'il est possible pour un particulier de se procurer un extrait spécial du casier judiciaire destiné à des particuliers le concernant lui-même.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, cet extrait indique si une personne a l'interdiction d'exercer une activité avec des mineurs, des personnes particulièrement vulnérables ou dans le domaine de la santé.
+      facts: [f3]
+    - text: Le Conseil fédéral justifie que le fait de remplir soi-même le formulaire nuirait à la fonction de contrôle.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de savoir si des personnes peuvent obtenir un extrait spécial du casier judiciaire sur elles-mêmes.
+      facts: [f1]
+    - text: Cet extrait montre les interdictions de travailler avec des enfants ou des malades.
+      facts: [f3]
+    - text: Le Conseil fédéral dit que cela gênerait le contrôle.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla possibilità per i privati di ottenere il proprio estratto specifico per privati.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede di esaminare se i privati possano ottenere il proprio estratto specifico per privati.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, questo estratto fornisce informazioni su divieti di attività con minorenni, persone particolarmente vulnerabili o nel settore sanitario.
+      facts: [f3]
+    - text: Il Consiglio federale motiva che un modulo compilato autonomamente pregiudicherebbe la funzione di controllo.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Si tratta di sapere se i privati possano ottenere il proprio estratto specifico per privati.
+      facts: [f1]
+    - text: Questo estratto mostra i divieti per il lavoro con bambini o malati.
+      facts: [f3]
+    - text: Il Consiglio federale dice che ciò disturberebbe il controllo.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob Privatpersonen einen Sonderprivatauszug über sich selbst einholen können, und dazu Bericht erstatten.
+  quote: Der Bundesrat wird beauftragt, zu prüfen, ob es möglich ist, dass Privatpersonen einen Sonderprivatauszug über sich selbst einholen können, und einen Bericht darüber vorzulegen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Bundesamt für Justiz die Herausgabe eines Sonderprivatauszugs an die betroffene Person selbst verweigert hat.
+  quote: Das Bundesamt für Justiz verweigerte die Herausgabe eines solchen an die betroffene Lehrperson selbst, da er nicht über sich selbst einen Sonderprivatauszug bestellen könne.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt der Sonderprivatauszug Auskunft darüber, ob einer Person Tätigkeiten mit Minderjährigen, schutzbedürftigen Personen oder im Gesundheitsbereich untersagt sind.
+  quote: Der Sonderprivatauszug gibt ausschliesslich Auskunft darüber, ob es einer bestimmten Person verboten ist, eine Tätigkeit mit Minderjährigen oder mit besonders schutzbedürftigen Personen oder im Gesundheitsbereich mit direktem Patientenkontakt auszuüben oder mit solchen Personen in Kontakt zu treten.
+- id: f4
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrats kann die Person, die den Auszug bestellen will, das erforderliche Formular nicht selbst ausfüllen, da dies die Kontrollfunktion beeinträchtigen würde.
+  quote: Die Person, die einen Sonderprivatauszug bestellen will, kann das Formular hingegen nicht selber ausfüllen; dies würde dessen Kontrollfunktion ad absurdum führen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 193 Zeichen, höchstens 150 (Ziel 120)
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 2a265208e8fa
+    kindHashes:
+      teaser: d7212867d97d
+      summary: be8a4a505987
+      summaryEasy: 27eaef33ec63
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5092
+      outputTokens: 1552
+      seconds: 13.1
+      calls: 3
+      chf: 0.007711
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«dans le domaine de la santé»: Der deutsche Satz sagt ''im Gesundheitsbereich'', die Übersetzung sagt ''dans le domaine de la santé'' – dies ist korrekt, aber ''indique si une personne a l''interdiction'' fügt hinzu, dass der Auszug zeigt, OB eine Person ein Verbot hat, während der deutsche Satz sagt, der Auszug gibt Auskunft über Verbote (nicht ob eine Person sie hat).'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Le Conseil fédéral justifie»: Der deutsche Satz sagt ''Der Bundesrat begründet'', was eine indirekte Rede/Erwähnung der Begründung ist, aber ''justifie'' impliziert, der Bundesrat rechtfertige selbst direkt. Eigentlich: Der deutsche Satz sagt der Bundesrat begründet (dass...), die Übersetzung sagt ''Le Conseil fédéral justifie que'' – ''justifie'' bedeutet ''rechtfertigt'', nicht ''begründet''. Der amtliche Begriff für ''Begründung'' ist ''développement'', nicht ''justifie''.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ou des malades»: Der deutsche Satz sagt ''Kranken'', die Übersetzung sagt ''des malades''. Aber ''Kranken'' sind ''personnes malades'', nicht ''malades'' als Substantiv. Zudem fehlt ''schutzbedürftigen Personen'' vollständig, aber das ist ''omission''. Warte: Der deutsche Satz sagt ''Kindern oder Kranken'', die Übersetzung sagt ''enfants ou des malades''. ''Kranken'' = ''malades'' ist akzeptabel. Aber der deutsche Satz hat auch ''schutzbedürftigen Personen'' in fr.summary.2, hier in summaryEasy.3 ist der deutsche Satz verkürzt auf ''Kindern oder Kranken''. Also ist ''des malades'' korrekt für ''Kranken''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«nel settore sanitario»: Der deutsche Satz sagt ''im Gesundheitsbereich'', die Übersetzung sagt zusätzlich ''nel settore sanitario'' – aber ''Gesundheitsbereich'' und ''settore sanitario'' sind synonym. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«malati»: Der deutsche Satz sagt ''schutzbedürftige Personen oder im Gesundheitsbereich'', die Übersetzung sagt ''Kranke'' statt ''schutzbedürftige Personen'' und lässt den Gesundheitsbereich aus.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:52d9e7419073e258
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243024
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8343
+    outputTokens: 1464
+    seconds: 18.8
+    calls: 4
+    chf: 0.002254
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

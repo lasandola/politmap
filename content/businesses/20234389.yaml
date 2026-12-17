@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 23.4389, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234389
+number: '23.4389'
+title:
+  de: Inkassounternehmen. Für eine bessere Information der Konsumentinnen und Konsumenten
+  fr: Sociétés de recouvrement.  Pour une  meilleure information des consommateurs
+  it: Agenzie d'incasso. Per una migliore informazione dei consumatori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Einrichtung für Beschwerden über die Datenverarbeitung durch Inkassounternehmen und Kreditauskunfteien.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt die Schaffung einer dem Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten angegliederten Einrichtung zur Entgegennahme von Beschwerden über die Datenverarbeitung durch private Inkassounternehmen und Kreditauskunfteien.
+      facts: [f1, f2]
+    - text: Diese Stelle soll ein eigenes Budget besitzen und Informationsarbeit leisten.
+      facts: [f2]
+    - text: Laut Begründung sei die Art der Datensammlung undurchsichtig.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Stelle für Beschwerden.
+      facts: [f1]
+    - text: Es geht um Daten von privaten Inkassounternehmen und Kreditauskunfteien.
+      facts: [f1]
+    - text: Die Stelle soll zum Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten gehören.
+      facts: [f2]
+    - text: Sie soll ein eigenes Budget haben.
+      facts: [f2]
+    - text: Sie soll Informationen geben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande une instance de réception des plaintes sur le traitement des données par les sociétés de recouvrement.
+      facts: [f1]
+    summary:
+    - text: La motion demande la création d'une institution de réception des plaintes rattachée au Préposé fédéral à la protection des données et à la transparence concernant le traitement des données par des sociétés privées de recouvrement et d'information sur la solvabilité.
+      facts: [f1, f2]
+    - text: Cette instance devrait disposer d'un budget propre et accomplir un travail d'information.
+      facts: [f2]
+    - text: Selon le développement, la manière dont les données sont récoltées est obscure.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande une nouvelle instance pour les plaintes.
+      facts: [f1]
+    - text: Il s'agit des données des sociétés de recouvrement et d'information sur la solvabilité.
+      facts: [f1]
+    - text: L'instance doit appartenir au Préposé fédéral à la protection des données et à la transparence.
+      facts: [f2]
+    - text: Elle doit avoir son propre budget.
+      facts: [f2]
+    - text: Elle doit donner des informations.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede un istituto di ricezione dei reclami sul trattamento dei dati da parte di agenzie d'incasso.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede la creazione di un istituto di ricezione dei reclami, aggregato all'Incaricato federale della protezione dei dati e della trasparenza (IFPDT), per il trattamento dei dati da parte di agenzie private d'incasso e d'informazione sulla solvibilità.
+      facts: [f1, f2]
+    - text: Questo istituto dovrebbe disporre di un budget proprio e svolgere un lavoro di informazione.
+      facts: [f2]
+    - text: Secondo la motivazione, le modalità di raccolta dei dati sarebbero opache.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede un nuovo ufficio per i reclami.
+      facts: [f1]
+    - text: Riguarda i dati di agenzie d'incasso e d'informazione sulla solvibilità.
+      facts: [f1]
+    - text: L'ufficio deve far parte dell'Incaricato federale della protezione dei dati e della trasparenza (IFPDT).
+      facts: [f2]
+    - text: Deve avere un budget proprio.
+      facts: [f2]
+    - text: Deve fornire informazioni.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Schaffung einer Einrichtung zur Entgegennahme von Beschwerden über die Datenverarbeitung durch private Inkassounternehmen und Kreditauskunfteien.
+  quote: Der Bundesrat wird beauftragt, eine Einrichtung zur Entgegennahme von Beschwerden zu schaffen, damit Konsumentinnen und Konsumenten die Verarbeitung ihrer Daten durch private Inkassounternehmen und Kreditauskunfteien wenn nötig anfechten können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geplante Einrichtung soll dem Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten angegliedert sein, ein eigenes Budget besitzen und Informationsarbeit leisten.
+  quote: Die Einrichtung wäre dem Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) angegliedert, würde über ein eigenes Budget verfügen und auch Sensibilisierungs- und Informationsarbeit leisten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Art der Datensammlung durch Inkassounternehmen undurchsichtig sei, insbesondere bei Online-Einkäufen oder der Nutzung von Algorithmen.
+  quote: Die Art, wie die Daten gesammelt werden, ist undurchsichtig, insbesondere bei Online-Einkäufen oder wenn die Daten basierend auf Algorithmen gesammelt werden, die eine Person aufgrund von Verhaltensdaten bewerten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung können unüberprüfbare Auskünfte dazu führen, dass Konsumenten von kommerziellen Leistungen oder Mietverträgen ausgeschlossen werden.
+  quote: Es kann soweit kommen, dass Konsumentinnen und Konsumenten von gewissen kommerziellen Leistungen oder sogar von Mietverträgen ausgeschlossen werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht das neue Datenschutzgesetz bereits Massnahmen zur Erhöhung der Transparenz vor, wie etwa eine erweiterte Informationspflicht.
+  quote: Das neue Datenschutzgesetz (DSG; SR 235.1), in Kraft seit 1. September 2023, sieht verschiedene Massnahmen zur Erhöhung der Transparenz in der Datenbearbeitung vor, wie etwa eine erweiterte Informationspflicht bei der Beschaffung von Personendaten (Art. 19 DSG).
+- id: f6
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates würde eine dem EDÖB angegliederte Stelle keinen Mehrwert bringen und dessen Handlungsspielraum unnötig einschränken.
+  quote: Die Schaffung einer für diesen Sachverhalt zuständigen und dem EDÖB angegliederten Stelle würde keinen Mehrwert bringen. Darüber hinaus würde dies den Handlungsspielraum des EDÖB unnötig einschränken
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 00c3a4db6133
+    kindHashes:
+      teaser: ade823cef307
+      summary: fabc9dddecca
+      summaryEasy: eddbe5422dc3
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 10708
+      outputTokens: 2349
+      seconds: 12.3
+      calls: 6
+      chf: 0.013472
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«sociétés de recouvrement»: Der deutsche Satz nennt explizit auch «Kreditauskunfteien», die französische Übersetzung lässt diese aus und erwähnt nur Inkassounternehmen.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«agenzie d''incasso»: Der deutsche Satz nennt ''Inkassounternehmen und Kreditauskunfteien'', die Übersetzung lässt ''Kreditauskunfteien'' weg'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dati di agenzie d''incasso e d''informazione sulla solvibilità»: Der deutsche Satz sagt ''Daten von privaten Inkassounternehmen und Kreditauskunfteien'', die Übersetzung suggeriert die Daten gehörten den Agenturen, statt dass die Agenturen die Daten verarbeiten'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:37+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:93731e109b0fefce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234389
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121054'
+    business: 20230039
+    de:
+      name: Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter
+      abbreviation: EDÖB
+    fr:
+      name: Préposé fédéral à la protection des données et à la transparence
+      abbreviation: PFPDT
+    it:
+      name: Incaricato federale della protezione dei dati e della trasparenza
+      abbreviation: IFPDT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17300
+    outputTokens: 1889
+    seconds: 23.0
+    calls: 7
+    chf: 0.004216
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Inkassounternehmen»: Das Zitat nennt allgemein ''die Art, wie die Daten gesammelt werden'' und spezifiziert ''Online-Einkäufe'' sowie ''Algorithmen'', nicht explizit Inkassounternehmen als undurchsichtig.'
+    previous:
+      de.summary.3: Laut Begründung sei die Datensammlung durch Inkassounternehmen undurchsichtig.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

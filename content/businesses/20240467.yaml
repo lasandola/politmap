@@ -1,0 +1,392 @@
+# KI-Texte zu Geschäft 24.467, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240467
+number: '24.467'
+title:
+  de: Straflose Selbstanzeige bei Steuerhinterziehung befristen
+  fr: Soustraction d’impôt. Fixer une date limite pour les dénonciations spontanées non punissables
+  it: Mettere termine all'autodenuncia esente da pena in caso di sottrazione d’imposta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung der Regeln zur straflosen Selbstanzeige bei Steuerhinterziehung.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert die Aufhebung der Gesetzesartikel im DBG und StHG, welche die straflose Selbstanzeige regeln.
+      facts: [f1]
+    - text: Laut Begründung erlaubt die aktuelle Regelung es Steuerhinterziehenden und -betrügenden, versteckte Vermögen und Einkommen einmalig ohne Strafverfolgung zu deklarieren. Die hinterzogenen Steuern und Zinsen müssen beglichen werden.
+      facts: [f2, f3]
+    - text: Die Begründung führt an, dass ehrliche Steuerzahlende solche Steueramnestien als ungerecht empfinden.
+      facts: [f5]
+    - text: Laut Begründung sollen Bestimmungen zur Vereinfachung der Nachbesteuerung in Erbfällen beibehalten werden.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die straflose Selbstanzeige bei Steuern abschaffen.
+      facts: [f1]
+    - text: Laut Begründung können Personen verstecktes Geld einmal ohne Strafe melden.
+      facts: [f2]
+    - text: Gemäss Begründung müssen sie dann die Steuern und Zinsen bezahlen.
+      facts: [f3]
+    - text: Die Begründung sagt, dass ehrliche Steuerzahler dies als ungerecht empfinden.
+      facts: [f5]
+    - text: Laut Begründung sollen Regeln für die Besteuerung bei Erbfällen bleiben.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'abrogation des règles sur la dénonciation spontanée non punissable.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande l'abrogation des articles de loi dans la LIFD et la LHID qui régissent la dénonciation spontanée non punissable.
+      facts: [f1]
+    - text: Selon le développement, la réglementation actuelle permet aux personnes qui soustraient des impôts ou commettent une fraude fiscale de déclarer une fois des avoirs et des revenus cachés sans être sanctionnées. Les impôts soustraits et les intérêts doivent être payés.
+      facts: [f2, f3]
+    - text: Le développement indique que les contribuables honnêtes considèrent de telles amnisties fiscales comme injustes.
+      facts: [f5]
+    - text: Selon le développement, les dispositions relatives à la simplification du rappel d'impôt en cas de succession devraient être conservées.
+      facts: [f6]
+    summaryEasy:
+    - text: Une initiative parlementaire veut supprimer la dénonciation spontanée non punissable.
+      facts: [f1]
+    - text: Selon le développement, on peut déclarer de l'argent caché une fois sans peine.
+      facts: [f2]
+    - text: Selon le développement, il faut alors payer les impôts et les intérêts.
+      facts: [f3]
+    - text: Le développement dit que les contribuables honnêtes trouvent cela injuste.
+      facts: [f5]
+    - text: Selon le développement, les règles pour les successions doivent rester.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'abrogazione delle norme sull'autodenuncia esente da pena per sottrazione d'imposta.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede l'abrogazione degli articoli di legge nella LIFD e nella LAID che regolano l'autodenuncia esente da pena.
+      facts: [f1]
+    - text: Secondo la motivazione, la regolamentazione attuale permette a chi commette sottrazione d'imposta e frode fiscale di dichiarare una sola volta nella vita sostanza e redditi nascosti senza incorrere in un procedimento penale. Le imposte sottratte e gli interessi devono essere pagati.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, i contribuenti onesti considerano tali amnistie fiscali come ingiuste.
+      facts: [f5]
+    - text: Secondo la motivazione, le disposizioni sulla semplificazione del ricupero d'imposta in caso di successione devono essere mantenute.
+      facts: [f6]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole abolire l'autodenuncia esente da pena per le tasse.
+      facts: [f1]
+    - text: Secondo la motivazione, alcune persone possono denunciare denaro nascosto una volta senza pena.
+      facts: [f2]
+    - text: Secondo la motivazione, devono poi pagare le imposte e gli interessi.
+      facts: [f3]
+    - text: Secondo la motivazione, i contribuenti onesti trovano questo ingiusto.
+      facts: [f5]
+    - text: Secondo la motivazione, le regole per le tasse in caso di successione devono restare.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert die Aufhebung der Gesetzesartikel im DBG und StHG, welche die straflose Selbstanzeige regeln.
+  quote: Die mit dem Bundesgesetz vom 20. März 2008 zur straflosen Selbstanzeige eingeführten Gesetzesartikel im DBG und StHG sind aufzuheben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die aktuelle Regelung erlaubt es Steuerhinterziehenden und -betrügenden, versteckte Vermögen und Einkommen einmalig ohne Strafverfolgung zu deklarieren.
+  quote: Sie gibt Steuerhinterziehenden und -betrügenden einmal im Leben die Möglichkeit, versteckte Vermögen und Einkommen zu deklarieren, ohne mit einer Strafverfolgung rechnen zu müssen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die hinterzogenen Steuern müssen zusammen mit den Zinsen beglichen werden.
+  quote: Begleichen müssen sie die hinterzogenen Steuern inklusive Zinsen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Bundesrat wurden bis Ende 2018 rund 43.7 Milliarden Franken an bisher unversteuerten Vermögen aufgedeckt.
+  quote: führt der Bundesrat aus, dass gemäss Meldungen der kantonalen Steuerverwaltungen seit Inkraftsetzung der straflosen Selbstanzeige bis Ende 2018 rund 43.7 Milliarden Franken an bisher unversteuerten Vermögen aufgedeckt wurden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ehrliche Steuerzahlende Steueramnestien als ungerecht empfinden, da sie Unehrlichkeit belohnen.
+  quote: Zudem empfinden ehrliche Steuerzahlende Steueramnestien zunehmend als ungerecht, da sie diejenigen belohnen, die nicht ehrlich sind.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Bestimmungen zur Vereinfachung der Nachbesteuerung in Erbfällen sollen beibehalten werden.
+  quote: Die Bestimmungen zur Vereinfachung der Nachbesteuerung in Erbfällen können beibehalten werden.
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 665 Zeichen, Ziel 600
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 650 Zeichen, Ziel 600
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6dc6cac333dd
+    kindHashes:
+      teaser: ef081c6410da
+      summary: 196f68ac587a
+      summaryEasy: 880d06a4c879
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11275
+      outputTokens: 2567
+      seconds: 11.0
+      calls: 6
+      chf: 0.014466
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ou commettent une fraude fiscale»: Der deutsche Satz erwähnt nur Steuerhinterziehende, nicht zusätzlich Steuerbetrüger'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«les règles pour les successions»: Der deutsche Satz spricht von Regeln für die Besteuerung bei Erbfällen, nicht allgemein von Regeln für Erbfälle; zudem fehlt die Einschränkung ''zur Vereinfachung der Nachbesteuerung'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e frode fiscale»: Der deutsche Satz erwähnt nur Steuerhinterziehende, nicht auch Steuerbetrüger.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«denaro nascosto»: Der deutsche Satz sagt ''verstecktes Geld'', was im Kontext der straflossen Selbstanzeige Vermögen und Einkommen bedeutet, aber die Einschränkung auf ''Geld'' fehlt im Deutschen nicht – allerdings steht im Deutschen ''verstecktes Geld'' als allgemeinere Umschreibung. Prüfung: Der deutsche Satz sagt ''verstecktes Geld'', die Übersetzung sagt ''denaro nascosto''. Das ist korrekt. Aber: Der deutsche Satz sagt ''Personen'', die Übersetzung ''alcune persone''. Das ist eine Einschränkung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«alcune persone»: Der deutsche Satz sagt ''Personen'' allgemein, die Übersetzung fügt ''alcune'' (einige) hinzu, was eine Einschränkung darstellt, die nicht im deutschen Satz steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:37+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:12def5f63fd750d2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240467
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17334
+    outputTokens: 2199
+    seconds: 33.9
+    calls: 8
+    chf: 0.004346
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«sofern die Steuern und Zinsen beglichen werden»: Die Zitate sagen, dass Steuern und Zinsen beglichen werden müssen, nicht dass dies eine Bedingung für die straflose Selbstanzeige ist. Der Satz stellt es als Kondition dar (''sofern''), während die Zitate es als separate Pflicht darstellen.'
+    previous:
+      de.summary.2: Laut Begründung erlaubt die aktuelle Regelung es Steuerhinterziehenden und -betrügenden, versteckte Vermögen und Einkommen einmalig ohne Strafverfolgung zu deklarieren, sofern die Steuern und Zinsen beglichen werden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 24.3258, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243258
+number: '24.3258'
+title:
+  de: Entkoppelung des S-Status. Keine Neuvergabe des Schutzstatus
+  fr: Réduire progressivement le recours au statut S. Cesser les nouveaux octrois
+  it: Ridurre progressivamente il ricorso allo statuto S. Sospendere le nuove concessioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Prüfung zur Entkoppelung des Schutzstatus S und zur Beendigung der Neuvergabe.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, wie der Schutzstatus S entkoppelt werden kann, damit für neu eingereiste Personen das ordentliche Asylverfahren gilt und der Status S nicht mehr neu vergeben wird.
+      facts: [f1]
+    - text: Laut Begründung seien Ungleichbehandlungen zwischen Asylkategorien bei einer dauerhaften Aktivierung des Status nicht mehr begründbar.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung vom Bundesrat.
+      facts: [f1]
+    - text: Der Schutzstatus S soll nicht mehr neu vergeben werden.
+      facts: [f1]
+    - text: Neu eingereiste Personen sollen das ordentliche Asylverfahren nutzen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Le postulat demande d'examiner la réduction du recours au statut S et la fin de son octroi.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner comment réduire progressivement le recours au statut S, afin que les nouvelles personnes qui arrivent soient soumises à la procédure d'asile ordinaire et que le statut S ne soit plus octroyé.
+      facts: [f1]
+    - text: Selon le développement, les inégalités de traitement entre les différentes catégories de réfugiés ne seraient plus justifiables si le statut restait activé durablement.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f8]
+    summaryEasy:
+    - text: Un postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Le statut S ne doit plus être octroyé.
+      facts: [f1]
+    - text: Les nouvelles personnes doivent utiliser la procédure d'asile ordinaire.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Il postulato chiede di esaminare la riduzione del ricorso allo statuto S e la fine delle nuove concessioni.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare come ridurre progressivamente il ricorso allo statuto S, affinché per le persone appena giunte in Svizzera si applichi la procedura ordinaria d’asilo e non vengano più concessi nuovi statuti S.
+      facts: [f1]
+    - text: Secondo la motivazione, in caso di attivazione permanente dello statuto, le disparità di trattamento tra le categorie di rifugiati non sarebbero più giustificabili.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f8]
+    summaryEasy:
+    - text: Un postulato chiede un esame al Consiglio federale.
+      facts: [f1]
+    - text: Lo statuto S non deve più essere concesso a nuove persone.
+      facts: [f1]
+    - text: Le nuove persone devono usare la procedura ordinaria d’asilo.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, wie der Schutzstatus S entkoppelt werden kann, sodass für neu eingereiste Personen das ordentliche Asylverfahren gilt und der Status S nicht mehr neu vergeben wird.
+  quote: Der Bundesrat wird beauftragt zu prüfen, wie der Schutzstatus S entkoppelt werden kann. Für neu eingereiste Personen wird das ordenltiche Asylverfahren angewendet, der Schutzstatus S kann nicht mehr (neu) vergeben werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Situation sich grundlegend verändert habe und heute im Verhältnis zu Beginn nur noch wenige Personen einen Antrag stellen.
+  quote: Zwei Jahre später zeigt sich, dass sich die Situation grundlegend verändert hat, heute stellen im Verhältnis zu damals nur noch wenige Personen einen Antrag.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sind Ungleichbehandlungen zwischen Asylkategorien, wie die freie Reisetätigkeit, bei einer dauerhaften Aktivierung des S-Status nicht mehr begründbar.
+  quote: Je länger der S Status aktiv ist, sind die Ungleichbehandlungen der einzelnen „Asylkategorien“ wie beispielsweise freie Reisetätigkeit nicht mehr begründbar.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat konnte durch die Aktivierung des Schutzstatus S eine Überlastung des Asylsystems verhindert werden.
+  quote: Heute ist klar, dass alleine dadurch eine Überlastung des Asylsystems verhindert werden konnte.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat rechnet für das Jahr 2024 mit rund 25'000 (+/- 5000) Gesuchen im Schutzverfahren.
+  quote: Für das Jahr 2024 wird mit rund 25'000 (+/- 5000) Gesuchen im Schutzverfahren gerechnet – zusätzlich zu den erwarteten rund 30'000 (+/- 3000) Asylgesuchen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat beschlossen, den Schutzstatus S nicht vor dem 4. März 2025 aufzuheben, sofern keine nachhaltige Stabilisierung der Lage in der Ukraine eintritt.
+  quote: Am 1. November 2023 hat der Bundesrat beschlossen, den Schutzstatus S nicht vor dem 4. März 2025 aufzuheben, sofern sich die Lage in der Ukraine nicht nachhaltig stabilisiert.
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein Alleingang der Schweiz bei der Anwendung des ordentlichen Asylverfahrens dem Ziel entgegenlaufen, Sekundärmigration zu vermindern.
+  quote: Ein Alleingang der Schweiz, bei welchem anstelle des Schutzverfahrens das ordentliche Asylverfahren durchgeführt wird, würde diesem Ziel zuwiderlaufen.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 1fec922660b3
+    kindHashes:
+      teaser: 666d6d70d894
+      summary: 170e080d8094
+      summaryEasy: 149e53e7f6ff
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4674
+      outputTokens: 1058
+      seconds: 7.2
+      calls: 3
+      chf: 0.005978
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«réduction du recours au statut S»: Der deutsche Satz sagt ''Entkoppelung des Schutzstatus S'', nicht ''Réduktion der Inanspruchnahme'''
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«réduire progressivement le recours au statut S»: Der deutsche Satz sagt ''entkoppelt werden kann'', nicht ''progressivement réduire le recours'''
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«si le statut restait activé durablement»: Der deutsche Satz sagt ''bei einer dauerhaften Aktivierung'', nicht ''wenn der Status dauerhaft aktiv bliebe'' – die Übersetzung fügt eine hypothetische Bedingung hinzu, die im Deutschen als feststehende Prämisse formuliert ist'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«riduzione del ricorso allo statuto S»: Der deutsche Satz sagt ''Entkoppelung des Schutzstatus S'', nicht ''Reduzierung der Inanspruchnahme des Status S''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«ridurre progressivamente il ricorso»: Der deutsche Satz sagt ''entkoppelt werden kann'', nicht ''progressiv reduziert werden''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in caso di attivazione permanente dello statuto»: Der deutsche Satz sagt nur ''bei einer dauerhaften Aktivierung des Status'', nicht ''in caso di'' (im Fall einer). Die Übersetzung fügt eine hypothetische Bedingung hinzu, die im Deutschen als feststehende Annahme formuliert ist.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0bc096c588ec0216
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243258
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8390
+    outputTokens: 1589
+    seconds: 21.4
+    calls: 4
+    chf: 0.002314
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,281 @@
+# KI-Texte zu Geschäft 25.3019, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253019
+number: '25.3019'
+title:
+  de: Qualitativ gut geführte Kitas
+  fr: Crèches de bonne qualité
+  it: Asili nido di qualità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Anforderungen an qualitativ gut geführte Kitas.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Anforderungen an qualitativ gut geführte Kitas sowie über den Betreuungsschlüssel und das Personal.
+      facts: [f1, f2, f3]
+    - text: Zudem sollen die aktuellen Löhne und Arbeitsbedingungen analysiert werden.
+      facts: [f4]
+    - text: Laut Begründung führen bescheidene Löhne und nicht optimale Arbeitsbedingungen zum Ausstieg von qualifiziertem Personal.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über gute Kitas.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wie viele Fachpersonen pro Kind nötig sind.
+      facts: [f2]
+    - text: Er soll den Anteil von Praktikanten und nicht qualifiziertem Personal erfassen.
+      facts: [f3]
+    - text: Löhne und Arbeitsbedingungen sollen analysiert werden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les exigences pour des crèches de bonne qualité.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les exigences pour des crèches de bonne qualité ainsi que sur le taux d'encadrement et le personnel.
+      facts: [f1, f2, f3]
+    - text: En outre, les salaires et les conditions de travail actuels doivent être analysés.
+      facts: [f4]
+    - text: Selon le développement, des salaires modestes et des conditions de travail non optimales entraînent le départ de personnel qualifié.
+      facts: [f5]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les bonnes crèches.
+      facts: [f1]
+    - text: Le rapport doit montrer combien de spécialistes sont nécessaires par enfant.
+      facts: [f2]
+    - text: Il doit recenser la part des stagiaires et du personnel non qualifié.
+      facts: [f3]
+    - text: Les salaires et les conditions de travail doivent être analysés.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sui requisiti per asili nido di qualità.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sui requisiti per asili nido di qualità, nonché sul rapporto numerico tra personale e bambini e sul personale.
+      facts: [f1, f2, f3]
+    - text: Inoltre, devono essere analizzati gli stipendi e le condizioni di lavoro attuali.
+      facts: [f4]
+    - text: Secondo la motivazione, stipendi modesti e condizioni di lavoro non ottimali portano l'abbandono della professione da parte di personale qualificato.
+      facts: [f5]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sugli asili nido di qualità.
+      facts: [f1]
+    - text: Il rapporto deve indicare quante persone formate servono per ogni bambino.
+      facts: [f2]
+    - text: Deve indicare la quota di stagisti e di personale non qualificato.
+      facts: [f3]
+    - text: Stipendi e condizioni di lavoro devono essere analizzati.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Anforderungen an eine qualitativ gut geführte Kita definieren.
+  quote: Was sind die Anforderungen an eine qualitativ gut geführte Kita?
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll untersucht werden, wie der kindesgerechte Betreuungsschlüssel aussehen sollte und wie die aktuelle Realität ist.
+  quote: Wie sollte der kindesgerechte Betreuungsschlüssel (wie viele Kinder pro ausgebildete Fachperson) aussehen und wie sieht die Realität aus?
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll den Anteil von Praktikant*innen und nicht qualifiziertem Betreuungspersonal in Kitas erfassen.
+  quote: Wie hoch ist der Anteil von nicht qualifiziertem Betreuungspersonal und von Praktikant*innen in Kitas?
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die aktuellen Löhne und Arbeitsbedingungen in Kitas sowie mögliche Optimierungen sollen analysiert werden.
+  quote: Wie sind die Arbeitsbedingungen und die Löhne in Kitas aktuell und welche Optimierungen sind angedacht?
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bescheidene Löhne und nicht optimale Arbeitsbedingungen zum Ausstieg von qualifiziertem Personal führen.
+  quote: Zudem sind die Arbeitsbedingungen oft nicht optimal und die Löhne bescheiden, was zum Ausstieg von qualifizierten Mitarbeitenden führt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll der Bericht aufgrund der kantonalen Kompetenzen in Zusammenarbeit mit Kantonen, Gemeinden und relevanten Akteuren erstellt werden.
+  quote: Weil die Kompetenz zur Regelung der familienergänzenden Kinderbetreuung in erster Linie bei den Kantonen liegt und von diesen entsprechend unterschiedlich beurteilt werden dürfte, soll der Bericht in Abstimmung und in Zusammenarbeit mit den Kantonen, Gemeinden und relevanten Akteuren erstellt werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: nécessaire
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 05a7b59236be
+    kindHashes:
+      teaser: cca2709be805
+      summary: e83280fa8f19
+      summaryEasy: abf4a2277a0b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 4934
+      outputTokens: 1075
+      seconds: 6.0
+      calls: 3
+      chf: 0.006185
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«spécialistes»: Der deutsche Satz sagt ''Fachpersonen'', nicht ''Spécialisten'' (Spezialisten). ''Fachpersonen'' ist ein breiterer Begriff und umfasst auch allgemeines Fachpersonal, nicht nur Spezialisten.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«formate»: Der deutsche Satz sagt ''Fachpersonen'', nicht ''ausgebildete Personen'' – ''formate'' fügt die Qualifikation als Tatsache hinzu, die im Deutschen nicht explizit steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«non qualificato»: Der deutsche Satz sagt ''nicht qualifiziertes Personal'', die Übersetzung behauptet zusätzlich eine ''quota'' (Anteil), die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:664c8bf3634c25e7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253019
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6975
+    outputTokens: 1474
+    seconds: 15.4
+    calls: 4
+    chf: 0.001985
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

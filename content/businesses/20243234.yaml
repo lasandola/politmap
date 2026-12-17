@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 24.3234, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243234
+number: '24.3234'
+title:
+  de: Renten und Privilegien der Bundesräte reduzieren
+  fr: Réduire les rentes et les privilèges des conseillers fédéraux
+  it: Ridurre le rendite e i privilegi dei consiglieri federali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Reduktion der Privilegien für Bundesräte, insbesondere bei den lebenslangen Renten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Reduktion der Privilegien für Bundesräte, etwa bei lebenslangen Renten und steuerfinanzierten Ski-Abonnementen.
+      facts: [f1]
+    - text: Laut Begründung seien diese Privilegien neben einem Bruttolohn von zirka 473 000 Franken im Jahr plus 30 000 Franken Spesenpauschale (2024) nicht mehr zeitgemäss.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will die Privilegien für Bundesräte senken.
+      facts: [f1]
+    - text: Das betrifft zum Beispiel die lebenslangen Renten.
+      facts: [f1]
+    - text: Laut Begründung passen diese Vorteile nicht mehr in die heutige Zeit.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande une réduction des privilèges des membres du Conseil fédéral, notamment pour les rentes à vie.
+      facts: [f1]
+    summary:
+    - text: La motion demande une réduction des privilèges des membres du Conseil fédéral, par exemple pour les rentes à vie et les abonnements de ski financés par le contribuable.
+      facts: [f1]
+    - text: Selon le développement, ces privilèges ne seraient plus adaptés à l'époque, en plus d'un traitement brut d'environ 473 000 francs par an et d'un forfait de frais de 30 000 francs (2024).
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut réduire les privilèges des membres du Conseil fédéral.
+      facts: [f1]
+    - text: Cela concerne par exemple les rentes à vie.
+      facts: [f1]
+    - text: Selon le développement, ces avantages ne sont plus adaptés aujourd'hui.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di ridurre i privilegi per i consiglieri federali, in particolare per le rendite a vita.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di ridurre i privilegi per i consiglieri federali, come le rendite a vita e gli abbonamenti sciistici pagati dai contribuenti.
+      facts: [f1]
+    - text: Secondo la motivazione, questi privilegi, oltre a uno stipendio lordo di circa 473 000 franchi all'anno più un rimborso spese forfettario di 30 000 franchi (2024), non sarebbero più al passo coi tempi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole ridurre i privilegi per i consiglieri federali.
+      facts: [f1]
+    - text: Questo riguarda, per esempio, le rendite a vita.
+      facts: [f1]
+    - text: Secondo la motivazione, questi vantaggi non sono più attuali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Reduktion der Privilegien für Bundesräte, insbesondere bei den lebenslangen Renten und steuerfinanzierten Ski-Abonnementen.
+  quote: Der Bundesrat wird aufgefordert, die bundesrätlichen Privilegien wie etwa lebenslange Rente von der Hälfte des Gehalts eines amtierenden Regierungsmitglieds und lebenslange Hinterlassenenrenten sowie Kleinprivilegien wie Steuerzahler finanzierte Ski-Abonnemente zu reduzieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Privilegien neben einem Bruttolohn von zirka 473 000 Franken und einer Spesenpauschale von 30 000 Franken im Jahr (2024) nicht mehr zeitgemäss seien.
+  quote: Die zahlreichen Privilegien, die Bundesrätinnen und Bundesräte neben ihrem sehr guten Gehalt von zirka 473 000 Franken Bruttolohn im Jahr plus 30 000 Franken Spesenpauschale erhalten (2024), sind nicht mehr zeitgemäss.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient das aktuelle System der Ruhegehälter dazu, die Unabhängigkeit von persönlichen finanziellen Überlegungen bei Entscheidungen im Amt zu gewährleisten.
+  quote: Das heutige System der Ruhegehälter trägt insbesondere dazu bei, dass Entscheidungen im Amt unabhängig von persönlichen finanziellen Überlegungen getroffen werden können.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hat entschieden, ab dem 1. Januar 2025 auf den Kauf von Seilbahn-Dauerfahrkarten zu verzichten.
+  quote: Betreffend die Seilbahn-Dauerfahrkarten, auf die im Motionstext Bezug genommen wird, hat der Bundesrat am 27. März 2024 entschieden, ab dem 1. Januar 2025 auf den Kauf zu verzichten.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 9aa55787280e
+    kindHashes:
+      teaser: d749c5946c8a
+      summary: 5508be500afb
+      summaryEasy: 7a6ed8c24f93
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Bruttolohn»: Das Zitat sagt ''sehr gutes Gehalt'', nicht ''Bruttolohn''; der Satz behauptet eine spezifische Bezeichnung, die im Zitat nicht steht.'
+    usage:
+      inputTokens: 14094
+      outputTokens: 3737
+      seconds: 21.8
+      calls: 9
+      chf: 0.019667
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«et les abonnements de ski financés par le contribuable»: Der deutsche Satz erwähnt keine Ski-Abonnementen'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die amtliche französische Bezeichnung ist zwar ''développement'', aber gemäss Begriffsliste fehlt die Zuschreibung – jedoch ist ''développement'' die amtliche Bezeichnung für ''Begründung'', daher ok. Nein, warte: Die Zuschreibung ''laut Begründung'' ist vorhanden. Prüfung: ''neben einem Bruttolohn von zirka 473 000 Franken im Jahr plus 30 000 Franken Spesenpauschale'' vs. ''en plus d''un traitement brut d''environ 473 000 francs par an et d''un forfait de frais de 30 000 francs''. ''en plus de'' = ''neben/zusätzlich zu'', ''plus'' = ''und''. Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt ''zirka'', der französische ''environ'' – gleich. ''2024'' ist am Ende in beiden. Kein Befund. Warte: ''d''un traitement brut'' vs ''einem Bruttolohn'' – gleich. ''forfait de frais'' vs ''Spesenpauschale'' – gleich. Kein Befund.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung verwendet ''développement'' – aber das ist die amtliche Bezeichnung. Kein Befund? Doch, warte: Der deutsche Satz sagt ''Laut Begründung'', die französische Übersetzung sagt ''Selon le développement''. Das ist korrekt laut Anweisung. Aber prüfe ich nochmal: ''ces avantages'' vs ''diese Vorteile'' – ''avantages'' ist nicht ''privilèges'', aber im Kontext synonym. ''ne sont plus adaptés aujourd''hui'' vs ''passen nicht mehr in die heutige Zeit'' – gleiche Bedeutung. Kein Befund.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:99f6e4445eb931c4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243234
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21332
+    outputTokens: 2257
+    seconds: 30.6
+    calls: 10
+    chf: 0.005169
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«im Jahr»: Die Zitate sagen ''im Jahr plus 30 000 Franken Spesenpauschale'', nicht ''30 000 Franken im Jahr''. Die Spesenpauschale ist nicht jährlich, sondern einmalig oder anders gemeint.'
+    previous:
+      de.summary.2: Laut Begründung seien diese Privilegien neben einem Bruttolohn von zirka 473 000 Franken und einer Spesenpauschale von 30 000 Franken im Jahr (2024) nicht mehr zeitgemäss.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert eine Reduktion der Privilegien für Bundesräte, etwa bei lebenslangen Renten und steuerfinanzierten Ski-Abonnementen.
+      - Laut Begründung seien diese Privilegien neben einem Bruttolohn von zirka 473 000 Franken im Jahr plus 30 000 Franken Spesenpauschale (2024) nicht mehr zeitgemäss.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6601
+        outputTokens: 602
+        seconds: 10.8
+        calls: 3
+        chf: 0.001561
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4713
+        outputTokens: 1354
+        seconds: 6.6
+        calls: 3
+        chf: 0.00689
+        structuredOutput: json_schema

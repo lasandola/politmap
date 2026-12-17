@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 19.433, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20190433
+number: '19.433'
+title:
+  de: StGB-Tatbestände mit Stalking ergänzen
+  fr: Etendre au harcèlement obsessionnel ("stalking") le champ d'application des dispositions du CP relatives aux délits
+  it: Includere lo stalking nelle fattispecie del Codice penale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Einführung eines eigenständigen Tatbestands der Nachstellung im StGB.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative will die Nachstellung, auch bekannt als Stalking, als eigenständigen Tatbestand im Strafgesetzbuch verankern.
+      facts: [f1]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein neues Gesetz gegen Stalking.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'introduction d'une infraction autonome pour le harcèlement obsessionnel dans le CP.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire veut inscrire le harcèlement obsessionnel, également connu sous le nom de « stalking », comme infraction autonome dans le code pénal.
+      facts: [f1]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle loi contre le stalking.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'introduzione di una fattispecie specifica per lo stalking nel Codice penale.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare mira a inserire gli atti persecutori, noti anche come stalking, come fattispecie autonoma nel Codice penale.
+      facts: [f1]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova legge contro lo stalking.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Im Strafgesetzbuch soll ein eigenständiger Tatbestand der Nachstellung, auch bekannt als Stalking, eingeführt werden.
+  quote: Im Strafgesetzbuch (StGB) soll ein eigenständiger Tatbestand der Nachstellung (oft als "Stalking" bezeichnet) eingeführt werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Nachstellung wird als Verhalten definiert, bei dem das Opfer beharrlich verfolgt, belästigt oder bedroht wird und dadurch in seiner Lebensgestaltung eingeschränkt wird.
+  quote: Nachstellung oder "Stalking" ist ein Verhalten, bei welchem der Täter oder die Täterin das Opfer beharrlich verfolgt, belästigt oder bedroht und es dadurch in seiner Freiheit, sein Leben zu gestalten, beschränkt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Rechtsfragen des Nationalrates sieht den neuen Tatbestand als Antragsdelikt vor, sofern keine Partnerschaft zwischen den Personen besteht.
+  quote: So hat sie mit 23 zu 0 Stimmen bei 1 Enthaltung entschieden, den neuen Tatbestand als Antrags und nicht als Offizialdelikt auszugestalten, sofern das Delikt nicht Personen betrifft, die miteinander in einer Partnerschaft verbunden sind oder verbunden waren
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, im Gesetz festzuhalten, dass eine Nachstellung nur vorliegt, wenn das Opfer auf unzumutbare Weise eingeschränkt wird.
+  quote: Er beantragt, im Gesetz explizit festzuhalten, dass eine Nachstellung erst dann vorliegt, wenn das Opfer auf unzumutbare Weise eingeschränkt wird.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Nach Ansicht des Bundesrats sollte die Tat auch in Paarbeziehungen ausschliesslich auf Antrag des Opfers verfolgt werden.
+  quote: Anders als im Entwurf der RK-N soll dies nach Ansicht des Bundesrats auch in Paarbeziehungen gelten.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das aktuelle rechtliche Instrumentarium zur Bestrafung von Stalking unzureichend ist und zu wenig generalpräventive Wirkung hat.
+  quote: Das geltende rechtliche Instrumentarium ist für eine Bestrafung von Stalking unzureichend (insbesondere, wenn keine anderen Straftatbestände erfüllt sind) und entfaltet zu wenig generalpräventive Wirkung.
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 28.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e839356cf061
+    kindHashes:
+      teaser: 3674d083da9f
+      summary: fdc08b9a7df2
+      summaryEasy: b5e537e9e0d1
+    sentences: 9
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«neues Gesetz»: Die Zitate sprechen von einem neuen Tatbestand im StGB, nicht von einem neuen Gesetz.'
+    usage:
+      inputTokens: 16728
+      outputTokens: 3723
+      seconds: 23.5
+      calls: 10
+      chf: 0.021206
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:07+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:b8a7064e82b32b2d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20190433
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25513
+    outputTokens: 2297
+    seconds: 28.2
+    calls: 10
+    chf: 0.006021
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«auch in Paarbeziehungen nur auf Antrag verfolgt wird»: Der Bundesrat will nach dem Zitat, dass die Antragspflicht auch in Paarbeziehungen gilt, nicht dass sie dort nur auf Antrag verfolgt wird. Im Entwurf der Kommission gilt es in Paarbeziehungen als Offizialdelikt, der Bundesrat will die Antragspflicht auch dort einführen – das Gegenteil von ''nur auf Antrag'' wäre falsch, aber der Satz suggeriert eine Einschränkung, die nicht stimmt. Korrektur: Der Bundesrat will, dass die Antragspflicht auch in Paarbeziehungen gilt, während die Kommission dort ein Offizialdelikt vorsieht.'
+    previous:
+      de.summary.4: Der Bundesrat beantragt, dass eine Nachstellung nur bei unzumutbarer Einschränkung vorliegt und auch in Paarbeziehungen nur auf Antrag verfolgt wird.
+    changedSentences: 1
+    retranslated: [fr.summary.4, it.summary.4]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Die parlamentarische Initiative will das Stalking als eigenständigen Tatbestand im Strafgesetzbuch verankern, da das aktuelle Instrumentarium laut Begründung unzureichend ist.
+      - Nachstellung wird als beharrliches Verfolgen, Belästigen oder Bedrohen definiert, welches die Lebensgestaltung des Opfers einschränkt.
+      - Die Kommission für Rechtsfragen Nationalrat sieht den Tatbestand als Antragsdelikt vor, sofern keine Partnerschaft besteht.
+      - Der Bundesrat beantragt, dass eine Nachstellung nur bei unzumutbarer Einschränkung vorliegt und die Antragspflicht auch in Paarbeziehungen gilt.
+      summaryEasy:
+      - Eine parlamentarische Initiative will das Stalking im Strafgesetzbuch verbieten.
+      - Stalking ist das beharrliche Verfolgen, Belästigen oder Bedrohen einer Person.
+      - Das Opfer wird dadurch in seinem Leben eingeschränkt.
+      - Die Kommission für Rechtsfragen Nationalrat will die Tat meist nur auf Antrag bestrafen.
+      - Der Bundesrat will dies auch bei Paaren so handhaben.
+      - Laut Bundesrat muss die Einschränkung für das Opfer unzumutbar sein.
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7660
+        outputTokens: 278
+        seconds: 3.9
+        calls: 3
+        chf: 0.001643
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 3735
+        outputTokens: 313
+        seconds: 2.1
+        calls: 3
+        chf: 0.00318
+        structuredOutput: json_schema

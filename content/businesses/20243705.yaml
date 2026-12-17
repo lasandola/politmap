@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 24.3705, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243705
+number: '24.3705'
+title:
+  de: Bundeshaushalt stabilisieren. Höhere Besteuerung von Luxusgütern
+  fr: Taxer davantage les produits de luxe pour stabiliser le budget fédéral
+  it: Stabilizzare il bilancio della Confederazione. Aliquota più elevata per i beni di lusso
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen Vorschlag für eine Besteuerung von Luxusgütern mit einem erhöhten Mehrwertsteuersatz.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat dem Parlament einen Vorschlag für eine Besteuerung von Luxusgütern mit einem separaten, erhöhten Mehrwertsteuersatz unterbreitet.
+      facts: [f1]
+    - text: Laut Begründung könnten Güter wie Yachten, teure Autos oder Schmuck zur Stabilisierung des Bundeshaushaltes beitragen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine höhere Mehrwertsteuer für Luxusgüter.
+      facts: [f1]
+    - text: Laut Begründung betrifft dies teure Autos, Schmuck oder Yachten.
+      facts: [f2]
+    - text: Laut Begründung soll dies dem Staat mehr Geld bringen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une proposition pour imposer les produits de luxe à un taux de TVA majoré.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral soumette au Parlement une proposition visant à imposer les produits de luxe à un taux de TVA distinct et majoré.
+      facts: [f1]
+    - text: Selon le développement, des biens comme les yachts, les voitures de luxe ou les bijoux pourraient contribuer à la stabilisation du budget fédéral.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une TVA plus élevée pour les produits de luxe.
+      facts: [f1]
+    - text: Selon le développement, cela concerne les voitures chères, les bijoux ou les yachts.
+      facts: [f2]
+    - text: Selon le développement, cela doit rapporter plus d'argent à l'État.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una proposta per l'imposizione di beni di lusso con un'aliquota IVA più elevata.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sottoponga al Parlamento una proposta per un'imposizione di beni di lusso con un'aliquota dell'imposta sul valore aggiunto (IVA) separata e più elevata.
+      facts: [f1]
+    - text: Secondo la motivazione, beni come yacht, auto costose o gioielli potrebbero contribuire alla stabilizzazione del bilancio della Confederazione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un'IVA più alta per i beni di lusso.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò riguarda auto costose, gioielli o yacht.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve portare più soldi allo Stato.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament einen Vorschlag für eine Besteuerung von Luxusgütern mit einem separaten, erhöhten Mehrwertsteuersatz unterbreiten.
+  quote: Der Bundesrat wird beauftragt, dem Parlament einen Vorschlag zu unterbreiten für eine Besteuerung von Luxusgütern mit einem separaten, erhöhten Mehrwertsteuersatz.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Sondersteuersatz für Luxusgüter wie Yachten, teure Autos oder Schmuck zur Stabilisierung des Bundeshaushaltes beitragen könnte.
+  quote: Auf Luxusgüter wie Schmuck, teure Autos oder Yachten ist eine höhere Mehrwertsteuer verkraftbar. Mit einem Sondersteuersatz für Luxusgüter kann ein zusätzlicher Fiskalertrag generiert und ein Beitrag zur Stabilisierung des Bundeshaushaltes geleistet werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung belasten Mehrwertsteuererhöhungen Haushalte mit tiefen Einkommen relativ gesehen fast doppelt so stark wie Haushalte mit höheren Einkommen.
+  quote: Dies führt dazu, dass Mehrwertsteuererhöhungen relativ gesehen Haushalte mit tiefen Einkommen fast doppelt so stark belasten wie Haushalte mit höheren Einkommen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat lässt sich der Begriff Luxus nicht objektiv umschreiben, da er von persönlichen Vorstellungen abhängt und einem steten Wandel unterworfen ist.
+  quote: Was Luxus ist, kann objektiv nicht umschrieben werden. Der Begriff richtet sich vielmehr nach den persönlichen Vorstellungen und kann nicht ohne Willkür verallgemeinert werden. Er ist auch stetem Wandel unterworfen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht in einem vierten Steuersatz einen Widerspruch zum Ziel, die Mehrwertsteuer zu vereinfachen, sowie einen zusätzlichen administrativen Aufwand.
+  quote: Der Bundesrat ist bestrebt, die Mehrwertsteuer wo möglich zu vereinfachen. Ein vierter Steuersatz würde diesem Ziel zuwiderlaufen. Viele steuerpflichtige Personen wären durch einen vierten Steuersatz mit den beschriebenen Abgrenzungsproblemen und zusätzlichem administrativem Aufwand konfrontiert.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: df49576f6c2e
+    kindHashes:
+      teaser: 53838234d79c
+      summary: 6c5ced137e7d
+      summaryEasy: 68d8a40ba538
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4661
+      outputTokens: 1205
+      seconds: 8.8
+      calls: 3
+      chf: 0.006412
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«à l''État»: Der deutsche Satz sagt ''dem Staat'', was im Schweizer Kontext den Bund/Staat meint; ''l''État'' ist jedoch im Französischen nicht die übliche Entsprechung für den deutschen Bundesstaat in der Schweiz. Die Begriffsliste nennt ''Bundesrat'' als ''Conseil fédéral'', nicht ''État''. Richtig wäre wohl ''la Confédération'' oder ähnlich.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«più soldi allo Stato»: Der deutsche Satz sagt ''dem Staat mehr Geld'', die Übersetzung sagt ''più soldi allo Stato'' – das ist inhaltlich gleich, aber ''Stato'' (Staat) statt ''Bundeshaushalt''/''Confederazione''. Jedoch ist hier der entscheidende Punkt: Die Übersetzung fügt keine neue Tatsache hinzu. Warte – ''soll dies dem Staat mehr Geld bringen'' vs ''ciò deve portare più soldi allo Stato''. ''devo'' ist ''müssen'', aber hier ''deve'' als Übersetzung von ''soll''. Das ist ok. Aber: ''allo Stato'' ist ''dem Staat'' – im Deutschen steht ''dem Staat'', nicht ''Bund''. Prüfung: Der deutsche Satz sagt ''dem Staat mehr Geld bringen'', die italienische Übersetzung sagt ''più soldi allo Stato'' – das ist korrekt. Aber warte, ich muss nochmals prüfen: ''Stato'' vs ''Confederazione''. Im Deutschen steht ''Staat'', nicht ''Bund'' oder ''Confederazione''. Also ist ''Stato'' korrekt. Aber – ''Secondo la motivazione, ciò deve portare più soldi allo Stato'' – ''deve'' für ''soll'' ist ok nach den Regeln. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ec74aae8b54db6aa
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243705
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11220
+    outputTokens: 1490
+    seconds: 16.9
+    calls: 5
+    chf: 0.00284
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

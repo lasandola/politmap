@@ -1,0 +1,284 @@
+# KI-Texte zu Geschäft 23.4166, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234166
+number: '23.4166'
+title:
+  de: Online-Verkauf von gesundheitsgefährdendem Kinderspielzeug stoppen
+  fr: Mettre fin à la vente en ligne de jouets dangereux pour la santé
+  it: Mettere un freno alla vendita on line di giocattoli pericolosi per la salute dei bambini
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat den Online-Verkauf von gesundheitsgefährdendem Kinderspielzeug einschränkt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Gesetzesänderungen, um den Verkauf von gesundheitsgefährdendem Kinderspielzeug im Internet einzuschränken. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion will den Online-Verkauf von gefährlichem Kinderspielzeug stoppen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral restreigne la vente en ligne de jouets dangereux pour la santé.
+      facts: [f1]
+    summary:
+    - text: La motion demande des modifications de loi pour restreindre la vente de jouets dangereux pour la santé sur Internet. Le Conseil fédéral propose le rejet.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une motion veut stopper la vente en ligne de jouets dangereux.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale limiti la vendita su internet di giocattoli pericolosi per la salute dei bambini.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede modifiche di legge per limitare la vendita su internet di giocattoli per bambini pericolosi per la loro salute. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione vuole fermare la vendita online di giocattoli pericolosi.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Gesetzesänderungen vorlegen, um den Online-Verkauf von gesundheitsgefährdendem Kinderspielzeug einzuschränken.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Gesetzesänderungen vorzulegen, um den Verkauf von gesundheitsgefährdendem Kinderspielzeug im Internet einzuschränken.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass auf dem Markt Spielzeugartikel wie aufblasbare Bälle mit chemischen Gasen oder Wasserballons mit krebserzeugenden Stoffen illegal online verkauft werden.
+  quote: In letzter Zeit wurde auf mehrere gefährliche Produkte hingewiesen, so etwa aufblasbare Bälle, die chemische Gase enthalten, Spielzeug mit schädlichen Farben, die Allergien auslösen, und Wasserballons, die mit krebserzeugenden Stoffen hergestellt werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat unterliegen nur Spielzeuge, die von Händlern in der Schweiz angeboten werden, der Kontrolle der kantonalen Vollzugsbehörden.
+  quote: Nur Spielzeuge, die vom Händler in der Schweiz angeboten werden, unterliegen der Kontrolle der kantonalen Vollzugsbehörden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass der Import von Spielzeug für den privaten Gebrauch, einschliesslich Internetbestellungen, grundsätzlich in Eigenverantwortung der Konsumenten erfolgt.
+  quote: Der Import von Spielzeug für den privaten häuslichen Gebrauch wird in der Schweiz – wie in der EU – jedoch nicht vom Geltungsbereich des Lebensmittelrechts erfasst und erfolgt grundsätzlich in Eigenverantwortung der Konsumentinnen und Konsumenten. Dazu gehören auch Bestellungen im Internet.
+- id: f5
+  field: response
+  lang: de
+  statement: Im Rahmen einer Teilrevision des Lebensmittel- und Gebrauchsgegenständegesetzes sollen bessere Möglichkeiten geschaffen werden, um Websites zu schliessen und Produkte aus Online-Shops zu entfernen.
+  quote: In der bevorstehenden Teilrevision des LMG soll der Internethandel besser geregelt werden. So sollen beispielsweise bessere Möglichkeiten für den kantonalen Vollzug geschaffen wer-den, um Websites zu schliessen und Produkte aus Internetshops und Onlineplattformen zu entfernen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.0, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5edba731a855
+    kindHashes:
+      teaser: a7ab8a8cfc70
+      summary: 5bf4f4eff71f
+      summaryEasy: b5bd39c49a29
+    sentences: 12
+    findings: []
+    usage:
+      inputTokens: 3993
+      outputTokens: 440
+      seconds: 3.2
+      calls: 3
+      chf: 0.003716
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«dangereux»: Der deutsche Satz sagt «gefährlichem Kinderspielzeug» allgemein, die Übersetzung fügt explizit «pour la santé» (für die Gesundheit) hinzu, was im deutschen Satz nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1d6eef66082a6051
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234166
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9599
+    outputTokens: 1103
+    seconds: 13.0
+    calls: 5
+    chf: 0.002361
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

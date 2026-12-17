@@ -1,0 +1,277 @@
+# KI-Texte zu Geschäft 24.417, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240417
+number: '24.417'
+title:
+  de: Geldspielgesetz. Schutz gefährdeter Spielerinnen und Spieler und Vergütung von Dritten, Stopp dem Interessenkonflikt
+  fr: Loi sur les jeux d'argent. Protection des joueurs à risques et rémunération des tiers. Stop au conflit d'intérêts !
+  it: Legge sui giochi in denaro. Protezione dei giocatori a rischio e remunerazione di terzi; stop ai conflitti d'interesse
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Vergütung für Vertriebspartner von Grossspielveranstalterinnen anpassen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass Verträge mit Vertriebspartnern von Grossspielveranstalterinnen nur zulässig sind, wenn die Vergütung nicht umsatz- oder ertragsabhängig ist.
+      facts: [f1]
+    - text: Laut Begründung besteht derzeit ein Interessenkonflikt zwischen finanziellen Anreizen durch hohe Einsätze und dem Schutz gefährdeter Spieler.
+      facts: [f3]
+    - text: Laut Begründung ist es das Ziel, diesen Interessenkonflikt zu beseitigen, während die Dritten weiterhin ein Einkommen aus den Verträgen erzielen können.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Geldspielgesetz ändern.
+      facts: [f1]
+    - text: Vertriebspartner von Grossspielen sollen keine Provisionen mehr erhalten, die vom Umsatz abhängen.
+      facts: [f1]
+    - text: Laut Begründung gibt es heute einen Interessenkonflikt.
+      facts: [f3]
+    - text: Laut Begründung soll das Geld aus den Verträgen weiterhin fliessen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut adapter la rémunération des distributeurs de jeux de grande envergure.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande que les contrats avec des distributeurs de jeux de grande envergure ne soient admis que si la rémunération n'est pas liée au chiffre d'affaires ou au produit de l'exploitation.
+      facts: [f1]
+    - text: Selon le développement, il existe actuellement un conflit d'intérêt entre les incitatifs financiers liés aux mises élevées et la protection des joueurs à risque.
+      facts: [f3]
+    - text: Selon le développement, l'objectif est de supprimer ce conflit d'intérêt tout en permettant aux tiers de continuer à tirer un revenu de ces contrats.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la LJAr.
+      facts: [f1]
+    - text: Les distributeurs de jeux de grande envergure ne doivent plus recevoir de commissions liées au chiffre d'affaires.
+      facts: [f1]
+    - text: Selon le développement, il existe aujourd'hui un conflit d'intérêt.
+      facts: [f3]
+    - text: Selon le développement, les revenus des contrats doivent être maintenus.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole adeguare la remunerazione dei distributori di giochi di grande estensione.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede che i contratti con i distributori di giochi di grande estensione siano ammissibili solo se la remunerazione non è legata alla cifra d'affari o al prodotto dei giochi.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente esiste un conflitto di interessi tra gli incentivi finanziari derivanti da puntate elevate e la protezione dei giocatori a rischio.
+      facts: [f3]
+    - text: Secondo la motivazione, l'obiettivo è eliminare questo conflitto di interessi, consentendo al contempo ai terzi di continuare a ottenere un reddito dai contratti.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole modificare la legge sui giochi in denaro.
+      facts: [f1]
+    - text: I distributori di giochi di grande estensione non devono più ricevere provvigioni basate sul fatturato.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi esiste un conflitto di interessi.
+      facts: [f3]
+    - text: Secondo la motivazione, i guadagni dai contratti devono continuare a fluire.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative beantragt, Artikel 46 Absatz 3 des Geldspielgesetzes so zu ändern, dass Verträge mit Vertriebspartnern von Grossspielveranstalterinnen nur zulässig sind, wenn die Vergütung nicht umsatz- oder ertragsabhängig ist.
+  quote: Verträge mit Vertriebspartnern von Veranstalterinnen von Grossspielen sind zulässig, sofern die Vergütung nicht umsatz- oder ertragsabhängig ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit Verträge mit Gaststätten- oder Kioskbetreibern möglich sind, bei denen die Provision steigt, je mehr Kunden Lotterien oder Wetten nutzen.
+  quote: Je mehr Kundinnen und Kunden die Betreiberin oder der Betreiber hat, die virtuell Tribolos freirubbeln oder grosse Summen auf Sportwetten setzen, desto höher ist die Provision, die sie oder er von der Loterie Romande oder von Swisslos erhält.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung besteht ein Interessenkonflikt zwischen dem finanziellen Anreiz durch hohe Einsätze und der Verpflichtung, gefährdete Spieler durch Zugangsbeschränkungen zu schützen.
+  quote: Auf der einen Seite gibt es also einen äusserst starken finanziellen Anreiz, der mit der Höhe der Einsätze zunimmt, und auf der anderen Seite eine Verpflichtung, gefährdete Spielerinnen und Spieler zu erkennen, um sie durch eine Beschränkung des Zugangs zum Lotterieautomaten vor exzessivem Glücksspiel zu schützen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der Änderung von Artikel 46 Absatz 3 BGS ist es, den Interessenkonflikt von Dritten zu beseitigen, während diese weiterhin ein Einkommen aus den Verträgen erzielen können.
+  quote: Mit der Änderung von Artikel 46 Absatz 3 BGS sollen also die Rollen der einzelnen Akteure geklärt werden, indem der eklatante Interessenkonflikt Dritter, die einen Vertrag mit einer Veranstalterin von Grossspielen abgeschlossen haben, beseitigt wird, diese Personen aber gleichzeitig weiterhin ein Einkommen aus diesem Vertrag erzielen können.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 23d817537636
+    kindHashes:
+      teaser: 6774a5537f92
+      summary: a182b98d5ec7
+      summaryEasy: c004d85d137e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5311
+      outputTokens: 1009
+      seconds: 5.8
+      calls: 3
+      chf: 0.006214
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les distributeurs de jeux de grande envergure»: Der deutsche Satz sagt «Vertriebspartner von Grossspielen», nicht «Grossspielveranstalterinnen» – es fehlt der Bezug zu Grossspielveranstalterinnen als Auftraggeber, und «de grande envergure» bezieht sich im Französischen irrtümlich auf die Vertriebspartner statt auf die Spiele/Veranstalter.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les revenus des contrats doivent être maintenus»: Der deutsche Satz sagt, das Geld soll weiterhin fliessen (an die Dritten/Einkommen), während das Französische allgemein von «les revenus des contrats» spricht, ohne zu speifizieren, dass die Dritten/Einkommen der Dritten gemeint sind; zudem impliziert «maintenus» eher den Erhalt der Verträge selbst, nicht des Geldfliessens an die Dritten.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«i guadagni»: Der deutsche Satz sagt ''das Geld'', nicht ''die Gewinne/Einkünfte'' – die Übersetzung behauptet, es gehe um Gewinne statt um Gelder allgemein'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:0c7e1436c0498136
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240417
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 9951
+    outputTokens: 1546
+    seconds: 21.6
+    calls: 5
+    chf: 0.002609
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

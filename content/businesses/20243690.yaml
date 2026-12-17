@@ -1,0 +1,250 @@
+# KI-Texte zu Geschäft 24.3690, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243690
+number: '24.3690'
+title:
+  de: Steuerehrlichkeit fördern. Bericht über die finanziellen Auswirkungen des automatischen Informationsaustauschs mit dem Ausland und eine mögliche Einführung des automatischen Informationsaustauschs im Inland
+  fr: Encourager l'honnêteté fiscale. Rapport sur les conséquences financières de l'EAR et mise en place éventuelle d'un échange automatique de renseignements à l'intérieur du pays
+  it: Promuovere l'onestà fiscale. Rapporto sulle ripercussioni finanziarie dello scambio automatico di informazioni con l'estero e su una possibile introduzione in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über den automatischen Informationsaustausch mit dem Ausland und im Inland.
+      facts: [f1, f2]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Bewährung und die zusätzlichen Einnahmen des automatischen Informationsaustauschs mit dem Ausland.
+      facts: [f1]
+    - text: Zudem soll analysiert werden, wie ein automatischer Informationsaustausch im Inland realisiert werden könnte und welche Auswirkungen dies auf die Bundesfinanzen hätte.
+      facts: [f2]
+    - text: Der Bundesrat lehnt das Postulat ab.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über den automatischen Informationsaustausch mit dem Ausland.
+      facts: [f1]
+    - text: Der Bericht soll die zusätzlichen Einnahmen zeigen.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob es diesen Austausch auch im Inland geben kann.
+      facts: [f2]
+    - text: Der Bundesrat lehnt das Postulat ab.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur l'échange automatique de renseignements avec l'étranger et à l'intérieur du pays.
+      facts: [f1, f2]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur l'efficacité et les recettes supplémentaires de l'échange automatique de renseignements avec l'étranger.
+      facts: [f1]
+    - text: Il s'agit également d'analyser comment un échange automatique de renseignements à l'intérieur du pays pourrait être réalisé et quelles en seraient les conséquences pour les finances fédérales.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter le postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur l'échange automatique de renseignements avec l'étranger.
+      facts: [f1]
+    - text: Le rapport doit montrer les recettes supplémentaires.
+      facts: [f1]
+    - text: Il faut examiner si cet échange peut exister aussi à l'intérieur du pays.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette le postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sullo scambio automatico di informazioni con l'estero e all'interno del Paese.
+      facts: [f1, f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sull'efficacia e sulle entrate supplementari dello scambio automatico di informazioni con l'estero.
+      facts: [f1]
+    - text: Inoltre, deve essere analizzato come potrebbe essere realizzato uno scambio automatico di informazioni in Svizzera e quali sarebbero le ripercussioni sulle finanze federali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sullo scambio automatico di informazioni con l'estero.
+      facts: [f1]
+    - text: Il rapporto deve mostrare le entrate supplementari.
+      facts: [f1]
+    - text: Deve essere valutato se questo scambio può esistere anche in Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale respinge il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Bewährung und die zusätzlichen Einnahmen des automatischen Informationsaustauschs mit dem Ausland aufzeigen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht darzulegen, wie sich der Automatische Informationsausgleich mit dem Ausland bewährt. Insbesondere soll er aufzeigen, wie hoch die zusätzlichen Einnahmen waren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll analysiert werden, wie ein automatischer Informationsaustausch im Inland realisiert werden könnte und welche Auswirkungen dies auf die Bundesfinanzen hätte.
+  quote: Zudem soll der Bundesrat aufzeigen, welche Auswirkungen der automatische Informationsaustausch im Inland auf die Bundesfinanzen haben würde und wie er im Inland realisiert werden könnte.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweiz Abkommen über den automatischen Informationsaustausch mit rund 100 Staaten hat.
+  quote: Die Schweiz hat mit rund 100 Staaten Abkommen über den automatischen Informationsaustausch.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: In der Begründung wird auf eine Schätzung verwiesen, wonach jährlich mindestens 2,5 Milliarden Franken an Steuern durch nicht deklariertes Vermögen in der Schweiz entgehen.
+  quote: Er geht von vorsichtig konservativ geschätzt von 425 Milliarden nicht deklarierten Vermögen aus. Dem Staat entgingen dadurch jährlich mindestens 2,5 Milliarden Franken Steuerfranken.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat verfügt der Bund selbst nicht über Daten zu den zusätzlichen Einnahmen durch den automatischen Informationsaustausch mit dem Ausland.
+  quote: Der Bund verfügt selber nicht über Daten betreffend zusätzliche Einnahmen aufgrund des AIA mit dem Ausland.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4f89982c89f1
+    kindHashes:
+      teaser: e98bc728a585
+      summary: 5b2dcac5edfd
+      summaryEasy: 7fbba20c600c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9381
+      outputTokens: 2143
+      seconds: 11.9
+      calls: 6
+      chf: 0.012058
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«e all''interno del Paese»: Der deutsche Satz sagt nur «mit dem Ausland und im Inland», nicht explizit «innerhalb des Landes» als zusätzliche Information'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in Svizzera»: Der deutsche Satz sagt «im Inland», die Übersetzung sagt «in der Schweiz» – dies ändert den Bezug von rein innerstaatlich auf das ganze Land im Gegensatz zum Ausland'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b27dc0666d5ae372
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243690
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16398
+    outputTokens: 1475
+    seconds: 20.5
+    calls: 7
+    chf: 0.00387
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«beantragt die Ablehnung»: Das Zitat gibt nur «Ablehnung» ohne Angabe, wer ablehnt. Die amtlichen Angaben nennen keine Urheberschaft für den Antrag, und das Postulat selbst stammt von einer anderen Quelle. Der Bundesrat als zuständige Behörde gibt eine Stellungnahme ab, aber «beantragt» ist irreführend.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«will»: Das Zitat gibt nur «Ablehnung» ohne Subjekt. Die amtlichen Angaben nennen keine Urheberschaft für den Antrag; der Bundesrat als zuständige Behörde gibt eine Stellungnahme ab, aber «will» behauptet einen Willen, der so nicht belegt ist.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung des Postulates.
+      de.summaryEasy.4: Der Bundesrat will das Postulat ablehnen.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

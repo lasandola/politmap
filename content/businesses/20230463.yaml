@@ -1,0 +1,392 @@
+# KI-Texte zu Geschäft 23.463, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230463
+number: '23.463'
+title:
+  de: Alterskontrollen ohne Identifikationspflicht
+  fr: Contrôle de l'âge des utilisateurs sans qu'ils aient à dévoiler leur identité
+  it: Controllo dell'età senza obbligo di identificazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt Alterskontrollen ohne Preisgabe der Identität im JSFVG.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Bundesgesetz über den Jugendschutz in den Bereichen Film und Videospiele so angepasst wird, dass Alterskontrollen ohne Preisgabe der Identität erfolgen.
+      facts: [f1]
+    - text: Laut Begründung führen das Gesetz und die Verordnung faktisch zu einer Identifikationspflicht für alle Menschen.
+      facts: [f3]
+    - text: Eine solche Pflicht würde laut Begründung die informationelle Selbstbestimmung der Nutzer aushöhlen.
+      facts: [f2]
+    - text: Laut Begründung wäre dies etwa mit der neuen E-ID möglich, die Parameterabfragen ohne Offenlegung weiterer persönlicher Daten ermöglichen könnte.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein Gesetz zum Jugendschutz ändern.
+      facts: [f1]
+    - text: Alterskontrollen sollen ohne Preisgabe der Identität möglich sein.
+      facts: [f1]
+    - text: Laut Begründung müssen alle Menschen ihre Identität beweisen.
+      facts: [f3]
+    - text: Laut Begründung würde das die Selbstbestimmung der Nutzer einschränken.
+      facts: [f2]
+    - text: Laut Begründung könnte die neue E-ID eine Lösung sein.
+      facts: [f4]
+    - text: Laut Begründung könnte sie zeigen, ob jemand volljährig ist, ohne weitere Daten zu nennen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des contrôles de l'âge sans révélation de l'identité dans la LPMFJ.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi fédérale sur la protection des mineurs dans les secteurs du film et du jeu vidéo (LPMFJ) soit modifiée de telle sorte que le contrôle de l'âge puisse être effectué sans que les personnes concernées aient à révéler leur identité.
+      facts: [f1]
+    - text: Selon le développement, la loi et l'ordonnance entraînent en fait une obligation d'identification pour toutes les personnes.
+      facts: [f3]
+    - text: Une telle obligation saperait, selon le développement, le droit à l'autodétermination informationnelle des utilisateurs.
+      facts: [f2]
+    - text: Selon le développement, cela serait possible par exemple avec la nouvelle e-ID, qui pourrait permettre des requêtes de paramètres sans divulgation d'autres données personnelles.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier une loi sur la protection des mineurs.
+      facts: [f1]
+    - text: Les contrôles de l'âge doivent être possibles sans révéler l'identité.
+      facts: [f1]
+    - text: Selon le développement, toutes les personnes doivent prouver leur identité.
+      facts: [f3]
+    - text: Selon le développement, cela limiterait l'autodétermination des utilisateurs.
+      facts: [f2]
+    - text: Selon le développement, la nouvelle e-ID pourrait être une solution.
+      facts: [f4]
+    - text: Selon le développement, elle pourrait montrer si quelqu'un est majeur sans donner d'autres données.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede controlli dell'età senza rivelare l'identità nella LPMFV.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la legge federale sulla protezione dei minori nei settori dei film e dei videogiochi sia adattata in modo che i controlli dell'età avvengano senza rivelare l'identità.
+      facts: [f1]
+    - text: Secondo la motivazione, la legge e l'ordinanza portano di fatto a un obbligo di identificazione per tutte le persone.
+      facts: [f3]
+    - text: Un tale obbligo comprometterebbe, secondo la motivazione, l'autodeterminazione informativa degli utenti.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò sarebbe possibile ad esempio con la nuova E-ID, che potrebbe consentire interrogazioni di parametri senza rivelare ulteriori dati personali.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una legge sulla protezione dei minori.
+      facts: [f1]
+    - text: I controlli dell'età devono essere possibili senza rivelare l'identità.
+      facts: [f1]
+    - text: Secondo la motivazione, tutte le persone devono provare la propria identità.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò limiterebbe l'autodeterminazione degli utenti.
+      facts: [f2]
+    - text: Secondo la motivazione, la nuova identità elettronica potrebbe essere una soluzione.
+      facts: [f4]
+    - text: Secondo la motivazione, potrebbe mostrare se qualcuno è maggiorenne senza dare altri dati.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Bundesgesetz über den Jugendschutz in den Bereichen Film und Videospiele (JSFVG) soll so angepasst werden, dass Alterskontrollen ohne Preisgabe der Identität erfolgen.
+  quote: Das Bundesgesetz über den Jugendschutz in den Bereichen Film und Videospiele (JSFVG) ist dahingehend anzupassen, dass Alterskontrollen ohne Preisgabe der Identität erfolgen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Identifikationspflicht gegenüber Anbietern von Anruf- und Plattformdiensten die informationelle Selbstbestimmung der Nutzer aushöhlen würde.
+  quote: Eine solche Identifikationspflicht gegenüber den Anbietern von Anruf- und Plattformdiensten würde die informationelle Selbstbestimmung der Nutzerinnen und Nutzer aushöhlen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führen das JSFVG und der Entwurf für die JSFVV faktisch zu einer Identifikationspflicht für alle Menschen durch Betreiber der Dienste.
+  quote: Gesetz und Verordnung sind technologieoffen formuliert, sehen aber erklärtermassen identifizierende Alterskontrollen mit amtlichen Ausweisen vor. Folglich führt dies zu einer Identifikationspflicht für alle Menschen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt als Lösung die neue E-ID vor, die Parameterabfragen ohne Offenlegung weiterer persönlicher Daten ermöglichen könnte.
+  quote: Dies wäre etwa mit der neuen E-ID möglich, die voraussichtlich Parameterabfragen wie «volljährig» oder «älter als 16» ohne weitere Offenlegung weiterer persönlichen Daten vorsieht.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 700 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 49.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 60aa77089445
+    kindHashes:
+      teaser: 55e323d36f8d
+      summary: b1a1abf34e26
+      summaryEasy: 6c0bfd5a3c84
+    sentences: 33
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Nutzer»: Das Zitat spricht von «Nutzerinnen und Nutzern», nicht nur von «Nutzern»; der Satz lässt die weibliche Form weg.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«ohne Offenlegung»: Das Zitat sagt «ohne weitere Offenlegung», nicht «ohne Offenlegung» – es geht um die Einschränkung auf Parameterabfragen, nicht um vollständige Absenz von Offenlegung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selbstbestimmung der Nutzer»: Das Zitat spricht von «informationeller Selbstbestimmung» und «Nutzerinnen und Nutzern», der Satz verkürzt beides und lässt die weibliche Form sowie den wichtigen Zusatz «informationell» weg.'
+    usage:
+      inputTokens: 17374
+      outputTokens: 4399
+      seconds: 20.3
+      calls: 9
+      chf: 0.023621
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doivent prouver»: Der deutsche Satz sagt, alle Menschen müssen ihre Identität beweisen (faktisch, durch das Gesetz). Die Übersetzung macht daraus eine direkte Pflicht (''doivent prouver''), während der deutsche Satz eine faktische Konsequenz beschreibt, nicht eine ausdrückliche Verpflichtung.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«comprometterebbe»: Der deutsche Satz sagt ''aushöhlen'', nicht ''kompromittieren/beeinträchtigen'''
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:10+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:944cbdb53758df0a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230463
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 25241
+    outputTokens: 3706
+    seconds: 44.7
+    calls: 12
+    chf: 0.006531
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«im Jugendschutzgesetz»: Das Zitat nennt das konkrete Gesetz «Bundesgesetz über den Jugendschutz in den Bereichen Film und Videospiele (JSFVG)», nicht allgemein «Jugendschutzgesetz».'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«das Gesetz und der Verordnungsentwurf»: Das Zitat spricht von «Gesetz und Verordnung», nicht von einem «Verordnungsentwurf».'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«vorgeschlagen»: Das Zitat sagt «Dies wäre etwa mit der neuen E-ID möglich», nicht dass die E-ID als Lösung «vorgeschlagen» wird.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«derzeit»: Das Zitat sagt nicht explizit «derzeit», sondern beschreibt die Folge der geltenden Regelung allgemein.'
+    previous:
+      de.teaser.1: Eine parlamentarische Initiative verlangt Alterskontrollen ohne Preisgabe der Identität im Jugendschutzgesetz.
+      de.summary.2: Laut Begründung führen das Gesetz und der Verordnungsentwurf faktisch zu einer Identifikationspflicht für alle Menschen.
+      de.summary.4: Laut Begründung wird als Lösung die neue E-ID vorgeschlagen, die Parameterabfragen ohne Offenlegung weiterer persönlicher Daten ermöglichen könnte.
+      de.summaryEasy.3: Laut Begründung müssen derzeit alle Menschen ihre Identität beweisen.
+    changedSentences: 4
+    retranslated: [fr.teaser.1, fr.summary.2, fr.summary.4, fr.summaryEasy.3, it.teaser.1, it.summary.2, it.summary.4, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt, dass das Bundesgesetz über den Jugendschutz in den Bereichen Film und Videospiele so angepasst wird, dass Alterskontrollen ohne Preisgabe der Identität erfolgen.
+      - Laut Begründung führen das Gesetz und die Verordnung faktisch zu einer Identifikationspflicht für alle Menschen.
+      - Eine solche Pflicht würde laut Begründung die informationelle Selbstbestimmung der Nutzer aushöhlen.
+      - Laut Begründung wäre dies etwa mit der neuen E-ID möglich, die Parameterabfragen ohne Offenlegung weiterer persönlicher Daten ermöglichen könnte.
+      summaryEasy:
+      - Eine parlamentarische Initiative will ein Gesetz zum Jugendschutz ändern.
+      - Alterskontrollen sollen ohne Preisgabe der Identität möglich sein.
+      - Laut Begründung müssen alle Menschen ihre Identität beweisen.
+      - Laut Begründung würde das die Selbstbestimmung der Nutzer einschränken.
+      - Laut Begründung könnte die neue E-ID eine Lösung sein.
+      - Laut Begründung könnte sie zeigen, ob jemand volljährig ist, ohne weitere Daten zu nennen.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 6678
+        outputTokens: 1201
+        seconds: 14.6
+        calls: 3
+        chf: 0.001816
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5867
+        outputTokens: 1668
+        seconds: 7.4
+        calls: 3
+        chf: 0.008524
+        structuredOutput: json_schema

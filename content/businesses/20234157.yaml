@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 23.4157, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234157
+number: '23.4157'
+title:
+  de: Krankenkassenprämien. Ausgleichsmechanismus für die Kantone mit der ältesten Bevölkerung
+  fr: Primes d'assurance-maladie. Mécanisme de compensation pour les cantons dont la population est la plus âgée
+  it: Premi di cassa malati. Un meccanismo di compensazione per i cantoni con la popolazione più anziana
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert einen Ausgleichsmechanismus bei den Krankenkassenprämien für Kantone mit einer besonders alten Bevölkerung.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Ausgleichsmechanismus bei den Krankenkassenprämien zur Unterstützung von Kantonen mit einer besonders alten Bevölkerung vorschlägt.
+      facts: [f1]
+    - text: Laut Begründung beeinflussen der Zuzug älterer Menschen und der Wegzug junger Menschen die Prämien im Tessin negativ.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass ein solcher Mechanismus dem Prinzip der kantonalen Kostendeckung widersprechen würde.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert Hilfe bei den Krankenkassenprämien.
+      facts: [f1]
+    - text: Diese Hilfe soll Kantone mit vielen alten Menschen unterstützen.
+      facts: [f1]
+    - text: Laut Begründung ziehen im Tessin ältere Menschen zu.
+      facts: [f2]
+    - text: Laut Begründung beeinflusst dies die Prämien negativ.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande un mécanisme de compensation des primes d'assurance-maladie pour les cantons avec une population âgée.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral propose un mécanisme de compensation, dans le domaine des primes d'assurance-maladie, pour soutenir les cantons dont la population est la plus âgée.
+      facts: [f1]
+    - text: Selon le développement, l'arrivée de personnes âgées et le départ de jeunes influencent négativement les primes au Tessin.
+      facts: [f2]
+    - text: Le Conseil fédéral argumente qu'un tel mécanisme contredirait le principe de la couverture des coûts au niveau cantonal.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de l'aide pour les primes d'assurance-maladie.
+      facts: [f1]
+    - text: Cette aide doit soutenir les cantons avec beaucoup de personnes âgées.
+      facts: [f1]
+    - text: Selon le développement, des personnes âgées s'installent au Tessin.
+      facts: [f2]
+    - text: Selon le développement, cela influence négativement les primes.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede un meccanismo di compensazione per i premi cassa malati per i Cantoni con popolazione più anziana.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale proponga un meccanismo di compensazione in materia di premi di assicurazione malattia per sostenere i Cantoni con la popolazione più anziana.
+      facts: [f1]
+    - text: Secondo la motivazione, l'arrivo di persone anziane e la partenza di giovani influenzano negativamente i premi in Ticino.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che un tale meccanismo contraddirebbe il principio della copertura dei costi cantonali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede aiuto per i premi cassa malati.
+      facts: [f1]
+    - text: L'aiuto deve sostenere i Cantoni con molte persone anziane.
+      facts: [f1]
+    - text: Secondo la motivazione, in Ticino arrivano persone anziane.
+      facts: [f2]
+    - text: Secondo la motivazione, questo influenza negativamente i premi.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen Ausgleichsmechanismus bei den Krankenkassenprämien zur Unterstützung von Kantonen mit einer besonders alten Bevölkerung vorzuschlagen.
+  quote: Der Bundesrat wird beauftragt, bei den Krankenkassenprämien einen Ausgleichsmechanismus vorzuschlagen, mit dem die Kantone mit der ältesten Bevölkerung unterstützt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Zuzug älterer Menschen und der Wegzug junger Menschen die Krankenkassenprämien im Tessin negativ beeinflussen.
+  quote: Dieses zweiseitige Phänomen (Zuzug älterer Menschen und Wegzug junger Menschen) schadet dem Tessin auch in Bezug auf die Krankenkassenprämien.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat berücksichtigt der nationale Finanzausgleich über eine soziodemographische Komponente im Lastenausgleich bereits Kosten aufgrund der Bevölkerungsstruktur, einschliesslich des Alters.
+  quote: Der NFA enthält bereits eine soziodemographische Komponente innerhalb des Lastenausgleichs, der die Kosten aufgrund der Bevölkerungsstruktur, u.a. des Alters, berücksichtigt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein Ausgleichsmechanismus nach Altersstruktur dem Prinzip der kantonalen Kostendeckung bei den Prämien widersprechen würde.
+  quote: Die Einführung eines Ausgleichsmechanismus’ nach Altersstruktur der kantonalen Bevölkerung wäre systemfremd und widerspräche dem Prinzip der kantonalen Kostendeckung bei den Prämien.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4566bbbaa6fd
+    kindHashes:
+      teaser: 13c6e509f0ce
+      summary: 0718dfded09f
+      summaryEasy: 238ecbddbdb1
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10023
+      outputTokens: 2813
+      seconds: 15.7
+      calls: 6
+      chf: 0.014453
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«s''installent»: Der deutsche Satz sagt nur ''ziehen zu'', nicht ''siedeln sich an/wohnen bleiben'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5f4a9b22f322a0f2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234157
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16961
+    outputTokens: 1621
+    seconds: 19.7
+    calls: 8
+    chf: 0.004041
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«gibt es im Tessin viele alte Menschen»: Das Zitat spricht von Zuzug älterer Menschen und Wegzug junger Menschen, nicht davon, dass es im Tessin viele alte Menschen gibt.'
+    previous:
+      de.summaryEasy.3: Laut Begründung gibt es im Tessin viele alte Menschen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 24.079, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240079
+number: '24.079'
+title:
+  de: «Für eine engagierte Schweiz (Service-citoyen-Initiative)». Volksinitiative
+  fr: «Pour une Suisse qui s’engage (initiative service citoyen)». Initiative populaire
+  it: «Per una Svizzera che si impegna (Iniziativa Servizio civico)». Iniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Für eine engagierte Schweiz (Service-citoyen-Initiative)» will eine allgemeine Dienstpflicht.
+      facts: [f1]
+    summary:
+    - text: Die Volksinitiative verlangt, dass jede Person mit Schweizer Bürgerrecht einen Dienst zugunsten der Allgemeinheit und der Umwelt leistet.
+      facts: [f1]
+    summaryEasy:
+    - text: Die Volksinitiative will eine neue Pflicht.
+      facts: [f1]
+    - text: Alle Schweizer Bürger sollen einen Dienst für die Allgemeinheit und die Umwelt leisten.
+      facts: [f1]
+    - text: Das kann der Militärdienst oder ein anderer Milizdienst sein.
+      facts: [f2]
+    - text: Auch Personen ohne Schweizer Bürgerrecht könnten diesen Dienst leisten müssen.
+      facts: [f3]
+    - text: Der Bundesrat will die Initiative ablehnen.
+      facts: [f4]
+    - text: Laut Bundesrat ist die Dienstpflicht für alle nicht sinnvoll.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: L’initiative populaire « Pour une Suisse qui s’engage (initiative service citoyen) » veut une obligation de servir générale.
+      facts: [f1]
+    summary:
+    - text: L’initiative populaire demande que toute personne de nationalité suisse effectue un service au bénéfice de la collectivité et de l’environnement.
+      facts: [f1]
+    summaryEasy:
+    - text: L’initiative populaire veut une nouvelle obligation.
+      facts: [f1]
+    - text: Tous les citoyens suisses doivent rendre un service pour la collectivité et l’environnement.
+      facts: [f1]
+    - text: Cela peut être le service militaire ou un autre service de milice.
+      facts: [f2]
+    - text: Des personnes sans nationalité suisse pourraient aussi devoir effectuer ce service.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de l’initiative.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, l’obligation de servir pour tous n’est pas utile.
+      facts: [f5]
+  it:
+    teaser:
+    - text: L'iniziativa popolare «Per una Svizzera che si impegna (Iniziativa Servizio civico)» vuole un obbligo generale di prestare servizio.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa popolare chiede che ogni persona con cittadinanza svizzera presti un servizio a beneficio della collettività e dell'ambiente.
+      facts: [f1]
+    summaryEasy:
+    - text: L'iniziativa popolare vuole un nuovo obbligo.
+      facts: [f1]
+    - text: Tutti i cittadini svizzeri devono prestare un servizio per la collettività e l'ambiente.
+      facts: [f1]
+    - text: Può essere il servizio militare o un altro servizio di milizia.
+      facts: [f2]
+    - text: Anche chi non ha la cittadinanza svizzera potrebbe dover prestare questo servizio.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere l'iniziativa.
+      facts: [f4]
+    - text: Secondo il Consiglio federale l'obbligo di servizio per tutti non è sensato.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative sieht vor, dass jede Person mit Schweizer Bürgerrecht einen Dienst zugunsten der Allgemeinheit und der Umwelt leistet.
+  quote: Die Initiative sieht vor, dass jede Person mit Schweizer Bürgerrecht einen «Dienst zugunsten der Allgemeinheit und der Umwelt» leistet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Dieser Dienst soll entweder als Militärdienst oder in Form eines anderen, gleichwertigen und gesetzlich anerkannten Milizdienstes erbracht werden.
+  quote: Dieser Dienst soll entweder als Militärdienst oder in Form eines «anderen, gleichwertigen und gesetzlich anerkannten Milizdienstes» geleistet werden
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Initiativtext könnte der Gesetzgeber festlegen, dass auch Personen ohne Schweizer Bürgerrecht diesen Dienst leisten müssen.
+  quote: Gemäss Initiativtext kann der Gesetzgeber vorsehen, dass auch Personen ohne Schweizer Bürgerrecht einen solchen Dienst leisten müssen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat empfiehlt den eidgenössischen Räten, die Initiative ohne Gegenentwurf abzulehnen.
+  quote: Der Bundesrat verabschiedete an seiner Sitzung vom 16. Oktober 2024 die Botschaft zur Volksinitiative «Für eine engagierte Schweiz» («Service-citoyen-Initiative») und empfahl den eidgenössischen Räten, die Initiative ohne Gegenentwurf abzulehnen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Nach Ansicht des Bundesrates ist die Ausdehnung der Dienstpflicht auf die gesamte Bevölkerung nicht gerechtfertigt oder sinnvoll.
+  quote: Die Ausdehnung der Dienstpflicht auf die gesamte Bevölkerung erachtet er weder als gerechtfertigt noch als sinnvoll, da bei einer Umsetzung der Initiative viel mehr Personen rekrutiert würden als für die Erfüllung der Aufgaben der Sicherheitsorgane benötigt.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 6
+    detail: sinnvoll
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: sensat
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: cdae9f0b9494
+    kindHashes:
+      teaser: 835de52a2120
+      summary: 3eba2ab1884b
+      summaryEasy: 2eb3fb7403b0
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4896
+      outputTokens: 760
+      seconds: 4.3
+      calls: 3
+      chf: 0.005218
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvelle»: Der deutsche Satz sagt nur «eine Pflicht», nicht «eine neue Pflicht».'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:25+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f81a46e529592da6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240079
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8746
+    outputTokens: 1232
+    seconds: 14.2
+    calls: 4
+    chf: 0.002242
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

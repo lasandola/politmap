@@ -1,0 +1,256 @@
+# KI-Texte zu Geschäft 21.511, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210511
+number: '21.511'
+title:
+  de: Gleichstellung von Witwen und Witwern, sobald das letzte Kind die Volljährigkeit erreicht
+  fr: Egalité pour les veuves et les veufs dès que le dernier des enfants atteint l'âge de 18 ans
+  it: Uguaglianza per le vedove e i vedovi dopo che l'ultimo figlio ha compiuto 18 anni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Gleichstellung von Witwen und Witwern.
+      facts: [f4]
+    summary:
+    - text: Die parlamentarische Initiative fordert die Aufhebung von Artikel 24 Absatz 2 des Bundesgesetzes über die Alters- und Hinterlassenenversicherung (AHVG).
+      facts: [f1]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung im Gesetz für Renten.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'égalité entre les veuves et les veufs.
+      facts: [f4]
+    summary:
+    - text: L'initiative parlementaire demande l'abrogation de l'art. 24 al. 2 de la loi fédérale sur l'assurance-vieillesse et survivants (LAVS).
+      facts: [f1]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer la loi sur les rentes.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'uguaglianza tra vedove e vedovi.
+      facts: [f4]
+    summary:
+    - text: L'iniziativa parlamentare chiede l'abrogazione dell'articolo 24 capoverso 2 della Legge federale sull'assicurazione per l'età e per i superstiti (LAVS).
+      facts: [f1]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la legge sulle rendite.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Aufhebung von Artikel 24 Absatz 2 des Bundesgesetzes über die Alters- und Hinterlassenenversicherung (AHVG).
+  quote: Um diese krasse Diskriminierung aus der Welt zu schaffen, soll Artikel 24 Absatz 2 des Bundesgesetzes über die Alters- und Hinterlassenenversicherung (AHVG) aufgehoben werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Anspruch auf die Witwerrente derzeit erlischt, wenn das letzte Kind das 18. Lebensjahr vollendet hat.
+  quote: Diese Bestimmung sieht vor, dass der Anspruch auf die Witwerrente erlischt, wenn das letzte Kind des Witwers das 18. Lebensjahr vollendet hat.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung erlischt der Anspruch einer Witwe hingegen nur bei einer Wiederverheiratung oder im Todesfall.
+  quote: Der Anspruch einer Witwe erlischt hingegen lediglich im Falle einer Wiederverheiratung oder im Todesfall.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel ist es, die Gesetzgebung so anzupassen, dass das Recht auf die Rente auch für Witwer gilt.
+  quote: Daher soll die Gesetzgebung dahingehend angepasst werden, dass dieses Recht auch für Witwer gilt.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf ein Urteil des Europäischen Gerichtshofs für Menschenrechte, welches den diskriminierenden Charakter von Artikel 24 Absatz 2 AHVG bestätigt hat.
+  quote: Der Gerichtshof hat den diskriminierenden Charakter von Artikel 24 Absatz 2 AHVG bestätigt, wonach der Anspruch auf Witwerrente eines Witwers nur bis zum 18. Geburtstag des jüngsten Kindes gilt
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 23.8, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 085be554c985
+    kindHashes:
+      teaser: ff077f420d37
+      summary: 1371543a24e5
+      summaryEasy: 8c60b39f1fea
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 7414
+      outputTokens: 827
+      seconds: 6.9
+      calls: 6
+      chf: 0.006929
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«loi sur les rentes»: Der deutsche Satz sagt ''Gesetz für Renten'', nicht ''loi sur les rentes'' im Sinne eines Rentengesetzes; die französische Übersetzung verwendet die amtliche Bezeichnung nicht, aber die Bedeutung ist ähnlich. Jedoch: Der deutsche Satz sagt ''eine Änderung im Gesetz für Renten'', die französische Version sagt ''changer la loi sur les rentes'' – hier ist keine Tatsachenänderung, aber ''loi sur les rentes'' ist keine amtliche Bezeichnung. Bei genauerer Prüfung: Der deutsche Satz ist allgemeiner (''Gesetz für Renten''), die französische Version spezifischer (''loi sur les rentes''). Kein Befund nach den Regeln.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:30+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:94416517acf480d2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210511
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 12524
+    outputTokens: 962
+    seconds: 12.6
+    calls: 7
+    chf: 0.00289
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«bei der Hinterlassenenrente»: Die Zitate und amtlichen Angaben sprechen von Gleichstellung von Witwen und Witwern allgemein bzw. nach Volljährigkeit des letzten Kindes, nicht explizit von ''Hinterlassenenrente'' als Rentenart.'
+    previous:
+      de.teaser.1: Eine parlamentarische Initiative verlangt die Gleichstellung von Witwen und Witwern bei der Hinterlassenenrente.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]

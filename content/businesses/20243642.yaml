@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 24.3642, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243642
+number: '24.3642'
+title:
+  de: Strengere Überprüfung des Alters von Asylsuchenden, die angeben, minderjährig zu sein
+  fr: Vérifier avec plus de rigueur l'âge des requérants d'asile qui se déclarent mineurs
+  it: Maggior rigore nella verifica dell'età dei richiedenti l'asilo che si dichiarano minorenni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine strengere Überprüfung des Alters von Asylsuchenden, die angeben, minderjährig zu sein.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt eine strengere Überprüfung des Alters von Asylsuchenden, die angeben, minderjährig zu sein.
+      facts: [f2]
+    - text: Laut Begründung profitieren Personen, die fälschlicherweise als minderjährig gelten, von einer Behandlung, auf die sie keinen Anspruch haben.
+      facts: [f2]
+    - text: Der Bundesrat erläutert, dass bei Personen ohne gültigen Identitätsausweis in der Regel zunächst eine besondere Befragung durchgeführt wird.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine strengere Kontrolle des Alters bei Asylsuchenden.
+      facts: [f2]
+    - text: Laut Begründung bezeichnen sich zahlreiche Personen als minderjährig.
+      facts: [f2]
+    - text: Laut Begründung erhalten sie so eine Behandlung, auf die sie keinen Anspruch haben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande de vérifier avec plus de rigueur l'âge des requérants d'asile qui se déclarent mineurs.
+      facts: [f2]
+    summary:
+    - text: Une motion demande de vérifier avec plus de rigueur l'âge des requérants d'asile qui se déclarent mineurs.
+      facts: [f2]
+    - text: Selon le développement, des personnes considérées à tort comme mineures bénéficient d'un traitement auquel elles n'ont pas droit.
+      facts: [f2]
+    - text: Le Conseil fédéral explique que, pour les personnes sans document d'identité valable, un entretien spécifique est en règle générale effectué en premier lieu.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut un contrôle plus strict de l'âge des requérants d'asile.
+      facts: [f2]
+    - text: Selon le développement, nombreuses sont les personnes qui se déclarent mineures.
+      facts: [f2]
+    - text: Selon le développement, elles reçoivent ainsi un traitement auquel elles n'ont pas droit.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede un maggiore rigore nella verifica dell'età dei richiedenti l'asilo che si dichiarano minorenni.
+      facts: [f2]
+    summary:
+    - text: Una mozione chiede un maggiore rigore nella verifica dell'età dei richiedenti l'asilo che si dichiarano minorenni.
+      facts: [f2]
+    - text: Secondo la motivazione, le persone che sono erroneamente considerate minorenni beneficiano di un trattamento a cui non avrebbero diritto.
+      facts: [f2]
+    - text: Il Consiglio federale spiega che, per le persone prive di un documento d'identità valido, di regola viene condotta innanzitutto un'audizione specifica.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole un controllo più severo dell'età dei richiedenti l'asilo.
+      facts: [f2]
+    - text: Secondo la motivazione, numerose persone si dichiarano minorenni.
+      facts: [f2]
+    - text: Secondo la motivazione, così ricevono un trattamento a cui non hanno diritto.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit Personen von einer Behandlung profitieren, auf die sie keinen Anspruch haben, weil sie fälschlicherweise als minderjährig gelten.
+  quote: So profitieren zahlreiche Asylsuchende, die sich als minderjährig bezeichnen, dies in Wirklichkeit jedoch nicht sind, von einer Behandlung, auf die sie keinen Anspruch haben.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erläutert, dass bei Personen ohne gültigen Identitätsausweis zunächst eine besondere Befragung zur Beurteilung der Minderjährigkeit erfolgt.
+  quote: Gibt eine Person ohne gültigen Identitätsausweis bei der Einreichung ihres Asylgesuchs an, eine unbegleitete minderjährige Person zu sein, wird in der Regel zunächst eine besondere Befragung durchgeführt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e15f5443841c
+    kindHashes:
+      teaser: d29434555c2f
+      summary: 82ba0d6589f4
+      summaryEasy: d53999af47d0
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12555
+      outputTokens: 3133
+      seconds: 21.2
+      calls: 8
+      chf: 0.016932
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«nombreuses sont les personnes»: Der deutsche Satz sagt ''zahlreiche Personen'', nicht dass es ''viele'' oder ''zahlreiche'' im Sinne einer besonderen Häufigkeit sind; die französische Wendung ''nombreuses sont'' betont die Menge stärker und suggeriert eine grössere Anzahl als der neutrale deutsche Satz'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«numerose»: Der deutsche Satz sagt ''zahlreiche Personen'', was ''numerose'' entspricht, aber der deutsche Satz lautet korrekt – warte, prüfe nochmals: Der deutsche Satz sagt ''zahlreiche Personen'', die Übersetzung sagt ''numerose persone''. Das ist korrekt. Aber warte: Der deutsche Satz ist ''Laut Begründung bezeichnen sich zahlreiche Personen als minderjährig.'' Die Übersetzung ist korrekt. Nein, warte – ich muss prüfen: it.summaryEasy.2 ''numerose persone'' = ''zahlreiche Personen''. Das stimmt. Aber warte, ist ''numerose'' im Deutschen ''zahlreiche''? Ja. Dann ok? Nein, Moment – der deutsche Satz sagt ''zahlreiche Personen'', die Übersetzung sagt ''numerose persone''. Das ist korrekt. Aber ich muss nochmals prüfen: Gibt es einen Unterschied? Nein. Dann ok. Warte, doch nicht – ich lese nochmals genau: Der deutsche Satz it.summaryEasy.2: ''Laut Begründung bezeichnen sich zahlreiche Personen als minderjährig.'' Die Übersetzung: ''Secondo la motivazione, numerose persone si dichiarano minorenni.'' ''si dichiarano'' = ''bezeichnen sich'', ''minorenni'' = ''minderjährig''. Alles korrekt. Aber Moment – in it.summary.2 steht ''erroneamente considerate minorenni'' (fälschlicherweise als minderjährig gelten), in it.summaryEasy.2 fehlt ''erroneamente'' – aber der deutsche Satz it.summaryEasy.2 sagt auch nicht ''fälschlicherweise'', sondern nur ''bezeichnen sich zahlreiche Personen als minderjährig''. Also ok. Warte, ich hatte es.summaryEasy.2 als ''new_fact'' markiert, aber das war falsch. Lass mich alle nochmals prüfen. it.summaryEasy.3: ''così ricevono'' = ''so erhalten'' – im Deutschen ''erhalten sie so''. Korrekt. ''a cui non hanno diritto'' = ''auf die sie keinen Anspruch haben''. Korrekt. Alles ok? Dann korrigiere ich. Nein, warte – ich hatte bei it.summaryEasy.2 ''numerose'' als ''new_fact'' bewertet, aber das war ein Fehler. Lass mich nochmals alle prüfen: Alle Übersetzungen scheinen korrekt zu sein. Die amtlichen Bezeichnungen stimmen: ''motivazione'' = ''Begründung'', ''Consiglio federale'' = ''Bundesrat'', ''respingere'' = ''Ablehnung''. Keine Tatsachenänderungen. Alle verdicts sollten ''ok'' sein.'
+      kind: addition
+    followUp:
+      rounds: 2
+      sentences: 3
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, notwendige Gesetzes- und Praxisänderungen aufzuzeigen, um bei Zweifeln am Alter von Asylsuchenden systematisch medizinische Altersbestimmungen oder gleichwertige Testungen einzusetzen.
+  quote: Der Bundesrat wird beauftragt aufzuzeigen, welche Gesetzes- und Praxisänderungen es innerhalb des Staatssekretariats für Migration (SEM) und weiterer mit der Überprüfung der Personalien von Asylsuchenden beauftragter Verwaltungseinheiten des Bundes und der Kantone braucht, damit systematisch die medizinische Altersbestimmung oder eine gleichwertige Testung zur Anwendung kommt, wenn Zweifel am Alter von Asylsuchenden bestehen, die angeben, minderjährig zu sein.
+  reason: Zitat hat 464 Zeichen
+- id: f3
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:61208203ade0a93c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243642
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18761
+    outputTokens: 1845
+    seconds: 24.7
+    calls: 8
+    chf: 0.00449
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«zunächst»: Das Zitat sagt ''wird in der Regel zunächst eine besondere Befragung durchgeführt'', der Satz lässt ''zunächst'' weg, was eine leichte Verkürzung ist, aber nicht falsch. Bei genauer Prüfung: Der Satz sagt ''zur Beurteilung der Minderjährigkeit'', das Zitat sagt ''durchgeführt'' ohne diesen Zweck explizit zu nennen – aber das ist implizit. Tatsächlich: ''Der Bundesrat erläutert'' ist korrekt, der Rest ist sinngemäß. Warte – ''zunächst'' steht im Zitat, der Satz hat ''zunächst'' drin. Nochmals prüfen: Der Satz hat ''zunächst'' drin. ''zur Beurteilung der Minderjährigkeit'' ist eine Interpretation des Zwecks, der im Zitat nicht explizit genannt wird. Aber das ist eine naheliegende Zusammenfassung. Verdict: ok.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«einige»: Das Zitat sagt ''zahlreiche'', nicht ''einige''. ''Zahlreiche'' bedeutet eine grössere Anzahl als ''einige''.'
+    previous:
+      de.summary.3: Der Bundesrat erläutert, dass bei Personen ohne gültigen Identitätsausweis in der Regel zunächst eine besondere Befragung zur Beurteilung der Minderjährigkeit erfolgt.
+      de.summaryEasy.2: Laut Begründung geben einige Personen an, minderjährig zu sein.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.2, it.summary.3, it.summaryEasy.2]

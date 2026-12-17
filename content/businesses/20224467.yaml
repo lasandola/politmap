@@ -1,0 +1,336 @@
+# KI-Texte zu Geschäft 22.4467, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224467
+number: '22.4467'
+title:
+  de: Rasche Aufnahme von Verhandlungen mit Frankreich über ein neues Abkommen zur Vermeidung der Doppelbesteuerung auf dem Gebiet der Erbschaftssteuern
+  fr: Négocier rapidement avec la France une nouvelle convention en vue d'éviter les doubles impositions dans le domaine des impôts sur les successions
+  it: Negoziare rapidamente con la Francia una nuova Convenzione per evitare le doppie imposizioni in materia di imposte sulle successioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat rasch Verhandlungen mit Frankreich über ein Abkommen gegen Doppelbesteuerung aufnimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Verhandlungen mit Frankreich über ein Abkommen zur Vermeidung der Doppelbesteuerung bei Erbschaftssteuern, da seit dem 1. Januar 2015 kein solches Abkommen mehr besteht.
+      facts: [f1, f2]
+    - text: Laut Bundesrat ist nicht sicher, ob Frankreich erneut bereit sein wird, Zugeständnisse zu machen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert neue Verhandlungen mit Frankreich.
+      facts: [f1]
+    - text: Es geht um Steuern bei Erbschaften.
+      facts: [f1]
+    - text: Laut Begründung gibt es seit dem 1. Januar 2015 kein Abkommen mehr.
+      facts: [f2]
+    - text: Der Bundesrat weiss nicht, ob Frankreich wieder Verhandlungen will.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral entame rapidement des négociations avec la France pour un accord.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande des négociations avec la France pour une convention pour éviter les doubles impositions dans le domaine des impôts sur les successions, car aucun accord de ce type n'existe depuis le 1er janvier 2015.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, il n'est pas certain que la France soit de nouveau prête à faire des concessions.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de nouvelles négociations avec la France.
+      facts: [f1]
+    - text: Il s'agit des impôts sur les successions.
+      facts: [f1]
+    - text: Selon le développement, il n'y a plus d'accord depuis le 1er janvier 2015.
+      facts: [f2]
+    - text: Le Conseil fédéral ne sait pas si la France veut négocier.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale avvii rapidamente negoziati con la Francia per un accordo contro la doppia imposizione.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede negoziati con la Francia per una convenzione per evitare le doppie imposizioni in materia di imposte sulle successioni, poiché dal 1° gennaio 2015 non esiste più un tale accordo.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale non è certo che la Francia sia disposta a fare nuovamente delle concessioni.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede nuovi negoziati con la Francia.
+      facts: [f1]
+    - text: Riguarda le imposte sulle successioni.
+      facts: [f1]
+    - text: Secondo la motivazione, non esiste più un accordo dal 1° gennaio 2015.
+      facts: [f2]
+    - text: Il Consiglio federale non sa se la Francia voglia nuovi negoziati.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll rasch Verhandlungen mit Frankreich über ein Abkommen zur Vermeidung der Doppelbesteuerung bei Erbschaftssteuern aufnehmen.
+  quote: Der Bundesrat wird beauftragt, rasch Verhandlungen mit Frankreich über ein Abkommen zur Vermeidung der Doppelbesteuerung auf dem Gebiet der Erbschaftssteuern aufzunehmen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung besteht seit dem 1. Januar 2015 kein Doppelbesteuerungsabkommen mehr zwischen der Schweiz und Frankreich für Erbschaften.
+  quote: Seit dem 1. Januar 2015 besteht zwischen der Schweiz und Frankreich in Bezug auf Erbschaften kein Doppelbesteuerungsabkommen mehr.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das französische Recht die Veranlagung sowohl an den Wohnsitz der verstorbenen Person als auch an den Wohnsitz der Erben knüpft.
+  quote: während im schweizerischen Recht der Wohnsitz der oder des Verstorbenen für die Veranlagung der Erbschaftssteuer massgebend ist, sieht das französische Recht vor, dass die Veranlagungsverfügung sowohl an den Wohnsitz der verstorbenen Person als auch an den Wohnsitz der Erbin oder des Erben anknüpft.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann es bei Vermögenswerten in Frankreich zu einer Gesamtsteuer von 115 Prozent kommen, sofern es sich nicht um Nachkommen oder Ehegatten handelt.
+  quote: Dies kann im Einzelfall dazu führen, dass der gesamte Erbschaftssteuersatz auf diesen in Frankreich gelegenen Vermögenswerten - nicht jedoch auf ausserhalb Frankreichs gelegenen - 115 Prozent beträgt. Ausgeschlossen ist eine solche Situation bei Nachkommen und Ehegatten.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass ein revidiertes Abkommen vom 11. Juli 2013 von den eidgenössischen Räten abgelehnt wurde.
+  quote: Das revidierte Abkommen wurde am 11. Juli 2013 unterzeichnet. Es wurde jedoch von den eidgenössischen Räten abgelehnt.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ungewiss, ob Frankreich erneut bereit wäre, Verhandlungen aufzunehmen oder Zugeständnisse zu machen.
+  quote: Es ist nicht sicher, ob Frankreich erneut bereit sein wird, solche Zugeständnisse zu machen. Wenn neue Verhandlungen aufgenommen würden, wäre die ausgehandelte Lösung höchstwahrscheinlich identisch oder weniger günstig als diejenige, die 2013 abgelehnt wurde, sofern Frankreich überhaupt bereit ist, die Verhandlungen wieder aufzunehmen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: dcc0bd4e381b
+    kindHashes:
+      teaser: 45f3e58adc83
+      summary: e4ba46acd01c
+      summaryEasy: 8f520d5e9afa
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10271
+      outputTokens: 2537
+      seconds: 12.0
+      calls: 6
+      chf: 0.013774
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«pour un accord»: Der deutsche Satz sagt ''über ein Abkommen gegen Doppelbesteuerung'', die Übersetzung lässt ''gegen Doppelbesteuerung'' weg'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«de nouvelles»: Der deutsche Satz sagt nur ''Verhandlungen'', nicht ''neue Verhandlungen'''
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Selon le développement'' – ''développement'' ist die amtliche Bezeichnung für die Begründung eines Vorstosses, aber der deutsche Satz sagt explizit ''Begründung'', nicht ''Entwicklung''. Allerdings ist ''développement'' die korrekte amtliche Übersetzung für ''Begründung'' bei Vorstössen. Bei genauerem Hinsehen: Der deutsche Satz sagt ''Laut Begründung'', was im Kontext der Parlamentsdienste ''développement'' entspricht. Dies ist korrekt.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«ne sait pas»: Der deutsche Satz sagt ''weiss nicht'', was ''ne sait pas'' entspricht – aber der deutsche Satz sagt ''ob Frankreich wieder Verhandlungen will'', die Übersetzung sagt ''si la France veut négocier''. ''Wieder'' fehlt, aber das ist keine Tatsachenänderung. Bei genauerem Hinsehen: ''wieder Verhandlungen will'' vs ''veut négocier'' – ''wieder'' fehlt, aber dies ändert keine Tatsache. Allerdings: Der deutsche Satz sagt ''wieder'', was eine Erwartung der Wiederaufnahme impliziert, während ''veut négocier'' neutraler ist. Keine Tatsachenänderung.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«voglia nuovi negoziati»: Der deutsche Satz sagt «ob Frankreich wieder Verhandlungen will», nicht «ob Frankreich neue Verhandlungen will». «Wieder» bedeutet Wiederaufnahme früherer Verhandlungen, «nuovi» suggeriert neue/andere Verhandlungen.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5209/20261211T151955Z
+  downloadedAt: '2026-12-11T15:20:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6103bd0871e59f3f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224467
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19109
+    outputTokens: 1988
+    seconds: 26.0
+    calls: 8
+    chf: 0.004617
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Bundesrat ist ungewiss, ob Frankreich erneut bereit wäre, Verhandlungen aufzunehmen»: Das Zitat sagt, es sei nicht sicher, ob Frankreich Zugeständnisse machen würde, und erwähnt die Bereitschaft zur Aufnahme von Verhandlungen nur als Bedingung («sofern Frankreich überhaupt bereit ist»), nicht als eigene Unsicherheit. Die Zuschreibung «Laut Bundesrat» ist zudem irreführend, da das Zitat aus der Stellungnahme des Bundesrats stammt, nicht aus dessen Antwort.'
+    previous:
+      de.summary.2: Laut Bundesrat ist ungewiss, ob Frankreich erneut bereit wäre, Verhandlungen aufzunehmen oder Zugeständnisse zu machen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

@@ -1,0 +1,352 @@
+# KI-Texte zu Geschäft 24.070, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240070
+number: '24.070'
+title:
+  de: Bundesgesetz über die Ergänzungsleistungen zur AHV/IV (Leistungen für Hilfe und Betreuung zu Hause). Änderung
+  fr: Loi fédérale sur les prestations complémentaires à l’AVS/AI ( Prestations d'aide et d'assistance à domicile). Modification
+  it: Legge federale sulle prestazioni complementari all’AVS/AI (Prestazioni di aiuto e assistenza a domicilio). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Autonomie älterer Menschen und das Wohnen im eigenen Zuhause fördern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat plant neue Leistungen für Hilfe und Betreuung zu Hause für AHV- und IV-Rentnerinnen und -Rentner mit Ergänzungsleistungen.
+      facts: [f2]
+    - text: Die Leistungen wie Notrufsysteme oder Haushaltshilfe sollen als vorschüssige Pauschalen bei festgestelltem Bedarf ausgezahlt werden.
+      facts: [f3, f4]
+    - text: Für barrierefreie Mieten und Wohnungsanpassungen soll der effektive Betrag vergütet werden.
+      facts: [f5]
+    - text: Laut Bundesrat sollen die Kantone die Kosten vollständig tragen, wobei die Zusatzkosten für 2030 auf etwa 340 bis 730 Millionen Franken bei Einsparungen von 280 Millionen Franken geschätzt werden.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Der Bundesrat will älteren Menschen helfen, zu Hause zu wohnen.
+      facts: [f1]
+    - text: Rentner mit Ergänzungsleistungen sollen Geld für Hilfe zu Hause bekommen.
+      facts: [f2]
+    - text: Das Geld gibt es als Pauschale bei einem Bedarf.
+      facts: [f3]
+    - text: Dazu gehören zum Beispiel Notrufsysteme oder eine Haushaltshilfe.
+      facts: [f4]
+    - text: Die Kosten für barrierefreie Wohnungen werden effektiv vergütet.
+      facts: [f5]
+    - text: Laut Bundesrat bezahlen die Kantone diese Kosten vollständig.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut promouvoir l'autonomie des personnes âgées et le maintien à domicile.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral prévoit de nouvelles prestations d'aide et d'assistance à domicile pour les rentiers AVS et AI bénéficiant de prestations complémentaires.
+      facts: [f2]
+    - text: Les prestations, telles que les systèmes d'appel d'urgence ou l'aide au ménage, seraient versées sous forme de forfaits à l'avance lorsque le besoin est avéré.
+      facts: [f3, f4]
+    - text: Pour les loyers de logements adaptés et les adaptations du logement, le montant effectif serait remboursé.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, les cantons doivent en assumer l'intégralité des coûts, les coûts supplémentaires pour 2030 étant estimés entre environ 340 et 730 millions de francs, pour des économies de 280 millions de francs.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Le Conseil fédéral veut aider les personnes âgées à vivre chez elles.
+      facts: [f1]
+    - text: Les rentiers avec prestations complémentaires recevraient de l'argent pour l'aide à domicile.
+      facts: [f2]
+    - text: Cet argent est versé sous forme de forfait en cas de besoin.
+      facts: [f3]
+    - text: Cela comprend par exemple les systèmes d'appel d'urgence ou l'aide au ménage.
+      facts: [f4]
+    - text: Les frais pour les logements adaptés sont remboursés selon le montant effectif.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, les cantons paient l'intégralité de ces coûts.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende promuovere l¢autonomia delle persone anziane e la permanenza nella propria abitazione.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale pianifica nuove prestazioni di aiuto e assistenza a domicilio per i beneficiari di rendite AVS e AI che percepiscono prestazioni complementari.
+      facts: [f2]
+    - text: Prestazioni come i sistemi di chiamate d’emergenza o l’aiuto nell’economia domestica dovrebbero essere versate come importi forfettari anticipati in caso di bisogno accertato.
+      facts: [f3, f4]
+    - text: Per la locazione di appartamenti privi di barriere architettoniche e gli adeguamenti dell’alloggio dovrebbe essere rimborsato l’importo effettivo.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, i Cantoni dovrebbero sostenerne interamente i costi; le spese supplementari per il 2030 sono stimate tra circa 340 e 730 milioni di franchi, a fronte di risparmi di 280 milioni di franchi.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Il Consiglio federale vuole aiutare le persone anziane a vivere a casa.
+      facts: [f1]
+    - text: Chi riceve prestazioni complementari deve ottenere denaro per l’aiuto a domicilio.
+      facts: [f2]
+    - text: Il denaro viene versato come importo forfettario in caso di bisogno.
+      facts: [f3]
+    - text: Questo include, per esempio, sistemi di chiamate d’emergenza o l’aiuto domestico.
+      facts: [f4]
+    - text: I costi per appartamenti senza barriere architettoniche sono rimborsati effettivamente.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, i Cantoni pagano interamente questi costi.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Autonomie älterer Menschen und das Wohnen im eigenen Zuhause zu fördern.
+  quote: Der Bundesrat will die Autonomie älterer Menschen und das Wohnen im eigenen Zuhause fördern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die geplanten Leistungen für Hilfe und Betreuung zu Hause sollen AHV- und IV-Rentnerinnen und -Rentnern zustehen, die Ergänzungsleistungen beziehen.
+  quote: Die neuen Leistungen für Hilfe und Betreuung zu Hause sollen nicht nur Altersrentnerinnen und -rentnern mit EL zustehen, sondern auch Bezügerinnen und Bezügern einer IV-Rente mit EL.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Leistungen für Hilfe und Betreuung zu Hause sollen als vorschüssige Pauschalen ausgezahlt werden, sofern ein Bedarf festgestellt wurde.
+  quote: Die Leistungen der EL für Hilfe und Betreuung zu Hause, mit welchen das betreute Wohnen unterstützt werden soll, sollen in Form einer Pauschale vorschüssig an die EL beziehende Person ausgerichtet werden, wenn ein entsprechender Bedarf festgestellt worden ist.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Zu den Leistungen gehören je nach Bedarf Notrufsysteme, Haushaltshilfe, Mahlzeitendienste sowie Fahr- oder Begleitdienste.
+  quote: |-
+    Die Leistungen umfassen je nach Bedarf:
+    Notrufsystem
+    Haushaltshilfe
+    Mahlzeitendienst
+    Fahr- oder Begleitdienst
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Für die Miete barrierefreier Wohnungen und entsprechende Wohnungsanpassungen soll der effektive Betrag vergütet werden.
+  quote: Beim Zuschlag für die Miete einer barrierefreien Wohnung und der Kostenvergütung von entsprechenden Wohnungsanpassungen (Schwellen, Handläufe usw.) soll jeweils der effektive Betrag vergütet werden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen die Leistungen vollständig von den Kantonen getragen werden.
+  quote: Sie sollen, wie auch die Zuschläge fürs Wohnen, den Krankheits- und Behinderungskosten zugeordnet und damit vollständig von den Kantonen getragen werden.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die zusätzlichen Kosten für die Kantone werden für das Jahr 2030 auf etwa 340 bis 730 Millionen Franken geschätzt, bei gleichzeitigen Einsparungen von 280 Millionen Franken.
+  quote: Die zusätzlichen Kosten für die Kantone werden für das Jahr 2030 auf rund 340 bis 730 Millionen Franken bei Einsparungen von 280 Millionen geschätzt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 647 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 708 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 3c716b77601d
+    kindHashes:
+      teaser: 933e5ab08117
+      summary: 79907041c949
+      summaryEasy: '352251360363'
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6135
+      outputTokens: 1405
+      seconds: 6.0
+      calls: 3
+      chf: 0.007896
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«les coûts supplémentaires pour 2030 étant estimés entre environ 340 et 730 millions de francs, pour des économies de 280 millions de francs»: Der deutsche Satz sagt ''bei Einsparungen von 280 Millionen Franken'', nicht ''für des économies''. Die französische Formulierung mit ''pour'' stellt die Einsparungen als Zweck oder Gegenleistung dar, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«les frais pour les logements adaptés»: Der deutsche Satz sagt ''Die Kosten für barrierefreie Wohnungen'', die französische Übersetzung sagt ''les frais pour les logements adaptés'' (Kosten für angepasste Wohnungen). ''Logements adaptés'' bezieht sich auf Wohnungsanpassungen, nicht auf barrierefreie Wohnungen.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Chi riceve prestazioni complementari»: Der deutsche Satz sagt ''Rentner mit Ergänzungsleistungen'', die Übersetzung lässt ''Rentner'' weg und sagt nur ''Chi riceve prestazioni complementari'' (Wer Ergänzungsleistungen bezieht).'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«sono rimborsati effettivamente»: Der deutsche Satz sagt ''werden effektiv vergütet'' (sollen vergütet werden = Zukunft/Vorschrift), die Übersetzung sagt ''sono rimborsati effettivamente'' (werden tatsächlich erstattet = gegenwärtige Tatsache).'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«pagano»: Der deutsche Satz sagt ''sollen bezahlen'' (Zukunft/Vorschrift), die Übersetzung sagt ''pagano'' (bezahlen = gegenwärtige Tatsache).'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:24+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:7135e23f1e6c0b84
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240070
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8990
+    outputTokens: 1999
+    seconds: 20.5
+    calls: 4
+    chf: 0.002598
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

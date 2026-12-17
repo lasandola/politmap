@@ -1,0 +1,366 @@
+# KI-Texte zu Geschäft 23.4227, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234227
+number: '23.4227'
+title:
+  de: Hilflosenentschädigung. Streichung der Karenzfrist für Personen unter zwanzig Jahren mit einer chronischen Krankheit
+  fr: Allocation pour impotent. Pour une suppression du délai de carence pour les jeunes de moins de 20 ans atteints de maladies chroniques
+  it: Assegno per grandi invalidi. Sopprimere il termine d'attesa per i giovani di età inferiore ai 20 anni affetti da malattie croniche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aufhebung der zwölfmonatigen Karenzfrist bei der Hilflosenentschädigung für Personen unter 20 Jahren.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Gesetzesentwurf vorlegt, um die zwölfmonatige Karenzfrist für Kinder und Jugendliche unter zwanzig Jahren bei der Hilflosenentschädigung aufzuheben.
+      facts: [f1]
+    - text: Laut Begründung müssen ältere Kinder derzeit zwölf Monate warten; oft sieht sich die Mutter gezwungen, ihr Arbeitspensum ohne finanziellen Ausgleich zu reduzieren.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung bei der Hilflosenentschädigung.
+      facts: [f1]
+    - text: Kinder und Jugendliche unter 20 Jahren sollen keine Wartezeit von zwölf Monaten mehr haben.
+      facts: [f1]
+    - text: Laut Begründung muss die Mutter deshalb oft weniger arbeiten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande la suppression du délai de carence de douze mois pour l'allocation pour impotent pour les moins de 20 ans.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente un projet de normes légales pour supprimer le délai de carence de douze mois pour les enfants et les jeunes de moins de 20 ans ayant droit à une allocation pour impotent.
+      facts: [f1]
+    - text: Selon le développement, les enfants plus âgés doivent actuellement attendre douze mois; souvent, la mère se voit contrainte de réduire son temps d'activité professionnelle sans compensation financière.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un changement pour l'allocation pour impotent.
+      facts: [f1]
+    - text: Les jeunes de moins de 20 ans ne doivent plus attendre douze mois.
+      facts: [f1]
+    - text: Selon le développement, la mère doit donc souvent moins travailler.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di sopprimere il termine d'attesa di 12 mesi per l'assegno per grandi invalidi per i minori di 20 anni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un disegno di atto legislativo per sopprimere il termine d'attesa di 12 mesi per l'assegno per grandi invalidi per i bambini e i giovani di età inferiore ai 20 anni.
+      facts: [f1]
+    - text: Secondo la motivazione, i bambini più grandi devono attualmente attendere dodici mesi; spesso la madre si vede costretta a ridurre il proprio grado di occupazione senza un compenso finanziario.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un cambiamento per l'assegno per grandi invalidi.
+      facts: [f1]
+    - text: I giovani sotto i 20 anni non dovrebbero più attendere 12 mesi.
+      facts: [f1]
+    - text: Secondo la motivazione, per questo motivo la madre deve spesso lavorare meno.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament einen Gesetzesentwurf vorlegen, um die zwölfmonatige Karenzfrist für Kinder und Jugendliche unter zwanzig Jahren bei der Hilflosenentschädigung aufzuheben.
+  quote: Der Bundesrat wird beauftragt, dem Parlament einen Gesetzesentwurf vorzulegen, mit dem die zwölfmonatige Karenzfrist für Kinder und Jugendliche unter zwanzig Jahren, die Anspruch auf eine Hilflosenentschädigung haben, aufgehoben wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Karenzfrist für Kinder unter einem Jahr bereits entfällt, für ältere Kinder jedoch die gleichen Bestimmungen wie für Erwachsene gelten.
+  quote: Anders gesagt entfällt die Karenzfrist, wenn die Hilflosenentschädigung für Kinder unter einem Jahr beantragt wird. Für ältere Kinder und ihre Familie gelten die gleichen Bestimmungen wie für Erwachsene und sie müssen zwölf Monate warten, bevor sie die Entschädigung in Anspruch nehmen können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die aktuelle Regelung oft dazu, dass Mütter ihr Arbeitspensum ohne finanziellen Ausgleich reduzieren müssen.
+  quote: In der Mehrheit der Fälle sieht sich die Mutter gezwungen, ihr Arbeitspensum zu reduzieren, ohne dabei in den Genuss eines entsprechenden finanziellen Ausgleichs zu kommen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient die einjährige Wartezeit in der Invalidenversicherung dazu, die Dauerhaftigkeit des Hilfebedarfs abzuklären, insbesondere bei Minderjährigen mit möglichen Entwicklungsverzögerungen.
+  quote: In der IV dient die Wartezeit von einem Jahr dazu abzuklären, ob der Bedarf an Hilfe Dritter oder persönlicher Überwachung dauerhaft ist. Besonders wichtig ist die Wartezeit bei Minderjährigen, bei denen der Hilfebedarf im Vergleich zu einem gleichaltrigen gesunden Kind beurteilt wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass Verdienstausfälle von Eltern während der Wartezeit bereits durch eine seit Juli 2021 eingeführte Entschädigung kompensiert werden.
+  quote: Die per 1. Juli 2021 eingeführte Entschädigung für Eltern, die ein wegen Krankheit oder Unfall gesundheitlich schwer beeinträchtigtes Kind betreuen (Art. 16n ff. des Bundesgesetzes über den Erwerbsersatz; SR 834.1), hat für betroffene Eltern eine deutliche Verbesserung gebracht.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: it
+    text: teaser
+    detail: 'nur de: [], nur it: [''12'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [], nur fr: [''20'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: it
+    text: summary
+    detail: 'nur de: [], nur it: [''20'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0054764459b4
+    kindHashes:
+      teaser: 49fc5e8a8159
+      summary: c08de52e9123
+      summaryEasy: 2f4558bdb888
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 15418
+      outputTokens: 5556
+      seconds: 39.7
+      calls: 10
+      chf: 0.025919
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les enfants plus âgés»: Der deutsche Satz sagt ''ältere Kinder'', die Übersetzung sagt ''les enfants plus âgés'' – ''ältere'' bedeutet hier ''größere/ältere Kinder'' im Sinne von ''nicht mehr Kleinkinder'', nicht ''besonders alte Kinder''. ''Plus âgés'' suggeriert eher ''höheres Alter'' als ''größer/älter im Vergleich zu Kleinkindern''.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», nicht «secondo la motivazione» – im italienischen Amtstext heisst die Begründung eines Vorstosses amtlich «motivazione», aber hier geht es um die Zuschreibung der Aussage, und «laut Begründung» ist keine direkte Zuschreibung an die Parlamentsdienste-Begründung, sondern an die Begründung der Motion. Dennoch: «Secondo la motivazione» ist die amtliche Entsprechung für «laut Begründung» bei Vorstössen. Warte – nein, der Befund ist: Der deutsche Satz sagt «Laut Begründung» ohne spezifischen Bezug, und «motivazione» ist der amtliche Begriff. Aber eigentlich ist dies korrekt. Nein, nochmals prüfen: Der deutsche Satz sagt «Laut Begründung» – das ist eine allgemeine Zuschreibung. Die Übersetzung «Secondo la motivazione» verwendet den amtlichen Begriff für die Begründung einer Mozione. Dies ist korrekt. Aber Moment – der deutsche Satz sagt nicht «Laut der Begründung der Motion» sondern nur «Laut Begründung». Die Übersetzung «Secondo la motivazione» ist präziser als der deutsche Satz, aber nicht falsch. Tatsächlich ist dies «ok». Doch halt: Ich muss prüfen, ob «motivazione» hier als Zuschreibung korrekt ist. Der Begriffsliste zufolge ist «motivazione» die amtliche Bezeichnung für «développement» im Französischen und die Begründung im Italienischen. Der deutsche Satz sagt «Laut Begründung» – das ist keine spezifische amtliche Bezeichnung, sondern allgemein. Die Übersetzung ist korrekt. Aber eigentlich ist hier ein Problem: Der deutsche Satz sagt «Laut Begründung» (ohne Artikel, ohne Spezifizierung), und die Übersetzung sagt «Secondo la motivazione» (mit Artikel). Das ist keine Tatsachenänderung. «ok».'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», nicht «Secondo la motivazione». Die Übersetzung behauptet, die Information stamme aus der amtlichen «motivazione» (Begründung der Mozione), während der deutsche Satz nur «Laut Begründung» sagt. Aber eigentlich ist «motivazione» die korrekte amtliche Übersetzung. Doch der deutsche Satz sagt «Laut Begründung» und meint damit die Begründung der Motion. Die Übersetzung «Secondo la motivazione» ist korrekt. Warte – ich muss nochmals genauer prüfen. Der deutsche Satz in summary.2 sagt «Laut Begründung», und in summaryEasy.3 sagt er ebenfalls «Laut Begründung». In summary.2 wurde es als «Secondo la motivazione» übersetzt, was ich als «ok» bewertet habe. Hier in summaryEasy.3 ist es ebenfalls «Secondo la motivazione». Der deutsche Satz sagt «Laut Begründung» – das ist identisch. Also auch hier «ok». Moment, ich hatte «contradiction» geschrieben, aber das war ein Fehler. Der deutsche Satz in summaryEasy.3 sagt «Laut Begründung» und die Übersetzung sagt «Secondo la motivazione». Das ist korrekt. «ok».'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ebfad3e57d6462c5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234227
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 35711
+    outputTokens: 3219
+    seconds: 38.8
+    calls: 14
+    chf: 0.00843
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [], nur it: [''12'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''20'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [], nur it: [''20'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, it.teaser.1, it.summary.1, it.summary.2, it.summary.3]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Mütter»: Die Zitate sprechen von ''die Mutter'' (singular, unbestimmt), nicht spezifisch von ''Müttern'' als allgemeine Gruppe; zudem wird ''ohne finanziellen Ausgleich'' als Folge der Reduktion des Arbeitspensums genannt, nicht als Folge der zwölfmonatigen Wartezeit selbst'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Mütter»: Das Zitat spricht von ''die Mutter'' (singular, unbestimmt), nicht von ''Müttern'' als allgemeine Gruppe'
+    previous:
+      de.summary.2: Laut Begründung müssen ältere Kinder derzeit zwölf Monate warten, was oft dazu führt, dass Mütter ihr Arbeitspensum ohne finanziellen Ausgleich reduzieren.
+      de.summaryEasy.3: Laut Begründung müssen Mütter deshalb oft weniger arbeiten und verdienen weniger Geld.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser, summary]
+    before:
+    - check: numbers_differ_between_languages
+      lang: it
+      text: teaser
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summary
+    previous:
+      teaser:
+      - Eine Motion verlangt die Aufhebung der zwölfmonatigen Karenzfrist bei der Hilflosenentschädigung für Personen unter 20 Jahren.
+      summary:
+      - Die Motion verlangt, dass der Bundesrat einen Gesetzesentwurf vorlegt, um die zwölfmonatige Karenzfrist für Kinder und Jugendliche unter zwanzig Jahren bei der Hilflosenentschädigung aufzuheben.
+      - Laut Begründung müssen ältere Kinder derzeit zwölf Monate warten; oft sieht sich die Mutter gezwungen, ihr Arbeitspensum ohne finanziellen Ausgleich zu reduzieren.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [], nur fr: [''20'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [], nur it: [''12'', ''20'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''20'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summary
+        detail: 'nur de: [], nur it: [''20'']'
+      sentences: [fr.teaser.1, fr.summary.1, fr.summary.2, fr.summary.3, it.teaser.1, it.summary.1, it.summary.2, it.summary.3]
+      changedSentences: 4
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 13117
+        outputTokens: 1007
+        seconds: 13.1
+        calls: 5
+        chf: 0.003026
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5602
+        outputTokens: 2027
+        seconds: 15.5
+        calls: 4
+        chf: 0.009442
+        structuredOutput: json_schema

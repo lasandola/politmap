@@ -1,0 +1,318 @@
+# KI-Texte zu Geschäft 24.033, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240033
+number: '24.033'
+title:
+  de: Stromversorgungsgesetz (Stromreserve). Änderung
+  fr: Loi sur l’approvisionnement en électricité (Réserve d’électricité). Modification
+  it: Legge sull’approvvigionamento elettrico (Riserva di energia elettrica). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Massnahmen gegen Energiemangellagen gesetzlich fixieren und die Winterstromproduktion fördern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will bestehende Massnahmen durch gesetzliche Regelungen zur thermischen Reserve ergänzen, um eine unbefristete Grundlage für die Versorgungssicherheit zu schaffen.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will die Stromversorgung im Winter sichern.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut inscrire dans la loi des mesures contre les pénuries d’énergie et encourager la production d’électricité en hiver.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut compléter les mesures existantes par des dispositions légales sur la réserve thermique afin de créer une base durable pour la sécurité d’approvisionnement.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut sécuriser l'approvisionnement en électricité en hiver.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende sancire per legge misure contro la penuria energetica e promuovere la produzione invernale.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende integrare le misure esistenti con disposizioni di legge sulla riserva termica, al fine di creare una base giuridica non limitata nel tempo per la sicurezza di approvvigionamento.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole garantire l'approvvigionamento elettrico in inverno.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, Massnahmen zur Vermeidung von Energiemangellagen gesetzlich zu fixieren und die Stromproduktion im Winter zu fördern.
+  quote: Der Bundesrat will verschiedene bestehende Massnahmen zur Verhinderung einer Energiemangellage gesetzlich verankern und die Winterstromproduktion gezielt fördern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die gesetzlichen Regelungen sollen die Wasserkraftreserve um eine thermische Reserve ergänzen, um eine unbefristete Grundlage für die Versorgungssicherheit zu schaffen.
+  quote: Diese will der Bundesrat nun mit gesetzlichen Regelungen zur thermischen Reserve ergänzen. Die verschiedenen Reservekapazitäten für die Stärkung der Versorgungssicherheit erhalten so eine unbefristete gesetzliche Grundlage.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Eidgenössische Elektrizitätskommission ist für die konkrete Dimensionierung der Reservebestandteile zuständig, während der Bundesrat Zielwerte vorgeben kann.
+  quote: Der Bundesrat kann Zielwerte für die Dimensionierung der einzelnen Bestandteile der Reserve vorgeben. Über die konkrete Dimensionierung bestimmt die Eidgenössische Elektrizitätskommission (ElCom).
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Anlagebetreiber erhalten ein Entgelt für die Teilnahme an der Reserve sowie eine Entschädigung für die tatsächlich abgerufene Energie.
+  quote: Für die Teilnahme an der Reserve erhalten die Anlagebetreiber ein Entgelt. Werden ihre Reserven abgerufen, erhalten sie eine Entschädigung für die abgerufene Energie.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kosten der Reserve werden als anrechenbare Betriebskosten des Übertragungsnetzes auf die Endverbraucher übertragen.
+  quote: Sämtliche Kosten sind grundsätzlich Teil der anrechenbaren Betriebskosten des Übertragungsnetzes und werden deshalb auf alle Endverbraucherinnen und Endverbraucher überwälzt.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Für WKK-Anlagen, die nicht an der Stromreserve teilnehmen, sind über zehn Jahre jährlich 20 Millionen Franken an Investitionsbeiträgen vorgesehen.
+  quote: Zur Verfügung stehen Investitionsbeiträge von jährlich 20 Millionen Franken über einen Zeitraum von zehn Jahren.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 12.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 44.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0b2a7d24751c
+    kindHashes:
+      teaser: f91a9230dc43
+      summary: b3afd936a907
+      summaryEasy: f9410c62e4f9
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 8268
+      outputTokens: 1039
+      seconds: 10.6
+      calls: 6
+      chf: 0.008078
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:22+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:008547a4c0dd2dba
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240033
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10007'
+    business: 20250482
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16024
+    outputTokens: 1086
+    seconds: 13.2
+    calls: 7
+    chf: 0.003639
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«die Wasserkraftreserve»: Die Zitate sprechen nicht von einer ''Wasserkraftreserve'', sondern von ''verschiedenen bestehenden Massnahmen'' bzw. ''Reservekapazitäten'' allgemein, die durch eine thermische Reserve ergänzt werden sollen.'
+    previous:
+      de.summary.1: Der Bundesrat will die Wasserkraftreserve durch eine thermische Reserve ergänzen, um eine unbefristete Grundlage für die Versorgungssicherheit zu schaffen.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

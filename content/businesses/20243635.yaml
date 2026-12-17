@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 24.3635, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243635
+number: '24.3635'
+title:
+  de: MWST-Sondersatz. Planungssicherheit für den Tourismus
+  fr: Taux spécial de TVA. Donner au tourisme un horizon fiable sur le long terme
+  it: Aliquota speciale IVA. Pianificazione sicura per il settore del turismo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Sondersatz für Beherbergungsleistungen über das Jahr 2027 hinaus fortgeführt wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Fortführung des aktuellen Sondersatzes von 3,8 Prozent für Beherbergungsleistungen über das Jahr 2027 hinaus. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Eine Motion will einen speziellen Steuersatz für Hotels behalten.
+      facts: [f1]
+    - text: Laut Begründung beträgt dieser Sondersatz 3,8 Prozent.
+      facts: [f2]
+    - text: Gemäss Begründung gilt er nur bis 2027.
+      facts: [f2]
+    - text: Die Motion will diesen Satz über 2027 hinaus verlängern.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une motion demande que le taux spécial pour les prestations du secteur de l'hébergement soit reconduit au-delà de 2027.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande la reconduction du taux spécial actuel de 3,8% pour les prestations du secteur de l'hébergement au-delà de 2027. Le Conseil fédéral propose le rejet.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Une motion veut garder un taux spécial de TVA pour les hôtels.
+      facts: [f1]
+    - text: Selon le développement, ce taux spécial est de 3,8%.
+      facts: [f2]
+    - text: Selon le développement, il ne vaut que jusqu'en 2027.
+      facts: [f2]
+    - text: La motion veut prolonger ce taux au-delà de 2027.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'aliquota speciale per le prestazioni nel settore alberghiero sia mantenuta oltre il 2027.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede di mantenere l'attuale aliquota speciale del 3,8 per cento per le prestazioni nel settore alberghiero oltre il 2027. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Una mozione vuole mantenere un'aliquota speciale per gli hotel.
+      facts: [f1]
+    - text: Secondo la motivazione, questa aliquota speciale è del 3,8 per cento.
+      facts: [f2]
+    - text: Secondo la motivazione, l'aliquota vale solo fino al 2027.
+      facts: [f2]
+    - text: La mozione vuole prolungare questa aliquota oltre il 2027.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird ersucht, den Sondersatz für Beherbergungsleistungen über das Jahr 2027 hinaus fortzuführen.
+  quote: den Sondersatz für Beherbergungsleistungen in Artikel 25 Abs. 4 des Mehrwertsteuergesetzes (MWSTG) gemäss aktuellem Verhältnis zum Normalsatz über das Jahr 2027 hinaus fortzuführen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Der aktuelle Sondersatz für Beherbergungsleistungen beträgt 3,8 Prozent und ist bis 2027 befristet.
+  quote: Der aktuelle Sondersatz für Beherbergungsleistungen von 3,8 Prozent wurde vom Parlament im Sommer 2017 bis 2027 verlängert
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Sondersatz die internationale Wettbewerbsfähigkeit der preissensiblen Tourismusbranche stärkt.
+  quote: In einer preissensiblen Branche wie dem Tourismus stärkt der Sondersatz die internationale Wettbewerbsfähigkeit
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Besteuerung zum Normalsatz jährlich geschätzte Mehreinnahmen von 270 Millionen Franken generieren.
+  quote: Eine Besteuerung zum Normalsatz würde nach einem einmaligen Umstellungsaufwand den administrativen Aufwand der betroffenen Unternehmen und der Eidgenössischen Steuerverwaltung senken und jährlich zu Mehreinnahmen von geschätzt 270 Millionen Franken führen
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine weitere Verlängerung des Sondersatzes dem Ziel der Vereinfachung der Mehrwertsteuer widerspricht.
+  quote: Eine weitere Verlängerung des Sondersatzes für Beherbergungsleistungen widerspricht dem Ziel des Bundesrats, die MWST zu vereinfachen
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: bdc2ad9c53b7
+    kindHashes:
+      teaser: cfd5122d2820
+      summary: 9ecbaca71420
+      summaryEasy: 93a38c79ac1c
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4583
+      outputTokens: 643
+      seconds: 4.9
+      calls: 3
+      chf: 0.004679
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe ''laut Begründung'' am Anfang des ersten Satzes'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht «laut Begründung», sondern stellt es als Fakt der Motion dar. Die Motion selbst fordert dies, nicht nur «laut Begründung».'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:23b594a4031ee0b7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243635
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121011'
+    business: 20240027
+    de:
+      name: Bundesamt für Kultur
+      abbreviation: BAK
+    fr:
+      name: Office fédéral de la culture
+      abbreviation: OFC
+    it:
+      name: Ufficio federale della cultura
+      abbreviation: UFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11888
+    outputTokens: 1349
+    seconds: 14.2
+    calls: 5
+    chf: 0.002917
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

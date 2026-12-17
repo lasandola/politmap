@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 24.3660, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243660
+number: '24.3660'
+title:
+  de: Asbest bei berufsbedingten Krebserkrankungen als Ursache in Betracht ziehen, erkennen und besser diagnostizieren
+  fr: Evaluer, reconnaître et mieux diagnostiquer l'amiante dans les cas de cancers professionnels
+  it: Considerare, riconoscere e diagnosticare meglio la rilevanza dell'amianto nei tumori professionali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt, Asbest bei berufsbedingten Krebserkrankungen besser zu erkennen und zu diagnostizieren.
+      facts: [f2]
+    summary:
+    - text: Das Postulat führt an, dass die Zahl der anerkannten berufsbedingten Krebsfälle in der Schweiz laut UniSanté deutlich niedriger sein dürfte als die tatsächliche Zahl.
+      facts: [f2]
+    - text: Es wird die Ablehnung des Postulates beantragt.
+      facts: [f3]
+    summaryEasy:
+    - text: Ein Postulat will die Diagnose von Krebs durch Asbest verbessern.
+      facts: [f2]
+    - text: Laut UniSanté werden zu wenige berufsbedingte Krebsfälle anerkannt.
+      facts: [f2]
+    - text: Die Ablehnung wird beantragt.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande de mieux reconnaître et diagnostiquer l'amiante dans les cas de cancers professionnels.
+      facts: [f2]
+    summary:
+    - text: Selon le développement, le nombre de cancers d'origine professionnelle reconnus en Suisse devrait être nettement inférieur au nombre réel, selon UniSanté.
+      facts: [f2]
+    - text: Le rejet du postulat est proposé.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulat veut améliorer le diagnostic des cancers causés par l'amiante.
+      facts: [f2]
+    - text: Selon UniSanté, trop peu de cancers professionnels sont reconnus.
+      facts: [f2]
+    - text: Le rejet est proposé.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede di considerare, riconoscere e diagnosticare meglio la rilevanza dell'amianto nei tumori professionali.
+      facts: [f2]
+    summary:
+    - text: Secondo la motivazione, il numero di tumori professionali riconosciuti in Svizzera dovrebbe essere notevolmente inferiore al numero effettivo, secondo UniSanté.
+      facts: [f2]
+    - text: Si propone di respingere il postulato.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulato vuole migliorare la diagnosi dei tumori causati dall'amianto.
+      facts: [f2]
+    - text: Secondo UniSanté, troppi tumori professionali non vengono riconosciuti.
+      facts: [f2]
+    - text: Si propone di respingere il postulato.
+      facts: [f3]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass berufsbedingte Krebsfälle in der Schweiz unterschätzt werden und die Zahl der anerkannten Fälle laut UniSanté deutlich niedriger sein dürfte als die tatsächliche Zahl.
+  quote: Laut UniSanté ist dies einer der Gründe dafür, dass in der Schweiz jährlich nur 150 berufsbedingte Krebsfälle anerkannt werden, obwohl die Zahl bei etwa 3000 liegen dürfte.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat können die Kosten für die Krankenversicherung nicht ausgewiesen werden, da Leistungen in der Obligatorischen Krankenpflegeversicherung nicht nach Ursache der Erkrankung aufgeführt werden.
+  quote: Die Kosten können nur für die Unfallversicherung ausgewiesen werden, da die Leistungen in der Obligatorischen Krankenpflegeversicherung nicht nach Ursache der behandelten Erkrankungen ausgewiesen werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung eines Screening-Programms für gesunde Personen damit, dass der Nachweis von Asbestfasern chirurgisch-invasive Eingriffe erfordert.
+  quote: Asbestfasern selbst können nur durch Gewebeproben nachgewiesen werden. Dies sind chirurgisch-invasive Eingriffe, die in einem Screening-Programm bei gesunden Personen in keinem Verhältnis zum Risiko stehen.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Erstellung einer vollständigen Liste aller asbesthaltigen Produkte nicht möglich.
+  quote: Eine Liste aller Produkte, in denen jemals Asbest eingesetzt wurde, kann nicht erstellt werden, da es kaum ein Produkt gibt, in dem nicht irgendwann einmal asbesthaltige Varianten gefunden wurden.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: deutlich
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nettement
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Postulat (Po.)»: amtlich «Postulat (Po.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Postulat (Po.)»: amtlich «Postulato (Po.)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 67c965d1f9e5
+    kindHashes:
+      teaser: 64c9df007774
+      summary: ae9d2b133aff
+      summaryEasy: 11466553e23a
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 8661
+      outputTokens: 2706
+      seconds: 19.0
+      calls: 6
+      chf: 0.013315
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Das Postulat führt an'', nicht ''laut Begründung'' oder ''laut Entwicklung''. Die Übersetzung ändert die Quelle der Aussage vom Postulat selbst auf die Begründung/développement.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«cancers causés par l''amiante»: Der deutsche Satz sagt ''Krebs durch Asbest'', die Übersetzung sagt ''cancers causés par l''amiante''. Der deutsche Originalsatz im Kontext des Geschäfts bezieht sich auf ''berufsbedingten Krebserkrankungen'' durch Asbest, aber der spezifische deutsche Satz hier sagt ''Krebs durch Asbest'', was allgemeiner ist als ''cancers professionnels''. Allerdings: Der deutsche Satz ''Krebs durch Asbest'' ist enger als ''cancers causés par l''amiante'' – beide sind Asbest-krebs, aber der deutsche Satz sagt nicht explizit ''professionnels''. Warte: Der deutsche Satz ist ''Krebs durch Asbest'', die Übersetzung ''cancers causés par l''amiante'' – das ist inhaltlich gleich. Aber im Kontext des Geschäfts geht es um berufsbedingte Krebserkrankungen. Der deutsche Satz ''Krebs durch Asbest'' ist aber selbst schon eine Vereinfachung gegenüber ''berufsbedingten Krebserkrankungen durch Asbest''. Die Übersetzung ''cancers causés par l''amiante'' entspricht ''Krebs durch Asbest''. Hmm, aber ''causés par'' ist ''verursacht durch'', was ''durch'' entspricht. Ich prüfe nochmals: Der deutsche Satz ist ''Ein Postulat will die Diagnose von Krebs durch Asbest verbessern.'' Die Übersetzung sagt ''Un postulat veut améliorer le diagnostic des cancers causés par l''amiante.'' Das ist inhaltlich gleich. Aber: Der deutsche Originalsatz im Geschäft sagt ''berufsbedingten Krebserkrankungen'', und die summaryEasy vereinfacht das zu ''Krebs durch Asbest''. Die französische Übersetzung macht dasselbe. Also ok? Nein, warte – ich muss genau prüfen: Der deutsche Satz ist ''Krebs durch Asbest'', die französische Übersetzung ist ''cancers causés par l''amiante''. ''Cancers causés par l''amiante'' = ''durch Asbest verursachter Krebs'' = ''Krebs durch Asbest''. Das ist gleich. Aber: Das Postulat geht um ''berufsbedingte Krebserkrankungen'', und ''Krebs durch Asbest'' ist enger als ''berufsbedingter Krebs durch Asbest''. Aber der deutsche Satz, der übersetzt wird, steht fest als ''Krebs durch Asbest''. Also ist die Übersetzung korrekt. Hmm, aber es gibt einen Unterschied: ''améliorer le diagnostic'' = ''die Diagnose verbessern'', ''die Diagnose von Krebs durch Asbest verbessern'' = ''die Erkennung/Diagnose verbessern''. Das passt. Ich denke, das ist ok. Warte, ich sehe noch etwas: Der deutsche Satz ''Ein Postulat will die Diagnose von Krebs durch Asbest verbessern.'' – das Postulat will nicht nur die Diagnose verbessern, sondern auch die Anerkennung. Aber der deutsche Satz, der übersetzt wird, sagt nur ''Diagnose''. Die Übersetzung sagt auch nur ''diagnostic''. Das ist gleich. Also ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«considerare, riconoscere e diagnosticare»: Der deutsche Satz sagt nur ''erkennen und diagnostizieren'', die Übersetzung fügt ''considerare'' (betrachten/berücksichtigen) hinzu, das im Deutschen nicht steht'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht, dass dies ''laut Motivierung'' steht, sondern stellt es als Tatsache des Postulates dar'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«tumori causati dall''amianto»: Der deutsche Satz sagt ''Krebs durch Asbest'', die Übersetzung sagt ''Tumoren, die durch Asbest verursacht werden'' – im Deutschen steht nicht explizit, dass Asbest die Ursache ist, sondern es geht um die Diagnose von Krebs durch Asbest (d.h. Asbest als Ursache vorausgesetzt); die italienische Formulierung ist enger. Zudem fehlt ''berufsbedingt'' im Vergleich zum Deutschen implizit'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«troppi»: Der deutsche Satz sagt ''zu wenige'' (werden anerkannt), die Übersetzung sagt ''troppi'' (zu viele nicht werden anerkannt) – ''zu wenige anerkannt'' = ''zu viele nicht anerkannt'' ist inhaltlich gleich, aber ''troppi tumori professionali non vengono riconosciuti'' ist doppelt verneint und sagt ''zu viele werden nicht anerkannt'', was inhaltlich gleich ''zu wenige werden anerkannt'' ist. Kein Befund.'
+      kind: number
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert vom Bundesrat einen Bericht über die Auswirkungen von Asbest bei rauchbedingten Krebserkrankungen, die Kosten für die Krankenversicherung sowie Massnahmen zur Früherkennung und Prävention.
+  quote: |-
+    Der Bundesrat wird beauftragt, in einem Bericht Folgendes darzulegen und entsprechende Verbesserungen vorzuschlagen:
+    wie viele der rauchbedingten Krebserkrankungen in den letzten Jahren durch Asbest verschlimmert wurden und in welchem Ausmass;
+    was gegen eine systematische Untersuchung auf Asbest bei Thorax- oder Lungenerkrankungen spricht;
+    wie stark die Kosten dieser Krebserkrankungen die Krankenversicherung belasten;
+    welche Mittel zur Früherkennung der Folgen einer Asbestexposition es derzeit gibt, wie wirksam sie sind wie sie sich allenfalls verbessern lassen;
+    wie sich Informations- und Präventionskampagnen auswirken, wie wirksam sie sind und wie sie sich verbessern lassen;
+    welche Produkte Asbest enthalten können und ob es möglich ist, die Liste dieser Produkte allen besonders gefährdeten Personen zugänglich und verständlich zu machen.
+  reason: Zitat hat 849 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5209/20261211T151955Z
+  downloadedAt: '2026-12-11T15:20:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b845512233affe62
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243660
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18948
+    outputTokens: 1458
+    seconds: 21.4
+    calls: 7
+    chf: 0.004373
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Der Bundesrat beantragt»: Das Zitat «Ablehnung» nennt keinen Antragsteller; der Bundesrat als Urheber der Stellungnahme ist nicht im Zitat erwähnt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Das Zitat «Ablehnung» nennt keinen Antragsteller; der Bundesrat als Urheber der Stellungnahme ist nicht im Zitat erwähnt.'
+    previous:
+      de.summary.2: Der Bundesrat beantragt die Ablehnung des Postulates.
+      de.summaryEasy.3: Der Bundesrat beantragt die Ablehnung.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

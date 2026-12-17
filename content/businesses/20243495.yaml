@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 24.3495, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243495
+number: '24.3495'
+title:
+  de: Schaffung einer auf die Terrorismusbekämpfung spezialisierten Strafverfolgungsbehörde des Bundes
+  fr: Création d’un parquet fédéral antiterroriste
+  it: Istituzione di una procura federale antiterrorismo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Schaffung einer auf die Terrorismusbekämpfung spezialisierten Strafverfolgungsbehörde des Bundes.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine spezialisierte Strafverfolgungsbehörde des Bundes zur Terrorismusbekämpfung einzurichten.
+      facts: [f1]
+    - text: Laut Begründung könnten so Kompetenzen gebündelt und die Komplexität der Ermittlungen besser überblickt werden.
+      facts: [f2]
+    - text: Der Bundesrat weist darauf hin, dass die Bundesanwaltschaft bereits über eine entsprechende Abteilung verfügt.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Behörde des Bundes gegen Terrorismus.
+      facts: [f1]
+    - text: Laut Begründung könnten so Kompetenzen gebündelt werden.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass es bereits eine solche Abteilung gibt.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande la création d’un parquet fédéral antiterroriste.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de mettre en place un parquet fédéral antiterroriste.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait de fédérer les compétences et de mieux maîtriser la complexité des enquêtes.
+      facts: [f2]
+    - text: Le Conseil fédéral relève que le Ministère public de la Confédération dispose déjà d’une division correspondante.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une nouvelle autorité fédérale contre le terrorisme.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait de réunir les compétences.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'une telle division existe déjà.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'istituzione di un'autorità di perseguimento penale federale specializzata nella lotta al terrorismo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di istituire una procura federale antiterrorismo.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò permetterebbe di riunire le competenze e di gestire meglio la complessità delle inchieste.
+      facts: [f2]
+    - text: Il Consiglio federale fa notare che il Ministero pubblico della Confederazione dispone già di una divisione corrispondente.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede una nuova autorità federale contro il terrorismo.
+      facts: [f1]
+    - text: Secondo la motivazione, così si potrebbero riunire le competenze.
+      facts: [f2]
+    - text: Il Consiglio federale dice che esiste già una tale divisione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine spezialisierte Strafverfolgungsbehörde des Bundes zur Terrorismusbekämpfung einzurichten.
+  quote: Der Bundesrat wird beauftragt, eine auf die Terrorismusbekämpfung spezialisierte Strafverfolgungsbehörde des Bundes einzurichten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass durch eine solche Behörde Kompetenzen gebündelt und die Komplexität der Ermittlungen besser überblickt werden könnte.
+  quote: Mit der Schaffung einer solchen Strafverfolgungsbehörde könnte man nicht nur die Kompetenzen bündeln, sondern auch die Komplexität der Ermittlungen besser überblicken und das Wissen über die Mechanismen der internationalen Zusammenarbeit und Rechtshilfe vertiefen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Laut Begründung sind kantonale Jugendgerichte nicht auf terroristische Straftaten spezialisiert.
+  quote: Strafverfahren im Zusammenhang mit der Radikalisierung von Jugendlichen sind ausserdem Sache der kantonalen Jugendgerichte. Letztere sind jedoch nicht auf terroristische Straftaten spezialisiert.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat verfügt die Bundesanwaltschaft bereits über eine Abteilung mit spezialisierten Staatsanwältinnen und Staatsanwälten für terroristische Straftaten.
+  quote: Er weist in diesem Kontext auch darauf hin, dass die Bundesanwaltschaft (BA) bereits über eine Abteilung verfügt, welche spezialisierte Staatsanwältinnen und Staatsanwälte umfasst und sich spezifisch der Strafverfolgung im Bereich von terroristischen Straftaten widmet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass die Zuständigkeit spezialisierter Jugendanwaltschaften und Jugendgerichte auf kantonaler Ebene bewährt sei.
+  quote: In diesem Kontext hat sich die Zuständigkeit von spezialisierten Jugendanwaltschaften und Jugendgerichten auf Stufe Kanton bewährt
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 905ac7bf2ae5
+    kindHashes:
+      teaser: 64eaa538d089
+      summary: 754b557ee521
+      summaryEasy: af58fad6931d
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6369
+      outputTokens: 1137
+      seconds: 5.9
+      calls: 4
+      chf: 0.007232
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Ministero pubblico della Confederazione»: Der deutsche Satz sagt ''Bundesanwaltschaft'', nicht ''Ministero pubblico della Confederazione'' (Bundesanwaltschaft = Ministero pubblico della Confederazione ist keine amtliche Übersetzung; die Bundesanwaltschaft heisst auf Italienisch ''Procura generale della Confederazione'' oder ''Ministero pubblico della Confederazione'' ist falsch).'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«divisione»: Der deutsche Satz sagt ''Abteilung'', was auf Italienisch ''sezione'' oder ''reparto'' wäre; ''divisione'' ist im militärischen oder mathematischen Sinne eine andere Bedeutung. Allerdings ist ''divisione'' im Kontext einer Behörde möglicherweise akzeptabel. Neubewertung: ''divisione'' ist im Italienischen durchaus üblich für organisatorische Einheiten, daher ok.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:43+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:1a06b8b0ecdfaaf0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243495
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10343
+    outputTokens: 1371
+    seconds: 19.6
+    calls: 4
+    chf: 0.002617
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

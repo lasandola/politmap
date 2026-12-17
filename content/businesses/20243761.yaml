@@ -1,0 +1,267 @@
+# KI-Texte zu Geschäft 24.3761, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243761
+number: '24.3761'
+title:
+  de: Prüfung einer Vermögenssteuer auf Bundesebene
+  fr: Envisager la création d'un impôt fédéral sur la fortune
+  it: Verifica di un’imposta sulla sostanza a livello federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Prüfung verschiedener Modelle für eine Vermögenssteuer auf Bundesebene.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über mögliche Modelle einer Vermögenssteuer auf Bundesebene für natürliche Personen sowie deren Erträge, Kosten und rechtliche Änderungen.
+      facts: [f1, f2, f3]
+    - text: Laut Begründung könnte dies eine Alternative zur nationalen Erbschaftssteuer sein.
+      facts: [f4]
+    - text: Der Bundesrat weist auf mögliche Liquiditätsprobleme und die nötige Verfassungsgrundlage hin und beantragt die Ablehnung des Postulates.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Das Postulat fordert eine Prüfung einer Vermögenssteuer auf Bundesebene.
+      facts: [f1]
+    - text: Es geht um Modelle für natürliche Personen.
+      facts: [f2]
+    - text: Geprüft werden sollen die Erträge und die Kosten.
+      facts: [f2, f3]
+    - text: Laut Begründung könnte dies eine Alternative zur nationalen Erbschaftssteuer sein.
+      facts: [f4]
+    - text: Der Bundesrat sieht Probleme bei der Bezahlung der Steuer.
+      facts: [f5]
+    - text: Er sagt, es bräuchte eine neue Grundlage in der Verfassung.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le postulat demande l'examen de différents modèles d'impôt fédéral sur la fortune.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les modèles possibles d'un impôt fédéral sur la fortune pour les personnes physiques, ainsi que sur les revenus, les coûts et les modifications juridiques correspondants.
+      facts: [f1, f2, f3]
+    - text: Selon le développement, cela pourrait être une alternative à un impôt fédéral sur les successions.
+      facts: [f4]
+    - text: Le Conseil fédéral signale d'éventuels problèmes de liquidités et la nécessité d'une base constitutionnelle, et propose le rejet du postulat.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Le postulat demande d'examiner un impôt fédéral sur la fortune.
+      facts: [f1]
+    - text: Il s'agit de modèles pour les personnes physiques.
+      facts: [f2]
+    - text: Les revenus et les coûts doivent être examinés.
+      facts: [f2, f3]
+    - text: Selon le développement, cela pourrait être une alternative à un impôt fédéral sur les successions.
+      facts: [f4]
+    - text: Le Conseil fédéral voit des problèmes pour le paiement de l'impôt.
+      facts: [f5]
+    - text: Il dit qu'il faudrait une nouvelle base dans la Constitution.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il postulato chiede la verifica di diversi modelli per un’imposta sulla sostanza a livello federale.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sui possibili modelli di un’imposta sulla sostanza a livello federale per le persone fisiche, nonché sui relativi ricavi, costi e modifiche legislative.
+      facts: [f1, f2, f3]
+    - text: Secondo la motivazione, ciò potrebbe essere un’alternativa a un’imposta nazionale sulle successioni.
+      facts: [f4]
+    - text: Il Consiglio federale segnala possibili problemi di liquidità e la necessità di una base costituzionale e propone di respingere il postulato.
+      facts: [f5, f6, f7]
+    summaryEasy:
+    - text: Il postulato chiede di verificare un’imposta sulla sostanza a livello federale.
+      facts: [f1]
+    - text: Riguarda i modelli per le persone fisiche.
+      facts: [f2]
+    - text: Vanno verificati i ricavi e i costi.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, ciò potrebbe essere un'alternativa a un'imposta nazionale sulle successioni.
+      facts: [f4]
+    - text: Il Consiglio federale vede problemi nel pagamento dell’imposta.
+      facts: [f5]
+    - text: Dice che servirebbe una nuova base nella Costituzione.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, welche Modelle einer Vermögenssteuer auf Bundesebene in Frage kommen, insbesondere eine Version mit niedrigem Steuersatz und leichter Progression sowie kantonale Modelle.
+  quote: welche verschiedenen Modelle einer Vermögenssteuer auf Bundesebene in Frage kommen, insbesondere sollen eine Version mit niedrigem Steuersatz und leichter Progression sowie verschiedene kantonale Steuermodelle untersucht werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Prüfung soll die Erträge, die Auswirkungen auf Vermögensklassen sowie die notwendigen gesetzlichen und verfassungsrechtlichen Änderungen für natürliche Personen umfassen.
+  quote: wie hoch der Ertrag dieser Modelle wäre und welche Auswirkungen sie auf unterschiedliche Vermögensklassen hätten, welche gesetzlichen und verfassungsrechtlichen Änderungen nötig wären, um eine Vermögenssteuer auf Bundesebene für natürliche Personen einzuführen
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll untersucht werden, welche Kosten durch die Einführung der Steuer für den Bund, die Kantone und die Gemeinden entstehen würden.
+  quote: welche Kosten für den Bund, die Kantone und die Gemeinden durch die Einführung einer solchen Steuer entstehen würden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Vermögenssteuer auf Bundesebene eine Alternative zur nationalen Erbschaftssteuer sein könnte.
+  quote: Eine Alternative dazu könnte eine Vermögenssteuer auf Bundesebene sein.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann eine Vermögenssteuer zu Liquiditätsproblemen führen, wenn das Vermögen gebunden ist und kein Zahlungsfluss aus dem Vermögensstamm erfolgt.
+  quote: Erfolgt kein Zahlungsfluss aus dem Vermögensstamm, dann muss die Begleichung der Vermögenssteuerschuld aus alternativen Einkommensquellen bestritten, das Vermögen beliehen oder ein Teil des Vermögens veräussert werden. Die Vermögenssteuer kann folglich zu Liquiditätsproblemen beim Steuerpflichtigen führen, wenn das Vermögen gebunden ist.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass für die erneute Erhebung der 1959 abgeschafften Vermögenssteuer eine Verfassungsgrundlage geschaffen werden müsste.
+  quote: Beim Bund wurde die Vermögenssteuer 1959 abgeschafft. Soll sie wieder erhoben werden, müsste hierfür eine Verfassungsgrundlage geschaffen werden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d20a4f82c691
+    kindHashes:
+      teaser: bed7bd1ddcc8
+      summary: 6a29f9fdee27
+      summaryEasy: 743e2d15a5c0
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 10943
+      outputTokens: 3232
+      seconds: 28.1
+      calls: 6
+      chf: 0.016262
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«pour le paiement de l''impôt»: Der deutsche Satz sagt ''Liquiditätsprobleme'', nicht ''Probleme bei der Bezahlung der Steuer''. Liquiditätsprobleme beziehen sich auf die allgemeine finanzielle Belastbarkeit, nicht spezifisch auf den Zahlungsvorgang der Steuer selbst.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«nouvelle»: Der deutsche Satz sagt ''eine neue Grundlage'' nicht explizit; ''neue'' ist im Deutschen nicht enthalten, es heisst nur ''eine Grundlage''. Die Übersetzung fügt ''nouvelle'' hinzu.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«problemi nel pagamento dell''imposta»: Der deutsche Satz sagt ''mögliche Liquiditätsprobleme'', nicht Probleme bei der Bezahlung der Steuer. Liquiditätsprobleme beziehen sich auf die Verfügbarkeit von Vermögen zur Steuerzahlung, nicht auf den Zahlungsvorgang selbst.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«nuova base nella Costituzione»: Der deutsche Satz sagt ''eine neue Grundlage in der Verfassung'', was einer neuen verfassungsrechtlichen Grundlage entspricht. ''Nuova base nella Costituzione'' suggeriert fälschlich eine neue Art von Verfassungsnorm, während es um die Einführung einer bisher fehlenden verfassungsrechtlichen Grundlage geht.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:63bc5f062d92add4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243761
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17522
+    outputTokens: 1856
+    seconds: 21.4
+    calls: 7
+    chf: 0.004247
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«wäre»: Das Zitat sagt ''könnte'' (Möglichkeit), nicht ''wäre'' (Feststellung).'
+    previous:
+      de.summaryEasy.4: Laut Begründung wäre dies eine Alternative zur nationalen Erbschaftssteuer.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

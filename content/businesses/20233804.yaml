@@ -1,0 +1,389 @@
+# KI-Texte zu Geschäft 23.3804, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233804
+number: '23.3804'
+title:
+  de: Vollzug der Umweltgesetzgebung harmonisieren
+  fr: Harmoniser l'exécution de la législation environnementale
+  it: Armonizzare l'esecuzione della legislazione ambientale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Überprüfung und Harmonisierung der gesetzlichen Grundlagen im Altlastenvollzug.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert die Überprüfung der gesetzlichen Grundlagen im Altlastenvollzug, insbesondere bezüglich der Grenzwerte und der Aktualisierung der Altlastenverordnung.
+      facts: [f1, f2]
+    - text: Gemäss Antwort des UVEK sind die Konzentrationswerte bereits regelmässig aktualisiert und der einheitliche Vollzug durch bestehende Rahmen und Hilfen sichergestellt.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f4]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung der Gesetze zum Altlastenvollzug.
+      facts: [f1]
+    - text: Es geht um die Harmonisierung von Grenzwerten und Regeln.
+      facts: [f2]
+    - text: Gemäss UVEK gibt es bereits ein einheitliches System.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le postulat demande un réexamen et une harmonisation des bases légales relatives à la gestion des sites contaminés.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande le réexamen des bases légales relatives à la gestion des sites contaminés, notamment en ce qui concerne les valeurs limites et la mise à jour de l'ordonnance sur les sites contaminés (OSites).
+      facts: [f1, f2]
+    - text: Selon la réponse du DETEC, les valeurs de concentration sont déjà régulièrement actualisées et l'exécution uniforme est assurée par des cadres et des aides existants.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulat demande un examen des lois sur les sites contaminés.
+      facts: [f1]
+    - text: Il s'agit d'harmoniser les valeurs limites et les règles.
+      facts: [f2]
+    - text: Selon le DETEC, un système uniforme existe déjà.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il postulato chiede di verificare e armonizzare le basi legali relative all'esecuzione in materia di siti contaminati.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede la verifica delle basi legali relative all'esecuzione in materia di siti contaminati, in particolare per quanto riguarda i valori limite e l'aggiornamento dell'ordinanza sui siti contaminati (OSiti).
+      facts: [f1, f2]
+    - text: Secondo il DATEC, i valori di concentrazione vengono già aggiornati regolarmente e l'esecuzione uniforme è garantita da quadri e aiuti esistenti.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulato chiede di verificare le leggi sui siti contaminati.
+      facts: [f1]
+    - text: Si tratta di armonizzare valori limite e regole.
+      facts: [f2]
+    - text: Secondo il DATEC esiste già un sistema uniforme.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, die gesetzlichen Grundlagen im Bereich des Altlastenvollzuges zu überprüfen und zu harmonisieren.
+  quote: Der Bundesrat wird eingeladen, die gesetzlichen Grundlagen im Bereich des Altlastenvollzuges zu überprüfen und zu harmonisieren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Überprüfung soll insbesondere die regelmässige Aktualisierung des Anhanges der Altlastenverordnung sowie die Harmonisierung des Vollzugswesens und verschiedener Grenzwerte umfassen.
+  quote: |-
+    Insbesondere sollten folgende Punkte überprüft werden:
+    - Regelmässige Aktualisierung des Anhanges der Altlastenverordnung (AltlV) mit zusätzlichen Konzentrationswerten
+    - Harmonisierung des Vollzugswesens
+    - Harmonisierung der Grenzwerte der Umweltverordnungen, namentlich AltlV, VVEA, VBbo, TBDV, GSchV
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden die Konzentrationswerte in den Anhängen der Altlasten-Verordnung regelmässig überprüft und aktualisiert.
+  quote: Diese Werte werden regelmässig überprüft und aktualisiert.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass die Harmonisierung des Vollzugs auf Bundesebene durch den Rahmen der AltlV, Vollzugshilfen des BAFU und den VASA-Altlastenfonds sichergestellt ist.
+  quote: Grundsätzlich gibt die AltlV einen klaren Rahmen für einen schweizweit einheitlichen Vollzug vor. Zudem hat das BAFU zu jedem Bearbeitungsschritt eine Vollzugshilfe publiziert. Mit dem VASA-Altlastenfonds verfügt das BAFU als Vollzugsbehörde über ein wirksames Instrument, um den einheitlichen Vollzug durchzusetzen.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 7d19d745d827
+    kindHashes:
+      teaser: 2835ae66c245
+      summary: 5e5b057b4608
+      summaryEasy: 17244efddfc6
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Konzentrationswerte»: Der Satz spricht von «Konzentrationswerten», das Zitat sagt jedoch «Diese Werte» – gemeint sind die Werte im Anhang der AltlV, also zusätzliche Konzentrationswerte. Zudem behauptet der Satz, der «einheitliche Vollzug» sei «sichergestellt», während die Zitate nur von einem «klaren Rahmen» und «Hilfen» sprechen, nicht von gesicherter Einheitlichkeit.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«einheitliches System»: Die Zitate sprechen von einem «klaren Rahmen» für einen «schweizweit einheitlichen Vollzug» und von «Hilfen», nicht jedoch davon, dass bereits ein «einheitliches System» existiert. «System» ist stärker und umfassender als «Rahmen» und «Hilfen».'
+    usage:
+      inputTokens: 15902
+      outputTokens: 4808
+      seconds: 24.3
+      calls: 9
+      chf: 0.023965
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«DETEC»: Der deutsche Satz sagt ''UVEK'', nicht ''DETEC'''
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«DETEC»: Der deutsche Satz sagt ''UVEK'', nicht ''DETEC'''
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo il DATEC»: Der deutsche Satz sagt «Gemäss Antwort des UVEK», nicht «Gemäss DATEC»'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo il DATEC»: Der deutsche Satz sagt «Gemäss UVEK», nicht «Gemäss DATEC»'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Vollzug derzeit sehr uneinheitlich geregelt sei und die Altlastenverordnung regelmässig um neue Schadstoffe ergänzt werden müsse, um eine schweizweite Qualität sicherzustellen.
+  quote: Im Grundsatz ist der Vollzug jedoch sehr uneinheitlich geregelt und auf gewisse Stoffe wie beispielsweise Benzidin wird bei belasteten Standorten unterschiedlich geprüft. Der Anhang der Altlastenverordnung soll überprüft werden und es müssen relativ weit verbreitete und gesundheitsschädliche Stoffe wie Benzidin künftig dort drin geregelt werden. Der Anhang soll regelmässig mit aufkommenden neuen wichtigen Schadstoffen (Emerging Pollutants) ergänzt werden. Nur so kann eine einheitliche schweizweite Qualität im Umgang mit Altlasten sichergestellt werden.
+  reason: Zitat hat 558 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ee30fcaab4f4c932
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233804
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661004'
+    business: 20250317
+    de:
+      name: Basel-Landschaft
+      abbreviation: BL
+    fr:
+      name: Bâle-Campagne
+      abbreviation: BL
+    it:
+      name: Basilea-Campagna
+      abbreviation: BL
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 27744
+    outputTokens: 2966
+    seconds: 33.5
+    calls: 10
+    chf: 0.006735
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Bundesrat»: Die Zitate stammen aus der Antwort des UVEK, nicht des Bundesrats. Der Bundesrat als Ganzes wird nur im responseProposal erwähnt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Bundesrat»: Die Zitate stammen aus der Antwort des UVEK, nicht des Bundesrats. Der Bundesrat als Ganzes wird nur im responseProposal erwähnt.'
+    previous:
+      de.summary.2: Laut Bundesrat sind die Konzentrationswerte bereits regelmässig aktualisiert und der einheitliche Vollzug durch bestehende Rahmen und Hilfen sichergestellt.
+      de.summaryEasy.3: Laut Bundesrat gibt es bereits ein einheitliches System.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Das Postulat fordert die Überprüfung der gesetzlichen Grundlagen im Altlastenvollzug, insbesondere bezüglich der Grenzwerte und der Aktualisierung der Altlastenverordnung.
+      - Gemäss Antwort des UVEK sind die Konzentrationswerte bereits regelmässig aktualisiert und der einheitliche Vollzug durch bestehende Rahmen und Hilfen sichergestellt.
+      - Der Bundesrat beantragt die Ablehnung des Postulats.
+      summaryEasy:
+      - Ein Postulat fordert eine Prüfung der Gesetze zum Altlastenvollzug.
+      - Es geht um die Harmonisierung von Grenzwerten und Regeln.
+      - Gemäss UVEK gibt es bereits ein einheitliches System.
+      - Der Bundesrat beantragt die Ablehnung des Postulats.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 8849
+        outputTokens: 1043
+        seconds: 11.6
+        calls: 3
+        chf: 0.002187
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5624
+        outputTokens: 2583
+        seconds: 14.3
+        calls: 3
+        chf: 0.011123
+        structuredOutput: json_schema

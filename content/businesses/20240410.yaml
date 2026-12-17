@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 24.410, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240410
+number: '24.410'
+title:
+  de: Effizienz des Ratsbetriebs erhöhen. Nur noch ein Berichterstatter pro Kommission
+  fr: Améliorer l'efficacité du travail parlementaire en ne prévoyant plus qu'un seul rapporteur par commission
+  it: Aumentare l'efficienza dell'attività parlamentare limitando il numero di relatori a uno per Commissione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass pro Geschäft nur noch ein Berichterstatter ernannt wird.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Artikel 19 des Geschäftsreglements so geändert wird, dass keine zusätzlichen Berichterstatter zu einem Geschäft ernannt werden können.
+      facts: [f1]
+    - text: Zur Berücksichtigung der Landessprachen wird vorgeschlagen, bei geraden Geschäftsnummern die deutsche und bei ungeraden Geschäftsnummern eine lateinische Sprache vorzugeben.
+      facts: [f2]
+    - text: Laut Begründung würde die Effizienz des Ratsbetriebs steigen, wenn die Berichterstattung nur noch in einer Landessprache erfolgt.
+      facts: [f3]
+    - text: Laut Begründung könnte die Redezeit in diesem Bereich praktisch halbiert werden.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Regel ändern.
+      facts: [f1]
+    - text: Es soll nur noch ein Berichterstatter pro Geschäft geben.
+      facts: [f1]
+    - text: Die Sprache soll nach geraden oder ungeraden Geschäftsnummern bestimmt werden.
+      facts: [f2]
+    - text: Laut Begründung steigt so die Effizienz des Ratsbetriebs.
+      facts: [f3]
+    - text: Laut Begründung könnte die Redezeit in diesem Bereich praktisch halbiert werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande qu'un seul rapporteur soit nommé par affaire.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que l'art. 19 du règlement soit modifié de sorte qu'aucun rapporteur supplémentaire ne puisse être nommé pour un objet.
+      facts: [f1]
+    - text: Pour tenir compte des langues nationales, il est proposé de prescrire la langue allemande pour les numéros d'objet pairs et une langue latine pour les numéros impairs.
+      facts: [f2]
+    - text: Selon le développement, l'efficacité du travail du conseil augmenterait si le rapport ne se faisait que dans une seule langue nationale.
+      facts: [f3]
+    - text: Selon le développement, le temps de parole pourrait être pratiquement réduit de moitié dans ce domaine.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer une règle.
+      facts: [f1]
+    - text: Il ne doit y avoir qu'un seul rapporteur par objet.
+      facts: [f1]
+    - text: La langue dépendrait des numéros d'objet pairs ou impairs.
+      facts: [f2]
+    - text: Selon le développement, cela augmente l'efficacité du travail du conseil.
+      facts: [f3]
+    - text: Selon le développement, le temps de parole pourrait être pratiquement réduit de moitié.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che venga designato un solo relatore per oggetto.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che l'articolo 19 del Regolamento sia modificato in modo che non possano essere designati relatori supplementari per un oggetto.
+      facts: [f1]
+    - text: Per tenere conto delle lingue nazionali, si propone di prescrivere la lingua tedesca per i numeri di oggetto pari e una lingua latina per i numeri di oggetto dispari.
+      facts: [f2]
+    - text: Secondo la motivazione, l'efficienza dell'attività parlamentare aumenterebbe se la relazione avvenisse in una sola lingua nazionale.
+      facts: [f3]
+    - text: Secondo la motivazione, il tempo di parola in questo ambito potrebbe essere praticamente dimezzato.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una regola.
+      facts: [f1]
+    - text: Ci deve essere un solo relatore per oggetto.
+      facts: [f1]
+    - text: La lingua dipende dal numero dell'oggetto, se pari o dispari.
+      facts: [f2]
+    - text: Secondo la motivazione, l'efficienza del Parlamento aumenta così.
+      facts: [f3]
+    - text: Secondo la motivazione, il tempo di parola potrebbe essere quasi dimezzato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Artikel 19 des Geschäftsreglements soll so geändert werden, dass keine zusätzlichen Berichterstatter zu einem Geschäft ernannt werden können.
+  quote: Der Artikel 19 des Geschäftsreglements soll dahingehend abgeändert werden, dass keine weiteren Berichterstatter zu einem Geschäft bestimmt werden können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zur Berücksichtigung der Landessprachen wird vorgeschlagen, die Sprache basierend auf der Geschäftsnummer festzulegen.
+  quote: Um die Landessprachen entsprechend zu berücksichtigen, könnte bei geraden Geschäftsnummern die deutsche und bei ungeraden Geschäftsnummern eine lateinische Sprache als Vorgabe gesetzt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Effizienz des Ratsbetriebs steigen würde, wenn die Berichterstattung nur noch in einer Landessprache erfolgt.
+  quote: Die Effizienz unseres Ratsbetriebes könnte enorm gesteigert werden, wenn die Berichterstattung aus den Kommissionen nur noch in einer Landessprache erfolgen würde.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung könnte die Redezeit in diesem Bereich durch die Änderung praktisch halbiert werden.
+  quote: Immerhin könnte so die Redezeit in diesem Bereich praktisch halbiert werden.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 817837e7eaed
+    kindHashes:
+      teaser: 58f181f9b737
+      summary: e9068c0eadd6
+      summaryEasy: 39bceac9aff5
+    sentences: 30
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«eine lateinische Sprache»: Das Zitat sagt ''eine romanische Sprache'', nicht ''eine lateinische Sprache''.'
+    usage:
+      inputTokens: 15287
+      outputTokens: 3211
+      seconds: 16.0
+      calls: 9
+      chf: 0.018805
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«une langue latine»: Der deutsche Satz sagt «eine lateinische Sprache», die Übersetzung suggeriert mit dem Artikel «une» eine bestimmte lateinische Sprache, was nicht dem Deutschen entspricht; zudem ist «langue latine» im Schweizer Kontext missverständlich, da es sich um die Landessprachen handelt, nicht um Latein'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«augmente»: Der deutsche Satz sagt «steigt», was Futur oder Konditional impliziert («würde steigen»/«steigt» als Folge), die Übersetzung verwendet das Präsens «augmente» als festgestellte Tatsache statt einer erwarteten Wirkung'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«una lingua latina»: Der deutsche Satz sagt ''eine lateinische Sprache'', was im Kontext eine romanische Landessprache (Französisch oder Italienisch) meint, nicht ''eine lateinische Sprache'' im Sinne von Latein.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:33+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:e92d518e5cd5a800
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240410
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 19823
+    outputTokens: 2546
+    seconds: 28.4
+    calls: 11
+    chf: 0.004983
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«die Sprache»: Die Zitate sprechen von der Sprache der Berichterstattung aus den Kommissionen, nicht generell von ''der Sprache'' eines Geschäfts.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Die Sprache»: Die Zitate sprechen von der Sprache der Berichterstattung aus den Kommissionen, nicht generell von ''der Sprache'' eines Geschäfts.'
+    previous:
+      de.summary.2: Zur Berücksichtigung der Landessprachen wird vorgeschlagen, die Sprache basierend auf der Geschäftsnummer festzulegen.
+      de.summaryEasy.3: Die Sprache soll nach der Geschäftsnummer bestimmt werden.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt, dass Artikel 19 des Geschäftsreglements so geändert wird, dass keine zusätzlichen Berichterstatter zu einem Geschäft ernannt werden können.
+      - Zur Berücksichtigung der Landessprachen wird vorgeschlagen, die Sprache der Berichterstattung basierend auf der Geschäftsnummer festzulegen.
+      - Laut Begründung würde die Effizienz des Ratsbetriebs steigen und die Redezeit in diesem Bereich praktisch halbiert werden, wenn die Berichterstattung nur noch in einer Landessprache erfolgt.
+      summaryEasy:
+      - Eine parlamentarische Initiative will die Regeln für Berichterstatter ändern.
+      - Es soll nur noch eine Person pro Geschäft berichten.
+      - Die Sprache der Berichterstattung soll nach der Geschäftsnummer bestimmt werden.
+      - Laut Begründung würde das die Arbeit im Parlament effizienter machen.
+      - Laut Begründung könnte die Redezeit so praktisch halbiert werden.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6002
+        outputTokens: 976
+        seconds: 10.6
+        calls: 3
+        chf: 0.001591
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5174
+        outputTokens: 1172
+        seconds: 5.9
+        calls: 3
+        chf: 0.00662
+        structuredOutput: json_schema

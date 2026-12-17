@@ -1,0 +1,344 @@
+# KI-Texte zu Geschäft 23.3718, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233718
+number: '23.3718'
+title:
+  de: Baugesuche schneller behandeln
+  fr: Accélérer le traitement des demandes de permis de construire
+  it: Trattare più rapidamente le domande di costruzione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen zur rascheren Bearbeitung von Baugesuchen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat gemeinsam mit den Kantonen Massnahmen zur rascheren Bearbeitung von Baugesuchen ergreift und gegebenenfalls rechtliche Grundlagen ändert.
+      facts: [f1]
+    - text: Dabei sollen auch die Beschleunigung oder Beschränkung von Einsprachemöglichkeiten einbezogen werden.
+      facts: [f2]
+    - text: Laut Begründung müssen Bewilligungsverfahren unbürokratischer und schneller werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will die Bearbeitung von Baugesuchen beschleunigen.
+      facts: [f1]
+    - text: Der Bundesrat soll dafür Massnahmen mit den Kantonen finden.
+      facts: [f1]
+    - text: Auch Einsprachen sollen schneller gehen oder eingeschränkt werden.
+      facts: [f2]
+    - text: Laut Begründung müssen Bewilligungsverfahren schneller werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures pour accélérer le traitement des demandes de permis de construire.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral prenne, en collaboration avec les cantons, des mesures pour permettre un traitement plus rapide des demandes de permis de construire et, si nécessaire, modifie les bases juridiques.
+      facts: [f1]
+    - text: L'accélération ou la limitation des procédures d'opposition doivent également être envisagées.
+      facts: [f2]
+    - text: Selon le développement, les procédures d'autorisation doivent devenir moins bureaucratiques et plus rapides.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut accélérer le traitement des demandes de permis de construire.
+      facts: [f1]
+    - text: Le Conseil fédéral doit trouver des mesures avec les cantons.
+      facts: [f1]
+    - text: Les oppositions doivent aussi être plus rapides ou limitées.
+      facts: [f2]
+    - text: Selon le développement, les procédures d'autorisation doivent être plus rapides.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede misure per un trattamento più rapido delle domande di costruzione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adotti, insieme ai Cantoni, provvedimenti per un trattamento più rapido delle domande di costruzione e, se necessario, modifichi le basi giuridiche.
+      facts: [f1]
+    - text: In tal senso devono essere incluse anche l'accelerazione o la limitazione delle procedure di opposizione.
+      facts: [f2]
+    - text: Secondo la motivazione, le procedure di autorizzazione devono diventare meno burocratiche e più rapide.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole accelerare il trattamento delle domande di costruzione.
+      facts: [f1]
+    - text: Il Consiglio federale deve trovare misure insieme ai Cantoni.
+      facts: [f1]
+    - text: Anche le opposizioni devono essere più rapide o limitate.
+      facts: [f2]
+    - text: Secondo la motivazione, le procedure di autorizzazione devono diventare più rapide.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gemeinsam mit den Kantonen Massnahmen zur rascheren Bearbeitung von Baugesuchen ergreifen und gegebenenfalls rechtliche Grundlagen ändern.
+  quote: Der Bundesrat wird gebeten, zusammen mit den Kantonen Massnahmen zu ergreifen und falls nötig die rechtlichen Grundlagen zu ändern, respektive dem Parlament Gesetzesänderungen vorzuschlagen, die zu einer rascheren Bearbeitung von Baugesuchen führt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Beschleunigung oder Beschränkung von Einsprachemöglichkeiten soll in die Massnahmen einbezogen werden.
+  quote: Auch Beschränkungen oder die Beschleunigung von Einsprachemöglichkeiten sollen einbezogen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Bewilligungsverfahren unbürokratischer und schneller werden müssen, da Wohnraum in der Schweiz knapper wird.
+  quote: Bewilligungsverfahren der Behörden müssen unkomplizierter, unbürokratischer und schneller werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann das Anliegen der Beschleunigung von Bewilligungsverfahren im Rahmen eines geplanten Aktions- und Massnahmenplans geprüft werden.
+  quote: Im Rahmen dieser geplanten Arbeitsschritte kann auch das Anliegen des Motionärs aufgegriffen werden, Massnahmen zu prüfen, die zu einer Beschleunigung der Bewilligungsverfahren führen können.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Gestaltung von Baubewilligungs- und Einspracheverfahren grundsätzlich in der Zuständigkeit der Kantone liegt.
+  quote: Es ist indessen darauf hinzuweisen, dass die Ausgestaltung der Baubewilligungs- und Einspracheverfahren nach der verfassungsrechtlichen Aufgabenteilung im Bereich des Planungs- und Baurechts grundsätzlich Sache der Kantone ist.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 8ac367211b4e
+    kindHashes:
+      teaser: 5be551b71f61
+      summary: 2a62666b0e74
+      summaryEasy: 7b563e193031
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11945
+      outputTokens: 2797
+      seconds: 14.4
+      calls: 7
+      chf: 0.015558
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«et plus rapides»: Der deutsche Satz sagt nur ''unbürokratischer und schneller'', nicht ''weniger bürokratisch und schneller''; ''moins bureaucratiques et plus rapides'' fügt ''plus rapides'' als zusätzliche Eigenschaft hinzu, die im Deutschen nicht explizit als getrenntes Element steht – allerdings ist ''schneller'' im Deutschen enthalten. Neubewertung: ''moins bureaucratiques'' vs ''unbürokratischer'' ist äquivalent, ''plus rapides'' vs ''schneller'' ist äquivalent. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les oppositions doivent aussi être plus rapides»: Der deutsche Satz sagt, Einsprachen sollen ''schneller gehen'' (Beschleunigung des Verfahrens), die Übersetzung sagt, die Oppositionsverfahren selbst sollen ''plus rapides'' sein – das ist ähnlich. Neubewertung: ''Einsprachen sollen schneller gehen'' = die Einsprachenverfahren sollen schneller sein, ''Les oppositions doivent aussi être plus rapides'' = die Oppositionen sollen auch schneller sein. ''Oppositions'' als Substantiv kann die Verfahren meinen. Kein Befund.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«più rapide»: Der deutsche Satz sagt ''schneller werden'', die Übersetzung lässt ''unbürokratischer'' weg'
+      kind: omission
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:14+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e672c9aaf01a8850
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233718
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14610
+    outputTokens: 1701
+    seconds: 19.1
+    calls: 7
+    chf: 0.003602
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«da Wohnraum in der Schweiz knapper wird»: Die Begründung fordert unbürokratischere und schnellere Verfahren, erwähnt aber nicht knapper werdenden Wohnraum als Grund.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Wohnraum in der Schweiz knapper»: Die Begründung sagt, dass Verfahren unbürokratischer und schneller werden müssen, erwähnt aber nicht knapper werdenden Wohnraum.'
+    previous:
+      de.summary.3: Laut Begründung müssen Bewilligungsverfahren unbürokratischer und schneller werden, da Wohnraum in der Schweiz knapper wird.
+      de.summaryEasy.4: Laut Begründung wird Wohnraum in der Schweiz knapper.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

@@ -1,0 +1,320 @@
+# KI-Texte zu Geschäft 23.4275, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234275
+number: '23.4275'
+title:
+  de: Für eine Westschweizer Gesundheitsregion
+  fr: Pour une région de santé romande
+  it: Per una regione sanitaria romanda
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über die Gestaltung einer überkantonalen Gesundheitsregion in der Westschweiz.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert einen Bericht über eine überkantonale Gesundheitsregion für die Westschweiz mit einer interkantonalen Planung des ambulanten und stationären Angebots.
+      facts: [f1, f2]
+    - text: Geprüft werden soll zudem die Schaffung eines einzigen Universitätsspitals mit mehreren Standorten sowie die nötigen Gesetzesanpassungen.
+      facts: [f3, f4]
+    - text: Laut Begründung behindere die kantonale Planung die Kostensenkung und die Versorgungsqualität.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über eine Gesundheitsregion in der Westschweiz.
+      facts: [f1]
+    - text: Mehrere Kantone sollen das Angebot in Spitälern gemeinsam planen.
+      facts: [f2]
+    - text: Es soll geprüft werden, ob es nur noch ein Universitätsspital mit mehreren Standorten gibt.
+      facts: [f3]
+    - text: Der Bericht soll auch zeigen, welche Gesetze geändert werden müssen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur la création d'une région de santé supracantonale en Suisse romande.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande un rapport sur une région de santé supracantonale pour la Suisse romande avec une planification intercantonale de l'offre stationnaire et ambulatoire.
+      facts: [f1, f2]
+    - text: La création d'une seule entité hospitalière universitaire commune avec plusieurs sites ainsi que les adaptations législatives nécessaires doivent également être examinées.
+      facts: [f3, f4]
+    - text: Selon le développement, la planification cantonale constituerait un frein à la réduction des coûts et à la qualité des soins.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur une région de santé en Suisse romande.
+      facts: [f1]
+    - text: Plusieurs cantons doivent planifier ensemble l'offre des hôpitaux.
+      facts: [f2]
+    - text: Il faut examiner s'il peut y avoir un seul hôpital universitaire avec plusieurs sites.
+      facts: [f3]
+    - text: Le rapport doit aussi montrer quelles lois doivent être modifiées.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sulla creazione di una regione sanitaria sovracantonale nella Svizzera romanda.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede un rapporto su una regione sanitaria sovracantonale per la Svizzera romanda con una pianificazione intercantonale dell'offerta stazionaria e ambulatoriale.
+      facts: [f1, f2]
+    - text: Dovrebbe inoltre essere valutata la creazione di un unico ente ospedaliero universitario multisito e i necessari adeguamenti legislativi.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, la pianificazione cantonale frenerebbe la riduzione dei costi e la qualità delle cure.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto su una regione sanitaria nella Svizzera romanda.
+      facts: [f1]
+    - text: Più Cantoni dovrebbero pianificare insieme l'offerta degli ospedali.
+      facts: [f2]
+    - text: Si deve valutare se creare un unico ospedale universitario con più sedi.
+      facts: [f3]
+    - text: Il rapporto deve indicare quali leggi modificare.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht aufzeigen, wie eine überkantonale Gesundheitsregion, beispielsweise für die gesamte Westschweiz, gestaltet werden könnte.
+  quote: Der Bundesrat wird aufgefordert, in einem Bericht darzulegen, wie eine überkantonale Gesundheitsregion, z. B. die ganze Westschweiz, aussehen könnte, und welche Vorteile sich daraus ergeben würden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Projekt sieht eine interkantonale Planung für das ambulante und stationäre Angebot vor.
+  quote: Das Projekt soll eine interkantonale Planung des stationären und ambulanten Angebots vorsehen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob in der Westschweiz künftig nur noch ein Universitätsspital mit mehreren Standorten und Ausbildungszuständigkeit existieren sollte.
+  quote: Ausserdem soll im Rahmen des Projekts geprüft werden, ob es sinnvoll wäre vorzusehen, dass es in der Westschweiz anstelle der heutigen Einrichtungen künftig nur noch ein Universitätsspital gibt, das jedoch über mehrere Standorte verfügt und auch für die Ausbildung zuständig ist.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll die für die Umsetzung notwendigen Gesetzesanpassungen aufzeigen.
+  quote: Schliesslich sollen auch die Gesetzesanpassungen vorgestellt werden, die für die Umsetzung dieser Ziele notwendig sind.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die kantonale Planung eine Kostensenkung und die Verbesserung der Versorgungsqualität behindere.
+  quote: Viele Expertinnen und Experten stimmen überein, dass die kantonale Planung unerwünschterweise einer Verbesserung der Qualität der Gesundheitsversorgung und einer Kostensenkung hinderlich ist.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Prüfung eines gemeinsamen Universitätsspitals in der Romandie primär in der Zuständigkeit der Kantone und der Spitäler selbst.
+  quote: Auch betreffend der Universitätsspitäler ist die Prüfung der Möglichkeit eines einzigen gemeinsamen Universitätsspital in der Romandie mit mehreren Standorten in erster Linie Sache der Kantone (aufgrund der verfassungsmässigen Zuständigkeiten) und der Universitätsspitäler selber.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: eb65b5d3fb7f
+    kindHashes:
+      teaser: 2aa27bbe5d72
+      summary: c88a74dfd15b
+      summaryEasy: d74350272604
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5249
+      outputTokens: 1560
+      seconds: 9.7
+      calls: 3
+      chf: 0.007829
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«commune»: Der deutsche Satz sagt ''eines einzigen Universitätsspitals'', die Übersetzung fügt ''commune'' (gemeinsam/gemeinsame) hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«l''offre des hôpitaux»: Der deutsche Satz sagt ''das Angebot in Spitälern'', die Übersetzung sagt ''l''offre des hôpitaux'' (das Angebot DER Spitäler), was das Angebot der Spitäler selbst meint, nicht das Angebot in Spitälern (ambulantes und stationäres Angebot).'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«s''il peut y avoir»: Der deutsche Satz sagt ''ob es nur noch ein Universitätsspital gibt'', die Übersetzung sagt ''s''il peut y avoir'' (ob es geben kann), die Verneinung/Restriktion ''nur noch'' fehlt.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«universitario»: Der deutsche Satz sagt «Universitätsspital», die Übersetzung fügt «universitario» hinzu, was korrekt ist, aber «ente ospedaliero» ist eine Umschreibung, die keine neue Tatsache hinzufügt. Prüfung: «universitario» entspricht «Universitäts-», kein Befund. Warte: «ente ospedaliero» = «Krankenhausunternehmen/Träger», nicht «Spital». Aber das ist Wortwahl. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Più»: Der deutsche Satz sagt «Mehrere Kantone», die Übersetzung sagt «Più Cantoni» = «Mehr Kantone». «Mehrere» impliziert eine gewisse Anzahl, «Più» = «mehr» impliziert Vergleich mit jetzigem Zustand. Aber das ist Nuance. Kein Befund? Warte: «Mehrere» = «più» ist ungenau, aber «più» kann auch «mehrere» bedeuten. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«creare»: Der deutsche Satz sagt «ob es nur noch ein Universitätsspital... gibt» (ob = ob, Frage des Bestehens/bleibenden Zustands), die Übersetzung sagt «creare» = «ob zu schaffen» (Schaffung, nicht ob es nur noch gibt). Der deutsche Satz prüft, ob es nur noch eines gibt (Zusammenlegung), die Übersetzung prüft, ob eines geschaffen werden soll.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:30266d51bf43d887
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234275
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9277
+    outputTokens: 1615
+    seconds: 16.3
+    calls: 4
+    chf: 0.002501
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,259 @@
+# KI-Texte zu Geschäft 23.4409, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234409
+number: '23.4409'
+title:
+  de: Zu viele Grenzgängerinnen und Grenzgänger. Eine Schutzklausel zum Schutze des Tessiner Arbeitsmarktes einführen
+  fr: Nombre excessif de frontaliers. Elaborer et activer une clause de sauvegarde pour protéger le marché du travail tessinois
+  it: Eccessi di frontalierato. Introdurre una clausola di salvaguardia a tutela del mercato del lavoro ticinese
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Schutzklausel zum Schutz des Tessiner Arbeitsmarktes.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Schutzklausel einzuführen, um dem Zuwachs an Grenzgängerinnen und Grenzgängern im Tessin entgegenzuwirken.
+      facts: [f1]
+    - text: Laut Begründung liegt die Zahl der Grenzgängerinnen und Grenzgänger im Tessin mittlerweile bei 80 000.
+      facts: [f2]
+    - text: Laut Bundesrat würde eine Schutzklausel dem Freizügigkeitsabkommen widersprechen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Schutzklausel für den Arbeitsmarkt im Tessin.
+      facts: [f1]
+    - text: Sie will dem Zuwachs an Grenzgängern entgegenwirken.
+      facts: [f1]
+    - text: Laut Begründung gibt es im Tessin mittlerweile 80 000 Grenzgängerinnen und Grenzgänger.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande une clause de sauvegarde pour protéger le marché du travail tessinois.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'introduire une clause de sauvegarde pour contrer l'augmentation du nombre de frontaliers au Tessin.
+      facts: [f1]
+    - text: Selon le développement, le nombre de frontaliers au Tessin s'élève désormais à 80 000.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, une clause de sauvegarde irait à l'encontre de l'Accord sur la libre circulation des personnes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande une clause de sauvegarde pour le marché du travail au Tessin.
+      facts: [f1]
+    - text: Elle veut lutter contre l'augmentation du nombre de frontaliers.
+      facts: [f1]
+    - text: Selon le développement, il y a désormais 80 000 frontaliers au Tessin.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede una clausola di salvaguardia a tutela del mercato del lavoro ticinese.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di introdurre una clausola di salvaguardia per contrastare l'aumento dei frontalieri in Ticino.
+      facts: [f1]
+    - text: Secondo la motivazione, il numero di frontalieri in Ticino ha ormai raggiunto le 80 000 unità.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, una clausola di salvaguardia sarebbe contraria all'Accordo sulla libera circolazione delle persone.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede una clausola di salvaguardia per il mercato del lavoro in Ticino.
+      facts: [f1]
+    - text: Vuole contrastare l'aumento dei frontalieri.
+      facts: [f1]
+    - text: Secondo la motivazione, in Ticino ci sono ormai 80 000 frontalieri.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Schutzklausel zum Schutz des Tessiner Arbeitsmarktes einzuführen, um dem Zuwachs an Grenzgängerinnen und Grenzgängern entgegenzuwirken.
+  quote: Der Bundesrat wird beauftragt, eine Schutzklausel zum Schutze des Tessiner Arbeitsmarktes auszuarbeiten und einzuführen, um dem stetigen Zuwachs an Grenzgängerinnen und Grenzgänger entgegenzuwirken, der schon zu lange untragbar für den Arbeitsmarkt und das soziale Gefüge im Kanton Tessin ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zahl der Grenzgängerinnen und Grenzgänger im Tessin mittlerweile bei 80 000 liegt.
+  quote: Auch die jüngste Erhebung des Bundesamts für Statistik zeigt, dass die Zahl der Grenzgängerinnen und Grenzgänger im Tessin zugenommen hat; mittlerweile liegt sie bei 80 000.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Schutzklausel dem Freizügigkeitsabkommen widersprechen, da wirtschaftliche Einschränkungen der Rechte nicht zulässig seien.
+  quote: Die Einführung einer Schutzklausel gegenüber Grenzgängerinnen und Grenzgängern würde dem Freizügigkeitsabkommen (FZA, SR 0.142.112.681) widersprechen, da eine Einschrän-kung ihrer Rechte aus wirtschaftlichen Gründen nicht zulässig ist
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d7c6e17c2450
+    kindHashes:
+      teaser: ac1c1fbc0934
+      summary: 264c208d4ae0
+      summaryEasy: 701963abe981
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10183
+      outputTokens: 1863
+      seconds: 13.2
+      calls: 6
+      chf: 0.011699
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Elle veut»: Der deutsche Satz sagt ''Sie will'', was sich auf die Motion bezieht. Die Übersetzung mit ''Elle'' ist grammatikalisch korrekt, aber ''veut'' (will) statt ''demande'' (fordert) ist eine Nuance. Allerdings: Der deutsche Satz hat ''Sie will'', also ist ''Elle veut'' korrekt. Kein Befund.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf eine Gesamtschau zu bereits ergriffenen Massnahmen, die bis Ende März 2024 erarbeitet werden soll.
+  quote: Im Jahr 2021 beaufragte der Bundesrat das Eidgenössische Justiz- und Polizeidepartement (EJPD) [...] bis Ende März 2024 eine Gesamtschau zu den bereits ergriffenen Massnahmen zu erarbeiten.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8e2c908dc151239e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234409
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17344
+    outputTokens: 1706
+    seconds: 19.2
+    calls: 7
+    chf: 0.004151
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat lehnt die Forderung ab»: Das Zitat des Bundesrats widerspricht nur, dass eine Schutzklausel dem FZA widersprechen würde; dass er selbst die Forderung ablehnt, steht nicht in seinem Zitat, sondern nur im responseProposal «Ablehnung»'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«stoppen»: Der Zitat spricht von «entgegenzuwirken», nicht von «stoppen»; «entgegenzuwirken» bedeutet entgegentreten/bekämpfen, nicht zwingend ein vollständiges Stoppen'
+    previous:
+      de.summary.3: Der Bundesrat lehnt die Forderung ab, da eine Schutzklausel dem Freizügigkeitsabkommen widersprechen würde.
+      de.summaryEasy.2: Sie will den Zuwachs an Grenzgängerinnen und Grenzgängern stoppen.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.2, it.summary.3, it.summaryEasy.2]

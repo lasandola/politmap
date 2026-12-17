@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 25.3003, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253003
+number: '25.3003'
+title:
+  de: Auch Navigationssysteme müssen einen Beitrag für die Sicherheit leisten
+  fr: Les systèmes de navigation doivent aussi contribuer à la sécurité
+  it: Anche i sistemi di navigazione devono contribuire alla sicurezza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Betreiber von Navigationsgeräten angeordnete Strassensperrungen abbilden müssen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat gesetzliche Grundlagen schafft, damit Betreiber von Navigationsgeräten angeordnete Strassensperrungen abbilden müssen.
+      facts: [f1]
+    - text: Laut Begründung leiten Navigationssysteme den Verkehr teilweise auf Strassen, die von Behörden temporär für den Durchgangsverkehr gesperrt wurden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert neue Gesetze für Betreiber von Navigationsgeräten.
+      facts: [f1]
+    - text: Diese müssen angeordnete Strassensperrungen anzeigen.
+      facts: [f1]
+    - text: Navigationssysteme leiten den Verkehr laut Begründung teils auf gesperrte Strassen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les exploitants d'appareils de navigation signalent les fermetures de routes ordonnées.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral crée les bases légales de sorte que les exploitants d'appareils de navigation soient tenus de signaler les fermetures de routes ordonnées.
+      facts: [f1]
+    - text: Selon le développement, les systèmes de navigation dirigent le trafic en partie sur des routes qui ont été temporairement fermées au trafic de transit par les autorités.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de nouvelles lois pour les exploitants de navigation.
+      facts: [f1]
+    - text: Ils doivent indiquer les fermetures de routes ordonnées.
+      facts: [f1]
+    - text: Selon le développement, les systèmes de navigation dirigent le trafic vers des routes fermées.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i gestori di apparecchi di navigazione segnalino le chiusure stradali disposte.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale istituisca le basi legali affinché i gestori di apparecchi di navigazione debbano segnalare le chiusure stradali disposte.
+      facts: [f1]
+    - text: Secondo la motivazione, i sistemi di navigazione deviano il traffico in parte su strade che le autorità hanno temporaneamente chiuso al transito.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede nuove leggi per i gestori di apparecchi di navigazione.
+      facts: [f1]
+    - text: Questi devono segnalare le chiusure stradali disposte.
+      facts: [f1]
+    - text: I sistemi di navigazione deviano il traffico su strade chiuse, secondo la motivazione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gesetzliche Grundlagen schaffen, damit Betreiber von Navigationsgeräten angeordnete Strassensperrungen abbilden müssen.
+  quote: Der Bundesrat wird beauftragt die gesetzlichen Grundlagen zu schaffen, damit Betreiber von Navigationsgeräten angeordnete Strassensperrungen abbilden müssen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Navigationssysteme den Verkehr teilweise auf Strassen leiten, die von Behörden temporär für den Durchgangsverkehr gesperrt wurden.
+  quote: So leiten die Navigationssystem den Verkehr auf Hauptstrassen, teilweise sogar durch Nebenstrassen und auf Strassen, die temporär für den Durchgangsverkehr von den Behörden gesperrt wurden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen Betreiber von Navigationsgeräten gezwungen werden, Verkehrsbeschränkungen abzubilden und den Verkehr nicht auf diesen Strecken zu lenken.
+  quote: Entsprechend müssen die Betreiber von Navigationsgeräten gezwungen werden, diese Verkehrsbeschränkungen abzubilden und den Verkehr nicht auf diesen Strecken zu lenken.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine gesetzliche Pflicht für Betreiber von Navigationsgeräten, Strassensperrungen anzuzeigen, nicht notwendig, da entsprechende technische Schnittstellen bereits vorhanden sind.
+  quote: Die Einführung einer gesetzlichen Pflicht für die Betreiber von Navigationsgeräten, angeordnete Strassensperrungen anzuzeigen und den Verkehr umzuleiten, ist daher nicht notwendig.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass es aufgrund des Territorialitätsprinzips nicht möglich ist, Navigationsbetreiber im Ausland direkt mittels einer Schweizer Rechtsnorm zu verpflichten.
+  quote: Es ist deshalb nicht möglich, Navigationsbetreiber im Ausland mittels einer Schweizer Rechtsnorm direkt zu verpflichten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 32.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4424242ff0c6
+    kindHashes:
+      teaser: 2761b4fe4cc0
+      summary: 32faccb46e38
+      summaryEasy: fd9494eb7e0b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6226
+      outputTokens: 1211
+      seconds: 12.2
+      calls: 4
+      chf: 0.007369
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvelles lois»: Der deutsche Satz sagt ''neue Gesetze'', was ''nouvelles lois'' entspricht, aber ''für Betreiber von Navigationsgeräten'' wird zu ''pour les exploitants de navigation'' – ''Navigation'' allein ist ungenau, aber keine Tatsachenänderung. Warte: Prüfung erneut: ''Betreiber von Navigationsgeräten'' = ''exploitants de navigation'' – ''navigation'' allein meint nicht ''Navigationsgeräte''. Aber das ist Wortwahl, keine Tatsachenänderung. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«vers des routes fermées»: Der deutsche Satz sagt ''teils'' (teilweise), was in der Übersetzung fehlt. Ohne ''teils'' wird die Aussage absoluter.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«al transito»: Der deutsche Satz sagt ''für den Durchgangsverkehr gesperrt'', nicht allgemein ''chiuso al transito'' (geschlossen für den Verkehr). Die Übersetzung lässt die Einschränkung auf Durchgangsverkehr weg und sagt stattdessen allgemein ''al transito''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«strade chiuse»: Der deutsche Satz sagt ''teils'' (teilweise), die Übersetzung lässt dies aus und behauptet absolut ''strade chiuse'' ohne Einschränkung. Zudem fehlt ''laut Begründung'' als Zuschreibung – aber Hauptbefund: ''teils'' fehlt, was eine wesentliche Einschränkung ist.'
+      kind: negation
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c48ce685e1fe6aea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253003
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8724
+    outputTokens: 1361
+    seconds: 14.5
+    calls: 4
+    chf: 0.002289
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

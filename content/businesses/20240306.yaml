@@ -1,0 +1,367 @@
+# KI-Texte zu Geschäft 24.306, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240306
+number: '24.306'
+title:
+  de: Automatische Löschung von Betreibungen bei Tilgung der betriebenen Forderungen
+  fr: Pour la radiation automatique des poursuites payées
+  it: Per una cancellazione automatica delle esecuzioni dopo il pagamento del debito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Genf verlangt die automatische Löschung von Betreibungen aus den Registern nach vollständiger Tilgung.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Genf verlangt eine Anpassung des SchKG, damit Betreibungen bei vollständiger Tilgung der Forderung automatisch aus den Registerauszügen gelöscht werden.
+      facts: [f1]
+    - text: Laut Begründung kann eine Betreibung bis fünf Jahre nach Abschluss des Verfahrens einer dritten Person zur Kenntnis gebracht werden, wenn diese dies verlangt und ein Interesse glaubhaft macht, auch wenn die Schuld getilgt wurde.
+      facts: [f2]
+    - text: Aktuell kann nur die Gläubigerseite die Löschung verlangen, ohne dazu verpflichtet zu sein.
+      facts: [f3]
+    - text: Die Urheberschaft führt aus, dass Registereinträge die Stellensuche und Wohnungssuche erheblich erschweren können.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Genf will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Betreibungen sollen automatisch gelöscht werden, wenn die Schuld ganz bezahlt ist.
+      facts: [f1]
+    - text: Heute können Betreibungen bis fünf Jahre lang Dritten bekannt gegeben werden.
+      facts: [f2]
+    - text: Das gilt auch, wenn die Person die Schulden bezahlt hat.
+      facts: [f2]
+    - text: Nur die Gläubiger können eine Löschung verlangen.
+      facts: [f3]
+    - text: Laut Genf erschweren diese Einträge die Suche nach Arbeit und Wohnungen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Genève demande la radiation automatique des poursuites des registres après paiement intégral.
+      facts: [f1]
+    summary:
+    - text: Le canton de Genève demande une modification de la LP afin que les poursuites soient automatiquement radiées des extraits du registre en cas de paiement intégral de la créance.
+      facts: [f1]
+    - text: Selon le développement, une poursuite peut être portée à la connaissance d'un tiers jusqu'à cinq ans après la clôture de la procédure si celui-ci en fait la demande et rend son intérêt vraisemblable, même si la dette a été payée.
+      facts: [f2]
+    - text: Actuellement, seul le créancier peut demander la radiation, sans toutefois en avoir l'obligation.
+      facts: [f3]
+    - text: Selon le développement, les inscriptions au registre peuvent considérablement compliquer la recherche d'un emploi et d'un logement.
+      facts: [f4]
+    summaryEasy:
+    - text: Le canton de Genève veut changer la loi.
+      facts: [f1]
+    - text: Les poursuites doivent être radiées automatiquement si la dette est payée.
+      facts: [f1]
+    - text: Aujourd'hui, des poursuites peuvent être connues de tiers pendant cinq ans.
+      facts: [f2]
+    - text: Cela vaut aussi si la personne a payé ses dettes.
+      facts: [f2]
+    - text: Seuls les créanciers peuvent demander une radiation.
+      facts: [f3]
+    - text: Selon Genève, ces inscriptions compliquent la recherche d'un travail et d'un logement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Canton Ginevra chiede la cancellazione automatica delle esecuzioni dai registri dopo il pagamento integrale.
+      facts: [f1]
+    summary:
+    - text: Il Canton Ginevra chiede una modifica della LEF affinché le esecuzioni vengano cancellate automaticamente dagli estratti del registro in caso di pagamento integrale del debito.
+      facts: [f1]
+    - text: Secondo la motivazione, un'esecuzione può essere portata a conoscenza di una terza persona fino a cinque anni dopo la chiusura del procedimento, se quest'ultima lo richiede e rende verosimile il proprio interesse, anche se il debito è stato saldato.
+      facts: [f2]
+    - text: Attualmente solo il creditore può richiedere la cancellazione, senza tuttavia esserne obbligato.
+      facts: [f3]
+    - text: Secondo la motivazione, l'autore sostiene che le iscrizioni nel registro possano rendere notevolmente più difficili la ricerca di un lavoro e di un alloggio.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Canton Ginevra vuole cambiare la legge.
+      facts: [f1]
+    - text: Le esecuzioni devono essere cancellate automaticamente se il debito è pagato.
+      facts: [f1]
+    - text: Oggi le esecuzioni possono essere comunicate a terzi per cinque anni.
+      facts: [f2]
+    - text: Questo vale anche se la persona ha pagato i debiti.
+      facts: [f2]
+    - text: Solo i creditori possono chiedere la cancellazione.
+      facts: [f3]
+    - text: Secondo la motivazione, queste iscrizioni rendono difficile cercare lavoro e casa.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Grosse Rat des Kantons Genf fordert eine Anpassung des SchKG, damit Betreibungen bei vollständiger Tilgung der Forderung automatisch aus den Registerauszügen gelöscht werden.
+  quote: fordert der Grosse Rat des Kantons Genf die Bundesversammlung dazu auf, das SchKG dahingehend anzupassen, dass eine Betreibung automatisch aus den Betreibungsregisterauszügen gelöscht wird, wenn die betriebene Forderung vollständig getilgt ist.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Laut der Begründung können Betreibungen derzeit bis fünf Jahre nach Abschluss des Verfahrens Dritten bekannt gegeben werden, auch wenn die Schuld getilgt wurde.
+  quote: gemäss dem Bundesgesetz über Schuldbetreibung und Konkurs (SchKG), vorbehältlich Artikel 8a Absatz 3, eine Betreibung bis fünf Jahre nach Abschluss des Verfahrens einer dritten Person, die dies verlangt und ein Interesse glaubhaft macht, zur Kenntnis gebracht werden kann, selbst wenn die Schuld zwischenzeitlich vollständig getilgt wurde
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Aktuell kann nur die Gläubigerseite oder deren Vertretung die Löschung einer Betreibung verlangen, ohne dazu verpflichtet zu sein.
+  quote: einzig die Gläubigerin oder der Gläubiger oder die Person, die sie oder ihn vertritt, mittels einer Rückzugserklärung an das zuständige Amt die Löschung einer Betreibung verlangen kann, ohne jedoch dazu verpflichtet zu sein
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft führt aus, dass Einträge im Betreibungsregister die Stellensuche und Wohnungssuche erheblich erschweren können.
+  quote: Sie kann zu einer Kündigung der Arbeitsstelle führen und die Stellensuche sehr verkomplizieren. Dies kann in der Arbeitslosigkeit münden und eine Person, der es gelungen ist, ihre Schulden hinter sich zu lassen, erneut in eine finanziell belastende Situation bringen. Bei der Wohnungssuche ist die Situation noch heikler. Es wird fast unmöglich, eine Wohnung zu finden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung können Gläubiger für die Löschung Kosten verlangen, für die das Gesetz keine Obergrenze festlegt.
+  quote: Angenommen, die Gläubigerseite ist damit einverstanden, kann sie für den Aufwand Kosten geltend machen. Da das Gesetz nichts zu den Kosten sagt, können diese nach eigenem Ermessen festgelegt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 636 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 681 Zeichen, Ziel 600
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: '«Genf (GE)»: amtlich «Ginevra (GE)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 475ead941f8a
+    kindHashes:
+      teaser: 6847b98cd936
+      summary: 45073913101e
+      summaryEasy: 525f3736905c
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 12328
+      outputTokens: 2458
+      seconds: 13.5
+      calls: 6
+      chf: 0.014771
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«LP»: Der deutsche Satz sagt SchKG (Schuldbetreibungs- und Konkursgesetz), nicht LP (Loi sur la poursuite pour dettes et la faillite).'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Die Urheberschaft führt aus'', nicht ''Laut Begründung''.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«LEF»: Der deutsche Satz sagt SchKG (Schuldbetreibungs- und Konkursgesetz), nicht LEF'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«Secondo la motivazione, l''autore sostiene»: Der deutsche Satz sagt ''Die Urheberschaft führt aus'', nicht ''laut Begründung behauptet der Urheber'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Genf'', nicht ''laut Begründung'''
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:31+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:494a91e2d513f8dd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240306
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  usage:
+    inputTokens: 21987
+    outputTokens: 2057
+    seconds: 25.3
+    calls: 7
+    chf: 0.00522
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Einträge derzeit bis fünf Jahre nach Abschluss des Verfahrens Dritten bekannt gegeben werden»: Das Zitat sagt, eine Betreibung kann einer dritten Person zur Kenntnis gebracht werden, nicht dass Einträge Dritten bekannt gegeben werden; zudem muss die dritte Person das verlangen und ein Interesse glaubhaft machen, was der Satz weglässt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Einträge oft bis fünf Jahre sichtbar»: Das Zitat sagt, eine Betreibung kann bis fünf Jahre nach Abschluss einer dritten Person zur Kenntnis gebracht werden, nicht dass Einträge allgemein sichtbar sind; zudem nur bei Verlangen und glaubhaftem Interesse.'
+    previous:
+      de.summary.2: Laut Begründung können Einträge derzeit bis fünf Jahre nach Abschluss des Verfahrens Dritten bekannt gegeben werden, auch wenn die Schuld getilgt wurde.
+      de.summaryEasy.3: Heute bleiben Einträge oft bis fünf Jahre sichtbar.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

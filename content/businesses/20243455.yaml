@@ -1,0 +1,279 @@
+# KI-Texte zu Geschäft 24.3455, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243455
+number: '24.3455'
+title:
+  de: Eine Ombudsstelle für Inkassounternehmen zum Schutz der Konsumentinnen und Konsumenten
+  fr: Un ombudsman des sociétés de recouvrement pour la protection des consommatrices et consommateurs
+  it: Agenzie d’incasso. Un ombudsman a tutela dei consumatori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einrichtung einer unabhängigen Ombudsstelle für Beschwerden gegen Inkassounternehmen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine unabhängige Ombudsstelle einrichtet, welche Beschwerden gegen Inkassounternehmen bearbeitet und Konsumenten über ihre Rechte aufklärt.
+      facts: [f1]
+    - text: Laut Begründung halten Gerichtskostenvorschüsse und Beratungsgebühren viele Konsumenten davon ab, rechtlich vorzugehen.
+      facts: [f2]
+    - text: Der Bundesrat lehnt die Motion ab.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Ombudsstelle.
+      facts: [f1]
+    - text: Diese Stelle soll Beschwerden gegen Inkassounternehmen bearbeiten.
+      facts: [f1]
+    - text: Sie soll Konsumenten über ihre Rechte informieren.
+      facts: [f1]
+    - text: Der Bundesrat lehnt die Motion ab.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande la création d'un ombudsman indépendant pour les plaintes contre les sociétés de recouvrement.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral mette en place un ombudsman indépendant chargé de recueillir les plaintes à l'encontre des sociétés de recouvrement et d'informer les consommatrices et consommateurs sur leurs droits.
+      facts: [f1]
+    - text: Selon le développement, les avances de frais judiciaires et les frais de conseils dissuadent beaucoup de consommateurs de saisir la justice.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande un nouvel ombudsman.
+      facts: [f1]
+    - text: Cette instance doit traiter les plaintes contre les sociétés de recouvrement.
+      facts: [f1]
+    - text: Elle doit informer les consommateurs sur leurs droits.
+      facts: [f1]
+    - text: Le Conseil fédéral rejette la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede l'istituzione di un ombudsman indipendente per i reclami contro le agenzie d’incasso.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale istituisca un ombudsman indipendente che raccolga i reclami contro le agenzie d’incasso e informi i consumatori in merito ai loro diritti.
+      facts: [f1]
+    - text: Secondo la motivazione, gli anticipi delle spese giudiziarie e di consulenza dissuadono molti consumatori dall’adire la giustizia.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede un nuovo ombudsman.
+      facts: [f1]
+    - text: Questo ufficio deve gestire i reclami contro le agenzie d’incasso.
+      facts: [f1]
+    - text: Deve informare i consumatori sui loro diritti.
+      facts: [f1]
+    - text: Il Consiglio federale respinge la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine unabhängige Ombudsstelle einrichten, welche Beschwerden gegen Inkassounternehmen bearbeitet und Konsumenten über ihre Rechte aufklärt.
+  quote: Der Bundesrat wird beauftragt, eine unabhängige Ombudsstelle zu schaffen, die Beschwerden gegen Inkassounternehmen entgegennimmt und die Konsumentinnen und Konsumenten über ihre Rechte informiert.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Konsumenten aufgrund von Gerichtskostenvorschüssen und Beratungsgebühren davon abgehalten werden, rechtlich gegen Inkassounternehmen vorzugehen.
+  quote: Einzeln betrachtet sind die Beträge nicht unbedingt sehr hoch, aber die Gerichtskostenvorschüsse und die Beratungsgebühren halten viele Konsumentinnen und Konsumenten davon ab, vor Gericht zu gehen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Aus Sicht des Bundesrates ist die Schaffung einer staatlichen Ombudsstelle für eine Branche ohne entsprechende Aufsicht weder notwendig noch zielführend.
+  quote: Aus Sicht des Bundesrates ist dagegen die Schaffung einer staatlich organisierten unabhängigen Ombudsstelle für eine Branche ohne entsprechende Aufsicht weder zielführend noch notwendig.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat können bestehende Probleme durch die Durchsetzung geltender Regeln, etwa mittels Musterklagen oder Verbandsklagen, gelöst werden.
+  quote: sollten vielmehr die bereits bestehenden Regeln und Missbrauchsschranken in der Praxis auch durchgesetzt werden und das mit allen zur Verfügung stehenden Mitteln, beispielsweise auch durch Musterklagen, Pilotprozesse oder in Zukunft allenfalls vermehrt auch Verbandsklagen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 45063537914c
+    kindHashes:
+      teaser: 29834ac91150
+      summary: 00797dbadc7c
+      summaryEasy: 208a6101dd48
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9223
+      outputTokens: 1778
+      seconds: 10.2
+      calls: 6
+      chf: 0.010868
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«propose de rejeter»: Der deutsche Satz sagt, der Bundesrat lehnt ab; die Übersetzung sagt, er schlägt vor abzulehnen.'
+      kind: proposal
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung gibt es Probleme mit unberechtigten Gebühren und einem übermässigen Druck durch Inkassounternehmen.
+  quote: Die zusätzlich geltend gemachten angeblichen Ansprüche werden häufig systematisch eingefordert und sind fast immer unberechtigt. Die Kosten für die Vertretung oder den Einsatz des Inkassounternehmens für das Unternehmen, das es beauftragt, dürfen der Gegenpartei nicht überbunden werden (Art. 27 Abs. 2 SchKG).Im selben Bericht kritisiert der Bundesrat den übermässigen Druck, der von mehreren Inkassounternehmen ausgeübt wird.
+  reason: Zitat hat 427 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:bd22a35b99ec5313
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243455
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16684
+    outputTokens: 1608
+    seconds: 17.4
+    calls: 7
+    chf: 0.00398
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Die Zitate nennen keinen Antragsteller; die amtlichen Angaben zeigen nur, dass die Motion beim EJPD liegt, nicht wer die Ablehnung beantragt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat beantragt»: Die Zitate nennen keinen Antragsteller; die amtlichen Angaben zeigen nur, dass die Motion beim EJPD liegt, nicht wer die Ablehnung beantragt.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.4: Der Bundesrat beantragt die Ablehnung der Motion.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

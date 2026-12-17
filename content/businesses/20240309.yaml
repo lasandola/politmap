@@ -1,0 +1,404 @@
+# KI-Texte zu Geschäft 24.309, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240309
+number: '24.309'
+title:
+  de: Die Schweiz soll ihren Beitrag an die UNRWA umgehend überweisen
+  fr: Pour que la Suisse verse sa contribution à l'UNRWA sans plus attendre
+  it: La Svizzera deve versare senza indugio il suo contributo all'UNRWA
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Genf verlangt die sofortige Überweisung des Schweizer Beitrags an die UNRWA.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Genf verlangt, dass die Bundesversammlung und der Bundesrat den Schweizer Beitrag an die UNRWA umgehend überweisen.
+      facts: [f1]
+    - text: Die UNRWA deckt die Grundbedürfnisse palästinensischer Flüchtlinge in den Bereichen Bildung, medizinische Versorgung, Sozialdienste und humanitäre Hilfe.
+      facts: [f2]
+    - text: Laut Begründung unterstützt das Hilfswerk 5 900 000 Menschen und ist die einzige Organisation mit den nötigen Strukturen für die Verteilung lebensnotwendiger Hilfsgüter.
+      facts: [f3, f4]
+    - text: Laut Begründung ist das Eidgenössische Departement für auswärtige Angelegenheiten dem akuten Finanzierungsbedarf bisher nicht entsprochen.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Kanton Genf verlangt eine sofortige Zahlung an die UNRWA.
+      facts: [f1]
+    - text: Die UNRWA hilft palästinensischen Flüchtlingen.
+      facts: [f2]
+    - text: Sie bietet Bildung, Medizin, Sozialdienste und humanitäre Hilfe.
+      facts: [f2]
+    - text: Laut Begründung hilft die UNRWA 5 900 000 Menschen.
+      facts: [f3]
+    - text: Laut Begründung ist sie die einzige Organisation mit dem nötigen Fachwissen.
+      facts: [f4]
+    - text: Laut Begründung hat das Aussendepartement dem Finanzierungsbedarf bisher nicht entsprochen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le canton de Genève demande le versement immédiat de la contribution suisse à l'UNRWA.
+      facts: [f1]
+    summary:
+    - text: Le canton de Genève demande que l'Assemblée fédérale et le Conseil fédéral versent sans plus attendre la contribution suisse à l'UNRWA.
+      facts: [f1]
+    - text: L'UNRWA répond aux besoins essentiels des réfugiés palestiniens en matière d'éducation, de soins de santé, de services sociaux et d'aide humanitaire.
+      facts: [f2]
+    - text: Selon le développement, l'agence soutient 5 900 000 personnes et est la seule organisation disposant des structures nécessaires pour la distribution d'aide vitale.
+      facts: [f3, f4]
+    - text: Selon le développement, le Département fédéral des affaires étrangères n'a pas encore répondu aux besoins de financement de l'UNRWA.
+      facts: [f5]
+    summaryEasy:
+    - text: Le canton de Genève demande un paiement immédiat à l'UNRWA.
+      facts: [f1]
+    - text: L'UNRWA aide les réfugiés palestiniens.
+      facts: [f2]
+    - text: Elle offre l'éducation, la médecine, les services sociaux et l'aide humanitaire.
+      facts: [f2]
+    - text: Selon le développement, l'UNRWA aide 5 900 000 personnes.
+      facts: [f3]
+    - text: Selon le développement, elle est la seule organisation avec l'expertise nécessaire.
+      facts: [f4]
+    - text: Selon le développement, le département des affaires étrangères n'a pas encore répondu aux besoins de financement.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Canton Ginevra chiede il versamento immediato del contributo svizzero all'UNRWA.
+      facts: [f1]
+    summary:
+    - text: Il Canton Ginevra chiede che l'Assemblea federale e il Consiglio federale versino senza indugio il contributo svizzero all'UNRWA.
+      facts: [f1]
+    - text: L'UNRWA soddisfa i bisogni fondamentali dei rifugiati palestinesi nei settori dell'istruzione, della sanità, dei servizi sociali e degli aiuti umanitari.
+      facts: [f2]
+    - text: Secondo la motivazione, l'agenzia di soccorso sostiene 5 900 000 persone ed è l'unica organizzazione a disporre delle strutture necessarie per la distribuzione di aiuti vitali.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, il Dipartimento federale degli affari esteri non ha finora risposto all'acuto bisogno di finanziamento.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Canton Ginevra chiede un pagamento immediato all'UNRWA.
+      facts: [f1]
+    - text: L'UNRWA aiuta i rifugiati palestinesi.
+      facts: [f2]
+    - text: Offre istruzione, medicina, servizi sociali e aiuti umanitari.
+      facts: [f2]
+    - text: Secondo la motivazione, l'UNRWA aiuta 5 900 000 persone.
+      facts: [f3]
+    - text: Secondo la motivazione, è l'unica organizzazione con le competenze necessarie.
+      facts: [f4]
+    - text: Secondo la motivazione, il Dipartimento federale degli affari esteri non ha ancora risposto al bisogno di finanziamento.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Grosse Rat des Kantons Genf fordert die Bundesversammlung und den Bundesrat auf, den Schweizer Beitrag an die UNRWA sofort zu überweisen.
+  quote: fordert der Grosse Rat des Kantons Genf die Bundesversammlung und den Bundesrat auf, den Beitrag der Schweiz an das UNRWA umgehend zu überweisen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die UNRWA hat das Mandat, die Grundbedürfnisse palästinensischer Flüchtlinge in den Bereichen Bildung, medizinische Versorgung, Sozialdienste und humanitäre Hilfe zu decken.
+  quote: die UNO dem Hilfswerk der Vereinten Nationen für Palästinaflüchtlinge im Nahen Osten (UNRWA = United Nations Relief and Works Agency for Palestine Refugees in the Near East) das Mandat erteilt hat, die Grundbedürfnisse der palästinensischen Flüchtlinge in den Bereichen medizinische Versorgung, Bildung, humanitäre Hilfe und Sozialdienste zu decken
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung unterstützt das Hilfswerk in der gesamten Region, einschliesslich des Gazastreifens, 5,9 Millionen Menschen.
+  quote: Heute unterstützt das Hilfswerk in der ganzen Region, einschliesslich des Gazastreifens, 5 900 000 Menschen und versucht, deren Bedürfnisse in den drei Hauptbereichen Bildung, medizinische Versorgung und Sozialdienste zu decken.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die UNRWA als einzige Organisation über die notwendigen Strukturen, das Personal und das Fachwissen für die Verteilung lebensnotwendiger Hilfsgüter verfügt.
+  quote: Das Hilfswerk verfügt als einzige Organisation über die erforderlichen Strukturen und das nötige Personal und Fachwissen, um eine ausreichende Zufuhr und Verteilung lebensnotwendiger Hilfsgüter sicherzustellen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung hat das Eidgenössische Departement für auswärtige Angelegenheiten dem akuten Finanzierungsbedarf der UNRWA bisher nicht entsprochen.
+  quote: Obwohl der Schweizer Direktor des Hilfswerks, Philippe Lazzarini, grossen Einsatz zeigte, um die Geberländer zu beruhigen, hatte das Eidgenössische Departement für auswärtige Angelegenheiten bisher kein Gehör für den akuten Finanzierungsbedarf der UNRWA.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: nécessaire
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: necessari
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 87b65db13875
+    kindHashes:
+      teaser: f9d70a74f29c
+      summary: 93d18c110e87
+      summaryEasy: 772cefeb41fb
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 12136
+      outputTokens: 5888
+      seconds: 50.0
+      calls: 6
+      chf: 0.024946
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«d''aide vitale»: Der deutsche Satz sagt ''lebensnotwendiger Hilfsgüter'', die Übersetzung sagt nur ''aide vitale'' (lebensnotwendige Hilfe), aber das ist keine wesentliche Tatsachenänderung – jedoch ''distribution'' statt ''Verteilung'' ist ok. Nein, eigentlich ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«le Département fédéral des affaires étrangères»: Der deutsche Satz sagt ''das Eidgenössische Departement für auswärtige Angelegenheiten'', was die amtliche Abkürzung EDA wäre, aber ''Département fédéral des affaires étrangères'' ist die französische Entsprechung. Doch: der deutsche Satz sagt ''akuten Finanzierungsbedarf'', die Übersetzung sagt ''besoins de financement'' ohne ''akut''/''aigu''. Das ist eine Auslassung. Nein, ''bisher nicht entsprochen'' = ''n''a pas encore répondu'', das ist ok. Aber ''akut'' fehlt. Art: omission.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«l''expertise nécessaire»: Der deutsche Satz sagt ''dem nötigen Fachwissen'', die Übersetzung sagt ''l''expertise nécessaire''. ''Expertise'' und ''Fachwissen'' sind ähnlich, aber der deutsche Satz sagt explizit, es gehe um ''Strukturen'' für die Verteilung (im summary.3), hier in summaryEasy.5 steht ''expertise'' statt ''Strukturen''. Das ist ein anderer Gegenstand.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«le département des affaires étrangères»: Der deutsche Satz sagt ''das Aussendepartement'', was in der Schweiz das EDA (Eidgenössisches Departement für auswärtige Angelegenheiten) ist. ''Le département des affaires étrangères'' ist zwar die wörtliche Übersetzung, aber in der Schweiz heisst es amtlich ''Département fédéral des affaires étrangères'' (DFAE). Ohne ''fédéral'' fehlt die Zuschreibung als Bundesbehörde, aber das ist kein Akteurwechsel. Doch: ''Aussendepartement'' ist die Kurzform für das EDA, ''département des affaires étrangères'' ohne ''fédéral'' könnte missverstanden werden. Aber eigentlich ok. Nein, kein Befund.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Assemblea federale e il Consiglio federale»: Der deutsche Satz nennt nur Bundesversammlung und Bundesrat als Adressaten, die Übersetzung fügt keine neuen Akteure hinzu, aber prüfend: Der deutsche Satz sagt ''die Bundesversammlung und der Bundesrat'', die Übersetzung ''Assemblea federale e il Consiglio federale'' – dies entspricht. Warte, beides sind dieselben Akteure. Aber: ''Assemblea federale'' = Bundesversammlung, ''Consiglio federale'' = Bundesrat. Kein neuer Akteur. Doch: Ist ''Assemblea federale'' die korrekte Übersetzung? Laut Begriffsliste: ''Bundesversammlung'' ist nicht explizit aufgeführt, aber ''Parlament'' = ''Parlamento''. ''Assemblea federale'' ist die übliche italienische Bezeichnung für die Bundesversammlung. Kein Befund? Doch warte – der deutsche Satz sagt ''die Bundesversammlung und der Bundesrat'', die Übersetzung auch. Aber: ''Assemblea federale'' ist nicht in der Begriffsliste, aber amtlich korrekt. Hmm, aber die Frage ist: behauptet die Übersetzung eine Tatsache, die nicht im deutschen Satz steht? Nein. Aber warte – ''verdict: ok''? Nein, Moment: Die Übersetzung ist korrekt. Aber ich muss prüfen: Steht im Deutschen ''Bundesversammlung'', im Italienischen ''Assemblea federale'' – das ist die korrekte Übersetzung. Kein Befund. Aber Moment – ich muss nochmal genau lesen. ''Die Bundesversammlung und der Bundesrat'' – beide sollen überweisen. Im Deutschen: ''dass die Bundesversammlung und der Bundesrat den Schweizer Beitrag... überweisen''. Das ist etwas ungewöhnlich, da der Bundesrat verwaltet, aber die Initiative kann das so verlangen. Die Übersetzung ist korrekt. verdict: ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«competenze necessarie»: Der deutsche Satz sagt ''nötigen Strukturen'' (Strukturen), die Übersetzung sagt ''competenze necessarie'' (Fachwissen/Kompetenzen), was ein anderer Gegenstand ist.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:32+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:f5f8e51a92c7d9e2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240309
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23529
+    outputTokens: 2150
+    seconds: 26.1
+    calls: 9
+    chf: 0.005566
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 5.9'
+    - check: unit_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl mit Einheit ohne Beleg: 5.9 million'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 5.9'
+    - check: unit_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: 'Zahl mit Einheit ohne Beleg: 5.9 million'
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 4
+        detail: urgents
+      sentences: [fr.summary.4]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«die Schweiz»: Das Zitat nennt das Eidgenössische Departement für auswärtige Angelegenheiten, nicht die Schweiz insgesamt.'
+    previous:
+      de.summaryEasy.6: Laut Begründung hat die Schweiz dem Finanzierungsbedarf bisher nicht entsprochen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.6, it.summaryEasy.6]

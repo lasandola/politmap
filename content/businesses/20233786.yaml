@@ -1,0 +1,233 @@
+# KI-Texte zu Geschäft 23.3786, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233786
+number: '23.3786'
+title:
+  de: Bubble-Bildung reduzieren. Massnahmen zur Stärkung der Demokratie ergreifen
+  fr: Lutter contre le problème des bulles de filtres. Prise de mesures en vue de renforcer la démocratie
+  it: Ridurre la formazione di bolle. Adottare misure per rafforzare la democrazia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt Massnahmen gegen die Bubble-Bildung und Zersplitterung in der öffentlichen Debatte.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert wissenschaftlich begleitete Massnahmen, um die Demokratie, sachliche Diskurse und den Zugang zu hochwertigen Informationen zu stärken.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will die Demokratie stärken.
+      facts: [f2]
+    - text: Der Bundesrat soll Massnahmen gegen die Bubble-Bildung vorschlagen.
+      facts: [f1]
+    - text: Die Verbreitung von Verschwörungstheorien soll sinken.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande des mesures contre les bulles de filtres et la fragmentation du débat public.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures, élaborées avec les milieux scientifiques, pour renforcer la démocratie, les débats factuels et l'accès à des informations de qualité.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut renforcer la démocratie.
+      facts: [f2]
+    - text: Le Conseil fédéral doit proposer des mesures contre les bulles de filtres.
+      facts: [f1]
+    - text: La diffusion de théories complotistes doit diminuer.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede misure contro la formazione di bolle e la frammentazione del dibattito pubblico.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure supportate a livello scientifico per rafforzare la democrazia, i discorsi obiettivi e l'accesso a informazioni di qualità.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole rafforzare la democrazia.
+      facts: [f2]
+    - text: Il Consiglio federale deve proporre misure contro la formazione di bolle.
+      facts: [f1]
+    - text: La diffusione di teorie di cospirazione deve diminuire.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll wissenschaftlich begleitete Massnahmen vorschlagen, um der Bubble-Bildung und Zersplitterung in der öffentlichen Debatte entgegenzuwirken.
+  quote: Der Bundesrat wird beauftragt, wissenschaftlich begleitet Massnahmen vorzuschlagen, die der zunehmenden Bubble-Bildung und Zersplitterung innerhalb der öffentlichen Debatte entgegenwirken.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der Massnahmen ist die Stärkung von sachlichen Diskursen, der Demokratie sowie der Zugang zu qualitativ hochwertigen Informationen.
+  quote: Das Ziel der Massnahmen ist es, dass sachlich geführte Diskurse und die Demokratie gestärkt werden. Der Zugang der Bevölkerung zu qualitativ hochwertigen Informationen soll zudem erhöht werden
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es sollen Massnahmen vorgeschlagen werden, um die Verbreitung von Verschwörungstheorien in Echokammern zu reduzieren.
+  quote: Es sollen deshalb auch konstruktive Massnahmen vorgeschlagen werden, die darauf abzielen, die Verbreitung von Verschwörungstheorien in sogenannten "Echokammern" zu reduzieren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf eine Zunahme von Personen, die kaum oder nur über soziale Medien Nachrichten konsumieren.
+  quote: stieg die Anzahl sogenannter "News-deprivierten" Personen - also Personen die entweder gar keine Nachrichten lesen oder nur durch die Sozialen Medien in Kontakt mit wenigen Nachrichten ("News-Unterversorgte") kommen, von rund 21 Prozent im Jahr 2009 auf 38,5 Prozent im Jahr 2022.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat entstehen Echokammern primär durch das selektive Verhalten von Personen und weniger durch Algorithmen oder KI.
+  quote: In Bezug auf sogenannte Echokammern oder Filter-Blasen lassen allerdings neuere wissenschaftliche Erkenntnisse den Schluss zu, dass diese weniger durch Algorithmen oder Künstliche Intelligenz gesteuert entstehen. Vielmehr entstehen diese durch das eigene selektive Verhalten von Personen
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass staatliche Eingriffe in die private Kommunikation wenn immer möglich zu unterlassen sind.
+  quote: Nach Ansicht des Bundesrates sind staatliche Eingriffe in die private Kommunikation wenn immer möglich zu unterlassen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0aff0b20e41e
+    kindHashes:
+      teaser: 90acaeb0a6d1
+      summary: 941dc38fd020
+      summaryEasy: 4d24f4ddde0e
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4258
+      outputTokens: 811
+      seconds: 5.8
+      calls: 3
+      chf: 0.004988
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Le Conseil fédéral doit proposer»: Der deutsche Satz sagt nicht, dass der Bundesrat Massnahmen vorschlagen soll, sondern allgemein, dass Massnahmen vorgeschlagen werden sollen (Subjekt fehlt im Deutschen).'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve proporre»: Der deutsche Satz sagt nur, der Bundesrat ''soll'' Massnahmen vorschlagen, nicht dass er ''deve'' (muss) – ''soll'' ist schwächer als ''muss'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve diminuire»: Der deutsche Satz sagt ''soll sinken'', nicht dass es ''deve diminuire'' (muss abnehmen) – ''soll'' ist schwächer als ''deve'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:83e871331204db23
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233786
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10655
+    outputTokens: 1347
+    seconds: 15.8
+    calls: 5
+    chf: 0.00267
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

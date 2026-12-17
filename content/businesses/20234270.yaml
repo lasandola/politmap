@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 23.4270, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234270
+number: '23.4270'
+title:
+  de: Die Ergänzungsleistungen leichter zugänglich machen!
+  fr: Rendre les prestations complémentaires plus accessibles!
+  it: Rendere le prestazioni complementari più accessibili!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Bundesrat die Kantone zu einer besseren Bekanntmachung und Vereinfachung der Ergänzungsleistungen anhält.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Kantone dazu auffordert, Ergänzungsleistungen besser bekannt zu machen und das Antragsverfahren zu vereinfachen.
+      facts: [f1]
+    - text: Laut Begründung werden diese Leistungen nicht automatisch, sondern nur auf Antrag ausgerichtet.
+      facts: [f2]
+    - text: Der Bundesrat ist bereit, die Verfahren in den Kantonen zu evaluieren und Verbesserungen zu prüfen, beantragt jedoch die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Die Motion fordert eine bessere Information über Ergänzungsleistungen.
+      facts: [f1]
+    - text: Das Antragsverfahren soll einfacher werden.
+      facts: [f1]
+    - text: Laut Begründung gibt es diese Leistungen nur auf Antrag.
+      facts: [f2]
+    - text: Der Bundesrat will die Verfahren in den Kantonen prüfen.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande que le Conseil fédéral incite les cantons à mieux faire connaître et simplifier les prestations complémentaires.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral invite les cantons à mieux faire connaître les prestations complémentaires et à simplifier la procédure de demande.
+      facts: [f1]
+    - text: Selon le développement, ces prestations ne sont pas octroyées automatiquement, mais seulement sur demande.
+      facts: [f2]
+    - text: Le Conseil fédéral est prêt à évaluer les procédures dans les cantons et à examiner des améliorations, mais propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: La motion demande une meilleure information sur les prestations complémentaires.
+      facts: [f1]
+    - text: La procédure de demande doit être simplifiée.
+      facts: [f1]
+    - text: Selon le développement, ces prestations sont versées seulement sur demande.
+      facts: [f2]
+    - text: Le Conseil fédéral veut examiner les procédures dans les cantons.
+      facts: [f4]
+    - text: Il propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede che il Consiglio federale esorti i Cantoni a una migliore divulgazione e semplificazione delle prestazioni complementari.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale esorti i Cantoni a far conoscere meglio le prestazioni complementari e a semplificare la procedura di domanda.
+      facts: [f1]
+    - text: Secondo la motivazione, queste prestazioni non sono concesse automaticamente, bensì solo su richiesta.
+      facts: [f2]
+    - text: Il Consiglio federale è disposto a valutare le procedure nei Cantoni e a esaminare possibili miglioramenti, propone tuttavia di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: La mozione chiede migliori informazioni sulle prestazioni complementari.
+      facts: [f1]
+    - text: La procedura di domanda deve diventare più semplice.
+      facts: [f1]
+    - text: Secondo la motivazione, queste prestazioni sono concesse solo su richiesta.
+      facts: [f2]
+    - text: Il Consiglio federale vuole esaminare le procedure nei Cantoni.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Kantone dazu auffordern, Ergänzungsleistungen besser bekannt zu machen, um sie zu entstigmatisieren, und das Antragsverfahren zu vereinfachen.
+  quote: Der Bundesrat wird beauftragt, die Kantone regelmässig an ihre Verpflichtung zu erinnern, die Ergänzungsleistungen mit Hilfe verschiedener Mittel bekannt zu machen und sie so zu entstigmatisieren. Er soll die Kantone auch dazu anhalten, das administrative Vorgehen zur Beantragung von Ergänzungsleistungen zu vereinfachen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Ergänzungsleistungen nicht automatisch, sondern auf Antrag ausgerichtet werden.
+  quote: Die Vorschriften besagen jedoch, dass die Ergänzungsleistungen den Personen, die sie benötigen, nicht automatisch ausgerichtet werden, sondern dass sie beantragt werden müssen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Rentnerinnen und Rentner systematisch und regelmässig über ihren Anspruch auf Ergänzungsleistungen informiert.
+  quote: Die Bezügerinnen und Bezüger von AHV- und IV-Renten werden demnach systematisch und regelmässig über den Anspruch auf Ergänzungsleistungen informiert.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit, die bestehenden Verfahren in den Kantonen im Rahmen der Aufsicht zu evaluieren und mögliche Verbesserungen zu prüfen.
+  quote: der Bundesrat bereit, im Rahmen der Aufsicht des Bundes (Art. 28 Abs. 1 des Bundesgesetzes über Ergänzungsleistungen zur Alters-, Hinterlassenen- und Invalidenversicherung [ELG]; SR 831.30) die bestehenden Verfahren in den Kantonen zu evaluieren und zu prüfen, inwiefern diese verbessert werden könnten.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: amélior
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 49db2aac9bf8
+    kindHashes:
+      teaser: 733c4500768a
+      summary: cca6894bbe0c
+      summaryEasy: 125dc042387b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4985
+      outputTokens: 1290
+      seconds: 7.8
+      calls: 3
+      chf: 0.006861
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«octroyées»: Der deutsche Satz sagt ''ausgerichtet'' (gewährt/erbracht), nicht ''octroyées'' (bewilligt/gewährt im Sinne von Zuerkennung). ''Ausrichten'' bedeutet hier die tatsächliche Zahlung/Erstattung, während ''octroyer'' eher die Bewilligung betont. Zudem fehlt in der Übersetzung die Information, dass sie ''nur auf Antrag'' und nicht automatisch erfolgt – stattdessen steht ''sur demande'' als Bedingung, was aber ''auf Antrag'' entspricht. Die eigentliche Abweichung: ''ausgerichtet'' vs. ''octroyées'' ist eine Nuance, aber der Kern ist, dass ''octroyer'' eine andere Konnotation hat als ''ausrichten''.'
+      kind: direction
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«octroyées»: Der deutsche Satz sagt ''ausgerichtet'' (bezahlt/erstattet), die Übersetzung sagt ''octroyées'' (bewilligt/zuerkannt). ''Ausrichten'' bezieht sich auf die tatsächliche Leistungsgewährung/Zahlung, ''octroyer'' auf die Gewährung/Bewilligung.'
+      kind: wording
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«versées»: Der deutsche Satz sagt ''gibt es'' (es gibt diese Leistungen), die Übersetzung sagt ''versées'' (ausbezahlt). ''Versées'' impliziert eine Zahlung, während ''gibt es'' neutraler ist und auch die Existenz/Gewährung meint.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«concesse»: Der deutsche Satz sagt ''ausgerichtet'' (bewilligt/gewährt), nicht ''concesse'' (zugestanden/eingeräumt). ''Ausrichten'' ist ein spezifischer Fachbegriff für die Gewährung von Leistungen.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:38d8d288f099ffdd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234270
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8573
+    outputTokens: 1354
+    seconds: 18.2
+    calls: 4
+    chf: 0.002256
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,257 @@
+# KI-Texte zu Geschäft 23.4186, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234186
+number: '23.4186'
+title:
+  de: Hitzeaktionsplan. Bei Hitzewellen dringliche Massnahmen automatisch einleiten
+  fr: Plan canicule. Des mesures urgentes et automatiques lors de canicules
+  it: Piano contro le ondate di calore. Misure urgenti e automatiche in caso di canicola
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt die automatische Einleitung von Massnahmen bei Erreichen von Hitze-Schwellenwerten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat automatisch Massnahmen einleitet, sobald Hitze-Schwellenwerte erreicht werden, welche Meteo Schweiz festlegen soll.
+      facts: [f1, f2]
+    - text: Gemäss Bundesrat ist die Umsetzung von Schutzmassnahmen aufgrund der lokalen Betroffenheit Aufgabe der Kantone.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert Massnahmen bei grosser Hitze.
+      facts: [f1]
+    - text: Meteo Schweiz soll die Grenzwerte für die Hitze festlegen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass die Kantone für den Schutz zuständig sind.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande le déclenchement automatique de mesures dès l'atteinte de seuils de chaleur.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral déclenche automatiquement des mesures dès que des seuils de chaleur, que MétéoSuisse doit définir, sont atteints.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, la mise en œuvre de mesures de protection incombe aux cantons en raison de l'impact local.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande des mesures en cas de forte chaleur.
+      facts: [f1]
+    - text: MétéoSuisse doit fixer les valeurs seuils pour la chaleur.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que les cantons sont responsables de la protection.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede l'attivazione automatica di misure al raggiungimento di valori soglia di calore.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale attivi automaticamente delle misure non appena vengono raggiunti i valori soglia delle ondate di calore, che dovrebbero essere definiti da MeteoSvizzera.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, l'adozione di misure di protezione è compito dei Cantoni a causa delle condizioni locali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede misure in caso di forte caldo.
+      facts: [f1]
+    - text: MeteoSvizzera deve definire i valori soglia per il caldo.
+      facts: [f2]
+    - text: Il Consiglio federale dice che i Cantoni sono responsabili della protezione.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll beauftragt werden, automatisch dringliche Massnahmen einzuleiten, sobald Hitze-Schwellenwerte erreicht werden.
+  quote: Der Bundesrat wird beauftragt, automatisch dringliche Massnahmen einzuleiten, wenn die Hitze-Schwellenwerte erreicht werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Meteo Schweiz soll die Schwellenwerte und Kriterien des Hitzewarnkonzeptes für die gesamte Schweiz festlegen.
+  quote: Diese Schwellenwerte und die Kriterien des Hitzewarnkonzeptes werden von Meteo Schweiz für die ganze Schweiz festgelegt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zusammenarbeit mit den Kantonen notwendig ist, um Massnahmen zu planen und deren Umsetzung auszuarbeiten.
+  quote: es gilt, gemeinsam mit ihnen zu planen und auszuarbeiten, welche Massnahmen getroffen werden müssen und wie sie umgesetzt werden sollen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Umsetzung von Schutzmassnahmen aufgrund der lokalen Betroffenheit Aufgabe der Kantone.
+  quote: Das Ergreifen von Schutzmassnahmen ist abhängig von der lokalen Betroffenheit und sinnvollerweise daher Aufgabe der Kantone.
+- id: f5
+  field: response
+  lang: de
+  statement: Das Bundesamt für Gesundheit untersucht in einem Forschungsprojekt von 2023 bis 2026 die Umsetzung und Wirkung von Anpassungsmassnahmen an die Hitzebelastung.
+  quote: Das Bundesamt für Gesundheit (BAG) untersucht in einem Forschungsprojekt von 2023 bis 2026, wie Anpassungsmassnahmen an die zunehmende Hitzebelastung umgesetzt werden und wirken.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: dfbdef2c5ed7
+    kindHashes:
+      teaser: bc30216e8cfc
+      summary: 05c22515c226
+      summaryEasy: d5e9c7f7a36b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 8912
+      outputTokens: 1628
+      seconds: 10.8
+      calls: 6
+      chf: 0.010231
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«della protezione»: Der deutsche Satz sagt nur, die Kantone seien ''für den Schutz zuständig'', nicht ''für den Schutz verantwortlich''. ''Responsabili della protezione'' suggeriert eine stärkere Verantwortlichkeit als ''für den Schutz zuständig sind''. Zudem fehlt im Deutschen das Nomen ''protezione'' als expliziter Bezug; es heisst schlicht ''für den Schutz zuständig'', nicht ''für die Schutzaufgabe/den Schutzbereich verantwortlich''.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b51418506fcdee27
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234186
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121005'
+    business: 20240043
+    de:
+      name: Bundesamt für Bevölkerungsschutz
+      abbreviation: BABS
+    fr:
+      name: Office fédéral de la protection de la population
+      abbreviation: OFPP
+    it:
+      name: Ufficio federale della protezione della popolazione
+      abbreviation: UFPP
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17429
+    outputTokens: 1440
+    seconds: 19.6
+    calls: 8
+    chf: 0.004062
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Bundesrat»: Das Zitat gibt keine Quelle an; es ist eine Paraphrase ohne Zuschreibung ''laut Bundesrat''.'
+    previous:
+      de.summary.2: Laut Bundesrat ist die Umsetzung von Schutzmassnahmen aufgrund der lokalen Betroffenheit Aufgabe der Kantone.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

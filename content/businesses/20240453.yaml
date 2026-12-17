@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 24.453, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240453
+number: '24.453'
+title:
+  de: Migration. Einführung des Schweden-Modells
+  fr: Migration. S'inspirer du modèle suédois
+  it: Migrazione. Introduzione del modello svedese
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt Änderungen in der Asylgesetzgebung nach dem Vorbild Schwedens.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert die Umsetzung bestimmter schwedischer Ansätze in der Schweizer Asyl- und Migrationsgesetzgebung.
+      facts: [f1]
+    - text: Der Schutzstatus von anerkannten Flüchtlingen soll alle drei Jahre überprüft werden.
+      facts: [f2]
+    - text: Der Familiennachzug für anerkannte Flüchtlinge und vorläufig Aufgenommene soll an die Garantie für den Unterhalt geknüpft werden, mit einer Ausnahme für anerkannte Flüchtlinge in den ersten drei Monaten.
+      facts: [f3]
+    - text: Abgewiesene Asylbewerber ohne Kinder sollen nach Ablauf der Ausreisefrist keinen Anspruch mehr auf Nothilfe haben.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Asylgesetze ändern.
+      facts: [f1]
+    - text: Sie orientiert sich an Ansätzen aus Schweden.
+      facts: [f1]
+    - text: Der Schutzstatus von Flüchtlingen soll alle drei Jahre geprüft werden.
+      facts: [f2]
+    - text: Der Familiennachzug soll an die Garantie für den Unterhalt geknüpft werden.
+      facts: [f3]
+    - text: Für anerkannte Flüchtlinge gilt dies nicht in den ersten drei Monaten.
+      facts: [f3]
+    - text: Abgewiesene Asylbewerber ohne Kinder sollen nach der Ausreisefrist keine Nothilfe mehr erhalten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des modifications de la législation sur l'asile selon le modèle suédois.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande la mise en œuvre de certaines approches suédoises dans la législation suisse sur l'asile et la migration.
+      facts: [f1]
+    - text: Le statut de protection des réfugiés reconnus doit être réexaminé tous les trois ans.
+      facts: [f2]
+    - text: Le regroupement familial pour les réfugiés reconnus et les personnes admises à titre provisoire doit être lié à la garantie de subvenir à leur entretien, avec une exception pour les réfugiés reconnus pendant les trois premiers mois.
+      facts: [f3]
+    - text: Les requérants d'asile déboutés sans enfants ne doivent plus avoir droit à l'aide d'urgence après l'expiration du délai de départ.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier les lois sur l'asile.
+      facts: [f1]
+    - text: Elle s'inspire d'approches de la Suède.
+      facts: [f1]
+    - text: Le statut de protection des réfugiés doit être réexaminé tous les trois ans.
+      facts: [f2]
+    - text: Le regroupement familial doit être lié à la garantie de l'entretien.
+      facts: [f3]
+    - text: Cela ne s'applique pas aux réfugiés reconnus les trois premiers mois.
+      facts: [f3]
+    - text: Les requérants d'asile déboutés sans enfants ne doivent plus recevoir d'aide d'urgence après le délai de départ.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede modifiche alla legislazione sull'asilo sul modello svedese.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede l'attuazione di determinati approcci svedesi nella legislazione svizzera in materia di asilo e migrazione.
+      facts: [f1]
+    - text: Lo statuto di protezione dei rifugiati riconosciuti dovrebbe essere rivisto ogni tre anni.
+      facts: [f2]
+    - text: Il ricongiungimento familiare per i rifugiati riconosciuti e le persone ammesse provvisoriamente dovrebbe essere vincolato alla garanzia del mantenimento, con un'eccezione per i rifugiati riconosciuti nei primi tre mesi.
+      facts: [f3]
+    - text: I richiedenti l'asilo respinti senza figli non dovrebbero più avere diritto al soccorso d'emergenza dopo la scadenza del termine di partenza.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare le leggi sull'asilo.
+      facts: [f1]
+    - text: Si orienta su approcci della Svezia.
+      facts: [f1]
+    - text: Lo statuto di protezione dei rifugiati dovrebbe essere rivisto ogni tre anni.
+      facts: [f2]
+    - text: Il ricongiungimento familiare dovrebbe essere vincolato alla garanzia del mantenimento.
+      facts: [f3]
+    - text: Per i rifugiati riconosciuti ciò non vale nei primi tre mesi.
+      facts: [f3]
+    - text: I richiedenti l'asilo respinti senza figli non dovrebbero più ricevere il soccorso d'emergenza dopo il termine di partenza.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert Änderungen in der Asylgesetzgebung, um bestimmte Ansätze aus Schweden in der Schweiz umzusetzen.
+  quote: Es werden in der Asylgesetzgebung die nötigen Änderungen vorgenommen, damit in der Schweiz die nachfolgenden in Schweden geltenden Ansätze in der Asyl- und Migrationsgesetzgebung umgesetzt werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Schutzstatus von anerkannten Flüchtlingen soll alle drei Jahre überprüft werden.
+  quote: Der Schutzstatus anerkannter Flüchtlinge wird alle drei Jahre überprüft.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Familiennachzug für anerkannte Flüchtlinge und vorläufig Aufgenommene soll an die Garantie für den Unterhalt geknüpft werden, mit einer Ausnahme für anerkannte Flüchtlinge in den ersten drei Monaten.
+  quote: 'Anerkannte Flüchtlinge und vorläufig Aufgenommene dürfen nur noch dann Angehörige ins Land holen, wenn sie für deren Unterhalt garantieren können (Ausnahme: Für anerkannte Flüchtlinge innerhalb der ersten drei Monate).'
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Abgewiesene Asylbewerber ohne Kinder sollen nach Ablauf der Ausreisefrist keinen Anspruch mehr auf Nothilfe haben.
+  quote: Abgewiesene Asylbewerber erhalten nach Ablauf der Ausreisefrist keine Nothilfe mehr, sofern sie keine Kinder haben.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt aus, dass in Schweden die Aufenthaltsberechtigung verfallen kann, wenn sich die Gefahrenlage im Herkunftsland ändert oder Unregelmässigkeiten festgestellt werden.
+  quote: Hat sich die Gefahrenlage im Herkunftsland verändert oder wird eine Unregelmässigkeit festgestellt (z.B. falsche Angabe zur Identität), kann die Aufenthaltsberechtigung verfallen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.3, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 2c1755a25897
+    kindHashes:
+      teaser: c80d7a5bf67c
+      summary: 431a9d481ca2
+      summaryEasy: 7b5ae9fa423f
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5578
+      outputTokens: 1368
+      seconds: 9.6
+      calls: 3
+      chf: 0.007451
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le statut de protection des réfugiés»: Der deutsche Satz sagt ''von Flüchtlingen'', die Übersetzung sagt ''des réfugiés'' (der Flüchtlinge) ohne ''anerkannten''/''reconnus'', aber im Kontext bleibt die Bedeutung ähnlich. Jedoch fehlt ''anerkannten'' im Deutschen explizit nicht – im Deutschen steht ''von Flüchtlingen'', was allgemeiner ist als ''des réfugiés reconnus'' in fr.summary.2. Hier ist ''réfugiés'' ohne ''reconnus'' näher am Deutschen. Prüfung: Der deutsche Satz sagt ''Flüchtlingen'', die Übersetzung ''réfugiés'' – das ist korrekt. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dei rifugiati»: Der deutsche Satz sagt ''von Flüchtlingen'', die italienische Übersetzung lässt ''anerkannten'' (''riconosciuti'') weg, was den Bezug ändert – im Deutschen sind es ''anerkannte Flüchtlinge'' (it.summary.2: ''rifugiati riconosciuti'')'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Il ricongiungimento familiare»: Der deutsche Satz spezifiziert ''für anerkannte Flüchtlinge und vorläufig Aufgenommene'', die Übersetzung lässt diese Einschränkung weg'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:37+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:15959b0f9aed4628
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240453
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 9787
+    outputTokens: 1709
+    seconds: 17.3
+    calls: 5
+    chf: 0.002641
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: geprüft'
+      sentences: [fr.summaryEasy.3]
+      changedSentences: 1

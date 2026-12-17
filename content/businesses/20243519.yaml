@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 24.3519, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243519
+number: '24.3519'
+title:
+  de: Betrügerischen Konkurs eindämmen
+  fr: Endiguer les faillites frauduleuses
+  it: Porre un freno alle bancherotte fraudolente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen gegen betrügerischen Konkurs, insbesondere eine Sperre für Handelsregister-Einträge.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Massnahmen gegen betrügerischen Konkurs ergreift und Handelsregister-Neueintragungen betroffener Personen für 10 Jahre sperrt. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Eine Motion will betrügerischen Konkurs stoppen.
+      facts: [f1]
+    - text: Laut Begründung sollen Beteiligte über 10% 10 Jahre lang nicht wieder eine Firma gründen.
+      facts: [f2]
+    - text: Laut Begründung dürfen sie sich 10 Jahre lang nicht im Handelsregister eintragen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures contre les faillites frauduleuses, notamment un blocage des inscriptions au registre du commerce.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral prenne des mesures contre les faillites frauduleuses et bloque les nouvelles inscriptions au registre du commerce des personnes concernées pendant 10 ans. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Une motion veut stopper les faillites frauduleuses.
+      facts: [f1]
+    - text: Selon le développement, les personnes détenant plus de 10 % ne devraient plus fonder d'entreprise pendant 10 ans.
+      facts: [f2]
+    - text: Selon le développement, elles ne doivent pas s'inscrire au registre du commerce pendant 10 ans.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede misure contro le bancherotte fraudolente, in particolare il blocco delle iscrizioni nel registro di commercio.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adotti misure contro le bancherotte fraudolente e blocchi per 10 anni le nuove iscrizioni nel registro di commercio delle persone interessate. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Una mozione vuole fermare le bancherotte fraudolente.
+      facts: [f1]
+    - text: Secondo la motivazione, chi detiene più del 10% non dovrebbe fondare una ditta per 10 anni.
+      facts: [f2]
+    - text: Secondo la motivazione, non devono iscriversi nel registro di commercio per 10 anni.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen gegen betrügerischen Konkurs ergreifen und insbesondere Handelsregister-Neueintragungen betroffener Personen für 10 Jahre sperren.
+  quote: Der Bundesrat wird beauftragt, wirksame Massnahmen gegen betrügerischen Konkurs zu treffen. Insbesondere sollen Handelsregister-Neueintragungen betroffener Personen für 10 Jahre gesperrt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert, dass Personen mit einer Beteiligung von mehr als 10% an Firmen für 10 Jahre keine neue Firma gründen oder sich im Handelsregister eintragen lassen können.
+  quote: Deshalb wird gefordert, dass Aktionäre bzw. Stammanteilinhaber, welche an Firmen zu mehr als 10% beteiligt sind für 10 Jahre nicht wieder eine Firma gründen können bzw. sich für 10 Jahre nicht im Handelsregister eintragen lassen können.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht das Strafgesetzbuch bereits die Möglichkeit eines strafrechtlichen Tätigkeitsverbotes vor, das auch Funktionen im Handelsregister betreffen kann.
+  quote: Das geltende Recht sieht in Art. 67 des Strafgesetzbuches (StGB; SR 311.0) bereits heute die Möglichkeit eines strafrechtlichen Tätigkeitsverbotes vor. Das Gericht kann im Rahmen einer strafrechtlichen Verurteilung einer Person bestimmte Tätigkeiten verbieten. Dazu gehören insbesondere auch die im Handelsregister eingetragenen Funktionen.
+- id: f4
+  field: response
+  lang: de
+  statement: Das am 1. Januar 2025 in Kraft tretende Bundesgesetz über die Bekämpfung des missbräuchlichen Konkurses soll die Durchsetzbarkeit des strafrechtlichen Tätigkeitsverbotes verbessern.
+  quote: Das Parlament hat im März 2022 das Bundesgesetz über die Bekämpfung des missbräuchlichen Konkurses (BBl 2022 702) verabschiedet. Dieses tritt am 1. Januar 2025 in Kraft. Kernstück der neuen Gesetzgebung bildet die Verbesserung der Durchsetzbarkeit des strafrechtlichen Tätigkeitsverbotes.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 3aac28504387
+    kindHashes:
+      teaser: 806fbc60a0f5
+      summary: 40c6c4f89a3f
+      summaryEasy: e695bf37ee43
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 8559
+      outputTokens: 1438
+      seconds: 15.3
+      calls: 6
+      chf: 0.009449
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les personnes détenant plus de 10 %»: Der deutsche Satz sagt ''Beteiligte über 10%'', nicht ''Personen, die mehr als 10% halten''. Es geht um Beteiligte mit einem Anteil über 10%, nicht um Personen, die selbst mehr als 10% halten.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«chi detiene più del 10%»: Der deutsche Satz sagt ''Beteiligte über 10%'', was Personen mit einer Beteiligung von über 10% bedeutet; die Übersetzung sagt ''chi detiene più del 10%'' (wer mehr als 10% hält), was eine andere Bedeutung hat und nicht zwingend die Beteiligten am betrügerischen Konkurs meint.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9d5f2df5411f769c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243519
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16297
+    outputTokens: 1573
+    seconds: 28.2
+    calls: 8
+    chf: 0.003889
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«keine neuen Firmen gründen»: Das Zitat spricht von ''nicht wieder eine Firma gründen können bzw. sich für 10 Jahre nicht im Handelsregister eintragen lassen können'' für Aktionäre/Stammanteilinhaber mit mehr als 10% Beteiligung, nicht generell von ''keine neuen Firmen gründen'' ohne den Zusatz ''wieder'' und die Einschränkung auf bestimmte Beteiligte.'
+    previous:
+      de.summaryEasy.2: Laut Begründung sollen Betroffene 10 Jahre lang keine neuen Firmen gründen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

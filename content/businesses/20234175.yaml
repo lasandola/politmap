@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 23.4175, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234175
+number: '23.4175'
+title:
+  de: Für qualitative Gesundheitsnetzwerke zu bezahlbaren Prämien. Lockerung des Vertragszwangs
+  fr: Pour des réseaux de santé de qualité avec des primes abordables. Assouplissement de l'obligation de contracter
+  it: Allentare l'obbligo di contrarre per consentire la costituzione di reti di cure coordinate di qualità a premi abbordabili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Lockerung des Vertragszwangs im Krankenversicherungsgesetz.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat den Vertragszwang im ambulanten und stationären Bereich lockert, sofern die Versorgungssicherheit gewährleistet bleibt.
+      facts: [f1, f2, f3]
+    - text: Laut Begründung sollen Krankenversicherer und Leistungserbringer Gesundheitsnetzwerke bilden, um die beste Versorgung zu garantieren.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will den Vertragszwang im Krankenversicherungsgesetz lockern.
+      facts: [f1]
+    - text: Dies soll für ambulante und stationäre Leistungen gelten.
+      facts: [f2]
+    - text: Bereiche ohne Versorgungssicherheit bleiben vom Vorhaben ausgenommen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'assouplissement de l'obligation de contracter dans la LAMal.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral assouplisse l'obligation de contracter dans les domaines ambulatoire et hospitalier, pour autant que la couverture médicale de la population soit garantie.
+      facts: [f1, f2, f3]
+    - text: Selon le développement, les assureurs-maladie et les fournisseurs de prestations devraient former des réseaux de santé afin de garantir les meilleurs soins.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut assouplir l'obligation de contracter dans la LAMal.
+      facts: [f1]
+    - text: Cela doit s'appliquer aux prestations ambulatoires et hospitalières.
+      facts: [f2]
+    - text: Les domaines sans garantie de couverture médicale sont exclus du projet.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di allentare l'obbligo di contrarre nella legge sull'assicurazione malattie.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale allenti l'obbligo di contrarre nel settore ambulatoriale e in quello stazionario, a condizione che l'assistenza sanitaria sia garantita.
+      facts: [f1, f2, f3]
+    - text: Secondo la motivazione, gli assicuratori-malattie e i fornitori di prestazioni dovrebbero costituire reti di cure coordinate per garantire la migliore assistenza.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole allentare l'obbligo di contrarre nella legge sull'assicurazione malattie.
+      facts: [f1]
+    - text: Questo deve valere per le prestazioni ambulatoriali e stazionarie.
+      facts: [f2]
+    - text: I settori senza garanzia di assistenza sono esclusi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Änderung des Krankenversicherungsgesetzes vorlegen, um den Vertragszwang zu lockern.
+  quote: Der Bundesrat wird beauftragt, eine Änderung des Krankenversicherungsgesetzes vorzulegen, damit der Vertragszwang gelockert wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Lockerung des Vertragszwangs soll sowohl den ambulanten als auch den stationären Bereich betreffen.
+  quote: Die Lockerung erfolgt im ambulanten und stationären Bereich.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Bereiche, in denen die Versorgungssicherheit ohne Vertragszwang nicht gewährleistet werden kann, sollen von der Lockerung ausgenommen werden.
+  quote: Leistungen in Bereichen, bei denen die Versorgungssicherheit mittels Vertragsfreiheit nicht gewährleistet werden kann, sind von der Lockerung auszunehmen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der aktuelle Vertragszwang dazu führt, dass geleistete Mengen stetig ausgeweitet werden.
+  quote: Der vorherrschende Vertragszwang (KVG Art. 36, Art. 39, Art. 41) führt zu einem grossen Fehlanreiz, dass die geleisteten Mengen stets ausgeweitet werden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Ziel ist es, dass Krankenversicherer und Leistungserbringer Gesundheitsnetzwerke bilden, um eine hohe Qualität zu tieferen Prämien zu ermöglichen.
+  quote: Dafür sollen Krankenversicherer gemeinsam mit Leistungserbringer Gesundheitsnetzwerke bilden, welche für die Patienten die beste Versorgung garantieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Lockerung des Vertragszwangs die Umsetzungsarbeit der Kantone beim neuen Zulassungssystem behindern.
+  quote: Zudem würde eine Lockerung des Vertragszwangs die Umsetzungsarbeit der Kantone behindern.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b1abefdf7341
+    kindHashes:
+      teaser: 5c1c2dfad342
+      summary: 6796cf76d9be
+      summaryEasy: a0e9a685b1f3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9540
+      outputTokens: 1768
+      seconds: 9.6
+      calls: 6
+      chf: 0.011028
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les domaines sans garantie de couverture médicale»: Der deutsche Satz sagt, Bereiche bleiben ausgenommen, nicht dass sie keine Versorgungssicherheit haben. Die Übersetzung behauptet, es gehe um Bereiche ohne Garantie, was eine andere Bedeutung ist.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«coordinate»: Der deutsche Satz sagt nur ''Gesundheitsnetzwerke'', nicht explizit ''koordinierte'' Netzwerke.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«I settori senza garanzia di assistenza sono esclusi»: Der deutsche Satz sagt, Bereiche ohne Versorgungssicherheit bleiben ''vom Vorhaben ausgenommen'', nicht dass sie generell ''ausgeschlossen'' sind. Außerdem wird im Deutschen ''Bereiche'' (des Versorgungssystems) genannt, im Italienischen ''settori'' (Sektoren/Branchen).'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c80dfb63dffc7843
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234175
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18863
+    outputTokens: 1611
+    seconds: 19.7
+    calls: 8
+    chf: 0.004417
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«für eine hohe Qualität bei tieferen Prämien»: Die Zitate erwähnen ''beste Versorgung'', aber nicht ''hohe Qualität bei tieferen Prämien'' als Ziel.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«immer»: Die Zitate sagen, dass Leistungen in bestimmten Bereichen von der Lockerung auszunehmen sind, nicht dass die Versorgungssicherheit ''immer'' gewährleistet sein muss.'
+    previous:
+      de.summary.2: Laut Begründung ist die Bildung von Gesundheitsnetzwerken für eine hohe Qualität bei tieferen Prämien das Ziel.
+      de.summaryEasy.3: Die Versorgungssicherheit muss dabei immer gewährleistet sein.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

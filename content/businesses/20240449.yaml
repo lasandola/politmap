@@ -1,0 +1,340 @@
+# KI-Texte zu Geschäft 24.449, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240449
+number: '24.449'
+title:
+  de: Keine Ausnahmen bei der Wehrpflichtersatzabgabe für Mitglieder der eidgenössischen Räte
+  fr: Taxe d'exemption de l'obligation de servir. Mettre fin à l'exonération dont bénéficient les membres de l'Assemblée fédérale
+  it: Tassa d’esenzione dall'obbligo militare. Nessuna eccezione per i membri dell'Assemblea federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Mitglieder der Bundesversammlung nicht mehr von der Wehrpflichtersatzabgabe befreit werden.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die Ausnahme für Mitglieder der Bundesversammlung bei der Befreiung der Ersatzpflicht im Bundesgesetz über die Wehrpflichtersatzabgabe gestrichen wird.
+      facts: [f1]
+    - text: Laut Begründung sind Mitglieder der Bundesversammlung befreit, wenn die Dienstleistung nicht während einer Session der eidgenössischen Räte erbracht werden kann.
+      facts: [f2]
+    - text: Laut Begründung müssen andere Dienstpflichtige bei einer Verhinderung die Ersatzabgabe bezahlen.
+      facts: [f3]
+    - text: Laut Begründung ist die Ausnahme im Sinne der Wehrgerechtigkeit und aufgrund der Vorbildfunktion der Ratsmitglieder nicht gerechtfertigt.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Regelung ändern.
+      facts: [f1]
+    - text: Laut Begründung sind Ratsmitglieder unter bestimmten Bedingungen befreit.
+      facts: [f2]
+    - text: Gemäss Begründung gilt dies, wenn sie nicht während einer Session dienen können.
+      facts: [f2]
+    - text: Laut Begründung müssen andere Personen diese Abgabe bezahlen.
+      facts: [f3]
+    - text: Die Initiative fordert, dass auch Ratsmitglieder bezahlen müssen.
+      facts: [f1]
+    - text: Laut Begründung ist die Ausnahme nicht im Sinne der Wehrgerechtigkeit.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les membres de l'Assemblée fédérale ne soient plus exonérés de la taxe d'exemption de l'obligation de servir.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que l'exception pour les membres de l'Assemblée fédérale concernant l'exonération de la taxe soit supprimée dans la loi fédérale sur la taxe d'exemption de l'obligation de servir.
+      facts: [f1]
+    - text: Selon le développement, les membres de l'Assemblée fédérale sont exonérés si la prestation de service ne peut pas être effectuée pendant une session des Chambres fédérales.
+      facts: [f2]
+    - text: Selon le développement, les autres personnes astreintes à un service doivent payer la taxe d'exemption en cas d'empêchement.
+      facts: [f3]
+    - text: Selon le développement, l'exception n'est pas justifiée au regard de l'égalité face aux obligations militaires et en raison de la fonction d'exemplarité des membres des chambres.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer une règle.
+      facts: [f1]
+    - text: Selon le développement, les membres des chambres sont exonérés sous certaines conditions.
+      facts: [f2]
+    - text: Selon le développement, cela s'applique s'ils ne peuvent pas servir pendant une session.
+      facts: [f2]
+    - text: Selon le développement, d'autres personnes doivent payer cette taxe.
+      facts: [f3]
+    - text: L'initiative demande que les membres des chambres paient aussi.
+      facts: [f1]
+    - text: Selon le développement, l'exception n'est pas conforme à l'égalité face aux obligations militaires.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i membri dell'Assemblea federale non siano più esentati dalla tassa d'esenzione dall'obbligo militare.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che l'eccezione per i membri dell'Assemblea federale in merito all'esenzione dalla tassa nella legge federale sulla tassa d'esenzione dall'obbligo militare sia soppressa.
+      facts: [f1]
+    - text: Secondo la motivazione, i membri dell'Assemblea federale sono esentati se la prestazione del servizio non può essere effettuata durante una sessione delle camere federali.
+      facts: [f2]
+    - text: Secondo la motivazione, le altre persone soggette all'obbligo di prestare servizio devono pagare la tassa d'esenzione in caso di impedimento.
+      facts: [f3]
+    - text: Secondo la motivazione, l'eccezione non è giustificata in termini di parità di trattamento per quanto concerne l'obbligo militare e a causa della funzione di esempio dei membri delle camere.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una regola.
+      facts: [f1]
+    - text: Secondo la motivazione, i membri dei consigli sono esentati a determinate condizioni.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò vale se non possono servire durante una sessione.
+      facts: [f2]
+    - text: Secondo la motivazione, altre persone devono pagare questa tassa.
+      facts: [f3]
+    - text: L'iniziativa chiede che debbano pagare anche i membri delle camere.
+      facts: [f1]
+    - text: Secondo la motivazione, l'eccezione non è conforme all'equità in materia di obbligo militare.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert, dass die Ausnahme für Mitglieder der Bundesversammlung bei der Befreiung der Ersatzpflicht in Artikel 4 Buchstabe c des Bundesgesetzes über die Wehrpflichtersatzabgabe gestrichen wird.
+  quote: Das Bundesgesetz über die Wehrpflichtersatzabgabe wird dahingehend angepasst, dass bei Artikel 4 über die Befreiung der Ersatzpflicht in Buchstabe c die Ausnahme für Mitglieder der Bundesversammlung gestrichen wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Aktuell sind Mitglieder der Bundesversammlung von der Wehrpflichtersatzabgabe befreit, sofern die Dienstleistung nicht während einer Session der eidgenössischen Räte erbracht werden kann.
+  quote: Art. 4, Bst.c sieht vor, dass die Mitglieder der Bundesversammlung von der Wehrpflichtersatzabgabe befreit sind, wenn die Dienstleistung während einer Session der eidgenössischen Räte nicht geleistet werden kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Andere Dienstpflichtige müssen bei einer Verhinderung ein Gesuch auf Dienstverschiebung stellen und die Ersatzabgabe bezahlen.
+  quote: Alle anderen Dienstpflichtigen müssen im Verhinderungsfall ein Dienstverschiebungsgesuch einreichen und für die nicht geleistete Dienstleistung die Wehrpflichtersatzabgabe entrichten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Ausnahme im Sinne der Wehrgerechtigkeit und aufgrund der Vorbildfunktion der Ratsmitglieder nicht gerechtfertigt sei.
+  quote: Im Sinne der Wehrgerechtigkeit und im Hinblick auf die Vorbildfunktion der Mitglieder der eidgenössischen Räte ist diese Ausnahme nicht gerechtfertigt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 150 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 693 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 709 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d425d5b9d1f4
+    kindHashes:
+      teaser: 63cd214e955d
+      summary: bbf924403950
+      summaryEasy: 26ff9f8bba2f
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11769
+      outputTokens: 2985
+      seconds: 13.8
+      calls: 6
+      chf: 0.016016
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«si la prestation de service ne peut pas être effectuée pendant une session»: Der deutsche Satz sagt ''wenn die Dienstleistung nicht während einer Session erbracht werden kann'', die Übersetzung sagt ''wenn die Dienstleistung während einer Session nicht erbracht werden kann'' – das französische ''si...pendant'' ist missverständlich und suggeriert, dass die Nicht-Möglichkeit während der Session der Grund ist, während der Deutsche präziser sagt, dass die Dienstleistung nicht zur Zeit der Session erbracht werden kann.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:35+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:3d0ecef7b6d5fd8b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240449
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  usage:
+    inputTokens: 17429
+    outputTokens: 2456
+    seconds: 33.5
+    calls: 9
+    chf: 0.004468
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 6
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«oft keine»: Das Zitat sagt nur, dass sie unter einer bestimmten Bedingung befreit sind, nicht dass sie ''oft'' nicht zahlen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«sei das»: Das Zitat sagt, die Ausnahme sei im Sinne der Wehrgerechtigkeit nicht gerechtfertigt, nicht dass die Streichung der Ausnahme ''im Sinne der Wehrgerechtigkeit'' sei.'
+    previous:
+      de.summaryEasy.2: Laut Begründung zahlen Ratsmitglieder oft keine Wehrpflichtersatzabgabe.
+      de.summaryEasy.6: Laut Begründung sei das im Sinne der Wehrgerechtigkeit.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.2, fr.summaryEasy.6, it.summaryEasy.2, it.summaryEasy.6]

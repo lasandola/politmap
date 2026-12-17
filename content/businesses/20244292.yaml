@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 24.4292, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244292
+number: '24.4292'
+title:
+  de: Asylgesuchen, die nur aufgrund einer medizinischen Behandlung in der Schweiz eingereicht werden, ein Ende setzen
+  fr: Mettre un terme aux demandes d'asile déposées pour profiter d'un traitement médical en Suisse
+  it: Porre fine alle domande d’asilo presentate per approfittare di un trattamento medico in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen gegen Asylgesuche, die nur für eine medizinische Behandlung in der Schweiz gestellt werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat nationale und internationale Massnahmen ergreift, um Asylgesuche einzudämmen, die ausschliesslich zur Erlangung einer medizinischen Behandlung gestellt werden.
+      facts: [f1]
+    - text: Laut Begründung nutzen Personen aus Ländern ohne Asylanspruch sowie Wirtschaftsmigrantinnen und -migranten teure Behandlungen auf Kosten der Allgemeinheit.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert Massnahmen gegen bestimmte Asylgesuche.
+      facts: [f1]
+    - text: Manche Menschen stellen ein Gesuch nur für eine medizinische Behandlung.
+      facts: [f1]
+    - text: Laut Begründung kosten diese Behandlungen die Allgemeinheit viel Geld.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures contre les demandes d'asile déposées uniquement pour un traitement médical en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral prenne des mesures nationales et internationales pour endiguer les demandes d'asile déposées exclusivement pour obtenir un traitement médical.
+      facts: [f1]
+    - text: Selon le développement, des personnes provenant de pays qui ne donnent pas droit à l'asile ainsi que des migrants économiques utilisent des traitements coûteux aux frais de la collectivité.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande des mesures contre certaines demandes d'asile.
+      facts: [f1]
+    - text: Certaines personnes déposent une demande uniquement pour un traitement médical.
+      facts: [f1]
+    - text: Selon le développement, ces traitements coûtent cher à la collectivité.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede misure contro le domande d'asilo presentate solo per cure mediche in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adotti misure nazionali e internazionali per arginare le domande d'asilo presentate esclusivamente per ottenere un trattamento medico.
+      facts: [f1]
+    - text: Secondo la motivazione, persone provenienti da Paesi che non danno diritto all'asilo e migranti economici utilizzano trattamenti costosi a spese della collettività.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede misure contro alcune domande d'asilo.
+      facts: [f1]
+    - text: Alcune persone chiedono l'asilo solo per cure mediche.
+      facts: [f1]
+    - text: Secondo la motivazione, queste cure costano molto alla collettività.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll nationale und internationale Massnahmen ergreifen, um Asylgesuche einzudämmen, die ausschliesslich zur Erlangung einer medizinischen Behandlung in der Schweiz gestellt werden.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu ergreifen – sowohl auf nationaler als auch internationaler Ebene –, um das Phänomen der Asylgesuche, die nur gestellt werden, um von einer medizinischen Behandlung in der Schweiz zu profitieren, einzudämmen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen aus Ländern ohne Asylanspruch teure Behandlungen auf Kosten der Allgemeinheit nutzen, indem sie aussichtslose Asylgesuche stellen.
+  quote: Zahlreiche Staatsangehörige aus Ländern, die keinen Anspruch auf Asyl begründen, kommen in die Schweiz, um sich hier auf Kosten der Allgemeinheit oftmals teuren Behandlungen zu unterziehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung nutzen viele Wirtschaftsmigranten, die Asyl beantragen, die Möglichkeit für zahnärztliche oder kieferorthopädische Behandlungen.
+  quote: Im Übrigen nutzen viele Wirtschaftsmigrantinnen und ‑migranten, die Asyl beantragen, die Gelegenheit, um sich zahnärztlich oder sogar kieferorthopädisch behandeln zu lassen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d26c1d042a7a
+    kindHashes:
+      teaser: af200897bdf4
+      summary: d5538905e708
+      summaryEasy: 0e1716ca29e3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9987
+      outputTokens: 2441
+      seconds: 19.5
+      calls: 6
+      chf: 0.013315
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«migrants économiques»: Der deutsche Satz sagt ''Wirtschaftsmigrantinnen und -migranten'', die Übersetzung sagt ''migrants économiques'' (Migranten ohne Geschlechtergerechtigkeit).'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2bb08ce3c930db8e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244292
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12909
+    outputTokens: 1373
+    seconds: 21.8
+    calls: 7
+    chf: 0.003131
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Wirtschaftsmigranten»: Im Zitat steht «Wirtschaftsmigrantinnen und ‑migranten», nicht nur «Wirtschaftsmigranten».'
+    previous:
+      de.summary.2: Laut Begründung nutzen Personen aus Ländern ohne Asylanspruch sowie Wirtschaftsmigranten teure Behandlungen auf Kosten der Allgemeinheit.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

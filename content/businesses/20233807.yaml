@@ -1,0 +1,269 @@
+# KI-Texte zu Geschäft 23.3807, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233807
+number: '23.3807'
+title:
+  de: Übernahme der EU-Regulierung im Bereich der künstlichen Intelligenz
+  fr: Reprise de la réglementation européenne en matière d'intelligence artificielle
+  it: Adozione della regolamentazione UE nel campo dell'intelligenza artificiale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die wesentlichen Ziele und Inhalte des europäischen AI Acts übernimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Schaffung gesetzlicher Grundlagen, um die wesentlichen Ziele und Inhalte des europäischen AI Acts für die Schweiz zu übernehmen.
+      facts: [f1]
+    - text: Laut Begründung sind kompatible Regulierungen im Interesse des Standorts Schweiz und der Rechtssicherheit.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert neue Gesetze für künstliche Intelligenz.
+      facts: [f1]
+    - text: Die Schweiz soll die Ziele des europäischen AI Acts übernehmen.
+      facts: [f1]
+    - text: Das dient laut Begründung der Rechtssicherheit in der Schweiz.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral reprenne les principaux objectifs et contenus de l'AI Act européen.
+      facts: [f1]
+    summary:
+    - text: La motion demande la création de bases légales pour reprendre les principaux objectifs et contenus de la législation européenne sur l’intelligence artificielle (AI Act) pour la Suisse.
+      facts: [f1]
+    - text: Selon le développement, des réglementations compatibles sont dans l'intérêt de la place économique suisse et de la sécurité juridique.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande de nouvelles lois pour l'intelligence artificielle.
+      facts: [f1]
+    - text: La Suisse doit reprendre les objectifs de l'AI Act européen.
+      facts: [f1]
+    - text: Selon le développement, cela sert la sécurité juridique en Suisse.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale adotti i principali obiettivi e contenuti dell'AI Act europeo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede la creazione di basi legali per adottare in Svizzera i principali obiettivi e contenuti della legge europea sull'IA.
+      facts: [f1]
+    - text: Secondo la motivazione, regolamentazioni compatibili sono nell'interesse della piazza economica svizzera e della certezza del diritto.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede nuove leggi per l'intelligenza artificiale.
+      facts: [f1]
+    - text: La Svizzera dovrebbe adottare gli obiettivi dell'AI Act europeo.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò serve per la certezza del diritto in Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gesetzliche Grundlagen schaffen, um die wesentlichen Ziele und Inhalte des europäischen AI Acts für die Schweiz zu übernehmen.
+  quote: Der Bundesrat wird beauftragt, die nötigen gesetzlichen Grundlagen zu schaffen, die wesentlichen Ziele und Inhalte des europäischen AI Acts für die Schweiz zu übernehmen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass kompatible Regulierungen im Interesse des Standorts Schweiz und der Rechtssicherheit seien.
+  quote: Es ist daher im Interesse des Standorts Schweiz, insbesondere in Hinblick auf die Rechtssicherheit, kompatible und vergleichbare Regulierungen zu schaffen
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Anpassung des Schweizer Rechtsrahmens an den AI Act erst nach einer detaillierten Analyse des finalisierten Textes möglich.
+  quote: Eine eigenständige Anpassung des Schweizer Rechtsrahmens an den «AI Act» bedingt eine detaillierte Analyse der Auswirkungen auf die Schweiz und eine gründliche Interessensabwägung.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist auf die Bedeutung der Verhandlungen im Europarat für ein verbindliches internationales Abkommen zu KI hin.
+  quote: Insbesondere relevant für die Schweiz sind die Verhandlungen im Europarat für ein erstes verbindliches internationales Abkommen zu KI.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, bis Ende 2024 Handlungsbedarf sowie mögliche Optionen für Massnahmen aufzuzeigen.
+  quote: eine politische Auslegeordnung erarbeiten und bis Ende 2024 Handlungsbedarf sowie mögliche Optionen für sektorielle und, wenn nötig, horizontale Massnahmen aufzeigen wird.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 7a14eb139bc3
+    kindHashes:
+      teaser: 29e89092992d
+      summary: 316b7e7497a8
+      summaryEasy: 070bff90a000
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9274
+      outputTokens: 3153
+      seconds: 19.3
+      calls: 6
+      chf: 0.015023
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''laut Begründung'', die Übersetzung fügt diese Zuschreibung hinzu, die im deutschen Satz nicht steht.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«per la certezza del diritto in Svizzera»: Der deutsche Satz sagt nur, es diene der Rechtssicherheit, nicht dass dies spezifisch für die Schweiz gelte; die Übersetzung fügt ''in Svizzera'' hinzu'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3abb8ae207a049a2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233807
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14845
+    outputTokens: 1455
+    seconds: 17.6
+    calls: 7
+    chf: 0.003551
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«lägen damit»: Die Begründung sagt ''Es ist daher im Interesse'', nicht ''lägen damit im Interesse''. Es wird als aktuelles Interesse dargestellt, nicht als hypothetische Lage.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«verbessern»: Die Begründung spricht von ''Rechtssicherheit'' als Ziel, nicht von deren Verbesserung. Es geht um Schaffung kompatibler Regulierungen ''in Hinblick auf die Rechtssicherheit'', nicht um Verbesserung der bestehenden Rechtssicherheit.'
+    previous:
+      de.summary.2: Laut Begründung lägen damit kompatible Regulierungen im Interesse des Standorts Schweiz und der Rechtssicherheit.
+      de.summaryEasy.3: Das soll laut Begründung die Rechtssicherheit in der Schweiz verbessern.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

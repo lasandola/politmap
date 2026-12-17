@@ -17,7 +17,7 @@ facts:
 - id: f1
   field: title
   lang: de
-  statement: Die Petition fordert die Einführung von Lärmblitzern, um Lärmexzesse zu beenden.
+  statement: Die Petition fordert die Einführung von Lärmblitzen gegen Lärmexzesse.
   quote: Schluss mit Lärmexzessen. Wir fordern Lärmblitzer!
 checks:
   status: fail
@@ -161,8 +161,8 @@ generated:
       abbreviation: DATEC
   usage:
     inputTokens: 601
-    outputTokens: 66
+    outputTokens: 61
     seconds: 1.3
     calls: 1
-    chf: 0.000147
+    chf: 0.000145
     structuredOutput: json_schema

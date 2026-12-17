@@ -1,0 +1,298 @@
+# KI-Texte zu Geschäft 21.518, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210518
+number: '21.518'
+title:
+  de: Unterlassene Hilfestellung konsequent bestrafen
+  fr: Punir systématiquement l'omission de prêter secours
+  it: Punire coerentemente l'omissione di soccorso
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die unterlassene Hilfestellung bei schweren Verletzungen strafbar machen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt eine Änderung des Strafgesetzbuches.
+      facts: [f2]
+    - text: Sanktioniert werden soll die Verweigerung von Hilfe bei unmittelbarer Lebensgefahr oder erkennbarer Gefahr schwerer Verletzung der physischen oder sexuellen Integrität.
+      facts: [f2]
+    - text: Die Strafe für die unterlassene Hilfestellung soll eine Freiheitsstrafe bis zu drei Jahren oder eine Geldstrafe betragen.
+      facts: [f3]
+    - text: Laut Begründung ist die unterlassene Hilfestellung bei einer Vergewaltigung im Nebenzimmer derzeit nicht strafbar, selbst wenn Hilfe zumutbar wäre.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Strafen einführen.
+      facts: [f1]
+    - text: Wer bei grosser Gefahr nicht hilft, soll bestraft werden.
+      facts: [f2]
+    - text: Das gilt bei Lebensgefahr oder schweren Verletzungen.
+      facts: [f2]
+    - text: Die Strafe soll eine Geldstrafe oder bis zu drei Jahre Gefängnis sein.
+      facts: [f3]
+    - text: Laut Begründung ist unterlassene Hilfe bei einer Vergewaltigung im Nebenzimmer heute nicht strafbar.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut rendre punissable l'omission de prêter secours lors de blessures graves.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une modification du code pénal.
+      facts: [f2]
+    - text: Le refus de porter secours en cas de danger de mort imminent ou de risque identifiable d'une grave atteinte à l'intégrité physique ou sexuelle doit être sanctionné.
+      facts: [f2]
+    - text: La peine pour l'omission de prêter secours devrait être une peine privative de liberté de trois ans au plus ou une peine pécuniaire.
+      facts: [f3]
+    - text: Selon le développement, le fait de ne pas porter secours lors d'un viol dans la pièce d'à côté n'est actuellement pas punissable, même si un tel secours pouvait raisonnablement être exigé.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut introduire de nouvelles peines.
+      facts: [f1]
+    - text: Celui qui n'aide pas en cas de grand danger doit être puni.
+      facts: [f2]
+    - text: Cela s'applique en cas de danger de mort ou de blessures graves.
+      facts: [f2]
+    - text: La peine doit être une peine pécuniaire ou jusqu'à trois ans de prison.
+      facts: [f3]
+    - text: Selon le développement, le fait de ne pas porter secours lors d'un viol dans la pièce d'à côté n'est pas punissable aujourd'hui.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole rendere punibile l'omissione di soccorso in caso di gravi lesioni.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare richiede una modifica del codice penale.
+      facts: [f2]
+    - text: Si vuole sanzionare il rifiuto di prestare soccorso in caso di imminente pericolo di morte o di imminente pericolo riconoscibile di una grave violazione dell'integrità fisica o sessuale.
+      facts: [f2]
+    - text: La pena per l'omissione di soccorso dovrebbe essere una pena detentiva sino a tre anni o una pena pecuniaria.
+      facts: [f3]
+    - text: Secondo la motivazione, l'omissione di soccorso in caso di uno stupro nella stanza attigua non è attualmente punibile, anche se l'aiuto sarebbe ragionevolmente esigibile.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole introdurre nuove pene.
+      facts: [f1]
+    - text: Chi non aiuta in caso di grande pericolo deve essere punito.
+      facts: [f2]
+    - text: Questo vale in caso di pericolo di morte o di gravi lesioni.
+      facts: [f2]
+    - text: La pena deve essere una multa o fino a tre anni di prigione.
+      facts: [f3]
+    - text: Secondo la motivazione, l'omissione di soccorso in caso di stupro nella stanza attigua non è oggi punibile.
+      facts: [f4]
+facts:
+- id: f1
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative zielt darauf ab, die unterlassene Hilfestellung gegenüber Personen, die Opfer schwerer psychischer und physischer Verletzungen werden, strafbar zu machen.
+  quote: Mit dieser Initiative soll unterlassene Hilfestellung gegenüber einer Person, die Opfer einer schweren psychischen und physischen Verletzung wird, strafbar werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Vorschlag sieht eine Änderung von Artikel 128 StGB vor, wonach die Verweigerung von Hilfe bei unmittelbarer Lebensgefahr oder erkennbarer Gefahr schwerer Verletzung der physischen oder sexuellen Integrität sanktioniert werden soll.
+  quote: Wer einem Menschen, den er verletzt hat, oder einem Menschen, für den eine unmittelbare Lebensgefahr oder einer erkennbaren unmittelbaren Gefahr der schweren Verletzung seiner physischen oder sexuellen Integrität besteht, nicht hilft, obwohl es ihm den Umständen nach zugemutet werden könnte,
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Strafe für die unterlassene Hilfestellung oder die Behinderung von Nothilfe soll eine Freiheitsstrafe bis zu drei Jahren oder eine Geldstrafe betragen.
+  quote: wird mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass derzeit die unterlassene Hilfestellung bei einer Vergewaltigung im Nebenzimmer nicht strafbar ist, selbst wenn Hilfe zumutbar wäre.
+  quote: Während es heute strafbar ist, einer Person in unmittelbarer Lebensgefahr nicht zu helfen, ist die unterlassene Hilfestellung gegenüber einer Person, die im Nebenzimmer gerade vergewaltigt wird, nicht strafbar. Auch wenn es zumutbar wäre.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.0, Richtwert 60
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 22 Wörter, höchstens 18 (Ziel 15)
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ee3f720fd51b
+    kindHashes:
+      teaser: 93f970fd9a44
+      summary: 9168e7364065
+      summaryEasy: cdf17e6e3acb
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10898
+      outputTokens: 3773
+      seconds: 18.9
+      calls: 6
+      chf: 0.017858
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«dans la pièce d''à côté»: Der deutsche Satz sagt ''bei einer Vergewaltigung im Nebenzimmer'', die französische Übersetzung fügt ''dans la pièce d''à côté'' hinzu, was zwar sinngemäss dem deutschen Text entspricht, aber im deutschen Satz ''summaryEasy.5'' steht nur ''bei einer Vergewaltigung im Nebenzimmer'' ohne ''heute nicht strafbar'' – die Prüfung zeigt: Der deutsche Satz enthält ''im Nebenzimmer'', die französische Übersetzung ebenfalls. Kein Befund. Korrektur: Beide enthalten ''Nebenzimmer''/''pièce d''à côté''. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuove»: Der deutsche Satz sagt ''neue Strafen einführen'', nicht ''neue Strafen'' als solche; ''nuove'' suggeriert, die Strafen selbst seien neu, was der deutsche Satz nicht behauptet.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5209/20261211T151955Z
+  downloadedAt: '2026-12-11T15:20:22+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:e077e2314b9346be
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210518
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 15236
+    outputTokens: 2039
+    seconds: 28.8
+    calls: 8
+    chf: 0.003863
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 128'
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«oder die Behinderung von Nothilfe»: Das Zitat erwähnt nur die unterlassene Hilfestellung, nicht die Behinderung von Nothilfe.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«am Körper»: Das Zitat nennt neben ''physischen'' auch ''sexuellen Integrität'', nicht nur Körper.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Hilfe bei einer Vergewaltigung»: Das Zitat sagt, dass unterlassene Hilfestellung bei einer Vergewaltigung nicht strafbar ist, nicht dass ''Hilfe bei einer Vergewaltigung'' nicht strafbar ist.'
+    previous:
+      de.summary.3: Die Strafe für die unterlassene Hilfestellung oder die Behinderung von Nothilfe soll eine Freiheitsstrafe bis zu drei Jahren oder eine Geldstrafe betragen.
+      de.summaryEasy.3: Das gilt bei Lebensgefahr oder schweren Verletzungen am Körper.
+      de.summaryEasy.5: Laut Begründung ist Hilfe bei einer Vergewaltigung im Nebenzimmer heute nicht strafbar.
+    changedSentences: 3
+    retranslated: [fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.3, it.summaryEasy.5]

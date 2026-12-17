@@ -1,0 +1,385 @@
+# KI-Texte zu Geschäft 23.3849, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233849
+number: '23.3849'
+title:
+  de: Ein Kompetenzzentrum oder Kompetenznetzwerk für künstliche Intelligenz in der Schweiz schaffen
+  fr: Un centre ou un réseau de compétences pour l'intelligence artificielle en Suisse
+  it: Un centro o una rete di competenze per l'intelligenza artificiale in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Schaffung eines Kompetenzzentrums für neue Technologien und künstliche Intelligenz in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, Massnahmen für ein Kompetenzzentrum für neue Technologien und insbesondere für künstliche Intelligenz vorzuschlagen.
+      facts: [f1]
+    - text: Das Zentrum soll Behörden und eventuell den Privatsektor beraten; zudem soll die Schweiz über Rechenleistung und Infrastruktur für KI-Forschung und -Entwicklung verfügen.
+      facts: [f2]
+    - text: Die Antwort des Bundesrates ist Ablehnung.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert ein Zentrum für künstliche Intelligenz in der Schweiz.
+      facts: [f1]
+    - text: Das Zentrum soll Behörden und Firmen beraten.
+      facts: [f2]
+    - text: Die Schweiz soll Rechenleistung für die Forschung haben.
+      facts: [f2]
+    - text: Die Antwort des Bundesrates ist Ablehnung.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande la création d'un centre de compétences pour les nouvelles technologies et l'IA en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion prie le Conseil fédéral de proposer des mesures pour le développement d'un centre de compétences en Suisse sur les nouvelles technologies et en particulier sur l'Intelligence Artificielle (IA).
+      facts: [f1]
+    - text: Le centre devrait conseiller les autorités et éventuellement le secteur privé; en outre, la Suisse devrait disposer de la puissance de calcul et des infrastructures pour la recherche et le développement en matière d'IA.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande un centre pour l'intelligence artificielle en Suisse.
+      facts: [f1]
+    - text: Le centre doit conseiller les autorités et les entreprises.
+      facts: [f2]
+    - text: La Suisse doit avoir de la puissance de calcul pour la recherche.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede la creazione di un centro di competenze per le nuove tecnologie e l'intelligenza artificiale in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di proporre misure per un centro di competenze per le nuove tecnologie e in particolare per l'intelligenza artificiale.
+      facts: [f1]
+    - text: Il centro dovrebbe fornire consulenza alle autorità ed eventualmente al settore privato; inoltre la Svizzera dovrebbe disporre di potenza di calcolo e infrastrutture per la ricerca e lo sviluppo nell'intelligenza artificiale.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede un centro per l'intelligenza artificiale in Svizzera.
+      facts: [f1]
+    - text: Il centro deve dare consulenza a autorità e aziende.
+      facts: [f2]
+    - text: La Svizzera deve avere potenza di calcolo per la ricerca.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Massnahmen zur Schaffung eines Kompetenzzentrums für neue Technologien und insbesondere für künstliche Intelligenz in der Schweiz vorzuschlagen.
+  quote: Der Bundesrat wird beauftragt, Massnahmen für die Schaffung eines Kompetenzzentrums für neue Technologien und insbesondere für künstliche Intelligenz (KI) in der Schweiz vorzuschlagen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Zentrum soll unter anderem Behörden und dem Privatsektor beratend zur Seite stehen sowie Rechenleistung und Infrastruktur für KI-Forschung und -Entwicklung bereitstellen.
+  quote: |-
+    Dieses Zentrum soll insbesondere dazu beitragen, die folgenden Ziele zu erreichen:
+    – Die Schweiz hat ein Kompetenzzentrum, das die Behörden und eventuell den Privatsektor beraten kann;
+    – Die Schweiz verfügt über die Rechenleistung und die Infrastruktur für die Entwicklung, das Testen und die Forschung rund um KI
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es der Schweiz an digitalen Infrastrukturen und Rechenleistung fehle, um die Abhängigkeit vom Ausland zu verringern.
+  quote: Der Schweiz mangelt es gravierend an Ressourcen, das heisst an verfügbaren digitalen Infrastrukturen, insbesondere an verfügbarer Rechenleistung, um Institutionen sowie Partnerinnen und Partnern die Möglichkeit zu geben, im Bereich der KI zu forschen, zu entwickeln, zu testen und zu lernen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein einzelnes Kompetenzzentrum für alle technischen, juristischen und gesellschaftlichen Aspekte von KI weder zielführend noch umsetzbar.
+  quote: Vor diesem Hintergrund erscheint ein einzelnes Kompetenzzentrum, welches für alle technischen, juristischen und gesellschaftlichen Aspekte von KI auf sektorieller und horizontaler Ebene zuständig sein soll, weder zielführend noch umsetzbar.
+- id: f7
+  field: response
+  lang: de
+  statement: Bezüglich der Rechenleistung nennt der Bundesrat den neuen Supercomputer alps der ETH Zürich, der ab dem ersten Quartal 2024 einsatzbereit sein soll.
+  quote: Der neue Schweizer Supercomputer «alps», der derzeit von der ETH Zürich beschaffen wird und den bestehenden Rechner «Piz Daint» ersetzen soll, wird erneut einer der leistungsstärksten Supercomputer der Welt sein. Der Supercomputer soll ab Q1/2024 einsatzbereit sein.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 8b236258dfd8
+    kindHashes:
+      teaser: dec2c2691305
+      summary: d6e7126243b2
+      summaryEasy: b37d2112fadd
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Firmen»: Das Zitat sagt «eventuell den Privatsektor», nicht «Firmen».'
+    usage:
+      inputTokens: 15393
+      outputTokens: 3422
+      seconds: 22.2
+      calls: 9
+      chf: 0.019502
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les entreprises»: Der deutsche Satz sagt ''Firmen'', was ''les entreprises'' entspricht, aber im deutschen Original steht ''eventuell den Privatsektor'' – die Übersetzung lässt ''eventuell'' weg und macht die Beratung des Privatsektors zur festen Tatsache statt zur Möglichkeit. Zudem fehlt ''eventuell'' vollständig.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«de la puissance de calcul pour la recherche»: Der deutsche Satz sagt ''Rechenleistung für die Forschung'', aber im Original steht ''Rechenleistung und Infrastruktur für KI-Forschung und -Entwicklung''. Die Übersetzung lässt ''Infrastruktur'', ''KI-'' und ''Entwicklung'' weg, aber das ist nicht der Befund. Der Befund ist: Die Übersetzung behauptet nicht explizit, dass es um KI geht, aber das ist keine hinzugefügte Tatsache. Bei genauerem Hinsehen: Der deutsche Satz in summaryEasy.3 ist gekürzt gegenüber dem Original, aber er steht als gegebener deutscher Satz. Die Übersetzung stimmt inhaltlich mit dem deutschen Satz überein. Warte – ich muss nochmals prüfen. Der deutsche Satz ist ''Die Schweiz soll Rechenleistung für die Forschung haben.'' Die französische Übersetzung sagt ''La Suisse doit avoir de la puissance de calcul pour la recherche.'' Das stimmt überein. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«propone di respingere»: Der deutsche Satz sagt nur ''Ablehnung'', nicht dass der Bundesrat selbst den Antrag stellt, die Motion abzulehnen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«propone di respingere»: Der deutsche Satz sagt nur ''Ablehnung'', nicht dass der Bundesrat selbst den Antrag stellt, die Motion abzulehnen.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf bestehende Gremien wie die Plateforme Tripartite und das Kompetenznetzwerk KI (CNAI) für technische Aspekte in der Bundesverwaltung.
+  quote: Seit 2019 wird die vom BAKOM koordinierte Plateforme Tripartite genutzt, um politische, gesellschaftliche und wirtschaftliche Fragen rund um KI mit über 300 Expertinnen und Experten aus Verwaltung (Bund und Kantone), Wirtschaft, Zivilgesellschaft und Wissenschaft zu diskutieren. Seit 2021 ist das Kompetenznetzwerk KI (CNAI) für technische Aspekte der konkreten Nutzung von KI in der Bundesverwaltung zuständig.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:38f1bfa153ee2c55
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233849
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentOffices.office
+    key: '1121010'
+    business: 20240060
+    de:
+      name: Bundesamt für Kommunikation
+      abbreviation: BAKOM
+    fr:
+      name: Office fédéral de la communication
+      abbreviation: OFCOM
+    it:
+      name: Ufficio federale delle comunicazioni
+      abbreviation: UFCOM
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 30453
+    outputTokens: 2713
+    seconds: 33.9
+    calls: 10
+    chf: 0.007176
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Rechenleistung und Infrastruktur für Forschung und Entwicklung bereitstellen»: Die Zitate sagen, die Schweiz soll über Rechenleistung und Infrastruktur verfügen, nicht dass das Zentrum diese bereitstellen soll.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«beantragt»: Die Zitate sagen nur «Ablehnung», nicht wer die Ablehnung beantragt. Die amtlichen Angaben nennen keine Urheberschaft für die Antwort.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Es soll Rechenleistung für die Forschung bereitstellen»: Die Zitate sagen, die Schweiz soll über Rechenleistung verfügen, nicht dass das Zentrum diese bereitstellen soll.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«will»: Die Zitate sagen nur «Ablehnung», nicht wer die Ablehnung will oder beantragt. Die amtlichen Angaben nennen keine Urheberschaft für die Antwort.'
+    previous:
+      de.summary.2: Das Zentrum soll Behörden und dem Privatsektor beraten sowie Rechenleistung und Infrastruktur für Forschung und Entwicklung bereitstellen.
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.3: Es soll Rechenleistung für die Forschung bereitstellen.
+      de.summaryEasy.4: Der Bundesrat will die Motion ablehnen.
+    changedSentences: 4
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.4, it.summary.2, it.summary.3, it.summaryEasy.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summaryEasy:
+      - Eine Motion fordert ein Zentrum für künstliche Intelligenz in der Schweiz.
+      - Das Zentrum soll Behörden und Firmen beraten.
+      - Die Schweiz soll Rechenleistung für die Forschung haben.
+      - Die Antwort des Bundesrates ist Ablehnung.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 9184
+        outputTokens: 711
+        seconds: 7.9
+        calls: 3
+        chf: 0.002121
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5291
+        outputTokens: 1157
+        seconds: 9.4
+        calls: 3
+        chf: 0.006646
+        structuredOutput: json_schema

@@ -1,0 +1,370 @@
+# KI-Texte zu Geschäft 23.3109, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233109
+number: '23.3109'
+title:
+  de: Für ein Verbot von elektronischen Einwegzigaretten (Puff Bars)
+  fr: Pour une interdiction des cigarettes électroniques à usage unique (puffs)
+  it: Vietare le sigarette elettroniche monouso
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Verkaufsverbot für elektronische Einwegzigaretten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Bundesgesetzes über Tabakprodukte und elektronische Zigaretten, um den Verkauf von elektronischen Einwegzigaretten zu verbieten.
+      facts: [f1]
+    - text: Laut Begründung sprechen diese Produkte Kinder und Jugendliche an und landen oft im normalen Abfall oder in der Natur.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will den Verkauf von elektronischen Einwegzigaretten verbieten.
+      facts: [f1]
+    - text: Laut Begründung locken Aromen und Werbung Kinder und Jugendliche an.
+      facts: [f2]
+    - text: Die Produkte landen laut Begründung oft in der Natur.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande l'interdiction de la vente des cigarettes électroniques à usage unique.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'adapter la Loi fédérale sur les produits du tabac et les cigarettes électroniques (LPTab) afin d'interdire la vente des cigarettes électroniques à usage unique.
+      facts: [f1]
+    - text: Selon le développement, ces produits s'adressent aux enfants et aux adolescents et finissent souvent dans les déchets ménagers ou dans la nature.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut interdire la vente des cigarettes électroniques à usage unique.
+      facts: [f1]
+    - text: Selon le développement, les arômes et la publicité attirent les enfants et les jeunes.
+      facts: [f2]
+    - text: Selon le développement, ces produits finissent souvent dans la nature.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede il divieto di vendita delle sigarette elettroniche monouso.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare la legge federale sui prodotti del tabacco e le sigarette elettroniche vietando la vendita di sigarette elettroniche monouso.
+      facts: [f1]
+    - text: Secondo la motivazione, questi prodotti attraggono bambini e adolescenti e finiscono spesso nei rifiuti ordinari o nell'ambiente.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole vietare la vendita di sigarette elettroniche monouso.
+      facts: [f1]
+    - text: Secondo la motivazione, aromi e pubblicità attraggono bambini e giovani.
+      facts: [f2]
+    - text: Secondo la motivazione, i prodotti finiscono spesso in natura.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Bundesgesetzes über Tabakprodukte und elektronische Zigaretten, um den Verkauf von elektronischen Einwegzigaretten zu verbieten.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über Tabakprodukte und elektronische Zigaretten dahingehend anzupassen, dass der Verkauf von elektronischen Einwegzigaretten ("Puff Bars") verboten ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass elektronische Einwegzigaretten aufgrund von Aromastoffen und aggressiver Werbung gezielt Kinder und Jugendliche ansprechen.
+  quote: Ausserdem enthalten die farbigen Produkte, die wie grosse Kugelschreiber aussehen, süsse und fruchtige Aromen, und auf den sozialen Netzwerken werden sie aggressiv beworben, um gezielt Kinder und Jugendliche anzusprechen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Aus ökologischer Sicht werden elektronische Einwegzigaretten als problematisch eingestuft, da sie oft im normalen Abfall oder in der Natur landen.
+  quote: Obschon sie Komponenten aus Plastik sowie elektronische und chemische Bestandteile enthalten, landen sie oft im normalen Abfall, wenn nicht sogar in der Natur.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein auf die Schweiz beschränktes Verkaufsverbot ein neues technisches Handelshemmnis schaffen, da es derzeit kein solches Verbot in der Europäischen Union gibt.
+  quote: Auch wenn in mehreren Ländern entsprechende Schritte eingeleitet wurden, gibt es derzeit kein solches Verbot in der Europäischen Union. Ein auf die Schweiz beschränktes Verkaufsverbot für elektronische Einwegzigaretten würde daher ein neues technisches Handelshemmnis schaffen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf eine Änderung des Tabaksteuergesetzes, die eine höhere Besteuerung von Einweg-E-Zigaretten vorsieht, um eine abschreckende Wirkung auf Jugendliche zu erzielen.
+  quote: Schliesslich hat der Bundesrat am 26. Oktober 2022 die Botschaft zur Änderung des Tabaksteuergesetzes (TStG; SR 641.31) verabschiedet, die eine Steuer für elektronische Zigaretten wiedereinführt und eine höhere Besteuerung der Einweg-E-Zigaretten vorsieht.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 41c2900f2d51
+    kindHashes:
+      teaser: 6695845e731c
+      summary: 3d18dd6a4151
+      summaryEasy: b386ae192329
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«in der Natur»: Das Zitat sagt ''oft im normalen Abfall, wenn nicht sogar in der Natur'', nicht ''oft in der Natur''. Die Häufigkeit wird auf den normalen Abfall bezogen, die Natur ist als mögliche, aber nicht gleich häufige Alternative genannt.'
+    usage:
+      inputTokens: 12239
+      outputTokens: 7740
+      seconds: 46.3
+      calls: 8
+      chf: 0.030563
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«dans les déchets ménagers»: Der deutsche Satz sagt nur ''im normalen Abfall oder in der Natur'', nicht zusätzlich ''dans les déchets ménagers'' (Hausmüll) als separate Kategorie. ''Déchets ménagers'' und ''normaler Abfall'' sind nicht identisch; die Übersetzung fügt eine zusätzliche Entsorgungskategorie hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Zuschreibung ''laut Begründung''; die Übersetzung fügt diese Herkunftsangabe hinzu, die im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«nei rifiuti ordinari o nell''ambiente»: Der deutsche Satz sagt ''im normalen Abfall oder in der Natur'', die Übersetzung sagt ''nei rifiuti ordinari o nell''ambiente'' (im gewöhnlichen Müll oder in der Umwelt). ''Nell''ambiente'' (Umwelt) ist weiter als ''in der Natur'' und schliesst mehr ein.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«pubblicità»: Der deutsche Satz sagt nur ''Aromen'', die Übersetzung fügt ''pubblicità'' (Werbung) hinzu, die im deutschen Satz nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:63cc84808c856ec1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233109
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21757
+    outputTokens: 2051
+    seconds: 27.6
+    calls: 8
+    chf: 0.005172
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«sind ökologisch problematisch»: Die Zitate sagen, dass die Produkte oft im normalen Abfall oder in der Natur landen, nicht dass sie ökologisch problematisch sind. Das ist eine Schlussfolgerung des Satzes, die nicht wörtlich in den Zitaten steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«schaden»: Das Zitat sagt, die Produkte landen oft im Abfall oder in der Natur, nicht dass sie der Natur schaden.'
+    previous:
+      de.summary.2: Laut Begründung sprechen diese Produkte Kinder und Jugendliche an und sind ökologisch problematisch.
+      de.summaryEasy.3: Die Produkte schaden laut Begründung der Natur.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Eine Motion will den Verkauf von elektronischen Einwegzigaretten verbieten.
+      - Laut Begründung locken Aromen und Werbung Kinder und Jugendliche an.
+      - Die Produkte landen laut Begründung oft in der Natur.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 2063
+        outputTokens: 407
+        seconds: 6.2
+        calls: 1
+        chf: 0.000575
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

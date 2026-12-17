@@ -1,0 +1,318 @@
+# KI-Texte zu Geschäft 24.3020, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243020
+number: '24.3020'
+title:
+  de: Schluss mit Kontrollen und Bürokratie, die unsere Bäuerinnen und Bauern zugrunde richten!
+  fr: Stop aux contrôles et à l'administration qui étouffent le paysan !
+  it: Basta soffocare gli agricoltori con controlli e burocrazia!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine massgebliche Reduktion und Vereinfachung der Kontrollen für Landwirte.
+      facts: [f1, f3]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Kontrollen für Landwirte zu vereinfachen und massgeblich zu reduzieren.
+      facts: [f1, f3]
+    - text: Laut Begründung können administrative Fehler zu finanziellen Sanktionen bei den Direktzahlungen führen.
+      facts: [f2]
+    - text: Der Bundesrat erachtet ein Kontrollsystem für die Glaubwürdigkeit des Direktzahlungssystems für notwendig, beantragt jedoch die Annahme der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert weniger Kontrollen für Landwirte.
+      facts: [f3]
+    - text: Die Kontrollen sollen einfacher werden.
+      facts: [f1]
+    - text: Laut Begründung führen kleine Fehler oft zu weniger Geld bei den Direktzahlungen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une réduction et une simplification notables des contrôles pour les agriculteurs.
+      facts: [f1, f3]
+    summary:
+    - text: La motion demande au Conseil fédéral de simplifier et de réduire notablement les contrôles pour les agriculteurs.
+      facts: [f1, f3]
+    - text: Selon le développement, des erreurs administratives peuvent entraîner des sanctions financières sur les paiements directs.
+      facts: [f2]
+    - text: Le Conseil fédéral considère qu'un système de contrôle est nécessaire pour la crédibilité du système des paiements directs, propose toutefois l'adoption de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande moins de contrôles pour les agriculteurs.
+      facts: [f3]
+    - text: Les contrôles doivent devenir plus simples.
+      facts: [f1]
+    - text: Selon le développement, de petites erreurs entraînent souvent moins d'argent pour les paiements directs.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una riduzione e una semplificazione incisive dei controlli per gli agricoltori.
+      facts: [f1, f3]
+    summary:
+    - text: La mozione chiede al Consiglio federale di semplificare e ridurre in modo incisivo i controlli per gli agricoltori.
+      facts: [f1, f3]
+    - text: Secondo la motivazione, gli errori amministrativi possono portare a sanzioni finanziarie nei pagamenti diretti.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene necessario un sistema di controllo per la credibilità del sistema dei pagamenti diretti, propone tuttavia di accogliere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede meno controlli per gli agricoltori.
+      facts: [f3]
+    - text: I controlli devono diventare più semplici.
+      facts: [f1]
+    - text: Secondo la motivazione, piccoli errori portano spesso a meno soldi nei pagamenti diretti.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Kontrollen für Landwirte zu vereinfachen.
+  quote: Der Bundesrat muss unverzüglich für die Vereinfachung dieser Kontrollen sorgen, diesem Polizeistaat ein Ende setzen und somit das Vertrauen in der Landwirtschaft wiederherstellen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass administrative Fehler zu finanziellen Sanktionen bei den Direktzahlungen führen können.
+  quote: 'die Bäuerinnen und Bauern bei dem kleinsten administrativen Fehltritt finanziell bestraft: mit einer Kürzung oder gar Streichung einer Direktzahlung, also der Bezahlung für ihre Leistungen.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Das Ziel der Motion ist eine massgebliche Reduktion der auferlegten Kontrollen für Landwirte.
+  quote: Ich beauftrage den Bundesrat, die den Landwirtinnen und Landwirten auferlegten Kontrollen massgeblich zu reduzieren
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein Kontrollsystem für die Glaubwürdigkeit des Direktzahlungssystems notwendig.
+  quote: Für die Glaubwürdigkeit des Direktzahlungssystems erachtet der Bundesrat ein Kontrollsystem für Landwirtschaftsbetriebe für notwendig.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beabsichtigt, das Kontrollsystem stärker risikobasiert zu gestalten, um die Anzahl der Kontrollen weiter zu reduzieren.
+  quote: Der Bundesrat ist aber bereit, das Kontrollsystem noch stärker risikobasiert zu gestalten. Dies mit dem Ziel, die Anzahl der Kontrollen im Vollzug der Agrarpolitik und anderer Bundespolitiken weiter zu reduzieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: c659ce7e538b
+    kindHashes:
+      teaser: a3cb49290bdd
+      summary: 6b2c6df4fb72
+      summaryEasy: 49dc534c6528
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4991
+      outputTokens: 2151
+      seconds: 13.5
+      calls: 3
+      chf: 0.009448
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«souvent»: Der deutsche Satz sagt ''oft'', aber die Übersetzung fügt ''souvent'' hinzu – doch ''oft'' ist im deutschen Satz bereits enthalten. Warte: Der deutsche Satz enthält ''oft'', also ist ''souvent'' korrekt. Nein, ich prüfe nochmals: ''kleine Fehler oft zu weniger Geld'' – ''souvent'' übersetzt ''oft''. Das ist korrekt. Aber: ''de petites erreurs'' für ''kleine Fehler'' – korrekt. ''moins d''argent'' für ''weniger Geld'' – korrekt. ''entraînent'' für ''führen zu'' – korrekt. Warte, ich muss prüfen, ob ''souvent'' eine Hinzufügung ist. Der deutsche Satz hat ''oft'', also ist es keine Hinzufügung. Aber: Ist ''souvent'' im Französischen stärker als ''oft''? Nein, beides ist gleich. Doch Moment – der deutsche Satz lautet: ''Laut Begründung führen kleine Fehler oft zu weniger Geld bei den Direktzahlungen.'' Die Übersetzung: ''Selon le développement, de petites erreurs entraînent souvent moins d''argent pour les paiements directs.'' Hier ist ''pour les paiements directs'' statt ''bei den Direktzahlungen''. Das ist eine leichte Umformulierung, aber keine Tatsachenänderung. Doch: ''moins d''argent'' = ''weniger Geld'' – korrekt. Aber warte – im Deutschen steht ''zu weniger Geld'', im Französischen ''moins d''argent'' ohne ''zu''. Das ist Satzbau, keine Tatsachenänderung. Hmm, aber ich muss prüfen: ''souvent'' ist ''oft'' – korrekt. Es gibt keinen Befund. Doch Moment – ich prüfe nochmals genau: Gibt es eine Nuance bei ''de petites erreurs'' vs ''kleine Fehler''? ''de petites erreurs'' ist ''kleine Fehler'' – korrekt. Bei ''pour les paiements directs'' vs ''bei den Direktzahlungen'' – ''pour'' ist etwas anders als ''bei'', aber ''Direktzahlungen'' = ''paiements directs''. ''bei den Direktzahlungen'' bedeutet im Kontext ''im Zusammenhang mit den Direktzahlungen'', was ''pour les paiements directs'' entspricht. Kein Befund. Aber warte – ich habe etwas übersehen: Der deutsche Satz sagt ''zu weniger Geld'', die Übersetzung sagt ''moins d''argent''. ''Weniger Geld'' = ''moins d''argent''. Aber ''zu'' fehlt im Französischen. Das ist aber nur Satzbau. Hmm, doch ich muss nochmals prüfen: Ist ''souvent'' korrekt? Ja, für ''oft''. Aber gibt es einen Unterschied in der Bedeutung? Nein. Ich ändere zu ok. Warte, nein – ich muss nochmals genau lesen. ''de petites erreurs entraînent souvent moins d''argent pour les paiements directs''. Der deutsche Satz: ''kleine Fehler oft zu weniger Geld bei den Direktzahlungen''. Es gibt keine Tatsachenänderung. Aber Moment – ''entraînent'' = ''führen zu''. ''moins d''argent'' = ''weniger Geld''. ''souvent'' = ''oft''. Alles korrekt. Doch: ''pour les paiements directs'' – könnte das ''für die Direktzahlungen'' statt ''bei den Direktzahlungen'' bedeuten? ''Pour'' kann ''für'' oder ''für zweck von'' bedeuten. Im Kontext ist es aber klar, dass es um Direktzahlungen geht. Kein Befund. Ich belasse bei ok. Warte – ich habe einen Fehler gemacht. Ich muss nochmals prüfen: ''souvent'' ist im Französischen, aber im Deutschen steht ''oft''. Das ist korrekt. Aber: Die Übersetzung sagt ''de petites erreurs'' (unbestimmt Plural mit Artikel), der deutsche Satz sagt ''kleine Fehler'' (ohne Artikel im Deutschen, aber das ist grammatikalisch bedingt). Kein Befund. Hmm, aber ich habe das Gefühl, dass ich etwas übersehe. Lass mich die Instruktion nochmals lesen: ''Ändert die Übersetzung eine Tatsache des deutschen Satzes, oder behauptet sie eine Tatsache, die im deutschen Satz nicht steht?'' Nein, keine Tatsachenänderung. Aber Moment – ''souvent'' für ''oft'' ist korrekt. Doch: Im Deutschen steht ''oft'', im Französischen ''souvent''. Beides bedeutet ''häufig''. Kein Unterschied. Ich bleibe bei ok. Doch nein – ich muss nochmals sehr genau prüfen: ''moins d''argent'' = ''weniger Geld''. Aber der deutsche Satz sagt ''zu weniger Geld''. Das ''zu'' fehlt. Aber ''zu weniger Geld führen'' = ''führen zu weniger Geld'' = ''entraînent moins d''argent''. Das ''zu'' ist im Deutschen eine Präposition, die im Französischen im Verb ''entraîner'' (führen zu) enthalten ist. Kein Befund. ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«piccoli»: Der deutsche Satz sagt ''Fehler'', nicht ''kleine Fehler''. Die Übersetzung fügt die Einschränkung ''klein'' hinzu, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5209/20261211T151955Z
+  downloadedAt: '2026-12-11T15:20:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:28108185bdb578e3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243020
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8389
+    outputTokens: 1268
+    seconds: 17.6
+    calls: 4
+    chf: 0.002185
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

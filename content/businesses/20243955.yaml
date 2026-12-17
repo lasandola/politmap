@@ -1,0 +1,368 @@
+# KI-Texte zu Geschäft 24.3955, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243955
+number: '24.3955'
+title:
+  de: Französische Sprache beibehalten und so Bürokratie und unnötige Kosten vermeiden
+  fr: Préserver la langue française en évitant bureaucratie et coûts inutiles
+  it: Preservare la lingua francese evitando burocrazia e costi inutili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat in internationalen Organisationen weiterhin schweizerische Amtssprachen nutzt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Bundesrat in internationalen Organisationen schweizerische Amtssprachen als Arbeitssprachen verwendet, sofern diese dort ebenfalls Amtssprachen sind.
+      facts: [f1]
+    - text: Laut Begründung würde ein Wechsel zu Englisch bei der FATF zu unnötiger Bürokratie und Übersetzungskosten führen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion beauftragt den Bundesrat.
+      facts: [f1]
+    - text: Er soll in internationalen Organisationen schweizerische Amtssprachen nutzen.
+      facts: [f1]
+    - text: Das gilt, wenn diese dort auch Amtssprachen sind.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral continue d'utiliser les langues officielles suisses dans les organisations internationales.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral utilise les langues officielles suisses comme langues de travail au sein des organisations internationales, pour autant que celles-ci y soient également des langues officielles.
+      facts: [f1]
+    - text: Selon le développement, un passage à l'anglais auprès du GAFI entraînerait une bureaucratie inutile et des coûts de traduction.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion charge le Conseil fédéral.
+      facts: [f1]
+    - text: Il doit utiliser les langues officielles suisses dans les organisations internationales.
+      facts: [f1]
+    - text: Cela vaut si elles y sont aussi des langues officielles.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale continui a usare le lingue ufficiali svizzere nelle organizzazioni internazionali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale utilizzi le lingue ufficiali svizzere come lingue di lavoro nelle organizzazioni internazionali, a condizione che queste siano anche lingue ufficiali in tali organizzazioni.
+      facts: [f1]
+    - text: Secondo la motivazione, un passaggio all'inglese presso il GAFI porterebbe a una burocrazia inutile e a costi di traduzione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione incarica il Consiglio federale.
+      facts: [f1]
+    - text: Deve usare le lingue ufficiali svizzere nelle organizzazioni internazionali.
+      facts: [f1]
+    - text: Questo vale se sono lingue ufficiali anche lì.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, in internationalen Organisationen weiterhin schweizerische Amtssprachen als Arbeitssprachen zu nutzen, sofern diese dort ebenfalls Amtssprachen sind.
+  quote: Der Bundesrat wird beauftragt, im Verkehr mit internationalen Institutionen und Organisationen als Arbeitssprachen weiterhin die schweizerischen Amtssprachen zu verwenden, wenn diese auch Amtssprachen der betreffenden Institutionen und Organisationen sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Wechsel zu Englisch bei der FATF zu unnötiger Bürokratie und Übersetzungskosten für Dokumente und Urteile führen würde.
+  quote: Und wählt man Englisch für die FATF, dann müssten auch die ganzen Vorbereitungsarbeiten im Hinblick auf die nächste Evaluation, die für 2027 geplant ist, auf Englisch stattfinden. Dies bedeutet, dass zahlreiche Dokumente und Urteile, die ursprünglich auf Französisch verfasst wurden, ins Englische übersetzt werden müssten. Das führt zu unnötiger Bürokratie und verursacht Übersetzungskosten
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist Englisch bei technischen Verhandlungen und informellen Kontakten mit internationalen Organisationen die lingua franca.
+  quote: Bei der Mehrzahl der Verhandlungen und Gespräche auf technischer Ebene und bei den meisten Vorbereitungstreffen sowie informellen Kontakten mit anderen Delegationen oder Sekretariaten von internationalen Organisationen ist dies jedoch nicht der Fall. In solchen Situationen ist Englisch die lingua franca unter allen Teilnehmenden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, das Länderexamen der Groupe d’action financière (GAFI) in Englisch durchzuführen.
+  quote: Vor diesem Hintergrund ist vorgesehen, das Länderexamen der Groupe d’action financière (GAFI) in Englisch durchzuführen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat testet derzeit KI-basierte Lösungen für die kostengünstige Übersetzung von Dokumenten.
+  quote: Für die Übersetzung von Dokumenten werden derzeit kostengünstige und effiziente auf Künstliche Intelligenz-basierte Lösungen getestet.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 9b036d92cb4e
+    kindHashes:
+      teaser: 20af7969a124
+      summary: 8e2007627048
+      summaryEasy: b3598f81685b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 15129
+      outputTokens: 5558
+      seconds: 50.0
+      calls: 9
+      chf: 0.025751
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«charge»: Der deutsche Satz sagt nur ''beauftragt'', nicht ''beauftragt mit etwas'' oder ''lädt auf''. ''Charger'' impliziert eine stärkere Verpflichtung/Auftragung mit konkretem Inhalt, der im Deutschen nicht steht. Zudem fehlt im Französischen die Präzisierung, womit der Bundesrat beauftragt wird – aber der deutsche Satz enthält diese ebenfalls nicht, so dass hier keine Omission vorliegt. Das Problem ist die Nuance von ''charge'' gegenüber ''beauftragt''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«motivazione»: Der deutsche Satz sagt «laut Begründung», nicht «laut Motivazione» – im Italienischen ist die amtliche Bezeichnung «développement»/«motivazione» für die Begründung eines Vorstosses zwar korrekt, aber der deutsche Satz enthält «Begründung» als allgemeinen Begriff, nicht als amtliche Bezeichnung. Da die Anweisung besagt, im Italienischen heisse die Begründung amtlich «motivazione», ist dies jedoch korrekt. Neubewertung: Der deutsche Satz sagt «bei der FATF», die Übersetzung sagt «presso il GAFI» – GAFI ist die italienische Abkürzung für FATF, dies ist korrekt. Kein Befund.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:55+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:910043850900a61e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243955
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 28066
+    outputTokens: 1936
+    seconds: 25.8
+    calls: 10
+    chf: 0.006388
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«den Bundesrat auf»: Der Zitat sagt ''Der Bundesrat wird beauftragt'', nicht ''aufgefordert''. ''Auffordern'' ist schwächer als ''beauftragen'', aber das Zitat verwendet ''beauftragen''.'
+    previous:
+      de.summaryEasy.1: Eine Motion fordert den Bundesrat auf.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert, dass der Bundesrat in internationalen Organisationen schweizerische Amtssprachen als Arbeitssprachen verwendet, sofern diese dort ebenfalls Amtssprachen sind.
+      - Laut Begründung würde ein Wechsel zu Englisch bei der FATF zu unnötiger Bürokratie und Übersetzungskosten führen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8602
+        outputTokens: 502
+        seconds: 6.4
+        calls: 3
+        chf: 0.001921
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5040
+        outputTokens: 1095
+        seconds: 9.2
+        calls: 3
+        chf: 0.006309
+        structuredOutput: json_schema

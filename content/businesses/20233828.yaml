@@ -1,0 +1,362 @@
+# KI-Texte zu Geschäft 23.3828, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233828
+number: '23.3828'
+title:
+  de: Schaffung der Rechtsgrundlagen für aktive Massnahmen zur Verhinderung von Wolfsangriffen in Alp- und Weidegebieten
+  fr: Créer les bases légales pour des mesures de prévention active des attaques de loups dans les zones d'estivage et de pâturage
+  it: Creare le basi legali per misure attive per la prevenzione di attacchi dei lupi in zone di alpeggio e di pascolo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Rechtsgrundlagen und Finanzierung für Vergrämungsmassnahmen gegen Wölfe auf Alpen und Weiden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat im Jagdgesetz Rechtsgrundlagen für Vergrämungsmassnahmen gegen Wölfe auf Alpen oder Weiden sowie die Finanzierung schafft.
+      facts: [f1]
+    - text: Gefordert werden insbesondere Treibjagden durch Herdenpatrouillen sowie der Einsatz von Waffen mit nichttödlicher Munition für das Herdenschutzpersonal.
+      facts: [f2]
+    - text: Laut Begründung funktionieren passive Schutzmassnahmen nur begrenzt.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln gegen Wölfe auf Alpen und Weiden.
+      facts: [f1]
+    - text: Der Bundesrat soll die Kosten dafür regeln.
+      facts: [f1]
+    - text: Herdenpatrouillen sollen Treibjagden machen dürfen.
+      facts: [f2]
+    - text: Das Herdenschutzpersonal soll Waffen mit nicht tödlicher Munition nutzen dürfen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande des bases légales et le financement de mesures dissuasives contre les loups sur les alpages et pâturages.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral crée dans la loi sur la chasse les bases légales pour des mesures de prévention active des attaques de loups dans les zones d'estivage et de pâturage ainsi que leur financement.
+      facts: [f1]
+    - text: Sont demandées en particulier des patrouilles de surveillance des troupeaux ainsi que la possibilité pour les gardiens d'utiliser des armes à munitions non létales.
+      facts: [f2]
+    - text: Selon le développement, les mesures de protection passive ne fonctionnent que de manière limitée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut de nouvelles règles contre les loups sur les alpages et les pâturages.
+      facts: [f1]
+    - text: Le Conseil fédéral doit régler les coûts pour cela.
+      facts: [f1]
+    - text: Des patrouilles de surveillance des troupeaux devraient pouvoir agir.
+      facts: [f2]
+    - text: Le personnel de protection devrait pouvoir utiliser des armes à munitions non létales.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede basi legali e finanziamento per misure di dissuasione contro i lupi in alpeggi e pascoli.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale crei nella LF sulla caccia le basi legali per misure di dissuasione contro i lupi in alpeggi o pascoli, nonché il relativo finanziamento.
+      facts: [f1]
+    - text: Sono richieste in particolare battute di pattugliamento delle greggi e l'impiego di armi a munizione non letale per il personale di custodia.
+      facts: [f2]
+    - text: Secondo la motivazione, le misure di protezione passiva funzionano solo in modo limitato.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole contro i lupi in alpeggi e pascoli.
+      facts: [f1]
+    - text: Il Consiglio federale deve regolare i costi.
+      facts: [f1]
+    - text: Le pattuglie delle greggi dovrebbero poter fare battute di allontanamento.
+      facts: [f2]
+    - text: Il personale di custodia dovrebbe poter usare armi con munizioni non letali.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll im Jagdgesetz Rechtsgrundlagen für Vergrämungsmassnahmen gegen Wölfe auf Alpen oder Weiden sowie die entsprechende Finanzierung schaffen.
+  quote: Der Bundesrat wird beauftragt, im Jagdgesetz die notwendigen Rechtsgrundlagen zur Durchführung von Vergrämungsmassnahmen gegen Wölfe auf Alpen oder Weiden zu schaffen und die entsprechende Finanzierung zu regeln
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert insbesondere die Möglichkeit von Treibjagden durch Herdenpatrouillen unter Einsatz von nichttödlicher Munition.
+  quote: insbesondere die Möglichkeit von Treibjagden durch Herdenpatrouillen, einschliesslich des Einsatzes von Waffen mit nichttödlicher Munition für das Herdenschutzpersonal.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung funktionieren passive Schutzmassnahmen wie Zäune und Herdenschutzhunde nur begrenzt und weisen ein ungünstiges Kosten-Nutzen-Verhältnis auf.
+  quote: Es hat sich rasch gezeigt, dass die im "Konzept Wolf Schweiz" vorgesehenen passiven Schutzmassnahmen (Zäune, Herdenschutzhunde) nur begrenzt funktionieren und ein eher ungünstiges Kosten-Nutzen-Verhältnis aufweisen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass aktive Massnahmen zur Vergrämung insbesondere für Weiden oder Alpen nötig sind, die nicht anders geschützt werden können.
+  quote: Mit der Motion wird der Bundesrat deshalb aufgefordert, die nötigen Rechtsgrundlagen zu schaffen, um aktive Massnahmen zur Vergrämung der Wölfe zu ermöglichen, insbesondere für Weiden oder Alpen, die nicht anders geschützt werden können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat verbietet das Waffengesetz das Mitführen und Verwenden von Waffen im öffentlichen Raum, aus denen letale Munition verschossen werden kann, sofern keine Ausnahmen vorliegen.
+  quote: Von Ausnahmen abgesehen (z.B. Militär, Polizei) verbietet das eidgenössische Waffengesetz (SR 514.54) das Mitführen und Verwenden solcher Waffen im öffentlichen Raum.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass Gummischrot gegen Wölfe nur bei einer Distanz von weniger als 25 Metern wirksam ist und daher kaum zielführend erscheint.
+  quote: Erfahrungen in den Kantonen mit dem Einsatz von Gummischrot gegen Wölfe zeigen, dass diese Munition nur bei einer Distanz von weniger als 25 Metern wirksam ist. Solch nahe Wolfsbegegnungen treten jedoch so selten auf, dass diese Vergrämungsmethode kaum zielführend erscheint.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 3786b597afaa
+    kindHashes:
+      teaser: c85e28795fe0
+      summary: aa32914a19c5
+      summaryEasy: 1d45bda5464e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 16406
+      outputTokens: 4648
+      seconds: 28.8
+      calls: 9
+      chf: 0.023788
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«zones d''estivage et de pâturage»: Der deutsche Satz sagt ''Alpen oder Weiden'', die Übersetzung sagt ''et'' (und) statt ''ou'' (oder)'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«possibilité pour les gardiens d''utiliser»: Der deutsche Satz sagt der Einsatz von Waffen soll gefordert werden, die Übersetzung sagt die Möglichkeit für Gardiere solle gefordert werden'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les coûts»: Der deutsche Satz sagt der Bundesrat soll ''die Kosten dafür regeln'', die Übersetzung fügt explizit ''les coûts'' (die Kosten) hinzu, was im Deutschen nicht explizit als solche bezeichnet wird – jedoch ist ''Kosten'' im Deutschen bereits enthalten, daher keine neue Tatsache; Warte, ''die Kosten dafür regeln'' = ''régler les coûts pour cela'', das ist korrekt. Nein, Überprüfung: Der deutsche Satz sagt ''die Kosten dafür regeln'', die Übersetzung ''régler les coûts pour cela'' – das ist korrekt. Aber ''neue Regeln'' vs ''bases légales'' bei summaryEasy.1? Nein, hier summaryEasy.2. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«battute di pattugliamento delle greggi»: Der deutsche Satz sagt ''Treibjagden durch Herdenpatrouillen'', die Übersetzung macht daraus ''Pattugliamento der Herden'', was Herdenpatrouillen als Haupthandlung darstellt statt als Mittel der Treibjagd.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f364a36b70970423
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233828
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24602
+    outputTokens: 3149
+    seconds: 39.8
+    calls: 10
+    chf: 0.00618
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«verlangt»: Das Zitat sagt, die Möglichkeit soll geschaffen werden, nicht dass sie verlangt wird. Der Satz stellt es als aktive Forderung dar, statt als zu schaffende Rechtsgrundlage.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«vertreiben»: Das Zitat spricht von ''Treibjagden'' mit nichttödlicher Munition, nicht von ''Vertreiben''. Treibjagd ist eine spezifische Jagdform, nicht gleichbedeutend mit Vertreiben.'
+    previous:
+      de.summary.2: Insbesondere wird die Möglichkeit von Treibjagden durch Herdenpatrouillen mit nichttödlicher Munition verlangt.
+      de.summaryEasy.4: Personal soll Wölfe mit nicht tödlicher Munition vertreiben dürfen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion fordert im Jagdgesetz Grundlagen für Vergrämungsmassnahmen gegen Wölfe auf Alpen oder Weiden sowie deren Finanzierung.
+      - Insbesondere wird die Möglichkeit von Treibjagden durch Herdenpatrouillen unter Einsatz von nichttödlicher Munition gefordert.
+      - Laut Begründung funktionieren passive Schutzmassnahmen nur begrenzt.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion will neue Regeln gegen Wölfe auf Alpen und Weiden.
+      - Der Bundesrat soll Massnahmen zum Vertreiben der Wölfe erlauben.
+      - Die Motion fordert auch Geld für diese Massnahmen.
+      - Personal soll Treibjagden mit nichttödlicher Munition dürfen.
+      - Laut Begründung helfen Zäune und Hunde nur begrenzt.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7866
+        outputTokens: 1121
+        seconds: 15.3
+        calls: 3
+        chf: 0.002022
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5392
+        outputTokens: 1329
+        seconds: 6.6
+        calls: 3
+        chf: 0.007222
+        structuredOutput: json_schema

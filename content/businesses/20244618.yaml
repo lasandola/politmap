@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 24.4618, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244618
+number: '24.4618'
+title:
+  de: Die negativen Anreize der IV in Bezug auf die Beschäftigung beseitigen und das Potenzial für die berufliche Wiedereingliederung ausschöpfen
+  fr: Supprimer les incitations négatives de l'AI à l'égard de l'emploi et exploiter le potentiel de réinsertion professionnelle
+  it: Eliminare gli incentivi negativi dell’AI rispetto al lavoro e sfruttare il potenziale di reinserimento professionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion will die Schutzfrist der IV verlängern und die Überprüfung des Invaliditätsgrads anpassen.
+      facts: [f1, f3]
+    summary:
+    - text: Die Motion verlangt eine Verlängerung der Schutzfrist auf drei Jahre und dass bei einem Rückfall innerhalb dieser Zeit die ursprüngliche Rente wieder ausbezahlt wird. Der Bundesrat beantragt die teilweise Annahme der Motion.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: Die Motion will Regeln bei der IV ändern.
+      facts: [f1, f2, f3]
+    - text: Die Schutzfrist soll drei Jahre dauern.
+      facts: [f1]
+    - text: Bei einem Rückfall soll die alte Rente wieder gezahlt werden.
+      facts: [f2]
+    - text: Die Prüfung des Invaliditätsgrads soll erst nach drei Jahren erfolgen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die teilweise Annahme der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion veut prolonger la période de protection de l'AI et adapter le réexamen du taux d'invalidité.
+      facts: [f1, f3]
+    summary:
+    - text: La motion demande une prolongation de la période de protection à trois ans et que, en cas de rechute durant cette période, la rente initiale soit à nouveau versée. Le Conseil fédéral propose l'adoption (partielle) de la motion.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: La motion veut changer des règles de l'AI.
+      facts: [f1, f2, f3]
+    - text: La période de protection doit durer trois ans.
+      facts: [f1]
+    - text: En cas de rechute, l'ancienne rente doit être versée à nouveau.
+      facts: [f2]
+    - text: Le réexamen du taux d'invalidité doit avoir lieu après trois ans.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption (partielle) de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione vuole prolungare il periodo di protezione dell'AI e adeguare la verifica del grado d'invalidità.
+      facts: [f1, f3]
+    summary:
+    - text: La mozione chiede di estendere il periodo di protezione a tre anni e che, in caso di ricaduta entro tale termine, venga nuovamente versata la rendita iniziale. Il Consiglio federale propone di accogliere (in parte) la mozione.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: La mozione vuole cambiare le regole dell'AI.
+      facts: [f1, f2, f3]
+    - text: Il periodo di protezione deve durare tre anni.
+      facts: [f1]
+    - text: In caso di ricaduta deve essere pagata di nuovo la vecchia rendita.
+      facts: [f2]
+    - text: La verifica del grado d'invalidità deve avvenire dopo tre anni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere (in parte) la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Artikel 32, 33 und 34 des IVG, um die Schutzfrist auf drei Jahre zu verlängern.
+  quote: die Schutzfrist auf drei Jahre verlängert wird
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird gefordert, dass bei einem Rückfall innerhalb von drei Jahren nach Rentenherabsetzung oder -aufhebung die ursprüngliche Rente wieder ausbezahlt wird.
+  quote: bei einem Rückfall innerhalb von drei Jahren nach der Herabsetzung oder Aufhebung einer Rente wieder die ursprüngliche Rente ausbezahlt wird
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Überprüfung des Invaliditätsgrads soll laut Motion frühestens drei Jahre nach der Rentenherabsetzung oder -aufhebung erfolgen.
+  quote: die Überprüfung des Invaliditätsgrads frühestens drei Jahre nach der Herabsetzung oder Aufhebung der Rente vorgenommen wird
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Furcht vor dem Verlust von Einkommen und Rentenanspruch bei einem gesundheitlichen Rückfall die berufliche Wiedereingliederung behindern kann.
+  quote: Die Furcht, bei einem gesundheitlichen Rückfall sowohl das Einkommen als auch den Anspruch auf eine Rente zu verlieren, kann jedoch vom Versuch, sich wieder in die Arbeitswelt einzugliedern, abhalten
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat entsprechen die Forderungen zur Schutzfrist und zur Rentenauszahlung bereits dem geltenden Recht.
+  quote: Die Punkte 1 und 2 der Motion entsprechen bereits geltendem Recht
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit zu prüfen, ob die Frist für die Einleitung der Überprüfung des Invaliditätsgrades im Rahmen der nächsten IVG-Revision verlängert werden kann.
+  quote: Der Bundesrat ist bereit, die Umsetzungsmöglichkeiten dieser Änderung im Rahmen der nächsten IVG-Revision zu prüfen
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die teilweise Annahme der Motion.
+  quote: Annahme (teilweise)
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5f2a1f9284fa
+    kindHashes:
+      teaser: 51325eb42f07
+      summary: ee96c6c9e596
+      summaryEasy: dd3dc44cda72
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4641
+      outputTokens: 704
+      seconds: 3.1
+      calls: 3
+      chf: 0.004897
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«dopo tre anni»: Der deutsche Satz sagt ''erst nach drei Jahren'', was eine Verschiebung nach später bedeutet; ''dopo tre anni'' bedeutet lediglich ''nach drei Jahren'' ohne die Bedeutung ''erst'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c76543456f1965ba
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244618
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10025
+    outputTokens: 1349
+    seconds: 16.1
+    calls: 5
+    chf: 0.002545
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

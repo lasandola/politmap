@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 24.3169, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243169
+number: '24.3169'
+title:
+  de: Ruhegehalt von alt Bundesräten für die 13. AHV-Rente einsetzen
+  fr: Utiliser la retraite des anciens conseillers fédéraux pour financer la 13e rente AVS
+  it: Usare le pensioni degli ex consiglieri federali per finanziare la 13a mensilità AVS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert, die Ruhegehälter ehemaliger Bundesräte zu senken und das Geld der AHV zuzuschreiben.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat das jährliche Ruhegehalt der ehemaligen Bundesräte von 220 000 Franken auf 100 000 Franken senkt.
+      facts: [f1]
+    - text: Der resultierende Betrag soll der Alters- und Hinterlassen-Versicherung AHV zugeschrieben werden.
+      facts: [f2]
+    - text: Laut Bundesrat dient das aktuelle System dazu, Entscheidungen im Amt unabhängig von persönlichen finanziellen Überlegungen zu treffen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Senkung der Ruhegehälter für ehemalige Bundesräte.
+      facts: [f1]
+    - text: Das Geld soll von 220 000 Franken auf 100 000 Franken pro Jahr sinken.
+      facts: [f1]
+    - text: Der Restbetrag soll an die AHV gehen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande de réduire la retraite des anciens conseillers fédéraux pour financer l'AVS.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande que le Conseil fédéral réduise la retraite annuelle des anciens conseillers fédéraux de 220 000 francs à 100 000 francs.
+      facts: [f1]
+    - text: Le montant en résultant doit être affecté à l'assurance-vieillesse et survivants (AVS).
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le système actuel permet de prendre des décisions en fonction de sa charge sans considération financière personnelle.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de baisser la retraite des anciens conseillers fédéraux.
+      facts: [f1]
+    - text: La rente annuelle passerait de 220 000 francs à 100 000 francs.
+      facts: [f1]
+    - text: Le reste de l'argent doit aller à l'AVS.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di ridurre le pensioni degli ex consiglieri federali e di destinare i fondi all'AVS.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede che il Consiglio federale riduca la pensione annua degli ex consiglieri federali da 220 000 a 100 000 franchi.
+      facts: [f1]
+    - text: L'importo risultante deve essere destinato all'assicurazione vecchiaia e superstiti (AVS).
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'attuale sistema serve a prendere decisioni in carica indipendentemente da considerazioni finanziarie personali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di ridurre le pensioni degli ex consiglieri federali.
+      facts: [f1]
+    - text: La pensione annua deve scendere da 220 000 a 100 000 franchi.
+      facts: [f1]
+    - text: L'importo rimanente deve andare all'AVS.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, das jährliche Ruhegehalt der ehemaligen Bundesräte von 220 000 Franken auf 100 000 Franken zu senken.
+  quote: Der Bundesrat wird beauftragt, das jährliche Ruhegehalt der alt Bundesräte von Fr. 220 000.- ist auf Fr. 100 000.- zu senken
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der aus der Senkung resultierende Betrag soll der Alters- und Hinterlassen-Versicherung AHV zugeschrieben werden.
+  quote: den Überschuss der Alters- und Hinterlassen-Versicherung AHV zuzuschreiben
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Finanzierung der AHV-Kasse durch die 13. AHV-Rente vor grossen Herausforderungen stehe.
+  quote: Mit der Annahme der Volksinitiative für eine 13. AHV Rente wird die Finanzierung und Sicherung der AHV Kasse vor noch grössere Herausforderungen als bisher gestellt
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient das aktuelle System der Ruhegehälter dazu, Entscheidungen im Amt unabhängig von persönlichen finanziellen Überlegungen zu treffen.
+  quote: Das heutige System der Ruhegehälter trägt insbesondere dazu bei, dass Entscheidungen im Amt unabhängig von persönlichen finanziellen Überlegungen getroffen werden können
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 99ea5dcfd200
+    kindHashes:
+      teaser: a59758485646
+      summary: 1d9f07542303
+      summaryEasy: 5c49bb3aa6ae
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6006
+      outputTokens: 1809
+      seconds: 10.4
+      calls: 4
+      chf: 0.009031
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«permet de prendre des décisions en fonction de sa charge»: Der deutsche Satz sagt nur, das System diene dazu, Entscheidungen unabhängig von persönlichen finanziellen Überlegungen zu treffen; die Übersetzung fügt hinzu, dass dies ''en fonction de sa charge'' (je nach Aufgabenbelastung) geschehe.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«La rente annuelle»: Der deutsche Satz sagt, das Geld (der Betrag) solle sinken, nicht die Rente selbst; die Übersetzung macht daraus, dass die Rente von 220''000 auf 100''000 sinkt, was im Deutschen erst in summary.1 steht und hier als ''Das Geld'' formuliert ist.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le reste de l''argent»: Der deutsche Satz sagt ''Der resultierende Betrag'' bzw. ''Der Betrag'', nicht ''der Rest'' oder ''Le reste''; die Übersetzung behauptet, es handle sich nur um den Rest, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«pensione annua»: Der deutsche Satz sagt ''Das Geld'', nicht ''die Jahrespension''. Es geht um unbestimmtes Geld, nicht spezifisch um Pensionen.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4c046d0c5c13ae91
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243169
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7704
+    outputTokens: 1382
+    seconds: 14.9
+    calls: 4
+    chf: 0.002094
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

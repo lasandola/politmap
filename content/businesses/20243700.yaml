@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 24.3700, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243700
+number: '24.3700'
+title:
+  de: Arbeitsleistung fördern, indem Überstunden steuerfrei und von Sozialabgaben befreit werden
+  fr: Soutenir le travail en défiscalisant ou en exonérant les heures supplémentaires des cotisations sociales
+  it: Sostenere il lavoro tramite la defiscalizzazione delle ore supplementari e il loro esonero dai contributi sociali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über die Steuerfreiheit und Befreiung von Sozialabgaben für Überstunden.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Kosten und Auswirkungen einer Steuerfreiheit sowie einer teilweisen oder vollständigen Befreiung von Sozialversicherungsbeiträgen für Überstunden.
+      facts: [f1]
+    - text: Laut Bundesrat wäre der Impuls zur Bekämpfung des Arbeitskräftemangels eher gering und der Versicherungsschutz der Arbeitnehmenden würde sinken.
+      facts: [f3, f4]
+    - text: Zudem würde eine Differenzierung zwischen Normal- und Überstunden den administrativen Aufwand erhöhen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über Überstunden.
+      facts: [f1]
+    - text: Ein Bericht über eine Steuerfreiheit wird gefordert.
+      facts: [f1]
+    - text: Auch eine Befreiung von Sozialabgaben soll geprüft werden.
+      facts: [f1]
+    - text: Der Bundesrat glaubt, dass dies kaum gegen den Arbeitskräftemangel hilft.
+      facts: [f3]
+    - text: Der Versicherungsschutz der Arbeitnehmenden würde sinken.
+      facts: [f4]
+    - text: Der administrative Aufwand würde steigen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur la défiscalisation et l'exonération des cotisations sociales pour les heures supplémentaires.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les coûts et les effets d'une défiscalisation ainsi que d'une exonération partielle ou totale des cotisations d'assurances sociales pour les heures supplémentaires.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, l'impulsion pour lutter contre la pénurie de main-d'œuvre serait plutôt faible et la couverture d'assurance des travailleurs diminuerait.
+      facts: [f3, f4]
+    - text: De plus, une différenciation entre les heures normales et les heures supplémentaires augmenterait la charge administrative.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les heures supplémentaires.
+      facts: [f1]
+    - text: Un rapport sur une exonération fiscale est demandé.
+      facts: [f1]
+    - text: Une exonération des cotisations sociales doit aussi être examinée.
+      facts: [f1]
+    - text: Le Conseil fédéral pense que cela aiderait peu contre la pénurie de main-d'œuvre.
+      facts: [f3]
+    - text: La couverture d'assurance des travailleurs diminuerait.
+      facts: [f4]
+    - text: La charge administrative augmenterait.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sulla defiscalizzazione e l'esonero dai contributi sociali per le ore supplementari.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sui costi e le ripercussioni di una defiscalizzazione e di un esonero parziale o totale dai contributi previdenziali per le ore supplementari.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, l'impulso per combattere la penuria di manodopera sarebbe piuttosto basso e diminuirebbe la copertura assicurativa dei lavoratori.
+      facts: [f3, f4]
+    - text: Inoltre, una differenziazione tra ore normali e ore supplementari aumenterebbe l'onere amministrativo.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulle ore supplementari.
+      facts: [f1]
+    - text: Viene chiesto un rapporto sull'esenzione fiscale.
+      facts: [f1]
+    - text: Deve essere esaminata anche l'esonero dai contributi sociali.
+      facts: [f1]
+    - text: Il Consiglio federale ritiene che questo aiuti poco contro la penuria di manodopera.
+      facts: [f3]
+    - text: La copertura assicurativa dei lavoratori diminuirebbe.
+      facts: [f4]
+    - text: L'onere amministrativo aumenterebbe.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über die Kosten und Auswirkungen einer Steuerfreiheit sowie einer teilweisen oder vollständigen Befreiung von Sozialversicherungsbeiträgen für Überstunden erstellen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht vorzulegen, in dem die Kosten und allfälligen Auswirkungen einer Steuerfreiheit für Überstunden und einer teilweisen oder vollständigen Befreiung der Überstunden von Sozialversicherungsbeiträgen analysiert werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Schweizer Steuersystem aufgrund der Steuerprogression keine Anreize für Überstunden bietet.
+  quote: Aufgrund der Steuerprogression bietet das Schweizer Steuersystem weder Anreize für Überstunden noch für Arbeit im Allgemeinen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre der Impuls zur Bekämpfung des Arbeitskräftemangels durch eine Förderung der Überstunden insgesamt eher gering.
+  quote: Von daher dürfte der zu erwartende Impuls, der von einer steuerlichen und sozialversicherungsrechtlichen Förderung der Überstunden auf die Bekämpfung des Arbeitskräftemangels selbst bei einer starken Verhaltensanpassung ausgehen könnte, insgesamt eher gering ausfallen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Befreiung von Sozialabgaben den Versicherungsschutz der Arbeitnehmenden herabsetzen würde.
+  quote: Denn dadurch würde grundsätzlich deren Versicherungsschutz herabgesetzt, da sich diese Massnahme regelmässig negativ auf die künftigen Rentenansprüche sowie allfälligen Taggeldleistungen, namentlich bei Arbeitslosigkeit, Mutterschaft und Invalidität, auswirken würde.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Differenzierung zwischen Normal- und Überstunden die Komplexität und den administrativen Aufwand erhöhen.
+  quote: Eine Differenzierung von Normal- und Überstunden bei der Besteuerung und bei der Abrechnung von Sozialversicherungsabgaben würde überdies deren Komplexität und den damit verbundenen administrativen Aufwand weiter erhöhen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 50.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4228298a19d0
+    kindHashes:
+      teaser: 2c5009592f28
+      summary: 36f8fa8b2454
+      summaryEasy: 950f0b089801
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 12650
+      outputTokens: 3057
+      seconds: 15.5
+      calls: 7
+      chf: 0.016761
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«sur les heures supplémentaires»: Der deutsche Satz sagt nur ''über Überstunden'', nicht spezifisch ''sur les heures supplémentaires'' als alleinigen Gegenstand; jedoch ist dies im Kontext akzeptabel. Nein – eigentlich ''ok'': ''Bericht über Überstunden'' = ''rapport sur les heures supplémentaires'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«sulle ore supplementari»: Der deutsche Satz fordert einen Bericht über Überstunden allgemein, nicht spezifisch ''über Überstunden'' als Thema ohne den Kontext von Steuerfreiheit und Sozialabgaben; die italienische Übersetzung lässt den wesentlichen Inhalt des Berichts weg, behauptet aber nicht faktisch etwas anderes – jedoch ist ''sulle ore supplementari'' eine Verkürzung, die den Gegenstand verschiebt. Korrektur: Der deutsche Satz sagt ''über Überstunden'', die Übersetzung sagt ''sulle ore supplementari'' – das ist inhaltlich identisch, aber der deutsche Kontext impliziert den ganzen Postulatinhalt. Nein, eigentlich ok – beides ist verkürzt.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c4c319bf52532c61
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243700
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16703
+    outputTokens: 1912
+    seconds: 23.9
+    calls: 7
+    chf: 0.004105
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Überstunden sollen steuerfrei sein»: Das Postulat verlangt nur einen Bericht über die Kosten und Auswirkungen einer Steuerfreiheit, es fordert nicht selbst die Steuerfreiheit.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Sie sollen auch von Sozialabgaben befreit werden»: Das Postulat verlangt nur einen Bericht über die Kosten und Auswirkungen einer Befreiung, es fordert nicht selbst die Befreiung.'
+    previous:
+      de.summaryEasy.2: Überstunden sollen steuerfrei sein.
+      de.summaryEasy.3: Sie sollen auch von Sozialabgaben befreit werden.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.2, fr.summaryEasy.3, it.summaryEasy.2, it.summaryEasy.3]

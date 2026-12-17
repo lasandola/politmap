@@ -1,0 +1,253 @@
+# KI-Texte zu Geschäft 24.3089, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243089
+number: '24.3089'
+title:
+  de: Endlich eine aussagekräftige Studie über die Folgen der Zuwanderung in die Schweiz erstellen
+  fr: Enfin réaliser une étude fiable sur les conséquences de l'immigration en Suisse
+  it: Allestire finalmente uno studio chiaro sulle conseguenze dell'immigrazione in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Studie zur Fiskalbilanz der Zuwanderer in die Schweiz.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert eine Studie über die Fiskalbilanz der Zuwanderer, aufgeschlüsselt nach Herkunftsort und Einwanderungsgrund, wobei eine niederländische Untersuchung als Vorbild dienen soll.
+      facts: [f1, f2]
+    - text: Es wird die Ablehnung des Postulates beantragt.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Studie über die Zuwanderung.
+      facts: [f1]
+    - text: Die Studie soll zeigen, ob Zuwanderer mehr bezahlen als sie kosten.
+      facts: [f1]
+    - text: Die Daten sollen nach Herkunft und Grund der Einwanderung getrennt werden.
+      facts: [f1]
+    - text: Es wird die Ablehnung beantragt.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral une étude sur le bilan fiscal des immigrés en Suisse.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande une étude sur le bilan fiscal des immigrés, ventilée selon le lieu d'origine et le motif de l'immigration, en prenant pour modèle une étude néerlandaise.
+      facts: [f1, f2]
+    - text: Le rejet du postulat est proposé.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande une étude sur l'immigration.
+      facts: [f1]
+    - text: L'étude doit montrer si les immigrés paient plus qu'ils ne coûtent.
+      facts: [f1]
+    - text: Les données doivent être séparées selon l'origine et le motif.
+      facts: [f1]
+    - text: Le rejet est proposé.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale uno studio sul bilancio fiscale degli immigrati in Svizzera.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede uno studio sul bilancio fiscale degli immigrati, suddiviso per luogo di origine e motivo di immigrazione, prendendo a modello un'indagine olandese.
+      facts: [f1, f2]
+    - text: Si propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede uno studio sull'immigrazione.
+      facts: [f1]
+    - text: Lo studio deve mostrare se gli immigrati versano più di quanto costano.
+      facts: [f1]
+    - text: I dati devono essere divisi per origine e motivo di immigrazione.
+      facts: [f1]
+    - text: Si propone di respingere.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Studie erstellen, welche die Fiskalbilanz der Zuwanderer insbesondere nach Herkunftsort und Einwanderungsgrund beziffert.
+  quote: Der Bundesrat wird beauftragt, eine aussagekräftige Studie, welche die Fiskalbilanz (positive oder negative Nettobeiträge) der Zuwanderer insbesondere nach Herkunftsort und Einwanderungsgrund für die Schweiz beziffert, zu erstellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Als Vorbild für die gewünschte Studie soll die niederländische Untersuchung „Borderless Welfare State“ dienen.
+  quote: Dabei soll die Studie „Borderless Welfare State“ aus den Niederlanden als Vorbild dienen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine aktuelle wissenschaftliche Auslegeordnung über die Effekte der Zuwanderung, unterteilt in sozio-demographische Kategorien, in der Schweiz fehle.
+  quote: Eine aktuelle wissenschaftliche Auslegeordnung über die positiven und negativen Effekte der Zuwanderung, unterteilt in verschiedene sozio-demographische Kategorien der Zuwanderer, fehlt für die Schweiz.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits Analysen zur Fiskalbilanz von Zugewanderten, unter anderem durch die OECD sowie frühere Beiträge von Bruchez sowie Ramel und Sheldon.
+  quote: Im Jahr 2021 publizierte die Organisation für wirtschaftliche Zusammenarbeit und Entwicklung (OECD) im Rahmen ihres «Migration Outlook» eine umfassende Analyse zur Fiskalbilanz von Zugewanderten in 25 OECD-Mitgliedsstaaten, darunter der Schweiz.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf eine Studie vom September 2023, die zeigt, dass Zuwanderung langfristig positive Auswirkungen auf die Sozialversicherungen der ersten Säule hat.
+  quote: Die Ergebnisse zeigen, dass sich die Zuwanderung, vorwiegend aufgrund ihres verjüngenden Effekts auf die Altersstruktur, langfristig positiv auf die Sozialversicherungen der 1. Säule auswirkt.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet seine Ablehnung damit, dass ein bereits angenommenes Postulat zu einem aktualisierten Bericht zur Personenfreizügigkeit eine Analyse der Auswirkungen der Zuwanderung beinhalten wird.
+  quote: Der entsprechende Postulatsbericht wird eine Analyse der Auswirkungen der Zuwanderung umfassen und unter anderem die Finanzen des Bundes einbeziehen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0f2c9ebde823
+    kindHashes:
+      teaser: f978ead9afe2
+      summary: e50e2d75b304
+      summaryEasy: 3fee59703fd7
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 8729
+      outputTokens: 1745
+      seconds: 10.2
+      calls: 6
+      chf: 0.010472
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«l''immigration»: Der deutsche Satz sagt ''Zuwanderung'', die Übersetzung sagt ''l''immigration'' – das ist ein weiterer Begriff, der nicht exakt dasselbe meint wie Zuwanderung. Allerdings: Der amtliche Titel verwendet ''immigration'', und im Kontext des Geschäfts ist dies die gängige französische Übersetzung. Bei genauer Betrachtung: Der deutsche Satz fordert eine Studie ''über die Zuwanderung'', während die französische Version ''sur l''immigration'' sagt. Dies ist inhaltlich akzeptabel als Übersetzung im Kontext des Geschäfts. Neubewertung: ok.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«sull''immigrazione»: Der deutsche Satz sagt «über die Zuwanderung», nicht «über die Einwanderung»; «immigrazione» ist eine leicht andere Nuance, aber die eigentliche Abweichung ist, dass der italienische Satz «sull''immigrazione» als alleinigen Gegenstand nennt, während der deutsche Satz «eine Studie über die Zuwanderung» sagt – dies ist jedoch inhaltlich äquivalent. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3baa74a4bd309114
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243089
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16246
+    outputTokens: 1613
+    seconds: 22.8
+    calls: 8
+    chf: 0.003894
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Der Bundesrat beantragt»: Das Zitat ''Ablehnung'' steht ohne Akteur; die amtlichen Angaben nennen nur das EJPD als zuständige Behörde, nicht den Bundesrat als Antragsteller.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat beantragt»: Das Zitat ''Ablehnung'' steht ohne Akteur; die amtlichen Angaben nennen nur das EJPD als zuständige Behörde, nicht den Bundesrat als Antragsteller.'
+    previous:
+      de.summary.2: Der Bundesrat beantragt die Ablehnung des Postulates.
+      de.summaryEasy.4: Der Bundesrat beantragt die Ablehnung des Postulates.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]

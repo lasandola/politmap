@@ -1,0 +1,257 @@
+# KI-Texte zu Geschäft 24.3699, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243699
+number: '24.3699'
+title:
+  de: Für eine Revision des Bürgschaftsvertrags
+  fr: Pour une révision du contrat de cautionnement
+  it: Per una revisione del contratto di fideiussione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Revision des Bürgschaftsvertrags im Obligationenrecht.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, dem Parlament einen Entwurf zur Revision des Bürgschaftsvertrags vorzulegen.
+      facts: [f1]
+    - text: Die Revision soll unter anderem den Höchstbetrag für eigenschriftliche Angaben anpassen, elektronische Signaturen einführen und die Zustimmung des Ehegatten lockern oder abschaffen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will Regeln für den Bürgschaftsvertrag ändern.
+      facts: [f1]
+    - text: Der Bundesrat soll dem Parlament einen Entwurf dafür geben.
+      facts: [f1]
+    - text: Die Regeln für die Unterschrift sollen modernisiert werden.
+      facts: [f2]
+    - text: Die Zustimmung des Ehepartners soll gelockert oder abgeschafft werden.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une révision du contrat de cautionnement dans le Code des obligations.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de soumettre au Parlement un projet de révision du contrat de cautionnement.
+      facts: [f1]
+    - text: La révision doit notamment adapter le montant maximum pour un cautionnement autorisé sous la forme manuscrite, introduire la signature électronique et assouplir ou supprimer les règles relatives au consentement du conjoint.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut changer les règles du contrat de cautionnement.
+      facts: [f1]
+    - text: Le Conseil fédéral doit en donner un projet au Parlement.
+      facts: [f1]
+    - text: Les règles pour la signature doivent être modernisées.
+      facts: [f2]
+    - text: L'accord du conjoint doit être assoupli ou supprimé.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una revisione del contratto di fideiussione nel Codice delle obbligazioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di presentare al Parlamento un disegno di revisione del contratto di fideiussione.
+      facts: [f1]
+    - text: La revisione dovrebbe, tra l'altro, adeguare l'importo massimo per le indicazioni manoscritte, introdurre la firma elettronica e allentare o sopprimere il consenso del coniuge.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le regole per il contratto di fideiussione.
+      facts: [f1]
+    - text: Il Consiglio federale deve dare un progetto al Parlamento.
+      facts: [f1]
+    - text: Le regole per la firma devono essere modernizzate.
+      facts: [f2]
+    - text: Il consenso del coniuge deve essere allentato o soppresso.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, dem Parlament einen Entwurf zur Revision des Bürgschaftsvertrags in den Artikeln 492 ff. des Obligationenrechts vorzulegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament einen Entwurf zur Revision des in den Artikeln 492 ff. des Obligationenrechts vorgesehenen Bürgschaftsvertrags zu unterbreiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Revision soll unter anderem den Höchstbetrag für eigenschriftliche Angaben anpassen, elektronische Signaturen einführen und die Zustimmung des Ehegatten lockern oder abschaffen.
+  quote: 'Ziel der Revision ist die Modernisierung veralteter Regelungen. Das betrifft insbesondere: den Höchstbetrag, bis zu dem eine eigenschriftliche Angabe des Haftungsbetrages genügt; die Einführung einer elektronischen Signatur; die Abschaffung oder Lockerung der Bestimmungen bezüglich der Zustimmung des Ehegatten.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass für Bürgschaftserklärungen natürlicher Personen eine öffentliche Beurkundung nötig ist, wenn der Haftungsbetrag 2000 Franken übersteigt.
+  quote: Derzeit ist für die Bürgschaftserklärung natürlicher Personen eine öffentliche Beurkundung erforderlich, wenn der Haftungsbetrag die Summe von 2000 Franken übersteigt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist die Zustimmung des Ehegatten erforderlich, sofern die Ehe nicht durch ein richterliches Urteil getrennt ist.
+  quote: Zudem bedarf die Bürgschaft der Zustimmung des Ehegatten oder der Ehegattin, wenn die Ehe nicht durch ein richterliches Urteil getrennt ist.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: c1ddab473850
+    kindHashes:
+      teaser: 64b8a1b05869
+      summary: 95ee771fb2fc
+      summaryEasy: 88baed81fa22
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4738
+      outputTokens: 934
+      seconds: 5.9
+      calls: 3
+      chf: 0.005645
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«cautionnement autorisé sous la forme manuscrite»: Der deutsche Satz sagt «eigenschriftliche Angaben», nicht «cautionnement autorisé sous la forme manuscrite» – die Übersetzung fügt hinzu, dass es um den Bürgschaftsvertrag geht, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«modernizzate»: Der deutsche Satz sagt nur, die Regeln sollen geändert werden, nicht dass sie ''modernisiert'' werden sollen.'
+      kind: addition
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:323ad70085141096
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243699
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9574
+    outputTokens: 1449
+    seconds: 17.3
+    calls: 4
+    chf: 0.002494
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

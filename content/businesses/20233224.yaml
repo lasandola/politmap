@@ -1,0 +1,324 @@
+# KI-Texte zu Geschäft 23.3224, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233224
+number: '23.3224'
+title:
+  de: Institutionelle Reform der Wettbewerbskommission
+  fr: Réforme institutionnelle de la Commission de la concurrence
+  it: Riforma istituzionale della Commissione della concorrenza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Überprüfung der Struktur der Wettbewerbskommission und eine Trennung der Rollen als Anklägerin und Richterin.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Überprüfung der Struktur, der Vorrechte und der Mittel der Wettbewerbskommission sowie eine funktionale Trennung der Rollen als Anklägerin und Richterin.
+      facts: [f1]
+    - text: Laut Begründung könnte ein spezialisiertes Wettbewerbsgericht eine Lösung im Einklang mit dem internationalen Recht sein.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Die Motion fordert eine Prüfung der Wettbewerbskommission.
+      facts: [f1]
+    - text: Die Rollen als Anklägerin und Richterin sollen getrennt werden.
+      facts: [f1]
+    - text: Laut Begründung könnte ein spezialisiertes Wettbewerbsgericht eine Lösung sein.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f4, f5]
+  fr:
+    teaser:
+    - text: La motion demande une révision de la structure de la Commission de la concurrence et une séparation des rôles.
+      facts: [f1]
+    summary:
+    - text: La motion demande une révision de la structure, des prérogatives et des moyens de la Commission de la concurrence ainsi qu'une séparation fonctionnelle entre son rôle d'accusateur et de juge.
+      facts: [f1]
+    - text: Selon le développement, un tribunal spécialisé en matière de concurrence pourrait être une solution en conformité avec le droit international.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: La motion demande un examen de la Commission de la concurrence.
+      facts: [f1]
+    - text: Les rôles d'accusateur et de juge doivent être séparés.
+      facts: [f1]
+    - text: Selon le développement, un tribunal spécialisé en matière de concurrence pourrait être une solution.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f4, f5]
+  it:
+    teaser:
+    - text: La mozione chiede una revisione della struttura della Commissione della concorrenza e una separazione dei ruoli.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede una revisione della struttura, delle prerogative e dei mezzi della Commissione della concorrenza, nonché una separazione funzionale tra il suo ruolo di accusatore e di giudice.
+      facts: [f1]
+    - text: Secondo la motivazione, un tribunale specializzato in materia di concorrenza potrebbe rappresentare una soluzione in linea con il diritto internazionale.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: La mozione chiede un controllo della Commissione della concorrenza.
+      facts: [f1]
+    - text: I ruoli di accusatore e di giudice devono essere separati.
+      facts: [f1]
+    - text: Secondo la motivazione, un tribunale specializzato in materia di concorrenza potrebbe essere una soluzione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f4, f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Überprüfung der Struktur, der Vorrechte und der Mittel der Wettbewerbskommission sowie eine funktionale Trennung der Rollen als Anklägerin und Richterin.
+  quote: Darum ist es notwendig, die Struktur der Kommission, ihre Vorrechte und auch ihre Mittel zu überprüfen. Eine funktionale Trennung ihrer Rollen als Anklägerin und als Richterin ist sicherzustellen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein spezialisiertes Wettbewerbsgericht eine Lösung im Einklang mit dem internationalen Recht sein könnte.
+  quote: Man könnte sich an den Strukturen in anderen Ländern (Österreich und Grossbritannien) inspirieren, die zeigen, dass ein spezialisiertes Wettbewerbsgericht eine Lösung im Einklang mit dem internationalen Recht sein könnte.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird das WBF verschiedene Reformmöglichkeiten prüfen und hierfür eine unabhängige Expertenkommission einsetzen.
+  quote: Das WBF wird verschiedene Reformmöglichkeiten vorab umfassend prüfen und dazu eine unabhängige Expertenkommission einsetzen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Der Bundesrat beantragt die Ablehnung der Motion.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 1006dd90092f
+    kindHashes:
+      teaser: 0a83c3a0119a
+      summary: 1709b9e92c63
+      summaryEasy: 1f138d601055
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«im Einklang mit dem internationalen Recht»: Das Zitat sagt ''im Einklang mit dem internationalen Recht'', der Satz lässt das ''könnte'' fallen und stellt es als feste Aussage dar.'
+    usage:
+      inputTokens: 14623
+      outputTokens: 6872
+      seconds: 41.0
+      calls: 9
+      chf: 0.02939
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«un examen de la Commission de la concurrence»: Der deutsche Satz sagt ''eine Prüfung'', nicht ''ein Examen''; ''examen'' ist hier akzeptabel, aber ''Prüfung'' im Deutschen ist umfassender als nur ''examen''. Jedoch: Der deutsche Satz sagt ''eine Prüfung der Wettbewerbskommission'', die Übersetzung sagt ''un examen de la Commission de la concurrence'' – das ist inhaltlich gleich. Kein Befund. Warte: ''Prüfung'' vs ''examen'' ist gleichbedeutend. Aber: Der deutsche Satz hat keine ''Struktur, Vorrechte und Mittel'' wie in fr.summary.1, sondern nur ''eine Prüfung der Wettbewerbskommission''. Das ist korrekt gekürzt. Kein Befund.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:27b98746c93e1419
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233224
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21303
+    outputTokens: 1840
+    seconds: 23.4
+    calls: 11
+    chf: 0.004997
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«wird ein eigenes Wettbewerbsgericht vorgeschlagen»: Das Zitat sagt, man könne sich ''inspirieren'' und ein spezialisiertes Gericht ''könnte'' eine Lösung sein; es wird nicht aktiv vorgeschlagen, sondern als Möglichkeit erwähnt.'
+    previous:
+      de.summaryEasy.3: Laut Begründung wird ein eigenes Wettbewerbsgericht vorgeschlagen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt eine Überprüfung der Struktur, der Vorrechte und der Mittel der Wettbewerbskommission sowie eine funktionale Trennung der Rollen als Anklägerin und Richterin.
+      - Laut Begründung könnte ein spezialisiertes Wettbewerbsgericht eine Lösung im Einklang mit dem internationalen Recht sein.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6057
+        outputTokens: 514
+        seconds: 6.6
+        calls: 3
+        chf: 0.001417
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4886
+        outputTokens: 1346
+        seconds: 9.6
+        calls: 3
+        chf: 0.00697
+        structuredOutput: json_schema

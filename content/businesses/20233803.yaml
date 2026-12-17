@@ -1,0 +1,215 @@
+# KI-Texte zu Geschäft 23.3803, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233803
+number: '23.3803'
+title:
+  de: Für eine Luxussteuer auf Privatjets
+  fr: Instaurer une taxe de luxe sur les jets privés
+  it: Per una tassa sul lusso per i jet privati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Luxussteuer auf Privatjetflüge, die mit internationalen Gesetzen kompatibel ist.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Vorlage für eine Luxussteuer auf Privatjetflüge erarbeitet, wobei staatliche Flugzeuge sowie Luftfahrzeuge für Notfälle ausgenommen werden sollen.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Steuer auf Flüge mit Privatjets.
+      facts: [f1]
+    - text: Staatliche Flugzeuge und Rettungsflüge sollen nicht besteuert werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande une taxe de luxe sur les vols en jet privé, compatible avec les lois internationales.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore un projet instaurant une taxe de luxe sur les vols en jet privé, tout en excluant les avions de l'État ainsi que les aéronefs utilisés pour les situations d'urgence.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une nouvelle taxe sur les vols en jet privé.
+      facts: [f1]
+    - text: Les avions de l'État et les vols de secours ne seraient pas taxés.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede una tassa sul lusso per i voli con jet privati, compatibile con le leggi internazionali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale prepari un progetto per una tassa sul lusso per i voli con jet privati, escludendo gli aeromobili di proprietà dello Stato e quelli per gli interventi di emergenza.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede una nuova tassa sui voli con jet privati.
+      facts: [f1]
+    - text: Gli aerei dello Stato e i voli di soccorso non devono pagare.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Vorlage für eine Luxussteuer auf Privatjetflüge erarbeiten, die mit internationalen Gesetzen kompatibel ist.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage für eine Luxussteuer auf Privatjetflüge auszuarbeiten. Die Steuer soll mit internationalen Gesetzen kompatibel sein.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Von der Steuer sollen staatliche Flugzeuge sowie Luftfahrzeuge für Notfälle wie Brandbekämpfung und medizinische Rettung ausgenommen werden.
+  quote: Ausgenommen von der Steuer sind Flugzeuge in staatlicher Hand sowie Luftfahrzeuge, die für Notfälle wie medizinische Rettung und Brandbekämpfung verwendet werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Besteuerung die Attraktivität von Privatjets reduzieren und Mehreinnahmen für den Klimaschutz genutzt werden könnten.
+  quote: Eine Besteuerung von Privatjets reduziert einerseits die Attraktivität von Privatjets. Die Mehreinnahmen können andererseits für Innovationsförderung im Klimaschutz genutzt werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat fehlt für die Einführung einer neuen Steuer die entsprechende Grundlage in der Bundesverfassung.
+  quote: Zudem kann eine neue Steuer nur eingeführt werden, wenn in der Bundesverfassung eine entsprechende Grundlage vorhanden ist. Dies ist vorliegend nicht der Fall.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat setzt im Rahmen der CO2-Gesetzesrevision nicht auf Abgaben, sondern orientiert sich an EU-Massnahmen.
+  quote: Im Zusammenhang mit der laufenden CO2-Gesetzesrevision setzt der Bundesrat nicht auf Abgaben, sondern richtet sich angesichts der internationalen Natur der Luftfahrt nach den Massnahmen in der EU.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6e3d696d2e0f
+    kindHashes:
+      teaser: ece02c69c144
+      summary: 76ae924db27e
+      summaryEasy: 5cc8b53d8f6d
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4161
+      outputTokens: 549
+      seconds: 2.4
+      calls: 3
+      chf: 0.004144
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b75d7289547a5b71
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233803
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9714
+    outputTokens: 1186
+    seconds: 14.1
+    calls: 5
+    chf: 0.002417
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

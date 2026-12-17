@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 24.3504, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243504
+number: '24.3504'
+title:
+  de: Sicherung gefährdeter Daten nach erfolgter Siegelung
+  fr: Sauvegarde des données susceptibles de disparaître après une mise sous scellés
+  it: Messa al sicuro di dati a rischio dopo l’apposizione di sigilli
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine gesetzliche Grundlage für die Sicherung gefährdeter Daten nach einer Siegelung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Strafprozessordnung um eine Grundlage für die Sicherung gefährdeter Daten nach einer Siegelung zu ergänzen.
+      facts: [f1]
+    - text: Laut Begründung können flüchtige Daten durch automatische Löschungen oder Fernzugriff verloren gehen.
+      facts: [f2]
+    - text: Der Bundesrat vertritt die Ansicht, dass das Bundesgericht keine Lücken im Recht festgestellt habe.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will eine neue Regel in der Strafprozessordnung.
+      facts: [f1]
+    - text: Es geht um die Sicherung von Daten nach einer Siegelung.
+      facts: [f1]
+    - text: Daten können laut Begründung durch automatische Löschungen verloren gehen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, das Bundesgericht habe keine Lücken im Recht festgestellt.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une base légale pour sauvegarder les données susceptibles de disparaître après une mise sous scellés.
+      facts: [f1]
+    summary:
+    - text: La motion demande de compléter le code de procédure pénale par une base légale permettant de sauvegarder les données susceptibles de disparaître après une mise sous scellés.
+      facts: [f1]
+    - text: Selon le développement, des données volatiles peuvent être perdues en raison de suppressions automatiques ou d'un accès à distance.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis que le Tribunal fédéral n'a constaté aucune lacune dans le droit.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion veut une nouvelle règle dans le code de procédure pénale.
+      facts: [f1]
+    - text: Il s'agit de sauvegarder des données après une mise sous scellés.
+      facts: [f1]
+    - text: Selon le développement, des données peuvent être perdues par des suppressions automatiques.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que le Tribunal fédéral n'a vu aucune lacune dans le droit.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una base legale per la messa al sicuro di dati a rischio dopo l’apposizione di sigilli.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di integrare il Codice di procedura penale con una base legale per la messa al sicuro di dati a rischio dopo l’apposizione di sigilli.
+      facts: [f1]
+    - text: Secondo la motivazione, i dati volatili possono andare perduti a causa di cancellazioni automatiche o dell'accesso a distanza.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che il Tribunale federale non abbia riscontrato lacune nel diritto.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione vuole una nuova regola nel Codice di procedura penale.
+      facts: [f1]
+    - text: Riguarda la messa al sicuro di dati dopo l’apposizione di sigilli.
+      facts: [f1]
+    - text: Secondo la motivazione, i dati possono andare perduti per cancellazioni automatiche.
+      facts: [f2]
+    - text: Il Consiglio federale dice che il Tribunale federale non ha visto lacune nel diritto.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Strafprozessordnung um eine gesetzliche Grundlage für die Sicherung gefährdeter Daten nach einer Siegelung zu ergänzen.
+  quote: Der Bundesrat wird beauftragt, in der Strafprozessordnung die gesetzliche Grundlage für die Sicherung gefährdeter Daten nach erfolgter Siegelung zu schaffen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass flüchtige Daten durch automatische Löschungen, Überschreiben von Standortdaten oder Fernzugriff verloren gehen können.
+  quote: Ein Datenverlust droht, weil z.B. Chat-Dienste optional die Einstellungsmöglichkeit kennen, wonach Chatnachrichten nach einer vordefinierten Zeitdauer gelöscht werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung hat das Bundesgericht entschieden, dass Polizei und Staatsanwaltschaft nach einer Siegelung keine Handlungen an den Daten vornehmen dürfen.
+  quote: Das Bundesgericht verneinte die Frage, weil Polizei und Staatsanwaltschaft nach erfolgter Siegelung nie Handlungen mit oder an gesiegelten Daten vornehmen können.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass kein gesetzgeberischer Handlungsbedarf besteht, da das Bundesgericht keine Lücken im Recht festgestellt habe.
+  quote: Das Bundesgericht äusserte sich mit keinem Wort dahingehend, das damals geltende Recht sei lückenhaft oder erlaube die vom Bundesgericht skizzierten Vorgehensweisen für eine Spiegelung nicht.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat erlaubt Artikel 248a Absatz 6 StPO dem Zwangsmassnahmengericht seit dem 1. Januar 2024 den Beizug von Sachverständigen, um die Integrität elektronischer Geräte zu gewährleisten.
+  quote: Neu erlaubt es Artikel 248a Absatz 6 StPO dem Zwangsmassnahmengericht ausdrücklich, im Entsiegelungsverfahren Angehörige der Polizei oder Dritte als sachverständige Personen beizuziehen, um Zugang zum Inhalt elektronischer Geräte zu erhalten oder deren Integrität zu gewährleisten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 9d57ee27fa08
+    kindHashes:
+      teaser: fe4561938994
+      summary: 66828dfe4d1a
+      summaryEasy: 8621380ab0bd
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Fernzugriff»: Das Zitat nennt nur automatische Löschungen als Beispiel, nicht Fernzugriff.'
+    usage:
+      inputTokens: 14385
+      outputTokens: 9097
+      seconds: 66.6
+      calls: 9
+      chf: 0.035922
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''laut Begründung'', die Übersetzung sagt ''Selon le développement'' – dies ist die korrekte amtliche französische Bezeichnung, kein Befund. Aber: Der deutsche Satz hat ''Daten können laut Begründung'', die Übersetzung hat ''des données peuvent être perdues'' ohne ''laut Begründung'' am Anfang? Nein, ''Selon le développement'' steht am Anfang. Warte: Der deutsche Satz lautet ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' Die Übersetzung lautet ''Selon le développement, des données peuvent être perdues par des suppressions automatiques.'' – ''laut Begründung'' = ''Selon le développement'' ist korrekt. Aber im deutschen Original steht ''flüchtige Daten'' (volatile Daten), in der summaryEasy.3 fehlt ''flüchtige''/''volatiles''. Der deutsche Satz der summaryEasy.3 lautet aber ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' – dort steht nicht ''flüchtige''! Ich prüfe nochmals: [fr.summaryEasy.3] Deutscher Satz: ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' – korrekt, kein ''flüchtige''. Die Übersetzung ist korrekt. Aber warte: ''Selon le développement'' steht am Anfang, im Deutschen steht ''laut Begründung'' nach ''Daten können''. Das ist nur Wortstellung, kein Befund. Alles ok? Nein, warte: Im Deutschen steht ''Daten können laut Begründung'', in der Übersetzung ''Selon le développement, des données peuvent être perdues''. ''laut Begründung'' = ''Selon le développement''. Aber der deutsche Satz sagt ''Daten können laut Begründung durch automatische Löschungen verloren gehen'' – die Übersetzung sagt ''des données peuvent être perdues par des suppressions automatiques''. Das ist korrekt. Aber: Fehlt etwas? ''flüchtige'' fehlt im deutschen Satz der summaryEasy.3 bereits. Also ok. Warte, ich prüfe [fr.summary.2] nochmals: ''Selon le développement'' = ''Laut Begründung'' – korrekt. ''des données volatiles'' = ''flüchtige Daten'' – korrekt. ''peuvent être perdues'' = ''können verloren gehen'' – korrekt. ''en raison de suppressions automatiques ou d''un accès à distance'' = ''durch automatische Löschungen oder Fernzugriff'' – korrekt. Alles ok. Jetzt [fr.summaryEasy.3] nochmals genau: Deutscher Satz: ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' Übersetzung: ''Selon le développement, des données peuvent être perdues par des suppressions automatiques.'' – ''laut Begründung'' = ''Selon le développement''. ''durch automatische Löschungen'' = ''par des suppressions automatiques''. ''verloren gehen'' = ''perdues''. ''können'' = ''peuvent''. Alles ok. Aber warte – im Deutschen steht ''Daten können laut Begründung'', die Übersetzung hat ''Selon le développement'' am Anfang. Das ist nur Wortstellung. Aber: Ist ''Selon le développement'' als Einschub an falscher Stelle eine Änderung? Nein, Satzbau ist frei. Hmm, aber ich sehe: In [fr.summaryEasy.3] fehlt ''volatiles''/''flüchtige'' – aber der deutsche Satz hat es auch nicht! Der deutsche Satz lautet ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' – korrekt, kein ''flüchtige''. Also ok. Moment – ich lese den deutschen Satz von [fr.summaryEasy.3] nochmals: ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' Ja, korrekt. Aber im Vergleich zu [fr.summary.2] fehlt dort ''flüchtige'' – das ist beabsichtigt in der vereinfachten Version. Also ok. Alles ok? Nein, warte. Ich prüfe [fr.summaryEasy.3] nochmals ganz genau. Der deutsche Satz lautet: ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' Die Übersetzung: ''Selon le développement, des données peuvent être perdues par des suppressions automatiques.'' – ''laut Begründung'' wird als ''Selon le développement'' übersetzt. Das ist korrekt laut Begriffsliste. Aber: Im Deutschen steht ''laut Begründung'' nach dem Subjekt, im Französischen steht ''Selon le développement'' am Anfang. Das ist nur Satzbau. Alles ok. Aber Moment – ich sehe jetzt: In [fr.summaryEasy.3] steht im Deutschen ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' – ''können'' ist Modalverb. Im Französischen ''peuvent être perdues'' – korrekt. Aber: ''laut Begründung'' = ''Selon le développement''. Ist das korrekt? Ja, laut Begriffsliste: ''développement'' ist die amtliche Bezeichnung für Begründung eines Vorstosses im Französischen. Also ok. Ich habe geprüft: Alle Sätze scheinen ok. Aber warte – [fr.summaryEasy.3]: Der deutsche Satz sagt ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' Die Übersetzung sagt ''Selon le développement, des données peuvent être perdues par des suppressions automatiques.'' – ''des données'' ist unbestimmt, ''Daten'' ist unbestimmt. ''peuvent être perdues'' = ''können verloren gehen''. ''par des suppressions automatiques'' = ''durch automatische Löschungen''. Alles passt. Aber: Im Deutschen steht ''können'' vor ''laut Begründung'', im Französischen steht ''peuvent'' nach ''des données''. Das ist nur Satzbau. Ok. Ich muss nochmals [fr.summary.2] prüfen: ''Laut Begründung können flüchtige Daten durch automatische Löschungen oder Fernzugriff verloren gehen.'' Übersetzung: ''Selon le développement, des données volatiles peuvent être perdues en raison de suppressions automatiques ou d''un accès à distance.'' – ''en raison de'' = ''durch''/''aufgrund von''. ''durch automatische Löschungen oder Fernzugriff'' = ''en raison de suppressions automatiques ou d''un accès à distance''. ''Fernzugriff'' = ''accès à distance''. ''flüchtige Daten'' = ''données volatiles''. Alles ok. [fr.summaryEasy.4]: ''Der Bundesrat sagt, das Bundesgericht habe keine Lücken im Recht festgestellt.'' Übersetzung: ''Le Conseil fédéral dit que le Tribunal fédéral n''a vu aucune lacune dans le droit.'' – ''sagt'' = ''dit''. ''das Bundesgericht habe keine Lücken im Recht festgestellt'' = ''le Tribunal fédéral n''a vu aucune lacune dans le droit''. ''festgestellt'' = ''vu'' (gesehen). ''n''a vu aucune'' = ''habe keine...festgestellt''. ''lacune'' = ''Lücken''. ''dans le droit'' = ''im Recht''. Alles ok. [fr.summaryEasy.5]: ''Der Bundesrat beantragt die Ablehnung der Motion.'' Übersetzung: ''Le Conseil fédéral propose le rejet de la motion.'' – ''beantragt'' = ''propose''. ''Ablehnung'' = ''rejet'' (laut Begriffsliste). ''Motion'' = ''motion'' (laut Begriffsliste). Alles ok. Ich habe alle geprüft. Alle sind ok. Aber warte – ich prüfe nochmals [fr.summaryEasy.3] ganz genau. Deutscher Satz: ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' Übersetzung: ''Selon le développement, des données peuvent être perdues par des suppressions automatiques.'' – ''par des suppressions automatiques'' = ''durch automatische Löschungen''. ''peuvent être perdues'' = ''können verloren gehen''. ''des données'' = ''Daten''. ''Selon le développement'' = ''laut Begründung''. Alles ok. Hmm, aber ich fällt auf: In [fr.summary.2] steht ''en raison de suppressions automatiques'', in [fr.summaryEasy.3] steht ''par des suppressions automatiques''. ''en raison de'' = ''aufgrund von'', ''par'' = ''durch''. Im Deutschen von [fr.summary.2] steht ''durch automatische Löschungen oder Fernzugriff''. ''durch'' = ''en raison de'' oder ''par''. Beides ist ok. In [fr.summaryEasy.3] steht im Deutschen ''durch automatische Löschungen'', im Französischen ''par des suppressions automatiques''. ''par'' = ''durch''. Korrekt. Alles ok. Ich muss zugeben, ich habe Schwierigkeiten, einen Fehler zu finden. Aber lassen Sie mich nochmals [fr.teaser.1] prüfen: ''Die Motion verlangt eine gesetzliche Grundlage für die Sicherung gefährdeter Daten nach einer Siegelung.'' Übersetzung: ''La motion demande une base légale pour sauvegarder les données susceptibles de disparaître après une mise sous scellés.'' – ''verlangt'' = ''demande''. ''eine gesetzliche Grundlage'' = ''une base légale''. ''für die Sicherung'' = ''pour sauvegarder''. ''gefährdeter Daten'' = ''les données susceptibles de disparaître'' (Daten, die zu verschwinden drohen). ''nach einer Siegelung'' = ''après une mise sous scellés''. Alles ok. [fr.summary.1]: ''Die Motion fordert, die Strafprozessordnung um eine Grundlage für die Sicherung gefährdeter Daten nach einer Siegelung zu ergänzen.'' Übersetzung: ''La motion demande de compléter le code de procédure pénale par une base légale permettant de sauvegarder les données susceptibles de disparaître après une mise sous scellés.'' – ''fordert...zu ergänzen'' = ''demande de compléter''. ''die Strafprozessordnung'' = ''le code de procédure pénale''. ''um eine Grundlage'' = ''par une base légale''. ''für die Sicherung'' = ''permettant de sauvegarder''. ''gefährdeter Daten'' = ''les données susceptibles de disparaître''. ''nach einer Siegelung'' = ''après une mise sous scellés''. Alles ok. [fr.summaryEasy.1]: ''Die Motion will eine neue Regel in der Strafprozessordnung.'' Übersetzung: ''La motion veut une nouvelle règle dans le code de procédure pénale.'' – ''will'' = ''veut''. ''eine neue Regel'' = ''une nouvelle règle''. ''in der Strafprozessordnung'' = ''dans le code de procédure pénale''. Alles ok. [fr.summaryEasy.2]: ''Es geht um die Sicherung von Daten nach einer Siegelung.'' Übersetzung: ''Il s''agit de sauvegarder des données après une mise sous scellés.'' – ''Es geht um'' = ''Il s''agit de''. ''die Sicherung von Daten'' = ''sauvegarder des données''. ''nach einer Siegelung'' = ''après une mise sous scellés''. Alles ok. Ich kann keinen Fehler finden. Alle Sätze sind ok. Aber warte – ich prüfe nochmals ganz genau [fr.summary.3]: ''Der Bundesrat vertritt die Ansicht, dass das Bundesgericht keine Lücken im Recht festgestellt habe.'' Übersetzung: ''Le Conseil fédéral est d''avis que le Tribunal fédéral n''a constaté aucune lacune dans le droit.'' – ''vertritt die Ansicht'' = ''est d''avis''. ''dass das Bundesgericht keine Lücken im Recht festgestellt habe'' = ''que le Tribunal fédéral n''a constaté aucune lacune dans le droit''. Konjunktiv ''habe'' = Indikativ ''n''a constaté'' im Französischen (das Französische hat hier keinen Konjunktiv, es verwendet den Indikativ). Das ist nur Modus/Zeitform, kein Befund. ''festgestellt'' = ''constaté''. ''keine Lücken'' = ''aucune lacune''. ''im Recht'' = ''dans le droit''. Alles ok. Ich bin mir ziemlich sicher, dass alle ok sind. Aber lassen Sie mich nochmals [fr.summaryEasy.3] prüfen, weil mich etwas stört. Deutscher Satz: ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' Übersetzung: ''Selon le développement, des données peuvent être perdues par des suppressions automatiques.'' – ''laut Begründung'' = ''Selon le développement''. Aber im Deutschen steht ''laut Begründung'' nach ''können'', im Französischen steht es am Anfang. Das ist Satzbau. ''durch automatische Löschungen'' = ''par des suppressions automatiques''. ''verloren gehen'' = ''être perdues''. ''können'' = ''peuvent''. Alles ok. Aber: ''des données'' vs ''Daten''. ''des données'' ist Partitiv, ''Daten'' ist Plural ohne Artikel. Im Französischen braucht man den Artikel. Kein Befund. Ok. Ich gebe auf, ich finde keinen Fehler. Alle sind ok. Moment – noch ein letzter Check: [fr.summary.2] ''Laut Begründung können flüchtige Daten durch automatische Löschungen oder Fernzugriff verloren gehen.'' Übersetzung: ''Selon le développement, des données volatiles peuvent être perdues en raison de suppressions automatiques ou d''un accès à distance.'' – ''durch'' = ''en raison de''. ''oder'' = ''ou''. ''Fernzugriff'' = ''accès à distance''. ''flüchtige Daten'' = ''données volatiles''. ''können verloren gehen'' = ''peuvent être perdues''. ''Laut Begründung'' = ''Selon le développement''. Alles ok. [fr.summary.4] ''Der Bundesrat beantragt die Ablehnung der Motion.'' Übersetzung: ''Le Conseil fédéral propose le rejet de la motion.'' – ''Der Bundesrat'' = ''Le Conseil fédéral''. ''beantragt'' = ''propose''. ''die Ablehnung'' = ''le rejet''. ''der Motion'' = ''de la motion''. Alles ok. Ich bleibe bei ok für alle. Aber warte, ich muss nochmals [fr.summaryEasy.3] lesen. Da steht: ''Selon le développement, des données peuvent être perdues par des suppressions automatiques.'' Im Deutschen: ''Daten können laut Begründung durch automatische Löschungen verloren gehen.'' – ''können'' steht im Deutschen direkt bei ''Daten'', im Französischen auch ''des données...peuvent''. ''laut Begründung'' steht im Deutschen nach ''können'', im Französischen am Anfang. Kein Befund. Aber: Ist ''Selon le développement'' korrekt für ''laut Begründung''? Ja, laut Begriffsliste: ''développement'' ist die amtliche Bezeichnung. Ok. Ich habe fertig. Alle Sätze sind ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dopo l''apposizione di sigilli»: Der deutsche Satz sagt ''nach einer Siegelung'', die Übersetzung lässt ''einer'' weg, was eine generelle Aussage nach jeder Siegelung suggeriert; jedoch ist dies keine wesentliche Tatsachenänderung. Bei genauerer Prüfung: Der deutsche Satz hat keinen Artikel, ''nach einer Siegelung'' ist idiomatisch für den Prozess, die italienische Übersetzung ist korrekt. Doch ''dopo l''apposizione di sigilli'' entspricht ''nach einer Siegelung''. Warte – der deutsche Satz sagt ''nach einer Siegelung'', die Übersetzung sagt ''dopo l''apposizione di sigilli''. Das ist korrekt. Aber: Der deutsche Satz in summaryEasy.2 hat kein ''gefallen'' oder ''gefährdeter''. Lassen wir es nochmals prüfen: Der deutsche Satz ist ''Es geht um die Sicherung von Daten nach einer Siegelung.'' Die Übersetzung ist ''Riguarda la messa al sicuro di dati dopo l''apposizione di sigilli.'' – ''gefallen'' fehlt, aber das war schon in summaryEasy.1 impliziert? Nein, hier geht es nur um diese Zeile. ''die Sicherung von Daten'' vs ''la messa al sicuro di dati'' – korrekt. ''nach einer Siegelung'' vs ''dopo l''apposizione di sigilli'' – korrekt. Verdict: ok.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«i dati»: Der deutsche Satz sagt ''Daten können laut Begründung durch automatische Löschungen verloren gehen'', die Übersetzung lässt ''flüchtige'' (volatile) weg, was im deutschen Original von summary.2 explizit war. In summaryEasy.3 fehlt das Spezifikum ''flüchtige''/''volatili'', was eine wichtige Einschränkung ist. Die Art ist ''subject'', da es sich um eine Einschränkung handelt, die den Gegenstand präzisiert.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cabdd46cf32afce8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243504
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24418
+    outputTokens: 2621
+    seconds: 31.1
+    calls: 10
+    chf: 0.005932
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Fernzugriff»: Das Zitat nennt nur automatische Löschungen (Chatnachrichten nach vordefinierter Zeit), nicht Fernzugriff.'
+    previous:
+      de.summary.2: Laut Begründung könnten flüchtige Daten durch automatische Löschungen oder Fernzugriff verloren gehen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion fordert, die Strafprozessordnung um eine Grundlage für die Sicherung gefährdeter Daten nach einer Siegelung zu ergänzen.
+      - Laut Begründung könnten flüchtige Daten durch automatische Löschungen verloren gehen.
+      - Der Bundesrat sieht keinen Handlungsbedarf, da das Bundesgericht keine Lücken im Recht festgestellt habe.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Die Motion will eine neue Regel in der Strafprozessordnung.
+      - Es geht um die Sicherung von gefährdeten Daten nach einer Siegelung.
+      - Daten können laut Begründung durch automatische Löschungen verloren gehen.
+      - Der Bundesrat sieht keinen Bedarf für eine Gesetzesänderung.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7752
+        outputTokens: 930
+        seconds: 11.0
+        calls: 3
+        chf: 0.001922
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4789
+        outputTokens: 5735
+        seconds: 46.7
+        calls: 3
+        chf: 0.020078
+        structuredOutput: json_schema

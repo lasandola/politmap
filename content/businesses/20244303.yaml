@@ -1,0 +1,260 @@
+# KI-Texte zu Geschäft 24.4303, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244303
+number: '24.4303'
+title:
+  de: Pannenstreifenumnutzungen mit vereinfachten Verfahren ermöglichen
+  fr: Procédure simplifiée pour la réaffectation de la bande d'arrêt d’urgence
+  it: Consentire la procedura semplificata per le corsie dinamiche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Prüfung für vereinfachte Verfahren bei Pannenstreifenumnutzungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung, wie Bestimmungen angepasst werden können, um Pannenstreifenumnutzungen über vereinfachte Verfahren abzuwickeln.
+      facts: [f1]
+    - text: Laut Begründung könnten so Engpässe auf Autobahnen effizienter, schneller und mit geringerem Aufwand beseitigt werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f4]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um die Nutzung von Pannenstreifen.
+      facts: [f1]
+    - text: Die Verfahren dafür sollen einfacher werden.
+      facts: [f1]
+    - text: Laut Begründung hilft das gegen Engpässe auf Autobahnen.
+      facts: [f3]
+    - text: Laut Begründung soll das schneller und mit weniger Aufwand gehen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le postulat demande l'examen de procédures simplifiées pour la réaffectation de la bande d'arrêt d'urgence.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner comment adapter les dispositions légales pour que les réaffectations de la bande d'arrêt d'urgence puissent se faire dans le cadre d'une procédure simplifiée.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait d'éliminer les goulets d'étranglement sur les autoroutes de manière plus efficace, plus rapide et avec moins de moyens.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de l'utilisation des bandes d'arrêt d'urgence.
+      facts: [f1]
+    - text: Les procédures pour cela doivent devenir plus simples.
+      facts: [f1]
+    - text: Selon le développement, cela aide à lutter contre les goulets d'étranglement sur les autoroutes.
+      facts: [f3]
+    - text: Selon le développement, cela doit aller plus vite et avec moins d'effort.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'adoption.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il postulato chiede di valutare l'uso di procedure semplificate per le corsie dinamiche.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di valutare come adeguare le disposizioni per gestire l'attivazione della corsia dinamica mediante iter semplificati.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò permetterebbe di eliminare i colli di bottiglia sulle autostrade in modo più efficace, rapido e con minori oneri.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulato chiede una valutazione al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda l'uso delle corsie dinamiche.
+      facts: [f1]
+    - text: Le procedure per questo devono diventare più semplici.
+      facts: [f1]
+    - text: Secondo la motivazione, questo aiuta a contrastare i colli di bottiglia sulle autostrade.
+      facts: [f3]
+    - text: Secondo la motivazione, deve essere più rapido e con meno oneri.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, wie Bestimmungen angepasst werden können, um Pannenstreifenumnutzungen über vereinfachte Verfahren abzuwickeln.
+  quote: Der Bundesrat wird beauftragt zu prüfen, wie die einschlägigen Bestimmungen angepasst werden können, damit Pannenstreifenumnutzungen (PUN) im Rahmen von vereinfachten Verfahren abgewickelt werden können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Pannenstreifenumnutzungen Engpässe mit geringerem Aufwand und ohne grosse bauliche Massnahmen beheben können.
+  quote: Diese haben gegenüber regulären Ausbauschritten den Vorteil, dass Engpässe mit wesentlich geringerem Aufwand, ohne grosse bauliche Massnahmen und nahezu ohne zusätzlichen Flächenverbrauch beseitigt werden können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen vereinfachte Verfahren genutzt werden, um Engpässe auf Autobahnen effizienter und schneller zu beseitigen.
+  quote: Auf diese Weise können chronische Engpässe auf Schweizer Autobahnen effizienter und schneller beseitigt werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 97eabb5bbf13
+    kindHashes:
+      teaser: 09c138a207ea
+      summary: 399acf61c21a
+      summaryEasy: ed72ba9b1c9d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10238
+      outputTokens: 2116
+      seconds: 11.1
+      calls: 6
+      chf: 0.012491
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«permetterebbe di eliminare»: Der deutsche Satz sagt «könnten...beseitigt werden» (Möglichkeit), der italienische Satz sagt «permetterebbe di eliminare» (würde erlauben zu beseitigen), was eine stärkere kausale Aussage ist, die so nicht im Deutschen steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«aiuta a contrastare»: Der deutsche Satz sagt «hilft gegen» (hilft bei der Bekämpfung), der italienische Satz sagt «aiuta a contrastare» (hilft zu bekämpfen/widerstehen), was eine aktivere Handlung suggeriert, aber im Wesentlichen ok; jedoch ist «contrastare» stärker als «gegen». Nach genauer Prüfung: «hilft gegen Engpässe» vs «aiuta a contrastare i colli di bottiglia» - «contrastare» impliziert aktives Gegensteuern, «gegen» ist neutraler. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9aeca34bc0955a71
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244303
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14025
+    outputTokens: 1478
+    seconds: 21.2
+    calls: 8
+    chf: 0.003396
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Staus»: Die Zitate sprechen von ''chronische Engpässe'', nicht von ''Staus''.'
+    previous:
+      de.summaryEasy.4: Laut Begründung hilft das gegen Staus auf Autobahnen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

@@ -1,0 +1,407 @@
+# KI-Texte zu Geschäft 24.3202, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243202
+number: '24.3202'
+title:
+  de: Mehr Möglichkeiten für die Missbrauchsbekämpfung im Bundesgesetz über Massnahmen zur Bekämpfung der Schwarzarbeit
+  fr: Améliorer les possibilités de lutte contre les abus prévues par la loi contre le travail au noir
+  it: Più possibilità per combattere gli abusi nella legge federale concernente i provvedimenti in materia di lotta contro il lavoro nero
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die Zusammenarbeitspflicht mit Kontrollorganen auf weitere Ämter auszuweiten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Zusammenarbeitspflicht mit den Kontrollorganen auf Handelsregister-, Betreibungs- und Konkursämter ausweitet.
+      facts: [f1]
+    - text: Laut Begründung würde dies das Aufdecken von Mantelhandel sowie die Bekämpfung von Firmenvernichtern erleichtern; zudem könnten Konstrukte zur Umgehung von Melde- und Bewilligungspflichten einfacher bekämpft werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Pflicht zur Zusammenarbeit.
+      facts: [f1]
+    - text: Handelsregister-, Betreibungs- und Konkursämter sollen mit Kontrollorganen zusammenarbeiten.
+      facts: [f1]
+    - text: Laut Begründung soll dies helfen, Mantelhandel und Firmenvernichter zu bekämpfen.
+      facts: [f2]
+    - text: Laut Begründung sollen so Umgehungen von Meldepflichten einfacher aufgedeckt werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande d'étendre l'obligation de collaborer avec les organes de contrôle à d'autres offices.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral étende l'obligation de collaborer avec les organes de contrôle aux offices du registre du commerce, aux offices des poursuites et aux offices des faillites.
+      facts: [f1]
+    - text: Selon le développement, cela faciliterait la détection des transferts de cadres d’actions ainsi que la lutte contre les « fossoyeurs d’entreprises »; en outre, les structures visant à contourner les obligations en matière d’annonce et d’autorisation pourraient être combattues plus facilement.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une nouvelle obligation de collaborer.
+      facts: [f1]
+    - text: Les offices du registre du commerce, des poursuites et des faillites doivent collaborer avec les organes de contrôle.
+      facts: [f1]
+    - text: Selon le développement, cela doit aider à combattre les transferts de cadres d'actions et les « fossoyeurs d'entreprises ».
+      facts: [f2]
+    - text: Selon le développement, les contournements des obligations d'annonce seraient ainsi plus faciles à détecter.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di estendere l'obbligo di collaborazione con gli organi di controllo ad altri uffici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale estenda l'obbligo di collaborazione con gli organi di controllo agli uffici del registro di commercio, agli uffici di esecuzione e agli uffici dei fallimenti.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò faciliterebbe la scoperta del trasferimento del mantello giuridico e la lotta contro i distruttori di aziende; inoltre, i sistemi per eludere gli obblighi di annuncio e di autorizzazione potrebbero essere combattuti più facilmente.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un nuovo obbligo di collaborazione.
+      facts: [f1]
+    - text: Uffici del registro di commercio, di esecuzione e dei fallimenti devono collaborare con gli organi di controllo.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve aiutare a combattere il trasferimento del mantello giuridico e i distruttori di aziende.
+      facts: [f2]
+    - text: Secondo la motivazione, così le elusioni degli obblighi di annuncio sarebbero più facili da scoprire.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Erlassentwurf vorlegen, um die Zusammenarbeitspflicht mit den Kontrollorganen auf Handelsregister-, Betreibungs- und Konkursämter auszuweiten.
+  quote: Der Bundesrat wird beauftragt, einen Erlassentwurf vorzulegen, der Art. 11 BGSA dahingehend ergänzt, dass auch die Handelsregisterämter, die Betreibungsämter, sowie die Konkursämter zur Zusammenarbeit mit den Kontrollorganen verpflichtet werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Erweiterung der Zusammenarbeitspflicht das Aufdecken von Mantelhandel sowie die Bekämpfung von Firmenvernichtern erleichtern würde.
+  quote: Eine Erweiterung der Zusammenarbeitspflicht auf die Handelsregisterämter, die Betreibungsämter, sowie die Konkursämter würde namentlich das Aufdecken von Mantelhandel erleichtern. Ebenfalls könnten Firmenvernichter besser identifiziert, kontrolliert und bekämpft werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten durch die Massnahme auch Konstrukte zur Umgehung von Melde- und Bewilligungspflichten einfacher bekämpft werden.
+  quote: Dazu könnten auch Konstrukte zur Umgehung von Melde- und Bewilligungspflichten, beispielsweise Subunternehmerstrukturen, einfacher aufgedeckt und bekämpft werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre eine Aufnahme der Handelsregister-, Betreibungs- und Konkursämter in Artikel 11 BGSA sachfremd, da der Kontrollauftrag auf die Einhaltung von Melde- und Bewilligungspflichten beschränkt ist.
+  quote: Eine Aufnahme der Handelsregister-, Betreibungs- und Konkursämter zur Aufdeckung von betreibungs- und konkursrechtlichen Verstössen in Artikel 11 BGSA wäre somit sachfremd.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf ein neues Gesetz zur Bekämpfung des missbräuchlichen Konkurses, das am 1. Januar 2025 in Kraft tritt.
+  quote: Im Übrigen tritt per 1. Januar 2025 das Bundesgesetz über die Bekämpfung des missbräuchlichen Konkurses in Kraft (AS 2023 628), mit welchem unter anderem die vom Motionär genannten «Firmenvernichter» und der Mantelhandel verstärkt bekämpft werden sollen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 32.6, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: c07cc49a5425
+    kindHashes:
+      teaser: e1726d88087a
+      summary: 0a994f652c5b
+      summaryEasy: 255c5d0f94fa
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«neue Pflicht»: Die Zitate sprechen von Ergänzung einer bestehenden Zusammenarbeitspflicht (Art. 11 BGSA), nicht von einer neuen Pflicht'
+    usage:
+      inputTokens: 13311
+      outputTokens: 3624
+      seconds: 23.9
+      calls: 8
+      chf: 0.018859
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«transferts de cadres d''actions»: Der deutsche Satz sagt «Mantelhandel» (Handel mit Mantelfirmen), die Übersetzung sagt «transferts de cadres d''actions» (Übertragungen von Aktienrahmen/Aktienstrukturen), was ein anderer Gegenstand ist.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvelle»: Der deutsche Satz sagt ''eine neue Pflicht zur Zusammenarbeit'', die Übersetzung sagt ''une nouvelle obligation de collaborer'' – ''nouvelle'' bezieht sich auf ''obligation'', im Deutschen bezieht sich ''neu'' auf die Art der Pflicht, nicht darauf, dass es eine völlig neue Pflicht ist. Der deutsche Satz sagt, es gehe um eine neue Pflicht zur Zusammenarbeit (die Art ist neu), die Übersetzung suggeriert, es werde eine neue Verpflichtung eingeführt (die es vorher nicht gab).'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doit aider»: Der deutsche Satz sagt ''soll dies helfen'' (Zweck/Ziel), die Übersetzung sagt ''doit aider'' (muss helfen/stärkere Notwendigkeit). ''Soll'' drückt den beabsichtigten Zweck aus, ''doit'' drückt eine Verpflichtung oder stärkere Notwendigkeit aus.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e di autorizzazione»: Der deutsche Satz nennt nur ''Melde- und Bewilligungspflichten'', die Übersetzung fügt ''e di autorizzazione'' hinzu, was ''Bewilligung'' bereits abdeckt und keine neue Tatsache hinzufügt – jedoch prüfe ich: ''Melde- und Bewilligungspflichten'' = ''obblighi di annuncio e di autorizzazione''. Das ist korrekt.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuovo obbligo»: Der deutsche Satz sagt ''eine neue Pflicht zur Zusammenarbeit'', die Übersetzung sagt ''un nuovo obbligo di collaborazione'' – das ist korrekt. Warte: ''fordert'' vs ''chiede'', ''Pflicht'' vs ''obbligo''. Beides passt. Doch ''nuovo obbligo'' = ''neue Pflicht'', nicht ''neue Pflicht zur Zusammenarbeit'' als Ganzes? Nein, ''obbligo di collaborazione'' = ''Pflicht zur Zusammenarbeit''. Das stimmt.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve aiutare»: Der deutsche Satz sagt ''soll dies helfen'' (Aussage über den Zweck/Ziel), die Übersetzung sagt ''deve aiutare'' (muss helfen), was stärker ist und eine Notwendigkeit behauptet, die im Deutschen nicht steht.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«così»: Der deutsche Satz sagt ''sollen so Umgehungen von Meldepflichten einfacher aufgedeckt werden'', die Übersetzung sagt ''le elusioni degli obblighi di annuncio sarebbero più facili da scoprire'' – ''sarebbero'' ist Konditional statt ''sollen'', und ''così'' ersetzt ''so''. Aber ''sarebbero'' = Konjunktiv/Konditional, im Deutschen ''soll...einfacher aufgedeckt werden'' ist eigentlich auch ein Soll-Zustand. Doch ''sarebbero più facili da scoprire'' = ''wären einfacher aufzudecken'', was eine Möglichkeit ausdrückt, während ''sollen...einfacher aufgedeckt werden'' einen Zweck ausdrückt. Das ist ein Unterschied in der Modalität. Aber die Frage ist: behauptet die Übersetzung eine Tatsache, die nicht im deutschen Satz steht? ''sarebbero'' ist nicht ''sollen'', aber ''sollen'' ist auch keine Tatsache. Die Übersetzung lässt ''Bewilligungspflichten'' weg – ''Melde- und Bewilligungspflichten'' vs nur ''obblighi di annuncio''. Das ist eine ''omission''.'
+      kind: omission
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9d28af670307ceaa
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243202
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20164
+    outputTokens: 2250
+    seconds: 25.1
+    calls: 9
+    chf: 0.004933
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«sowie Umgehungen von Melde- und Bewilligungspflichten»: Die Zitate nennen ''MeldE- und Bewilligungspflichten'', der Satz verkürzt zu ''Melde- und Bewilligungspflichten'' – dies ist eine andere Formulierung, aber keine neue Tatsache. Allerdings suggeriert der Satz, dass alle drei Elemente (Mantelhandel, Firmenvernichter, Umgehungen) gleichrangig durch die Erweiterung der Zusammenarbeitspflicht erleichtert würden, während die Zitate bei Umgehungen von Melde- und Bewilligungspflichten ''Dazu könnten auch'' schreiben, was einen weiteren Aspekt einführt. Die eigentliche Abweichung: Der Satz behauptet, die Begründung sage dies ''würde ... erleichtern'', aber bei den Umgehungen steht im Zitat ''könnten ... einfacher aufgedeckt und bekämpft werden'' – dies ist inhaltlich ähnlich, nicht widersprüchlich. Kein klarer Verstoß erkennbar.'
+    previous:
+      de.summary.2: Laut Begründung würde dies das Aufdecken von Mantelhandel, Firmenvernichtern sowie Umgehungen von Melde- und Bewilligungspflichten erleichtern.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Eine Motion fordert eine neue Pflicht zur Zusammenarbeit.
+      - Handelsregister-, Betreibungs- und Konkursämter sollen mit Kontrollorganen zusammenarbeiten.
+      - Laut Begründung soll dies helfen, Mantelhandel und Firmenvernichter zu bekämpfen.
+      - Laut Begründung sollen so Umgehungen von Meldepflichten einfacher aufgedeckt werden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 2052
+        outputTokens: 268
+        seconds: 3.2
+        calls: 1
+        chf: 0.000518
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

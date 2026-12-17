@@ -1,0 +1,259 @@
+# KI-Texte zu Geschäft 24.3585, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243585
+number: '24.3585'
+title:
+  de: Missbrauch bei der Verwertung von Liegenschaften stoppen
+  fr: Mettre fin aux abus lors de la réalisation des immeubles
+  it: Porre fine agli abusi nella realizzazione di immobili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass Schuldner bei der Zwangsverwertung von Grundstücken keine zweite Schätzung mehr verlangen können.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der Verordnung des Bundesgerichts über die Zwangsverwertung von Grundstücken, um dem Schuldner eine zweite Schätzung im Verwertungsverfahren zu untersagen.
+      facts: [f1]
+    - text: Laut Begründung könne die neue Schätzung genutzt werden, um die Verwertung zum Nachteil der Gläubiger über Jahre zu verzögern.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Regel ändern.
+      facts: [f1]
+    - text: Schuldner sollen bei einem Grundstücksverkauf keine zweite Schätzung mehr verlangen dürfen.
+      facts: [f1]
+    - text: Laut Begründung verzögern Schuldner so den Verkauf zum Nachteil der Gläubiger.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande que les débiteurs ne puissent plus requérir une deuxième estimation lors de la réalisation des immeubles.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de l’ordonnance du Tribunal fédéral sur la réalisation forcée des immeubles afin d’interdire au débiteur une deuxième estimation dans la procédure de réalisation.
+      facts: [f1]
+    - text: Selon le développement, la nouvelle estimation pourrait être utilisée pour retarder la réalisation pendant des années au détriment des créanciers.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut changer une règle.
+      facts: [f1]
+    - text: Les débiteurs ne devraient plus pouvoir demander une deuxième estimation lors d'une vente d'immeuble.
+      facts: [f1]
+    - text: Selon le développement, les débiteurs retardent ainsi la vente au détriment des créanciers.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che i debitori non possano più richiedere una seconda stima nella realizzazione forzata di fondi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di modificare il regolamento del Tribunale federale concernente la realizzazione forzata di fondi affinché al debitore sia vietata una seconda stima nella procedura di realizzazione.
+      facts: [f1]
+    - text: Secondo la motivazione, la nuova stima potrebbe essere utilizzata per ritardare la realizzazione per anni a scapito dei creditori.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare una regola.
+      facts: [f1]
+    - text: I debitori non dovrebbero più poter chiedere una seconda stima per la vendita di un fondo.
+      facts: [f1]
+    - text: Secondo la motivazione, i debitori ritardano così la vendita a scapito dei creditori.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der Verordnung des Bundesgerichts über die Zwangsverwertung von Grundstücken, um dem Schuldner eine zweite Schätzung eines Grundstücks im Verwertungsverfahren zu untersagen.
+  quote: Der Bundesrat wird beauftragt, die Verordnung des Bundesgerichts über die Zwangsverwertung von Grundstücken (VZG) dahingehend zu ändern, dass dem Schuldner eine zweite Schätzung eines Grundstücks im Verwertungsverfahren nicht mehr möglich ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Möglichkeit einer neuen Schätzung genutzt werden kann, um die Verwertung zum Nachteil der Gläubiger über Jahre zu verzögern.
+  quote: Das ermöglicht dem Schuldner, die Verwertung des Grundstücks bzw. der Liegenschaft zum Nachteil der Gläubiger zu verzögern, bei Ausschöpfung des Instanzenzugs, sogar während Jahren.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat können neben dem Schuldner auch der Gläubiger sowie ein allfälliger Dritteigentümer innerhalb von 10 Tagen eine neue Schätzung verlangen.
+  quote: Gemäss Artikel 99 Absatz 2 in Verbindung mit Artikel 9 Absatz 2 VZG können alle Beteiligten einer Verwertung – das sind neben dem Schuldner auch der Gläubiger sowie ein allfälliger Dritteigentümer – innert 10 Tagen (Art. 9 Abs. 2 VZG i.V.m. Art. 17 Abs. 2 SchKG [SR 281.1]) bei der Aufsichtsbehörde eine neue Schätzung durch Sachverständige verlangen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Rechtsstaatlichkeit es gebiet, dass sich der Schuldner gegen eine ungenügende Schätzung wehren kann.
+  quote: Gerade der betroffene Schuldner muss sich gegen eine aus seiner Sicht ungenügende Schätzung zur Wehr setzen können, zumal einer solchen in der weiteren Verwertung durchaus eine wichtige Bedeutung (z.B. bei einem Freihandverkauf, wo der Schätzpreis zugleich den verbindlichen Mindestpreis festlegt) zukommt
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat stellt die Pflicht zur Leistung eines Kostenvorschusses bereits eine Schranke gegen rechtsmissbräuchliche Verzögerungstaktiken dar.
+  quote: Gleichzeitig bietet die ausdrücklich vorgesehene Pflicht zur Leistung eines Kostenvorschusses in der Praxis bereits eine Schranke gegen ein allfällig rechtsmissbräuchliches oder verzögerungstaktisches Verlangen einer neuen Schätzung von Seiten der beteiligten Personen im Einzelfall.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5cffe2a3afa1
+    kindHashes:
+      teaser: b749f24ce587
+      summary: 9c35fe213444
+      summaryEasy: 6a430dd90aa0
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4667
+      outputTokens: 1031
+      seconds: 10.2
+      calls: 3
+      chf: 0.005893
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«vente d''immeuble»: Der deutsche Satz sagt «Grundstücksverkauf» nicht; es geht um «Zwangsverwertung von Grundstücken», was eine spezifische Verfahrensart ist, nicht um einen allgemeinen Verkauf.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les débiteurs retardent ainsi»: Der deutsche Satz sagt «könne genutzt werden, um zu verzögern» (Möglichkeit), die Übersetzung behauptet «verzögern» (Tatsache).'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«potrebbe essere utilizzata»: Der deutsche Satz sagt ''könne...genutzt werden'' (Möglichkeit), der italienische Satz fügt mit ''potrebbe'' eine zusätzliche Vermutung/Vorbehalt ein, der stärker auf Unsicherheit hindeutet als das deutsche ''könne''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«i debitori ritardano»: Der deutsche Satz sagt, die Schuldner verzögern den Verkauf so (mit der zweiten Schätzung), der italienische Satz behauptet pauschal ''i debitori ritardano'' ohne den Bezug zur zweiten Schätzung, was einen allgemeinen Sachverhalt suggeriert statt eines möglichen Verhaltens.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:55faa8941b3baae5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243585
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8611
+    outputTokens: 1658
+    seconds: 22.8
+    calls: 4
+    chf: 0.002385
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

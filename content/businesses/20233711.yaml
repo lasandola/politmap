@@ -1,0 +1,263 @@
+# KI-Texte zu Geschäft 23.3711, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233711
+number: '23.3711'
+title:
+  de: Für ein Verbot von SUV und Geländewagen
+  fr: Pour une interdiction des SUV et des voitures tout-terrain
+  it: Introdurre un divieto per SUV e fuoristrada
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert ein Importverbot für neue SUV und Geländewagen ab einem Leergewicht von zwei Tonnen ab 2025.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat den Import von neuen SUV und Geländewagen mit einem Leergewicht von zwei Tonnen oder mehr ab 2025 verbietet.
+      facts: [f1]
+    - text: Ausnahmen seien möglich, sofern ein Bedarf nachgewiesen werden kann.
+      facts: [f2]
+    - text: Laut Begründung sind schwere SUV die zweitgrössten Verursacher des Anstiegs der CO2-Emissionen seit 2010 und ein Sicherheitsrisiko für Fussgänger und Velofahrer.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert ein Verbot für neue SUV und Geländewagen.
+      facts: [f1]
+    - text: Das gilt für Fahrzeuge ab einem Gewicht von zwei Tonnen ab 2025.
+      facts: [f1]
+    - text: Ausnahmen sind möglich, wenn man einen Bedarf nachweist.
+      facts: [f2]
+    - text: Laut Begründung schaden schwere SUV dem Klima.
+      facts: [f3]
+    - text: Sie sind laut Begründung auch gefährlich für Fussgänger und Velofahrer.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande l'interdiction d'importer des SUV et voitures tout-terrain neufs de 2 tonnes ou plus dès 2025.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral interdise dès 2025 l'importation de véhicules sportifs utilitaires et de voitures tout-terrain neuves dont le poids à vide est de 2 tonnes et plus.
+      facts: [f1]
+    - text: Des exceptions seraient possibles lorsque les besoins peuvent être attestés.
+      facts: [f2]
+    - text: Selon le développement, les SUV lourds sont la deuxième cause de l'augmentation des émissions de CO2 depuis 2010 et représentent un risque pour la sécurité des piétons et des cyclistes.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande l'interdiction des nouveaux SUV et voitures tout-terrain.
+      facts: [f1]
+    - text: Cela concerne les véhicules de 2 tonnes ou plus dès 2025.
+      facts: [f1]
+    - text: Des exceptions sont possibles si on prouve un besoin.
+      facts: [f2]
+    - text: Selon le développement, les SUV lourds nuisent au climat.
+      facts: [f3]
+    - text: Selon le développement, ils sont aussi dangereux pour les piétons et les cyclistes.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede un divieto d'importazione per SUV e fuoristrada nuovi dal peso a vuoto di due tonnellate dal 2025.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale disponga dal 2025 un divieto d'importazione di veicoli utilitari sportivi e fuoristrada nuovi con peso a vuoto pari o superiore a due tonnellate.
+      facts: [f1]
+    - text: Sarebbero possibili deroghe in caso di comprovate esigenze.
+      facts: [f2]
+    - text: Secondo la motivazione, i SUV pesanti sono la seconda causa dell'aumento delle emissioni di CO2 dal 2010 e rappresentano un rischio per la sicurezza di pedoni e ciclisti.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede il divieto per SUV e fuoristrada nuovi.
+      facts: [f1]
+    - text: Questo vale per veicoli da due tonnellate in su dal 2025.
+      facts: [f1]
+    - text: Sono possibili eccezioni se si dimostra l'esigenza.
+      facts: [f2]
+    - text: Secondo la motivazione, i SUV pesanti danneggiano il clima.
+      facts: [f3]
+    - text: Secondo la motivazione, sono pericolosi anche per pedoni e ciclisti.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert ein Importverbot für neue SUV und Geländewagen ab einem Leergewicht von zwei Tonnen ab dem Jahr 2025.
+  quote: Der Bundesrat wird beauftragt, den Import von neuen Sport Utility Vehicles (SUV) und Geländewagen mit einem Leergewicht von zwei Tonnen oder mehr ab 2025 zu verbieten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Vom Importverbot könnten Ausnahmen gemacht werden, wenn ein Bedarf nachgewiesen wird.
+  quote: Ausnahmen sind möglich, sofern ein Bedarf nachgewiesen werden kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass schwere SUV die zweitgrössten Verursacher des CO2-Emissionsanstiegs seit 2010 sind.
+  quote: Die schweren und grossen SUV sind die zweitgrössten Verursacher des Anstiegs der CO2-Emissionen seit 2010 und platzieren sich so hinter dem Energiesektor, aber noch vor der Schwerindustrie und der Luftfahrt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung stellen grosse und schwere Fahrzeuge zudem ein Sicherheitsrisiko für Fussgänger und Velofahrer dar.
+  quote: Die Tendenz, immer grössere, schwerere und mehr Kraftstoff verbrauchende Fahrzeuge zu kaufen, ist nicht nur für die Umwelt und das Klima problematisch, sondern auch für die Sicherheit anderer Verkehrsteilnehmerinnen und Verkehrsteilnehmer, insbesondere von Personen, die zu Fuss oder mit dem Velo unterwegs sind.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat hängen die Probleme des Verbrauchs und der Sicherheit mit einem allgemeinen Trend zu grösseren Fahrzeugen zusammen und nicht nur mit SUV.
+  quote: Die aufgeführten Problemkreise (Verbrauch bzw. CO2-Ausstoss, Gefährdung schwächerer Verkehrsteilnehmerinnen und -teilnehmer) gelten nach wie vor nicht nur für Geländefahrzeuge oder Sport Utility Vehicle (SUV). Sie hängen vielmehr mit dem allgemein zu beobachtenden Trend nach leistungsstärkeren, schwereren und grösseren Fahrzeugen zusammen.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 831cc0072b70
+    kindHashes:
+      teaser: f79a8c416989
+      summary: 1cceec2fc550
+      summaryEasy: 1172786df8cf
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 10478
+      outputTokens: 2904
+      seconds: 12.2
+      calls: 6
+      chf: 0.014999
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«la deuxième cause de l''augmentation»: Der deutsche Satz sagt ''zweitgrösste Verursacher'', was eine Rangordnung nach Grösse/Umfang bedeutet; die Übersetzung sagt ''zweite Ursache'', was eine zeitliche oder kausal andere Bedeutung impliziert. Zudem fehlt ''Sicherheitsrisiko'' als Substantiv, stattdessen wird ''risque pour la sécurité'' verwendet, was inhaltlich äquivalent ist. Die Hauptabweichung ist jedoch ''deuxième cause'' statt ''zweitgrösste Verursacher''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«l''interdiction»: Der deutsche Satz sagt ''ein Verbot'', die Übersetzung sagt ''l''interdiction'' (das Verbot), was einen bestimmten Artikel verwendet und damit impliziert, es handle sich um ein konkretes, bereits bekanntes Verbot. Ausserdem fehlt ''Import'' in der Übersetzung, der im deutschen Satz enthalten ist.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Selon le développement»: Der deutsche Satz hat ''laut Begründung'' am Anfang, die Übersetzung hat ''Selon le développement'' am Anfang. Der deutsche Satz lässt ''laut Begründung'' weg im Vergleich zu fr.summary.3 und fr.summaryEasy.4, die Übersetzung fügt ''Selon le développement'' hinzu, obwohl es im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la seconda causa dell''aumento»: Der deutsche Satz sagt ''zweitgrösste Verursacher'', nicht ''zweite Ursache des Anstiegs'' – die Übersetzung macht daraus eine andere kausale Aussage (Ursache des Anstiegs statt Verursacher der Emissionen).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«Secondo la motivazione»: Der deutsche Satz hat ''Laut Begründung'' beim zweiten Satzteil verschoben (''Sie sind laut Begründung auch gefährlich''), die Übersetzung setzt es an den Anfang und bezieht es nur auf den ersten Teil – die Zuschreibung ''laut Begründung'' fehlt für ''gefährlich''.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3db7b9ad2b9639b9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233711
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15760
+    outputTokens: 1936
+    seconds: 23.5
+    calls: 7
+    chf: 0.003926
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«grosse Verursacher des CO2-Emissionsanstiegs»: Die Zitate sagen ''zweitgrösste Verursacher des Anstiegs der CO2-Emissionen seit 2010'', nicht ''grosse Verursacher des CO2-Emissionsanstiegs'' ohne zeitlichen Bezug und Rang.'
+    previous:
+      de.summary.3: Laut Begründung sind schwere SUV grosse Verursacher des CO2-Emissionsanstiegs und ein Sicherheitsrisiko für Fussgänger und Velofahrer.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

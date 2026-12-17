@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 23.3763, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233763
+number: '23.3763'
+title:
+  de: Es ist unverzüglich mindestens ein Löschflugzeug zu beschaffen
+  fr: Acquérir sans attendre au moins un avion de lutte contre les incendies
+  it: Acquistare al più presto almeno un aereo antincendio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat mindestens ein Löschflugzeug beschafft.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat mindestens ein Löschflugzeug des Typs «Canadair» oder ein vergleichbares Modell beschafft.
+      facts: [f1]
+    - text: Laut Begründung sei die Bereitstellung eines solchen Einsatzmittels angesichts der sich zusammenbrauenden Gefahr eine notwendige Vorsichtsmassnahme.
+      facts: [f2]
+    - text: Der Bundesrat erachtet die Beschaffung als verfrüht und beantragt die Ablehnung der Motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Eine Motion fordert den Kauf von mindestens einem Löschflugzeug.
+      facts: [f1]
+    - text: Das Flugzeug soll vom Typ «Canadair» oder ähnlich sein.
+      facts: [f1]
+    - text: Laut Begründung gibt es eine sich zusammenbrauende Gefahr.
+      facts: [f2]
+    - text: Der Bundesrat findet den Kauf verfrüht.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral acquière au moins un avion de lutte contre les incendies.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral procède à l'acquisition d'au moins un avion de lutte contre les incendies, du type «Canadair» ou équivalent.
+      facts: [f1]
+    - text: Selon le développement, la mise à disposition d'un tel moyen d'intervention constituerait une mesure de précaution nécessaire face au danger qui se profile.
+      facts: [f2]
+    - text: Le Conseil fédéral estime l'achat prématuré et propose le rejet de la motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Une motion demande l'achat d'au moins un avion de lutte contre les incendies.
+      facts: [f1]
+    - text: L'avion doit être de type «Canadair» ou similaire.
+      facts: [f1]
+    - text: Selon le développement, un danger se profile.
+      facts: [f2]
+    - text: Le Conseil fédéral trouve cet achat prématuré.
+      facts: [f5]
+    - text: Il propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale acquisti almeno un aereo antincendio.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale proceda all'acquisto di almeno un aereo antincendio Canadair o di tipo equivalente.
+      facts: [f1]
+    - text: Secondo la motivazione, la messa a disposizione di un simile mezzo di intervento sarebbe una misura precauzionale necessaria vista la minaccia imminente.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene l'acquisto prematuro e propone di respingere la mozione.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Una mozione chiede l'acquisto di almeno un aereo antincendio.
+      facts: [f1]
+    - text: L'aereo deve essere un Canadair o simile.
+      facts: [f1]
+    - text: Secondo la motivazione c'è un pericolo imminente.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene l'acquisto prematuro.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll mindestens ein Löschflugzeug des Typs „Canadair“ oder ein vergleichbares Modell beschaffen.
+  quote: Der Bundesrat wird beauftragt, mindestens ein Löschflugzeug des Typs „Canadair“ oder ähnlich zu beschaffen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Beschaffung eines Löschflugzeugs eine notwendige Vorsichtsmassnahme angesichts der globalen Erwärmung und der Gefahr von Waldbränden sei.
+  quote: Wir beurteilen die Lage anders und sind der Meinung, dass angesichts der sich zusammenbrauenden Gefahr neben all den hervorragenden Massnahmen, die der Bundesrat in seinem Bericht aufführt, die Bereitstellung eines solchen Einsatzmittels für die Zukunft eine notwendige Vorsichtsmassnahme und eine sinnvolle Vorbereitung darstellen würde.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat kamen Experten der Armee, des BABS und des BAFU zu dem Schluss, dass die Schweiz keine Flächenlöschflugzeuge beschaffen soll.
+  quote: Die am Bericht beteiligten Expertinnen und Experten der Armee, des Bundesamts für Bevölkerungsschutz (BABS) und des Bundesamts für Umwelt (BAFU) sind zum Schluss gekommen, dass die Schweiz keine Flächenlöschflugzeuge, beispielsweise jene des Typs «Canadair», beschaffen soll.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die geforderte Beschaffung eines Löschflugzeugs als verfrüht.
+  quote: Aus diesen Gründen hält der Bundesrat die in der vorliegenden Motion verlangte Beschaffung eines Löschflugzeugs für verfrüht.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 75eab06408f5
+    kindHashes:
+      teaser: 94d2318cb576
+      summary: ce92467879f7
+      summaryEasy: 9a84290601ee
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9907
+      outputTokens: 1895
+      seconds: 7.6
+      calls: 6
+      chf: 0.011629
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:79aea43e648ea903
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233763
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121005'
+    business: 20240043
+    de:
+      name: Bundesamt für Bevölkerungsschutz
+      abbreviation: BABS
+    fr:
+      name: Office fédéral de la protection de la population
+      abbreviation: OFPP
+    it:
+      name: Ufficio federale della protezione della popolazione
+      abbreviation: UFPP
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15893
+    outputTokens: 1613
+    seconds: 18.3
+    calls: 7
+    chf: 0.003824
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«angesichts der globalen Erwärmung und der Gefahr von Waldbränden»: Das Zitat erwähnt «die sich zusammenbrauende Gefahr», aber nicht explizit «globale Erwärmung» oder «Waldbrände».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«wegen der globalen Erwärmung mehr Waldbrände»: Das Zitat erwähnt weder «globale Erwärmung» noch «mehr Waldbrände», sondern nur «die sich zusammenbrauende Gefahr».'
+    previous:
+      de.summary.2: Laut Begründung sei dies eine notwendige Vorsichtsmassnahme angesichts der globalen Erwärmung und der Gefahr von Waldbränden.
+      de.summaryEasy.3: Laut Begründung gibt es wegen der globalen Erwärmung mehr Waldbrände.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

@@ -1,0 +1,240 @@
+# KI-Texte zu Geschäft 24.3927, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243927
+number: '24.3927'
+title:
+  de: Subventionsvergabepraxis optimieren
+  fr: Octroi des subventions. Améliorer la pratique en la matière
+  it: Ottimizzare la prassi di assegnazione di sussidi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt einen Bericht über die Subventionsvergabepraxis und deren Optimierung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht zur Subventionsvergabepraxis, in dem verschiedene Optimierungsvarianten sowie deren Vor- und Nachteile aufgezeigt werden.
+      facts: [f1]
+    - text: Laut Begründung weisen Subventionen oft ein suboptimales Kosten-Nutzen-Verhältnis auf und gehen mit Marktverzerrungen sowie Fehlanreizen einher.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Das Postulat fordert einen Bericht über die Vergabe von Subventionen.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wie man die Vergabe verbessern kann.
+      facts: [f1]
+    - text: Laut Begründung gibt es bei Subventionen oft falsche Anreize.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande un rapport sur la pratique en matière d'octroi des subventions et son optimisation.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la pratique en matière d'octroi des subventions, présentant différentes variantes d'optimisation ainsi que leurs avantages et inconvénients.
+      facts: [f1]
+    - text: Selon le développement, les subventions présentent souvent un rapport coût-utilité suboptimal et s'accompagnent de distorsions de marché et d'incitations inopportunes.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Le postulat demande un rapport sur l'octroi des subventions.
+      facts: [f1]
+    - text: Le rapport doit montrer comment améliorer cet octroi.
+      facts: [f1]
+    - text: Selon le développement, les subventions créent souvent de faux incitatifs.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede un rapporto sulla prassi di assegnazione di sussidi e sulla sua ottimizzazione.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla prassi di assegnazione di sussidi, in cui vengano illustrate diverse varianti di ottimizzazione e i relativi vantaggi e svantaggi.
+      facts: [f1]
+    - text: Secondo la motivazione, i sussidi hanno spesso un rapporto costi-benefici non ottimale e comportano distorsioni del mercato e incentivi inappropriati.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto sull'assegnazione dei sussidi.
+      facts: [f1]
+    - text: Il rapporto deve mostrare come migliorare l'assegnazione.
+      facts: [f1]
+    - text: Secondo la motivazione, i sussidi creano spesso incentivi sbagliati.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht zur Subventionsvergabepraxis und deren Optimierung erstellen, in dem verschiedene Varianten sowie deren Vor- und Nachteile aufgezeigt werden.
+  quote: Der Bundesrat wird beauftragt, einen eigenständigen Bericht zur Subventionsvergabepraxis und deren Optimierung zu erstellen. Dabei werden mehrere Varianten zur Optimierung der Subventionsvergabe aufgezeigt und die jeweiligen Vor- und Nachteile dargelegt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Subventionen oft ein suboptimales Kosten-Nutzen-Verhältnis aufweisen und mit Marktverzerrungen sowie Fehlanreizen einhergehen.
+  quote: Subventionen stehen häufig in einem suboptimalen Kosten-Nutzen-Verhältnis, da sie in der Regel mit Fehlanreizen und Marktverzerrungen einhergehen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat überprüft er bereits alle sechs Jahre sämtliche Subventionen hinsichtlich ihrer Zielgerichtetheit und Transparenz.
+  quote: Mit der Subventionsüberprüfung nach Art. 5 des Subventionsgesetzes (SR 616.1) überprüft der Bundesrat bereits mindestens alle 6 Jahre sämtliche Subventionen hinsichtlich der genannten Aspekte und schlägt dem Parlament gegebenenfalls Anpassungen vor.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass die Anliegen des Postulates bereits durch sein Entlastungspaket und die bestehende Subventionsüberprüfung erfüllt werden.
+  quote: Der Bundesrat ist der Meinung, mit seinem Entlastungspaket und der bereits existierenden Subventionsüberprüfung die zentralen Anliegen des Postulates bereits zu erfüllen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 37b7466c1e9e
+    kindHashes:
+      teaser: d6145b9c50b8
+      summary: cc5a39106d0e
+      summaryEasy: 2374809786a8
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4625
+      outputTokens: 812
+      seconds: 4.4
+      calls: 3
+      chf: 0.005211
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«creano»: Der deutsche Satz sagt ''gibt es bei Subventionen oft falsche Anreize'' (es gibt), die Übersetzung sagt ''i sussidi creano spesso incentivi sbagliati'' (die Subventionen schaffen). Das ist eine stärkere Kausalbehauptung, die im Deutschen nicht steht.'
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Als mögliche Lösungsansätze werden eine systematische Gesetzesfolgenabschätzung, wettbewerbliche Verfahren oder das Prinzip «one in, one out» genannt.
+  quote: Folgende Lösungsansätze sind denkbar. Erstens könnte die Ausgestaltung einer systematischen Gesetzesfolgenabschätzung (GFA) – u.a. mit Blick auf allfällige Marktverzerrungen – in der Botschaft des Bundesrates für neue Subventionen spezifiziert werden (siehe Art. 141 ParlG). Zweitens könnte ein wettbewerbliches Verfahren im Zuge der Subventionsvergabe geprüft werden. Drittens könnte das Prinzip «one in, one out» in Betracht gezogen werden, sprich dass nur eine neue Subvention eingeführt wird, wenn eine bestehende Subvention abgeschafft wird.
+  reason: Zitat hat 546 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:72c2ce8775a67e07
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243927
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20244507
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8616
+    outputTokens: 1465
+    seconds: 15.2
+    calls: 4
+    chf: 0.002309
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

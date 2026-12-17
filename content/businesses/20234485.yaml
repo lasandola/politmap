@@ -1,0 +1,265 @@
+# KI-Texte zu Geschäft 23.4485, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234485
+number: '23.4485'
+title:
+  de: Gewaltpräventionskonzept für Bundesasylzentren. Transparenz schafft Vertrauen
+  fr: Plan de prévention de la violence dans les centres fédéraux pour requérants d'asile. Plus de transparence pour plus de confiance
+  it: Piano di prevenzione della violenza nei centri federali d'asilo. La trasparenza crea fiducia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die jährliche Veröffentlichung des Controlling und Monitoring gemäss dem Gewaltpräventionskonzept an Bundesasylzentren.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat das Controlling und Monitoring gemäss dem Gewaltpräventionskonzept an Bundesasylzentren jährlich veröffentlicht.
+      facts: [f1]
+    - text: Laut Begründung soll die Veröffentlichung des Monitorings Transparenz und Vertrauen schaffen, da sich Bevölkerung und Anwohner unsicher fühlen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine jährliche Veröffentlichung des Monitorings zu Bundesasylzentren.
+      facts: [f1]
+    - text: Es geht um das Controlling und Monitoring zum Gewaltpräventionskonzept.
+      facts: [f1]
+    - text: Laut Begründung sollen so Transparenz und Vertrauen entstehen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande la publication annuelle des travaux de contrôle et de surveillance du plan de prévention de la violence dans les centres fédéraux pour requérants d'asile.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral publie annuellement les travaux de contrôle et de surveillance prévus par le plan de prévention de la violence dans les centres fédéraux pour requérants d'asile.
+      facts: [f1]
+    - text: Selon le développement, la publication du monitoring devrait créer de la transparence et de la confiance, car la population et les riverains ne se sentent plus en sécurité.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de publier chaque année le monitoring des centres fédéraux pour requérants d'asile.
+      facts: [f1]
+    - text: Il s'agit du contrôle et de la surveillance du plan de prévention de la violence.
+      facts: [f1]
+    - text: Selon le développement, cela doit créer de la transparence et de la confiance.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede la pubblicazione annuale del controlling / monitoraggio secondo il piano di prevenzione della violenza nei centri federali d'asilo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale pubblichi annualmente il controlling / monitoraggio conformemente al piano di prevenzione della violenza nei centri federali d'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, la pubblicazione del monitoraggio dovrebbe creare trasparenza e fiducia, poiché la popolazione e i residenti si sentono insicuri.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di pubblicare ogni anno il monitoraggio sui centri federali d'asilo.
+      facts: [f1]
+    - text: Riguarda il controlling / monitoraggio del piano di prevenzione della violenza.
+      facts: [f1]
+    - text: Secondo la motivazione, questo deve creare trasparenza e fiducia.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll das Controlling und Monitoring gemäss dem Gewaltpräventionskonzept an Bundesasylzentren jährlich veröffentlichen.
+  quote: Der Bundesrat wird beauftragt, dass Controlling / Monitoring gemäss Gewaltpräventionskonzept an Bundesasylzentrum einmal jährlich zu veröffentlichen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Veröffentlichung der Statistiken Transparenz und Vertrauen schaffen soll, da sich Bevölkerung und Anwohner unsicher fühlen.
+  quote: Dieses Monitoring soll einmal jährlich veröffentlicht werden um so Transparenz und damit auch Vertrauen zu schaffen. Denn heute ist immer wieder von Vorfällen im und um Bundesasylzentren zu hören. Die Bevölkerung und Anwohner fühlen sich nicht mehr sicher.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient die Dokumentation von Gewaltvorfällen und Beschwerden dazu, Massnahmen gegen Gewalt zu überprüfen und das Konzept weiterzuentwickeln.
+  quote: Damit sollen u.a. die eingeführten Massnahmen gegen Gewalt überprüft und das Gewaltpräventionskonzept weiterentwickelt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass Statistiken zu sicherheitsrelevanten Vorfällen bereits heute auf Anfrage durch den Informationsdienst SEM veröffentlicht werden.
+  quote: Diesbezügliche Statistiken werden auf Anfrage bereits heute durch den Informationsdienst SEM veröffentlicht.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 36.7, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 173 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 150 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: cefc66202685
+    kindHashes:
+      teaser: 7a81719333c5
+      summary: f60497badbfb
+      summaryEasy: b584826a24cc
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10386
+      outputTokens: 2136
+      seconds: 17.7
+      calls: 7
+      chf: 0.01264
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ne se sentent plus en sécurité»: Der deutsche Satz sagt ''sich unsicher fühlen'', nicht ''sich nicht mehr sicher fühlen''. ''Ne...plus'' fügt hinzu, dass dies ein neuer Zustand ist.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«poiché la popolazione e i residenti si sentono insicuri»: Der deutsche Satz sagt ''da sich Bevölkerung und Anwohner unsicher fühlen'' (Tatsache), die Übersetzung sagt ''poiché... si sentono insicuri'' (dasselbe, aber ''dovrebbe'' statt ''soll'' ist Modus, kein Befund). Warte: ''dovrebbe'' statt ''soll'' ist ok. Aber ''poiché'' ist ''da'' - ok. Nein, prüfe nochmals: Der deutsche Satz hat ''soll... schaffen'', die Übersetzung ''dovrebbe... creare''. Das ist Modus, ok. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:eb9dee6a842d0e03
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234485
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12379
+    outputTokens: 1513
+    seconds: 21.0
+    calls: 7
+    chf: 0.003081
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«von Statistiken»: Die Zitate sprechen von ''Monitoring'', nicht von ''Statistiken''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«von Daten»: Die Zitate sprechen von ''Controlling / Monitoring'', nicht allgemein von ''Daten''.'
+    previous:
+      de.summary.2: Laut Begründung soll die Veröffentlichung von Statistiken Transparenz und Vertrauen schaffen, da sich Bevölkerung und Anwohner unsicher fühlen.
+      de.summaryEasy.1: Eine Motion fordert eine jährliche Veröffentlichung von Daten zu Bundesasylzentren.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.1, it.summary.2, it.summaryEasy.1]

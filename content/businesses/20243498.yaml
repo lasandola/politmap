@@ -1,0 +1,334 @@
+# KI-Texte zu Geschäft 24.3498, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243498
+number: '24.3498'
+title:
+  de: Datenaustausch bei illegalen Migranten systematisieren
+  fr: Systématiser l’échange de données sur les migrants en situation illégale
+  it: Rendere sistematico lo scambio di dati sui migranti illegali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt einen systematischen Datenaustausch über illegale Migranten zwischen Behörden und Versicherungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, Massnahmen für einen systematischen Datenaustausch über illegale Migranten zwischen verschiedenen Behörden und Versicherungen zu treffen.
+      facts: [f1]
+    - text: Laut Begründung soll dies dazu dienen, illegale Migranten zu ermitteln und auszuschaffen, um die Attraktivität der Schweiz zu senken.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert einen systematischen Datenaustausch über illegale Migranten.
+      facts: [f1]
+    - text: Daten von Behörden und Versicherungen sollen abgeglichen werden.
+      facts: [f1]
+    - text: Laut Begründung sollen so illegale Migranten ermittelt und ausgeschafft werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: La motion demande un échange systématique de données sur les migrants en situation illégale entre autorités et assurances.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de prendre des mesures pour un échange systématique de données sur les migrants en situation illégale entre diverses autorités et assurances.
+      facts: [f1]
+    - text: Selon le développement, cela devrait permettre d'identifier et de renvoyer les migrants en situation illégale afin de réduire l'attrait de la Suisse.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande un échange systématique de données sur les migrants en situation illégale.
+      facts: [f1]
+    - text: Les données des autorités et des assurances doivent être comparées.
+      facts: [f1]
+    - text: Selon le développement, cela doit permettre d'identifier et de renvoyer les migrants illégaux.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: La mozione chiede uno scambio sistematico di dati sui migranti illegali tra autorità e assicurazioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di adottare provvedimenti per uno scambio sistematico di dati sui migranti illegali tra diverse autorità e assicurazioni.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe servire a individuare ed espellere i migranti illegali per ridurre l'attrattiva della Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede uno scambio sistematico di dati sui migranti illegali.
+      facts: [f1]
+    - text: I dati di autorità e assicurazioni devono essere confrontati.
+      facts: [f1]
+    - text: Secondo la motivazione, i migranti illegali devono essere individuati ed espulsi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Massnahmen für einen systematischen Datenaustausch über illegale Migranten zwischen verschiedenen Behörden und Versicherungen zu treffen.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu treffen, dass sämtliche relevante Daten von illegalen Migranten betreffend Aufenthaltsstatus, Wohnort, Versicherungsstatus, Prämienzahlungen, Prämienvergünstigungen, Versicherungsleistungen von Krankenkassen, AHV, IV und weiteren Sozialversicherungen ausgetauscht und abgeglichen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein systematischer Austausch dazu dienen soll, illegale Migranten zu ermitteln und auszuweisen, um die Attraktivität der Schweiz zu senken.
+  quote: Um die Attraktivität der Schweiz für illegale Migranten zu reduzieren, ist es wichtig, dass diese durch einen systematischen Austausch ermittelt und ausgeschafft werden.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein automatischer Datenaustausch zwischen Sozialversicherungs- und Migrationsbehörden in der Praxis wenig wirkungsvoll, da sich Betroffene bei Entdeckungsgefahr meist nicht anmelden.
+  quote: Da sich Sans-Papiers in der Regel nicht bei den Behörden anmelden, wenn sie eine Entdeckung befürchten müssen, erachtet der Bundesrat einen automatischen Datenaustausch zwischen den mit dem Vollzug der Sozialversicherungsgesetze und den mit dem Vollzug des AIG betrauten Organen in der Praxis als wenig wirkungsvoll.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 30.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5e2034859b9d
+    kindHashes:
+      teaser: 335d1bd08530
+      summary: ecedc90daaec
+      summaryEasy: fd0fbe46819d
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«um die Attraktivität der Schweiz zu senken»: Im Zitat steht «die Attraktivität der Schweiz für illegale Migranten zu reduzieren», nicht «die Attraktivität der Schweiz zu senken» ohne Bezug zu illegalen Migranten.'
+    usage:
+      inputTokens: 14677
+      outputTokens: 3216
+      seconds: 16.2
+      calls: 9
+      chf: 0.018454
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement» – dies ist die korrekte amtliche französische Bezeichnung gemäss Anweisung, daher ok'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«afin de réduire l''attrait de la Suisse»: Der deutsche Satz sagt «um die Attraktivität der Schweiz zu senken», die Übersetzung sagt «afin de réduire l''attrait de la Suisse» – dies ist dieselbe Bedeutung, daher ok'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doit»: Der deutsche Satz sagt «sollen» (Indikativ/Modalverb der Auftrags/Nicht-Gewissheit), die Übersetzung sagt «doit» (Muss/Notwendigkeit) statt «devrait» oder «doivent» – «doit» drückt eine andere Notwendigkeit aus als «sollen»'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5abebfa0206d5a89
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243498
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24226
+    outputTokens: 2052
+    seconds: 31.0
+    calls: 10
+    chf: 0.005666
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«auszuweisen»: Die Begründung sagt ''ausgeschafft'', nicht ''ausgewiesen''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«ausgewiesen»: Die Begründung sagt ''ausgeschafft'', nicht ''ausgewiesen''.'
+    previous:
+      de.summary.2: Laut Begründung soll dies dazu dienen, illegale Migranten zu ermitteln und auszuweisen, um die Attraktivität der Schweiz zu senken.
+      de.summaryEasy.3: Laut Begründung sollen so illegale Migranten ermittelt und ausgewiesen werden.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert den Bundesrat auf, Massnahmen für einen systematischen Datenaustausch über illegale Migranten zwischen verschiedenen Behörden und Versicherungen zu treffen.
+      - Laut Begründung soll dies dazu dienen, illegale Migranten zu ermitteln und auszuschaffen, um die Attraktivität der Schweiz zu senken.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7403
+        outputTokens: 530
+        seconds: 11.2
+        calls: 3
+        chf: 0.001693
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4915
+        outputTokens: 826
+        seconds: 4.0
+        calls: 3
+        chf: 0.005427
+        structuredOutput: json_schema

@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 24.3288, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243288
+number: '24.3288'
+title:
+  de: Für den Schutz des Schweizer Milizsystems
+  fr: Protéger notre système de milice
+  it: Proteggere il nostro sistema di milizia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt eine Prüfung von Anreizen für Angestellte im Schweizer Milizsystem sowie einen Bericht.
+      facts: [f1, f2]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung, welche Anreize und Erleichterungen für Angestellte zweckmässig wären, damit sie sich für die Allgemeinheit engagieren, sowie einen Bericht dazu.
+      facts: [f1, f2]
+    - text: Laut Begründung bilden Angestellte in den Parlamenten eine kleine Minderheit, während Selbstständige übervertreten seien.
+      facts: [f3]
+    - text: Der Bundesrat vertritt die Ansicht, dass auf Bundesebene kein Handlungsbedarf besteht, und beantragt die Ablehnung des Postulates.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Das Postulat fordert eine Prüfung von Anreizen für Angestellte im Milizsystem.
+      facts: [f1]
+    - text: Der Bundesrat soll dazu einen Bericht schreiben.
+      facts: [f2]
+    - text: Laut Begründung gibt es zu wenige Angestellte in den Parlamenten.
+      facts: [f3]
+    - text: Der Bundesrat sieht keinen Handlungsbedarf auf Bundesebene.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande l'examen d'incitations pour les salariés dans le système de milice et un rapport.
+      facts: [f1, f2]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner quelles mesures incitatives et facilitatrices seraient opportunes pour que les salariés s'engagent pour la collectivité, et de présenter un rapport à ce sujet.
+      facts: [f1, f2]
+    - text: Selon le développement, les salariés ne forment qu'une petite minorité dans les parlements, tandis que les indépendants y seraient surreprésentés.
+      facts: [f3]
+    - text: Le Conseil fédéral est d'avis qu'il n'y a pas besoin d'action au niveau fédéral et propose le rejet du postulat.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Le postulat demande d'examiner des incitations pour les salariés dans le système de milice.
+      facts: [f1]
+    - text: Le Conseil fédéral doit écrire un rapport à ce sujet.
+      facts: [f2]
+    - text: Selon le développement, il y a trop peu de salariés dans les parlements.
+      facts: [f3]
+    - text: Le Conseil fédéral ne voit pas de besoin d'action au niveau fédéral.
+      facts: [f5]
+    - text: Il propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede un rapporto e l'esame di incentivi per i dipendenti nel sistema di milizia svizzero.
+      facts: [f1, f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare quali incentivi e agevolazioni per i lavoratori dipendenti siano opportuni affinché si impegnino a favore della collettività, e di redigere un rapporto al riguardo.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, i dipendenti costituiscono una piccola minoranza nei parlamenti, mentre gli indipendenti sarebbero sovra-rappresentati.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che non vi sia bisogno di intervenire a livello federale e propone di respingere il postulato.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Il postulato chiede di esaminare incentivi per i dipendenti nel sistema di milizia.
+      facts: [f1]
+    - text: Il Consiglio federale deve scrivere un rapporto su questo tema.
+      facts: [f2]
+    - text: Secondo la motivazione, ci sono troppi pochi dipendenti nei parlamenti.
+      facts: [f3]
+    - text: Il Consiglio federale non vede bisogno di intervenire a livello federale.
+      facts: [f5]
+    - text: Propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, welche Anreize und Erleichterungen für Angestellte zweckmässig wären, um das Schweizer Milizsystem weiterzuentwickeln.
+  quote: Der Bundesrat wird beauftragt zu prüfen, welche Massnahmen zweckmässig wären, um für Angestellte Anreize und Erleichterungen zu schaffen, damit sie sich für die Allgemeinheit zu engagieren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird zudem aufgefordert, einen Bericht zu diesem Thema vorzulegen.
+  quote: Er muss zudem einen Bericht zu diesem Thema vorlegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass selbstständige Erwerbstätige in den Parlamenten übervertreten sind, während Angestellte eine kleine Minderheit bilden.
+  quote: Die selbstständige Erwerbstätigkeit ist in den Parlamenten übervertreten, während die Angestellten lediglich eine kleine Minderheit darstellen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht das Obligationenrecht bereits vor, dass Arbeitgeber den Lohn für eine beschränkte Zeit entrichten müssen, wenn ein Arbeitnehmer ein öffentliches Amt ausübt.
+  quote: Artikel 324a Absatz 1 des Obligationenrechts (OR, SR 220) legt fest, dass der Arbeitgeber dem Arbeitnehmer für eine beschränkte Zeit den Lohn zu entrichten hat, wenn dieser aus Gründen, die in seiner Person liegen, wie beispielweise die Ausübung eines öffentlichen Amtes, ohne sein Verschulden an der Arbeitsleistung verhindert wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass auf Bundesebene kein Handlungsbedarf besteht.
+  quote: Der Bundesrat ist daher der Ansicht, dass zu dieser Thematik kein Handlungsbedarf auf Bundesebene besteht.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.1, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: '«Parlament (Parl)»: amtlich «Parlement (Parl)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: '«Parlament (Parl)»: amtlich «Parlement (Parl)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: '«Parlament (Parl)»: amtlich «Parlamento (Parl)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: '«Parlament (Parl)»: amtlich «Parlamento (Parl)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b71e976ebb8a
+    kindHashes:
+      teaser: 239a23558774
+      summary: 8c283f2d82bf
+      summaryEasy: a154a5b50920
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9866
+      outputTokens: 2353
+      seconds: 16.7
+      calls: 6
+      chf: 0.012979
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«nei parlamenti»: Der deutsche Satz sagt ''in den Parlamenten'' nicht, sondern nur allgemein, dass Angestellte eine kleine Minderheit bilden und Selbstständige übervertreten sind – der Kontext des Milizsystems lässt den Bezug zu Parlamenten naheliegen, aber ''nei parlamenti'' ist eine spezifische Eingrenzung, die im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:95820fc0b0b4974b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243288
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15920
+    outputTokens: 1713
+    seconds: 23.8
+    calls: 7
+    chf: 0.003869
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«um das Schweizer Milizsystem weiterzuentwickeln»: In den Zitaten wird nicht erwähnt, dass die Anreize und Erleichterungen dazu dienen sollen, das Milizsystem weiterzuentwickeln; die Ziele sind ''sich für die Allgemeinheit zu engagieren''.'
+    previous:
+      de.summary.1: Das Postulat verlangt vom Bundesrat eine Prüfung, welche Anreize und Erleichterungen für Angestellte zweckmässig wären, um das Schweizer Milizsystem weiterzuentwickeln, sowie einen Bericht dazu.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

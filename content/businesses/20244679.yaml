@@ -1,0 +1,274 @@
+# KI-Texte zu Geschäft 24.4679, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244679
+number: '24.4679'
+title:
+  de: Stellt der Stromverbrauch der künstlichen Intelligenz eine Gefahr für die Energiestrategie 2050 dar?
+  fr: La consommation électrique des intelligences artificielles met-elle en danger la Stratégie énergétique 2050?
+  it: Il consumo elettrico dell’intelligenza artificiale mette a rischio la Strategia energetica 2050?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über die Auswirkungen von künstlicher Intelligenz auf die Energiestrategie 2050.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die energetischen Auswirkungen von künstlicher Intelligenz sowie mögliche Begleitmassnahmen.
+      facts: [f1, f4]
+    - text: Laut Begründung führt der Einsatz von KI zu einer deutlichen Steigerung des Energieverbrauchs, insbesondere des Stromverbrauchs.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über künstliche Intelligenz.
+      facts: [f1]
+    - text: Es geht um die Auswirkungen auf die Energiestrategie 2050.
+      facts: [f1]
+    - text: Laut Begründung braucht künstliche Intelligenz viel Strom.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur les répercussions de l'intelligence artificielle sur la Stratégie énergétique 2050.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les répercussions énergétiques de l'intelligence artificielle ainsi que d'éventuelles mesures d'accompagnement.
+      facts: [f1, f4]
+    - text: Selon le développement, l'utilisation de l'IA entraîne une augmentation significative de la consommation d'énergie, en particulier de l'électricité.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur l'intelligence artificielle.
+      facts: [f1]
+    - text: Il s'agit des effets sur la Stratégie énergétique 2050.
+      facts: [f1]
+    - text: Selon le développement, l'intelligence artificielle consomme beaucoup d'électricité.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sulle ripercussioni dell'intelligenza artificiale sulla Strategia energetica 2050.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle ripercussioni energetiche dell'intelligenza artificiale e sulle possibili misure di accompagnamento.
+      facts: [f1, f4]
+    - text: Secondo la motivazione, l'impiego dell'IA porta a un aumento significativo del consumo energetico, in particolare di quello elettrico.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sull'intelligenza artificiale.
+      facts: [f1]
+    - text: Riguarda gli effetti sulla Strategia energetica 2050.
+      facts: [f1]
+    - text: Secondo la motivazione, l'intelligenza artificiale consuma molta elettricità.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Auswirkungen des Einsatzes von künstlicher Intelligenz auf die Energiestrategie 2050 sowie mögliche Begleitmassnahmen aufzeigen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, welche Auswirkung der Einsatz von künstlicher Intelligenz (KI), insbesondere von generativer, auf die Energiestrategie 2050 haben könnte und wie man diese Entwicklungen begleiten könnte.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Einsatz von KI zu einer deutlichen Steigerung des Stromverbrauchs führt.
+  quote: Der massive Einsatz von KI, sei sie klassisch oder generativ, führt zu einer deutlichen Steigerungen des Energieverbrauchs, insbesondere des Stromverbrauchs.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnte der Stromverbrauch durch Rechenzentren, KI und Kryptowährungen bis 2026 auf 590 Terawattstunden steigen.
+  quote: Gemäss der Internationalen Energieagentur könnte der Stromverbrauch im Zusammenhang mit Rechenzentren, KI und Kryptowährungen bis 2026 auf 590 Terawattstunden ansteigen – dies gegenüber 160 Terawattstunden im Jahr 2022.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Der geforderte Bericht soll die energetischen Auswirkungen der KI beziffern sowie Risiken für die CO2-Neutralität und die Energiestrategie darstellen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht die aktuelle und künftige energetische Auswirkung der KI, insbesondere der generativen KI, zu beziffern. Der Bericht soll die möglichen Szenarien und die Risiken für die Energiestrategie und die CO2-Neutralität präzise darstellen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Der Bundesrat beantragt die Annahme des Postulates.
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: deutlich
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 28.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 52ce9822a80f
+    kindHashes:
+      teaser: 1e00267cc381
+      summary: e30d200985fa
+      summaryEasy: 8de5ce3406de
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«sowie mögliche Begleitmassnahmen»: Die Zitate verlangen Begleitung der Entwicklungen, nicht Begleitmassnahmen. Das Postulat selbst verlangt keine Begleitmassnahmen, sondern wie man die Entwicklungen begleiten könnte.'
+    usage:
+      inputTokens: 9583
+      outputTokens: 1712
+      seconds: 8.5
+      calls: 6
+      chf: 0.010886
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1813fe52e5fc2168
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244679
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14232
+    outputTokens: 1847
+    seconds: 19.7
+    calls: 8
+    chf: 0.003585
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«deutlichen Steigerung des Stromverbrauchs»: Das Zitat sagt ''deutliche Steigerungen des Energieverbrauchs, insbesondere des Stromverbrauchs'', nicht nur des Stromverbrauchs.'
+    previous:
+      de.summary.2: Laut Begründung führt der Einsatz von KI zu einer deutlichen Steigerung des Stromverbrauchs.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+    previous:
+      summary:
+      - Das Postulat verlangt vom Bundesrat einen Bericht über die energetischen Auswirkungen von künstlicher Intelligenz sowie mögliche Begleitmassnahmen.
+      - Laut Begründung führt der Einsatz von KI zu einer deutlichen Steigerung des Energieverbrauchs, insbesondere des Stromverbrauchs.
+      - Der Bundesrat beantragt die Annahme des Postulates.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1923
+        outputTokens: 239
+        seconds: 2.7
+        calls: 1
+        chf: 0.00048
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

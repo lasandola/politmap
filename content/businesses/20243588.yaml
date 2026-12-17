@@ -1,0 +1,339 @@
+# KI-Texte zu Geschäft 24.3588, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243588
+number: '24.3588'
+title:
+  de: Mehr Sicherheit durch Belebung der Bundesterrasse
+  fr: Animer la Terrasse fédérale pour instaurer davantage de sécurité
+  it: Animare la terrazza di Palazzo federale per aumentarne la sicurezza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Bundesrat die Bundesterrasse für einen renommierten Pop-up Betrieb öffnet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Freigabe der Bundesterrasse für einen renommierten Pop-up Betrieb.
+      facts: [f1]
+    - text: Laut Begründung führen Lärm, Littering und Urinieren an Bundesgebäuden zu unschönen Begleiterscheinungen.
+      facts: [f2]
+    - text: Laut Begründung solle eine geordnete Bespielung durch eine verantwortliche Wirtenschaft die Situation verbessern.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert einen Pop-up Betrieb auf der Bundesterrasse.
+      facts: [f1]
+    - text: Laut Begründung gibt es dort Lärm und Littering.
+      facts: [f2]
+    - text: Laut Begründung solle ein Wirt die Situation verbessern.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande que le Conseil fédéral libère la Terrasse fédérale pour un restaurant éphémère de renom.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la Terrasse fédérale soit libérée pour un restaurant éphémère de renom.
+      facts: [f1]
+    - text: Selon le développement, le bruit, le littering et l'urine contre les bâtiments fédéraux entraînent des effets collatéraux fâcheux.
+      facts: [f2]
+    - text: Selon le développement, une occupation ordonnée par un tenancier responsable permettrait d'améliorer la situation.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un restaurant éphémère sur la Terrasse fédérale.
+      facts: [f1]
+    - text: Selon le développement, il y a là-bas du bruit et du littering.
+      facts: [f2]
+    - text: Selon le développement, un tenancier devrait améliorer la situation.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che il Consiglio federale apra la terrazza di Palazzo federale per un'attività pop up rinomata.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'autorizzazione a esercitare un'attività di ristorazione pop up rinomata sulla terrazza di Palazzo federale.
+      facts: [f1]
+    - text: Secondo la motivazione, rumori, rifiuti e tracce di urina sugli edifici federali portano a spiacevoli conseguenze.
+      facts: [f2]
+    - text: Secondo la motivazione, l'allestimento di un'attività gestita da un operatore responsabile migliorerebbe la situazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un'attività pop up sulla terrazza di Palazzo federale.
+      facts: [f1]
+    - text: Secondo la motivazione, in quel luogo ci sono rumori e rifiuti.
+      facts: [f2]
+    - text: Secondo la motivazione, un gestore dovrebbe migliorare la situazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Bundesterrasse für einen renommierten Pop-up Betrieb zu öffnen.
+  quote: Ich fordere den Bundesrat auf, die Bundesterrasse für eine Bespielung durch einen renommierten Pop-up Betrieb freizugeben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle ungesteuerte Nutzung der Bundesterrasse zu Lärm, Littering und Urinieren an Bundesgebäuden führt.
+  quote: Littering, Urinieren an die Bundesgebäude und Lärm sind die unschönen Begleiterscheinungen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wird eine geordnete Bespielung durch eine verantwortliche Wirtenschaft als Mittel zur Verbesserung der Situation vorgeschlagen.
+  quote: Durch die geordnete Bespielung der Bundesterrasse und eine verantwortliche Wirtin oder einen verantwortlichen Wirt könnten die Verhältnisse schnell und nachhaltig verbessert werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat sich die Begleitgruppe «Kleine Schanze» bisher immer gegen einen Pop-up-Betrieb auf der Bundesterrasse ausgesprochen.
+  quote: Die gesamte Begleitgruppe hat sich bisher immer gegen eine Bespielung bzw. einen Pop-up-Betrieb auf der Bundesterrasse ausgesprochen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte die Nutzung des öffentlichen Raums rund um das Bundeshaus im Rahmen einer tripartiten Zusammenarbeit regeln.
+  quote: Im Rahmen der tripartiten Zusammenarbeit soll die Nutzung des öffentlichen Raums rund um das Bundeshaus, wozu auch die Bundesterrasse gehört, einvernehmlich geregelt
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 3fda51d13632
+    kindHashes:
+      teaser: 0f68bfca4c4f
+      summary: 40ee8ad88814
+      summaryEasy: 34b6404f8b78
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9330
+      outputTokens: 2333
+      seconds: 17.6
+      calls: 6
+      chf: 0.012597
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«contre les bâtiments fédéraux»: Der deutsche Satz sagt nur ''an Bundesgebäuden'', nicht ''gegen Bundesgebäude''. ''Urinieren an'' beschreibt den Ort, nicht die Richtung gegen etwas.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«et du littering»: Der deutsche Satz sagt nur ''Lärm'', nicht ''Lärm und Littering''. Das ''et du littering'' ist eine zusätzliche Tatsache, die im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«di ristorazione»: Der deutsche Satz sagt nicht, dass es sich um ein Gastronomiebetrieb handelt, nur um einen Pop-up Betrieb.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sugli edifici federali»: Der deutsche Satz sagt ''an Bundesgebäuden'', die Übersetzung sagt ''auf den Bundesgebäuden'' (Spuren auf den Gebäuden statt an den Gebäuden).'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«in quel luogo»: Der deutsche Satz sagt ''dort'' im Sinne von an diesem Ort, die Übersetzung suggeriert ''an diesem Ort'' allgemein, aber der deutsche Satz bezieht sich auf die Bundesterrasse. Eigentlich ok, aber ''in quel luogo'' ist ungenau. Nein, eigentlich ok.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1a843fc9bcc78b06
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243588
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121004'
+    business: 20260040
+    de:
+      name: Bundesamt für Bauten und Logistik
+      abbreviation: BBL
+    fr:
+      name: Office fédéral des constructions et de la logistique
+      abbreviation: OFCL
+    it:
+      name: Ufficio federale delle costruzioni e della logistica
+      abbreviation: UFCL
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17244
+    outputTokens: 1591
+    seconds: 18.2
+    calls: 8
+    chf: 0.004085
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«die aktuelle ungesteuerte Nutzung»: Die Begründung nennt Lärm, Littering und Urinieren als Begleiterscheinungen, erwähnt aber nicht ''aktuelle ungesteuerte Nutzung'' als deren Ursache.'
+    previous:
+      de.summary.2: Laut Begründung führen die aktuelle ungesteuerte Nutzung zu Lärm, Littering und Urinieren an Bundesgebäuden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

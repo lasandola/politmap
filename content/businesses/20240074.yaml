@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 24.074, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240074
+number: '24.074'
+title:
+  de: UVG (Finanzierung der Stiftung Entschädigungsfonds für Asbestopfer). Änderung
+  fr: LAA (Financement de la Fondation Fonds d'indemnisation pour les victimes de l'amiante). Modification
+  it: LAINF (Finanziamento della fondazione Fondo per le vittime dell’amianto). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will, dass die Suva die Stiftung Entschädigungsfonds für Asbestopfer finanziell unterstützen kann.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat schlägt eine Änderung des Unfallversicherungsgesetzes (UVG) vor, damit die Suva die Stiftung Entschädigungsfonds für Asbestopfer finanziell unterstützen kann.
+      facts: [f1]
+    - text: Damit sollen Opfer von asbestbedingten Erkrankungen ohne Versicherungsschutz unterstützt werden.
+      facts: [f2]
+    - text: Laut Bundesrat darf die Suva dafür nur Mehreinnahmen aus der Versicherung gegen Berufsunfälle und Berufskrankheiten verwenden.
+      facts: [f3]
+    - text: Der Suva-Rat entscheidet allein über die Unterstützung der Stiftung.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will ein Gesetz ändern.
+      facts: [f1]
+    - text: Die Suva soll eine Stiftung für Asbestopfer mit Geld unterstützen.
+      facts: [f1]
+    - text: Das Geld ist für Opfer ohne Versicherungsschutz.
+      facts: [f2]
+    - text: Die Suva darf nur Mehreinnahmen aus der Berufsunfallversicherung nutzen.
+      facts: [f3]
+    - text: Der Suva-Rat entscheidet über die Unterstützung.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut que la Suva puisse soutenir financièrement la fondation Fonds d’indemnisation des victimes de l’amiante.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose de modifier la loi sur l’assurance-accidents (LAA) afin que la Suva puisse soutenir financièrement la fondation Fonds d’indemnisation des victimes de l’amiante.
+      facts: [f1]
+    - text: L'objectif est de soutenir les victimes de maladies liées à l'amiante qui ne bénéficient pas d'une couverture d'assurance.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la Suva ne pourra utiliser à cet effet que les excédents de recettes résultant de l'assurance contre les accidents et les maladies professionnels.
+      facts: [f3]
+    - text: Le Conseil de la Suva décide seul du soutien à la fondation.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier une loi.
+      facts: [f1]
+    - text: La Suva doit soutenir financièrement une fondation pour les victimes de l'amiante.
+      facts: [f1]
+    - text: L'argent est pour les victimes sans couverture d'assurance.
+      facts: [f2]
+    - text: La Suva ne peut utiliser que les excédents de l'assurance accidents professionnels.
+      facts: [f3]
+    - text: Le Conseil de la Suva décide du soutien.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole che la Suva possa sostenere finanziariamente la fondazione Fondo per le vittime dell’amianto.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di modificare la legge federale sull’assicurazione contro gli infortuni (LAINF) affinché la Suva possa sostenere finanziariamente la fondazione Fondo per le vittime dell’amianto.
+      facts: [f1]
+    - text: L'obiettivo è sostenere le vittime di malattie legate all’amianto prive di copertura assicurativa.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la Suva potrà utilizzare a tale scopo esclusivamente le eccedenze dei ricavi provenienti dall’assicurazione contro gli infortuni e le malattie professionali.
+      facts: [f3]
+    - text: Il consiglio della Suva decide autonomamente in merito al sostegno della fondazione.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare una legge.
+      facts: [f1]
+    - text: La Suva deve sostenere con denaro una fondazione per le vittime dell’amianto.
+      facts: [f1]
+    - text: Il denaro è per le vittime senza copertura assicurativa.
+      facts: [f2]
+    - text: La Suva può usare solo le eccedenze dei ricavi dell’assicurazione infortuni professionali.
+      facts: [f3]
+    - text: Il consiglio della Suva decide sul sostegno.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt eine Änderung des Unfallversicherungsgesetzes (UVG) vor, damit die Suva die Stiftung Entschädigungsfonds für Asbestopfer (EFA) finanziell unterstützen kann.
+  quote: Für ihre langfristige Sicherung schlägt der Bundesrat vor, das Unfallversicherungsgesetz (UVG) zu ändern, damit sich die Suva daran beteiligen kann.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die finanzielle Beteiligung der Suva soll Opfer von asbestbedingten Erkrankungen unterstützen, die keinen Versicherungsschutz haben.
+  quote: Damit kann sich die Suva an der Entschädigung der Opfer von asbestbedingten Erkrankungen, die nicht durch die Versicherung gedeckt sind, finanziell beteiligen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat darf die Suva für diesen Zweck nur Mehreinnahmen aus der Versicherung gegen Berufsunfälle und Berufskrankheiten verwenden.
+  quote: Gemäss neuem Artikel 67b UVG darf die Suva jedoch nur die Mehreinnahmen aus der Versicherung gegen Berufsunfälle und Berufskrankheiten dafür aufwenden, damit die Versicherungsprämien unbeeinflusst bleiben.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Entscheidung über die Unterstützung der Stiftung EFA obliegt allein dem Suva-Rat.
+  quote: Der Suva-Rat hat die ausschliessliche Kompetenz zu entscheiden, ob und in welchem Umfang die Stiftung EFA finanziell unterstützt wird.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 40f8af939bb9
+    kindHashes:
+      teaser: ffeab7becff4
+      summary: a09b1a83170a
+      summaryEasy: c185fae930e0
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5534
+      outputTokens: 1127
+      seconds: 4.5
+      calls: 3
+      chf: 0.006701
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«ne pourra utiliser»: Der deutsche Satz sagt ''darf... verwenden'' (Erlaubnis), die Übersetzung sagt ''ne pourra utiliser'' (Verbot/Einschränkung der Möglichkeit), was eine Verneinung hinzufügt'
+      kind: negation
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«accidents professionnels»: Der deutsche Satz sagt ''Berufsunfallversicherung'', die Übersetzung sagt ''assurance accidents professionnels'' (Versicherung gegen Berufsunfälle), was nur einen Teil der deutschen Bedeutung abdeckt; fehlt ''et maladies professionnels'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«infortuni professionali»: Der deutsche Satz sagt ''Berufsunfallversicherung'' (Versicherung gegen Berufsunfälle und Berufskrankheiten), die Übersetzung reduziert dies auf ''infortuni professionali'' (Berufsunfälle), lässt die Berufskrankheiten weg'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:25+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:83f58d4daefcaee4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240074
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7348
+    outputTokens: 1414
+    seconds: 14.0
+    calls: 4
+    chf: 0.002035
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
