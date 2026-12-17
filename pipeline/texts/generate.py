@@ -102,17 +102,20 @@ ISSUES = (
 )
 
 
-def check_schema(ids: list[str], kinds: bool = False) -> dict:
+def check_schema(ids: list[str], kinds: bool = False, reason_first: bool = False) -> dict:
     """Schema der KI-Prüfung: genau ein Urteil pro Satz, mit den IDs der zu prüfenden Sätze.
     «ok» mit leeren words und reason heisst: kein Befund. kinds: fr und it, mit der Art der
-    Abweichung (TRANSLATION_KINDS, bei «ok» "none")."""
-    item: dict = {
-        "id": {"type": "string", "enum": list(ids)},
-        "verdict": {"type": "string", "enum": list(VERDICTS)},
-    }
+    Abweichung (TRANSLATION_KINDS, bei «ok» "none"). reason_first: reason vor verdict, damit
+    das Modell zuerst begründet (Kandidat der Prüfung de, check_messages)."""
+    item: dict = {"id": {"type": "string", "enum": list(ids)}}
+    if reason_first:
+        item["reason"] = {"type": "string"}
+    item["verdict"] = {"type": "string", "enum": list(VERDICTS)}
     if kinds:
         item["kind"] = {"type": "string", "enum": ["none", *TRANSLATION_KINDS]}
-    item |= {"words": {"type": "string"}, "reason": {"type": "string"}}
+    item["words"] = {"type": "string"}
+    if not reason_first:
+        item["reason"] = {"type": "string"}
     return {
         "type": "object",
         "properties": {
@@ -1201,12 +1204,29 @@ def sentence_ids(record: dict, settings: TextSettings) -> dict[str, tuple[str, s
     return out
 
 
+def _field_label(settings: TextSettings, name: str) -> str:
+    """Deutsche Bezeichnung eines Quellfelds (source.field_labels), sonst der Feldname."""
+    labels = settings.raw["source"].get("field_labels") or {}
+    return str(labels.get(name, name))
+
+
+def _official_candidate(src: BusinessSource, settings: TextSettings, lang: str) -> str:
+    """Amtliche Angaben für den Kandidaten der Prüfung de: wie _official, dazu der Antrag des
+    Bundesrats aus den Rohdaten (Feld responseProposal), wenn es einen gibt."""
+    text = _official(src, lang)
+    proposal = (src.fields.get(lang) or {}).get("responseProposal")
+    if proposal:
+        text += f"\n{_field_label(settings, 'responseProposal')} (amtlich): {proposal}"
+    return text
+
+
 def check_messages(
     src: BusinessSource,
     record: dict,
     settings: TextSettings,
     only: list[str] | None = None,
     lang: str | None = None,
+    candidate: str | None = None,
 ) -> tuple[str, str]:
     """Auftrag an die KI-Prüfung für eine Sprache (Standard: die deutsche Fassung), eine enge
     Frage pro Satz: Widerspruch oder neue Tatsache?
@@ -1214,9 +1234,15 @@ def check_messages(
     de (config/prompts/check.md): amtliche Angaben und jeder deutsche Satz mit seiner ID und
     den wörtlichen Zitaten seiner Fakten, ohne die ganze Quelle. fr, it
     (check_translation.md): amtliche Angaben dieser Sprache, Begriffsliste und jeder Satz mit
-    ID und darunter dem deutschen Satz. only: nur diese Sätze (Nachfrage)."""
+    ID und darunter dem deutschen Satz. only: nur diese Sätze (Nachfrage).
+
+    candidate: Auftrag des Kandidaten für de (Fehleranalyse vom 16.12.2026, M2; heute
+    config/prompts/messung/check.md, nur in der Messung): Zitate mit deutschem Feldnamen
+    (source.field_labels), Antrag des Bundesrats bei den amtlichen Angaben und die
+    Begriffsliste. Für fr und it ohne Wirkung."""
     base = settings.base_language
     lang = lang or base
+    labelled = candidate is not None and lang == base
     facts = {x["id"]: x for x in record["facts"]}
     where = sentence_ids(record, settings)
     lines = []
@@ -1228,13 +1254,20 @@ def check_messages(
         if lang == base:
             for i in s["facts"]:
                 x = facts.get(i)
-                lines.append(
-                    f"    Zitat ({x['field']}): «{x['quote']}»" if x else f"    {i}: kein Zitat"
-                )
+                if not x:
+                    lines.append(f"    {i}: kein Zitat")
+                    continue
+                name = _field_label(settings, x["field"]) if labelled else x["field"]
+                lines.append(f"    Zitat ({name}): «{x['quote']}»")
         else:
             german = (record["texts"].get(base) or {}).get(kind) or []
             de = german[n - 1]["text"] if n <= len(german) else "(fehlt)"
             lines.append(f"    Deutscher Satz: {de}")
+    if labelled:
+        user = f"Amtliche Angaben:\n{_official_candidate(src, settings, base)}"
+        user += _glossary_block(src, [base])
+        user += "\n\nSätze:\n" + "\n".join(lines)
+        return candidate, user
     if lang == base:
         user = f"Amtliche Angaben:\n{_official(src, base)}\n\nSätze:\n" + "\n".join(lines)
         return settings.prompts["check"], user

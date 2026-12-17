@@ -20,9 +20,17 @@ Prüfaufträge:
 - eng: nur die enge Frage pro Satz (Widerspruch oder neue Tatsache?), ohne zweite Meinung,
   Nachfrage und Korrektur. Seit texts.yaml 0.12.0 ist das die Frage der KI-Prüfung im Lauf
   (config/prompts/check.md, check_translation.md); produktion rechnet zusätzlich wie der Lauf.
+- kandidat: wie eng, in de aber der Kandidat (Fehleranalyse vom 16.12.2026, M2):
+  config/prompts/messung/check.md, Zitate mit deutschem Feldnamen, Antrag des Bundesrats,
+  Begriffsliste, Begründung vor dem Urteil (generate.check_messages, candidate). fr und it
+  wie eng. Im Lauf gilt der Kandidat erst, wenn er freigegeben und nach check.md übernommen ist.
+
+languages: Die Messung kann sich auf Sprachen beschränken (z. B. nur de, wo die KI-Prüfung
+sperrt). Eingebaut, geprüft und gezählt wird dann nur in diesen Sprachen.
 """
 
 import copy
+import dataclasses
 import difflib
 import hashlib
 import json
@@ -32,7 +40,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..paths import DATA
+from ..paths import CONFIG, DATA
 from . import llm, store
 from .budget import Budget
 from .generate import (
@@ -48,7 +56,9 @@ from .llm import LlmClient, ModelError, Usage, make_client
 from .settings import TEXT_KINDS, Model, TextSettings
 
 MESSUNG = DATA / "texts" / "messung"
-MODES = ("produktion", "eng")
+MODES = ("produktion", "eng", "kandidat")
+# Aufträge der Messung, nicht Teil der Prompts der Texte (ändern prompt_version nicht)
+CANDIDATE_PROMPTS = CONFIG / "prompts" / "messung"
 
 # Eingebaute Fehler: pro Art und Sprache Paare (Muster, Ersatz). Ersetzt wird der erste Treffer
 # im Satz (frühester über alle Muster der Art), mit gleicher Grossschreibung am Wortanfang.
@@ -312,26 +322,59 @@ def affected(mutations: list[dict], settings: TextSettings) -> set[str]:
 # --- enger Prüfauftrag ------------------------------------------------------------------
 
 
-def load_prompts(settings: TextSettings) -> dict[str, str]:
-    """Aufträge der engen Prüfung: dieselben wie im Lauf (config/prompts/check*.md)."""
-    return {
+def load_prompts(
+    settings: TextSettings, candidate: bool = False, candidate_dir: Path = CANDIDATE_PROMPTS
+) -> dict[str, str]:
+    """Aufträge der engen Prüfung: dieselben wie im Lauf (config/prompts/check*.md). candidate:
+    dazu der Kandidat für de (config/prompts/messung/check.md, nur für die Einstellung
+    kandidat gelesen: Ohne Kandidat darf der Ordner fehlen)."""
+    out = {
         "verify": settings.prompts["check"],
         "verify_translation": settings.prompts["check_translation"],
     }
+    if candidate:
+        out["candidate"] = (candidate_dir / "check.md").read_text(encoding="utf-8")
+    return out
+
+
+def prompt_label(text: str) -> str:
+    """Kurzer Hash eines Auftrags für den Bericht: welcher Kandidat gemessen wurde."""
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
 def verify_messages(
-    src, record: dict, settings: TextSettings, prompts: dict, lang: str, only: list[str]
+    src,
+    record: dict,
+    settings: TextSettings,
+    prompts: dict,
+    lang: str,
+    only: list[str],
+    candidate: bool = False,
 ) -> tuple[str, str]:
-    """Enger Auftrag für eine Sprache, wie im Lauf (generate.check_messages)."""
-    return check_messages(src, record, settings, only=only, lang=lang)
+    """Enger Auftrag für eine Sprache, wie im Lauf (generate.check_messages); candidate: in de
+    der Kandidat (prompts["candidate"])."""
+    return check_messages(
+        src,
+        record,
+        settings,
+        only=only,
+        lang=lang,
+        candidate=prompts["candidate"] if candidate else None,
+    )
 
 
 def verify_check(
-    src, record: dict, settings: TextSettings, prompts: dict, model: Model, client: LlmClient
+    src,
+    record: dict,
+    settings: TextSettings,
+    prompts: dict,
+    model: Model,
+    client: LlmClient,
+    candidate: bool = False,
 ) -> tuple[dict[str, list[dict]], Usage, list[str]]:
-    """Enger Prüfauftrag pro Sprache, eine Nachfrage für fehlende Urteile.
-    Ergebnis: Meldungen pro Satz, Verbrauch, Sätze ohne Urteil."""
+    """Enger Prüfauftrag pro Sprache, eine Nachfrage für fehlende Urteile. candidate: in de der
+    Kandidat, mit Begründung vor dem Urteil. Ergebnis: Meldungen pro Satz, Verbrauch, Sätze
+    ohne Urteil."""
     where = sentence_ids(record, settings)
     flags: dict[str, list[dict]] = {}
     usage = Usage()
@@ -341,14 +384,15 @@ def verify_check(
         for _attempt in range(2):
             if not asked:
                 break
-            system, user = verify_messages(src, record, settings, prompts, lang, asked)
+            system, user = verify_messages(src, record, settings, prompts, lang, asked, candidate)
             kinds = lang != settings.base_language
+            reason_first = candidate and not kinds
             try:
                 data, u = client.complete_json(
                     model,
                     system,
                     user,
-                    check_schema(asked, kinds),
+                    check_schema(asked, kinds, reason_first),
                     "check",
                     _check_validator(asked, kinds),
                 )
@@ -557,8 +601,10 @@ def _run_items(res, budget, client, items, settings, prompts, max_chf, log) -> N
             break
         start = budget.start()
         work = apply(record, mutations, settings)
-        if config.mode == "eng":
-            flags, usage, missing = verify_check(src, work, settings, prompts, config.model, client)
+        if config.mode in ("eng", "kandidat"):
+            flags, usage, missing = verify_check(
+                src, work, settings, prompts, config.model, client, config.mode == "kandidat"
+            )
             raw = None
         else:
             raw, flags, usage, missing = production_check(src, work, settings, config.model, client)
@@ -703,6 +749,20 @@ def report(results: list[Result], label: str, mutations_total: int) -> str:
     return "\n".join(lines) + "\n"
 
 
+def restrict(settings: TextSettings, languages: list[str] | None) -> TextSettings:
+    """Einstellungen nur mit diesen Sprachen (Reihenfolge wie languages). Die Ausgangssprache
+    bleibt immer dabei und vorn: Sonst wäre fr die Ausgangssprache (base_language)."""
+    if not languages:
+        return settings
+    unknown = sorted(set(languages) - set(settings.languages))
+    if unknown:
+        raise SystemExit(f"Unbekannte Sprache: {', '.join(unknown)}")
+    if settings.base_language not in languages:
+        raise SystemExit(f"Die Ausgangssprache {settings.base_language} gehört immer dazu")
+    keep = [la for la in settings.languages if la in languages]
+    return dataclasses.replace(settings, raw={**settings.raw, "languages": keep})
+
+
 def prepare(
     sources: dict, settings: TextSettings, content: Path, per_language: int
 ) -> tuple[list[tuple[object, dict, list[dict]]], list[str]]:
@@ -731,9 +791,12 @@ def run(
     out_dir: Path | None = None,
     dry_run: bool = False,
     prompts: dict | None = None,
+    languages: list[str] | None = None,
 ) -> str:
     """Messung über alle Einstellungen, parallel (je ein Client), Kostendeckel max_chf über
-    alle zusammen, gleich verteilt. Gibt den Bericht zurück; Einzelheiten unter out_dir."""
+    alle zusammen, gleich verteilt. languages: nur diese Sprachen (restrict). Gibt den
+    Bericht zurück; Einzelheiten unter out_dir."""
+    settings = restrict(settings, languages)
     items, skipped = prepare(sources, settings, content, per_language)
     if not items:
         raise SystemExit(f"Keine Texte unter {content} für {label}")
@@ -743,8 +806,10 @@ def run(
     (out_dir / "fehler.json").write_text(
         json.dumps(mutations, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
-    head = f"{len(items)} Geschäfte, {len(mutations)} eingebaute Fehler" + (
-        f", ohne Texte: {', '.join(skipped)}" if skipped else ""
+    head = (
+        f"{len(items)} Geschäfte, {len(mutations)} eingebaute Fehler, "
+        f"Sprachen {', '.join(settings.languages)}"
+        + (f", ohne Texte: {', '.join(skipped)}" if skipped else "")
     )
     print(head)
     if dry_run:
@@ -756,7 +821,10 @@ def run(
     for c in configs:
         if c.model.family in families:
             raise SystemExit(f"{c.name}: gleiche Modellfamilie wie ein schreibendes Modell")
-    prompts = prompts or load_prompts(settings)
+    with_candidate = any(c.mode == "kandidat" for c in configs)
+    prompts = prompts or load_prompts(settings, candidate=with_candidate)
+    if with_candidate:
+        head += f", Kandidat {prompt_label(prompts['candidate'])} (config/prompts/messung/check.md)"
     lock = threading.Lock()
 
     def log(msg: str) -> None:
