@@ -27,6 +27,15 @@ name: Inhalte
 # - Vorabprobe (M4, 17.12.2026): Der erste Schritt prüft vor allem anderen die Nummer des
 #   Entwurfs und ob die Variable SITE_URL gesetzt ist (nur ob, nicht der Wert) und nennt, was
 #   fehlt. Secrets braucht der Workflow nicht, Pull Requests legt er keine an.
+# - checks texts (M1, 17.12.2026): Nach «KI-Texte übernehmen und prüfen» prüft checks/ die
+#   geänderten Dateien gegen die Rohdaten (Zitat im amtlichen Text, Name eines Ratsmitglieds).
+#   Ein Befund, den die Datei auf main noch nicht hatte, lässt den Entwurf scheitern (Meldung
+#   mit Nummer, Textart, Sprache und Code, nie Satztext). checks ist keine KI; Zitat- und
+#   Namensregeln lassen sich nie übersteuern (docs/texte.md). Alte Befunde der Datei sperren den
+#   Entwurf nicht, sie stehen nur als Hinweis da.
+# - Störungen (M7): Der Job «Störungen» meldet einen roten Lauf als Issue «Störung: Inhalte …»
+#   und schliesst es mit dem nächsten grünen. Kein Nachversuch: Ein Mensch schickt den Entwurf
+#   gerade ab und sieht das Ergebnis im Redaktionszugang.
 
 on:
   workflow_dispatch:
@@ -158,6 +167,30 @@ jobs:
           fi
           [ "$status" -eq 0 ] || { echo "::error::KI-Texte nicht übernommen (Grund in der Zusammenfassung)"; exit "$status"; }
           uv run pytest -q -p no:cacheprovider tests/test_texts_content.py
+      # M1: Geänderte KI-Texte mit checks/ gegen die Rohdaten. Neue Befunde (gegenüber der Datei
+      # auf main) lassen den Entwurf scheitern; main bleibt unverändert.
+      - name: KI-Texte mit checks prüfen
+        if: steps.apply.outputs.ids != ''
+        run: |
+          mapfile -t files < <(git diff --name-only -- content/businesses)
+          if [ ${#files[@]} -eq 0 ]; then echo "checks texts: keine KI-Texte geändert."; exit 0; fi
+          rc=0
+          uv run python -m checks texts --raw data/raw --files "${files[@]}" \
+            --json "$RUNNER_TEMP/befunde-nachher.json" || rc=$?
+          [ "$rc" -le 1 ] || { echo "::error::checks texts: Rohdaten nicht prüfbar (Exit $rc), Entwurf nicht übernommen"; exit 1; }
+          vorher=()
+          if [ "$rc" -eq 1 ]; then
+            mkdir -p "$RUNNER_TEMP/vorher"
+            for f in "${files[@]}"; do git show "HEAD:$f" > "$RUNNER_TEMP/vorher/${f##*/}"; done
+            rc_old=0
+            uv run python -m checks texts --raw data/raw --files "$RUNNER_TEMP"/vorher/*.yaml \
+              --json "$RUNNER_TEMP/befunde-vorher.json" > /dev/null || rc_old=$?
+            [ "$rc_old" -le 1 ] || { echo "::error::checks texts (Stand main): Exit $rc_old"; exit 1; }
+            vorher=(--vorher "$RUNNER_TEMP/befunde-vorher.json")
+          fi
+          [ -f "$RUNNER_TEMP/befunde-nachher.json" ] || echo '[]' > "$RUNNER_TEMP/befunde-nachher.json"
+          python3 -m deploy textbefunde neu --nachher "$RUNNER_TEMP/befunde-nachher.json" \
+            "${vorher[@]}" --fail
       # Erlaubt: geänderte Seitentexte und die Dateien der Geschäfte im Entwurf, nichts Neues
       - name: Nur erlaubte Dateien
         id: patch
@@ -265,3 +298,17 @@ jobs:
           fi
           gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
           echo "Website-Lauf gestartet." | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Störungen pro Ursache (M7), nur auf main, ohne Nachversuch. Färbt den Lauf nie rot
+  # (continue-on-error in stoerung.yml): Die Redaktion zeigt «übernommen» am Ergebnis des Laufs.
+  stoerung:
+    name: Störungen
+    needs: [pruefen, uebernehmen]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: ./.github/workflows/stoerung.yml
+    with:
+      workflow: inhalte.yml

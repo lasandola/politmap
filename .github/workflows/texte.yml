@@ -52,6 +52,16 @@ name: KI-Texte
 #   Request auf einen Branch, den es nicht gibt. Antwortet GitHub mit «not permitted», fehlt die
 #   Einstellung (11.12.2026 zweimal gescheitert); jede andere Antwort gilt als bestanden, und
 #   der Job «pull-request» erkennt denselben Fehler beim Anlegen noch einmal.
+# - checks texts (M1, 17.12.2026): Vor Übernahme und Push prüft der Schritt «KI-Texte mit checks
+#   prüfen» die geänderten Dateien mit checks/ gegen die Rohdaten (Zitat im amtlichen Text, keine
+#   Namen von Ratsmitgliedern). Ein Befund, den die Datei auf main noch nicht hatte, hält das
+#   Geschäft zurück (Datei wie auf main, neue Datei gelöscht), auch bei publish pr: der Branch
+#   ist öffentlich. Zusammenfassung und Commit nennen nur Nummer, Textart, Sprache und Code.
+# - Fehlerklassen (M6): Ein technischer Fehler beim Anbieter (EndpointError, ModelError) oder
+#   ein Konflikt mit main beim Push ist Klasse B: Der erste Versuch endet grün mit Hinweis
+#   (fertige Texte sind übernommen), der Job «Störungen» startet über «Nachversuch» nach rund
+#   30 Minuten denselben Lauf noch einmal (attempt 2, gleiche Eingaben, nie mode compare); erst
+#   dieser wird rot. Störungen pro Ursache als Issue «Störung: KI-Texte …» (M7).
 
 on:
   workflow_dispatch:
@@ -94,6 +104,10 @@ on:
         description: "compare: Anzahl Geschäfte"
         required: false
         default: "20"
+      attempt:
+        description: "Versuch (1; 2 = automatischer Nachversuch nach Klasse B, wird dann rot)"
+        required: false
+        default: "1"
 
 permissions:
   contents: read
@@ -162,6 +176,7 @@ jobs:
       slug: ${{ steps.set.outputs.slug || steps.inputs.outputs.slug }}
       publish: ${{ steps.inputs.outputs.publish }}
       failed: ${{ steps.texte.outputs.failed }}
+      retry: ${{ steps.k_lauf.outputs.retry }}
     steps:
       - name: Eingaben prüfen
         id: inputs
@@ -499,6 +514,48 @@ jobs:
           bad=$(git status --porcelain --untracked-files=all \
             | grep -v -E '^(\?\?| M) content/businesses/[0-9]+\.yaml$' || true)
           [ -z "$bad" ] || { echo "::error::Prüfung ändert andere Dateien: $bad"; exit 1; }
+      # M1: geänderte Dateien mit checks/ gegen die Rohdaten (alle Legislaturen dieses Laufs).
+      # Nur Befunde, die die Datei auf main nicht schon hatte, halten das Geschäft zurück; die
+      # Datei auf main bleibt (eine neue wird gelöscht). Exit 2 (keine Rohdaten oder
+      # Einzelstimmen): Abbruch, nichts übernommen, weil Namen sonst ungeprüft blieben.
+      - name: KI-Texte mit checks prüfen
+        if: inputs.mode == 'run'
+        run: |
+          mapfile -t files < <(git status --porcelain --untracked-files=all -- content/businesses \
+            | sed -E 's/^.. //' | grep -E '^content/businesses/[0-9]+\.yaml$' || true)
+          if [ ${#files[@]} -eq 0 ]; then echo "checks texts: keine geänderten KI-Texte."; exit 0; fi
+          raw=(data/raw)
+          for d in "$RUNNER_TEMP"/raw/*/; do [ -d "$d" ] && raw+=("$d"); done
+          rc=0
+          uv run python -m checks texts --raw "${raw[@]}" --files "${files[@]}" \
+            --json "$RUNNER_TEMP/befunde-nachher.json" || rc=$?
+          [ "$rc" -le 1 ] || { echo "::error::checks texts: Rohdaten nicht prüfbar (Exit $rc), nichts übernommen"; exit 1; }
+          vorher=()
+          if [ "$rc" -eq 1 ]; then
+            # Dieselben Dateien auf main, zum Vergleich (nur wenn es Befunde gibt)
+            mkdir -p "$RUNNER_TEMP/vorher"
+            for f in "${files[@]}"; do
+              git cat-file -e "HEAD:$f" 2>/dev/null && git show "HEAD:$f" > "$RUNNER_TEMP/vorher/${f##*/}"
+            done
+            old=("$RUNNER_TEMP"/vorher/*.yaml)
+            if [ -e "${old[0]}" ]; then
+              rc_old=0
+              uv run python -m checks texts --raw "${raw[@]}" --files "${old[@]}" \
+                --json "$RUNNER_TEMP/befunde-vorher.json" > /dev/null || rc_old=$?
+              [ "$rc_old" -le 1 ] || { echo "::error::checks texts (Stand main): Exit $rc_old"; exit 1; }
+              vorher=(--vorher "$RUNNER_TEMP/befunde-vorher.json")
+            fi
+          fi
+          [ -f "$RUNNER_TEMP/befunde-nachher.json" ] || echo '[]' > "$RUNNER_TEMP/befunde-nachher.json"
+          python3 -m deploy textbefunde neu --nachher "$RUNNER_TEMP/befunde-nachher.json" "${vorher[@]}" \
+            --hold "$RUNNER_TEMP/zurueck-checks.txt" --markdown "$RUNNER_TEMP/zurueckgehalten-checks.md"
+          while read -r id; do
+            f="content/businesses/$id.yaml"
+            if git cat-file -e "HEAD:$f" 2>/dev/null; then git checkout -q -- "$f"; else rm -f "$f"; fi
+          done < "$RUNNER_TEMP/zurueck-checks.txt"
+          if [ -s "$RUNNER_TEMP/zurueckgehalten-checks.md" ]; then
+            { echo; cat "$RUNNER_TEMP/zurueckgehalten-checks.md"; } >> "$RUNNER_TEMP/zusammenfassung.md"
+          fi
       # Ohne menschliche Prüfung nach main nur, was die Freigabeliste K18 nennt (docs/texte.md,
       # «Direkte Veröffentlichung»). Alles andere bleibt wie auf main und wird gemeldet:
       # withheld mit den Gründen aus der Liste, dazu eigene Codes dieses Schritts:
@@ -588,6 +645,10 @@ jobs:
           fi
           [ -s "$RUNNER_TEMP/zusammenfassung.md" ] || echo "Keine Zusammenfassung (technischer Fehler, siehe Log)." > "$RUNNER_TEMP/zusammenfassung.md"
           touch "$RUNNER_TEMP/zurueckgehalten.md"
+          # Von checks zurückgehalten (M1) gehört in den Commit wie die Liste K18
+          if [ -s "$RUNNER_TEMP/zurueckgehalten-checks.md" ]; then
+            cat "$RUNNER_TEMP/zurueckgehalten-checks.md" >> "$RUNNER_TEMP/zurueckgehalten.md"
+          fi
           # Änderungsliste für den Commit (publish direct): Nummer, neu oder geändert, Prüfung.
           git diff --cached --name-status -- content/businesses > "$RUNNER_TEMP/dateien.txt"
           uv run python - "$RUNNER_TEMP/dateien.txt" > "$RUNNER_TEMP/aenderungen.md" <<'PY'
@@ -611,11 +672,25 @@ jobs:
             ${{ runner.temp }}/aenderungen.md
             ${{ runner.temp }}/zurueckgehalten.md
           retention-days: 1
+      # Technischer Fehler (M6): beim Anbieter (EndpointError, ModelError) Klasse B, der erste
+      # Versuch endet grün und «Nachversuch» startet den Lauf nach rund 30 Minuten noch einmal;
+      # sonst (z. B. SetupError) rot. Fertige, geprüfte Texte werden in jedem Fall übernommen.
       - name: Lauf-Fehler melden
+        id: k_lauf
         if: steps.texte.outputs.failed == 'true'
+        env:
+          ATTEMPT: ${{ inputs.attempt || '1' }}
         run: |
-          echo "::error::Technischer Fehler im Lauf (siehe Zusammenfassung). Fertige, geprüfte Texte werden trotzdem übernommen; erneut starten macht mit den offenen weiter."
-          exit 1
+          echo "Technischer Fehler im Lauf (siehe Zusammenfassung). Fertige, geprüfte Texte werden trotzdem übernommen; erneut starten macht mit den offenen weiter."
+          python3 -m deploy klasse --scope ki-texte --area ki-texte --attempt "$ATTEMPT" \
+            --log "$RUNNER_TEMP/zusammenfassung.md"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
+        with:
+          name: stoerung-ki-texte-erzeugen
+          path: stoerung-befunde/
+          retention-days: 1
+          overwrite: true
 
       # --- mode compare -----------------------------------------------------------------
       - name: Blindvergleich (Infomaniak)
@@ -678,6 +753,8 @@ jobs:
     permissions:
       contents: write  # Commit nach main
       actions: write   # deploy.yml starten (Dashboard KI-Texte), Pushes mit GITHUB_TOKEN lösen nichts aus
+    outputs:
+      retry: ${{ steps.k_push.outputs.retry }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -687,7 +764,10 @@ jobs:
         with:
           name: texte
           path: ${{ runner.temp }}/texte
+      # Ausgabe für die Einordnung (M6): Konflikt mit main oder Störung bei GitHub ist Klasse B.
       - name: Nach main übernehmen
+        id: push
+        continue-on-error: true  # Einordnung im nächsten Schritt
         env:
           GH_TOKEN: ${{ github.token }}
           LABEL: ${{ needs.erzeugen.outputs.label }}
@@ -695,6 +775,8 @@ jobs:
           FAILED: ${{ needs.erzeugen.outputs.failed }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          set -o pipefail
+          {
           patch="$RUNNER_TEMP/texte/texte.patch"
           [[ "$SLUG" =~ ^[0-9]{4}(-[0-9]{4})*$ ]] || { echo "::error::Session fehlt"; exit 1; }
           # Jede Datei im Patch muss content/businesses/<id>.yaml sein, sonst Abbruch.
@@ -740,10 +822,27 @@ jobs:
             echo
             cat "$RUNNER_TEMP/texte/zurueckgehalten.md"
           } >> "$GITHUB_STEP_SUMMARY"
+          } 2>&1 | tee "$RUNNER_TEMP/push.log"
+      - name: Übernahme einordnen
+        id: k_push
+        if: steps.push.outcome == 'failure'
+        env:
+          ATTEMPT: ${{ inputs.attempt || '1' }}
+        run: >
+          python3 -m deploy klasse --scope ki-texte --area push --attempt "$ATTEMPT"
+          --log "$RUNNER_TEMP/push.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
+        with:
+          name: stoerung-ki-texte-uebernehmen
+          path: stoerung-befunde/
+          retention-days: 1
+          overwrite: true
       # Dashboard KI-Texte der Redaktion frisch halten (deploy.yml baut bei Änderungen unter
       # content/businesses/ neu). Die Texte der Website ändern sich erst mit dem nächsten
       # Datenlauf. Ein Fehler hier färbt die übernommenen Texte nicht rot.
       - name: Website bauen (Dashboard KI-Texte)
+        if: steps.push.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           PAUSED: ${{ vars.DEPLOY_PAUSED }}
@@ -838,3 +937,20 @@ jobs:
             echo "::error title=Pull Request nicht erstellt::$why Branch $branch ist gepusht: $compare"
             exit 1
           fi
+
+  # Störungen pro Ursache (M7) und Nachversuch bei Klasse B (M6), nur auf main; abgebrochene oder
+  # verdrängte Läufe melden nichts (Klasse C). Ein Nachversuch übernimmt alle Eingaben
+  # (config/stoerungen.yaml), nie bei mode compare.
+  stoerung:
+    name: Störungen
+    needs: [vorabprobe, erzeugen, uebernehmen, pull-request]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: ./.github/workflows/stoerung.yml
+    with:
+      workflow: texte.yml
+      attempt: ${{ inputs.attempt || '1' }}
+      retry_inputs: ${{ toJSON(inputs) }}

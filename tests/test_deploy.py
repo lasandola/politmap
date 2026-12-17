@@ -350,6 +350,9 @@ def test_website_rebuilds_for_business_texts():
     texte = yaml.safe_load((ROOT / ".github" / "workflows" / "texte.yml").read_text("utf-8"))
     for name, job in texte["jobs"].items():
         rights = job.get("permissions") or {}
+        if name == "stoerung":  # Baustein Störungen: startet nur «Nachversuch» (M6)
+            assert job["uses"] == "./.github/workflows/stoerung.yml"
+            continue
         assert (rights.get("actions") == "write") == (name == "uebernehmen"), name
     last = texte["jobs"]["uebernehmen"]["steps"][-1]
     assert "gh workflow run deploy.yml" in last["run"] and "DEPLOY_PAUSED" in str(last["env"])
@@ -1007,3 +1010,166 @@ def test_inhalte_vorabprobe_first():
     assert steps[0]["name"] == "Vorabprobe"
     assert steps[0]["env"]["HAS_SITE_URL"] == "${{ vars.SITE_URL != '' }}"
     assert "uses" in steps[1] and "checkout" in steps[1]["uses"]
+
+
+# --- Fehlerklassen und Störungen (M1, M2, M6, M7, M10) ----------------------------------------
+
+STOERUNG_CALLERS = {
+    "zeitplan.yml": "zeitplan.yml",
+    "deploy.yml": "deploy.yml",
+    "texte.yml": "texte.yml",
+    "inhalte.yml": "inhalte.yml",
+    "nachkontrolle.yml": "nachkontrolle.yml",
+    "nachversuch.yml": "nachversuch.yml",
+}
+
+
+def _all_workflows():
+    for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        yield path.name, _workflow(path.name), path.read_text("utf-8")
+
+
+def test_issues_write_only_in_stoerung_jobs_and_actions_pinned():
+    for name, wf, _ in _all_workflows():
+        for job_id, job in wf["jobs"].items():
+            rights = job.get("permissions") or {}
+            calls = job.get("uses") == "./.github/workflows/stoerung.yml"
+            inner = name == "stoerung.yml" and job_id == "melden"
+            assert (rights.get("issues") == "write") == (calls or inner), (name, job_id)
+            for step in job.get("steps") or []:
+                if "uses" in step:
+                    assert PINNED.match(step["uses"]), (name, step["uses"])
+                    if "checkout" in step["uses"]:
+                        assert step["with"]["persist-credentials"] is False, name
+        assert wf.get("permissions") == {"contents": "read"}, name
+
+
+def test_every_operations_workflow_ends_with_stoerung():
+    for name, workflow_arg in STOERUNG_CALLERS.items():
+        jobs = _workflow(name)["jobs"]
+        (job,) = [j for j in jobs.values() if j.get("uses") == "./.github/workflows/stoerung.yml"]
+        assert job["with"]["workflow"] == workflow_arg, name
+        assert "!cancelled()" in job["if"] and "refs/heads/main" in job["if"], name
+        assert job["permissions"] == {"contents": "read", "issues": "write", "actions": "write"}
+        assert not job["name"].endswith("run"), name  # deploy zählt nur «… / run»
+    inner = _workflow("stoerung.yml")["jobs"]["melden"]
+    assert inner["continue-on-error"] is True  # färbt keinen Lauf rot (Redaktion, checkedAt)
+    assert "python3 -m deploy stoerung" in inner["steps"][-1]["run"]
+    assert "secrets." not in (ROOT / ".github/workflows/stoerung.yml").read_text("utf-8")
+
+
+def test_klasse_calls_use_known_scopes_and_areas_after_tolerant_steps():
+    from deploy.stoerung import load_config
+
+    cfg = load_config()
+    seen = set()
+    for name, wf, text in _all_workflows():
+        pattern = r"deploy klasse --scope \"?([a-z-]+)(?:-\$COUNCIL)?\"? --area ([a-z-]+)"
+        for m in re.finditer(pattern, text):
+            scope, area = m.groups()
+            assert area in cfg["areas"], (name, area)
+            assert any(s.startswith(scope) for s in cfg["scopes"]), (name, scope)
+            seen.add(area)
+        for job in wf["jobs"].values():
+            steps = job.get("steps") or []
+            for i, step in enumerate(steps):
+                if "deploy klasse" not in str(step.get("run", "")):
+                    continue
+                cond = step["if"]
+                if cond == "steps.texte.outputs.failed == 'true'":
+                    continue  # KI-Texte: der Lauf meldet den Fehler über eine Ausgabe
+                target = re.search(r"steps\.(\w+)\.outcome == 'failure'", cond)[1]
+                ids = {s.get("id"): s for s in steps[:i]}
+                assert ids[target].get("continue-on-error") is True, (name, target)
+    assert {"upload", "rauchtest", "github", "ki-texte", "push", "nachkontrolle"} <= seen
+
+
+def test_deploy_upload_tolerates_class_b_only_via_klasse():
+    wf = _workflow("deploy.yml")
+    upload = wf["jobs"]["upload"]
+    steps = {s.get("id"): s for s in upload["steps"] if s.get("id")}
+    assert "upload.sh" in steps["upload"]["run"] and "tee" in steps["upload"]["run"]
+    assert "pipefail" in steps["upload"]["run"]
+    assert "k_upload.outputs.retry != 'true'" in steps["smoke"]["if"]
+    assert "retry" in upload["outputs"]
+    for job in ("check", "aufraeumen"):
+        assert "needs.upload.outputs.retry != 'true'" in wf["jobs"][job]["if"]
+    assert wf["jobs"]["check"]["with"]["attempt"] == "${{ inputs.attempt || '1' }}"
+    assert "attempt" in wf[True]["workflow_dispatch"]["inputs"]
+    # Build (Prüfbericht) bleibt ohne continue-on-error: Klasse A, sofort rot
+    assert all("continue-on-error" not in s for s in wf["jobs"]["build"]["steps"])
+    assert "continue-on-error" not in wf["jobs"]["build"]
+
+
+def test_pipeline_withholds_texts_only_after_exit_3():
+    wf = _workflow("pipeline.yml")
+    steps = {s.get("name", ""): s for s in wf["jobs"]["run"]["steps"]}
+    run = steps["Export prüfen"]["run"]
+    first, second = run.index("--text-findings"), run.index("verify --withhold-texts")
+    assert first < run.index('[ "$rc" -eq 3 ]') < run.index("--snapshots-from") < second
+    assert "--withhold-texts texte-zurueckhalten.json" in run[run.index("--snapshots-from") :]
+    assert "monitor analyze" in run and "--text-findings" not in run[second:]
+    assert "PARL_API_KEY" not in str(steps["Export prüfen"].get("env"))  # nichts neu laden
+    melden = steps["Zurückgehaltene Texte melden"]
+    assert melden["if"] == "steps.checks.outcome == 'success'"
+    assert "texte-zurueckgehalten-$COUNCIL" in melden["run"]
+    dispatch = wf[True]["workflow_dispatch"]["inputs"]
+    assert {"refresh", "gate", "only_if_changed"} <= set(dispatch)
+    assert dispatch["gate"]["default"] is True
+    assert '[[ "$REFRESH" =~ ^[0-9\\ ]*$ ]]' in steps["Pipeline ausführen"]["run"]
+
+
+def test_ueberwachung_has_no_issue_rights_and_passes_attempt():
+    wf = _workflow("ueberwachung.yml")
+    assert set(wf["jobs"]) == {"site"}
+    assert "attempt" in wf[True]["workflow_call"]["inputs"]
+    assert "attempt" in wf[True]["workflow_dispatch"]["inputs"]
+    nach = _workflow("nachversuch.yml")
+    assert nach["jobs"]["ueberwachung"]["with"]["attempt"] == "2"
+    assert nach["jobs"]["warten"]["timeout-minutes"] <= 45
+    assert "DEPLOY_PAUSED" in str(nach["jobs"]["warten"]["steps"][-1]["env"])
+    assert nach["concurrency"]["cancel-in-progress"] is False
+
+
+def test_texte_and_inhalte_check_texts_before_commit():
+    texte = _workflow("texte.yml")["jobs"]["erzeugen"]["steps"]
+    names = [s.get("name", "") for s in texte]
+    m1 = names.index("KI-Texte mit checks prüfen")
+    assert names.index("Prüfen wie die CI (Befunde der Texte)") < m1
+    assert m1 < names.index("Direkt nur Geschäfte der Freigabeliste (K18)")
+    assert m1 < names.index("Änderungen als Patch")
+    run = texte[m1]["run"]
+    assert "checks texts" in run and "textbefunde neu" in run and "git checkout" in run
+    assert texte[m1]["if"] == "inputs.mode == 'run'"  # auch bei publish pr: Branch ist öffentlich
+    inhalte = _workflow("inhalte.yml")["jobs"]["pruefen"]["steps"]
+    names = [s.get("name", "") for s in inhalte]
+    m1 = names.index("KI-Texte mit checks prüfen")
+    assert names.index("KI-Texte übernehmen und prüfen") < m1 < names.index("Nur erlaubte Dateien")
+    assert "--fail" in inhalte[m1]["run"]
+
+
+def test_nachkontrolle_monthly_per_council_without_cache():
+    wf = _workflow("nachkontrolle.yml")
+    text = (ROOT / ".github" / "workflows" / "nachkontrolle.yml").read_text("utf-8")
+    assert wf[True]["schedule"] == [{"cron": "30 1 1 * *"}]
+    assert {"rat", "sessions", "attempt"} <= set(wf[True]["workflow_dispatch"]["inputs"])
+    job = wf["jobs"]["rat"]
+    assert job["permissions"] == {"contents": "read"} and job["timeout-minutes"] == 90
+    assert job["name"] == "Nachkontrolle ${{ matrix.council }}"
+    assert set(re.findall(r"secrets\.(\w+)", text)) == {"PARL_API_KEY"}
+    assert not any("actions/cache" in s.get("uses", "") for s in wf["jobs"]["rat"]["steps"])
+    steps = {s.get("id"): s for s in job["steps"] if s.get("id")}
+    assert "monitor recheck" in steps["recheck"]["run"] and "--baseline baseline" in steps[
+        "recheck"]["run"]  # fmt: skip
+    assert "deploy from-main" in steps["baseline"]["run"]
+    artifacts = [s["with"]["name"] for s in job["steps"] if "upload-artifact" in s.get("uses", "")]
+    assert artifacts == ["nachkontrolle-${{ matrix.council }}",
+                         "stoerung-nachkontrolle-${{ matrix.council }}"]  # fmt: skip
+
+
+def test_recheck_ignores_business_changes():
+    import yaml
+
+    schedule = yaml.safe_load((ROOT / "config" / "schedule.yaml").read_text("utf-8"))
+    assert "businesses" not in schedule["recheck"]["exit_on"]
+    assert schedule["version"] == "1.4.0"

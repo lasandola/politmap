@@ -1,6 +1,18 @@
 name: Pipeline
 
 # Manuell starten oder aus dem Zeitplan (zeitplan.yml, während der Sessionen).
+#
+# Textbefunde (M2, Entscheid E1 vom 17.12.2026): `checks verify --text-findings` endet mit
+# Exit 3, wenn der Prüfbericht nur wegen KI-Texten rot ist. Dann rechnet der Schritt «Export
+# prüfen» den Export mit denselben Snapshots ohne diese Texte noch einmal (`--withhold-texts`,
+# nichts neu geladen) und prüft ihn ein zweites Mal ohne --text-findings (keine Schleife); nur
+# grün geht weiter. Exit 1 (Zahlen, Schema, Rohdaten) bleibt hart rot. Zurückgehaltene Texte
+# stehen in der Zusammenfassung (Nummer, Textart, Code) und als Befund stoerung-texte-
+# zurueckgehalten-<rat> für die Störung im Zeitplan (stoerung.yml).
+#
+# Von Hand mit refresh (Session-IDs) übernimmt build eine Korrektur, die die Nachkontrolle
+# gemeldet hat (docs/betrieb.md, «Nachkontrolle und Übernahme einer Korrektur»): mit gate (nur
+# mit grünem Prüfbericht), only_if_changed und publish wie der Zeitplan.
 on:
   workflow_call:
     inputs:
@@ -38,6 +50,17 @@ on:
         required: false
       publish:
         description: "Rohdaten und Export als Release ablegen (run und build, für veröffentlichte Stände)"
+        type: boolean
+        default: false
+      refresh:
+        description: "build: diese Session-IDs neu laden (Leerzeichen), z. B. eine Korrektur aus der Nachkontrolle"
+        required: false
+      gate:
+        description: "Nur mit grünem Prüfbericht weiter (Release nur dann)"
+        type: boolean
+        default: true
+      only_if_changed:
+        description: "Release nur bei geändertem Export (wie der Zeitplan)"
         type: boolean
         default: false
 
@@ -115,6 +138,7 @@ jobs:
           REFRESH: ${{ inputs.refresh }}
           ALLOW_EMPTY: ${{ inputs.allow_empty && '--allow-empty' || '' }}
         run: |
+          [[ "$REFRESH" =~ ^[0-9\ ]*$ ]] || { echo "::error::refresh: Session-IDs mit Leerzeichen"; exit 1; }
           case "$COMMAND" in
             run) uv run monitor run --council "$COUNCIL" --session "$SESSION" $ALLOW_EMPTY ;;
             fetch) uv run monitor fetch --council "$COUNCIL" --session "$SESSION" ;;
@@ -125,13 +149,41 @@ jobs:
       # Prüfbericht (Etappe 1, E-P11): Rohdaten prüfen, Export unabhängig nachrechnen, Invarianten.
       # Manuell nur meldend. Im Zeitplan Sperre (7.12.2026, E-P12): Fehler stoppen den
       # Lauf vor Release und Upload, online bleibt der letzte gute Stand.
+      # Textbefunde (M2, E1): Exit 3 = rot nur wegen KI-Texten. Dann Export ohne diese Texte mit
+      # denselben Snapshots (nichts laden, kein API-Schlüssel) und zweite Prüfung ohne
+      # --text-findings. Exit 1 = harter Befund, sofort rot. Die Liste ist immer geschrieben.
       - name: Export prüfen
         id: checks
         if: (inputs.command == 'run' || inputs.command == 'build') && hashFiles('data/last_run.json') != ''
         continue-on-error: ${{ !inputs.gate }}
-        run: >
-          uv run python -m checks verify --export web/public/data/sessions
-          --raw data/raw/parl_ws --out pruefbericht
+        env:
+          COMMAND: ${{ inputs.command }}
+          COUNCIL: ${{ inputs.council }}
+          LEGISLATURE: ${{ inputs.legislature }}
+        run: |
+          verify() {
+            uv run python -m checks verify --export web/public/data/sessions \
+              --raw data/raw/parl_ws --out pruefbericht "$@"
+          }
+          rc=0
+          verify --text-findings texte-zurueckhalten.json || rc=$?
+          [ "$rc" -ne 0 ] || exit 0
+          [ "$rc" -eq 3 ] || exit "$rc"
+          echo "::notice title=Prüfbericht::Rot nur wegen KI-Texten: Export ohne diese Texte wiederholen (E1)"
+          mv pruefbericht pruefbericht-textbefunde
+          cp data/last_run.json last_run_textbefunde.json
+          case "$COMMAND" in
+            build)
+              uv run monitor build --council "$COUNCIL" --legislature "$LEGISLATURE" \
+                --snapshots-from last_run_textbefunde.json --withhold-texts texte-zurueckhalten.json ;;
+            run)
+              sid=$(python3 -c 'import json,re,sys; s=json.load(open(sys.argv[1]))["snapshots"][0]; print(re.search(r"session_(\d+)", s)[1])' last_run_textbefunde.json)
+              uv run monitor analyze --council "$COUNCIL" --session-id "$sid" \
+                --withhold-texts texte-zurueckhalten.json ;;
+            *) echo "::error::Unbekannter Befehl: $COMMAND"; exit 1 ;;
+          esac
+          # Zweite Prüfung: ohne --text-findings, mit der Liste; nur Exit 0 geht weiter.
+          verify --withhold-texts texte-zurueckhalten.json
       - name: Prüfbericht in die Zusammenfassung
         if: always() && (steps.checks.outcome == 'success' || steps.checks.outcome == 'failure')
         env:
@@ -147,6 +199,22 @@ jobs:
           if [ "$OUTCOME" != "success" ]; then
             echo "::warning title=Prüfbericht::Nicht bestanden. Details in der Zusammenfassung und im Artefakt diagnose-$COUNCIL."
           fi
+      # Zurückgehaltene KI-Texte (M2): Hinweis mit Nummer, Textart und Code, nie Satztext; Befund
+      # für die Störung «KI-Text zurückgehalten» (ok ohne Texte, schliesst eine offene Störung).
+      - name: Zurückgehaltene Texte melden
+        if: steps.checks.outcome == 'success'
+        env:
+          COUNCIL: ${{ inputs.council }}
+        run: >
+          python3 -m deploy textbefunde zurueckgehalten texte-zurueckhalten.json
+          --scope "texte-zurueckgehalten-$COUNCIL" --befund stoerung-befunde
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
+        with:
+          name: stoerung-texte-zurueckgehalten-${{ inputs.council }}
+          path: stoerung-befunde/
+          retention-days: 1
+          overwrite: true
       - name: Release-Angaben bestimmen
         id: meta
         if: (inputs.command == 'run' || inputs.command == 'build') && hashFiles('data/last_run.json') != ''
@@ -269,6 +337,8 @@ jobs:
         run: |
           mkdir -p diagnose
           if [ -d pruefbericht ]; then cp -R pruefbericht diagnose/; fi
+          if [ -d pruefbericht-textbefunde ]; then cp -R pruefbericht-textbefunde diagnose/; fi
+          if [ -f texte-zurueckhalten.json ]; then cp texte-zurueckhalten.json diagnose/; fi
           if [ -f data/last_run.json ]; then
             cp data/last_run.json diagnose/
             python3 -c "import json;print('\n'.join(json.load(open('data/last_run.json'))['snapshots']))" \

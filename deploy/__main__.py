@@ -15,9 +15,16 @@ python3 -m deploy assets <Liste> <Verzeichnis> <assets> --out <Datei>
                                                     alte Dateien in assets/ (upload.sh)
 python3 -m deploy freshness --status <status.json> --abruf <abruf.json>
                                                     Frische pro Rat (ueberwachung.yml)
+python3 -m deploy klasse --scope <Bereich> --area <Prüfstelle> --attempt <n> [--log <Datei>]
+                                                    Fehlerklasse eines Schritts (M6)
+python3 -m deploy stoerung --workflow <Datei> --attempt <n> --befunde <Ordner>
+                                                    Störungen als Issues, Nachversuch (M7)
+python3 -m deploy nachversuch --workflow <Datei> --inputs <JSON>  warten, Versuch 2 starten
+python3 -m deploy textbefunde neu|zurueckgehalten …  Textbefunde von checks (M1, M2)
 
-Die Unterbefehle assets (Job «upload») und freshness (Überwachung) laufen nur mit deploy/
-(freshness dazu config/) und python3 ohne uv: deploy/ braucht darum nur die Standardbibliothek.
+Die Unterbefehle assets (Job «upload»), freshness (Überwachung), klasse, stoerung, nachversuch
+und textbefunde laufen nur mit deploy/ (dazu config/) und python3 ohne uv: deploy/ braucht
+darum nur die Standardbibliothek.
 """
 
 import argparse
@@ -94,6 +101,38 @@ def main() -> int:
     w.add_argument("--abruf", type=Path, required=True, help="data/abruf.json der Website")
     w.add_argument("--schedule", type=Path, default=SCHEDULE, help="config/schedule.yaml")
     w.add_argument("--now", default=None, help="UTC-Zeit ISO (Standard: jetzt), für Tests")
+    k = sub.add_parser("klasse", help="Fehlerklasse eines gescheiterten Schritts (M6)")
+    k.add_argument("--scope", required=True, help="Bereich aus config/stoerungen.yaml")
+    k.add_argument("--area", required=True, help="Prüfstelle (areas) aus config/stoerungen.yaml")
+    k.add_argument("--attempt", default="1", help="Versuch (2 = Nachversuch)")
+    k.add_argument("--log", type=Path, action="append", default=[], help="Ausgabe des Schritts")
+    k.add_argument("--exit-code", type=int, default=None)
+    k.add_argument("--out", type=Path, default=Path("stoerung-befunde"), help="Ordner der Befunde")
+    k.add_argument("--recheck-report", type=Path, help="Bericht von monitor recheck (Einzelheiten)")
+    k.add_argument("--retry-input", action="append", default=[], help="Eingabe k=v für Versuch 2")
+    m = sub.add_parser("stoerung", help="Störungen dieses Laufs als Issues melden (M7)")
+    m.add_argument("--workflow", required=True, help="Datei des Workflows, z. B. deploy.yml")
+    m.add_argument("--attempt", default="1")
+    m.add_argument("--befunde", type=Path, default=None, help="Ordner mit Befunden (Artefakte)")
+    m.add_argument(
+        "--retry-inputs", default="", help="Eingaben des Laufs als JSON (toJSON(inputs))"
+    )
+    n = sub.add_parser("nachversuch", help="Warten, dann den Workflow mit attempt=2 starten")
+    n.add_argument("--workflow", required=True)
+    n.add_argument("--inputs", default="{}", help="Eingaben als JSON")
+    t = sub.add_parser("textbefunde", help="Textbefunde von checks (M1, M2)")
+    tsub = t.add_subparsers(dest="mode", required=True)
+    tn = tsub.add_parser("neu", help="Neue Befunde gegenüber main: Geschäfte zurückhalten")
+    tn.add_argument("--nachher", type=Path, required=True, help="checks texts --json nach dem Lauf")
+    tn.add_argument("--vorher", type=Path, default=None, help="… derselben Dateien auf main")
+    tn.add_argument("--hold", type=Path, help="IDs der zurückgehaltenen Geschäfte (eine pro Zeile)")
+    tn.add_argument("--markdown", type=Path, help="Liste für Commit und Pull Request")
+    tn.add_argument("--fail", action="store_true", help="Exit 1 bei neuen Befunden (Inhalte)")
+    tz = tsub.add_parser("zurueckgehalten", help="Texte, die der Export weglässt (M2)")
+    tz.add_argument("liste", type=Path, help="checks verify --text-findings")
+    tz.add_argument("--content", type=Path, default=Path("content/businesses"))
+    tz.add_argument("--scope", default=None, help="Bereich für den Befund der Störung")
+    tz.add_argument("--befund", type=Path, default=None, help="Ordner der Befunde")
     args = parser.parse_args()
 
     if args.command == "select":
@@ -176,6 +215,224 @@ def main() -> int:
             print("\n".join(delete))
     elif args.command == "freshness":
         return _freshness(args, parser)
+    elif args.command == "klasse":
+        return _klasse(args)
+    elif args.command == "stoerung":
+        return _stoerung(args)
+    elif args.command == "nachversuch":
+        return _nachversuch(args)
+    elif args.command == "textbefunde":
+        return _textbefunde(args)
+    return 0
+
+
+def _attempt(text: str) -> int:
+    """Versuch aus der Eingabe attempt; leer oder unlesbar = 1 (erster Versuch)."""
+    return int(text) if str(text).strip().isdigit() and int(text) > 0 else 1
+
+
+def _append(env: str, text: str) -> None:
+    path = os.environ.get(env)
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(text if text.endswith("\n") else text + "\n")
+
+
+def _klasse(args) -> int:
+    """Gescheiterten Schritt einordnen (deploy/stoerung.py). Exit 0 nur bei Klasse B im ersten
+    Versuch (Hinweis, Nachversuch); sonst 1 wie der Schritt."""
+    from .stoerung import INPUT_KEY, SCOPE, klasse, load_config, recheck_details, write_befund
+
+    cfg = load_config()
+    if not SCOPE.match(args.scope):
+        print(f"::error::Bereich ungültig: {args.scope[:60]!r}")
+        return 1
+    text = ""
+    for path in args.log:
+        try:
+            text += path.read_text("utf-8", errors="replace") + "\n"
+        except OSError:
+            pass
+    details: list[str] = []
+    if args.recheck_report:
+        try:
+            details = recheck_details(json.loads(args.recheck_report.read_text("utf-8")))
+        except (OSError, UnicodeDecodeError, ValueError):
+            details = ["Bericht der Nachkontrolle nicht lesbar"]
+    extra = {}
+    for item in args.retry_input:
+        key, _, value = item.partition("=")
+        if INPUT_KEY.match(key):
+            extra[key] = value[:200]
+    try:
+        befund, lines, code = klasse(
+            cfg, args.scope, args.area, _attempt(args.attempt), text, args.exit_code, details, extra
+        )
+    except ValueError as error:
+        print(f"::error::{error}")
+        return 1
+    write_befund(args.out, f"{args.scope}--{args.area}", befund)
+    for line in lines:
+        print(line)
+    retry = befund["state"] == "retry"
+    _append("GITHUB_OUTPUT", f"retry={'true' if retry else 'false'}\nreason={befund['reason']}")
+    head = "Erster Fehlversuch, Nachversuch geplant" if retry else "Fehler"
+    what = cfg["reasons"][befund["reason"]]["text"]
+    _append(
+        "GITHUB_STEP_SUMMARY",
+        f"\n**Störung ({head}):** {what}"
+        + (f" ({befund['label']})" if befund["label"] else "")
+        + "\n",
+    )
+    return code
+
+
+def _stoerung(args) -> int:
+    """Störungen melden (deploy/stoerung.py). Fehler der API: Warnung, Exit 1 (der Job hat
+    continue-on-error, der Lauf bleibt, wie er ist)."""
+    from .stoerung import (
+        ApiError,
+        Run,
+        github_from_env,
+        load_config,
+        observe,
+        read_befunde,
+        report,
+        schedule_retries,
+    )
+
+    ref = os.environ.get("GITHUB_REF", "refs/heads/main")
+    if ref != "refs/heads/main":
+        print(f"Störungen nur auf main (hier {ref[:60]}): nichts gemeldet.")
+        return 0
+    cfg = load_config()
+    if args.workflow not in cfg["workflows"]:
+        print(f"::error::{args.workflow[:60]} fehlt in config/stoerungen.yaml (workflows)")
+        return 1
+    run_id = int(os.environ.get("GITHUB_RUN_ID") or 0)
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    run = Run(
+        args.workflow,
+        run_id,
+        f"{server}/{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{run_id}",
+        _attempt(args.attempt),
+        datetime.now(UTC),
+    )
+    try:
+        caller = json.loads(args.retry_inputs) if args.retry_inputs.strip() else None
+    except ValueError:
+        caller = None
+    api = github_from_env()
+    lines: list[str] = []
+    rc = 0
+    try:
+        jobs = api.run_jobs(run_id)
+    except ApiError as error:
+        print(f"::warning title=Störungen::Jobs des Laufs nicht lesbar ({error}), nur Befunde")
+        jobs, rc = [], 1
+    observations = observe(cfg, args.workflow, jobs, read_befunde(args.befunde, cfg))
+    lines += schedule_retries(cfg, api, observations, run, caller)
+    try:
+        lines += report(cfg, api, observations, run)
+    except ApiError as error:
+        print(f"::warning title=Störungen::Issues nicht nachgeführt ({error})")
+        rc = 1
+    for line in lines:
+        print(line)
+    _append("GITHUB_STEP_SUMMARY", "\n### Störungen\n" + "\n".join(f"- {x}" for x in lines))
+    return rc
+
+
+def _nachversuch(args) -> int:
+    from .stoerung import github_from_env, load_config, nachversuch
+
+    code, message = nachversuch(
+        load_config(),
+        github_from_env(),
+        args.workflow,
+        args.inputs,
+        os.environ.get("DEPLOY_PAUSED") == "true",
+    )
+    print(message)
+    _append("GITHUB_STEP_SUMMARY", message.split("::")[-1])
+    return code
+
+
+def _textbefunde(args) -> int:
+    from .stoerung import write_befund
+    from .textbefunde import (
+        held_ids,
+        lines,
+        load,
+        new_findings,
+        numbers_from_content,
+        withheld_entries,
+    )
+
+    if args.mode == "neu":
+        try:
+            after = load(args.nachher)
+            before = load(args.vorher)
+        except (OSError, UnicodeDecodeError, ValueError) as error:
+            print(f"::error::Befunde von checks nicht lesbar ({error})")
+            return 1
+        new = new_findings(before, after)
+        new_keys = {id(x) for x in new}
+        old = [x for x in after if id(x) not in new_keys]
+        held = held_ids(new)
+        if args.hold:
+            args.hold.write_text("".join(f"{x}\n" for x in held), "utf-8")
+        out = []
+        if new:
+            out += [
+                f"Zurückgehalten von checks (neue Befunde, {len(held)} Geschäfte):",
+                *lines(new),
+            ]
+        if old:
+            out += [
+                "Befunde von checks schon auf main (Hinweis, nicht zurückgehalten):",
+                *lines(old),
+            ]
+        if args.markdown:
+            args.markdown.write_text("\n".join(out) + ("\n" if out else ""), "utf-8")
+        if out:
+            _append("GITHUB_STEP_SUMMARY", "\n### checks texts (M1)\n" + "\n".join(out))
+            print("\n".join(out))
+        else:
+            print("checks texts: keine Befunde in den geänderten Dateien.")
+        if new:
+            numbers = ", ".join(line.split(" ")[1] for line in lines(new))
+            level = "error" if args.fail else "warning"
+            what = "Entwurf nicht übernommen" if args.fail else "Geschäfte zurückgehalten"
+            print(
+                f"::{level} title=checks texts::{what}: neuer Befund in {numbers}. "
+                "Zitat oder Name ändern (docs/texte.md, Regelbasierte Prüfungen)."
+            )
+            return 1 if args.fail else 0
+        return 0
+    # zurueckgehalten
+    try:
+        entries = withheld_entries(load(args.liste))
+    except (OSError, UnicodeDecodeError, ValueError) as error:
+        print(f"::error::{args.liste.name} nicht lesbar ({error})")
+        return 1
+    found = lines(entries, numbers_from_content(held_ids(entries), args.content))
+    if args.scope and args.befund:
+        state = "fail" if entries else "ok"
+        befund = {
+            "scope": args.scope,
+            "state": state,
+            "reason": "texte_zurueckgehalten",
+            "label": "",
+            "details": found,
+        }
+        write_befund(args.befund, args.scope, befund)
+    if entries:
+        text = (
+            f"{len(entries)} Texte von checks zurückgehalten (E1), Daten trotzdem veröffentlicht:"
+        )
+        print(f"::warning title=KI-Texte zurückgehalten::{text} {'; '.join(found)}")
+        _append("GITHUB_STEP_SUMMARY", "\n### " + text + "\n" + "\n".join(found))
     return 0
 
 

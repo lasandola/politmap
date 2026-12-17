@@ -3,7 +3,7 @@
 # (deploy/zeitplan-ausloeser.php, SLOTS müssen gleich sein, ein Test prüft das). Die Website zeigt
 # damit die nächste Aktualisierung an (Export: updates). Jede Änderung erhöht die Version.
 
-version: "1.3.0"
+version: "1.4.0"
 timezone: Europe/Zurich
 # Während einer Session und am Tag nach ihrem Ende (Schlusslauf). Ratsschluss meist 13, 19
 # oder 20 Uhr; abends vor Redaktionsschluss.
@@ -53,5 +53,7 @@ recheck:
     all: ["metaData.lastUpdate"]
     # Kopie der Abstimmung in jeder Einzelstimme: schon unter votes verglichen
     ballots: ["vote"]
-  # Arten, deren Unterschiede den Exit-Code 1 ergeben; die übrigen stehen nur im Bericht.
-  exit_on: [votes, ballots, businesses, session, topics]
+  # Arten, deren Unterschiede den Exit-Code 1 ergeben (Workflow «Nachkontrolle»: Störung,
+  # Klasse A); die übrigen stehen nur im Bericht. Ohne businesses (1.4.0): Geschäftsangaben wie
+  # der Status ändern sich nach Sessionsende fast immer und lösten jeden Monat eine Störung aus.
+  exit_on: [votes, ballots, session, topics]

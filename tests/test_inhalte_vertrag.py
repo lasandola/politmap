@@ -174,9 +174,12 @@ def checkout(tmp_path, stored):  # noqa: F811
     """Kopie des Repos, soweit der Job «pruefen» sie liest, mit den Testdaten als
     content/businesses/ und data/raw/, als Git-Stand (für «Nur erlaubte Dateien»)."""
     tree = tmp_path / "checkout"
+    skip_names = ("__pycache__", "node_modules", "redaktion")
     skip = shutil.ignore_patterns("__pycache__", "node_modules")
-    for d in ("pipeline", "config", "web/src/content"):
+    for d in ("pipeline", "checks", "config", "web/src/content"):
         shutil.copytree(ROOT / d, tree / d, ignore=skip)
+    # deploy/ ohne den Redaktionszugang: textbefunde (M1) läuft mit python3 ohne uv
+    shutil.copytree(ROOT / "deploy", tree / "deploy", ignore=shutil.ignore_patterns(*skip_names))
     for f in (
         "pyproject.toml",
         ".gitignore",
@@ -189,6 +192,10 @@ def checkout(tmp_path, stored):  # noqa: F811
         shutil.copy2(ROOT / f, tree / f)
     shutil.copytree(stored["content"], tree / "content" / "businesses")
     shutil.copytree(stored["raw"][0].parents[3], tree / "data" / "raw")
+    # Echte Snapshots haben session.json (checks texts erkennt sie daran); die Testdaten der
+    # KI-Texte brauchen sie sonst nicht.
+    for folder in (tree / "data" / "raw").glob("parl_ws/*/session_*/*/"):
+        (folder / "session.json").write_text("{}", encoding="utf-8")
     git = [TOOLS["git"], "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
     for args in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "Stand"]):
         subprocess.run([*git, *args], cwd=tree, check=True)
@@ -347,7 +354,8 @@ def test_page_texts_from_editor_pass_inhalte(tools, site, checkout, tmp_path):  
     passed_through(body, dict(fetched))
 
     result = run_pruefen(checkout, base, draft_id)
-    assert set(result["ran"]) == run_steps() - NETWORK - {"KI-Texte übernehmen und prüfen"}, (
+    ai_only = {"KI-Texte übernehmen und prüfen", "KI-Texte mit checks prüfen"}
+    assert set(result["ran"]) == run_steps() - NETWORK - ai_only, (
         "neuer Schritt in inhalte.yml: im Vertragstest einordnen"
     )
     assert result["outputs"]["apply"]["ids"] == ""

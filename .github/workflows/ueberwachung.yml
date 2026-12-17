@@ -10,10 +10,27 @@ name: Überwachung
 # roter Lauf kommt per E-Mail.
 # Ohne Variable SITE_URL tut er nichts. Braucht keine Secrets; actions: read nur für die Läufe
 # des Zeitplans (Frische pro Rat).
+#
+# Fehlerklassen (M6, deploy/stoerung.py, config/stoerungen.yaml): Ist die Website nicht
+# erreichbar (Klasse B), endet der erste Versuch grün mit Hinweis, und der Aufrufer (Zeitplan,
+# Website) startet über «Nachversuch» nach rund 30 Minuten einen zweiten mit attempt 2; erst
+# dieser wird rot. Alle anderen Befunde (Datenstand, Zertifikat, Kennzahlen, Frische) sind
+# Klasse A und sofort rot. Die Störung als Issue meldet der Aufrufer (Job «Störungen»), dieser
+# Workflow braucht darum kein Recht auf Issues. Befunde als Artefakt stoerung-ueberwachung.
 
 on:
   workflow_call:
+    inputs:
+      attempt:
+        description: "Versuch (1; 2 = Nachversuch, Klasse B wird rot)"
+        type: string
+        default: "1"
   workflow_dispatch:
+    inputs:
+      attempt:
+        description: "Versuch (1; 2 = Nachversuch, Klasse B wird rot)"
+        required: false
+        default: "1"
 
 permissions:
   contents: read
@@ -31,6 +48,9 @@ jobs:
       actions: read   # Läufe und Jobs des Zeitplans lesen (Frische pro Rat)
     env:
       SITE_URL: ${{ vars.SITE_URL }}
+      ATTEMPT: ${{ inputs.attempt || '1' }}
+    outputs:
+      retry: ${{ steps.k_erreichbar.outputs.retry || steps.k_zertifikat.outputs.retry || steps.k_browser.outputs.retry }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,25 +58,40 @@ jobs:
           sparse-checkout: |
             deploy
             config
+      # Einordnung (M6, deploy klasse): Die Prüfschritte haben continue-on-error und schreiben
+      # ihre Befunde in eine Datei; der Schritt danach entscheidet über rot (Klasse A, oder B im
+      # zweiten Versuch) oder Hinweis mit Nachversuch (Klasse B im ersten Versuch).
       - name: Erreichbar und Datenstand
+        id: erreichbar
+        continue-on-error: true
         run: |
+          # Befund auch in die Datei für die Einordnung (nächster Schritt)
+          fail() { echo "::error title=Überwachung::$1"; echo "$1" >> "$RUNNER_TEMP/erreichbar.log"; exit 1; }
           url=${SITE_URL%/}
           # Kurz nach einem Upload nimmt das Hosting Verbindungen von GitHub zeitweise nicht an
           # (7.12.2026 einige Minuten, 17.12.2026 nachts über 20 Minuten). Darum bis 20 Minuten
           # wiederholen; eine echte Störung wird so höchstens 20 Minuten später gemeldet.
           status=$(curl -fsS --connect-timeout 15 --max-time 60 --retry 40 --retry-delay 30 \
             --retry-connrefused --retry-max-time 1200 "$url/data/status.json") \
-            || { echo "::error title=Überwachung::$url/data/status.json nicht erreichbar"; exit 1; }
+            || fail "$url/data/status.json nicht erreichbar"
           printf '%s\n' "$status" > "$RUNNER_TEMP/status.json"
           checked=$(jq -r '.checkedAt // .deployedAt' <<<"$status")
           age=$(( ( $(date +%s) - $(date -d "$checked" +%s) ) / 86400 ))
           echo "Datenstand zuletzt geprüft: $checked ($age Tage)" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$age" -gt "$MAX_AGE_DAYS" ]; then
-            echo "::error title=Überwachung::Datenstand seit $age Tagen nicht erneuert"
-            exit 1
+            fail "Datenstand seit $age Tagen nicht erneuert"
           fi
+      - name: Erreichbar einordnen
+        id: k_erreichbar
+        if: steps.erreichbar.outcome == 'failure'
+        run: >
+          python3 -m deploy klasse --scope ueberwachung --area ueberwachung-erreichbar
+          --attempt "$ATTEMPT" --log "$RUNNER_TEMP/erreichbar.log"
       - name: Zertifikat
+        id: zertifikat
+        continue-on-error: true
         run: |
+          fail() { echo "::error title=Überwachung::$1"; echo "$1" >> "$RUNNER_TEMP/zertifikat.log"; exit 1; }
           host=$(sed -E 's#^https://([^/:]+).*#\1#' <<<"$SITE_URL")
           end=""
           for _ in 1 2 3 4 5; do  # Verbindung kann kurz ausfallen (siehe oben)
@@ -66,27 +101,46 @@ jobs:
             sleep 30
           done
           # Ohne Antwort wäre end leer und date -d "" ergäbe Mitternacht, also «0 Tage» (Supervision BO1)
-          [ -n "$end" ] || { echo "::error title=Überwachung::Keine TLS-Verbindung zu $host:443, Zertifikat nicht lesbar"; exit 1; }
+          [ -n "$end" ] || fail "Keine TLS-Verbindung zu $host:443, Zertifikat nicht lesbar"
           days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
           echo "Zertifikat gültig bis $end ($days Tage)" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$days" -lt "$MIN_CERT_DAYS" ]; then
-            echo "::error title=Überwachung::Zertifikat läuft in $days Tagen ab"
-            exit 1
+            fail "Zertifikat läuft in $days Tagen ab"
           fi
+      - name: Zertifikat einordnen
+        id: k_zertifikat
+        if: steps.zertifikat.outcome == 'failure'
+        run: >
+          python3 -m deploy klasse --scope ueberwachung --area ueberwachung-zertifikat
+          --attempt "$ATTEMPT" --log "$RUNNER_TEMP/zertifikat.log"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
       - name: Kennzahlen im Browser
+        id: browser
+        continue-on-error: true
         run: |
           set -o pipefail  # sonst verschluckt tee einen roten render-check
+          # Fehlerausgabe auch in die Datei für die Einordnung (nächster Schritt)
+          log="$RUNNER_TEMP/browser.log"
           mkdir -p "$RUNNER_TEMP/render" && cp deploy/render-check.mjs "$RUNNER_TEMP/render/"
           cd "$RUNNER_TEMP/render"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund playwright@1.65.2 >/dev/null
+          npm install --no-audit --no-fund playwright@1.65.2 >/dev/null 2>>"$log" \
+            || { cat "$log" >&2; exit 1; }
           # Vorinstalliertes Chrome des Runners nutzen, nur ohne Chrome selbst laden (Minuten sparen)
           if command -v google-chrome >/dev/null; then export PW_CHANNEL=chrome
-          else npx playwright install --with-deps chromium >/dev/null; fi
-          node render-check.mjs "$SITE_URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          else npx playwright install --with-deps chromium >/dev/null 2>>"$log" || { cat "$log" >&2; exit 1; }; fi
+          rc=0
+          node render-check.mjs "$SITE_URL" 2>>"$log" | tee -a "$GITHUB_STEP_SUMMARY" || rc=$?
+          cat "$log" >&2
+          exit "$rc"
+      - name: Browser einordnen
+        id: k_browser
+        if: steps.browser.outcome == 'failure'
+        run: >
+          python3 -m deploy klasse --scope ueberwachung --area ueberwachung-browser
+          --attempt "$ATTEMPT" --log "$RUNNER_TEMP/browser.log"
       # Pro Rat: letzter fester Termin einer laufenden Session online (deploy/freshness.py).
       # Sessionstage aus data/abruf.json der Website, Läufe und Releases über die API.
       # DEPLOY_PAUSED (Rollback): Die Website bleibt absichtlich stehen, darum keine Prüfung.
@@ -114,3 +168,10 @@ jobs:
           cat frische.txt  # Befunde als ::error/::warning im Log
           sed -E 's/^::(error|warning) title=Frische::/**\1:** /' frische.txt >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
+        with:
+          name: stoerung-ueberwachung
+          path: stoerung-befunde/
+          retention-days: 1
+          overwrite: true
