@@ -86,15 +86,6 @@ def register(sub: argparse._SubParsersAction) -> None:
     tidy.add_argument("--dry-run", action="store_true", help="nur zählen, nichts schreiben")
     tidy.add_argument("--json", type=Path, help="Ergebnis zusätzlich als JSON-Datei")
 
-    tidy = actions.add_parser(
-        "ai-tidy",
-        help="Gespeicherte Befunde der KI-Prüfung nach ihrer Begründung neu einteilen "
-        "(ohne Sprachmodell, docs/texte.md «Begründung der KI-Prüfung»)",
-    )
-    tidy.add_argument("--content", type=Path, default=store.CONTENT, help="Ordner mit den Texten")
-    tidy.add_argument("--dry-run", action="store_true", help="nur zählen, nichts schreiben")
-    tidy.add_argument("--json", type=Path, help="Ergebnis zusätzlich als JSON-Datei")
-
     run = actions.add_parser(
         "run", help="Lauf für einen Pull Request: erzeugen, KI-Prüfung, Prüfungen, Zusammenfassung"
     )
