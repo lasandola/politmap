@@ -56,6 +56,49 @@ uv run python -m checks verify --export web/public/data/sessions --latest-sessio
 
 Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den Exit-Code nicht.
 
+### KI-Texte ohne Export (`checks texts`, Massnahme M1)
+
+```sh
+# Textdateien vor dem Commit gegen die Rohdaten prüfen (Standard: alle unter content/businesses/)
+uv run python -m checks texts --raw data/raw [--files content/businesses/20254413.yaml …] \
+  [--json befunde.json]
+```
+
+Prüft `content/businesses/<id>.yaml` ohne Export mit denselben Funktionen wie `verify`
+(`texts.check_fact`, `texts.full_name_places`, `texts.release_blocks`, `raw.full_names`), damit
+ein Text, der den Datenlauf rot machen würde, gar nicht erst nach `main` kommt
+(`text_files.py`):
+
+- Zitate (P1): Jeder Fakt, den ein Satz nennt, ist im Export ein Beleg. Der Datenlauf prüft ihn
+  in jedem Sessionsbericht gegen dessen Snapshot, und jeder Sessionsbericht mit dem Geschäft führt
+  den Text, auch ältere Sessionen. Darum gegen **jeden** Snapshot unter `--raw`, der
+  `businesses/<id>_<lang>.json` führt (`text_quote_not_found`, `text_quote_field`,
+  `text_quote_no_source`). Führt keiner das Geschäft, nur ein Hinweis
+  (`text_business_not_in_raw`, Zitate nicht geprüft): Mit diesen Rohdaten erscheint der Text in
+  keinem Bericht.
+- Voller Name (P4, `person_name`): wie V(K) und `person_name` im Export, in Satz, Zitat oder
+  Aussage eines genannten Fakts, mit den Namen aller Einzelstimmen unter `--raw` (beide Räte,
+  alle Sessionen; `raw.member_names`, nur im Speicher). `person_name_fact`: voller Name in einem
+  Fakt ohne Satz oder in `rejectedFacts`. Der Export führt sie nicht, die Datei auf `main` ist
+  aber öffentlich (ohne Textart: ganzes Geschäft).
+- Form (P4, wie `check_texts`): `text_language_missing`, `text_empty`, nur für Textarten, die nach
+  der Freigaberegel der Datei erscheinen (gesperrte stehen leer im Export).
+- `text_file_unreadable`, `check_aborted`: Datei nicht lesbar oder unerwartete Struktur.
+
+Gemeldet werden Code und Stelle, nie Satztext oder Name; ein nicht gefundenes Zitat nur, wenn es
+keinen vollen Namen enthält. Meldungen enden auf «(erwartet X, in der Datei Y)». Befunde zu
+Zitaten und Namen gelten auch für heute gesperrte Textarten (nie übersteuerbar). Exit 0 ohne
+Befund, 1 mit Befunden, 2 ohne Snapshot oder ohne Einzelstimmen unter `--raw`. `--raw` nimmt
+mehrere Ordner (Pipeline-Ablage `data/raw` nach `pipeline.texts download --legislature <n>` oder
+entpackte `rohdaten.tar.gz` der Releases `daten-<rat>-leg<n>-…` beider Räte). Laufzeit über die
+ganze Legislatur 52 beider Räte rund 55 s für alle Dateien, davon rund 20 s für die Namen.
+
+`--json`: Liste mit einem Eintrag pro Befund, `{business, id, kind, lang, code, rule, check,
+where, message, snapshots?}`. `business` ist die Geschäftsnummer, `kind` `teaser`, `summary`,
+`summaryEasy` oder `null` (ganzes Geschäft), `lang` `de`, `fr`, `it` oder `null`, `rule` die
+Regel aus `docs/texte.md` (`quote_not_found`, `person_name`, `missing_text`, `file`). Ohne Soll
+und Ist (Zitate nur im Log).
+
 ## Prüfungen
 
 | Kennung | Prüfung | Datei |

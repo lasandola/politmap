@@ -58,6 +58,12 @@ dann `checks verify` ohne Rohdaten über alle Exporte in `web/public/data/sessio
 Exporte nur die Schema-Tests). Den Hook richtet `.claude/settings.json` beim Start jeder Session ein; von Hand:
 `git config core.hooksPath .githooks`.
 
+KI-Texte ohne Export: `uv run python -m checks texts --raw data/raw [--files …] [--json …]` prüft
+Dateien unter `content/businesses/` mit den Regeln von `checks/` gegen die Rohdaten (Zitat im
+amtlichen Text jedes Snapshots mit dem Geschäft, kein voller Name eines Ratsmitglieds, Form der
+Textarten, die erscheinen). Rohdaten lokal mit `uv run monitor texts download --legislature 52`.
+Aufruf, Kennungen und Ausgabe: `checks/README.md`, Abschnitt «KI-Texte ohne Export».
+
 Der Hook prüft heruntergeladene Exporte, nicht die Ausgabe des Codes im Commit. Für Änderungen in
 `pipeline/` zeigt `tests/test_checks_pipeline.py` Abweichungen. Bei einer Regeländerung (Version in
 `config/rules.yaml` anders als in den Exporten) meldet der Hook das und prüft nur das Schema. Nachweis
