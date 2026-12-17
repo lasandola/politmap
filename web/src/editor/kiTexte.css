@@ -240,6 +240,8 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-chip-name { font-weight: 600; }
 .ki-chip-detail { color: var(--ink); }
 .ki-hard { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: var(--r-pill); background: var(--note); color: var(--note-bg); font: 700 11px/18px var(--font); text-transform: uppercase; letter-spacing: 0.04em; }
+/* Harter Befund, von Hand übersteuert: sperrt nicht, darum ohne Füllung und ohne Rot */
+.ki-over { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px currentColor; font: 700 11px/18px var(--font); text-transform: uppercase; letter-spacing: 0.04em; }
 
 .ki-sents { list-style: none; margin: 12px 0 0; padding: 0; }
 .ki-sent { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 4px; padding: 12px 0; border-top: var(--hairline); }
@@ -258,11 +260,20 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-approve { margin: 0 0 10px; padding: 12px 14px; border: var(--hairline); border-radius: var(--r-s); }
 .ki-approve legend { padding: 0 4px; font-weight: 700; }
 .ki-checks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 8px; }
+/* Mit «harte Regel übersteuern» untereinander, das Häkchen eingerückt unter seiner Sprache */
+.ki-checks.is-stacked { flex-direction: column; gap: 4px; }
+.ki-lang { display: flex; flex-direction: column; }
 .ki-checks label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; font-weight: 600; }
+.ki-checks label.ki-override { padding-left: 28px; font-weight: 400; font-size: 14px; }
 .ki-checks label.is-off { color: var(--sec); }
 .ki-checks small { flex-basis: 100%; font-weight: 400; font-size: 13px; color: var(--sec); max-width: 22em; }
 .ki-checks label.is-off small { color: var(--note); }
 .ki-checks input, .ki-factpick input { width: 20px; height: 20px; accent-color: var(--primary); }
+/* Sprache wartet auf «harte Regel übersteuern»: fokussierbar (aria-disabled), sichtbar inaktiv */
+.ki-checks input[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; }
+.ki-choice { margin: 4px 0 0; font-weight: 600; color: var(--ink); }
+/* «Freigeben» mit Abstand zum Absatz darüber */
+.ki-approve > .ki-btn { margin-top: 12px; }
 
 .ki-edit textarea {
   width: 100%; min-height: 90px; padding: 8px 10px; border: 1px solid var(--muted-line); border-radius: var(--r-s);
@@ -288,6 +299,13 @@ html.ki-lock, html.ki-lock body { overflow: hidden; }
 .ki-draft-list > li { padding: 6px 0; border-bottom: var(--hairline); }
 .ki-draft-list ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 12px; }
 .ki-draft-list ul li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 2px 0; }
+/* «Speichern» mit nicht übernommenen Häkchen: Warnung über der Zeile, erst dann speichern */
+.ki-draft-warn { margin: 4px 0 8px; padding: 10px 12px; border-radius: var(--r-s); border: 1px solid var(--note-line); background: var(--note-bg); color: var(--ink); font-size: 14px; max-height: 40vh; overflow: auto; }
+.ki-draft-warn:focus { outline: none; }
+.ki-draft-warn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ki-draft-warn p { margin: 0; }
+.ki-draft-warn ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; padding: 0; }
+.ki-draft-warn .ki-linkbtn { font-size: 14px; min-height: 24px; }
 @media (max-width: 640px) {
   .ki-draft-row { justify-content: stretch; }
   .ki-draft-row .ki-btn:not(.ki-small) { flex: 1 1 auto; }

@@ -26,6 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PHP = shutil.which("php")
@@ -37,6 +38,23 @@ def test_lib():
         [PHP, str(ROOT / "tests" / "redaktion_test.php")], capture_output=True, text=True
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_hard_checks_as_config():
+    """Die harten Regeln, die der Zugang beim Übersteuern annimmt (HARD_CHECKS in lib.php), sind
+    genau review.hard_checks ohne review.not_overridable aus config/texts.yaml, in derselben
+    Folge; NOT_OVERRIDABLE ist genau review.not_overridable (Zugang lehnt sie ab)."""
+    lib = ROOT / "deploy" / "redaktion" / "lib.php"
+    code = f"require {json.dumps(str(lib))}; echo json_encode([HARD_CHECKS, NOT_OVERRIDABLE]);"
+    result = subprocess.run([PHP, "-r", code], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    config = yaml.safe_load((ROOT / "config" / "texts.yaml").read_text(encoding="utf-8"))
+    review = config["review"]
+    never = review["not_overridable"]
+    overridable, not_overridable = json.loads(result.stdout)
+    assert overridable == [c for c in review["hard_checks"] if c not in never]
+    assert not_overridable == never
+    assert set(never) <= set(review["hard_checks"])
 
 
 def totp(secret: str, at: float | None = None) -> str:
@@ -319,7 +337,14 @@ def test_ki_dashboard(site):
         "businesses": {
             "20254111": {
                 "base": h,
-                "actions": [{"kind": "summary", "action": "approve", "languages": ["de", "fr"]}],
+                "actions": [
+                    {
+                        "kind": "summary",
+                        "action": "approve",
+                        "languages": ["de", "fr"],
+                        "override": {"de": ["person_name", "sentence_without_fact"]},
+                    }
+                ],
                 "edits": [
                     {
                         "kind": "summary",
@@ -337,6 +362,19 @@ def test_ki_dashboard(site):
     bad = {"businesses": {"20254111": {"base": h, "actions": [{"kind": "x", "action": "reject"}]}}}
     status, body = api(c, session, "/redaktion/api/publish", bad)
     assert status == 400 and "Aktion" in body["error"]
+    assert FakeGitHub.dispatches == []
+    # Übersteuern nur mit harter Regel und für eine freigegebene Sprache
+    for override in (
+        {"it": ["person_name"]},
+        {"de": ["number_not_in_quotes"]},
+        {"de": []},
+        {"de": ["quote_not_found"]},
+        {"de": ["missing_text"]},
+    ):
+        action = {"kind": "summary", "action": "approve", "languages": ["de"], "override": override}
+        wrong = {"businesses": {"20254111": {"base": h, "actions": [action]}}}
+        status, body = api(c, session, "/redaktion/api/publish", wrong)
+        assert status == 400 and "Übersteuern" in body["error"], body
     assert FakeGitHub.dispatches == []
     status, body = api(c, session, "/redaktion/api/publish", draft)
     assert status == 200 and "KI-Texte von 1 Geschäft" in body["message"], body

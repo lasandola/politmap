@@ -313,18 +313,33 @@ def load_sources(
     return out
 
 
-def member_names(snapshots: Iterable[Path]) -> set[str]:
-    """Nachnamen der Ratsmitglieder aus den Einzelstimmen, nur für die Namensprüfung.
+def member_name_sets(snapshots: Iterable[Path]) -> tuple[set[str], set[str]]:
+    """Namen der Ratsmitglieder aus den Einzelstimmen, nur für die Namensprüfung: Nachnamen
+    (ohne Leerraum am Rand, mindestens 3 Zeichen) und volle Namen.
 
-    Die Namen werden nirgends gespeichert. Sie dienen nur dazu, Personennamen in
-    KI-Texten zu finden (Regel: keine Namen von Ratsmitgliedern).
+    Voller Name wie in der unabhängigen Nachrechnung (docs/texte.md, Regelbasierte Prüfungen):
+    «Vorname Nachname» und «Nachname Vorname» aus firstName und lastName jeder Einzelstimme
+    (payload.content[].assemblyMember in votings/*.json), beide nicht leer, unverändert, mit
+    einem Leerzeichen dazwischen. Die Namen werden nirgends gespeichert. Sie dienen nur dazu,
+    Personennamen in KI-Texten zu finden (Regel: keine Namen von Ratsmitgliedern).
     """
-    names: set[str] = set()
+    last_names: set[str] = set()
+    full_names: set[str] = set()
     for folder in snapshots:
-        for path in (folder / "votings").glob("*.json"):
+        for path in sorted((folder / "votings").glob("*.json")):
             payload = json.loads(path.read_text(encoding="utf-8"))["payload"]
             for item in payload.get("content", []):
-                last = ((item.get("assemblyMember") or {}).get("lastName") or "").strip()
-                if len(last) >= 3:
-                    names.add(last)
-    return names
+                member = item.get("assemblyMember") or {}
+                first, last = member.get("firstName"), member.get("lastName")
+                stripped = (last or "").strip() if isinstance(last, str) else ""
+                if len(stripped) >= 3:
+                    last_names.add(stripped)
+                if isinstance(first, str) and isinstance(last, str) and first and last:
+                    full_names.add(f"{first} {last}")
+                    full_names.add(f"{last} {first}")
+    return last_names, full_names
+
+
+def member_names(snapshots: Iterable[Path]) -> set[str]:
+    """Nachnamen der Ratsmitglieder aus den Einzelstimmen (member_name_sets)."""
+    return member_name_sets(snapshots)[0]

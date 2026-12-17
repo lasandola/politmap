@@ -71,7 +71,20 @@
 #        älterer Prompt-Version (regenerate.on_prompt_change false), bis er gemessen ist.
 # 0.18.1 Messlauf nach dem Audit (16.12.2026): Antrag des Bundesrats in it als Verb («propone di
 #        respingere»), nicht als Hauptwort mit Artikel («chiede il respingere», 3 von 30). Prompts 11.
-version: "0.18.1"
+# 0.19.0 Harte Regeln von Hand übersteuern (Entscheid 16.12.2026: «harte Regeln von Hand
+#        übersteuern können bei Bedarf, komplett»): Eine Freigabe nennt pro Sprache die harten
+#        Regeln, die als von Hand geprüft gelten (override im Entwurf, review.kinds.overrides).
+#        Gilt nur mit gültiger Freigabe (Hash), verfällt mit jeder Änderung des Texts; ein neuer
+#        harter Befund einer anderen Regel sperrt wieder. Ohne Satz hilft nichts (missing_text).
+#        Eine Bearbeitung mit neuem person_name geht nur mit override person_name im selben
+#        Entwurf. Nie übersteuerbar: missing_text, quote_not_found (review.not_overridable).
+#        Übernommen wird nur Übersteuern mit Befund (sonst fällt es weg). Ändert keinen Text.
+#        Eine Textart mit gültig übersteuerter Regel erscheint; das Dashboard nennt übersteuerte
+#        Regeln (kinds.overridden, findings.overridden) und die nie übersteuerbaren
+#        (notOverridable). person_name findet auch volle Namen («Vorname Nachname», «Nachname
+#        Vorname», wie die Nachrechnung, ohne person_name_ignore); ein voller Name in Satz oder
+#        Beleg lässt sich nie übersteuern (Entwurf ungültig, Export und Dashboard sperren ihn).
+version: "0.19.0"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -179,7 +192,7 @@ checks:
     sentence_over_target: warn    # einfache Sprache: über dem Zielwert, unter der Grenze
     banned_term: fail             # wertendes Wort
     loaded_term: fail             # Kampfbegriff
-    person_name: fail             # Nachname eines Ratsmitglieds aus den Rohdaten
+    person_name: fail             # Nachname oder voller Name eines Ratsmitglieds (Rohdaten)
     ai_finding: fail              # Befund der KI-Prüfung
     ai_note: warn                 # Hinweis der KI-Prüfung (fr, it: seit 0.14.0 jeder Befund)
     german_word: fail             # fr, it: unübersetztes deutsches Wort (0.13.0)
@@ -281,10 +294,17 @@ release:
 # Mensch gibt eine Textart pro Sprache frei (review.kinds in content/businesses/<id>.yaml), lehnt
 # sie ab oder bearbeitet Sätze; eine Bearbeitung gibt die Sprache frei. Eine Freigabe gilt nur,
 # solange die Sätze (Text und Belege) gleich sind wie bei der Freigabe (Hash je Sprache).
-# hard_checks: Befunde fail dieser Prüfungen sperren auch nach einer Freigabe (Entscheid
-# 16.12.2026). Irrt eine harte Regel, wird die Regel per Pull Request korrigiert, nicht
-# übersteuert. Alle übrigen Befunde fail (Regeln, KI-Prüfung, ai_check_outdated) sind weich: Sie
-# sperren eine Textart in einer Sprache nur, solange sie dort nicht gültig von Hand freigegeben ist.
+# hard_checks: Befunde fail dieser Prüfungen sperren auch nach einer Freigabe, ausser die
+# Freigabe übersteuert sie ausdrücklich pro Sprache (override, seit 0.19.0, Entscheid 16.12.2026;
+# bis 0.18.1 liess sich eine harte Regel nicht übersteuern). Alle übrigen Befunde fail (Regeln,
+# KI-Prüfung, ai_check_outdated) sind weich: Sie sperren eine Textart in einer Sprache nur,
+# solange sie dort nicht gültig von Hand freigegeben ist.
+# not_overridable: harte Regeln, die sich nie übersteuern lassen. missing_text: Ohne Satz gibt es
+# nichts freizugeben. quote_not_found: Die Website zeigt das Zitat des Belegs als amtlichen
+# Wortlaut, und die unabhängige Nachrechnung sperrt jedes Zitat, das nicht im amtlichen Text
+# steht; hier hilft nur Bearbeiten (anderer Beleg) oder ein neuer Lauf.
+# person_name lässt sich nur bei Fehlalarmen der Nachnamen übersteuern: Einen vollen Namen in
+# Satz oder Beleg hebt nichts auf, denn die Nachrechnung sucht volle Namen im ganzen Export.
 review:
   hard_checks:
     - person_name
@@ -294,6 +314,9 @@ review:
     - quote_not_found
     - missing_text
     - wrong_language
+  not_overridable:
+    - missing_text
+    - quote_not_found
   # Höchstlänge eines Satzes, den das Dashboard schickt (Zeichen nach Entfernen von Leerraum am
   # Rand). Kein Prüfwert der Texte: Längenbefunde kommen wie immer aus limits.
   max_sentence_chars: 1000
@@ -303,7 +326,9 @@ review:
     summary: Zusammenfassung
     summaryEasy: einfache Sprache
   # Befunde (check) und ihre Bezeichnung. Ohne Eintrag zeigt das Dashboard den Code.
+  # overridden ist kein Befund: Bezeichnung eines von Hand übersteuerten harten Befunds (0.19.0).
   labels:
+    overridden: übersteuert
     missing_text: Text fehlt
     wrong_language: falsche Sprache
     unknown_fact: Beleg unbekannt
@@ -442,7 +467,7 @@ glossary_form:
   generic_fields: [type, response.proposal]
 
 # Nachnamen von Ratsmitgliedern, die in den Texten als gewöhnliches Wort vorkommen dürfen
-# (Fehlalarme der Namensprüfung). Nur nach Prüfung eintragen.
+# (Fehlalarme der Namensprüfung). Nur nach Prüfung eintragen. Gilt nie für volle Namen.
 person_name_ignore: []
 
 terms:

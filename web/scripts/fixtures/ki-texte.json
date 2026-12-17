@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-16T10:58:00Z",
   "commit": "0000000",
-  "configVersion": "0.17.0",
+  "configVersion": "0.19.0",
   "sessions": {
     "5301": "Wintersession 2027",
     "5216": "Wintersession 2026",
@@ -21,7 +21,8 @@
     "ai_check_outdated": "KI-Prüfung veraltet",
     "over_target": "länger als Zielwert",
     "readability": "Lesbarkeit",
-    "source_changed": "Quelle geändert"
+    "source_changed": "Quelle geändert",
+    "overridden": "übersteuert"
   },
   "hard": [
     "person_name",
@@ -31,6 +32,10 @@
     "quote_not_found",
     "missing_text",
     "wrong_language"
+  ],
+  "notOverridable": [
+    "missing_text",
+    "quote_not_found"
   ],
   "businesses": [
     {
@@ -99,7 +104,9 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summary": {
           "state": "gesperrt",
@@ -111,7 +118,9 @@
             "de": "gesperrt",
             "fr": "gesperrt",
             "it": "gesperrt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -123,7 +132,9 @@
             "de": "freigegeben",
             "fr": "gesperrt",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         }
       },
       "texts": {
@@ -299,6 +310,7 @@
           "label": "Zahl ohne Beleg",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": "de",
           "kind": "summary",
@@ -310,6 +322,7 @@
           "label": "Zahl ohne Beleg",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": "fr",
           "kind": "summary",
@@ -321,6 +334,7 @@
           "label": "Zahl ohne Beleg",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": "it",
           "kind": "summary",
@@ -332,6 +346,7 @@
           "label": "Satz ohne Beleg",
           "level": "fail",
           "hard": true,
+          "overridden": false,
           "source": "regel",
           "lang": "fr",
           "kind": "summaryEasy",
@@ -343,6 +358,7 @@
           "label": "länger als Zielwert",
           "level": "warn",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": "de",
           "kind": "teaser",
@@ -411,7 +427,9 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summary": {
           "state": "hand",
@@ -421,7 +439,13 @@
             "de": "hand",
             "fr": "hand",
             "it": "hand"
-          }
+          },
+          "overridden": {
+            "de": [
+              "person_name"
+            ]
+          },
+          "fullName": []
         },
         "summaryEasy": {
           "state": "freigegeben",
@@ -431,7 +455,9 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         }
       },
       "texts": {
@@ -564,10 +590,23 @@
       },
       "findings": [
         {
+          "check": "person_name",
+          "label": "Name eines Ratsmitglieds",
+          "level": "fail",
+          "hard": true,
+          "overridden": true,
+          "source": "regel",
+          "lang": "de",
+          "kind": "summary",
+          "sentence": 1,
+          "detail": ""
+        },
+        {
           "check": "ai_contradiction",
           "label": "KI: widerspricht den Belegen",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "ki",
           "lang": "de",
           "kind": "summary",
@@ -594,6 +633,11 @@
               "fr": "4d5e6f",
               "it": "7a8b9c"
             },
+            "overrides": {
+              "de": [
+                "person_name"
+              ]
+            },
             "edited": []
           }
         },
@@ -606,7 +650,12 @@
               "de",
               "fr",
               "it"
-            ]
+            ],
+            "overridden": {
+              "de": [
+                "person_name"
+              ]
+            }
           }
         ]
       },
@@ -624,7 +673,7 @@
         {
           "what": "freigegeben",
           "date": "2026-12-15",
-          "detail": "Zusammenfassung · de, fr, it"
+          "detail": "Zusammenfassung: de, fr, it · übersteuert: de Name eines Ratsmitglieds"
         }
       ],
       "previous": null
@@ -652,7 +701,9 @@
             "de": "gesperrt",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summary": {
           "state": "gesperrt",
@@ -664,7 +715,9 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -676,7 +729,9 @@
             "de": "gesperrt",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         }
       },
       "texts": {
@@ -813,6 +868,7 @@
           "label": "Name eines Ratsmitglieds",
           "level": "fail",
           "hard": true,
+          "overridden": false,
           "source": "regel",
           "lang": "de",
           "kind": "teaser",
@@ -824,6 +880,7 @@
           "label": "KI: widerspricht den Belegen",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "ki",
           "lang": "de",
           "kind": "summaryEasy",
@@ -852,6 +909,448 @@
       "previous": null
     },
     {
+      "id": 20264911,
+      "number": "26.4911",
+      "title": "Dichteres Messnetz für die Luftqualität. Bericht des Bundesrates",
+      "sessions": [
+        5215
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264911",
+      "file": "content/businesses/20264911.yaml",
+      "fileHash": "c8f1e772eb23477debcf3bc8bd1b91e88fd41aceaa2008d4415d2cc2feae13e0",
+      "state": "nichts",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Zitat steht nicht im amtlichen Text"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "gesperrt",
+            "it": "gesperrt"
+          },
+          "overridden": {},
+          "fullName": []
+        },
+        "summary": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Zitat steht nicht im amtlichen Text"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "gesperrt",
+            "it": "gesperrt"
+          },
+          "overridden": {},
+          "fullName": []
+        },
+        "summaryEasy": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Zitat steht nicht im amtlichen Text"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "gesperrt",
+            "it": "gesperrt"
+          },
+          "overridden": {},
+          "fullName": []
+        }
+      },
+      "texts": {
+        "de": {
+          "teaser": [
+            {
+              "text": "Der Bundesrat soll prüfen, wie die Luftqualität dichter gemessen werden kann.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Der Bundesrat soll in einem Bericht zeigen, wie die Luftqualität an mehr Orten gemessen werden kann.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Dabei soll er auch die Kosten für die Kantone nennen.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Der Bundesrat soll einen Bericht über die Messung der Luft schreiben.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "teaser": [
+            {
+              "text": "Le Conseil fédéral doit examiner comment mesurer la qualité de l’air de manière plus dense.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Le Conseil fédéral doit montrer dans un rapport comment mesurer la qualité de l’air en davantage d’endroits.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Il doit aussi indiquer les coûts pour les cantons.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Le Conseil fédéral doit écrire un rapport sur la mesure de l’air.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "teaser": [
+            {
+              "text": "Il Consiglio federale deve esaminare come misurare la qualità dell’aria in modo più capillare.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Il Consiglio federale deve mostrare in un rapporto come misurare la qualità dell’aria in più luoghi.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Deve anche indicare i costi per i Cantoni.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Il Consiglio federale deve scrivere un rapporto sulla misurazione dell’aria.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        }
+      },
+      "facts": {
+        "f1": {
+          "quote": "Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, wie das Messnetz für die Luftqualität verdichtet werden kann.",
+          "field": "submittedText",
+          "lang": "de"
+        },
+        "f2": {
+          "quote": "Die Kosten für die Kantone sind auszuweisen.",
+          "field": "reason",
+          "lang": "de"
+        }
+      },
+      "findings": [
+        {
+          "check": "quote_not_found",
+          "label": "Zitat steht nicht im amtlichen Text",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "de",
+          "kind": null,
+          "sentence": null,
+          "detail": "Zitat von f2 steht nicht in reason"
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "date": null,
+        "languages": [],
+        "note": null
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-12-09",
+          "detail": "Schreibmodell"
+        },
+        {
+          "what": "KI-Prüfung",
+          "date": "2026-12-09",
+          "detail": "Prüfmodell"
+        }
+      ],
+      "previous": null
+    },
+    {
+      "id": 20264912,
+      "number": "26.4912",
+      "title": "Lärmschutz entlang von Güterverkehrsstrecken",
+      "sessions": [
+        5215
+      ],
+      "url": "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264912",
+      "file": "content/businesses/20264912.yaml",
+      "fileHash": "9f403d2ce286c28ab55daf9b9f2745eb91c74e5e68e0b5550ea2928f5248eb4f",
+      "state": "teil",
+      "error": null,
+      "kinds": {
+        "teaser": {
+          "state": "freigegeben",
+          "online": true,
+          "why": [],
+          "langs": {
+            "de": "freigegeben",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          },
+          "overridden": {},
+          "fullName": []
+        },
+        "summary": {
+          "state": "gesperrt",
+          "online": false,
+          "why": [
+            "Name eines Ratsmitglieds"
+          ],
+          "langs": {
+            "de": "gesperrt",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          },
+          "overridden": {},
+          "fullName": [
+            "de"
+          ]
+        },
+        "summaryEasy": {
+          "state": "freigegeben",
+          "online": true,
+          "why": [],
+          "langs": {
+            "de": "freigegeben",
+            "fr": "freigegeben",
+            "it": "freigegeben"
+          },
+          "overridden": {},
+          "fullName": []
+        }
+      },
+      "texts": {
+        "de": {
+          "teaser": [
+            {
+              "text": "Ein Postulat verlangt einen Bericht über den Lärmschutz an Güterverkehrsstrecken.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Das Postulat beauftragt den Bundesrat, den Lärmschutz an Güterverkehrsstrecken zu prüfen.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Der Bericht soll die am stärksten belasteten Abschnitte nennen.",
+              "facts": [
+                "f2"
+              ]
+            },
+            {
+              "text": "Eingereicht hat es Anna Muster.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Ein Postulat will einen Bericht über den Lärm von Güterzügen.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "fr": {
+          "teaser": [
+            {
+              "text": "Un postulat demande un rapport sur la protection contre le bruit le long des lignes de fret.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Le postulat charge le Conseil fédéral d’examiner la protection contre le bruit le long des lignes de fret.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Le rapport doit indiquer les tronçons les plus exposés.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Un postulat veut un rapport sur le bruit des trains de marchandises.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        },
+        "it": {
+          "teaser": [
+            {
+              "text": "Un postulato chiede un rapporto sulla protezione fonica lungo le linee merci.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ],
+          "summary": [
+            {
+              "text": "Il postulato incarica il Consiglio federale di esaminare la protezione fonica lungo le linee merci.",
+              "facts": [
+                "f1"
+              ]
+            },
+            {
+              "text": "Il rapporto deve indicare i tratti più esposti.",
+              "facts": [
+                "f2"
+              ]
+            }
+          ],
+          "summaryEasy": [
+            {
+              "text": "Un postulato vuole un rapporto sul rumore dei treni merci.",
+              "facts": [
+                "f1"
+              ]
+            }
+          ]
+        }
+      },
+      "facts": {
+        "f1": {
+          "quote": "Der Bundesrat wird beauftragt, den Lärmschutz entlang von Güterverkehrsstrecken zu überprüfen.",
+          "field": "submittedText",
+          "lang": "de"
+        },
+        "f2": {
+          "quote": "Der Bericht soll die am stärksten belasteten Abschnitte ausweisen.",
+          "field": "reason",
+          "lang": "de"
+        }
+      },
+      "findings": [
+        {
+          "check": "person_name",
+          "label": "Name eines Ratsmitglieds",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "de",
+          "kind": "summary",
+          "sentence": 3,
+          "detail": "Satz nennt ein Ratsmitglied mit Vor- und Nachnamen (nicht übersteuerbar)"
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "date": null,
+        "languages": [],
+        "note": null,
+        "kinds": {
+          "summary": {
+            "status": "approved",
+            "date": "2026-12-15",
+            "languages": [
+              "de"
+            ],
+            "hashes": {
+              "de": "5c6d7e"
+            },
+            "overrides": {
+              "de": [
+                "person_name"
+              ]
+            },
+            "edited": []
+          }
+        },
+        "history": [
+          {
+            "date": "2026-12-15",
+            "kind": "summary",
+            "action": "approved",
+            "languages": [
+              "de"
+            ],
+            "overridden": {
+              "de": [
+                "person_name"
+              ]
+            }
+          }
+        ]
+      },
+      "history": [
+        {
+          "what": "geschrieben",
+          "date": "2026-09-24",
+          "detail": "Schreibmodell"
+        },
+        {
+          "what": "KI-Prüfung",
+          "date": "2026-09-24",
+          "detail": "Prüfmodell"
+        },
+        {
+          "what": "freigegeben",
+          "date": "2026-12-15",
+          "detail": "Zusammenfassung: de · übersteuert: de Name eines Ratsmitglieds"
+        }
+      ],
+      "previous": null
+    },
+    {
       "id": 20264904,
       "number": "26.4904",
       "title": "Zollfreie Einfuhr von Ersatzteilen für Landmaschinen",
@@ -872,7 +1371,9 @@
             "de": "ohne",
             "fr": "ohne",
             "it": "ohne"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summary": {
           "state": "ohne",
@@ -882,7 +1383,9 @@
             "de": "ohne",
             "fr": "ohne",
             "it": "ohne"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summaryEasy": {
           "state": "ohne",
@@ -892,7 +1395,9 @@
             "de": "ohne",
             "fr": "ohne",
             "it": "ohne"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         }
       },
       "texts": {},
@@ -934,7 +1439,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "offen",
@@ -944,7 +1450,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "offen",
@@ -954,7 +1461,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         }
       }
     },
@@ -979,7 +1487,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         },
         "summary": {
           "state": "offen",
@@ -989,7 +1498,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         },
         "summaryEasy": {
           "state": "offen",
@@ -999,7 +1509,8 @@
             "de": "offen",
             "fr": "offen",
             "it": "offen"
-          }
+          },
+          "overridden": {}
         }
       }
     },
@@ -1026,7 +1537,9 @@
             "de": "gesperrt",
             "fr": "gesperrt",
             "it": "gesperrt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summary": {
           "state": "gesperrt",
@@ -1038,7 +1551,9 @@
             "de": "gesperrt",
             "fr": "gesperrt",
             "it": "gesperrt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summaryEasy": {
           "state": "gesperrt",
@@ -1050,7 +1565,9 @@
             "de": "gesperrt",
             "fr": "gesperrt",
             "it": "gesperrt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         }
       },
       "texts": {
@@ -1169,6 +1686,7 @@
           "label": "Quelle geändert",
           "level": "fail",
           "hard": false,
+          "overridden": false,
           "source": "regel",
           "lang": null,
           "kind": null,
@@ -1217,7 +1735,9 @@
             "de": "abgelehnt",
             "fr": "abgelehnt",
             "it": "abgelehnt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summary": {
           "state": "abgelehnt",
@@ -1227,7 +1747,9 @@
             "de": "abgelehnt",
             "fr": "abgelehnt",
             "it": "abgelehnt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summaryEasy": {
           "state": "abgelehnt",
@@ -1237,7 +1759,9 @@
             "de": "abgelehnt",
             "fr": "abgelehnt",
             "it": "abgelehnt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         }
       },
       "texts": {
@@ -1302,7 +1826,9 @@
             "de": "freigegeben",
             "fr": "freigegeben",
             "it": "freigegeben"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summary": {
           "state": "abgelehnt",
@@ -1312,7 +1838,9 @@
             "de": "abgelehnt",
             "fr": "abgelehnt",
             "it": "abgelehnt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         },
         "summaryEasy": {
           "state": "fehlt",
@@ -1324,7 +1852,9 @@
             "de": "fehlt",
             "fr": "fehlt",
             "it": "fehlt"
-          }
+          },
+          "overridden": {},
+          "fullName": []
         }
       },
       "texts": {
@@ -1396,6 +1926,7 @@
           "label": "Text fehlt",
           "level": "fail",
           "hard": true,
+          "overridden": false,
           "source": "regel",
           "lang": null,
           "kind": "summaryEasy",

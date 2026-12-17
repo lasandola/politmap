@@ -3,7 +3,10 @@
 // Aufruf: node scripts/apply-draft.mjs <entwurf.json> <aenderungen.md>
 // Schreibt nur src/content/seiten/<seite>.json für Seiten aus schema.json; alles andere bricht ab.
 // KI-Texte (Teil `businesses`, Dashboard): hier nur Form und Stand prüfen und die Aktionen ohne
-// Satztext auflisten (Commit-Text); die Dateien ändert danach `python -m pipeline.texts apply-draft`.
+// Satztext auflisten (Commit-Text, mit übersteuerten harten Regeln); die Dateien ändert danach
+// `python -m pipeline.texts apply-draft`. Namen von Ratsmitgliedern (neue Namen in einer
+// Bearbeitung, ein voller Name bei override person_name) prüft erst die Pipeline: Die Namen
+// kommen aus den Rohdaten, und die lädt der Workflow erst nach diesem Schritt.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -36,6 +39,9 @@ const fail = (msg) => {
 const KINDS = { teaser: 'Kurztext', summary: 'Zusammenfassung', summaryEasy: 'Einfache Sprache' }
 const LANGS = ['de', 'fr', 'it']
 const ACTIONS = { approve: 'freigegeben', reject: 'abgelehnt', reset: 'Eingriff aufgehoben' }
+// Nie übersteuerbar (review.not_overridable in config/texts.yaml, wie NO_OVERRIDE im Dashboard
+// und NOT_OVERRIDABLE im Zugang; Probe scripts/apply-draft.test.mjs)
+const NO_OVERRIDE = ['missing_text', 'quote_not_found']
 const kiLines = []
 for (const [id, item] of Object.entries(businesses)) {
   if (!/^[1-9][0-9]{0,11}$/.test(id) || !isObj(item)) fail(`KI-Texte: Geschäft ${id.slice(0, 20)} ungültig`)
@@ -53,7 +59,24 @@ for (const [id, item] of Object.entries(businesses)) {
     if (!isObj(a) || !KINDS[a.kind] || !ACTIONS[a.action]) fail(`Geschäft ${number}: Aktion ungültig`)
     const langs = a.action === 'approve' ? a.languages : []
     if (!Array.isArray(langs) || (a.action === 'approve' && !langs.length) || langs.some((l) => !LANGS.includes(l))) fail(`Geschäft ${number}: Sprachen ungültig`)
-    kiLines.push(`- ${number}: ${KINDS[a.kind]} ${ACTIONS[a.action]}${langs.length ? ` (${langs.join(', ')})` : ''}`)
+    // Übersteuerte harte Regeln (override, nur beim Freigeben): nur Codes in die Liste, nie eine
+    // Regel aus NO_OVERRIDE; ob es harte Regeln sind, prüft pipeline.texts apply-draft gegen
+    // review.hard_checks
+    const over = a.override
+    if (over !== undefined && (a.action !== 'approve' || !isObj(over) || !Object.keys(over).length)) fail(`Geschäft ${number}: Übersteuern ungültig`)
+    const overridden = []
+    for (const l of LANGS) {
+      if (!over || !(l in over)) continue
+      const checks = over[l]
+      if (!langs.includes(l) || !Array.isArray(checks) || !checks.length || checks.some((c) => typeof c !== 'string' || !/^[a-z][a-z_]{0,39}$/.test(c))) {
+        fail(`Geschäft ${number}: Übersteuern ungültig`)
+      }
+      const never = checks.find((c) => NO_OVERRIDE.includes(c))
+      if (never) fail(`Geschäft ${number}: Übersteuern ungültig, ${never} lässt sich nie übersteuern`)
+      overridden.push(`${l}: ${checks.join(', ')}`)
+    }
+    if (over && Object.keys(over).some((l) => !LANGS.includes(l))) fail(`Geschäft ${number}: Übersteuern ungültig`)
+    kiLines.push(`- ${number}: ${KINDS[a.kind]} ${ACTIONS[a.action]}${langs.length ? ` (${langs.join(', ')})` : ''}${overridden.length ? `, übersteuert ${overridden.join('; ')}` : ''}`)
   }
   for (const e of edits) {
     if (!isObj(e) || !KINDS[e.kind] || !LANGS.includes(e.lang) || !Number.isInteger(e.sentence) || e.sentence < 1) fail(`Geschäft ${number}: Bearbeitung ungültig`)

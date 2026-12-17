@@ -21,7 +21,8 @@ from pathlib import Path
 from ..paths import ROOT
 from . import store
 from .budget import Budget
-from .checks import ai_current, apply_rule_checks, intervened_kinds, name_pattern, texts_hash
+from .checks import ai_current, apply_rule_checks, intervened_kinds, texts_hash
+from .checks import names_for as member_names_for
 from .generate import (
     decide,
     generate_record,
@@ -38,7 +39,6 @@ from .source import (
     BusinessSource,
     find_snapshots,
     load_sources,
-    member_names,
     session_business_ids,
 )
 
@@ -113,8 +113,9 @@ def select(
 
 
 def names_for(snapshots: list[Path], settings: TextSettings):
-    ignore = settings.raw.get("person_name_ignore") or []
-    return name_pattern(member_names(snapshots), ignore)
+    """Namensprüfung person_name: Nachnamen und volle Namen der Ratsmitglieder aus den
+    Einzelstimmen (checks.MemberNames), None ohne Namen."""
+    return member_names_for(snapshots, settings)
 
 
 def _write_one(
