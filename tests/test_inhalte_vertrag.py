@@ -52,7 +52,10 @@ pytestmark = pytest.mark.skipif(
 # pipeline/texts/review.py (parse) nachführen.
 FORMS = {
     "draft": [{"files", "base"}, {"businesses"}],
-    "business": [{"base", "actions", "edits"}],
+    "business": [
+        {"base", "actions", "edits"},
+        {"base", "actions", "edits", "translate"},
+    ],  # translate seit texts.yaml 0.19.4
     "action": [
         {"kind", "action"},
         {"kind", "action", "languages"},
@@ -139,6 +142,12 @@ def publish(c: Client, body: dict) -> tuple[str, dict]:
 
 
 # ---------------------------------------------------------------- Workflow
+
+
+def workflow_env() -> dict[str, str]:
+    """env auf Ebene des Workflows (z. B. MAX_TRANSLATE), gilt für jeden Schritt."""
+    wf = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    return {str(k): str(v) for k, v in (wf.get("env") or {}).items()}
 
 
 def pruefen_steps() -> list[dict]:
@@ -247,6 +256,7 @@ def run_pruefen(checkout: dict, base: str, draft_id: str) -> dict:
             "GITHUB_OUTPUT": str(out),
             "GITHUB_STEP_SUMMARY": str(summary),
             "CI": "true",
+            **workflow_env(),
         }
         for key, raw_value in (step.get("env") or {}).items():
             env[key] = EXPR.sub(lambda m: value(m.group(1), context, outputs), str(raw_value))
