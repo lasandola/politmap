@@ -19,14 +19,17 @@ from ..paths import RAW
 
 SOURCE = "parl_ws"
 BUSINESS_URL = "https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId={}"
-_BLOCK_END = re.compile(r"(?i)<\s*(?:br\s*/?|/p|/h[1-6]|/li|/div|/tr|/td|/blockquote)\s*>")
+# Tags, die einen Absatz oder eine Zeile beginnen oder beenden, wie BLOCK_TAGS in checks/texts.py.
+# Auch öffnende Tags trennen: Sonst klebt «finanziert:<ol><li>Überwachung» zu
+# «finanziert:Überwachung» zusammen, ein Zitat daraus steht nicht im amtlichen Text (17.12.2026).
+_BLOCK = re.compile(r"(?i)<\s*/?\s*(?:p|br|div|li|ul|ol|tr|td|th|table|blockquote|h[1-6])\b[^>]*>")
 
 
 def html_to_text(value: str | None) -> str:
     """Amtliches HTML als Text: Absätze als Zeilen, ohne Markup, Text unverändert."""
     if not value:
         return ""
-    marked = _BLOCK_END.sub("\n", value)
+    marked = _BLOCK.sub("\n", value)
     plain = htmllib.unescape(nh3.clean(marked, tags=set()))
     plain = plain.replace("\xa0", " ").replace("­", "").replace("​", "")
     lines = (re.sub(r"[ \t\r\f\v]+", " ", line).strip() for line in plain.split("\n"))

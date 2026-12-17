@@ -35,10 +35,10 @@ jobs:
         run: |
           url=${SITE_URL%/}
           # Kurz nach einem Upload nimmt das Hosting Verbindungen von GitHub zeitweise nicht an
-          # (7.12.2026, einige Minuten). Darum bis 10 Minuten wiederholen; eine echte Störung
-          # wird so höchstens 10 Minuten später gemeldet.
-          status=$(curl -fsS --connect-timeout 15 --max-time 60 --retry 20 --retry-delay 30 \
-            --retry-connrefused --retry-max-time 600 "$url/data/status.json") \
+          # (7.12.2026 einige Minuten, 17.12.2026 nachts über 20 Minuten). Darum bis 20 Minuten
+          # wiederholen; eine echte Störung wird so höchstens 20 Minuten später gemeldet.
+          status=$(curl -fsS --connect-timeout 15 --max-time 60 --retry 40 --retry-delay 30 \
+            --retry-connrefused --retry-max-time 1200 "$url/data/status.json") \
             || { echo "::error title=Überwachung::$url/data/status.json nicht erreichbar"; exit 1; }
           checked=$(jq -r '.checkedAt // .deployedAt' <<<"$status")
           age=$(( ( $(date +%s) - $(date -d "$checked" +%s) ) / 86400 ))

@@ -491,6 +491,10 @@ def test_html_to_text_and_normalize():
     html = "<h2><strong>Titel</strong></h2><p>Ein&nbsp;Satz «zitiert».</p><p>Zwei</p>"
     assert html_to_text(html) == "Titel\nEin Satz «zitiert».\nZwei"
     assert html_to_text("<script>alert(1)</script><p>ok</p>") == "ok"
+    # Öffnende Blocktags trennen wie in checks/texts.py: kein «finanziert:Überwachung»
+    nested = "finanziert:<ol><li>Überwachung</li><li>Strafrecht</li></ol>danach<p>neu"
+    assert html_to_text(nested) == "finanziert:\nÜberwachung\nStrafrecht\ndanach\nneu"
+    assert html_to_text("<pre>a</pre><b>b</b>") == "ab"
     assert normalize("l’assurance «x»  –  y") == normalize('l\'assurance "x" - y')
 
 
