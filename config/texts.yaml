@@ -623,14 +623,16 @@ ai_check:
   #    Er sperrt wie jeder Befund seiner Sprache (de ja, K37; fr und it Hinweis unter notes),
   #    ohne Nachfrage, KI-Korrektur, zweite Meinung oder Neuschreiben.
   # Nur klare Zeichen einer Selbstkorrektur, mit Wortgrenzen; «Moment», «Attends» und «Aspetta»
-  # nur als Einwurf (Satzzeichen oder «mal» danach: nicht «im Moment», nicht «il aspetta la»).
+  # nur als Einwurf (Satzzeichen oder «mal» danach), nie «im Moment,», «au moment,», «du moment,»,
+  # «moment-là» oder «il aspetta la». «warte» trifft auch den Konjunktiv I (sichere Richtung:
+  # in de sperrt der Befund ohnehin, in fr und it nur ein kürzerer Text).
   # Keine Marker: «Neubewertung», «erneute Prüfung», «Korrektur:», «korrigiere», «Prüfung:»,
   # «Nein:», «tatsächlich» (normale Begründungen). Messung am Bestand: docs/texte.md.
   reason:
     word: '[^\W_]+'
     ignore_at_end: '.!''"«»‹›“”„‘’)]*`'
     sentence_break: '[.!?](?=\s)|\n'
-    quotes: ['«»', '‹›']
+    quotes: ['«»', '‹›', '„“', '“”', '""']
     ok_phrases: [ok, okay, kein befund]
     ok_prefixes: [verdict, urteil, also, daher, somit, folglich, fazit, ergebnis, final, endgültig]
     dismissed_detail: Letzter Satz der Begründung ist ein Urteil ok
@@ -639,7 +641,7 @@ ai_check:
       - '\bwait\b'
       - '\bactually\b'
       - '\bhm{2,}\b'
-      - '\bmoment\s*(?:[,:;!–—-]|mal\b)'
+      - '(?<!\bim\s)(?<!\bau\s)(?<!\bdu\s)\bmoment\s*(?:[,:;!–—]|-(?!l)|mal\b)'
       - '\battends\s*[,:;!–—-]'
       - '\baspetta\s*[,:;!–—-]'
     unclear_detail: KI-Begründung widersprüchlich, bitte von Hand prüfen

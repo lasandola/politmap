@@ -100,6 +100,10 @@ def test_last_sentence_only_ok_is_ok(reason, sentence):
         "Verdict: ok. Aber das Zitat sagt 2028, der Satz 2029.",
         "Das Zitat nennt 5 Millionen, der Satz 6 Millionen.",
         "Also, verdict: ok",
+        # Nach-Review vom 17.12.2026 (R10): andere Anführungszeichen
+        "Die Grundlage nennt „Kosten. Also ok“",
+        'Die Grundlage: "Kosten. ok"',
+        "The source says “costs. ok”",
         "",
         None,
     ],
@@ -137,6 +141,12 @@ def test_other_endings_stay_findings(reason):
         # Gewöhnliche Wörter
         ("Der Bundesrat plant im Moment keine Änderung, der Satz sagt eine.", None),
         ("Der Satz nennt den Moment der Abstimmung nicht.", None),
+        # Nach-Review vom 17.12.2026 (R9)
+        ("Im Moment, so das Zitat, gilt Y; der Satz sagt X.", None),
+        ("Au moment, la phrase dit X; la citation dit Y.", None),
+        ("À partir du moment, la phrase dit X.", None),
+        ("Le moment-là n'est pas dans la citation.", None),
+        ("Der Satz sagt X. Moment - das Zitat sagt Y.", "unclear"),
         ("Die Wartezeit steht nicht im Zitat; der Bundesrat erwartet nichts.", None),
         ("Die Übersetzung sagt «il Consiglio federale aspetta la decisione».", None),
         ("La traduction dit «il attends», der deutsche Satz «er wartet».", None),

@@ -67,7 +67,11 @@ def ok_sentence(reason: str | None, settings: TextSettings) -> str | None:
         for m in rules.sentence_break.finditer(rest):
             start = m.end()
     before, sentence = rest[:start], rest[start:].strip()
-    if any(before.count(o) > before.count(c) for o, c in rules.quotes):
+    # Gleiches Zeichen zum Öffnen und Schliessen ("): ungerade Zahl heisst offenes Zitat.
+    if any(
+        before.count(o) % 2 == 1 if o == c else before.count(o) > before.count(c)
+        for o, c in rules.quotes
+    ):
         return None
     words = tuple(rules.word.findall(sentence.casefold()))
     for phrase in rules.ok_phrases:
