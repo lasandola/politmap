@@ -139,7 +139,15 @@
 #        Fakten») und danach einen Satz in de mit gültiger Freigabe von Hand, fällt error weg
 #        (Verlauf hand_text). dashboard --sources schreibt den amtlichen Text pro Session für das
 #        Markieren. Werte unverändert, neu nur review.max_new_facts; Prompts unverändert.
-version: "0.20.1"
+# 0.20.2 Kennzeichnung von Hand geschriebener Texte (Entscheid der Redaktion vom 17.12.2026):
+#        apply-draft setzt hand: true an jedem angehängten
+#        Satz und an jedem ersetzten Satz mit anderem Text (nur andere Belege: Herkunft bleibt);
+#        Sätze aus Schreiben, Korrektur, Neuschreiben und Übersetzung haben kein hand. Kein Hash
+#        zählt hand. Der Verlauf translated nennt das Modell (writer, model). Export: optional
+#        review.kinds[K].written (Sprachen aus H(K), in denen jeder Satz hand hat) und
+#        review.kinds[K].translator {model, label, date} (nur mit de in written). Werte und
+#        Prompts unverändert.
+version: "0.20.2"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).

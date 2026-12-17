@@ -23,6 +23,16 @@ export function ShareIcon({ className, size = 20 }: IconProps) {
   )
 }
 
+// Text der Redaktion («von Menschen geschrieben»): Stift, statt der Funken des KI-Hinweises
+export function PenIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+      <path d="M15.5 4.5l4 4L9 19l-5 1 1-5z" {...STROKE} />
+      <path d="M13.5 6.5l4 4" {...STROKE} />
+    </svg>
+  )
+}
+
 // KI-Hinweis: zwei Funken
 export function AiIcon({ className, size = 20 }: IconProps) {
   return (

@@ -411,10 +411,10 @@ test('Entscheidkarte: erster Satz des KI-Teasers nur mit exportierten Texten', (
     checks: { status: 'ok', aiCheck: true, warnings: [] },
     generated: { date: '2026-12-14', model: 'x' },
   }
-  assert.deepEqual(firstTeaser(texts, 'de'), { text: 'Das Parlament berät einen Kredit.', lang: 'de', reviewed: true })
+  assert.deepEqual(firstTeaser(texts, 'de'), { text: 'Das Parlament berät einen Kredit.', lang: 'de', reviewed: true, mark: 'reviewed' })
   // fehlt die Sprache: Deutsch, gekennzeichnet nach der Sprache des Satzes
-  assert.deepEqual(firstTeaser(texts, 'fr'), { text: 'Das Parlament berät einen Kredit.', lang: 'de', reviewed: true })
-  assert.deepEqual(firstTeaser(texts, 'it'), { text: 'Il Parlamento discute un credito.', lang: 'it', reviewed: false })
+  assert.deepEqual(firstTeaser(texts, 'fr'), { text: 'Das Parlament berät einen Kredit.', lang: 'de', reviewed: true, mark: 'reviewed' })
+  assert.deepEqual(firstTeaser(texts, 'it'), { text: 'Il Parlamento discute un credito.', lang: 'it', reviewed: false, mark: 'unreviewed' })
   // ohne Texte (lokale Exporte des 14.12.) oder ohne Teaser: kein Satz
   assert.equal(firstTeaser(undefined, 'de'), null)
   assert.equal(firstTeaser({ ...texts, teaser: { de: [], fr: [], it: [] } }, 'de'), null)

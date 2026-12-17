@@ -18,7 +18,7 @@
     "TextsWithheldByChecks (texts.yaml 0.20.0, docs/texte.md «Zurückgehalten von checks»): Form der Codes, Folge, Teaser und Bezug zu checks.withheld prüft checks/texts.py (text_withheld_by_checks).",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.12.0",
+  "version": "1.13.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -459,7 +459,11 @@
       "optional": {"teaser": "#TextReviewKind", "summary": "#TextReviewKind", "summaryEasy": "#TextReviewKind"}
     },
     "TextReviewKind": {
-      "required": {"date": "string", "languages": "[]string"}
+      "required": {"date": "string", "languages": "[]string"},
+      "optional": {"written": "[]string", "translator": "#TextTranslator"}
+    },
+    "TextTranslator": {
+      "required": {"model": "string", "label": "string", "date": "string"}
     },
     "TextChecks": {
       "required": {"status": "string", "aiCheck": "boolean", "warnings": "[]string"},

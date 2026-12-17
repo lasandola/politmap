@@ -330,7 +330,7 @@ def test_new_fact_found_gets_next_id_after_rejected_facts():
     new, changes, hard, _ = _apply_one(record, item, src)
     # f2 ist verworfen (rejectedFacts): die neue ID ist f3, ohne statement, Zitat getrimmt
     assert new["facts"][-1] == {"id": "f3", "field": "submittedText", "lang": "de", "quote": Q1}
-    assert new["texts"]["de"]["teaser"] == [{"text": TEASER, "facts": ["f3", "f1"]}]
+    assert new["texts"]["de"]["teaser"] == [{"text": TEASER, "facts": ["f3", "f1"], "hand": True}]
     assert changes[0].facts == ["f3"]
     entry = next(x for x in new["review"]["history"] if x["action"] == "edited")
     assert entry == {

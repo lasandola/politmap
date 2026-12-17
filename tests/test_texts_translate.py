@@ -263,12 +263,15 @@ def test_translate_replaces_fr_and_it_of_the_kind_only(api, stored, raw):  # noq
         assert facts == [s["facts"] for s in after["texts"]["de"]["summary"]]
     assert after["texts"]["fr"]["summary"][0]["text"] == NEW_FR
     assert after["texts"]["it"]["summary"][0]["text"] == NEW_IT
-    # Verlauf, Prüfung pro Textart aktuell, Befund in de bleibt (keine KI-Prüfung in de)
+    # Verlauf (seit 0.20.2 mit dem Modell, das übersetzt hat), Prüfung pro Textart aktuell,
+    # Befund in de bleibt (keine KI-Prüfung in de)
     assert after["review"]["history"][-1] == {
         "date": TODAY,
         "kind": "summary",
         "action": "translated",
         "languages": ["fr", "it"],
+        "writer": WRITER.key,
+        "model": WRITER.model,
     }
     ai = after["checks"]["ai"]
     assert ai["kindHashes"]["summary"] == kind_hash(after, "summary", SETTINGS.languages)

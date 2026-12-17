@@ -119,6 +119,14 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   laufenden Session «Nationalrat · Wintersession …, bis ‹letzter Sitzungstag›»; der Rat kommt aus dem
   gezeigten Export (10.12.2026, 12.12.2026).
 - KI-Texte in eigener heller Karte, klar getrennt von amtlichen Daten und als ungeprüft gekennzeichnet (K12).
+  Herkunft pro Textart und gezeigter Sprache (`review.kinds[K].written`, `translator`, 17.12.2026):
+  von der Redaktion geschrieben → Chip «Von Menschen geschrieben» mit Stift-Zeichen statt KI-Funken, auf der
+  Geschäftsseite darunter «Zuletzt bearbeitet am ‹Datum›», ohne Modell und ohne Prüfstatus. Aus einem von der
+  Redaktion geschriebenen deutschen Text mit KI übersetzt → zuerst die Herkunft («Auf Deutsch von Menschen
+  geschrieben, mit KI übersetzt am ‹Datum› mit ‹Modell›», ohne `translator` nur «… mit KI übersetzt»), dann
+  der Prüfstatus der Übersetzung; ungeprüft heisst der Chip «KI, ungeprüft» wie bei jedem ungeprüften KI-Text.
+  Die Teaser-Karte der Abstimmungsseite zeigt nur den kurzen Hinweis ohne Datum. Die Story-Karten zeigen
+  seit dem Redesign keinen Chip.
   Zusammenfassung und Einfache Sprache als zwei grosse Pillen über dem KI-Hinweis der Geschäftsseite (Tafel
   DSGeschaeft, 16.12.2026; beides sind Zusammenfassungen, kein Umschalter). Fehlt eine Fassung, ist ihre Pille
   gesperrt und ein Satz sagt warum.

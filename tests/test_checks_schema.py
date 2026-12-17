@@ -235,6 +235,31 @@ def test_review_kinds_in_texts():
     assert _hits(doc) == {"schema_type": {f"{path}.teaser.date", f"{path}.teaser.languages"}}
 
 
+def test_review_kinds_written_and_translator():
+    """review.kinds[K].written und translator (texts.yaml 0.20.2): beide optional, translator
+    mit genau model, label, date als Text. Mutationsprobe: fehlender, weiterer oder falsch
+    getypter Schlüssel. Inhalt und Form (Reihenfolge, Bedingungen) prüft checks/texts.py."""
+    doc = example("session")
+    texts = _example(("ref", "BusinessTexts"))
+    doc["businesses"]["k1"]["texts"] = texts
+    translator = {"model": "org/modell", "label": "Modell (Anbieter)", "date": "2026-12-17"}
+    entry = {"date": "2026-12-17", "languages": ["de"], "written": ["de"], "translator": translator}
+    texts["review"]["kinds"] = {"teaser": entry}
+    assert _hits(doc) == {}
+    path = "businesses{}.texts.review.kinds.teaser"
+    del translator["label"]
+    translator["family"] = "familie"
+    entry["written"] = "de"
+    assert _hits(doc) == {
+        "schema_missing_key": {f"{path}.translator.label"},
+        "schema_unknown_key": {f"{path}.translator.family"},
+        "schema_type": {f"{path}.written"},
+    }
+    entry["written"] = ["de"]
+    entry["translator"] = "org/modell"
+    assert _hits(doc) == {"schema_type": {f"{path}.translator"}}
+
+
 def _check(reports=None, heads=None, indexes=None) -> Findings:
     f = Findings()
     check_export_schema(reports or {}, heads or {}, indexes or {}, CURRENT, f)

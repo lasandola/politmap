@@ -3,23 +3,32 @@ import type { Business, BusinessTexts, TextLang } from '../data/types'
 import { formatDay, useI18n } from '../i18n'
 import { Link } from '../layout/Link'
 import { AiNote, Arrow } from '../layout/RdParts'
-import { type AiField, aiReview, aiSentences, aiTextsOf, isReviewed, joinSentences } from '../lib/aiTexts'
+import { type AiField, type AiMark, aiMark, aiOrigin, aiReview, aiSentences, aiTextsOf, isReviewed, isUnreviewedMark, joinSentences } from '../lib/aiTexts'
 import { sectionPath } from '../lib/route'
 import { localizedUrl } from '../lib/votes'
 
-// KI-Texte zu einem Geschäft. Immer als KI-Text gekennzeichnet, mit Prüfstatus, Belegen und
-// Link auf den amtlichen Text (docs/texte.md, «Kennzeichnung auf der Website»). Bei fehlender
-// Übersetzung Deutsch mit Hinweis.
+// Texte zu einem Geschäft. Immer gekennzeichnet, mit Prüfstatus, Belegen und Link auf den amtlichen
+// Text (docs/texte.md, «Kennzeichnung auf der Website»): als KI-Text, als Text der Redaktion («von
+// Menschen geschrieben») oder als Übersetzung daraus mit KI (seit config/texts.yaml 0.20.2, Entscheid
+// der Redaktion vom 17.12.2026). Bei fehlender Übersetzung Deutsch mit Hinweis.
 
 // Kennzeichnung am Text: solange nicht von Menschen geprüft «KI, ungeprüft», auch am Teaser,
 // weil gerade dieser Satz übernommen wird (Konzeptprüfung PR 37). Auch auf den Session-Stories.
-export function Chip({ reviewed }: { reviewed: boolean }) {
+// Text der Redaktion ohne «KI»; Übersetzung daraus mit «KI», ungeprüft «KI, ungeprüft», und eigenem Label.
+export function Chip({ mark }: { mark: AiMark }) {
   const { m } = useI18n()
-  const label = reviewed ? m.ai.chipLabelReviewed : m.ai.chipLabel
+  const label = {
+    written: m.ai.chipWritten,
+    translatedReviewed: m.ai.chipLabelTranslatedReviewed,
+    translatedUnreviewed: m.ai.chipLabelTranslatedUnreviewed,
+    reviewed: m.ai.chipLabelReviewed,
+    unreviewed: m.ai.chipLabel,
+  }[mark]
+  const shown = mark === 'written' ? m.ai.chipWritten : isUnreviewedMark(mark) ? m.ai.chipUnreviewed : m.ai.chip
   return (
     <>
       <span className="ai-chip" aria-hidden="true" title={label}>
-        {reviewed ? m.ai.chip : m.ai.chipUnreviewed}
+        {shown}
       </span>
       <span className="visually-hidden">{`${label}${m.punct.colon}`}</span>
     </>
@@ -35,7 +44,7 @@ export function AiTeaser({ business, more }: { business: Business | undefined; m
   if (!texts || !teaser) return null
   return (
     <p className="ai-teaser">
-      <Chip reviewed={isReviewed(texts, 'teaser', teaser.lang)} />
+      <Chip mark={aiMark(texts, 'teaser', teaser.lang)} />
       <span lang={teaser.lang !== lang ? teaser.lang : undefined}>{joinSentences(teaser.sentences)}</span>
       {more && (
         <>
@@ -50,11 +59,32 @@ export function AiTeaser({ business, more }: { business: Business | undefined; m
   )
 }
 
+type Msgs = ReturnType<typeof useI18n>['m']
+
 // Prüfstatus der gezeigten Textart in der gezeigten Sprache (Freigabe von Hand pro Textart)
-function status(texts: BusinessTexts, kind: AiField, shownLang: TextLang, m: ReturnType<typeof useI18n>['m']): string {
+function status(texts: BusinessTexts, kind: AiField, shownLang: TextLang, m: Msgs): string {
   const review = aiReview(texts, kind, shownLang)
   if (review.reviewed && review.date) return m.ai.reviewed(formatDay(review.date, m, true))
   return texts.checks.aiCheck ? m.ai.unreviewedChecked : m.ai.unreviewed
+}
+
+// Erster Satz der Kennzeichnung: mit KI oder von Menschen zusammengefasst (auch bei der Übersetzung eines
+// Texts der Redaktion, die Übersetzung nennt die Zeile danach)
+function intro(texts: BusinessTexts, kind: AiField, shownLang: TextLang, m: Msgs): string {
+  return aiOrigin(texts, kind, shownLang).by === 'model' ? m.ai.label : m.ai.labelWritten
+}
+
+// Entstehung und Prüfstatus (Herkunft seit config/texts.yaml 0.20.2). Text der Redaktion nur mit dem Datum
+// der letzten Änderung, ohne Modell. Übersetzung daraus: zuerst, wie sie entstand (mit Modell und Datum nur
+// aus translator, sonst ohne), danach der Prüfstatus der Übersetzung. Sonst Prüfstatus, Modell und Datum des Laufs.
+function made(texts: BusinessTexts, kind: AiField, shownLang: TextLang, m: Msgs): string {
+  const origin = aiOrigin(texts, kind, shownLang)
+  if (origin.by === 'hand') return origin.date ? m.ai.edited(formatDay(origin.date, m, true)) : ''
+  if (origin.by === 'translation') {
+    const how = origin.date && origin.model ? m.ai.translated(formatDay(origin.date, m, true), origin.model) : m.ai.translatedUnknown
+    return `${how} ${isReviewed(texts, kind, shownLang) ? m.ai.translationReviewed : m.ai.translationUnreviewed}`
+  }
+  return `${status(texts, kind, shownLang, m)} ${m.ai.generated(formatDay(origin.date, m, true), origin.model)}`
 }
 
 // Zusammenfassung mit Auswahl Zusammenfassung/einfache Sprache und Belegen je Satz.
@@ -114,7 +144,8 @@ export function AiSummary({
   const activeMode = active as Mode | undefined
   const shownKind: AiField = expanded && active ? active : 'teaser'
   const shown = aiSentences(texts, shownKind, lang)!
-  const reviewed = isReviewed(texts, shownKind, shown.lang)
+  const mark = aiMark(texts, shownKind, shown.lang)
+  const madeLine = made(texts, shownKind, shown.lang, m)
   const foreign = shown.lang !== lang
   const textLang = foreign ? shown.lang : undefined
   const url = localizedUrl(texts.source.url, lang)
@@ -159,10 +190,10 @@ export function AiSummary({
       )}
       <div className="ai-head">
         {noted ? (
-          <AiNote reviewed={reviewed} />
+          <AiNote mark={mark} />
         ) : (
           <Heading id={page ? headId : undefined}>
-            <Chip reviewed={reviewed} />
+            <Chip mark={mark} />
             {m.ai.title}
           </Heading>
         )}
@@ -215,7 +246,7 @@ export function AiSummary({
 
         {expanded && pageModes && (
           // Knöpfe wie auf der Tafel, darunter eine Zeile mit Prüfstatus, Entstehung und Methode
-          // (Kennzeichnung nach docs/texte.md; der Hinweis oben sagt schon «KI, ungeprüft»)
+          // (Kennzeichnung nach docs/texte.md; der Hinweis oben sagt schon «KI, ungeprüft» oder «Von Menschen geschrieben»)
           <>
             {(hasEvidence || url) && (
               <p className="rd-btns ai-page-btns">
@@ -232,7 +263,8 @@ export function AiSummary({
               </p>
             )}
             <p className="ai-label ai-page-label">
-              {status(texts, shownKind, shown.lang, m)} {m.ai.generated(formatDay(texts.generated.date, m, true), texts.generated.label || texts.generated.model)}{' '}
+              {madeLine}
+              {madeLine && ' '}
               <Link href={`${sectionPath(lang, 'method')}#ai-texts`}>{m.ai.method}</Link>
             </p>
           </>
@@ -240,7 +272,7 @@ export function AiSummary({
         {expanded && !pageModes && (
           <>
             <p className="ai-label">
-              {m.ai.label} {status(texts, shownKind, shown.lang, m)} {m.ai.generated(formatDay(texts.generated.date, m, true), texts.generated.label || texts.generated.model)}
+              {[intro(texts, shownKind, shown.lang, m), madeLine].filter(Boolean).join(' ')}
             </p>
             <p className="ai-links">
               {hasEvidence && (

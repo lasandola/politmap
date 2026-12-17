@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import type { Lang, ScopeIndex, SessionReport } from '../data/types'
 import { type Messages, dec2, formatDayLong, listJoin, pct, pick, useI18n, voteSubline } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
-import { Arrow, TopicChips } from '../layout/RdParts'
+import { AiMarkIcon, AiMarkName, Arrow, TopicChips } from '../layout/RdParts'
 import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
@@ -17,8 +17,7 @@ import { localSubject } from '../i18n/subjects'
 import { shownSubject, yesMeaning } from '../lib/voteText'
 import { excludedSeats } from '../lib/seats'
 import { useCouncilIndex } from '../lib/useCouncilIndex'
-import { aiSentences, aiTextsOf, isReviewed, joinSentences } from '../lib/aiTexts'
-import { AiIcon } from '../icons/ui'
+import { aiMark, aiSentences, aiTextsOf, joinSentences } from '../lib/aiTexts'
 import { businessTopics, topicLabel } from '../lib/topics'
 import { useReportHead } from '../lib/useReport'
 import { Hemicycle } from '../viz/Hemicycle'
@@ -146,6 +145,8 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
   const aiTexts = aiTextsOf(business)
   const teaser = aiTexts ? aiSentences(aiTexts, 'teaser', lang) : null
   const hasAi = !!teaser
+  // Kennzeichnung des Satzes: KI geprüft oder ungeprüft, von Menschen geschrieben oder daraus mit KI übersetzt
+  const teaserMark = aiTexts && teaser ? aiMark(aiTexts, 'teaser', teaser.lang) : 'unreviewed'
   const hasFacts = topicNames.length > 0 || !!responsible || committees.length > 0 || !!url || vote.businessId != null
   // Häppchen «Mehrheit»: Sitze des Rats aus dem Bericht; ältere Exporte ohne Sitze zeigen es nicht
   const seatsTotal = (report as Partial<SessionReport>).councilSeats?.total ?? null
@@ -327,10 +328,13 @@ export function VotePage({ report, council, scope, voteId, title: pageTitle }: P
                 // Links stehen auf der Geschäftsseite
                 <p className="rd-biz-ai">
                   <span className="rd-ai-icon" aria-hidden="true">
-                    <AiIcon size={18} />
+                    <AiMarkIcon mark={teaserMark} />
                   </span>
                   <span>
-                    <strong>{`${isReviewed(aiTexts!, 'teaser', teaser.lang) ? m.rd.aiReviewed : m.rd.aiUnreviewed}${m.punct.colon}`}</strong>
+                    <strong>
+                      <AiMarkName mark={teaserMark} />
+                      {m.punct.colon}
+                    </strong>
                     <span lang={teaser.lang !== lang ? teaser.lang : undefined}>{joinSentences(teaser.sentences)}</span>
                     {/* Kennzeichnung wie auf der Geschäftsseite: amtlicher Text massgebend, Link zur Methode */}
                     <span className="rd-biz-ai-meta">

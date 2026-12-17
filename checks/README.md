@@ -275,7 +275,25 @@ Sprache des Befunds zählt nicht). Fehlt `review.hard_checks`, ist jede Regel ha
 sich so übersteuern, ausser denen in N. Ob eine Regel beim Übernehmen des Entwurfs einen Befund
 hatte («Übersteuern nur mit Befund»), prüft die Nachrechnung nicht: Das betrifft nur das
 Übernehmen, nicht gespeicherte Dateien. `overrides` stehen nicht im Export: `review.kinds` dort
-behält die Form `{date, languages}`.
+behält die Form `{date, languages}`, seit 0.20.2 mit den optionalen Feldern unten.
+
+Von Menschen geschrieben (seit 0.20.2, `texts.written_languages`, `texts.translator_entry`):
+Grundlage sind `docs/texte.md`, «Herkunft eines Satzes» und «Für den Export», dazu `languages`
+und `models` aus der Konfiguration. Mit vollem Vergleich rechnet die Prüfung jeden Eintrag
+`review.kinds[K]` ganz nach: `written` = die Sprachen aus H(K), in derselben Folge, in denen
+`texts[L][K]` der Datei mindestens einen Satz hat und jeder Satz `hand: true` trägt (andere Werte
+zählen nicht; fehlt, wenn leer). `translator` nur mit B (der ersten Sprache unter `languages` in `config/texts.yaml`; der Export nimmt `base_language`, beide müssen gleich sein) in `written` und
+mindestens einer Sprache ausserhalb: aus E = dem letzten Eintrag `translated` an K in
+`review.history` (nur Objekte), nach dem kein `regenerated` mehr folgt; ohne E, ohne `E.model`
+als nicht leeren Text oder ohne `E.date` als Datum JJJJ-MM-TT (Text dieser Form oder YAML-Datum;
+ein Zeitpunkt mit Uhrzeit zählt nicht) fehlt es. `label` aus `models.<E.writer>.label`, sonst
+`E.model`. Schlüssel eines Eintrags in der Folge `date`, `languages`, `written`, `translator`.
+Kein Hash zählt `hand`. Ohne Vergleich mit der Datei nur die Form: `written` nicht leer, ohne
+Doppel, Teilfolge von `languages`; `translator` nur mit B in `written` und einer Sprache
+ausserhalb, genau `model`, `label`, `date`, alle nicht leere Texte, `date` JJJJ-MM-TT; die Folge
+der Schlüssel. Ältere Exporte ohne die Felder bleiben gültig, solange die Datei kein `hand` und
+kein `translated` mit `model` hat (Dateien von vor 0.20.2), sonst weicht der Export von der Datei
+ab (`tests/test_checks_texts_written.py`).
 
 KI-Prüfung nur, wo sie sperren kann (seit 0.19.5, Entscheid K37, `texts.needs_no_ai`,
 `texts.stale_translations`): A(K) gilt mit `release.per_kind`, wenn jede Sprache aus
@@ -308,7 +326,7 @@ Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der 
 |---|---|
 | `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, weich ohne gültige Freigabe oder hart und nicht übersteuert, abgelehnt, KI-Prüfung fehlt oder veraltet, `translation_stale` mit den Sprachen aus S(K), Regel 8, voller Name mit Sprachen), nie mit Satztext oder Namen |
 | `text_withheld_unverified` | Hinweis (warning), nur ohne Rohdaten: gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 gesperrt, erschienene nicht voll freigegeben und nicht A(K) mit leerem S(K); ob ein voller Name (V(K)) sie sperrt, entscheidet erst die Prüfung mit `--raw` (erwartet Nachrechnung mit Rohdaten, im Export die offenen Textarten) |
-| `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab, oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen |
+| `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab (seit 0.20.2 mit `written` und `translator`), oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen, `written` leer, doppelt oder keine Teilfolge von `languages`, `translator` ohne de in `written`, ohne übersetzte Sprache, ohne genau `model`, `label`, `date` als nicht leere Texte oder mit `date` nicht JJJJ-MM-TT; Schlüssel eines Eintrags nicht in der Folge `date`, `languages`, `written`, `translator` |
 | `text_status` | `checks.status` im Export passt nicht zur Datei |
 | `text_file_mismatch` | Voller Vergleich: Sätze einer erschienenen Textart in einer Sprache geben die Datei nicht wieder (Text, Anzahl oder Folge), mit erstem abweichendem Satz (erwartet Anzahl der Datei, im Export Anzahl), nie mit Satztext |
 | `text_file_hash` | `texts.fileHash` nicht 12 Hex-Zeichen, klein |

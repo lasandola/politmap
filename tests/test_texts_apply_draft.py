@@ -61,7 +61,8 @@ def test_edit_and_approve(stored):
     approve = {"kind": "summary", "action": "approve", "languages": ["fr", "it"]}
     result = _apply(stored, {BID: _draft(content, actions=[approve], edits=[edit])})
     after = store.load(BID, content)
-    assert after["texts"]["de"]["summary"][0] == {"text": NEW, "facts": ["f1"]}
+    # Anderer Text: von Hand geschrieben (hand, seit 0.20.2)
+    assert after["texts"]["de"]["summary"][0] == {"text": NEW, "facts": ["f1"], "hand": True}
     assert after["texts"]["fr"] == before["texts"]["fr"]
     assert after["review"]["kinds"] == {
         "summary": {

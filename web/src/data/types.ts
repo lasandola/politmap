@@ -431,6 +431,16 @@ export type AiTextKind = 'teaser' | 'summary' | 'summaryEasy'
 
 // Textarten, die checks verify beanstandet hat, mit den Codes der Befunde (alphabetisch, ohne Wiederholung)
 export type WithheldByChecks = Partial<Record<AiTextKind, string[]>>
+// Freigabe von Hand einer Textart (review.kinds[K], docs/texte.md «Für den Export»). written und
+// translator seit config/texts.yaml 0.20.2, beide optional; ältere Exporte haben sie nicht.
+export interface AiKindReview {
+  date: string
+  languages: TextLang[] // gültig von Hand freigegeben
+  // Sprachen, in denen jeder Satz von der Redaktion geschrieben ist (Teil von languages, nie leer)
+  written?: TextLang[]
+  // Letzte Übersetzung der Textart, nur mit de in written und einer Sprache ausserhalb
+  translator?: { model: string; label: string; date: string }
+}
 
 export interface BusinessTexts {
   teaser: Record<TextLang, AiSentence[]>
@@ -442,7 +452,7 @@ export interface BusinessTexts {
     languages: TextLang[]
     // Von Hand freigegebene Textarten (Dashboard KI-Texte), nur gültige Freigaben mit ihren Sprachen;
     // ältere Exporte haben das Feld nicht
-    kinds?: Partial<Record<AiTextKind, { date: string; languages: TextLang[] }>>
+    kinds?: Partial<Record<AiTextKind, AiKindReview>>
   }
   checks: {
     status: 'ok' | 'warn' // fail wird nie exportiert, mit gesperrter Textart warn
