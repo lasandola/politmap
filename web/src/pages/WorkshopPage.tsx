@@ -8,7 +8,9 @@ import { CouncilSwitch } from '../layout/CouncilSwitch'
 import { Link } from '../layout/Link'
 import { available } from '../lib/compat'
 import { councilCrumbs } from '../lib/crumbs'
+import { withStand } from '../lib/dataStatus'
 import { abbrOf, abbrs } from '../lib/groups'
+import { usePageHead } from '../lib/pageHead'
 import { sectionPath, splitSessionId } from '../lib/route'
 import { ruleValues, shareKey } from '../lib/rulesView'
 import { AgreementLadder } from '../viz/AgreementLadder'
@@ -39,7 +41,8 @@ function Question({ id, n, title, intro, children, wide = false }: { id: string;
 // Die Detailgrafiken der bisherigen Bilanz stehen hier; ihre Anker (#axis, #cohesion …) bleiben.
 // Auch für eine Legislatur (Teaser der Legislaturseite): gleiche Fragen aus dem Legislaturexport,
 // ohne Mehrheitsrechner (er braucht die Sitze und Abstimmungen einer Session).
-export function WorkshopPage({ report }: { report: SessionReport | AggregateHead }) {
+// title: Titel der Seite aus App.tsx (wie document.title)
+export function WorkshopPage({ report, title }: { report: SessionReport | AggregateHead; title: string }) {
   const { lang, m } = useI18n()
   const t = usePages().method
   const rules = ruleValues(report.source)
@@ -51,6 +54,9 @@ export function WorkshopPage({ report }: { report: SessionReport | AggregateHead
   // Ablauf und geführter Einstieg (bis zur Tafel DSRat auf der Ratsseite) brauchen die Abstimmungen der Session
   const exampleVote = session && has.guide ? session.votes.find((v) => v.id === session.exampleVote?.voteId) : undefined
   const ab = (codes: GroupCode[]) => abbrs(report.groups, codes, lang)
+  // Kopf zur Laufzeit (Werkstatt wird nicht vorgerendert): Beschreibung ist der Einleitungssatz, mit Stand
+  const intro = m.workshop.intro(report.status === 'provisional' ? m.status.provisional : m.status.final, counted)
+  usePageHead({ lang, path: `${councilSlug}/${scope}/workshop/`, title, description: withStand(intro, [report], m) })
 
   const crossItem = report.coalitionTypes.find((c) => c.type === 'cross_camp')
   const main = { count: crossItem?.count ?? 0, share: crossItem?.share ?? null }
@@ -160,7 +166,7 @@ export function WorkshopPage({ report }: { report: SessionReport | AggregateHead
           <h1>{m.workshop.title}</h1>
           <CouncilSwitch council={councilSlug} scope={scope} page="workshop" />
         </div>
-        <p className="ws-lead">{m.workshop.intro(report.status === 'provisional' ? m.status.provisional : m.status.final, counted)}</p>
+        <p className="ws-lead">{intro}</p>
       </header>
       <NewHere inline />
 

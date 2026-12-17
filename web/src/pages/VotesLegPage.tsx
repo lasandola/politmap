@@ -66,7 +66,8 @@ const Chevron = () => (
   </svg>
 )
 
-export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlug; scope: string; sessions: IndexedSession[] }) {
+// title: Titel der Seite aus App.tsx (wie document.title)
+export function VotesLegPage({ council, scope, sessions, title }: { council: CouncilSlug; scope: string; sessions: IndexedSession[]; title: string }) {
   const { lang, m } = useI18n()
   const legNo = Number(scope.slice(3))
   const legName = m.scope.legislatureN(legNo)
@@ -175,8 +176,17 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
     }
   }, [openKey])
 
-  // Gefilterte Ansicht nicht in Suchmaschinen (die Liste wird nicht vorgerendert)
-  usePageHead(q || structural ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: legName, noindex: true } : null)
+  // Kopf zur Laufzeit (die Liste wird nicht vorgerendert): Beschreibung aus Legislatur und Zeile im Kopf
+  // (Rat, Sessionen, seit wann), beides aus dem Index. Gefilterte Ansicht und Legislatur ohne Sessionen
+  // in diesem Rat nicht in Suchmaschinen; Canonical auf die Liste ohne Query.
+  const meta = own[0] ? m.votesLeg.meta(councilName, own.length, formatMonthYear(own[0].start, m)) : null
+  usePageHead({
+    lang,
+    path: `${council}/${scope}/votes/`,
+    title,
+    description: [legName, meta].filter(Boolean).join(' · '),
+    noindex: !!q || structural || !own.length,
+  })
 
   const filterGroups = heads.state === 'ready' ? (heads.data.get(own.at(-1)?.id ?? '')?.groups ?? []) : []
   const filterParts = useFilterParts(vf, filterGroups, bizRow === undefined ? undefined : (bizRow?.[1] ?? null))
@@ -268,7 +278,7 @@ export function VotesLegPage({ council, scope, sessions }: { council: CouncilSlu
           crumbs={crumbs}
           tags={
             <>
-              {own[0] && <span className="tag tag-outline">{m.votesLeg.meta(councilName, own.length, formatMonthYear(own[0].start, m))}</span>}
+              {meta && <span className="tag tag-outline">{meta}</span>}
               {standHeads.length > 0 ? <StandCapsule heads={standHeads} /> : <InStandBar><span className="stand-cap ls-cap-wait" aria-busy="true" /></InStandBar>}
             </>
           }

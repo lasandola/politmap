@@ -9,8 +9,11 @@ import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { NumLink } from '../layout/NumLink'
 import { ScopePills } from '../layout/ScopePills'
+import { withStand } from '../lib/dataStatus'
+import { deckLead } from '../lib/deckText'
 import { useSwitchAnnounce } from '../lib/glide'
 import { groupColor, orderedGroups } from '../lib/groups'
+import { usePageHead } from '../lib/pageHead'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, legislaturePagePath, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { seasonOf, sessionTitle } from '../lib/sessions'
@@ -30,6 +33,7 @@ interface Props {
   council: CouncilSlug
   scope: string // z. B. leg52
   sessions: IndexedSession[] // beide Räte, für Titel der Sessionen
+  title: string // Titel der Seite aus App.tsx (wie document.title)
 }
 
 // Legislatur als Zeitraum der Bilanz, an Session- und Ratsseite angeglichen (Tafel IALegislatur,
@@ -38,7 +42,7 @@ interface Props {
 // Muster Session für Session mit dem Häppchen «Legislatur» (nie im Kopf), Geschlossenheit,
 // lagerübergreifend pro Session und Themenfelder, Fraktionspaare, die Fraktionen und die Werkstatt.
 // Keine Geschäftsübersicht (A52). Alle Werte aus dem Legislaturexport (perSession, scale).
-export function LegislaturePage({ report, council, scope, sessions }: Props) {
+export function LegislaturePage({ report, council, scope, sessions, title }: Props) {
   const { lang, m } = useI18n()
   const groups = orderedGroups(report)
   const patterns = patternsOf(report)
@@ -72,6 +76,14 @@ export function LegislaturePage({ report, council, scope, sessions }: Props) {
   const crossShare = report.belowMinimum ? null : (cross?.share ?? null)
   const crossScale = report.crossCampScale ?? null
   useSwitchAnnounce(counted > 0 ? null : m.motion.switched(council_, legLabel, m.bilanz.headlineNone))
+  // Kopf zur Laufzeit (nur die neuste Legislatur pro Rat ist vorgerendert; deren Kopf bleibt,
+  // lib/pageHead.ts). Beschreibung: Satz der ersten Folie wie beim Vorrendern, mit Stand.
+  usePageHead({
+    lang,
+    path: `${council}/${scope}/`,
+    title,
+    description: withStand(deckLead({ ...report, groups }, patterns, lang, m) ?? m.bilanz.kicker(council_, legLabel), standHeads, m),
+  })
 
   return (
     <main className="page rd-page legislature" id="main">

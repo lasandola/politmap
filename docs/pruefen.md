@@ -34,7 +34,10 @@ Monitors, Lizenz und Quellenangabe.
 4. **WCAG 2.2 AA:** Kontrast (Fraktionsfarben nur als Fläche), Fokus sichtbar, Tastatur, `aria-*` an
    Grafiken und Karten-Tabellen, reduzierte Bewegung, Sprache im `lang`-Attribut.
 5. **SEO:** Titel und Beschreibung pro Seite, `canonical`, `hreflang`, Sitemap, vorgerenderte Seiten
-   enthalten Inhalt und Zahlen (`deploy/render-check.mjs`), keine Soft-404.
+   enthalten Inhalt und Zahlen (`deploy/render-check.mjs`), keine Soft-404. Nicht vorgerenderte Seiten
+   setzen den Kopf zur Laufzeit mit genau einem `usePageHead` je Seite (`web/src/lib/pageHead.ts`,
+   Probe `web/scripts/pageHead.test.mjs`): Canonical ohne Query, gefilterte Ansichten und fehlende
+   Seiten mit `noindex`.
 6. **Betrieb:** `.kpis` mit Ziffer, `a.home-cta` vorhanden, keine externen Quellen (CSP), Dateizahl im Build.
 7. **Inhalt:** Wortlaut nach `docs/ui.md`, Zahlen der richtigen Zeit zugeordnet, Rechtsregeln korrekt,
    unter 30 nur Anzahlen, keine Personennamen.
