@@ -1,0 +1,248 @@
+# KI-Texte zu Geschäft 22.4480, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224480
+number: '22.4480'
+title:
+  de: Export von ausserordentlichen IV-Renten ermöglichen und Gerechtigkeit herstellen
+  fr: Instaurer l'équité en permettant l'exportation des rentes d'invalidité extraordinaires
+  it: Autorizzare l'esportazione delle rendite straordinarie dell'AI e porre fine a un'ingiustizia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Export von ausserordentlichen IV-Renten ermöglicht wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung von Artikel 39 der Invalidengesetzgebung, um den Export von ausserordentlichen IV-Renten zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung müssen Betroffene derzeit in der Schweiz wohnen, um diese Rente nicht zu verlieren.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass das Exportverbot verhindert, dass Personen nur für den Erhalt einer Rente in die Schweiz einreisen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Der Export von ausserordentlichen IV-Renten soll möglich werden.
+      facts: [f1]
+    - text: Laut Begründung müssen Betroffene in der Schweiz wohnen, um die Rente zu erhalten.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande de permettre l'exportation des rentes d'invalidité extraordinaires.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de l'article 39 de la législation sur l'invalidité afin de permettre l'exportation des rentes d'invalidité extraordinaires.
+      facts: [f1]
+    - text: Selon le développement, les personnes concernées doivent actuellement être domiciliées en Suisse pour ne pas perdre cette rente.
+      facts: [f2]
+    - text: Le Conseil fédéral argumente que l'interdiction d'exportation empêche des personnes d'entrer en Suisse dans le seul but d'obtenir une rente.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion veut un changement de la loi.
+      facts: [f1]
+    - text: L'exportation des rentes d'invalidité extraordinaires doit devenir possible.
+      facts: [f1]
+    - text: Selon le développement, les personnes concernées doivent habiter en Suisse pour recevoir la rente.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che venga consentita l'esportazione delle rendite straordinarie dell'AI.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica dell'articolo 39 della legge federale sull'assicurazione per l'invalidità per consentire l'esportazione delle rendite straordinarie dell'AI.
+      facts: [f1]
+    - text: Secondo la motivazione, le persone interessate devono attualmente risiedere in Svizzera per non perdere questa rendita.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che il divieto di esportazione impedisca a persone di entrare in Svizzera al solo scopo di ricevere una rendita.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione vuole cambiare la legge.
+      facts: [f1]
+    - text: L'esportazione delle rendite straordinarie dell'AI deve diventare possibile.
+      facts: [f1]
+    - text: Secondo la motivazione, i beneficiari devono vivere in Svizzera per ricevere la rendita.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung von Artikel 39 der Invalidengesetzgebung, um den Export von ausserordentlichen IV-Renten zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, einen Entwurf zu einer Änderung der Invalidengesetzgebung vorzulegen, indem Artikel 39 geändert wird und der Export von ausserordentlichen IV-Renten ermöglicht wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Betroffene in der Schweiz wohnhaft bleiben müssen, um ihre lebensnotwendige Rente nicht zu verlieren.
+  quote: Das hat zur Folge, dass die Betroffenen in der Schweiz wohnhaft bleiben müssen, damit sie die für sie lebensnotwendige Rente nicht verlieren.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden ausserordentliche Renten der IV ausschliesslich durch die öffentliche Hand finanziert.
+  quote: Sie sind beitragsunabhängig und werden wie die Ergänzungsleistungen (EL) und die Hilflosenentschädigungen (HE) ausschliesslich durch die öffentliche Hand finanziert.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass das Exportverbot verhindert, dass Personen nur zwecks Erhalts einer Rente in die Schweiz einreisen.
+  quote: Das Exportverbot wirkt dem Anreiz entgegen, nur zwecks Erhalts einer Rente in die Schweiz einzureisen
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Exportierbarkeit beitragsunabhängiger Sonderleistungen das international geltende Prinzip aufweichen und neue Forderungen auslösen.
+  quote: Sollen die ausserordentlichen Renten exportiert werden, müssten alle zweiseitigen Sozialversicherungsabkommen revidiert werden und das international geltende Prinzip der Nichtexportierbarkeit von beitragsunabhängigen Sonderleistungen würde als Ganzes aufgeweicht.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 35caf1b963bf
+    kindHashes:
+      teaser: 151f808d80c9
+      summary: b90983af0746
+      summaryEasy: 8b324cbfa337
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5553
+      outputTokens: 3956
+      seconds: 44.1
+      calls: 3
+      chf: 0.0152
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«dans le seul but d''obtenir une rente»: Der deutsche Satz sagt nicht, dass Personen nur für den Erhalt einer Rente einreisen; er sagt nur, das Exportverbot verhindert, dass Personen nur für den Erhalt einer Rente einreisen.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pour recevoir la rente»: Der deutsche Satz sagt, Betroffene müssen in der Schweiz wohnen, um die Rente nicht zu verlieren (Erhaltung), nicht um sie zu erhalten (erstmaligen Bezug).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per non perdere questa rendita»: Der deutsche Satz sagt ''um diese Rente nicht zu verlieren'', die Übersetzung sagt dasselbe. Aber: Der deutsche Satz hat ''derzeit'', die Übersetzung hat ''attualmente'' – das ist gleich. Warte: Der deutsche Satz sagt ''müssen... wohnen, um... nicht zu verlieren'', die Übersetzung sagt ''devono... risiedere... per non perdere''. Das ist gleich. Aber prüfe nochmals: ''per non perdere questa rendita'' vs ''um diese Rente nicht zu verlieren'' – das ist korrekt. Hmm, aber der deutsche Satz hat ''Betroffene'', die Übersetzung ''le persone interessate'' – gleich. ''derzeit'' = ''attualmente''. Alles ok? Nein, warte: Ich muss nochmals prüfen. Der deutsche Satz: ''müssen Betroffene derzeit in der Schweiz wohnen, um diese Rente nicht zu verlieren''. Die Übersetzung: ''le persone interessate devono attualmente risiedere in Svizzera per non perdere questa rendita''. Das ist identisch. Aber Moment – ''per non perdere'' = ''um nicht zu verlieren'', ja. Das ist ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«per ricevere la rendita»: Der deutsche Satz sagt ''um die Rente zu erhalten'', die Übersetzung sagt ''per ricevere la rendita'' = ''um die Rente zu erhalten/beziehen''. Aber: Der deutsche Satz im Original der summary.3 lautet ''um diese Rente nicht zu verlieren'', hier in summaryEasy.3 steht im Deutschen ''um die Rente zu erhalten''. Das ist ein anderer deutscher Satz! Laut Anweisung gilt der deutsche Satz als richtig. Der deutsche Satz sagt ''um die Rente zu erhalten'', die Übersetzung sagt ''per ricevere la rendita'' = ''um die Rente zu erhalten''. Das ist gleich. Aber warte: ''in der Schweiz wohnen'' vs ''vivere in Svizzera'' = ''leben in der Schweiz'', nicht ''wohnen''. ''Wohnen'' und ''leben'' sind hier synonym. Und ''Betroffene'' = ''i beneficiari'' = ''die Begünstigten/Betroffenen''. Aber: Der deutsche Satz sagt ''müssen in der Schweiz wohnen, um die Rente zu erhalten'', die Übersetzung sagt ''devono vivere in Svizzera per ricevere la rendita''. ''Um die Rente zu erhalten'' und ''per ricevere la rendita'' – ''erhalten'' vs ''ricevere'' (erhalten/beziehen). Das ist gleichbedeutend. Aber Moment – im deutschen Original der summary.2 stand ''um diese Rente nicht zu verlieren'', hier in summaryEasy.3 steht ''um die Rente zu erhalten''. Das ist ein Unterschied im Deutschen selbst, aber ich muss nur die Übersetzung mit ihrem jeweiligen deutschen Satz vergleichen. Der deutsche Satz zu summaryEasy.3 lautet: ''Laut Begründung müssen Betroffene in der Schweiz wohnen, um die Rente zu erhalten.'' Die Übersetzung sagt: ''Secondo la motivazione, i beneficiari devono vivere in Svizzera per ricevere la rendita.'' ''per ricevere la rendita'' = ''um die Rente zu erhalten/beziehen''. Das entspricht ''um die Rente zu erhalten''. Aber: ''devono vivere'' = ''müssen leben'', der deutsche Satz sagt ''müssen... wohnen''. ''Wohnen'' und ''leben'' sind hier synonym. ''i beneficiari'' = ''die Begünstigten'', der deutsche Satz sagt ''Betroffene''. Das ist ähnlich. Aber: Fehlt etwas? Der deutsche Satz hat keine ''derzeit''/''attualmente'' wie in summary.2. Das ist korrekt so. Hmm, aber ''per ricevere'' vs ''um zu erhalten'' – ''erhalten'' kann ''behalten'' oder ''bekommen'' bedeuten. ''Ricevere'' ist eher ''bekommen/erhalten''. Im Kontext ''um die Rente zu erhalten'' = ''um die Rente zu bekommen''. Das passt. Aber warte – ich muss prüfen, ob ''per ricevere'' vielleicht ''um die Rente zu beziehen'' bedeutet, was etwas anderes ist als ''nicht zu verlieren''. Der deutsche Satz hier sagt aber explizit ''um die Rente zu erhalten'', nicht ''nicht zu verlieren''. Also ist das ok. Nein, Moment – ich habe einen Fehler gemacht. Der deutsche Satz zu summaryEasy.3 lautet: ''Laut Begründung müssen Betroffene in der Schweiz wohnen, um die Rente zu erhalten.'' Die Übersetzung sagt: ''...per ricevere la rendita''. ''Erhalten'' im Sinne von ''bekommen'' ist ''ricevere''. Aber ''erhalten'' kann auch ''behalten'' bedeuten. Im Kontext der IV-Renten und des Exportverbots geht es darum, dass man die Rente behält, nicht nur dass man sie bekommt. Aber der deutsche Satz hier sagt explizit ''um die Rente zu erhalten'', was im Kontext der Ausfuhr bedeutet, dass man sie weiter bekommt/behält. ''Per ricevere'' bedeutet ''um zu bekommen'', was den Aspekt des ''Weiterbehaltens'' nicht ganz trifft, aber im Kontext ist es ähnlich. Hmm, aber eigentlich ist ''erhalten'' hier als ''weiter erhalten'' = ''behalten'' gemeint, nicht als ''erstmals erhalten''. ''Ricevere'' ist eher neutral ''bekommen''. Aber: Der deutsche Satz in summaryEasy.3 ist anders als der in summary.2! In summary.2 steht ''um diese Rente nicht zu verlieren'', in summaryEasy.3 steht ''um die Rente zu erhalten''. Das sind zwei verschiedene deutsche Sätze. Die Übersetzung von summaryEasy.3 muss mit dem deutschen Satz von summaryEasy.3 verglichen werden. Der sagt ''um die Rente zu erhalten''. ''Per ricevere la rendita'' = ''um die Rente zu erhalten''. Das ist akzeptabel. Aber: ''vivere'' vs ''wohnen'' – ''wohnen'' ist ''risiedere'' oder ''abitare'', ''vivere'' ist ''leben''. ''In der Schweiz wohnen'' ist präziser als ''in der Schweiz leben''. Aber im Kontext sind sie austauschbar. Ich denke, das ist ''ok''. Aber warte – ich sehe jetzt einen Unterschied: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung ''Secondo la motivazione''. Das ist die amtliche Übersetzung (siehe Anweisung: ''motivazione'' für ''Begründung'' im Italienischen). Also ok. Hmm, aber eigentlich gibt es doch einen Unterschied: Der deutsche Satz in summaryEasy.3 sagt ''müssen... wohnen, um die Rente zu erhalten''. Die Übersetzung sagt ''devono vivere... per ricevere la rendita''. ''Per ricevere'' impliziert, dass man die Rente bekommt, wenn man in der Schweiz lebt. Aber der deutsche Satz sagt ''um die Rente zu erhalten'', was bedeutet, dass man sie behält, wenn man in der Schweiz wohnt. Der Unterschied ist subtil. ''Erhalten'' im Sinne von ''behalten'' wäre besser mit ''mantenere'' übersetzt. Aber ''ricevere'' ist nicht falsch, nur etwas anders. Ist das eine geänderte Tatsache? ''Um die Rente zu erhalten'' = ''per ricevere la rendita'' – ''erhalten'' ist hier wahrscheinlich als ''bekommen/weiterbekommen'' gemeint. Ich denke, das ist noch im Rahmen von ''ok''. Aber Moment – ich muss nochmals die deutschen Sätze vergleichen. In summary.2: ''um diese Rente nicht zu verlieren''. In summaryEasy.3: ''um die Rente zu erhalten''. Das sind unterschiedliche Formulierungen im Deutschen selbst. Die Übersetzung von summaryEasy.3 soll mit dem deutschen Satz von summaryEasy.3 verglichen werden. Der deutsche Satz ist einfacher gehalten (''Easy''). ''Um die Rente zu erhalten'' ist eine positiv formulierte Version von ''um diese Rente nicht zu verlieren''. Die Übersetzung ''per ricevere la rendita'' ist eine weitere Variante. Aber ''ricevere'' ist ''bekommen'', nicht ''behalten''. Wenn jemand sagt ''um die Rente zu erhalten'', meint er ''damit die Rente nicht wegfällt''. ''Per ricevere'' meint ''damit man die Rente bekommt''. Das ist ein Unterschied: Man kann die Rente bereits bekommen und will sie behalten, oder man will sie erstmalig bekommen. Im Kontext des Exportverbots geht es um das Behalten der Rente bei Wegzug. ''Per ricevere'' suggeriert eher, dass man sie überhaupt erst bekommt, wenn man in der Schweiz lebt. Das stimmt nicht ganz mit ''um die Rente zu erhalten'' überein, wenn ''erhalten'' als ''behalten'' gemeint ist. Aber im Deutschen ist ''erhalten'' mehrdeutig. Ich denke, das ist noch ''ok'' oder höchstens ''wording''. Aber die Anweisung sagt: ''wording: nur Wortwahl oder Nuance''. Das wäre dann ''ok'' oder? Nein, ''wording'' ist eine Art von Befund. Aber bei ''ok'' ist kind ''none''. Bei ''wording'' wäre es ein Befund. Aber die Frage ist: Ändert die Übersetzung eine Tatsache? ''Per ricevere'' vs ''um zu erhalten'' – das ist Nuance, keine geänderte Tatsache. Ich denke ''ok''. Aber warte, es gibt noch etwas: ''i beneficiari'' = ''die Begünstigten'', der deutsche Satz sagt ''Betroffene''. ''Betroffene'' sind diejenigen, die von der Regelung betroffen sind, nicht unbedingt Begünstigte. Aber im Kontext der IV-Rente sind sie Begünstigte. Das ist ähnlich. Ich denke, das ist ''ok''.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:55+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:27fdec4b54384784
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224480
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12123
+    outputTokens: 1473
+    seconds: 26.4
+    calls: 5
+    chf: 0.003014
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

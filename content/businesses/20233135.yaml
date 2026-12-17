@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 23.3135, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233135
+number: '23.3135'
+title:
+  de: Anpassung des BVG in Übereinstimmung mit den Schweizer Nachhaltigkeitszielen
+  fr: Aligner la LPP sur les objectifs suisses en matière de durabilité
+  it: Adeguare la LPP in funzione degli obiettivi di sostenibilità della Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Vorsorgeeinrichtungen jährlich über die Nachhaltigkeit Rechenschaft ablegen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass Pensionskassen verpflichtet werden, jährlich über den Beitrag ihrer Anlagestrategie zu den Nachhaltigkeitszielen der Schweiz zu berichten.
+      facts: [f4]
+    - text: Laut Begründung würde eine Ergänzung des BVG eine gesetzliche Basis für ein Nachhaltigkeitsreporting der Branche schaffen.
+      facts: [f3]
+    - text: Der Bundesrat lehnt eine Vorgabe von Reporting-Standards in den gesetzlichen Grundlagen der beruflichen Vorsorge ab und setzt auf Freiwilligkeit; eine gesetzliche Vorgabe würde laut ihm zu einem erheblichen Mehraufwand für die Revision und die Aufsicht sowie zu Kostenfolgen führen.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für Pensionskassen.
+      facts: [f4]
+    - text: Laut Begründung sollen die Kassen jährlich über die Nachhaltigkeit berichten.
+      facts: [f2, f4]
+    - text: Der Bundesrat lehnt diese Pflicht ab.
+      facts: [f5]
+    - text: Laut Bundesrat gäbe es sonst zu viel Aufwand und Kosten.
+      facts: [f6]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que les institutions de prévoyance rendent compte annuellement de la durabilité.
+      facts: [f2]
+    summary:
+    - text: La motion demande que les caisses de pension soient tenues de rendre compte chaque année de la contribution de leur stratégie de placement aux objectifs de durabilité de la Suisse.
+      facts: [f4]
+    - text: Selon le développement, un complément à la LPP créerait une base légale pour un reporting sur la durabilité dans la branche.
+      facts: [f3]
+    - text: Le Conseil fédéral rejette l'introduction de normes pour l'établissement de rapports dans les bases légales de la prévoyance professionnelle et mise sur le volontariat ; selon lui, une prescription légale entraînerait un travail supplémentaire considérable pour la révision et la surveillance, ainsi que des conséquences financières.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour les caisses de pension.
+      facts: [f4]
+    - text: Selon le développement, les caisses doivent rendre compte chaque année de la durabilité.
+      facts: [f2, f4]
+    - text: Le Conseil fédéral rejette cette obligation.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, cela entraînerait trop de travail et de coûts.
+      facts: [f6]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che gli istituti di previdenza rendano conto annualmente della sostenibilità.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che le casse pensioni siano obbligate a riferire annualmente sul contributo della loro strategia d'investimento agli obiettivi di sostenibilità della Svizzera.
+      facts: [f4]
+    - text: Secondo la motivazione, un'integrazione della LPP creerebbe una base legale per un reporting in materia di sostenibilità da parte del settore.
+      facts: [f3]
+    - text: Il Consiglio federale respinge la prescrizione di standard di reporting nelle basi legali della previdenza professionale e punta sulla volontarietà; secondo il Consiglio federale, una prescrizione legale comporterebbe un notevole onere supplementare per la revisione e la vigilanza, con conseguenti costi aggiuntivi.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per le casse pensioni.
+      facts: [f4]
+    - text: Secondo la motivazione, le casse devono riferire ogni anno sulla sostenibilità.
+      facts: [f2, f4]
+    - text: Il Consiglio federale respinge questo obbligo.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, ci sarebbero troppi oneri e costi.
+      facts: [f6]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorsorgeeinrichtungen sollen gemäss der Motion jährlich über die Nachhaltigkeit Rechenschaft ablegen.
+  quote: Darüber sollen die Vorsorgeeinrichtungen jährlich Rechenschaft ablegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Ergänzung des BVG eine gesetzliche Basis für ein Nachhaltigkeitsreporting der Branche schaffen würde.
+  quote: Die BVG-Ergänzung würde eine gesetzliche Basis für ein Nachhaltigkeitsreporting der Branche schaffen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen Pensionskassen verpflichtet werden, jährlich über den Beitrag ihrer Anlagestrategie zu den Nachhaltigkeitszielen der Schweiz zu berichten.
+  quote: Deshalb sollten Pensionskassen verpflichtet sein, jährlich zu berichten, wie ihre Anlagestrategie zu den Nachhaltigkeitszielen der Schweiz beiträgt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt gesetzliche Reporting-Standards in der beruflichen Vorsorge ab und setzt stattdessen auf Freiwilligkeit.
+  quote: Eine Vorgabe von Reporting-Standards in den gesetzlichen Grundlagen der beruflichen Vorsorge lehnt der Bundesrat hingegen ab und setzt auch hier auf Freiwilligkeit.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine gesetzliche Vorgabe zu einem erheblichen Mehraufwand für die Revision und die Aufsicht sowie zu Kostenfolgen führen.
+  quote: Dies würde zu einem erheblichen Mehraufwand für die Revision und die Aufsicht führen, mit entsprechenden Kostenfolgen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 620 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 689 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 693 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 93c07fdc966d
+    kindHashes:
+      teaser: c0407eef94e4
+      summary: 0e2d0f7a9d68
+      summaryEasy: fd1c3cef73b9
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13231
+      outputTokens: 3866
+      seconds: 25.8
+      calls: 7
+      chf: 0.019537
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«rejette l''introduction»: Der deutsche Satz sagt ''lehnt ab'', nicht ''lehnt die Einführung ab''. Die Motion verlangt eine Vorgabe, der Bundesrat lehnt diese Vorgabe ab, nicht deren Einführung.'
+      kind: negation
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«trop»: Der deutsche Satz sagt ''zu viel Aufwand und Kosten'', nicht ''zu viel Arbeit und Kosten''. ''sonst'' fehlt im Französischen, aber das ist kein Befund. ''trop'' ist eine Hinzufügung, die im Deutschen nicht steht – der deutsche Satz sagt ''zu viel'', was zwar ähnlich ist, aber ''trop'' als Übersetzung von ''zu'' hinzuzufügen ändert nichts. Warte: Der deutsche Satz hat ''zu viel'', das Französische hat ''trop de'', das ist korrekt. Aber ''Aufwand'' = ''travail'', ''Kosten'' = ''coûts''. Kein Befund. Warte nochmals: ''sonst'' fehlt, aber das ist kein Fakt. Nein, ''trop'' ist korrekt für ''zu''. Befund: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«ci sarebbero»: Der deutsche Satz sagt «gäbe es» (Konditional), nicht «ci sarebbero» (es gäbe/würde geben als Vermutung/Folge). Die italienische Formulierung mit dem Konditionalsatz «ci sarebbero» impliziert stärker eine hypothetische Konsequenz, während der deutsche Satz mit «sonst» einen direkteren Konditionalzusammenhang ausdrückt. Zudem fehlt in der Übersetzung «sonst» (altrimenti), was eine leichte Bedeutungsverschiebung ergibt.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die Beachtung von Nachhaltigkeit gemäss den Schweizer Nachhaltigkeitszielen Teil der treuhänderischen Pflicht im BVG wird.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die berufliche Alters, Hinterlassenen- und Invalidenvorsorge (BVG) so zu ergänzen, dass die Beachtung von Nachhaltigkeit im Sinne der Schweizer Nachhaltigkeitsziele Teil der treuhänderischen Pflicht wird.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:23fdd34e37f71361
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233135
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19655
+    outputTokens: 2043
+    seconds: 42.0
+    calls: 8
+    chf: 0.004748
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«da diese laut ihm zu einem erheblichen Mehraufwand»: Das erste Zitat sagt, der Bundesrat lehnt ''Eine Vorgabe von Reporting-Standards in den gesetzlichen Grundlagen der beruflichen Vorsorge'' ab, nicht gesetzliche Reporting-Standards allgemein. Das zweite Zitat bezieht sich auf ''Dies'', was sich auf die vorgeschlagene Pflicht bezieht, nicht auf die vom Bundesrat abgelehnte Freiwilligkeitslösung. Der Satz verschmilzt beides zu einer falschen Kausalkette: Der Bundesrat lehnt gesetzliche Standards ab, weil sie Mehraufwand bedeuten – aber die Zitate sagen, er lehnt die gesetzliche Vorgabe ab UND setzt auf Freiwilligkeit, und separat, die PFLICHT würde Mehraufwand bedeuten. Die Begründung mit ''da diese'' bezieht sich auf die abgelehnten Standards, aber das Zitat sagt, der Bundesrat lehnt die Vorgabe ab ''und setzt auch hier auf Freiwilligkeit'', nicht dass er sie wegen des Mehraufwands ablehnt.'
+    previous:
+      de.summary.3: Der Bundesrat lehnt gesetzliche Reporting-Standards ab, da diese laut ihm zu einem erheblichen Mehraufwand für die Revision und die Aufsicht sowie zu Kostenfolgen führen würden.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

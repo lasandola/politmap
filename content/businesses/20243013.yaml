@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 24.3013, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243013
+number: '24.3013'
+title:
+  de: Mindeststandards für Primärsysteme im Gesundheitswesen
+  fr: Normes minimales pour les systèmes primaires dans le système de santé
+  it: Standard minimi per i sistemi primari nel settore sanitario
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat die Prüfung von Mindeststandards für Herstellende von Primärsystemen im OKP-Bereich.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, die Einführung von Mindeststandards für Herstellende von Primärsystemen im OKP-Bereich zu prüfen, um die Qualitätssicherung und die Interoperabilität sicherzustellen.
+      facts: [f1, f2]
+    - text: Laut Begründung soll die Prüfung im Rahmen des Programms DigiSanté erfolgen.
+      facts: [f3]
+    - text: Laut Bundesrat muss geklärt werden, ob der Bund die Kompetenz besitzt, Regelungen für Primärsysteme zu erlassen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung.
+      facts: [f1]
+    - text: Es geht um Mindeststandards für Herstellende von Primärsystemen im OKP-Bereich.
+      facts: [f1]
+    - text: Diese Standards sollen die Qualität und die Zusammenarbeit der Systeme sichern.
+      facts: [f2]
+    - text: Laut Begründung soll die Prüfung im Programm DigiSanté passieren.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat annehmen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner des normes minimales pour les fabricants de systèmes primaires dans le domaine de l'AOS.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner l'introduction de normes minimales pour les fabricants de systèmes primaires dans le domaine de l'AOS, afin de garantir l'assurance qualité et l'interopérabilité.
+      facts: [f1, f2]
+    - text: Selon le développement, l'examen doit avoir lieu dans le cadre du programme DigiSanté.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, il doit être clarifié si la Confédération possède la compétence d'édicter des réglementations pour les systèmes primaires.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de normes minimales pour les fabricants de systèmes primaires dans le domaine de l'AOS.
+      facts: [f1]
+    - text: Ces normes doivent assurer la qualité et la collaboration des systèmes.
+      facts: [f2]
+    - text: Selon le développement, l'examen doit se faire dans le programme DigiSanté.
+      facts: [f3]
+    - text: Le Conseil fédéral veut accepter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare l'introduzione di standard minimi per i produttori di sistemi primari nel settore dell'OKP.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare l'introduzione di standard minimi per i produttori di sistemi primari nel settore dell'OKP, al fine di garantire la qualità e l'interoperabilità.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l'esame deve avvenire nell'ambito del programma DigiSanté.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, occorre chiarire se la Confederazione abbia la competenza di emanare disciplinamenti per i sistemi primari.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un esame al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda standard minimi per i produttori di sistemi primari nel settore dell'OKP.
+      facts: [f1]
+    - text: Questi standard devono garantire la qualità e la collaborazione dei sistemi.
+      facts: [f2]
+    - text: Secondo la motivazione, l'esame deve avvenire nel programma DigiSanté.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Einführung von Mindeststandards für Herstellende von Primärsystemen im OKP-Bereich prüfen.
+  quote: Der Bundesrat wird beauftragt, die Einführung von Mindeststandards für Herstellende von Primärsystemen (für den OKP-Bereich) zu prüfen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Mindeststandards sollen vor allem die Qualitätssicherung und die Interoperabilität sicherstellen.
+  quote: Diese Mindeststandards sollen insbesondere die Interoperabilität und die Qualitätssicherung gewährleisten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Prüfung der Mindeststandards für Primärsysteme soll im Rahmen des Programms DigiSanté erfolgen.
+  quote: Mit dem Programm DigiSanté soll die Digitalisierung im Gesundheitswesen vorangetrieben werden. In diesem Zusammenhang sollen mögliche Mindeststandards für Primärsysteme – als Basis für die Digitalisierung – geprüft werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat muss geklärt werden, ob der Bund die Kompetenz besitzt, Regelungen für Primärsysteme zu erlassen.
+  quote: Dabei gilt es insbesondere zu klären, inwieweit der Bund die Kompetenz hat, Regelungen im Bereich der Primärsysteme zu erlassen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: da4b0efc3a1a
+    kindHashes:
+      teaser: 99e8fb89449b
+      summary: 28caac50a84a
+      summaryEasy: d7d884f4702b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6307
+      outputTokens: 1310
+      seconds: 8.5
+      calls: 3
+      chf: 0.007714
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ee6c5df6dbc13822
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243013
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9921
+    outputTokens: 1505
+    seconds: 25.0
+    calls: 5
+    chf: 0.002586
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

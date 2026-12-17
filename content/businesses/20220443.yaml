@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 22.443, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220443
+number: '22.443'
+title:
+  de: Heizkosten bei Ergänzungsleistungen vollständig berücksichtigen
+  fr: Pour une prise en charge intégrale des coûts de chauffage par les prestations complémentaires
+  it: Considerare pienamente i costi di riscaldamento nelle prestazioni complementari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Nachforderungen bei den Nebenkosten durch die Ergänzungsleistungen übernommen werden.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Bundesgesetz über Ergänzungsleistungen zur Alters-, Hinterlassenen- und Invalidenversicherung so geändert wird, dass Nachforderungen bei den Nebenkosten übernommen werden.
+      facts: [f1]
+    - text: Laut Begründung werden bei der Berechnung aktuell nur die Akonto-Zahlungen berücksichtigt.
+      facts: [f2]
+    - text: Laut Begründung können Personen in schlecht isolierten Gebäuden mit Heizkostenerhöhungen von über tausend Franken konfrontiert sein.
+      facts: [f3]
+    - text: Die Begründung fordert eine zielgerichtete Unterstützung für Personen mit hohen Nachforderungen und widerspricht der Ansicht des Bundesrates, dass eine allgemeine Teuerungsanpassung ausreiche.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein Gesetz ändern.
+      facts: [f1]
+    - text: Nachzahlungen für Nebenkosten sollen durch die Ergänzungsleistungen bezahlt werden.
+      facts: [f1]
+    - text: Laut Begründung werden heute nur Akonto-Zahlungen berechnet.
+      facts: [f2]
+    - text: Laut Begründung können Personen in schlecht isolierten Häusern hohe Kosten haben.
+      facts: [f3]
+    - text: Laut Begründung können diese über tausend Franken betragen.
+      facts: [f3]
+    - text: Die Begründung fordert eine gezielte Hilfe für diese Personen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les paiements complémentaires des frais accessoires soient pris en charge par les prestations complémentaires.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi fédérale sur les prestations complémentaires à l'AVS et à l'AI soit modifiée de manière à ce que les paiements complémentaires relatifs aux frais accessoires soient pris en charge.
+      facts: [f1]
+    - text: Selon le développement, seuls les acomptes sont actuellement pris en compte dans le calcul.
+      facts: [f2]
+    - text: Selon le développement, les personnes habitant des bâtiments mal isolés pourraient être confrontées à des augmentations des frais de chauffage de plus de mille francs.
+      facts: [f3]
+    - text: Le développement demande un soutien ciblé pour les personnes ayant des paiements complémentaires élevés et s'oppose à l'avis du Conseil fédéral selon lequel une adaptation générale au renchérissement suffirait.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier une loi.
+      facts: [f1]
+    - text: Les paiements complémentaires des frais accessoires doivent être payés par les prestations complémentaires.
+      facts: [f1]
+    - text: Selon le développement, seuls les acomptes sont calculés aujourd'hui.
+      facts: [f2]
+    - text: Selon le développement, des personnes dans des maisons mal isolées peuvent avoir des coûts élevés.
+      facts: [f3]
+    - text: Selon le développement, ceux-ci peuvent dépasser mille francs.
+      facts: [f3]
+    - text: Le développement demande une aide ciblée pour ces personnes.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i conguagli per le spese accessorie siano coperti dalle prestazioni complementari.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la legge federale sulle prestazioni complementari all'assicurazione per la vecchiaia, i superstiti e l'invalidità sia modificata in modo tale che i conguagli per le spese accessorie siano coperti.
+      facts: [f1]
+    - text: Secondo la motivazione, nel calcolo vengono attualmente presi in considerazione unicamente gli acconti.
+      facts: [f2]
+    - text: Secondo la motivazione, le persone che vivono in edifici poco isolati possono essere confrontate con aumenti delle spese di riscaldamento superiori a mille franchi.
+      facts: [f3]
+    - text: La motivazione chiede un sostegno mirato per le persone con conguagli elevati e contraddice l'opinione del Consiglio federale secondo cui un adeguamento generale al rincaro sarebbe sufficiente.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una legge.
+      facts: [f1]
+    - text: I conguagli per le spese accessorie devono essere pagati dalle prestazioni complementari.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi vengono calcolati solo gli acconti.
+      facts: [f2]
+    - text: Secondo la motivazione, chi vive in case poco isolate può avere costi elevati.
+      facts: [f3]
+    - text: Secondo la motivazione, questi possono superare i mille franchi.
+      facts: [f3]
+    - text: La motivazione chiede un aiuto mirato per queste persone.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Bundesgesetz über Ergänzungsleistungen zur Alters-, Hinterlassenen- und Invalidenversicherung soll so geändert werden, dass Nachforderungen bei den Nebenkosten übernommen werden.
+  quote: Das Bundesgesetz über Ergänzungsleistungen zur Alters-, Hinterlassenen- und Invalidenversicherung ist dahingehend zu ändern, dass Nachforderungen bei den Nebenkosten durch die Ergänzungsleistung übernommen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die aktuelle gesetzliche Regelung sieht vor, dass bei der Berechnung der Ergänzungsleistungen nur die Akonto-Zahlungen berücksichtigt werden.
+  quote: Die heutigen gesetzlichen Grundlagen sehen vor, dass bei der Berechnung der EL nur die Akonto-Zahlungen berücksichtigt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen in schlecht isolierten Gebäuden mit Heizkostenerhöhungen von über tausend Franken konfrontiert sein können.
+  quote: Bleiben die Energiekosten in den nächsten Monaten auf dem Niveau, wie es seit Februar 2022 erreicht wurde, so sind Personen in schlecht isolierten Gebäuden mit Erhöhungen der Heizkosten von Tausend und mehr Franken konfrontiert.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist die Ansicht des Bundesrates, dass eine allgemeine Anpassung der Ergänzungsleistungen an die Teuerung ausreicht, falsch.
+  quote: Der Bundesrat hat in verschiedenen Antworten das Problem anerkannt, ist jedoch der Meinung, dass eine allgemeine Anpassung der EL an die Teuerung im Herbst 2022 oder Herbst 2023 die Antwort sei. Dies ist falsch
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert eine zielgerichtete Unterstützung für Personen, die mit hohen Nachforderungen konfrontiert sind, um den Teuerungsausgleich zu gewährleisten.
+  quote: Zum Teuerungsausgleich braucht es eine zielgerichtete Unterstützung für jene Personen, die mit hohen Nachforderungen konfrontiert sind.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 640 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 35.0, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 151 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 699 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 697 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ec71962317c5
+    kindHashes:
+      teaser: 416a4492f288
+      summary: 6af1a85e0650
+      summaryEasy: 8add79ab2c5a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6900
+      outputTokens: 3116
+      seconds: 15.7
+      calls: 3
+      chf: 0.013488
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«des frais accessoires»: Der deutsche Satz sagt ''Nebenkosten'', die Übersetzung sagt ''Nebenkosten'' (frais accessoires), aber ''paiements complémentaires des frais accessoires'' suggeriert Zusatzzahlungen für Nebenkosten statt Nachforderungen bei Nebenkosten. Der Kernfehler ist jedoch: ''pris en charge par les prestations complémentaires'' ist passiv und unklar, wichtiger ist ''paiements complémentaires'' statt ''Nachforderungen'' – aber hauptsächlich: Die Übersetzung sagt ''des frais accessoires'' (der Nebenkosten) statt ''bei den Nebenkosten'', was den Gegenstand leicht verschiebt. Nein, eigentlich ist das Hauptproblem: ''paiements complémentaires'' = Zusatzzahlungen, nicht Nachforderungen. Aber der entscheidende Unterschied ist: Der deutsche Satz sagt ''durch die Ergänzungsleistungen übernommen werden'' (werden übernommen), die Übersetzung strukturiert es als ''les prestations complémentaires'' als Akteur. Das ist ähnlich. Warte – ''Nachforderungen'' = ''paiements complémentaires'' ist falsch, es sollte ''rappels'' sein. Aber die Frage ist: behauptet die Übersetzung eine neue Tatsache? ''paiements complémentaires'' ist eine andere Sache als ''Nachforderungen''. Nein, eigentlich ist das wording. Lass mich neu prüfen: Der deutsche Satz sagt ''Nachforderungen bei den Nebenkosten'', die Übersetzung sagt ''paiements complémentaires des frais accessoires'' – das ist ''Zusatzzahlungen der Nebenkosten'', was anders ist als ''Nachforderungen bei den Nebenkosten''. Aber ist das eine neue Tatsache? Es ist eine ungenaue Übersetzung. Nach den Regeln: ''Andere Wortwahl mit derselben Bedeutung'' ist ok. ''Nachforderungen'' und ''paiements complémentaires'' sind nicht exakt gleich, aber im Kontext ähnlich. Ich denke, das ist ''ok''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«aujourd''hui»: Der deutsche Satz sagt ''werden heute nur Akonto-Zahlungen berechnet'', die Übersetzung sagt ''sont calculés aujourd''hui''. ''heute'' im Deutschen bedeutet hier ''gegenwärtig/aktuell'', was im Französischen ''actuellement'' wäre. ''aujourd''hui'' bedeutet wörtlich ''heute'' (am heutigen Tag), was eine neue Tatsache behauptet – dass es spezifisch am heutigen Tag so ist, nicht allgemein aktuell. Aber warte, der deutsche Satz hat ''heute''! Der deutsche Satz sagt ''heute nur Akonto-Zahlungen berechnet''. ''heute'' = ''aujourd''hui''. Das ist korrekt! Aber ''berechnet'' = ''calculés''? Der deutsche Satz sagt ''werden... berechnet'', die Übersetzung sagt ''sont calculés''. Aber der deutsche Satz sagt ''werden... berücksichtigt'' in summary.2, und in summaryEasy.3 sagt er ''werden heute nur Akonto-Zahlungen berechnet''. ''berechnet'' = ''calculés'' ist ok. Aber ''berücksichtigt'' in summary.2 = ''pris en compte''. In summaryEasy.3: ''berechnet'' = ''calculés''. Das ist eine leichte Bedeutungsverschiebung (berechnen vs. berücksichtigen), aber im Kontext von ''calculés'' für ''berechnet'' ist es ok. Warte, ich muss prüfen: ''sont calculés aujourd''hui'' – der deutsche Satz sagt ''werden heute nur Akonto-Zahlungen berechnet''. Das passt. Aber ''berechnet'' kann auch ''berücksichtigt'' bedeuten? Nein, ''berechnet'' = kalkuliert, ''berücksichtigt'' = berücksichtigt. In summaryEasy.3 steht aber ''berechnet'', nicht ''berücksichtigt''. Also ''calculés'' = ''berechnet'' ist korrekt. Aber: ''seuls les acomptes sont calculés'' – ''nur die Akonto-Zahlungen werden berechnet''. Der deutsche Satz sagt ''werden heute nur Akonto-Zahlungen berechnet''. Das ist ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«des coûts élevés»: Der deutsche Satz sagt ''hohe Kosten'', die Übersetzung sagt ''des coûts élevés''. Aber der deutsche Satz spezifiziert ''Heizkostenerhöhungen von über tausend Franken'' in summary.3, hier in summaryEasy.4 sagt er nur ''hohe Kosten''. ''hohe Kosten'' = ''des coûts élevés'' ist ok. Warte, ich muss nochmal prüfen: Der deutsche Satz von summaryEasy.4 ist ''Laut Begründung können Personen in schlecht isolierten Häusern hohe Kosten haben.'' Die Übersetzung: ''des personnes dans des maisons mal isolées peuvent avoir des coûts élevés''. ''Häuser'' = ''maisons'' (ist ok, allgemeiner Begriff). ''hohe Kosten'' = ''des coûts élevés''. Das ist ok. Aber: Der Kontext aus summary.3 und summaryEasy.5 zeigt, dass es um Heizkosten geht. Die Übersetzung lässt ''Heiz-'' weg. Aber der deutsche Satz summaryEasy.4 lässt es auch weg! Also ok.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:09234c0267eda0ab
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220443
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13394
+    outputTokens: 2031
+    seconds: 23.5
+    calls: 6
+    chf: 0.003491
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

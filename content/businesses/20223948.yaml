@@ -1,0 +1,227 @@
+# KI-Texte zu Geschäft 22.3948, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223948
+number: '22.3948'
+title:
+  de: Keine Kompromisse beim Service public. B-Post für Briefe abschaffen!
+  fr: Pas de compromis sur le service public. Abolir le courrier B pour les lettres
+  it: Nessun compromesso nel servizio pubblico. La posta B va abolita!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Post alle Sendungen an sechs Wochentagen innerhalb eines Werktages zustellen muss.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die Post alle Postsendungen an sechs Wochentagen und innerhalb eines Werktages nach der Abgabe zustellen muss.
+      facts: [f1]
+    - text: Laut Bundesrat dient die B-Post dazu, Produktionsspitzen zu brechen und Mengenschwankungen über mehrere Tage zu verteilen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung bei der Post.
+      facts: [f1]
+    - text: Die Post soll alle Postsendungen an sechs Wochentagen zustellen.
+      facts: [f1]
+    - text: Die Zustellung muss innerhalb eines Werktages erfolgen.
+      facts: [f1]
+    - text: Der Bundesrat will diese Forderung ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que la Poste distribue tous les envois six jours par semaine dans un délai d'un jour ouvrable.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la Poste distribue tous les envois postaux six jours par semaine et dans un délai d'un jour ouvrable après leur remise.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, le courrier B sert à niveler les pics de production et à répartir les fluctuations de volume sur plusieurs jours.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un changement à la Poste.
+      facts: [f1]
+    - text: La Poste doit distribuer tous les envois postaux six jours par semaine.
+      facts: [f1]
+    - text: La distribution doit se faire dans un délai d'un jour ouvrable.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter cette demande.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Posta distribuisca tutti gli invii sei giorni alla settimana entro un giorno lavorativo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che la Posta distribuisca tutti gli invii postali sei giorni alla settimana e li recapiti entro un giorno lavorativo dall'invio.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, la Posta B serve a ridurre i picchi di produzione e a ripartire le fluttuazioni quantitative su più giorni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un cambiamento alla Posta.
+      facts: [f1]
+    - text: La Posta deve distribuire tutti gli invii postali sei giorni alla settimana.
+      facts: [f1]
+    - text: La consegna deve avvenire entro un giorno lavorativo.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere questa richiesta.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die Post alle Postsendungen an sechs Wochentagen und innerhalb eines Werktages nach der Abgabe zustellen muss.
+  quote: Der Bundesrat wird beauftragt, bei der Grundversorgung mit Postdiensten sicherzustellen, dass die Post alle Postsendungen an sechs Wochentagen und innert eines Werktages nach Abgabe zustellen muss.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung der Motion sieht die B-Post aufgrund der Digitalisierung und schnellerer elektronischer Kanäle als überflüssig an.
+  quote: Die heutige B-Post gehört abgeschafft, da diese in einer immer mehr digitalisieren Zeit mit kürzeren Wegen und schnelleren elektronischen Kanälen aus praktischer Sicht ohnehin ausgedient hat.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient die B-Post dazu, Produktionsspitzen zu brechen und Mengenschwankungen über mehrere Tage zu verteilen.
+  quote: Die längere Zustellfrist bei der BPost ermöglicht es der Post, Produktionsspitzen zu brechen und Mengenschwankungen über mehrere Tage zu verteilen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat warnt, dass eine Abschaffung der B-Post zu einem verstärkten Umstieg von Geschäftskunden auf digitale Kanäle und sinkenden Umsätzen führen könnte.
+  quote: Eine Abschaffung der kostengünstigeren BPost könnte dazu führen, dass Geschäftskunden verstärkt auf digitale Kanäle umsteigen, womit sich der Briefrückgang intensivieren und die Umsätze der Post zurückgehen würden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hat das UVEK beauftragt, bis Sommer 2023 die Möglichkeiten zur Weiterentwicklung der Grundversorgung mit Post- und Zahlungsverkehrsdiensten zu prüfen.
+  quote: Deshalb hat er am 22. Juni 2022 das UVEK beauftragt, die Möglichkeiten zur Weiterentwicklung der Grundversorgung mit Post- und Zahlungsverkehrsdiensten vertieft zu prüfen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: fb0ab84c0207
+    kindHashes:
+      teaser: c98189d1c5f9
+      summary: 40ed20d758d9
+      summaryEasy: 6761c463b74e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10815
+      outputTokens: 2241
+      seconds: 17.4
+      calls: 6
+      chf: 0.013212
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«quantitative»: Der deutsche Satz sagt nur ''Mengenschwankungen'', nicht ''quantitative Mengenschwankungen'' – das Wort ''quantitative'' ist hinzugefügt, aber dies ist keine sachliche Änderung, eher stilistisch. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:910c2fa475604f2f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223948
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16256
+    outputTokens: 1588
+    seconds: 31.8
+    calls: 7
+    chf: 0.003886
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Briefe»: Das Zitat nennt «alle Postsendungen» und «an sechs Wochentagen», nicht spezifisch «Briefe» und «sechs Tagen pro Woche»; «Postsendungen» ist weiter gefasst als «Briefe».'
+    previous:
+      de.summaryEasy.2: Die Post soll alle Briefe an sechs Tagen pro Woche zustellen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

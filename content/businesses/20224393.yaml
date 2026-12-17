@@ -1,0 +1,269 @@
+# KI-Texte zu Geschäft 22.4393, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224393
+number: '22.4393'
+title:
+  de: Sexuelle Gesundheit von Sexarbeitenden in der Schweiz
+  fr: Santé sexuelle des travailleurs du sexe en Suisse
+  it: Salute sessuale delle persone attive nell'industria del sesso in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt einen Bericht über die sexuelle Gesundheit von Sexarbeitenden und die Prävention von Infektionen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Auswirkungen der prekären Situation im Sexgewerbe auf die sexuelle Gesundheit von Sexarbeitenden sowie auf die Prävention von HIV und anderen sexuell übertragbaren Infektionen.
+      facts: [f1]
+    - text: Laut Begründung führten die Corona-Pandemie und die damit verbundenen Massnahmen zu einer Verschlechterung der Arbeits- und Lebensbedingungen von Sexarbeitenden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Das Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um die sexuelle Gesundheit von Sexarbeitenden.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wie die Situation im Sexgewerbe die Prävention von HIV und anderen Infektionen beeinflusst.
+      facts: [f1]
+    - text: Laut Begründung wurden die Lebensbedingungen durch die Corona-Pandemie schlechter.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le postulat demande un rapport sur la santé sexuelle des travailleurs du sexe et la prévention des infections.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les conséquences de la précarité qui caractérise l'industrie du sexe sur la santé sexuelle des travailleurs du sexe ainsi que sur la prévention du VIH et des autres infections sexuellement transmissibles.
+      facts: [f1]
+    - text: Selon le développement, la pandémie de COVID-19 et les mesures qui s'en sont suivies ont détérioré les conditions de travail et de vie des travailleurs du sexe.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Le postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de la santé sexuelle des travailleurs du sexe.
+      facts: [f1]
+    - text: Le rapport doit montrer l'influence de la situation dans l'industrie du sexe sur la prévention du VIH et d'autres infections.
+      facts: [f1]
+    - text: Selon le développement, les conditions de vie se sont détériorées avec la pandémie de Corona.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il postulato chiede un rapporto sulla salute sessuale delle persone attive nell'industria del sesso e sulla prevenzione delle infezioni.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle conseguenze che la precaria situazione dell'industria del sesso ha sulla salute sessuale delle persone attive in questo settore, così come sulla prevenzione dell'HIV e di altre infezioni sessualmente trasmissibili.
+      facts: [f1]
+    - text: Secondo la motivazione, la pandemia di Corona e le relative misure hanno causato un peggioramento delle condizioni lavorative e di vita delle persone attive nell'industria del sesso.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda la salute sessuale delle persone attive nell'industria del sesso.
+      facts: [f1]
+    - text: Il rapporto deve mostrare come la situazione nell'industria del sesso influenzi la prevenzione dell'HIV e di altre infezioni.
+      facts: [f1]
+    - text: Secondo la motivazione, le condizioni di vita sono peggiorate a causa della pandemia di Corona.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert einen Bericht über die Auswirkungen der prekären Situation im Sexgewerbe auf die sexuelle Gesundheit von Sexarbeitenden sowie auf die Prävention von HIV und anderen sexuell übertragbaren Infektionen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, welche Auswirkungen die vielerorts prekäre Situation im Sexgewerbe auf die sexuelle Gesundheit von Sexarbeitenden und die Prävention von HIV und anderen sexuell übertragbaren Infektionen (STI) hat.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Corona-Pandemie und die damit verbundenen Massnahmen zu einer Verschlechterung der Arbeits- und Lebensbedingungen von Sexarbeitenden geführt haben.
+  quote: Die Corona-Pandemie und die Corona-Massnahmen haben zu einer Verschlechterung der Arbeits- und Lebensbedingungen der Sexarbeitenden geführt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, im Rahmen eines Folgeprogramms zum Nationalen Programm HIV und andere sexuell übertragbare Infektionen Massnahmen für die Prävention im Sexgewerbe zu prüfen.
+  quote: Während der Entwicklung des neuen Programms werden unter anderem Massnahmen für die Prävention von sexuell übertragbaren Infektionen im Sexgewerbe geprüft.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.5, Richtwert 60
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 28dfa22a5e01
+    kindHashes:
+      teaser: 4da3da50ff97
+      summary: e4d77d241d82
+      summaryEasy: 8a06face99dc
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5798
+      outputTokens: 2445
+      seconds: 18.9
+      calls: 3
+      chf: 0.010814
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«la situation dans l''industrie du sexe»: Der deutsche Satz sagt, der Bericht soll zeigen, wie die Situation im Sexgewerbe die Prävention beeinflusst; die Übersetzung ergänzt implizit, dass es um die Situation in der Industrie geht, was im Deutschen nicht steht – jedoch ist ''Sexgewerbe'' vs ''industrie du sexe'' amtlich gleich. Bei genauerem Hinschauen: Der deutsche Satz sagt ''wie die Situation im Sexgewerbe die Prävention beeinflusst'', die französische Version sagt ''l''influence de la situation dans l''industrie du sexe sur la prévention''. Das ist inhaltlich gleich. Doch ''doit montrer'' statt ''soll zeigen'' ist Modus, kein Befund. Warte: Der deutsche Satz sagt ''Der Bericht soll zeigen, wie die Situation im Sexgewerbe die Prävention von HIV und anderen Infektionen beeinflusst''. Die französische Version sagt ''Le rapport doit montrer l''influence de la situation dans l''industrie du sexe sur la prévention du VIH et d''autres infections''. Das ist inhaltlich identisch. Aber: ''doit'' statt ''soll'' – laut Anweisung ist Modus kein Befund. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les conditions de vie»: Der deutsche Satz sagt ''Lebensbedingungen'' (Lebens- und Arbeitsbedingungen im Original), aber die Übersetzung lässt ''Arbeitsbedingungen'' weg. Der deutsche Satz lautet: ''Laut Begründung wurden die Lebensbedingungen durch die Corona-Pandemie schlechter.'' Die französische Version sagt ''les conditions de vie se sont détériorées''. ''Lebensbedingungen'' ist ''conditions de vie'' oder ''conditions d''existence''. Aber im Deutschen steht ''Lebensbedingungen'', was ''conditions de vie'' entspricht. Allerdings: Im deutschen Originaltext von summary.2 steht ''Arbeits- und Lebensbedingungen'', in summaryEasy.4 steht nur ''Lebensbedingungen''. Die Übersetzung von summaryEasy.4 sagt ''les conditions de vie'', was korrekt ist. Kein Befund – die Zusammenfassung hat ''Arbeit'' weggelassen, aber das ist die deutsche Ausgangsversion, nicht die Übersetzung. Die Übersetzung folgt dem deutschen Satz korrekt.'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«come la situazione nell''industria del sesso influenzi la prevenzione»: Der deutsche Satz sagt, der Bericht soll zeigen, wie die Situation im Sexgewerbe die Prävention beeinflusst; die Übersetzung sagt, wie die Situation die Prävention beeinflusst, was korrekt ist, aber der deutsche Satz hat zusätzlich ''und andere Infektionen'' – dies fehlt in der Übersetzung nicht, sondern wurde umformuliert. Prüfung: Der deutsche Satz sagt ''die Prävention von HIV und anderen Infektionen'', die Übersetzung sagt ''la prevenzione dell''HIV e di altre infezioni''. Das ist korrekt. Aber der deutsche Satz sagt ''die Situation im Sexgewerbe'', die Übersetzung ''la situazione nell''industria del sesso''. Korrekt. Warte: Der deutsche Satz sagt ''beeinflusst'', die Übersetzung ''influenzi''. Nein, die Übersetzung sagt ''come... influenzi'' (Subjunktiv), was ''wie... beeinflusst'' entspricht. Aber: Der deutsche Satz sagt ''Der Bericht soll zeigen, wie die Situation... die Prävention... beeinflusst''. Die Übersetzung sagt ''Il rapporto deve mostrare come la situazione... influenzi la prevenzione''. Das ist korrekt. Neuer Befund: Der deutsche Satz hat ''und anderen Infektionen'', die Übersetzung hat ''e di altre infezioni''. Das ist korrekt. Ich sehe keinen Befund mehr. Warte nochmals: ''HIV und anderen Infektionen'' vs ''dell''HIV e di altre infezioni'' – ''di altre infezioni'' entspricht ''anderen Infektionen'', ''dell''HIV'' entspricht ''von HIV''. Alles korrekt. Aber: ''sexuell übertragbaren'' fehlt in der Übersetzung! Der deutsche Satz sagt ''sexuell übertragbaren Infektionen'', die Übersetzung sagt nur ''altre infezioni'' ohne ''sessualmente trasmissibili''. Das ist eine Tatsachenänderung – die Übersetzung behauptet nicht, dass es um sexuell übertragbare Infektionen geht. Oder ist es ''new_fact''? Nein, es ist ''omission'' einer wichtigen Einschränkung. Aber laut Regel: ''Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject"''. ''sexuell übertragbar'' ist eine Einschränkung der Art der Infektionen. Aber die Regel nennt nur bestimmte Einschränkungen. ''sexuell übertragbar'' ist keine quantitative Einschränkung. Ist es ''subject''? Die Übersetzung sagt, es gehe um andere Infektionen, nicht spezifisch sexuell übertragbare. Das ist ein anderer Gegenstand. Also ''subject''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«altre infezioni»: Der deutsche Satz sagt ''sexuell übertragbaren Infektionen'', die Übersetzung lässt ''sexuell übertragbar'' weg und sagt nur ''altre infezioni'' (andere Infektionen), was einen anderen Gegenstand bezeichnet.'
+      kind: subject
+rejectedFacts:
+- id: f3
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:eb7dc25dd45f105f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224393
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9298
+    outputTokens: 1439
+    seconds: 22.5
+    calls: 4
+    chf: 0.002435
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

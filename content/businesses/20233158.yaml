@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 23.3158, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233158
+number: '23.3158'
+title:
+  de: Statistische Erfassung fürsorgerischer Unterbringung, bewegungseinschränkender Massnahmen und von Behandlungen ohne Zustimmung
+  fr: Recensement des placements à des fins d'assistance, des mesures limitant la liberté de mouvement et des traitements sans consentement
+  it: Rilevamento statistico dei ricoveri a scopo di assistenza, delle misure limitative della libertà di movimento e dei trattamenti senza consenso
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine nationale Statistik zu fürsorgerischer Unterbringung und Zwangsmassnahmen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert eine umfassende nationale Statistik zu fürsorgerischer Unterbringung, bewegungseinschränkenden Massnahmen und Behandlungen ohne Zustimmung, welche auch Alters-, Pflege- und Wohnheime sowie somatische Akutspitäler umfassen soll.
+      facts: [f1, f2]
+    - text: Laut Begründung wird derzeit keine umfassende Statistik über die Anwendung dieser Massnahmen geführt.
+      facts: [f3]
+    - text: Der Bundesrat hält eine solche Erfassung für notwendig, beantragt jedoch die Ablehnung des Postulates.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Ein Postulat fordert eine nationale Statistik über Zwangsmassnahmen.
+      facts: [f1]
+    - text: Dazu gehören die fürsorgerische Unterbringung und Behandlungen ohne Zustimmung.
+      facts: [f1]
+    - text: Die Daten sollen auch aus Heimen und Spitälern kommen.
+      facts: [f2]
+    - text: Der Bundesrat findet eine solche Statistik notwendig.
+      facts: [f4]
+    - text: Er beantragt aber die Ablehnung des Postulats.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral une statistique nationale sur les PAFA et les mesures de contrainte.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande une statistique nationale globale des placements à des fins d'assistance (PAFA), des mesures limitant la liberté de mouvement et des traitements sans consentement, qui doit également inclure les EMS, les homes et les hôpitaux de soins somatiques aigus.
+      facts: [f1, f2]
+    - text: Selon le développement, il n'existe actuellement aucune statistique complète sur l'application de ces mesures.
+      facts: [f3]
+    - text: Le Conseil fédéral juge un tel recensement nécessaire, propose toutefois le rejet du postulat.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Un postulat demande une statistique nationale sur les mesures de contrainte.
+      facts: [f1]
+    - text: Cela comprend les PAFA et les traitements sans consentement.
+      facts: [f1]
+    - text: Les données doivent aussi venir des homes et des hôpitaux.
+      facts: [f2]
+    - text: Le Conseil fédéral juge une telle statistique nécessaire.
+      facts: [f4]
+    - text: Il propose toutefois le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale una statistica nazionale sui ricoveri a scopo di assistenza e sulle misure coercitive.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede una statistica nazionale globale dei ricoveri a scopo di assistenza, delle misure limitative della libertà di movimento e dei trattamenti senza consenso, che includa anche le case per anziani, di cura e i centri residenziali, nonché gli ospedali somatici acuti.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, attualmente non viene tenuta alcuna statistica globale sull'applicazione di queste misure.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene necessario tale rilevamento, propone tuttavia di respingere il postulato.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Un postulato chiede una statistica nazionale sulle misure coercitive.
+      facts: [f1]
+    - text: Include i ricoveri a scopo di assistenza e i trattamenti senza consenso.
+      facts: [f1]
+    - text: I dati devono provenire anche da case di cura e ospedali.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene necessaria tale statistica.
+      facts: [f4]
+    - text: Propone però di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Postulant:innen fordern die Einführung einer umfassenden nationalen Statistik zu fürsorgerischer Unterbringung, bewegungseinschränkenden Massnahmen und Behandlungen ohne Zustimmung.
+  quote: Die Postulant:innen beauftragen den Bundesrat, eine umfassende nationale Statistik zu "FU", "bewegungseinschränkenden Massnahmen" sowie "Behandlung ohne Zustimmung" zu etablieren
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geforderte Erfassung soll neben psychiatrischen Kliniken auch Alters-, Pflege- und Wohnheime sowie somatische Akutspitäler umfassen.
+  quote: Gefordert wird die einheitliche Erfassung, die nicht nur die FU und Zwangsmassnahmen in psychiatrischen Kliniken umfasst, sondern auch andere Einrichtungen wie Alters-, Pflege- und Wohnheime sowie somatische Akutspitäler einschliesst.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Laut der Begründung des Postulats wird derzeit keine umfassende Statistik über die Anwendung dieser Massnahmen geführt.
+  quote: Dennoch wird über deren Anwendung keine umfassende Statistik geführt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine statistische Erfassung und Übersicht über die Anwendung dieser Massnahmen in der Schweiz für notwendig.
+  quote: Auch der Bundesrat ist der Ansicht, dass eine statistische Erfassung und Übersicht, die Aufschluss darüber geben können, wie oft und in welchem Kontext die fürsorgerische Unterbringung (FU; Art. 426 ff. des Zivilgesetzbuches [ZGB]) im Allgemeinen sowie bewegungseinschränkende Massnahmen und Behandlungen ohne Zustimmung im Besonderen in der Schweiz Anwendung finden, notwendig sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann die Festlegung der zu erhebenden Daten erst nach Abschluss der laufenden Evaluation der gesetzlichen Bestimmungen erfolgen.
+  quote: Welche Daten in welcher Form dazu erhoben werden sollen, kann jedoch erst dann festgelegt werden, wenn die zurzeit noch laufende umfassende Evaluation der zugrundeliegenden gesetzlichen Bestimmungen abgeschlossen ist.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: a67868f3819c
+    kindHashes:
+      teaser: 1fa3895e655e
+      summary: a6b82eac9c7a
+      summaryEasy: ec7e11536837
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6184
+      outputTokens: 1485
+      seconds: 13.0
+      calls: 3
+      chf: 0.008165
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«case per anziani, di cura e i centri residenziali»: Der deutsche Satz nennt ''Alters-, Pflege- und Wohnheime'', die Übersetzung fügt ''centri residenziali'' (Wohnheime) als zusätzliche Kategorie hinzu, während im Deutschen ''Wohnheime'' bereits in der Aufzählung enthalten ist. Die italienische Übersetzung suggeriert drei separate Kategorien statt der im Deutschen durch Bindestriche verbundenen Begriffe.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«case di cura e ospedali»: Der deutsche Satz nennt ''Heimen und Spitälern'', die Übersetzung sagt ''case di cura e ospedali''. Im Deutschen sind ''Heime'' allgemeiner als nur ''Pflegeheime'' (case di cura), und ''Spitäler'' umfasst mehr als nur ''Ospedali'' im engeren Sinn. Zudem fehlt in der Übersetzung der Hinweis auf ''Alters-'' und ''Wohnheime'' aus dem ursprünglichen Kontext, aber der deutsche summaryEasy-Satz ist allgemeiner gehalten.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:20+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:d28cadb39db082be
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233158
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    kind: Amt
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9505
+    outputTokens: 1650
+    seconds: 34.2
+    calls: 4
+    chf: 0.002561
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

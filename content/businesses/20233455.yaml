@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 23.3455, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233455
+number: '23.3455'
+title:
+  de: Systemrelevante Unternehmen. Entscheidungen im Interesse der Schweiz gewährleisten
+  fr: Entreprises d'importance systémique. Garantir que les décisions soient prises dans l'intérêt de la Suisse
+  it: Imprese di rilevanza sistemica. Garantire decisioni nell'interesse della Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen, damit Verwaltungsräte systemrelevanter Unternehmen im Sinne der Interessen der Schweiz entscheiden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen, damit Verwaltungsräte systemrelevanter Unternehmen Entscheidungen im Sinne der gesamtwirtschaftlichen Interessen der Schweiz treffen.
+      facts: [f1]
+    - text: Vorgeschlagen wird, dass die Mehrheit dieser Verwaltungsräte das Schweizer Bürgerrecht und einen Wohnsitz in der Schweiz besitzen muss.
+      facts: [f2]
+    - text: Laut Bundesrat gibt es keine Hinweise, dass Nationalität oder Wohnsitz zu einer besseren Governance führen, und die Massnahme stünde im Widerspruch zum Freizügigkeitsabkommen.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für systemrelevante Unternehmen.
+      facts: [f1]
+    - text: Die Verwaltungsräte sollen im Sinne der Interessen der Schweiz entscheiden.
+      facts: [f1]
+    - text: Die Mehrheit der Verwaltungsräte soll das Schweizer Bürgerrecht haben.
+      facts: [f2]
+    - text: Sie sollen zudem ihren Wohnsitz in der Schweiz haben.
+      facts: [f2]
+    - text: Der Bundesrat sieht darin einen Widerspruch zum Freizügigkeitsabkommen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures pour que les conseils d'administration d'entreprises d'importance systémique décident dans l'intérêt de la Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures pour que les conseils d'administration d'entreprises d'importance systémique prennent des décisions qui tiennent compte des intérêts économiques globaux de la Suisse.
+      facts: [f1]
+    - text: Il est proposé que la majorité des membres de ces conseils d'administration possèdent la nationalité suisse et un domicile en Suisse.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, rien n'indique que la nationalité ou le domicile mènent à une meilleure gouvernance, et la mesure serait en contradiction avec l'accord sur la libre circulation des personnes.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut de nouvelles règles pour les entreprises d'importance systémique.
+      facts: [f1]
+    - text: Les conseils d'administration doivent décider dans l'intérêt de la Suisse.
+      facts: [f1]
+    - text: La majorité des conseils d'administration doit avoir la nationalité suisse.
+      facts: [f2]
+    - text: Ils doivent aussi avoir leur domicile en Suisse.
+      facts: [f2]
+    - text: Le Conseil fédéral y voit une contradiction avec l'accord sur la libre circulation des personnes.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede misure affinché i consigli d'amministrazione di imprese di rilevanza sistemica decidano nell'interesse della Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure affinché i consigli d'amministrazione di imprese di rilevanza sistemica prendano decisioni in sintonia con gli interessi dell'economia nazionale svizzera.
+      facts: [f1]
+    - text: Si propone che la maggioranza di questi consigli d'amministrazione possieda la cittadinanza svizzera e il domicilio in Svizzera.
+      facts: [f2]
+    - text: Secondo il Consiglio federale non vi sono indicazioni che la cittadinanza o il domicilio portino a una migliore governance e la misura sarebbe in contraddizione con l'Accordo sulla libera circolazione delle persone.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per le imprese di rilevanza sistemica.
+      facts: [f1]
+    - text: I consigli d'amministrazione devono decidere nell'interesse della Svizzera.
+      facts: [f1]
+    - text: La maggioranza dei membri deve avere la cittadinanza svizzera.
+      facts: [f2]
+    - text: Devono inoltre avere il domicilio in Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale vede in ciò una contraddizione con l'Accordo sulla libera circolazione delle persone.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen, damit Verwaltungsräte systemrelevanter Unternehmen Entscheidungen im Sinne der gesamtwirtschaftlichen Interessen der Schweiz treffen.
+  quote: Der Bundesrat wird beauftragt, geeignete Massnahmen zu treffen, damit die Verwaltungsräte von systemrelevanten Unternehmen Entscheidungen im Sinne der gesamtwirtschaftlichen Interessen der Schweiz fällen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Vorgeschlagen wird, dass die Mehrheit der Verwaltungsräte systemrelevanter Unternehmen das Schweizer Bürgerrecht und einen Wohnsitz in der Schweiz besitzen muss.
+  quote: Die Mehrheit der Verwaltungsräte von als systemrelevant definierten Unternehmen müssen das Schweizer Bürgerrecht innehaben und ihren Wohnsitz in der Schweiz haben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Entscheidungsträger sich mit der Schweiz identifizieren müssen, um die Auswirkungen strategischer Entscheidungen auf das Land und die Bevölkerung abschätzen zu können.
+  quote: Deshalb ist es wichtig, dass sich die Entscheidungs- und Verantwortungsträger, nämlich die Verwaltungsräte auch mit der Schweiz identifizieren und abschätzen können, welche Auswirkungen strategische Entscheidungen für unser Land und unsere Bevölkerung haben können.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es keine Hinweise darauf, dass die Schweizer Nationalität oder der Wohnsitz der Verwaltungsratsmitglieder zu einer besseren Governance führt.
+  quote: So gibt es keinerlei Hinweise, dass die Schweizer Nationalität bzw. der Wohnsitz der Verwaltungsratsmitglieder in der Schweiz zu einer besseren Governance führt und die Risiken begrenzt, die systemrelevante Unternehmen einzugehen geneigt sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht die vorgeschlagene Massnahme im Widerspruch zum Freizügigkeitsabkommen.
+  quote: Die in der vorliegenden Motion vorgeschlagene Massnahme steht dabei im Widerspruch zum Freizügigkeitsabkommen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 145 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 397fe0a04675
+    kindHashes:
+      teaser: 9294795803b8
+      summary: 8ff5bc12a53e
+      summaryEasy: 48eb93d87a05
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6545
+      outputTokens: 1988
+      seconds: 17.3
+      calls: 3
+      chf: 0.009891
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«membres de ces conseils d''administration»: Der deutsche Satz sagt ''die Mehrheit dieser Verwaltungsräte'', nicht ''die Mehrheit der Mitglieder dieser Verwaltungsräte'''
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«in sintonia con gli interessi dell''economia nazionale svizzera»: Der deutsche Satz sagt ''gesamtwirtschaftlichen Interessen der Schweiz'', nicht ''Interessen der schweizerischen Volkswirtschaft'' – ''gesamtwirtschaftlich'' bedeutet makroökonomisch für die Gesamtwirtschaft, nicht nur nationalwirtschaftlich'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«possieda»: Der deutsche Satz sagt ''muss besitzen'' (Verpflichtung), die Übersetzung sagt ''possieda'' (Konjunktiv, Möglichkeit/Erlaubnis), was die Modalität ändert; zudem fehlt ''muss'' als Verpflichtung'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo il Consiglio federale»: Der deutsche Satz sagt ''Laut Bundesrat'', die Übersetzung sagt ''Secondo il Consiglio federale'' – bei Zuschreibungen ist ''laut'' stärker distanzierend als ''secondo'', aber beide gelten als Zuschreibung; jedoch steht im Deutschen ''Laut Bundesrat'' am Satzanfang als Einleitung, im Italienischen ebenfalls. Kein Befund – doch: ''non vi sono indicazioni'' statt ''gibt es keine Hinweise'' ist gleichbedeutend. Warte: ''cittadinanza'' statt ''Nationalität'' – in der Begriffsliste nicht geregelt, aber ''Bürgerrecht'' = ''cittadinanza'', ''Nationalität'' wäre eher Staatsangehörigkeit. Der deutsche Satz sagt ''Nationalität'', die Übersetzung ''cittadinanza''. Das ist ein Unterschied: ''Nationalität'' kann ethnisch/kulturell sein, ''cittadinanza'' ist rechtlich. Aber im Kontext des Bürgerrechts ist es wahrscheinlich gleich gemeint. Doch streng genommen: Der deutsche Satz sagt ''Nationalität'', nicht ''Bürgerrecht'' – und die Übersetzung sagt ''cittadinanza'' (Bürgerrecht). Das ist ein Wechsel des Begriffs, aber keine Tatsachenänderung. Kein Befund.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d5371982d455a9ea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233455
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9009
+    outputTokens: 1662
+    seconds: 28.3
+    calls: 4
+    chf: 0.002467
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

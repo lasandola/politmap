@@ -1,0 +1,373 @@
+# KI-Texte zu Geschäft 23.309, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230309
+number: '23.309'
+title:
+  de: Versorgungssicherheit der Kinder- und Jugendpsychiatrie
+  fr: Sécurité de l'offre de soins en matière de psychiatrie infanto-juvénile
+  it: Garantire l'offerta di assistenza psichiatrica infantile e adolescenziale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Solothurn fordert die Sicherstellung der Versorgung in der Kinder- und Jugendpsychiatrie auf nationaler Ebene.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Solothurn verlangt die Sicherstellung der Versorgung in der Kinder- und Jugendpsychiatrie schweizweit.
+      facts: [f1]
+    - text: Die Standesinitiative fordert eine nationale Tarifstruktur für kostendeckende Tarife in der spital-ambulanten Kinder- und Jugendpsychiatrie.
+      facts: [f2]
+    - text: Laut Begründung führt die Finanzierung spitalambulanter psychiatrischer Leistungen über die TARMED-Tarifstruktur zu einer Finanzierungslücke.
+      facts: [f5]
+    - text: Gemäss Begründung äusserte sich der Bundesrat, dass die Entwicklung der Versorgungsstrukturen und deren Finanzierung grundsätzlich in der Zuständigkeit der Kantone liegen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Solothurn will eine bessere Versorgung in der Kinder- und Jugendpsychiatrie.
+      facts: [f1]
+    - text: Er fordert eine nationale Tarifstruktur für die Kosten.
+      facts: [f2]
+    - text: Die aktuelle Finanzierung führt laut Begründung zu einer Lücke.
+      facts: [f5]
+    - text: Laut Bundesrat sind die Kantone für die Versorgung und Finanzierung zuständig.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le canton de Soleure demande de garantir la fourniture des soins en psychiatrie infanto-juvénile au niveau national.
+      facts: [f1]
+    summary:
+    - text: Le canton de Soleure demande de garantir la fourniture des soins en psychiatrie infanto-juvénile dans toute la Suisse.
+      facts: [f1]
+    - text: L'initiative déposée par un canton demande une structure tarifaire nationale permettant de couvrir les frais en psychiatrie infanto-juvénile dans le domaine hospitalier ambulatoire.
+      facts: [f2]
+    - text: Selon le développement, le financement des prestations psychiatriques ambulatoires du domaine hospitalier au moyen de la structure tarifaire TARMED entraîne une lacune de financement.
+      facts: [f5]
+    - text: Selon le développement, le Conseil fédéral a affirmé que le développement des structures de soins et leur financement relevaient fondamentalement de la compétence des cantons.
+      facts: [f4]
+    summaryEasy:
+    - text: Le canton de Soleure veut une meilleure fourniture des soins en matière de psychiatrie infanto-juvénile.
+      facts: [f1]
+    - text: Il demande une structure tarifaire nationale pour les coûts.
+      facts: [f2]
+    - text: Le financement actuel entraîne une lacune selon le développement.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, les cantons sont responsables de la fourniture des soins et du financement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Cantone di Soletta chiede di garantire l'offerta di assistenza psichiatrica infantile e adolescenziale a livello nazionale.
+      facts: [f1]
+    summary:
+    - text: Il Cantone di Soletta chiede che l'offerta di assistenza psichiatrica infantile e adolescenziale sia garantita in tutta la Svizzera.
+      facts: [f1]
+    - text: L'iniziativa cantonale chiede l'istituzione di una struttura tariffale nazionale che porti a tariffe a copertura dei costi nella psichiatria ospedaliero-ambulatoriale destinata a bambini e adolescenti.
+      facts: [f2]
+    - text: Secondo la motivazione, il finanziamento delle prestazioni psichiatriche ospedaliero-ambulatoriali attraverso la struttura tariffale TARMED comporta una lacuna nel finanziamento.
+      facts: [f5]
+    - text: Secondo la motivazione, il Consiglio federale ha dichiarato che lo sviluppo delle strutture di assistenza e il loro finanziamento rientrano fondamentalmente nell'ambito di competenza dei Cantoni.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Cantone di Soletta vuole un'assistenza migliore nella psichiatria infantile e adolescenziale.
+      facts: [f1]
+    - text: Chiede una struttura tariffale nazionale per i costi.
+      facts: [f2]
+    - text: Il finanziamento attuale porta a una lacuna secondo la motivazione.
+      facts: [f5]
+    - text: Secondo il Consiglio federale i Cantoni sono responsabili dell'assistenza e del finanziamento.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Stand Solothurn fordert die Sicherstellung der Versorgung in der Kinder- und Jugendpsychiatrie auf nationaler Ebene.
+  quote: Der Stand Solothurn ersucht die eidgenössischen Räte, die notwendigen Schritte einzuleiten, um die Versorgung in der Kinder- und Jugendpsychiatrie schweizweit sicherzustellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Initiative verlangt die Einführung einer nationalen Tarifstruktur für kostendeckende Tarife in der spital-ambulanten Kinder- und Jugendpsychiatrie.
+  quote: Einerseits soll eine nationale Tarifstruktur geschaffen werden, welche zu kostendeckenden Tarifen in der spital-ambulanten Kinder- und Jugendpsychiatrie führt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Bundesrat liegen die Entwicklung der Versorgungsstrukturen und deren Finanzierung grundsätzlich in der Zuständigkeit der Kantone.
+  quote: Der Bundesrat äusserte sich jeweils dahingehend, dass die (Weiter-) Entwicklung der Versorgungsstrukturen in der Kinder- und Jugendpsychiatrie sowie deren nachhaltige Finanzierung grundsätzlich im Zuständigkeitsbereich der Kantone liege.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Finanzierung spitalambulanter psychiatrischer Leistungen über die TARMED-Tarifstruktur zu einer Finanzierungslücke führt.
+  quote: Die Finanzierung spitalambulanter psychiatrischer Leistungen über die TARMED-Tarifstruktur führt dadurch zu einer Finanzierungslücke.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 660 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 709 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 16721426b7e0
+    kindHashes:
+      teaser: 79c5be46db39
+      summary: 25bd0b9b140f
+      summaryEasy: 978a9b1d3260
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 19304
+      outputTokens: 4363
+      seconds: 31.2
+      calls: 9
+      chf: 0.024671
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«permettant de couvrir les frais»: Der deutsche Satz fordert kostendeckende Tarife, nicht eine Struktur, die bloß die Kosten abdecken kann'
+      kind: proposal
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«a affirmé que»: Der deutsche Satz sagt nur, dass sich der Bundesrat äusserte, nicht dass er etwas ''affirmierte'' oder behauptete'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt ''Laut Bundesrat'', was eine neutrale Zuschreibung ist; ''Selon le Conseil fédéral'' behauptet, der Bundesrat sei die Quelle dieser Aussage'
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird die Lancierung und Finanzierung einer Ausbildungsoffensive für Fachpersonen in der Kinder- und Jugendpsychiatrie gefordert.
+  quote: Anderseits soll eine Ausbildungsoffensive für Fachpersonen in der Kinder- und Jugendpsychiatrie lanciert und finanziert werden.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:04+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:e6800ef386c6bfdf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230309
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661018'
+    business: 20240302
+    de:
+      name: Solothurn
+      abbreviation: SO
+    fr:
+      name: Soleure
+      abbreviation: SO
+    it:
+      name: Soletta
+      abbreviation: SO
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25443
+    outputTokens: 2441
+    seconds: 42.4
+    calls: 10
+    chf: 0.006065
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Laut Bundesrat»: Das Zitat stammt aus der Begründung, nicht vom Bundesrat selbst; der Bundesrat wird dort als Quelle der Aussage genannt, aber die Zuschreibung ''laut Bundesrat'' suggeriert, das Zitat stamme direkt vom Bundesrat.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«für die Kosten»: Das Zitat besagt, dass eine nationale Tarifstruktur zu kostendeckenden Tarifen führen soll; der Satz verkürzt dies zu ''für die Kosten'', was die kostendeckende Wirkung unterschlägt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Laut Bundesrat»: Das Zitat stammt aus der Begründung, nicht vom Bundesrat selbst; der Bundesrat wird dort als Quelle der Aussage genannt, aber die Zuschreibung ''laut Bundesrat'' suggeriert, das Zitat stamme direkt vom Bundesrat.'
+    previous:
+      de.summary.4: Laut Bundesrat liegen die Entwicklung der Versorgungsstrukturen und deren Finanzierung grundsätzlich in der Zuständigkeit der Kantone.
+      de.summaryEasy.2: Er fordert eine nationale Tarifstruktur für die Kosten.
+      de.summaryEasy.4: Laut Bundesrat sind die Kantone für die Versorgung und Finanzierung zuständig.
+    changedSentences: 3
+    retranslated: [fr.summary.4, fr.summaryEasy.2, fr.summaryEasy.4, it.summary.4, it.summaryEasy.2, it.summaryEasy.4]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: german_word
+      lang: it
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Der Kanton Solothurn will eine bessere Versorgung in der Kinder- und Jugendpsychiatrie.
+      - Er fordert eine nationale Tarifstruktur für kostendeckende Tarife.
+      - Die aktuelle Finanzierung führt laut Begründung zu einer Lücke.
+      - Gemäss Begründung sieht der Bundesrat die Kantone als zuständig.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7728
+        outputTokens: 580
+        seconds: 10.0
+        calls: 3
+        chf: 0.001778
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6450
+        outputTokens: 1535
+        seconds: 9.8
+        calls: 3
+        chf: 0.008475
+        structuredOutput: json_schema

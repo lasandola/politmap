@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 22.4481, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224481
+number: '22.4481'
+title:
+  de: Reduktion der Bundesratsprivilegien
+  fr: Réduction du nombre de privilèges dont jouissent les conseillers fédéraux
+  it: Riduzione dei privilegi dei consiglieri federali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Reduktion der Privilegien der Mitglieder des Bundesrates.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt die Reduktion der Privilegien des Bundesrates, da diese neben einem Gehalt von zirka 457 000 Franken Bruttolohn im Jahr plus 30 000 Franken Spesenpauschale nicht mehr zeitgemäss seien.
+      facts: [f2]
+    - text: Laut Bundesrat seien Leistungen wie Dienstfahrzeuge, Generalabonnements, Lufttransportdienste und Kommunikationskosten aufgrund der Verantwortung und der Verfügbarkeitsanforderungen angemessen.
+      facts: [f3]
+    - text: Der Bundesrat vertritt die Ansicht, dass eine Überprüfung dieser Leistungen nicht notwendig ist, und beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion will die Privilegien des Bundesrates kürzen.
+      facts: [f2]
+    - text: Die Begründung nennt einen Bruttolohn von zirka 457 000 Franken.
+      facts: [f2]
+    - text: Laut Begründung kommt eine Spesenpauschale von 30 000 Franken hinzu.
+      facts: [f2]
+    - text: Der Bundesrat findet Leistungen wie Dienstwagen und Generalabonnements angemessen.
+      facts: [f3]
+    - text: Er sieht keine Notwendigkeit für eine Überprüfung.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande la réduction des privilèges des membres du Conseil fédéral.
+      facts: [f2]
+    summary:
+    - text: Selon le développement, la motion demande la réduction des privilèges du Conseil fédéral, car ceux-ci ne seraient plus adaptés à notre temps, en plus d'un traitement annuel d'environ 457 000 francs bruts et d'un montant forfaitaire de 30 000 francs pour les frais.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, des prestations telles que les voitures de fonction, les abonnements généraux, les services de transport aérien et les coûts de communication sont appropriées en raison des responsabilités et des exigences de disponibilité.
+      facts: [f3]
+    - text: Le Conseil fédéral est d'avis qu'un réexamen de ces prestations ne s'impose pas et propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion veut réduire les privilèges du Conseil fédéral.
+      facts: [f2]
+    - text: Le développement mentionne un salaire brut d'environ 457 000 francs.
+      facts: [f2]
+    - text: Selon le développement, un montant forfaitaire de 30 000 francs s'ajoute.
+      facts: [f2]
+    - text: Le Conseil fédéral juge appropriées des prestations comme les voitures de fonction et les abonnements généraux.
+      facts: [f3]
+    - text: Il ne voit pas de nécessité pour un réexamen.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede la riduzione dei privilegi dei membri del Consiglio federale.
+      facts: [f2]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede la riduzione dei privilegi del Consiglio federale, poiché questi non sarebbero più al passo con i tempi, oltre a uno stipendio di circa 457 000 franchi lordi all'anno più un importo forfettario di 30 000 franchi per le spese.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, prestazioni come veicoli di servizio, abbonamenti generali, servizi di trasporto aereo e costi di comunicazione sono adeguate in considerazione della responsabilità e delle esigenze di disponibilità.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che un riesame di tali prestazioni non sia necessario e propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione vuole ridurre i privilegi del Consiglio federale.
+      facts: [f2]
+    - text: Secondo la motivazione, il salario lordo è di circa 457 000 franchi.
+      facts: [f2]
+    - text: Secondo la motivazione, vi è un importo forfettario per le spese di 30 000 franchi.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene adeguate prestazioni come auto di servizio e abbonamenti generali.
+      facts: [f3]
+    - text: Non vede la necessità di un riesame.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Privilegien neben einem Bruttolohn von zirka 457 000 Franken und einer Spesenpauschale von 30 000 Franken nicht mehr zeitgemäss seien.
+  quote: Die zahlreichen Privilegien, die Bundesrätinnen und Bundesräte neben ihrem sehr guten Gehalt von zirka 457 000 Franken Bruttolohn im Jahr plus 30 000 Franken Spesenpauschale erhalten, erscheinen nicht mehr zeitgemäss zu sein.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind Leistungen wie Dienstfahrzeuge, Generalabonnements, Lufttransportdienste und Kommunikationskosten aufgrund der Verantwortung und der Verfügbarkeitsanforderungen angemessen.
+  quote: Betreffend die weiteren vom Motionär erwähnten Leistungen für Mitglieder des Bundesrates wie das persönliche Dienstfahrzeug, das Generalabonnement, den Lufttransportdienst sowie die Kostenübernahme für Kommunikationsleistungen ist der Bundesrat der Ansicht, dass es sich angesichts der mit dem Amt einhergehenden Verantwortung und Verfügbarkeitsanforderungen um angemessene Leistungen handelt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass eine Überprüfung dieser Leistungen nicht notwendig ist.
+  quote: Aus der Sicht des Bundesrates drängt sich keine Überprüfung dieser Leistungen auf.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: Notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 628 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 618 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 66701dc3be86
+    kindHashes:
+      teaser: 3d4c925ab065
+      summary: 9af51b16d914
+      summaryEasy: d6a10cf456ec
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 14239
+      outputTokens: 4416
+      seconds: 37.6
+      calls: 7
+      chf: 0.021791
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«en plus d''un traitement annuel»: Der deutsche Satz sagt ''neben einem Gehalt'', die Übersetzung fügt ''en plus de'' (zusätzlich zu) hinzu, was eine andere Bedeutung suggeriert – als ob das Gehalt zusätzlich zu den Privilegien käme, nicht als Teil der Privilegien.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«oltre a uno stipendio»: Der deutsche Satz sagt, die Privilegien seien nicht mehr zeitgemäss ''neben'' dem Gehalt und der Spesenpauschale, nicht dass die Privilegien ''über'' ein Gehalt hinausgehen. ''oltre a'' suggeriert eine Aufzählung zusätzlicher Leistungen, während im Deutschen Gehalt und Spesenpauschale als Teil der Privilegien beschrieben werden, die nicht mehr zeitgemäss sind.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Überprüfung und mögliche Reduktion verschiedener Privilegien der Bundesrätinnen und Bundesräte, wie etwa Limousinen, Generalabonnements, Lufttransportdienste, lebenslange Renten sowie Kosten für Kommunikation und Infrastruktur.
+  quote: |-
+    Der Bundesrat wird aufgefordert, die bundesrätlichen Privilegien wie etwa
+    - zusätzliche Limousine neben dem Repräsentationsfahrzeug
+    - Generalabonnement der 1. Klasse
+    - Lufttransportdienst jeglicher Art
+    - lebenslange Rente von der Hälfte des Gehalts eines amtierenden Regierungsmitglieds
+    - Übernahme der Handy- und Abo-Kosten, Festnetz auch in Zweit- und Ferienwohnungen, sowie der Radio, TV- und Computer-Infrastrukturen
+    zu überprüfen wie zeitgemäss diese noch sind
+  reason: Zitat hat 465 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:419179fa03399261
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224481
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: efk
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Eidgenössische Finanzkontrolle
+      abbreviation: EFK
+    fr:
+      name: Contrôle fédéral des finances
+      abbreviation: CDF
+    it:
+      name: Controllo federale delle finanze
+      abbreviation: CDF
+  usage:
+    inputTokens: 18719
+    outputTokens: 2068
+    seconds: 37.5
+    calls: 8
+    chf: 0.004571
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Bruttolohn von zirka 457 000 Franken und einer Spesenpauschale von 30 000 Franken»: Das Zitat nennt ''sehr gutes Gehalt von zirka 457 000 Franken Bruttolohn im Jahr plus 30 000 Franken Spesenpauschale'', der Satz sagt ''Bruttolohn von zirka 457 000 Franken und einer Spesenpauschale von 30 000 Franken'' – die 30 000 Franken sind im Zitat keine eigene Spesenpauschale, sondern ''plus 30 000 Franken Spesenpauschale'' zum Gehalt; der Satz suggeriert zwei separate Posten statt Gehalt plus Pauschale.'
+    previous:
+      de.summary.1: Die Motion verlangt die Reduktion der Privilegien des Bundesrates, da diese neben einem Bruttolohn von zirka 457 000 Franken und einer Spesenpauschale von 30 000 Franken nicht mehr zeitgemäss seien.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

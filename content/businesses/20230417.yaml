@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 23.417, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230417
+number: '23.417'
+title:
+  de: Verfahrensbeschleunigung beim Ausbau der Stromnetze
+  fr: Développement des réseaux électriques. Accélérer les procédures
+  it: Accelerare le procedure per ampliare le reti elettriche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Beschleunigung des Ausbaus der Stromnetze durch Anpassungen der Rechtsgrundlagen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die rechtlichen Grundlagen so angepasst werden, dass der Ausbau der Stromnetze beschleunigt werden kann.
+      facts: [f1]
+    - text: Die Beschleunigung soll insbesondere für Vorhaben von nationalem Interesse gelten, die für die Energiestrategie 2050 notwendig sind.
+      facts: [f2]
+    - text: Zudem wird gefordert, dass Freileitungen nach Möglichkeit erdverlegt werden.
+      facts: [f3]
+    - text: Laut Begründung sind die Ziele der Energie- und Klimastrategie ohne eine Beschleunigung der Verfahren schwer zu erreichen, da der Netzausbau nicht mit dem Ausbau der Kraftwerke Schritt hält.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will den Ausbau der Stromnetze beschleunigen.
+      facts: [f1]
+    - text: Dafür sollen die rechtlichen Grundlagen angepasst werden.
+      facts: [f1]
+    - text: Dies gilt vor allem für Vorhaben von nationalem Interesse für die Energiestrategie 2050.
+      facts: [f2]
+    - text: Freileitungen sollen nach Möglichkeit in die Erde gelegt werden.
+      facts: [f3]
+    - text: Laut Begründung hinkt der Netzausbau dem Ausbau der Kraftwerke hinterher.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande d'accélérer le développement des réseaux électriques par des adaptations des bases légales.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les bases légales soient modifiées de manière à accélérer le développement des réseaux électriques.
+      facts: [f1]
+    - text: Cette accélération doit concerner notamment les projets d'intérêt national nécessaires à la mise en oeuvre de la Stratégie énergétique 2050.
+      facts: [f2]
+    - text: En outre, il est demandé que les lignes aériennes soient, si possible, enterrées.
+      facts: [f3]
+    - text: Selon le développement, les objectifs de la stratégie énergétique et climatique seront difficiles à tenir sans une accélération des procédures, car le développement des réseaux ne suit pas celui des centrales.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut accélérer le développement des réseaux électriques.
+      facts: [f1]
+    - text: Pour cela, les bases légales doivent être modifiées.
+      facts: [f1]
+    - text: Cela concerne surtout les projets d'intérêt national pour la Stratégie énergétique 2050.
+      facts: [f2]
+    - text: Les lignes aériennes doivent être enterrées si possible.
+      facts: [f3]
+    - text: Selon le développement, le réseau ne suit pas le rythme des centrales.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di accelerare l'ampliamento delle reti elettriche modificando le basi legali.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le basi legali siano modificate in modo da poter accelerare l'ampliamento delle reti elettriche.
+      facts: [f1]
+    - text: L'accelerazione deve valere in particolare per i progetti di interesse nazionale necessari per attuare la Strategia energetica 2050.
+      facts: [f2]
+    - text: Inoltre si chiede che le linee aeree siano, ove possibile, interrate.
+      facts: [f3]
+    - text: Secondo la motivazione, senza un'accelerazione delle procedure sarà difficile raggiungere gli obiettivi della Strategia energetica e della Strategia climatica, poiché l'ampliamento della rete non procede allo stesso ritmo dello sviluppo delle centrali elettriche.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole accelerare l'ampliamento delle reti elettriche.
+      facts: [f1]
+    - text: Per fare ciò, le basi legali devono essere modificate.
+      facts: [f1]
+    - text: Questo vale soprattutto per i progetti di interesse nazionale per la Strategia energetica 2050.
+      facts: [f2]
+    - text: Le linee aeree devono essere interrate, ove possibile.
+      facts: [f3]
+    - text: Secondo la motivazione, l'ampliamento della rete è più lento dello sviluppo delle centrali elettriche.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die rechtlichen Grundlagen sollen so angepasst werden, dass der Ausbau der Stromnetze beschleunigt werden kann.
+  quote: Die rechtlichen Grundlagen sind dahingehend anzupassen, dass die Stromnetze beschleunigt ausgebaut werden können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Beschleunigung soll vor allem für Vorhaben von nationalem Interesse gelten, die für die Energiestrategie 2050 notwendig sind.
+  quote: Die Beschleunigung soll insbesondere für Vorhaben von nationalem Interesse gelten, welche für die Umsetzung der Energiestrategie 2050 nötig sind.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird gefordert, dass Freileitungen nach Möglichkeit erdverlegt werden.
+  quote: Freileitungen sind möglichst erdzuverlegen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Netzausbau derzeit nicht mit dem Ausbau der Kraftwerke Schritt hält.
+  quote: Der Netzausbau hält schon heute nicht mit dem Kraftwerksausbau mit.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sind die Ziele der Energie- und Klimastrategie ohne eine Beschleunigung der Verfahren für die Energieinfrastruktur schwer zu erreichen.
+  quote: Ohne Beschleunigung der Verfahren für die Infrastruktur der Energieversorgung sind die Ziele der Energie- und Klimastrategie nur sehr schwer zu erreichen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 601 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 6adcbc694518
+    kindHashes:
+      teaser: c4c355f9636e
+      summary: cdaf8b5b9e33
+      summaryEasy: bdaf2388ae62
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6549
+      outputTokens: 1586
+      seconds: 10.3
+      calls: 3
+      chf: 0.008687
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement». Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», aber hier fehlt der Bezug zur amtlichen Bezeichnung und es könnte missverstanden werden als allgemeine «Entwicklung»; dennoch ist «développement» die korrekte amtliche Bezeichnung für die Begründung.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement». Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», aber hier fehlt der Bezug zur amtlichen Bezeichnung und es könnte missverstanden werden als allgemeine «Entwicklung»; dennoch ist «développement» die korrekte amtliche Bezeichnung für die Begründung.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«necessari per attuare»: Der deutsche Satz sagt ''die für die Energiestrategie 2050 notwendig sind'', nicht dass die Projekte zur Umsetzung der Strategie notwendig sind'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:06+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:38191bd348cd7825
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230417
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  usage:
+    inputTokens: 8536
+    outputTokens: 1473
+    seconds: 20.4
+    calls: 4
+    chf: 0.002296
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

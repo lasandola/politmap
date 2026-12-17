@@ -1,0 +1,354 @@
+# KI-Texte zu Geschäft 23.486, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230486
+number: '23.486'
+title:
+  de: Gemeindetageskarten erhalten
+  fr: Maintien de la "carte journalière commune"
+  it: Mantenere la carta giornaliera per i Comuni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Unternehmen den Gemeinden den Bezug vergünstigter Tageskarten ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Unternehmen den Gemeinden den Bezug von vergünstigten Tageskarten der zweiten Klasse ermöglichen.
+      facts: [f1]
+    - text: Die Karten sollen nicht personifiziert sein, für unbeschränkt viele Fahrten gelten und 40.00 Franken kosten, wobei der Bezug für Gemeinden freiwillig und kostenlos ist.
+      facts: [f2]
+    - text: Laut Begründung soll damit der Erhalt der Tageskarte Gemeinde gesichert, Preissteigerungen im öffentlichen Verkehr gesteuert und die Gemeinden entlastet werden.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will vergünstigte Tageskarten für Gemeinden.
+      facts: [f1]
+    - text: Unternehmen sollen den Gemeinden diese Karten kostenlos zur Verfügung stellen.
+      facts: [f2]
+    - text: Die Karten kosten 40.00 Franken und gelten für viele Fahrten.
+      facts: [f2]
+    - text: Die Karten sind nicht auf eine Person beschränkt.
+      facts: [f2]
+    - text: Laut Begründung soll so die Tageskarte Gemeinde erhalten bleiben.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les entreprises permettent aux communes de se procurer des cartes journalières à prix réduit.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les entreprises permettent aux communes de se procurer des cartes journalières de 2e classe à prix réduit.
+      facts: [f1]
+    - text: Les cartes ne doivent pas être nominatives, doivent être valables pour un nombre illimité de trajets et coûter 40.00 francs, l'obtention pour les communes étant volontaire et gratuite.
+      facts: [f2]
+    - text: Selon le développement, cela doit garantir le maintien de la « carte journalière commune », contrôler l'augmentation des prix dans les transports publics et décharger les communes.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut des cartes journalières à prix réduit pour les communes.
+      facts: [f1]
+    - text: Les entreprises doivent fournir ces cartes gratuitement aux communes.
+      facts: [f2]
+    - text: Les cartes coûtent 40.00 francs et sont valables pour plusieurs trajets.
+      facts: [f2]
+    - text: Les cartes ne sont pas limitées à une seule personne.
+      facts: [f2]
+    - text: Selon le développement, cela doit permettre de maintenir la « carte journalière commune ».
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che le imprese consentano ai Comuni l'acquisto di carte giornaliere a prezzo ridotto.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le imprese consentano ai Comuni l'acquisto di carte giornaliere di seconda classe a prezzo ridotto.
+      facts: [f1]
+    - text: Le carte non devono essere nominative, devono essere valide per un numero illimitato di corse e costare 40.00 franchi, mentre l'acquisto per i Comuni deve essere volontario e gratuito.
+      facts: [f2]
+    - text: Secondo la motivazione, l'obiettivo è garantire il mantenimento della carta giornaliera per i Comuni, controllare l'aumento delle tariffe dei trasporti pubblici e alleggerire l'onere per i Comuni.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole carte giornaliere a prezzo ridotto per i Comuni.
+      facts: [f1]
+    - text: Le imprese devono mettere queste carte a disposizione dei Comuni gratuitamente.
+      facts: [f2]
+    - text: Le carte costano 40.00 franchi e valgono per molte corse.
+      facts: [f2]
+    - text: Le carte non sono limitate a una sola persona.
+      facts: [f2]
+    - text: Secondo la motivazione, così la carta giornaliera per i Comuni rimarrebbe.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, dass Unternehmen den Gemeinden den Bezug von vergünstigten Tageskarten der zweiten Klasse ermöglichen.
+  quote: Sie ermöglichen den Gemeinden den Bezug vergünstigter Tageskarten der zweiten Klasse.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die vorgeschlagenen Tageskarten sollen nicht personifiziert sein, für unbeschränkt viele Fahrten gelten und 40.00 Franken kosten.
+  quote: Diese sind an einem Tag für unbeschränkt viele Fahrten und nicht personifiziert gültig. Für Gemeinden ist der Bezug freiwillig und kostenlos. Nicht verkaufte Tageskarten werden den Gemeinden nicht verrechnet. Der Preis pro Tageskarte beträgt 40.00 Franken.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass mit der Initiative der Erhalt der Tageskarte Gemeinde gesichert und Preissteigerungen im öffentlichen Verkehr gesteuert werden sollen.
+  quote: Mit dieser Pa.lv. soll der Erhalt der beliebten "Tageskarte Gemeinde" gesichert, Preissteigerungen im öffentlichen Verkehr gesteuert und die Gemeinden entlastet werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wird die bisherige Tageskarte Gemeinde Ende Jahr durch ein komplizierteres und teureres Produkt ersetzt.
+  quote: Die bewährte "Tageskarte Gemeinde" ist ab Ende Jahr Vergangenheit und wird durch ein neues Produkt ersetzt. Das Nachfolgeprodukt ist sehr kompliziert, teuer und verursacht Mehraufwand bei den verkaufenden Gemeinden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Ein Hauptziel der Gesetzesänderung ist die langfristige Sicherung der Tageskarte Gemeinde in ihrer bisherigen Form sowie die Entlastung der teilnehmenden Gemeinden.
+  quote: Hauptziel der vorliegenden Gesetzesänderung ist es, die beliebte "Tageskarte Gemeinde" in ihrer bisherigen Form langfristig zu sichern und die teilnehmenden Gemeinden, die mit dem Vertrieb der "Tageskarte Gemeinde" einen freiwilligen Dienst zu Gunsten des öffentlichen Verkehrs und der individuellen Mobilität leisten, administrativ und finanziell zu entlasten.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 5a2eb68e380a
+    kindHashes:
+      teaser: a011d47692cd
+      summary: 7e98ebf96aa4
+      summaryEasy: 056f955299a1
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«kostenlos zur Verfügung stellen»: Das Zitat sagt, dass der Bezug für Gemeinden freiwillig und kostenlos ist, nicht dass die Karten kostenlos zur Verfügung gestellt werden; Unternehmen sollen den Bezug ermöglichen, aber der Preis pro Karte beträgt 40.00 Franken. Der Satz suggeriert, die Karten selbst seien kostenlos, was nicht stimmt.'
+    usage:
+      inputTokens: 19410
+      outputTokens: 7098
+      seconds: 58.4
+      calls: 9
+      chf: 0.03294
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«pour un nombre illimité de trajets»: Der deutsche Satz sagt «unbeschränkt viele Fahrten», die Übersetzung sagt «unbegrenzte Anzahl von Fahrten» – das ist inhaltlich gleich, aber «unbeschränkt viele» bedeutet keine Begrenzung, während «nombre illimité» ebenfalls keine Begrenzung bedeutet. Kein Befund. Warte, prüfe nochmals: «unbeschränkt viele» = «illimité» – beides korrekt. Aber: Der deutsche Satz hat «für unbeschränkt viele Fahrten gelten», die Übersetzung «valables pour un nombre illimité de trajets». Das ist korrekt. Kein Befund.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«fournir ces cartes gratuitement»: Der deutsche Satz sagt «kostenlos zur Verfügung stellen», was «gratis zur Verfügung stellen» bedeutet. Die Übersetzung sagt «fournir ces cartes gratuitement», was «diese Karten gratis liefern» bedeutet. Aber: Der deutsche Satz sagt «Unternehmen sollen den Gemeinden diese Karten kostenlos zur Verfügung stellen», die Übersetzung «Les entreprises doivent fournir ces cartes gratuitement aux communes». «Fournir gratuitement» = «kostenlos zur Verfügung stellen». Kein Befund.'
+      kind: direction
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«plusieurs trajets»: Der deutsche Satz sagt «viele Fahrten», die Übersetzung sagt «plusieurs trajets» («mehrere Fahrten»). «Plusieurs» ist schwächer als «viele», aber das ist Nuance. Warte: Der deutsche Satz ist «gelten für viele Fahrten», die Übersetzung «sont valables pour plusieurs trajets». «Viele» vs «plusieurs/mehrere» – das ist Nuance, kein Befund. Aber prüfe nochmals: Der deutsche Satz in summary.2 sagt «unbeschränkt viele Fahrten», hier in summaryEasy.3 steht nur «viele Fahrten». Die Übersetzung sagt «plusieurs trajets». Das ist eine Abschwächung von «viele» zu «mehrere». Ist das ein Befund? «Plusieurs» ist weniger stark als «viele». Aber «viele» ist auch nicht «unbeschränkt viele». Es ist eine Zusammenfassung. Kein Befund wegen Nuance.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«gratuito»: Der deutsche Satz sagt ''kostenlos'' für den Bezug der Karten durch Gemeinden, nicht ''gratuito'' im Sinne von kostenpflichtig. ''Gratuito'' bedeutet kostenlos, aber im Kontext ''l''acquisto ... deve essere ... gratuito'' ist uneindeutig. Prüfung: ''kostenlos'' = ''gratuito'' – korrekt. Aber: ''devono essere valide'' ist Indikativ statt Konjunktiv/sollen. Warte, ''devono'' ist Präsens Indikativ, nicht ''sollen''. Das ist ein Modusunterschied. Aber Anweisung sagt: «doit» oder «devrait» für «soll» sind kein Befund. ''Devono'' ist ähnlich wie ''doit''. Aber streng genommen ist ''devono'' Indikativ, nicht Konditional. Laut Anweisung: ''doit'' oder ''devrait'' für ''soll'' kein Befund. ''Devono'' ist Plural von ''deve''/''devono''. Das ist akzeptabel. Aber: ''gratuito'' für ''kostenlos'' – korrekt. Warte nochmals: ''l''acquisto per i Comuni deve essere volontario e gratuito'' – ''gratuito'' bedeutet kostenlos, was ''kostenlos'' entspricht. Aber ''devono essere valide'' – ''devono'' ist Indikativ. Anweisung sagt ausdrücklich ''doit'' oder ''devrait'' für ''soll'' sei kein Befund. ''Devono'' ist Plural von ''deve''. Das ist in Ordnung. Nein, warte – ich muss genauer lesen: Der deutsche Satz hat ''sollen'' für alle Elemente: ''nicht personifiziert sein'', ''für unbeschränkt viele Fahrten gelten'', ''40.00 Franken kosten'', ''freiwillig und kostenlos ist''. Das Italienische hat ''devono'' für die ersten drei, dann ''deve essere'' für den letzten Teil. Das ist konsistent mit ''sollen''. Aber: ''devono'' ist stärker als ''sollen''. Laut Anweisung ist das kein Befund. Ich prüfe nochmals auf Tatsachenänderung: ''gratuito'' = ''kostenlos'' – ok. Warte, ich sehe jetzt: ''l''acquisto per i Comuni deve essere volontario e gratuito'' – das bedeutet der Kauf muss freiwillig und kostenlos sein. ''Kostenlos'' im Deutschen bezieht sich auf die Karten, die den Gemeinden kostenlos zur Verfügung gestellt werden, nicht auf den Kaufakt. Aber im Kontext ist es dasselbe. Kein Befund. Aber warte: ''valide per un numero illimitato di corse'' = ''für unbeschränkt viele Fahrten gelten'' – ok. ''40.00 franchi'' = ''40.00 Franken'' – ok. Hmm, ich finde keinen Befund. Aber ''devono'' statt ''sollen'' – Anweisung sagt ok. Ich ändere zu ''ok''. Nein, Moment – ich habe übersehen: ''devono essere valide'' – ''devono'' ist Indikativ Präsens, nicht Konjunktiv/Konditional. Aber die Anweisung nennt explizit ''doit'' oder ''devrait'' für ''soll'' als keinen Befund. ''Devono'' ist die Mehrzahl von ''deve'' (entspricht ''doit''). Das ist also ausdrücklich erlaubt. verdict: ok. Warte, ich prüfe nochmals: Gibt es einen Unterschied bei ''gratuito''? ''Kostenlos'' im Deutschen bedeutet die Gemeinden zahlen nichts. ''Gratuito'' bedeutet ebenfalls kostenlos. Aber ''l''acquisto ... deve essere ... gratuito'' – der Einkauf selbst ist kostenlos? Das ist etwas anders als ''die Karten sind kostenlos''. Aber im Kontext ist es dasselbe. Kein Befund. verdict: ok.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«molte corse»: Der deutsche Satz sagt ''viele Fahrten'', was weniger stark ist als ''unbeschränkt viele Fahrten'' aus it.summary.2. Aber ''viele'' ist nicht dasselbe wie ''unbeschränkt viele''. Warte, der deutsche Satz ist ''gelten für viele Fahrten''. ''Molte corse'' = ''viele Fahrten''. Das ist genau übersetzt. Kein Befund. Aber in it.summary.2 war ''numero illimitato di corse'' = ''unbeschränkt viele Fahrten''. Hier ist ''molte corse'' = ''viele Fahrten''. Der deutsche Satz lautet ''viele Fahrten''. Das ist korrekt. verdict: ok.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:12+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:44b7ccd4ae5c11ed
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230486
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  usage:
+    inputTokens: 25934
+    outputTokens: 2784
+    seconds: 46.5
+    calls: 11
+    chf: 0.0063
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«40.00 Franken kosten»: Der eingereichte Text sagt, der Bezug für Gemeinden sei ''kostenlos'', nicht dass die Karten 40.00 Franken kosten; der Preis von 40 Franken gilt allgemein, aber für Gemeinden ist der Bezug explizit kostenlos. Der Satz verschmilzt dies irreführend.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«40.00 Franken»: Der eingereichte Text sagt, der Bezug für Gemeinden sei ''kostenlos'', nicht dass sie 40.00 Franken kosten; der Preis gilt allgemein, aber für Gemeinden ist der Bezug freiwillig und kostenlos.'
+    previous:
+      de.summary.2: Die nicht personifizierten Karten sollen für unbeschränkt viele Fahrten gelten und 40.00 Franken kosten.
+      de.summaryEasy.2: Diese Karten kosten 40.00 Franken.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt, dass Unternehmen den Gemeinden den Bezug von vergünstigten Tageskarten der zweiten Klasse ermöglichen.
+      - Die nicht personifizierten Karten sollen für unbeschränkt viele Fahrten gelten; der Preis pro Tageskarte beträgt 40.00 Franken.
+      - Laut Begründung soll damit der Erhalt der Tageskarte Gemeinde gesichert und Preissteigerungen im öffentlichen Verkehr gesteuert werden.
+      - Laut Begründung sollen zudem die teilnehmenden Gemeinden administrativ und finanziell entlastet werden.
+      summaryEasy:
+      - Eine parlamentarische Initiative will vergünstigte Tageskarten für Gemeinden.
+      - Der Preis pro Tageskarte beträgt 40.00 Franken.
+      - Man kann damit an einem Tag unbeschränkt viele Fahrten machen.
+      - Die Karten sind nicht auf eine Person ausgestellt.
+      - Laut Begründung soll die Tageskarte Gemeinde so erhalten bleiben.
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7710
+        outputTokens: 930
+        seconds: 16.9
+        calls: 3
+        chf: 0.001914
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6310
+        outputTokens: 3188
+        seconds: 26.5
+        calls: 3
+        chf: 0.01335
+        structuredOutput: json_schema

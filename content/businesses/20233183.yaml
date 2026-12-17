@@ -1,0 +1,339 @@
+# KI-Texte zu Geschäft 23.3183, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233183
+number: '23.3183'
+title:
+  de: Ein gesunder Start ins Leben
+  fr: Pour un bon départ dans la vie
+  it: Per una vita sana fin dalla nascita
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass vorgefertigte Babynahrung und Baby-Tees in der Schweiz keinen zugesetzten Zucker enthalten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesanpassung, damit vorgefertigte Babynahrung und Baby-Tees in der Schweiz frei von zugesetztem Zucker sind.
+      facts: [f1]
+    - text: Laut Bundesrat könnte ein absolutes Verbot dazu führen, dass diese Produkte vom Schweizer Markt verschwinden und technische Handelshemmnisse entstehen.
+      facts: [f4, f5]
+    - text: Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen (BLV) analysiert derzeit ein Dokument und wird mögliche Optionen prüfen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion will ein Verbot von zugesetztem Zucker in Babynahrung und Baby-Tees.
+      facts: [f1]
+    - text: Laut Bundesrat könnten diese Produkte sonst vom Schweizer Markt verschwinden.
+      facts: [f4]
+    - text: Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen prüft mögliche Optionen.
+      facts: [f6]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande que les aliments et infusions pour bébés en Suisse ne contiennent plus de sucres ajoutés.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification des bases légales afin que les aliments et infusions pour bébés en Suisse soient exempts de sucres ajoutés.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, une interdiction absolue pourrait conduire à la disparition de ces produits du marché suisse et entraîner des entraves techniques au commerce.
+      facts: [f4, f5]
+    - text: L'Office fédéral de la sécurité alimentaire et des affaires vétérinaires (OSAV) analyse actuellement un document et examinera les options possibles.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: La motion veut interdire les sucres ajoutés dans les aliments et infusions pour bébés.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, ces produits pourraient alors disparaître du marché suisse.
+      facts: [f4]
+    - text: L'Office fédéral de la sécurité alimentaire et des affaires vétérinaires examine des options possibles.
+      facts: [f6]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede che gli alimenti preconfezionati e le tisane per neonati in Svizzera non contengano zuccheri aggiunti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legislazione affinché gli alimenti preconfezionati e le tisane per neonati e bambini piccoli in Svizzera siano privi di zuccheri aggiunti.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, un divieto assoluto potrebbe portare alla scomparsa di questi prodotti dal mercato svizzero e alla creazione di ostacoli tecnici al commercio.
+      facts: [f4, f5]
+    - text: L'Ufficio federale della sicurezza alimentare e di veterinaria (USAV) sta analizzando un documento e valuterà le opzioni possibili.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: La mozione vuole vietare gli zuccheri aggiunti negli alimenti e tisane per neonati.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, questi prodotti potrebbero sparire dal mercato svizzero.
+      facts: [f4]
+    - text: L'Ufficio federale della sicurezza alimentare e di veterinaria valuta le opzioni possibili.
+      facts: [f6]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesanpassung, damit vorgefertigte Babynahrung und Baby-Tees in der Schweiz keinen zugesetzten Zucker mehr enthalten.
+  quote: Der Bundesrat wird beauftragt, die Gesetzeslage so anzupassen, dass die vorgefertigte Babynahrung und Baby-Tees in der Schweiz frei von zugesetztem Zucker sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein hoher Anteil an zugesetztem Zucker bei Kindern das Risiko für Gesundheitsprobleme wie Fettleibigkeit, Karies und Stoffwechselstörungen erhöht.
+  quote: Kinder mit einer Ernährung mit hohem Anteil an zugesetztem Zucker haben ein höheres Risiko für Gesundheitsprobleme wie Fettleibigkeit, Herz-Kreislauf- und Stoffwechselstörungen, Karies und Aufmerksamkeitsstörungen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Anforderungen an Lebensmittel für Babys und Kleinkinder in der Verordnung des EDI über Lebensmittel für Personen mit besonderem Ernährungsbedarf geregelt.
+  quote: In der Schweiz sind die Anforderungen an Lebensmittel für Babys und Kleinkinder in der Verordnung des EDI über Lebensmittel für Personen mit besonderem Ernährungsbedarf (VLBE; SR 817.022.104) geregelt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht ein absolutes Verbot von zugesetztem Zucker als kaum möglich an, da dies zum Verschwinden der Produkte vom Schweizer Markt führen könnte.
+  quote: Ein absolutes Verbot von zugesetztem Zucker in solchen Produkten ist kaum möglich, da sonst die Gefahr besteht, dass sie vom Schweizer Markt verschwinden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Abweichung von den EU-Bestimmungen zu technischen Handelshemmnissen führen.
+  quote: Ferner sind die Schweizer Anforderungen an diese Lebensmittel mit denjenigen der EU harmonisiert; eine Abweichung von den EU-Bestimmungen würde zu technischen Handelshemmnissen führen.
+- id: f6
+  field: response
+  lang: de
+  statement: Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen prüft derzeit mögliche Optionen aufgrund eines Modells der Weltgesundheitsorganisation zur Reduktion von zugesetztem Zucker.
+  quote: Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen analysiert derzeit das Dokument und wird - da die Analyse der WHO-Dokumente auf einen Handlungsbedarf hindeutet - mögliche Optionen prüfen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 22db43e364c7
+    kindHashes:
+      teaser: 7a7c4a52a787
+      summary: daae42d5ec5c
+      summaryEasy: 77d06818d0de
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«ein Dokument»: Das Zitat sagt, das BLV analysiert ''das Dokument'' (nicht ''ein Dokument'') und wird ''mögliche Optionen prüfen'' nur unter der Bedingung ''da die Analyse der WHO-Dokumente auf einen Handlungsbedarf hindeutet''. Der Satz lässt diese wichtige Bedingung aus und ersetzt ''das Dokument'' durch ''ein Dokument'', was eine andere Bedeutung hat.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«prüft mögliche Optionen»: Das Zitat sagt, das BLV analysiert ''das Dokument'' und wird ''mögliche Optionen prüfen'' nur unter der Bedingung der WHO-Dokumenten-Analyse mit Handlungsbedarf. Der Satz lässt die Bedingung und die Analysephase aus.'
+    usage:
+      inputTokens: 20967
+      outputTokens: 5161
+      seconds: 40.0
+      calls: 11
+      chf: 0.028063
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«actuellement»: Der deutsche Satz sagt nicht, dass die Analyse ''derzeit'' stattfindet; das ist eine zeitliche Zuschreibung, die im Deutschen fehlt'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«e bambini piccoli»: Der deutsche Satz sagt nur ''Babynahrung und Baby-Tees'', nicht ''Neugeborene und Kleinkinder'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«sta analizzando un documento e»: Der deutsche Satz sagt nur, dass das BLV mögliche Optionen prüft, nicht dass es ein Dokument analysiert'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«valuta»: Der deutsche Satz sagt ''prüft'', die Übersetzung sagt ''valuta'' (bewertet), was eine andere Nuance ist; zudem fehlt ''derzeit'''
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6d6a103c475aad8b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233183
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23986
+    outputTokens: 3179
+    seconds: 50.6
+    calls: 10
+    chf: 0.006069
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«zur Reduktion von zugesetztem Zucker»: Das Zitat sagt, das BLV ''analysiert derzeit das Dokument'' und wird ''mögliche Optionen prüfen'', der Satz sagt ''prüft derzeit Optionen zur Reduktion von zugesetztem Zucker''. Die Reduktion von zugesetztem Zucker ist nicht im Zitat erwähnt, sondern nur ''mögliche Optionen'' im Allgemeinen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«andere»: Das Zitat sagt, das BLV ''analysiert derzeit das Dokument und wird ... mögliche Optionen prüfen''. Der Satz sagt ''prüft derzeit andere Möglichkeiten''. ''Andere Möglichkeiten'' ist eine unzutreffende Einschränkung, da im Zitat nicht steht, dass es um andere/alternative Möglichkeiten zu einem Verbot geht, sondern allgemein ''mögliche Optionen''.'
+    previous:
+      de.summary.3: Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen (BLV) prüft derzeit Optionen zur Reduktion von zugesetztem Zucker.
+      de.summaryEasy.3: Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen prüft derzeit andere Möglichkeiten.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.3, it.summary.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert eine Gesetzesanpassung, damit vorgefertigte Babynahrung und Baby-Tees in der Schweiz frei von zugesetztem Zucker sind.
+      - Laut Bundesrat könnte ein absolutes Verbot dazu führen, dass diese Produkte vom Schweizer Markt verschwinden und technische Handelshemmnisse entstehen.
+      - Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen (BLV) analysiert derzeit ein Dokument und wird mögliche Optionen prüfen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Die Motion will ein Verbot von zugesetztem Zucker in Babynahrung und Baby-Tees.
+      - Laut Bundesrat könnten diese Produkte sonst vom Schweizer Markt verschwinden.
+      - Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen prüft mögliche Optionen.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 7879
+        outputTokens: 1278
+        seconds: 21.4
+        calls: 3
+        chf: 0.002087
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6490
+        outputTokens: 2031
+        seconds: 12.6
+        calls: 3
+        chf: 0.009987
+        structuredOutput: json_schema

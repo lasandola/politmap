@@ -1,0 +1,343 @@
+# KI-Texte zu Geschäft 22.3926, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223926
+number: '22.3926'
+title:
+  de: Ausstandspflichten für SRG-Mitarbeiter mit öffentlichen Medienauftritten
+  fr: Obligation de se récuser pour les collaborateurs de la SSR intervenant dans les médias publics
+  it: Obblighi di ricusazione per i collaboratori della SSR che svolgono attività mediatiche pubbliche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass SRG-Mitarbeitende mit Medienauftritten während und vier Jahre nach ihrem Job nicht national kandidieren dürfen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die SRG in den Arbeitsverträgen eine Klausel vorsieht, wonach Mitarbeitende mit Medienauftritten während des Arbeitsverhältnisses sowie während vier Jahren nach Ende des Arbeitsverhältnisses für kein politisches Mandat auf nationaler Ebene kandidieren dürfen.
+      facts: [f1]
+    - text: Laut Begründung schwäche der Wechsel bekannter SRG-Persönlichkeiten in die Politik die Unabhängigkeit und Glaubwürdigkeit der SRG, zudem solle ein Missbrauch für nationale Parlamentsmandate unterbunden werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat verweist auf das rechtsgleiche passive Wahlrecht aller Stimmberechtigten gemäss Bundesverfassung und beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für die SRG.
+      facts: [f1]
+    - text: Mitarbeitende mit Medienauftritten sollen während und vier Jahre nach ihrem Job nicht national kandidieren dürfen.
+      facts: [f1]
+    - text: Laut Begründung schadet der Wechsel in die Politik der Glaubwürdigkeit der SRG.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les collaborateurs de la SSR ayant des interventions médiatiques ne puissent pas candidater au niveau national pendant et quatre ans après leur emploi.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la SSR prévoie dans les contrats de travail une clause selon laquelle les collaborateurs qui interviennent dans les médias ne peuvent pas se porter candidats à un mandat politique au niveau fédéral pendant la durée de leur contrat, ainsi que pendant les quatre années suivant la fin de celui-ci.
+      facts: [f1]
+    - text: Selon le développement, le passage de personnalités connues de la SSR en politique affaiblit l'indépendance et la crédibilité de la SSR, et un abus pour des mandats parlementaires au niveau fédéral doit être empêché.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral renvoie au droit d'éligibilité passif égal pour tous les électeurs selon la Constitution fédérale et propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour la SSR.
+      facts: [f1]
+    - text: Les collaborateurs avec des interventions médiatiques ne devraient pas pouvoir candidater au niveau national pendant et quatre ans après leur emploi.
+      facts: [f1]
+    - text: Selon le développement, le passage à la politique nuit à la crédibilité de la SSR.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che i collaboratori SSR con attività mediatiche non candidino a livello nazionale durante e per quattro anni dopo il lavoro.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che la SSR preveda nei contratti di lavoro una clausola secondo cui i collaboratori che svolgono attività mediatiche non possono candidarsi per alcun mandato politico a livello nazionale durante il rapporto di lavoro e per quattro anni dopo la sua fine.
+      facts: [f1]
+    - text: Secondo la motivazione, il passaggio di personalità note della SSR alla politica indebolirebbe l'indipendenza e la credibilità della SSR; inoltre, si dovrebbe impedire l'abuso per i mandati parlamentari nazionali.
+      facts: [f2, f3]
+    - text: Il Consiglio federale rimanda al diritto di voto passivo equo per tutti gli elettori secondo la Costituzione federale e propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per la SSR.
+      facts: [f1]
+    - text: I collaboratori con attività mediatiche non dovrebbero candidarsi a livello nazionale durante e per quattro anni dopo il lavoro.
+      facts: [f1]
+    - text: Secondo la motivazione, il passaggio alla politica danneggia la credibilità della SSR.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des RTVG und der SRG-Konzession, um Mitarbeitende mit Medienauftritten für vier Jahre nach Ende des Arbeitsverhältnisses von nationalen politischen Kandidaturen auszuschliessen.
+  quote: Verpflichtung der SRG, in den Arbeitsverträgen eine Klausel vorzusehen, wonach Mitarbeiter mit Medienauftritten während des Arbeitsverhältnisses sowie während vier Jahren nach Ende des Arbeitsverhältnisses für kein politisches Mandat auf nationaler Ebene kandidieren dürfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Wechsel bekannter SRG-Persönlichkeiten in die Politik die Unabhängigkeit und Glaubwürdigkeit der SRG schwäche.
+  quote: Wenn bekannte SRG-Persönlichkeiten allerdings die Seite wechseln und in die Politik einsteigen, so schwächt dies die Unabhängigkeit und Glaubwürdigkeit der SRG.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll verhindert werden, dass durch Gebührenzahler finanzierte Bekanntheit für nationale Wahlkämpfe genutzt wird.
+  quote: Dieser Missbrauch muss für nationale Parlamentsmandate unterbunden werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist darauf, dass das passive Wahlrecht gemäss Bundesverfassung allen Stimmberechtigten, einschliesslich ehemaliger SRG-Journalistinnen und -Journalisten, rechtsgleich zukommt.
+  quote: Das passive Wahlrecht kommt damit allen Stimmberechtigten rechtsgleich zu (Art. 136 BV). Dieses Grundrecht gilt selbstredend auch für ehemalige Journalistinnen und Journalisten der SRG.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 645 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.9, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 174 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 685 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 21 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 639 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 221104d7ab93
+    kindHashes:
+      teaser: a99d3d2b3752
+      summary: 104a6b60679a
+      summaryEasy: 8739fd9d214f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 22043
+      outputTokens: 5813
+      seconds: 35.0
+      calls: 11
+      chf: 0.030665
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«un abus pour des mandats parlementaires au niveau fédéral»: Der deutsche Satz sagt ''Missbrauch für nationale Parlamentsmandate'', nicht ''ein Missbrauch für nationale Parlamentsmandate muss verhindert werden'' – das Wort ''abus'' impliziert eine bereits festgestellte missbräuchliche Praxis, während der deutsche Satz neutraler ''Missbrauch'' als zu unterbindendes Phänomen formuliert. Zudem fehlt im Deutschen ''doit être empêché'' als explizite Notwendigkeit, es steht ''solle unterbunden werden''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le passage à la politique»: Der deutsche Satz sagt ''der Wechsel in die Politik'' ohne Artikel, was den Wechsel als allgemeines Phänomen beschreibt; ''le passage'' mit bestimmtem Artikel suggeriert einen spezifischen, bereits bekannten Wechsel. Zudem fehlt im Deutschen die Einschränkung auf ''bekannte SRG-Persönlichkeiten''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«si dovrebbe impedire l''abuso»: Der deutsche Satz sagt ''solle unterbunden werden'', was einen Verhinderungsauftrag ausdrückt; die Übersetzung fügt mit ''si dovrebbe impedire'' eine neue Bedeutungsebene hinzu, die stärker auf ''Missbrauch verhindern'' zielt, aber der entscheidende Unterschied ist: Der deutsche Satz sagt ''ein Missbrauch... solle unterbunden werden'', die Übersetzung sagt ''si dovrebbe impedire l''abuso'' – jedoch enthält die Übersetzung zusätzlich ''per i mandati parlamentari nazionali'' als Zusatz, der im Deutschen nicht steht. Genauer: Die Übersetzung behauptet, es solle ''l''abuso per i mandati parlamentari nazionali'' verhindert werden, was eine neue Spezifizierung ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il passaggio alla politica danneggia la credibilità»: Der deutsche Satz sagt, der Wechsel bekannter SRG-Persönlichkeiten in die Politik schwäche die Unabhängigkeit und Glaubwürdigkeit; die Übersetzung verkürzt auf ''il passaggio alla politica danneggia la credibilità'' und lässt ''bekannte SRG-Persönlichkeiten'' sowie ''Unabhängigkeit'' weg, behauptet aber auch nichts Falsches. Nein, warte: Der deutsche Satz in summaryEasy.3 lautet ''Laut Begründung schadet der Wechsel in die Politik der Glaubwürdigkeit der SRG'' – das ist korrekt wiedergegeben. Aber: Der deutsche Originalsatz in summary.2 erwähnt ''bekannter SRG-Persönlichkeiten'', summaryEasy.3 ist bereits eine Vereinfachung. Ich prüfe nochmals: Der deutsche Satz für summaryEasy.3 ist ''Laut Begründung schadet der Wechsel in die Politik der Glaubwürdigkeit der SRG.'' – die Übersetzung sagt ''Secondo la motivazione, il passaggio alla politica danneggia la credibilità della SSR.'' Das ist korrekt. Aber: ''Secondo la motivazione'' vs ''Laut Begründung'' – ''Secondo'' bedeutet ''gemäss'', ''laut'', das ist ok. Nein, ich sehe keinen Fehler. Warte, ich prüfe nochmals: Der deutsche Satz sagt ''der Wechsel in die Politik'', die Übersetzung ''il passaggio alla politica'' – korrekt. ''schadet der Glaubwürdigkeit'' = ''danneggia la credibilità''. Ok.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e9e82c7fe19f511e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223926
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22858
+    outputTokens: 2696
+    seconds: 44.7
+    calls: 10
+    chf: 0.00565
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Änderung des RTVG und der SRG-Konzession»: Das Zitat fordert eine Klausel in den Arbeitsverträgen, nicht eine Änderung des RTVG und der SRG-Konzession. Der Satz behauptet einen anderen rechtlichen Mechanismus als das Zitat.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«durch Gebührenzahler finanzierte Bekanntheit»: Das erste Zitat bestätigt die Behauptung zur Unabhängigkeit und Glaubwürdigkeit. Das zweite Zitat sagt ''Dieser Missbrauch muss für nationale Parlamentsmandate unterbunden werden'', was die Nutzung der Bekanntheit für Wahlkämpfe impliziert, aber nicht explizit ''durch Gebührenzahler finanzierte Bekanntheit'' nennt. Diese Formulierung ist im Zitat nicht enthalten.'
+    previous:
+      de.summary.1: Die Motion fordert eine Änderung des RTVG und der SRG-Konzession, um Mitarbeitende mit Medienauftritten für vier Jahre nach Ende des Arbeitsverhältnisses von nationalen politischen Kandidaturen auszuschliessen.
+      de.summary.2: Laut Begründung schwäche der Wechsel bekannter SRG-Persönlichkeiten in die Politik die Unabhängigkeit und Glaubwürdigkeit der SRG, zudem solle die durch Gebührenzahler finanzierte Bekanntheit nicht für Wahlkämpfe genutzt werden.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summary.2, it.summary.1, it.summary.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      teaser:
+      - Eine Motion verlangt, dass SRG-Mitarbeitende mit Medienauftritten vier Jahre nach ihrem Austritt nicht national kandidieren dürfen.
+      summaryEasy:
+      - Eine Motion will eine neue Regel für die SRG.
+      - Mitarbeitende mit Medienauftritten sollen vier Jahre nach ihrem Job nicht für nationale Ämter kandidieren dürfen.
+      - Laut Begründung schadet der Wechsel in die Politik der Glaubwürdigkeit der SRG.
+      - Der Bundesrat sagt, dass alle Stimmberechtigten das gleiche Recht auf eine Wahl haben.
+      - Der Bundesrat will, dass die Motion abgelehnt wird.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7107
+        outputTokens: 682
+        seconds: 10.8
+        calls: 3
+        chf: 0.001694
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6329
+        outputTokens: 2108
+        seconds: 13.7
+        calls: 3
+        chf: 0.010121
+        structuredOutput: json_schema

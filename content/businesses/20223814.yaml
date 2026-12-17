@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 22.3814, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223814
+number: '22.3814'
+title:
+  de: Feinstaub durch Fahrzeug- und Strassenabrieb. Auslegeordnung zum gesetzgeberischen Handlungsbedarf
+  fr: Poussières fines issues de l'usure des véhicules et des routes. Etat des lieux de la nécessité de légiférer
+  it: Polveri fini da abrasione dei veicoli e del manto stradale. Punto della situazione sulla necessità d'intervento legislativo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über den gesetzgeberischen Handlungsbedarf bei Feinstaub durch Fahrzeug- und Strassenabrieb.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über den gesetzgeberischen Handlungsbedarf bezüglich der Luftverschmutzung durch Bremsstaub sowie Reifen- und Strassenabrieb.
+      facts: [f1]
+    - text: Laut Begründung gibt es für Emissionen aus Reifenabrieb, Bremsstaub oder abgeriebenem Strassenbelag noch keine Grenzwerte.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um die Luftverschmutzung durch Bremsstaub und Abrieb von Reifen und Strassen.
+      facts: [f1]
+    - text: Laut Begründung gibt es für diesen Abrieb noch keine Grenzwerte.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la nécessité de légiférer sur les poussières fines.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la nécessité de légiférer concernant la pollution de l'air due à la poussière de frein ainsi qu'à l'abrasion des pneus et des routes.
+      facts: [f1]
+    - text: Selon le développement, il n'existe pas encore de valeurs limites pour les émissions provenant de l'abrasion des pneus, de la poussière de frein ou du revêtement routier usé.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de la pollution de l'air par la poussière de frein et l'abrasion des pneus et des routes.
+      facts: [f1]
+    - text: Selon le développement, il n'y a pas encore de valeurs limites pour cette abrasion.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla necessità d'intervento legislativo per le polveri fini da abrasione dei veicoli e del manto stradale.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla necessità d'intervento legislativo riguardo all'inquinamento atmosferico dovuto alla polvere dei freni cũng come all'abrasione degli pneumatici e del manto stradale.
+      facts: [f1]
+    - text: Secondo la motivazione, non esistono ancora valori limite per le emissioni generate dall'abrasione di pneumatici, freni o pavimentazioni stradali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda l'inquinamento atmosferico da polvere dei freni e abrasione di pneumatici e strade.
+      facts: [f1]
+    - text: Secondo la motivazione, non ci sono ancora valori limite per questa abrasione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen und berichten, welcher gesetzgeberische Handlungsbedarf bezüglich der Luftverschmutzung durch Bremsstaub sowie Reifen- und Strassenabrieb besteht.
+  quote: Der Bundesrat wird beauftragt, zu prüfen und darüber Bericht zu erstatten, welchen gesetzgeberischen Handlungsbedarf er sieht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass PM2,5- und PM10-Emissionen aus Reifenabrieb und Bremsstaub zwischen 2005 und 2019 um mehr als 8 beziehungsweise 11 Prozent gestiegen sind.
+  quote: Die PM2,5- und PM10-Emissionen aus Reifenabrieb und Bremsstaub sind zwischen 2005 und 2019 um mehr als 8 beziehungsweise 11 Prozent gestiegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung gibt es für Emissionen aus Reifenabrieb, Bremsstaub oder abgeriebenem Strassenbelag noch keine Grenzwerte.
+  quote: Im Gegensatz zu den Abgasemissionen gibt es für Emissionen aus Reifenabrieb, Bremsstaub oder abgeriebenem Strassenbelag noch keine Grenzwerte.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es internationale Arbeiten im Rahmen der UNECE zur Entwicklung von Bremssystemen, die weniger schädliche Partikel freisetzen.
+  quote: Auf internationaler Ebene und namentlich im Rahmen der Wirtschaftskommission für Europa der Vereinten Nationen (UNECE) sind Arbeiten im Gange, die auf die Entwicklung von Bremssystemen für Strassenfahrzeuge abzielen, welche eine geringere Menge an schädlichen Partikeln in die Umwelt freisetzen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass eine Task Force Reifenabrieb ein international harmonisiertes Messverfahren entwickeln soll, welches Voraussetzung für Grenzwerte ist.
+  quote: Ein solches ist Voraussetzung für das Bestimmen von Grenzwerten. Ziel der Task Force Reifenabrieb ist es, einen Entwurf für ein international harmonisiertes Verfahren zur Messung des Abriebs von Reifen im Juni 2023 vorlegen zu können.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 161 Zeichen, höchstens 150 (Ziel 120)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 44aa531f1ade
+    kindHashes:
+      teaser: dfb142cfd487
+      summary: 6551f209d1a9
+      summaryEasy: 3ac5c939c241
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Luftverschmutzung durch Bremsstaub und Abrieb von Reifen und Strassen»: Das Zitat selbst nennt nicht explizit ''Luftverschmutzung durch Bremsstaub und Abrieb von Reifen und Strassen'', sondern nur allgemein ''welchen gesetzgeberischen Handlungsbedarf er sieht''. Der konkrete Inhalt des Postulats (Feinstaub durch Fahrzeug- und Strassenabrieb) steht zwar im amtlichen Titel und in der Ausgangslage, aber nicht im angegebenen Zitat aus dem eingereichten Text. Der Satz behauptet eine spezifische Tatsache über den Inhalt, die nicht in seinem Zitat steht.'
+    usage:
+      inputTokens: 11620
+      outputTokens: 3207
+      seconds: 24.2
+      calls: 6
+      chf: 0.016593
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«cette abrasion»: Der deutsche Satz sagt ''diesen Abrieb'', was Bremsstaub und Abrieb von Reifen und Strassen umfasst; die Übersetzung auf ''cette abrasion'' (nur dieser Abrieb) schränkt ein und lässt Bremsstaub ausser Acht.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«cũng come»: Der deutsche Satz sagt ''sowie'', die Übersetzung fügt mit ''cũng come'' (vietnamesisch/ungarisch für ''auch wie'') ein fremdsprachiges, offenbar fehlerhaftes Wort ein, das im Deutschen nicht steht'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:94b26f7e2605c298
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223814
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    kind: Amt
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24092
+    outputTokens: 3051
+    seconds: 38.1
+    calls: 9
+    chf: 0.006039
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl mit Einheit ohne Beleg: 8 percent'
+      - check: unit_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl mit Einheit ohne Beleg: 8 percent'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''8 percent'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''8 percent'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4]
+      changedSentences: 4
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 2
+    - check: unit_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    previous:
+      summary:
+      - Das Postulat verlangt vom Bundesrat einen Bericht darüber, welcher gesetzgeberische Handlungsbedarf bezüglich der Luftverschmutzung durch Bremsstaub sowie Reifen- und Strassenabrieb besteht.
+      - Laut Begründung gibt es für diese Emissionen noch keine Grenzwerte, während die PM2,5- und PM10-Emissionen zwischen 2005 und 2019 um mehr als 8 beziehungsweise 11 Prozent gestiegen sind.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+      summaryEasy:
+      - Ein Postulat verlangt einen Bericht vom Bundesrat.
+      - Es geht um Feinstaub durch Bremsen, Reifen und Strassenabrieb.
+      - Laut Begründung gibt es für diesen Abrieb noch keine Grenzwerte.
+      - Laut Begründung stiegen die Emissionen zwischen 2005 und 2019 um mehr als 8 und 11 Prozent.
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 8454
+        outputTokens: 950
+        seconds: 11.1
+        calls: 3
+        chf: 0.002071
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5664
+        outputTokens: 1454
+        seconds: 9.0
+        calls: 3
+        chf: 0.00776
+        structuredOutput: json_schema

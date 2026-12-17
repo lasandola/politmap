@@ -1,0 +1,274 @@
+# KI-Texte zu Geschäft 22.4540, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224540
+number: '22.4540'
+title:
+  de: Familienrechtliche Verfahren. Verfahrensdauer und Verzögerungen analysieren
+  fr: Droit de la famille. Analyse de la durée des procédures
+  it: Analisi dei tempi e delle dilazioni delle procedure nell'ambito del diritto di famiglia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Dauer von Gerichtsverfahren in familienrechtlichen Belangen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Gerichtsverfahren in familienrechtlichen Belangen mit Fokus auf das Besuchsrecht sowie die elterliche Sorge.
+      facts: [f1]
+    - text: Der Bericht soll Daten zur Anzahl und Dauer der Verfahren pro Kanton und Gerichtsebene sowie eine qualitative Analyse zu den Gründen für Verzögerungen enthalten.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über Gerichtsverfahren im Familienrecht.
+      facts: [f1]
+    - text: Besonders geht es um das Besuchsrecht und die elterliche Sorge.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wie viele Verfahren es gibt.
+      facts: [f2]
+    - text: Er soll zeigen, wie lange die Verfahren dauern.
+      facts: [f2]
+    - text: Zudem sollen die Gründe für lange Verfahren analysiert werden.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la durée des procédures judiciaires en droit de la famille.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les procédures judiciaires touchant au droit de la famille, avec un accent sur le droit de visite ainsi que l'autorité parentale.
+      facts: [f1]
+    - text: Le rapport doit contenir des données sur le nombre et la durée des procédures par canton et par niveau judiciaire, ainsi qu'une analyse qualitative des raisons des retards.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les procédures judiciaires en droit de la famille.
+      facts: [f1]
+    - text: Il s'agit surtout du droit de visite et de l'autorité parentale.
+      facts: [f1]
+    - text: Le rapport doit montrer combien il y a de procédures.
+      facts: [f2]
+    - text: Il doit montrer combien de temps durent les procédures.
+      facts: [f2]
+    - text: Les raisons des procédures longues doivent aussi être analysées.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla durata dei procedimenti giudiziari in materia di diritto di famiglia.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sui procedimenti giudiziari in materia di diritto di famiglia, con particolare attenzione al diritto di visita e all'autorità parentale.
+      facts: [f1]
+    - text: Il rapporto dovrebbe contenere dati sulla quantità e la durata dei procedimenti per ogni cantone e livello giudiziale, nonché un'analisi qualitativa sulle ragioni delle dilazioni.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sui procedimenti giudiziari nel diritto di famiglia.
+      facts: [f1]
+    - text: Riguarda soprattutto il diritto di visita e l'autorità parentale.
+      facts: [f1]
+    - text: Il rapporto deve mostrare quanti procedimenti ci sono.
+      facts: [f2]
+    - text: Deve mostrare quanto durano i procedimenti.
+      facts: [f2]
+    - text: Devono essere analizzate le ragioni dei tempi lunghi.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über Gerichtsverfahren in familienrechtlichen Belangen vorlegen, wobei der Fokus auf Besuchsrecht sowie der Zuteilung und Ausübung der elterlichen Sorge liegen soll.
+  quote: Der Bundesrat wird beauftragt, einen Bericht vorzulegen über die Gerichtsverfahren in familienrechtlichen Belangen. Ein besonderer Fokus soll dabei auf den Entscheiden betreffend das Besuchsrecht sowie die Zuteilung und die Ausübung der elterlichen Sorge liegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll Daten zur Anzahl und Dauer der Verfahren pro Kanton und Gerichtsebene für einen angemessenen Zeitraum enthalten.
+  quote: Der Bericht muss insbesondere Angaben enthalten zur Anzahl und zur Dauer der Verfahren (einschliesslich der Minima, der Maxima und der Mediane) pro Kanton und Gerichtsebene, und zwar für einen angemessenen Zeitraum (zum Beispiel 5 Jahre).
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Eine qualitative Analyse soll aufzeigen, welche Gründe zu einer Verlängerung der Verfahren führen.
+  quote: Mit einer ergänzenden qualitativen Analyse ist aufzuzeigen, welche Faktoren und Gründe zu einer Verlängerung der Verfahren führen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Sorgerechtsentscheide mehrere Jahre dauern können und dies das Wohlbefinden der betroffenen Personen, insbesondere der Kinder, beeinträchtigen kann.
+  quote: Es kann mehrere Jahre dauern, bis Sorgerechtsentscheide gefällt sind. Die Jahre der Kindheit sind aber so wichtig und prägend, dass sie nicht in irgendeiner Form nachgeholt oder kompensiert werden können.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Erhebung von Daten zur Dauer von Gerichtsverfahren allgemein künftig gestützt auf den neuen Artikel 401a Zivilprozessordnung erfolgen soll.
+  quote: Anzufügen ist, dass zukünftig die Erhebung von Daten bezüglich Dauer der Gerichtsverfahren allgemein gestützt auf den neuen Artikel 401a Zivilprozessordnung (ZPO; SR 272) erfolgen soll
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 2fdb3c515062
+    kindHashes:
+      teaser: 3eb1251921a4
+      summary: 48273842eba6
+      summaryEasy: 6bb2d46b2bf9
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6247
+      outputTokens: 1292
+      seconds: 9.7
+      calls: 3
+      chf: 0.007624
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:248c92c51726439a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224540
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10285
+    outputTokens: 1846
+    seconds: 28.7
+    calls: 4
+    chf: 0.002795
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

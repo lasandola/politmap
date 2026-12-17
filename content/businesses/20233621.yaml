@@ -1,0 +1,354 @@
+# KI-Texte zu Geschäft 23.3621, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233621
+number: '23.3621'
+title:
+  de: Digitale Kluft. Eine Zweiklassengesellschaft vermeiden
+  fr: Fracture numérique. Eviter une société à deux vitesses
+  it: Divario digitale. Evitare una società a due velocità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die digitale Kluft und gefährdete Personengruppen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, in Absprache mit den Kantonen einen Bericht über die digitale Kluft und gefährdete Personengruppen zu erstellen.
+      facts: [f1]
+    - text: Darin soll untersucht werden, welche Programme es gibt, um ein soziales Abhängen dieser Personen zu verhindern und ob diese ausreichen.
+      facts: [f2]
+    - text: Laut Begründung könne die Digitalisierung eine schädliche Zweiklassengesellschaft schaffen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats, da der Bericht aufgrund vorhandener Informationen und laufender Studien nicht notwendig sei.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die digitale Kluft.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, welche Personengruppen besonders gefährdet sind.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob Programme gegen das soziale Abhängen ausreichen.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f4]
+    - text: Laut Bundesrat ist der Bericht wegen vorhandener Informationen nicht notwendig.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la fracture numérique et les groupes de personnes à risque.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'établir, en concertation avec les cantons, un rapport sur la fracture numérique et les groupes de personnes à risque.
+      facts: [f1]
+    - text: Celui-ci doit examiner quels programmes existent pour éviter le décrochage social de ces personnes et si ceux-ci sont suffisants.
+      facts: [f2]
+    - text: Selon le développement, la numérisation pourrait créer une société à deux vitesses dommageable.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat, car le rapport n'est pas nécessaire au vu des informations disponibles et des études en cours.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur la fracture numérique.
+      facts: [f1]
+    - text: Le rapport doit montrer quels groupes de personnes sont à risque.
+      facts: [f1]
+    - text: Il doit vérifier si les programmes contre le décrochage social suffisent.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, le rapport n'est pas nécessaire car des informations existent.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul divario digitale e i gruppi a rischio.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di elaborare, in concertazione con i Cantoni, un rapporto sul divario digitale e le categorie di persone esposte al rischio.
+      facts: [f1]
+    - text: Il rapporto dovrebbe esaminare quali programmi esistano per evitare che queste persone si isolino dalla società e se tali programmi siano sufficienti.
+      facts: [f2]
+    - text: Secondo la motivazione, la digitalizzazione potrebbe creare una società «a due velocità» dannosa.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato, poiché il rapporto non sarebbe necessario in considerazione delle informazioni disponibili e degli studi in corso.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul divario digitale.
+      facts: [f1]
+    - text: Il rapporto deve mostrare quali gruppi di persone sono più a rischio.
+      facts: [f1]
+    - text: Deve essere verificato se i programmi contro l'isolamento sociale sono sufficienti.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, il rapporto non serve per via delle informazioni già disponibili.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in Absprache mit den Kantonen einen Bericht über die digitale Kluft und gefährdete Personengruppen erstellen.
+  quote: 'Der Bundesrat wird in seiner Rolle als Koordinator beauftragt, in Absprache mit den Kantonen einen Bericht zu erstellen, in dem er die folgenden Fragen untersucht: 1. Welche Personengruppen sind in Bezug auf die digitale Kluft besonders gefährdet?'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll untersuchen, welche Programme existieren, um ein soziales Abhängen gefährdeter Personen zu verhindern und ob diese ausreichen.
+  quote: Welche Programme gibt es, um zu vermeiden, dass die gefährdeten Personen sozial abgehängt werden? Reichen diese Programme aus?
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Digitalisierung das Potenzial habe, eine schädliche Zweiklassengesellschaft zu schaffen.
+  quote: Jedoch zeigen diese und zahlreiche weitere Situationen, dass diese Digitalisierung auch das Potential hat, eine «Zweiklassengesellschaft» zu kreieren, die schädlich für unser Land ist, sofern sie nicht richtig begleitet wird.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der geforderte Bericht aufgrund vorhandener Informationen und laufender Studien nicht notwendig.
+  quote: Er ist jedoch der Meinung, dass angesichts der bereits verfügbaren Informationen, der laufenden Studien sowie der bestehenden und geplanten Massnahmen der geforderte Bericht nicht notwendig ist oder nur von geringem Mehrwert wäre.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf das Nationale Forschungsprogramm Digitale Transformation mit einem Umfang von 30 Millionen Franken.
+  quote: Dieser Aspekt ist auch eine der Prioritäten des Nationalen Forschungsprogramms «Digitale Transformation» (NFP 77), eines Programms im Umfang von 30 Millionen Franken, das 2018 gestartet wurde und fünf Jahre dauert.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 5a1380dc3da2
+    kindHashes:
+      teaser: 9119423f70ef
+      summary: 1186ce637182
+      summaryEasy: 203245818c14
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6469
+      outputTokens: 1743
+      seconds: 10.8
+      calls: 3
+      chf: 0.00911
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Un postulat demande un rapport»: Der deutsche Satz sagt ''vom Bundesrat'', der Empfänger fehlt in der Übersetzung'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Il doit vérifier»: Der deutsche Satz sagt ''Es soll geprüft werden'', nicht dass der Bericht selbst prüft; zudem fehlt ''welche'' Programme'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«car des informations existent»: Der deutsche Satz sagt ''wegen vorhandener Informationen'', nicht dass Informationen einfach existieren; zudem fehlen ''laufende Studien'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2fc2f7117a9539e2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233621
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentOffices.office
+    key: '1121002'
+    business: 20233621
+    kind: Amt
+    de:
+      name: Bereich Digitale Transformation und IKT-Lenkung
+      abbreviation: DTI
+    fr:
+      name: Secteur transformation numérique et gouvernance de l’informatique
+      abbreviation: TNI
+    it:
+      name: Settore Trasformazione digitale e governance delle TIC
+      abbreviation: TDT
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11336
+    outputTokens: 1543
+    seconds: 25.5
+    calls: 4
+    chf: 0.002884
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

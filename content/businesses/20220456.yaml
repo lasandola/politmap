@@ -1,0 +1,291 @@
+# KI-Texte zu Geschäft 22.456, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220456
+number: '22.456'
+title:
+  de: Lücke im OHG schliessen. Opfer mit Tatort Ausland unterstützen
+  fr: Combler une lacune dans la LAVI. Soutenir les victimes d'infractions à l'étranger
+  it: Colmare una lacuna nella LAV. Sostenere le vittime di reati all'estero
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Opfer von Gewalttaten im Ausland Zugang zu Unterstützungsleistungen erhalten.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Opferhilfegesetz so angepasst wird, dass Opfer von Gewalttaten im Ausland Zugang zu Unterstützungsleistungen erhalten.
+      facts: [f1]
+    - text: Laut Begründung umfassen die Hilfeleistungen unter anderem den Zugang zu medizinischen und therapeutischen Angeboten sowie Angebote zur Bewältigung traumatisierender Erlebnisse.
+      facts: [f3]
+    - text: Genugtuung und Entschädigung bleiben von den Leistungen ausgeschlossen.
+      facts: [f2]
+    - text: Laut Begründung soll die Anpassung internationalen Verpflichtungen aus der Istanbul-Konvention und der Europäischen Konvention gegen Menschenhandel entsprechen.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Opferhilfegesetz ändern.
+      facts: [f1]
+    - text: Opfer von Gewalttaten im Ausland sollen Unterstützung erhalten.
+      facts: [f1]
+    - text: Laut Begründung umfasst das medizinische Hilfe und Therapie.
+      facts: [f3]
+    - text: Geld für Genugtuung und Entschädigung gibt es weiterhin nicht.
+      facts: [f2]
+    - text: Laut Begründung soll die Änderung internationalen Regeln entsprechen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les victimes d'actes de violence à l'étranger aient accès à un soutien.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi sur l'aide aux victimes soit adaptée afin que les victimes d'actes de violence commis à l'étranger aient accès aux prestations de soutien.
+      facts: [f1]
+    - text: Selon le développement, les prestations d'aide comprennent notamment l'accès à des offres médicales et thérapeutiques ainsi que des offres pour surmonter des traumatismes.
+      facts: [f3]
+    - text: La réparation morale et l'indemnisation restent exclues des prestations.
+      facts: [f2]
+    - text: Selon le développement, l'adaptation doit correspondre aux obligations internationales découlant de la Convention d'Istanbul et de la Convention du Conseil de l'Europe sur la lutte contre la traite des êtres humains.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la loi sur l'aide aux victimes.
+      facts: [f1]
+    - text: Les victimes de violences à l'étranger doivent recevoir du soutien.
+      facts: [f1]
+    - text: Selon le développement, cela comprend l'aide médicale et la thérapie.
+      facts: [f3]
+    - text: Il n'y a toujours pas d'argent pour la réparation morale et l'indemnisation.
+      facts: [f2]
+    - text: Selon le développement, le changement doit correspondre aux règles internationales.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che le vittime di atti di violenza all'estero abbiano accesso a prestazioni di sostegno.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la Legge federale concernente l'aiuto alle vittime di reati (LAV) sia adeguata affinché le vittime di atti di violenza commessi all'estero abbiano accesso a prestazioni di sostegno.
+      facts: [f1]
+    - text: Secondo la motivazione, le prestazioni d'aiuto comprendono, tra l'altro, l'accesso a offerte mediche e terapeutiche nonché a offerte volte a superare esperienze traumatiche.
+      facts: [f3]
+    - text: La riparazione morale e l'indennizzo rimangono esclusi dalle prestazioni.
+      facts: [f2]
+    - text: Secondo la motivazione, l'adeguamento deve corrispondere agli obblighi internazionali derivanti dalla Convenzione di Istanbul e dalla Convenzione europea sulla lotta contro la tratta di esseri umani.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la LAV.
+      facts: [f1]
+    - text: Le vittime di violenza all'estero devono ricevere sostegno.
+      facts: [f1]
+    - text: Secondo la motivazione, questo comprende aiuto medico e terapia.
+      facts: [f3]
+    - text: Non sono previsti soldi per riparazione morale e indennizzo.
+      facts: [f2]
+    - text: Secondo la motivazione, il cambiamento deve rispettare regole internazionali.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Opferhilfegesetz soll so angepasst werden, dass Opfer von Gewalttaten im Ausland Zugang zu Unterstützungsleistungen erhalten.
+  quote: Das Opferhilfegesetz (OHG) ist wie unten vorgeschlagen anzupassen, damit Opfer von Gewalttaten im Ausland Zugang zu den benötigten Unterstützungsleistungen aus der Opferhilfe erhalten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Genugtuung und Entschädigung bleiben von den Opferhilfeleistungen ausgeschlossen.
+  quote: Genugtuung und Entschädigung sollen weiterhin von den Opferhilfeleistungen ausgenommen sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Hilfeleistungen umfassen unter anderem den Zugang zu medizinischen und therapeutischen Angeboten sowie Unterstützungsangebote zur Bewältigung traumatisierender Erlebnisse.
+  quote: Bei dieser Hilfe handelt es sich um Hilfeleistungen wie Zugang zu Unterstützungsangebote zur Bewältigung der schwer traumatisierenden Erlebnisse, Anerkennung der Opfereigenschaft und allfällige Ahndung der Straftat(en) sowie Zugang zu den nötigen medizinischen und therapeutischen Angeboten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung erhalten Personen, die zum Zeitpunkt der Straftat keinen Wohnsitz in der Schweiz hatten, derzeit keine Hilfe.
+  quote: Keine Hilfe nach diesem Gesetz erhält aktuell, wer zum Zeitpunkt der Straftat keinen Wohnsitz in der Schweiz hatte.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Anpassung des Gesetzes soll internationalen Verpflichtungen aus der Istanbul-Konvention und der Europäischen Konvention gegen Menschenhandel entsprechen.
+  quote: Es ist daher angezeigt, dass das Opferhilfegesetz so angepasst wird, dass es den internationalen Verpflichtungen der Schweiz aus der Istanbul-Konvention (Art. 4, Abs. 3) und der Europäischen Konvention gegen Menschenhandel (Art. 12) nachkommt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 31.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 648 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 667 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 6ed74ededd60
+    kindHashes:
+      teaser: 3721983d7695
+      summary: 86c2086407f6
+      summaryEasy: a93c5af7954f
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6623
+      outputTokens: 1523
+      seconds: 6.5
+      calls: 3
+      chf: 0.008543
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:c4d91962f0cc74ee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220456
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 12242
+    outputTokens: 1712
+    seconds: 17.5
+    calls: 5
+    chf: 0.003133
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,287 @@
+# KI-Texte zu Geschäft 23.451, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230451
+number: '23.451'
+title:
+  de: Finanzierung der Krankenversicherung analog der Unfallversicherung
+  fr: Calquer le financement de l'assurance-maladie sur celui de l'assurance-accidents
+  it: Finanziare l'assicurazione malattie in maniera analoga all'assicurazione contro gli infortuni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt einkommens- und vermögensabhängige Prämien für die Krankenversicherung.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Vorlage zur Änderung des Krankenversicherungsgesetzes, die einkommens- und vermögensabhängige Prämien einführt.
+      facts: [f1]
+    - text: Die Urheberschaft fordert die Abschaffung der Kopfprämien sowie eine stärkere Finanzierung über Steuern und die öffentliche Hand.
+      facts: [f4]
+    - text: Laut Begründung seien die aktuellen Prämien für einen grossen Teil der Bevölkerung nicht mehr tragbar und die Prämienverbilligungen funktionierten nur ungenügend.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Kosten für die Krankenversicherung ändern.
+      facts: [f1]
+    - text: Die Höhe der Prämien soll vom Einkommen und Vermögen abhängen.
+      facts: [f1]
+    - text: Laut Begründung sollen die Kopfprämien abgeschafft werden.
+      facts: [f4]
+    - text: Laut Begründung sollen Steuern die Versicherung stärker finanzieren.
+      facts: [f4]
+    - text: Laut Begründung sind die aktuellen Prämien für viele Menschen zu hoch.
+      facts: [f2]
+    - text: Die Prämienverbilligungen helfen laut Begründung nicht genug.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des primes d'assurance-maladie dépendantes du revenu et de la fortune.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande un projet de modification de la loi fédérale sur l'assurance-maladie prévoyant l'introduction de primes dépendantes du revenu et de la fortune.
+      facts: [f1]
+    - text: Selon le développement, l'auteur demande la suppression des primes par tête ainsi qu'un financement accru via les impôts et la main publique.
+      facts: [f4]
+    - text: Selon le développement, les primes actuelles ne seraient plus supportables pour une grande partie de la population et la réduction des primes ne fonctionnerait que partiellement.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer les coûts de l'assurance-maladie.
+      facts: [f1]
+    - text: Le montant des primes doit dépendre du revenu et de la fortune.
+      facts: [f1]
+    - text: Selon le développement, les primes par tête doivent être supprimées.
+      facts: [f4]
+    - text: Selon le développement, les impôts doivent davantage financer l'assurance.
+      facts: [f4]
+    - text: Selon le développement, les primes actuelles sont trop élevées pour beaucoup de gens.
+      facts: [f2]
+    - text: La réduction des primes n'aide pas assez selon le développement.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede premi per l'assicurazione malattie basati sul reddito e sulla sostanza.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede un progetto di modifica della legge federale sull'assicurazione malattie (LAMal) che introduca premi calcolati in funzione del reddito e della sostanza.
+      facts: [f1]
+    - text: L'autore chiede l'abolizione dei premi individuali e un maggiore finanziamento tramite le imposte e le casse pubbliche.
+      facts: [f4]
+    - text: Secondo la motivazione, i premi attuali non sono più sostenibili per una grossa fetta della popolazione e la riduzione individuale dei premi funziona in modo insufficiente.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare i costi dell'assicurazione malattie.
+      facts: [f1]
+    - text: L'importo dei premi deve dipendere dal reddito e dalla sostanza.
+      facts: [f1]
+    - text: Secondo la motivazione, i premi individuali devono essere aboliti.
+      facts: [f4]
+    - text: Secondo la motivazione, le imposte devono finanziare maggiormente l'assicurazione.
+      facts: [f4]
+    - text: Secondo la motivazione, i premi attuali sono troppo alti per molte persone.
+      facts: [f2]
+    - text: La riduzione individuale dei premi non aiuta abbastanza secondo la motivazione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Grüne Fraktion fordert eine Vorlage zur Änderung des Krankenversicherungsgesetzes, die einkommens- und vermögensabhängige Prämien einführt.
+  quote: Es sei eine Vorlage bezüglich Änderung des Bundesgesetzes über die Krankenversicherung auszuarbeiten und dem Parlament zu unterbreiten, welche einkommens- und vermögensabhängige Krankenkassenprämien vorsieht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuellen Krankenversicherungsprämien für einen grossen Teil der Bevölkerung nicht mehr tragbar seien.
+  quote: Die Krankenversicherungsprämien sind für einen grossen Teil der Bevölkerung nicht mehr tragbar.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung funktionieren die Prämienverbilligungen zur Entlastung der Haushalte nur ungenügend.
+  quote: Die ursprüngliche Idee, mit den Prämienverbilligungen (IPV) die Haushalte zu entlasten, funktioniert nur ungenügend.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft fordert einen Systemwechsel durch die Abschaffung der Kopfprämien und eine stärkere Finanzierung über Steuern und die öffentliche Hand.
+  quote: Es braucht deshalb eine stärkere Finanzierung über die öffentliche Hand und die allgemeinen Steuern sowie ein Systemwechsel mit der Abschaffung der unsozialen Kopfprämien.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 5c75078c8588
+    kindHashes:
+      teaser: dea7b0db1aee
+      summary: 230ff76eecb9
+      summaryEasy: ac47a3687f81
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6491
+      outputTokens: 1282
+      seconds: 6.1
+      calls: 3
+      chf: 0.007741
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«l''auteur»: Der deutsche Satz sagt ''Die Urheberschaft'', nicht der einzelne Autor'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:10+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:31e054e90665bd7d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230451
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10706
+    outputTokens: 1506
+    seconds: 23.9
+    calls: 5
+    chf: 0.002744
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

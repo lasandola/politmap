@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 22.420, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220420
+number: '22.420'
+title:
+  de: Die Kosten der ärztlichen Beratungen im Zusammenhang mit einer Patientenverfügung sollen von der Krankenversicherung übernommen werden
+  fr: Directives anticipées du patient. Mettre les coûts des conseils médicaux à la charge de l'assurance-maladie
+  it: Direttive anticipate del paziente. Addebitare i costi della consulenza medica all'assicurazione malattie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass die Krankenversicherung ärztliche Beratungen zu Patientenverfügungen vergütet.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass ärztliche Beratungen im Zusammenhang mit Patientenverfügungen durch die Krankenversicherung vergütet werden.
+      facts: [f1]
+    - text: Die Änderung soll durch einen neuen Artikel im 3. Kapitel des Bundesgesetzes über die Krankenversicherung erfolgen.
+      facts: [f2]
+    - text: Laut Begründung dürften solche Beratungen bei expliziten Terminen derzeit gemäss Vergütungstarif der Krankenkassen nicht verrechnet werden.
+      facts: [f3]
+    - text: Laut Begründung solle die Ergänzung des Krankenversicherungsrechts die Selbstbestimmung fördern und Angehörige entlasten.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative fordert eine neue Regelung.
+      facts: [f1]
+    - text: Ärzte sollen Patienten bei einer Patientenverfügung beraten.
+      facts: [f1]
+    - text: Die Krankenversicherung soll diese Beratungen bezahlen.
+      facts: [f1]
+    - text: Das soll durch einen neuen Artikel im Gesetz geschehen.
+      facts: [f2]
+    - text: Laut Begründung dürfen Ärzte diese Termine aktuell nicht verrechnen.
+      facts: [f3]
+    - text: Laut Begründung soll die Änderung die Selbstbestimmung fördern.
+      facts: [f4]
+    - text: Laut Begründung soll sie auch Angehörige entlasten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que l'assurance-maladie rembourse les conseils médicaux sur les directives anticipées.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les conseils médicaux en lien avec les directives anticipées soient pris en charge par l'assurance-maladie.
+      facts: [f1]
+    - text: La modification doit s'effectuer par un nouvel article au chapitre 3 de la loi fédérale sur l'assurance-maladie.
+      facts: [f2]
+    - text: Selon le développement, de tels conseils ne pourraient actuellement pas être facturés selon le tarif des caisses-maladie lors de rendez-vous explicites.
+      facts: [f3]
+    - text: Selon le développement, le complément du droit de l'assurance-maladie doit favoriser l'autodétermination et soulager les proches.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire demande une nouvelle règle.
+      facts: [f1]
+    - text: Les médecins doivent conseiller les patients pour les directives anticipées.
+      facts: [f1]
+    - text: L'assurance-maladie doit payer ces conseils.
+      facts: [f1]
+    - text: Cela doit se faire par un nouvel article dans la loi.
+      facts: [f2]
+    - text: Selon le développement, les médecins ne peuvent pas facturer ces rendez-vous actuellement.
+      facts: [f3]
+    - text: Selon le développement, la modification doit favoriser l'autodétermination.
+      facts: [f4]
+    - text: Selon le développement, elle doit aussi soulager les proches.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che l'assicurazione malattie rimborsi le consulenze mediche sulle direttive anticipate.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le consulenze mediche in relazione alle direttive anticipate siano rimborsate dall'assicurazione malattie.
+      facts: [f1]
+    - text: La modifica deve avvenire tramite un nuovo articolo nel capitolo 3 della legge federale sull'assicurazione malattie.
+      facts: [f2]
+    - text: Secondo la motivazione, tali consulenze, in caso di appuntamenti espliciti, non potrebbero attualmente essere fatturate secondo la tariffa di rimunerazione delle casse malati.
+      facts: [f3]
+    - text: Secondo la motivazione, l'integrazione del diritto dell'assicurazione malattie dovrebbe promuovere l'autodeterminazione e sollevare i parenti.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede una nuova norma.
+      facts: [f1]
+    - text: I medici devono consigliare i pazienti sulle direttive anticipate.
+      facts: [f1]
+    - text: L'assicurazione malattie deve pagare queste consulenze.
+      facts: [f1]
+    - text: Ciò deve avvenire con un nuovo articolo nella legge.
+      facts: [f2]
+    - text: Secondo la motivazione, i medici non possono fatturare questi appuntamenti.
+      facts: [f3]
+    - text: Secondo la motivazione, la modifica deve promuovere l'autodeterminazione.
+      facts: [f4]
+    - text: Secondo la motivazione, deve anche sollevare i parenti.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert, dass ärztliche Beratungen im Zusammenhang mit Patientenverfügungen durch die Krankenversicherung vergütet werden.
+  quote: Es soll die ärztliche Beratung im Zusammenhang mit Patientenverfügungen zu denjenigen Leistungen gehören, welche durch die Krankenversicherung vergütet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Änderung soll durch das Hinzufügen eines neuen Artikels im 3. Kapitel des Bundesgesetzes über die Krankenversicherung erfolgen.
+  quote: 'Beim Bundesgesetz über die Krankenversicherung beim 3. Kapitel: Leistungen soll ein neuer Artikel hinzugefügt werden.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ärztliche Beratungen zur Patientenverfügung derzeit gemäss Vergütungstarif der Krankenkassen bei expliziten Terminen nicht verrechnet werden dürfen.
+  quote: Vereinbart ein Patient aber einen expliziten Termin zur Beratung einer Patientenverfügung, dürfte der Arzt gemäss Vergütungstarif der Krankenkassen dies nicht verrechnen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Ergänzung des Krankenversicherungsrechts die Selbstbestimmung fördern und Angehörige entlasten.
+  quote: Diese Änderung wird die Selbstbestimmung fördern, die Angehörigen entlasten und für eine Konsistenz bei der Verrechnung dieser Beratung sorgen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 994df51334fd
+    kindHashes:
+      teaser: 012f6e89b8db
+      summary: be365b2508ae
+      summaryEasy: 15f7d1200801
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 6696
+      outputTokens: 2045
+      seconds: 9.5
+      calls: 3
+      chf: 0.010153
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«dans la loi»: Der deutsche Satz sagt ''im Gesetz'', nicht spezifisch ''in der Gesetz'' (Gesetz im Allgemeinen vs. bestimmtes Gesetz), aber ''dans la loi'' ist allgemeiner. Warte – der deutsche Satz sagt ''im Gesetz'', die Übersetzung ''dans la loi''. Das ist gleichbedeutend. Aber: Der deutsche Satz im Kontext bezieht sich auf das Bundesgesetz über die Krankenversicherung, ''im Gesetz'' ist hier allgemein. ''dans la loi'' = ''im Gesetz''. OK.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«les médecins»: Der deutsche Satz sagt, die Termine dürfen nicht verrechnet werden (Passiv/ unpersönlich), nicht dass Ärzte sie nicht verrechnen dürfen. Die Übersetzung schreibt die Nicht-Verrechnung den Ärzten als Akteur zu, während der deutsche Satz sagt, solche Beratungen dürften gemäss Tarif nicht verrechnet werden (systemische/regulatorische Aussage).'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«non potrebbero»: Der deutsche Satz sagt ''dürfen ... nicht'' (Verbot), die Übersetzung sagt ''non potrebbero'' (wären nicht in der Lage/könnten nicht), was eine andere Nuance ist – aber tatsächlich ist ''potrebbero'' hier als konditionalales ''könnten'' problematisch. Korrektur: ''dürften'' wäre ''dovrebbero potere'' oder besser ''non potrebbero'' im Sinne von Möglichkeit statt Erlaubnis. Warte – ''dürfen nicht'' ist Verbot, ''potrebbero nicht'' ist Unmöglichkeit/Unfähigkeit. Das ist ein Bedeutungsunterschied.'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:a3cdf721c9934aa7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220420
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 10762
+    outputTokens: 1680
+    seconds: 21.5
+    calls: 5
+    chf: 0.002824
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,322 @@
+# KI-Texte zu Geschäft 21.4500, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20214500
+number: '21.4500'
+title:
+  de: Verhandlung zwischenstaatlicher technischer Vereinbarungen im Bereich Strom
+  fr: Électricité. Négociation de conventions techniques internationales
+  it: Negoziare accordi intergovernativi di natura tecnica nel settore elettrico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat technische Vereinbarungen im Strombereich mit der EU oder deren Mitgliedstaaten abschliesst.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, technische Vereinbarungen im Strombereich mit der EU oder deren Mitgliedstaaten abzuschliessen.
+      facts: [f1]
+    - text: Laut Begründung würden solche Vereinbarungen Fragen der Netzsicherheit regeln.
+      facts: [f2]
+    - text: Der Bundesrat vertritt die Ansicht, dass privatrechtliche Vereinbarungen keine dauerhaften Lösungen für die Versorgungssicherheit und den EU-Strommarktzugang bieten, und weist darauf hin, dass die EU Verhandlungen ohne institutionelle Lösung ablehne.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion verlangt technische Vereinbarungen im Strombereich mit der EU oder deren Mitgliedstaaten.
+      facts: [f1]
+    - text: Laut Begründung sollen diese Vereinbarungen die Sicherheit der Stromnetze regeln.
+      facts: [f2]
+    - text: Der Bundesrat glaubt, dass solche Verträge keine dauerhaften Lösungen bieten.
+      facts: [f4]
+    - text: Zudem lehnt die EU Verhandlungen ohne eine institutionelle Lösung ab.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral conclue des conventions techniques sur l'électricité avec l'UE ou ses États membres.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de conclure des conventions techniques sur l'électricité avec l'UE ou ses États membres.
+      facts: [f1]
+    - text: Selon le développement, de telles conventions règleraient les questions concernant la sécurité du réseau.
+      facts: [f2]
+    - text: Le Conseil fédéral estime que les conventions de droit privé n'offrent pas de solutions durables pour la sécurité d'approvisionnement et l'accès au marché intérieur de l'électricité de l'UE, et souligne que l'UE rejette les négociations sans solution institutionnelle.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande des conventions techniques sur l'électricité avec l'UE ou ses États membres.
+      facts: [f1]
+    - text: Selon le développement, ces conventions doivent régler la sécurité des réseaux électriques.
+      facts: [f2]
+    - text: Le Conseil fédéral pense que ces contrats n'offrent pas de solutions durables.
+      facts: [f4]
+    - text: De plus, l'UE rejette les négociations sans solution institutionnelle.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale concluda accordi tecnici nel settore elettrico con l'UE o i suoi Stati membri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di concludere accordi tecnici nel settore elettrico con l'UE o i suoi Stati membri.
+      facts: [f1]
+    - text: Secondo la motivazione, tali accordi regolerebbero le questioni della sicurezza della rete.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che gli accordi di diritto privato non offrano soluzioni durature per la sicurezza dell'approvvigionamento e l'accesso al mercato elettrico dell'UE, e fa presente che l'UE rifiuta negoziati senza una soluzione istituzionale.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede accordi tecnici nel settore elettrico con l'UE o i suoi Stati membri.
+      facts: [f1]
+    - text: Secondo la motivazione, questi accordi devono regolare la sicurezza delle reti elettriche.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che tali contratti non offrano soluzioni durature.
+      facts: [f4]
+    - text: Inoltre l'UE rifiuta negoziati senza una soluzione istituzionale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, technische Vereinbarungen im Strombereich mit der EU oder deren Mitgliedstaaten abzuschliessen.
+  quote: Der Bundesrat wird beauftragt, gestützt auf Artikel 24 StromVG, technische Vereinbarungen mit der EU und/oder den Mitgliedstaaten allenfalls in Zusammenarbeit mit Swissgrid abzuschliessen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass technische zwischenstaatliche Vereinbarungen die für die Netzsicherheit relevanten Fragen regeln würden.
+  quote: Technische zwischenstaatliche Vereinbarungen würden die für die Netzsicherheit relevanten Fragestellungen regeln.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat lehnt die EU die Verhandlung eines technischen Stromabkommens ohne eine institutionelle Lösung ab.
+  quote: Die EU lehnt es ebenso ab, ein technisches Stromabkommen mit der Schweiz ohne institutionelle Lösung zu verhandeln.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass privatrechtliche Vereinbarungen keine dauerhaften Lösungen für die Versorgungssicherheit und den EU-Strommarktzugang bieten.
+  quote: Der Bundesrat teilt aber die Ansicht, dass solche Vereinbarungen keine dauerhaften Lösungen für die Fragen der Versorgungssicherheit sowie des EU-Strommarktzugangs ermöglichen
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 322bab3354a2
+    kindHashes:
+      teaser: 3d521b81870b
+      summary: c415b42cd13f
+      summaryEasy: 706edf524f6e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 8537
+      outputTokens: 1829
+      seconds: 9.6
+      calls: 4
+      chf: 0.010609
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«l''accès au marché intérieur de l''électricité de l''UE»: Der deutsche Satz sagt ''EU-Strommarktzugang'', nicht ''Zugang zum EU-Binnenmarkt für Elektrizität'' – die Formulierung suggeriert einen spezifischeren rechtlichen Rahmen als im Deutschen gemeint'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ces contrats»: Der deutsche Satz sagt ''solche Verträge'', was auf ''privatrechtliche Vereinbarungen'' aus dem Kontext verweist; ''ces contrats'' ist unbestimmter und verliert den Bezug zu ''privatrechtlich'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«devono regolare»: Der deutsche Satz sagt «sollen regeln», nicht «müssen regeln» (devono). «Devt» statt «devono» wäre ok, aber «devono» ist ein Muss, nicht ein Sollen.'
+      kind: direction
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8f34b676ba6df1e8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20214500
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20003'
+    business: 20214500
+    de:
+      name: Die Mitte-Fraktion. Die Mitte. EVP.
+      abbreviation: Fraktion M-E
+    fr:
+      name: Le Groupe du Centre. Le Centre. PEV.
+      abbreviation: Groupe M-E
+    it:
+      name: Il Gruppo del Centro. Alleanza del Centro. PEV.
+      abbreviation: Gruppo M-E
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8812
+    outputTokens: 1464
+    seconds: 20.5
+    calls: 4
+    chf: 0.002348
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

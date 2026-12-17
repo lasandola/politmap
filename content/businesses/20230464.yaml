@@ -1,0 +1,327 @@
+# KI-Texte zu Geschäft 23.464, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230464
+number: '23.464'
+title:
+  de: Beleidigende Handlungen gegen die  Schweizer Flagge und andere Schweizer Hoheitszeichen sind in jedem Fall zu bestrafen
+  fr: Punir dans tous les cas l'outrage au drapeau suisse et aux autres emblèmes suisses de souveraineté
+  it: Punire indistintamente tutti i casi di oltraggio alla bandiera svizzera e ad altri emblemi di sovranità svizzeri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass beleidigende Handlungen gegen Schweizer Hoheitszeichen immer bestraft werden.
+      facts: [f1, f2]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, in Artikel 270 des Strafgesetzbuches den Passus «von einer Behörde angebrachtes» zu streichen.
+      facts: [f1]
+    - text: Laut Begründung werden Personen bestraft, die ein von einer Behörde angebrachtes schweizerisches Hoheitszeichen böswillig wegnähmen, beschädigten oder beleidigende Handlungen daran verübten.
+      facts: [f2]
+    - text: Laut Begründung sind Hoheitszeichen, die von Privatpersonen angebracht wurden, nicht durch diese Strafbestimmung geschützt.
+      facts: [f3]
+    - text: Die Begründung führt an, dass das Emblem unabhängig vom Ort und der Person der Anbringung geschützt werden müsse.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung im Strafgesetzbuch.
+      facts: [f1]
+    - text: Laut Begründung werden nur Hoheitszeichen bestraft, die eine Behörde angebracht hat.
+      facts: [f2, f3]
+    - text: Die Initiative fordert, dass alle Schweizer Hoheitszeichen geschützt werden.
+      facts: [f1, f4]
+    - text: Laut Begründung gilt das unabhängig davon, wer das Zeichen angebracht hat.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les actes outrageants envers les emblèmes suisses de souveraineté soient toujours punis, selon le développement.
+      facts: [f1, f2]
+    summary:
+    - text: Une initiative parlementaire demande de supprimer les termes « arboré par une autorité » à l'article 270 du Code pénal.
+      facts: [f1]
+    - text: Selon le développement, sont punies les personnes qui, par malveillance, enlèvent, dégradent ou commettent des actes outrageants envers un emblème suisse de souveraineté arboré par une autorité.
+      facts: [f2]
+    - text: Selon le développement, les emblèmes de souveraineté arborés par des particuliers ne sont pas protégés par cette disposition pénale.
+      facts: [f3]
+    - text: Le développement fait valoir que l'emblème doit être protégé indépendamment du lieu et de la personne qui l'a arboré.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier le Code pénal.
+      facts: [f1]
+    - text: Selon le développement, seuls les emblèmes arborés par une autorité sont protégés.
+      facts: [f2, f3]
+    - text: L'initiative demande que tous les emblèmes suisses de souveraineté soient protégés.
+      facts: [f1, f4]
+    - text: Selon le développement, cela doit être valable peu importe qui a arboré l'emblème.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Secondo la motivazione, un'iniziativa parlamentare chiede che gli atti oltraggiosi contro gli emblemi di sovranità svizzeri siano sempre puniti.
+      facts: [f1, f2]
+    summary:
+    - text: Un'iniziativa parlamentare chiede di eliminare l'espressione «esposto da una autorità» dall'articolo 270 del codice penale.
+      facts: [f1]
+    - text: Secondo la motivazione, sono punite le persone che, per malevolenza, rimuovono, danneggiano o compiono atti oltraggiosi contro un emblema di sovranità svizzero esposto da una autorità.
+      facts: [f2]
+    - text: Secondo la motivazione, gli emblemi di sovranità esposti da privati non sono protetti da questa disposizione penale.
+      facts: [f3]
+    - text: La motivazione sostiene che l'emblema debba essere protetto a prescindere dal luogo in cui è esposto o da chi lo espone.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una modifica del codice penale.
+      facts: [f1]
+    - text: Secondo la motivazione, sono puniti solo gli oltraggi agli emblemi esposti da una autorità.
+      facts: [f2, f3]
+    - text: L'iniziativa chiede che tutti gli emblemi di sovranità svizzeri siano protetti.
+      facts: [f1, f4]
+    - text: Secondo la motivazione, ciò vale a prescindere da chi ha esposto l'emblema.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert, in Artikel 270 des Strafgesetzbuches den Passus „von einer Behörde angebrachtes“ zu streichen.
+  quote: In Artikel 270 des Strafgesetzbuches (StGB) ist der Passus „von einer Behörde angebrachtes“ zu streichen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Gemäss Artikel 270 StGB werden Personen bestraft, die ein von einer Behörde angebrachtes schweizerisches Hoheitszeichen böswillig wegnähmen, beschädigten oder beleidigende Handlungen daran verübten.
+  quote: Nach Artikel 270 StGB ist mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe zu betrafen, „wer ein von einer Behörde angebrachtes schweizerisches Hoheitszeichen, insbesondere das Wappen oder die Fahne der Eidgenossenschaft oder eines Kantons, böswillig wegnimmt, beschädigt oder beleidigende Handlungen daran verübt.“
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Bundesrat sind Hoheitszeichen, die von Privatpersonen angebracht wurden, nicht durch diese Strafbestimmung geschützt.
+  quote: Schweizerische Hoheitszeichen, die von Privatpersonen angebracht wurden, fallen nicht unter den Schutz dieser Strafbestimmung.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Emblem unabhängig vom Ort und der Person der Anbringung geschützt werden müsse.
+  quote: Es ist das Emblem als solches, das geschützt werden muss, unabhängig davon, wo und von wem es angebracht wird.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.2, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 153 Zeichen, höchstens 150 (Ziel 120)
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 144 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 02e39269bd64
+    kindHashes:
+      teaser: c9f4fe700337
+      summary: 1f9dc4661028
+      summaryEasy: dd7912b87122
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13199
+      outputTokens: 3249
+      seconds: 18.9
+      calls: 6
+      chf: 0.017666
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«seuls les emblèmes arborés par une autorité sont protégés»: Der deutsche Satz sagt, dass nur Hoheitszeichen bestraft werden, die eine Behörde angebracht hat; die Übersetzung sagt, dass nur diese geschützt sind (Schutz vs. Strafe bei Verletzung).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«sono puniti»: Der deutsche Satz sagt, die Hoheitszeichen werden bestraft, nicht die Personen (die Täter). Die Übersetzung sagt ''sono puniti'' ohne Subjekt, was im Kontext ''le persone'' (Personen) nahelegt, aber auch missverständlich ist. Korrekt wäre gewesen, das Objekt ''Hoheitszeichen'' als Subjekt zu behandeln oder passivisch zu formulieren.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:11+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:20efd4f8a807ff43
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230464
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16179
+    outputTokens: 1823
+    seconds: 29.2
+    calls: 8
+    chf: 0.003965
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Bundesrat»: Der Satz schreibt die Aussage dem Bundesrat zu, aber das Zitat stammt aus der Begründung, nicht vom Bundesrat. Die Begründung gehört zur parlamentarischen Initiative, nicht zum Bundesrat.'
+    previous:
+      de.summary.3: Laut Bundesrat sind Hoheitszeichen, die von Privatpersonen angebracht wurden, nicht durch diese Strafbestimmung geschützt.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

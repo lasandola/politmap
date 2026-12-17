@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 22.3669, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223669
+number: '22.3669'
+title:
+  de: ÖV-Mobilitätsgutscheine für tiefere Einkommen
+  fr: Transports publics. Des chèques mobilité pour les revenus les plus bas
+  it: Buoni mobilità TP per i redditi più bassi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein System für Mobilitätsgutscheine, um Menschen mit tieferem Einkommen den Zugang zum öffentlichen Verkehr zu garantieren.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, mit Transportunternehmen ein System für Mobilitätsgutscheine zu entwickeln, um Menschen mit tieferem Einkommen den Zugang zum öffentlichen Verkehr zu garantieren.
+      facts: [f1]
+    - text: Laut Begründung soll damit sichergestellt werden, dass sich diese Personen öV-Fahrten leisten können und die Verlagerung auf den öffentlichen Verkehr gefördert wird.
+      facts: [f2]
+    - text: Der Bundesrat lehnt die Gutscheine ab, da die Tarifhoheit bei den Transportunternehmen liege und bereits Ermässigungen existierten.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert Gutscheine für den öffentlichen Verkehr.
+      facts: [f1]
+    - text: Laut Begründung sollen diese Menschen mit wenig Geld helfen.
+      facts: [f1, f2]
+    - text: Laut Begründung sollen sie sich so Fahrten leisten können.
+      facts: [f2]
+    - text: Der Bundesrat lehnt diese Gutscheine ab.
+      facts: [f4]
+    - text: Er sagt, es gibt bereits Ermässigungen für Menschen mit tieferem Einkommen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un système de chèques mobilité pour garantir l'accès aux transports publics aux bas revenus.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'élaborer, avec les entreprises de transport, un système de chèques mobilité garantissant aux personnes à faibles revenus l'accès aux transports publics.
+      facts: [f1]
+    - text: Selon le développement, cela doit garantir que ces personnes puissent se payer des trajets en transports publics et encourager le report vers les transports publics.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette les chèques, car la souveraineté tarifaire appartient aux entreprises de transport et des réductions existent déjà.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande des chèques pour les transports publics.
+      facts: [f1]
+    - text: Selon le développement, cela doit aider les personnes avec peu d'argent.
+      facts: [f1, f2]
+    - text: Selon le développement, elles doivent pouvoir se payer des trajets.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette ces chèques.
+      facts: [f4]
+    - text: Il dit qu'il existe déjà des réductions pour les bas revenus.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un sistema di buoni mobilità per garantire l'accesso al TP alle persone a basso reddito.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di sviluppare, in collaborazione con le imprese di trasporto, un sistema di buoni mobilità per garantire l'accesso al TP alle persone a basso reddito.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe garantire che queste persone possano permettersi i viaggi in TP e promuovere il passaggio al trasporto pubblico.
+      facts: [f2]
+    - text: Il Consiglio federale respinge i buoni, poiché la sovranità tariffaria spetta alle imprese di trasporto e già esistono delle riduzioni.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede dei buoni per il trasporto pubblico.
+      facts: [f1]
+    - text: Secondo la motivazione, questi devono aiutare le persone con pochi soldi.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, così potrebbero permettersi i viaggi.
+      facts: [f2]
+    - text: Il Consiglio federale respinge questi buoni.
+      facts: [f4]
+    - text: Dice che esistono già riduzioni per le persone a basso reddito.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, mit Transportunternehmen ein System für Mobilitätsgutscheine zu entwickeln, um Menschen mit tieferem Einkommen den Zugang zum öffentlichen Verkehr zu garantieren.
+  quote: Der Bundesrat wird beauftragt, gemeinsam mit den Transportunternehmen ein System für Mobilitätsgutscheine auszuarbeiten, welches Menschen mit tieferem Einkommen den Zugang zur öV-Mobilität - in einem festzulegenden Umfang - garantiert und Mobilität ohne eigenes Auto fördert.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Mobilitätsgutscheine sicherstellen sollen, dass sich Personen mit geringem Einkommen öV-Fahrten leisten können und die Verlagerung auf den öffentlichen Verkehr gefördert wird.
+  quote: Mit Mobilitätsgutscheinen wie (z.B. REKA-Rail-Checks) kann sichergestellt werden, dass auch Menschen mit geringem Einkommen sich öV-Fahrten in einem festzulegenden Umfang leisten können und die Verlagerung vom Individual- auf den öffentlichen Verkehr vorangetrieben wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist eine schweizweit einheitliche Regelung aufgrund der Verzahnung der Kantone und des öV-Systems angebracht.
+  quote: Wegen der engen Verzahnung der Kantone und dem engmaschigen öV-System ist eine schweizweit einheitliche Regelung angebracht.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt vom Bund unterstützte Mobilitätsgutscheine ab und verweist darauf, dass die Tarifhoheit bei den Transportunternehmen liegt.
+  quote: Vom Bund unterstützte Mobilitätsgutscheine lehnt der Bundesrat ab. Die Tarifhoheit im öV liegt bei den Transportunternehmen und wird von der Alliance Swiss Pass koordiniert.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits verschiedene Ermässigungen der Transportunternehmen für Menschen mit tieferem Einkommen.
+  quote: Bereits heute bieten die Transportunternehmen im öV verschiedene Ermässigungen für Menschen mit tieferem Einkommen an.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 144 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 2ada771992d4
+    kindHashes:
+      teaser: 482ca08d823a
+      summary: 59edf4fc52bb
+      summaryEasy: 9acbd764d60f
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6615
+      outputTokens: 1631
+      seconds: 11.6
+      calls: 3
+      chf: 0.008862
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«avec peu d''argent»: Der deutsche Satz sagt nicht ''mit wenig Geld'', sondern ''Menschen mit wenig Geld'' als Objekt des Helfens; die Übersetzung fügt implizit eine Paraphrase hinzu, die im Deutschen nicht steht. Genauer: Der deutsche Satz lässt offen, wem geholfen wird, die Übersetzung spezifiziert ''personnes avec peu d''argent''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«questi devono aiutare le persone»: Der deutsche Satz sagt, die Gutscheine sollen helfen (''diese'' bezieht sich auf Gutscheine), nicht dass die Personen helfen sollen.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:36+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3e5a245436aa8410
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223669
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11534
+    outputTokens: 1739
+    seconds: 25.6
+    calls: 5
+    chf: 0.003002
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

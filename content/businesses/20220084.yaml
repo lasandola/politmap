@@ -1,0 +1,386 @@
+# KI-Texte zu Geschäft 22.084, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220084
+number: '22.084'
+title:
+  de: Bundesgesetz über die Entwicklungsfinanzierungsgesellschaft SIFEM
+  fr: Loi fédérale sur la société financière de développement SIFEM
+  it: Legge federale sulla società finanziaria di sviluppo SIFEM
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will eine neue Rechtsgrundlage für die Entwicklungsfinanzierungsgesellschaft SIFEM schaffen.
+      facts: [f1, f3]
+    summary:
+    - text: Die SIFEM ist die Entwicklungsfinanzierungsgesellschaft des Bundes, die über Darlehen oder Aktienbeteiligungen in private Unternehmen in Schwellen- und Entwicklungsländern investiert, um Armut zu reduzieren und Arbeitsplätze zu schaffen.
+      facts: [f1, f5]
+    - text: Laut Bundesrat entsprechen die aktuellen Grundlagen auf Verordnungsstufe nicht mehr dem Legalitätsprinzip der Bundesverfassung und den Grundsätzen zur guten Unternehmensführung.
+      facts: [f2]
+    - text: Der Bundesrat will daher einen eigenständigen Organisationserlass schaffen, der den Zweck, die Aufgaben, die Geschäftstätigkeit, die Finanzierung der SIFEM sowie die Rolle des Bundes als Aktionär regelt.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Die SIFEM ist die Entwicklungsfinanzierungsgesellschaft des Bundes.
+      facts: [f1]
+    - text: Sie gibt Kredite oder kauft Anteile an privaten Firmen in armen Ländern.
+      facts: [f5]
+    - text: So will sie Armut verringern und Arbeitsplätze schaffen.
+      facts: [f5]
+    - text: Laut Bundesrat sind die heutigen Regeln nicht mehr genug.
+      facts: [f2]
+    - text: Der Bundesrat will deshalb einen neuen Organisationserlass schaffen.
+      facts: [f3]
+    - text: Dieser regelt die Aufgaben, die Finanzierung und die Rolle des Bundes.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut créer une nouvelle base légale pour la SIFEM.
+      facts: [f1, f3]
+    summary:
+    - text: La SIFEM est la société financière de développement de la Confédération qui investit, par des prêts ou des prises de participation, dans des entreprises privées dans les pays émergents et en développement afin de réduire la pauvreté et de créer des emplois.
+      facts: [f1, f5]
+    - text: Selon le Conseil fédéral, les bases actuelles au niveau de l'ordonnance ne répondent plus au principe de la légalité de la Constitution fédérale ni aux principes de gouvernement d'entreprise.
+      facts: [f2]
+    - text: Le Conseil fédéral veut donc créer un acte d'organisation autonome qui règle le but, les tâches, l'activité commerciale et le financement de la SIFEM, ainsi que le rôle de la Confédération en tant qu'actionnaire.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: La SIFEM est la société financière de développement de la Confédération.
+      facts: [f1]
+    - text: Elle accorde des prêts ou achète des participations dans des entreprises privées dans des pays pauvres.
+      facts: [f5]
+    - text: Elle veut ainsi réduire la pauvreté et créer des emplois.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, les règles actuelles ne suffisent plus.
+      facts: [f2]
+    - text: Le Conseil fédéral veut donc créer un nouvel acte d'organisation.
+      facts: [f3]
+    - text: Celui-ci règle les tâches, le financement et le rôle de la Confédération.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole creare una nuova base legale per la SIFEM.
+      facts: [f1, f3]
+    summary:
+    - text: La SIFEM è la società finanziaria di sviluppo della Confederazione che investe, tramite prestiti o partecipazioni azionarie, in imprese private nei Paesi emergenti o in via di sviluppo per ridurre la povertà e creare posti di lavoro.
+      facts: [f1, f5]
+    - text: Secondo il Consiglio federale, le basi attuali a livello di ordinanza non sono più conformi al principio di legalità della Costituzione federale né ai principi del governo d'impresa.
+      facts: [f2]
+    - text: Il Consiglio federale vuole pertanto creare un atto normativo autonomo sull'organizzazione che regoli lo scopo, i compiti, l'attività commerciale, il finanziamento della SIFEM e il ruolo della Confederazione come azionista.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: La SIFEM è la società finanziaria di sviluppo della Confederazione.
+      facts: [f1]
+    - text: Concede prestiti o acquista partecipazioni in imprese private in paesi poveri.
+      facts: [f5]
+    - text: In questo modo vuole ridurre la povertà e creare posti di lavoro.
+      facts: [f5]
+    - text: Secondo il Consiglio federale le regole attuali non sono più sufficienti.
+      facts: [f2]
+    - text: Il Consiglio federale vuole quindi creare un nuovo atto normativo sull'organizzazione.
+      facts: [f3]
+    - text: Questo regola i compiti, il finanziamento e il ruolo della Confederazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die SIFEM ist die Entwicklungsfinanzierungsgesellschaft des Bundes.
+  quote: Die SIFEM (Swiss Investment Fund for Emerging Markets) ist die Entwicklungs-finanzierungsgesellschaft des Bundes.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat entsprechen die aktuellen rechtlichen Grundlagen auf Verordnungsstufe nicht mehr dem Legalitätsprinzip der Bundesverfassung und den Grundsätzen zur guten Unternehmensführung.
+  quote: Aus heutiger Sicht genügen aber die rechtlichen Grundlagen auf Verordnungsstufe den Anforderungen der Bundesverfassung an das Legalitätsprinzip sowie den Grundsätzen des Bundes zur guten Unternehmensführung nicht mehr.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Mit der Vorlage soll ein eigenständiger Organisationserlass als Rechtsgrundlage geschaffen werden.
+  quote: Wie für andere verselbständigte Einheiten des Bundes wird mit dieser Vorlage deshalb eine Rechtsgrundlage in Form eines eigenständigen Organisationserlasses geschaffen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der neue Erlass regelt den Zweck, die Aufgaben, die Geschäftstätigkeit, die Finanzierung der SIFEM sowie die Rolle des Bundes als Aktionär.
+  quote: Darin sind die grundlegenden Bestimmungen zum Zweck und den Aufgaben der SIFEM, zu den Grundsätzen ihrer Geschäftstätigkeit und zu ihrer Finanzierung sowie zur Stellung des Bundes als Aktionär enthalten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die SIFEM investiert über Darlehen oder Aktienbeteiligungen in private Unternehmen in Schwellen- und Entwicklungsländern, um Armut zu reduzieren und Arbeitsplätze zu schaffen.
+  quote: Die SIFEM investiert mittels Aktienbeteiligungen oder Darlehen in kleine, mittlere und schnell wachsende private Unternehmen in Entwicklungs- und Schwellenländern. Sie hilft dadurch, Arbeitsplätze zu schaffen und die Armut zu reduzieren.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 619 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 662 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 640 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 5acbb1c511a7
+    kindHashes:
+      teaser: 6c155ef2687e
+      summary: 78d12a6689ad
+      summaryEasy: b3d8f5c8250c
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 22400
+      outputTokens: 5010
+      seconds: 32.4
+      calls: 10
+      chf: 0.02847
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«au niveau de l''ordonnance»: Der deutsche Satz sagt ''auf Verordnungsstufe'', die Übersetzung suggeriert mit ''au niveau de l''ordonnance'' eine Ebene unterhalb der Verordnung, was sachlich anders ist'
+      kind: direction
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«pays pauvres»: Der deutsche Satz sagt ''armen Ländern'', die Übersetzung verwendet ''pays pauvres'', was im Kontext der SIFEM-Tätigkeit ''Schwellen- und Entwicklungsländer'' eine ungenaue Vereinfachung ist, aber die Bedeutung ist ähnlich genug für summaryEasy'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:33+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:2bd5e2444a3d05f0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220084
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21942
+    outputTokens: 2388
+    seconds: 31.1
+    calls: 10
+    chf: 0.005344
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Gesetz»: Die Zitate sprechen von einem ''Organisationserlass'', nicht von einem ''Gesetz''; ein Organisationserlass ist eine Verordnung, kein Gesetz im formellen Sinn. Der amtliche Titel nennt zwar ''Bundesgesetz'', aber die Zitate, auf die sich dieser Satz stützt, sagen ''Organisationserlass''.'
+    previous:
+      de.summaryEasy.4: Der Bundesrat will nun ein neues Gesetz für diese Gesellschaft schaffen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summaryEasy:
+      - Die SIFEM ist die Entwicklungsfinanzierungsgesellschaft des Bundes.
+      - Sie gibt privaten Firmen in armen Ländern Geld.
+      - So sollen Arbeitsplätze entstehen und die Armut sinken.
+      - Der Bundesrat will nun einen Organisationserlass für diese Gesellschaft schaffen.
+      - Das Gesetz regelt die Aufgaben und die Finanzierung der SIFEM.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6994
+        outputTokens: 745
+        seconds: 9.4
+        calls: 3
+        chf: 0.001697
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 8645
+        outputTokens: 1782
+        seconds: 9.2
+        calls: 4
+        chf: 0.010533
+        structuredOutput: json_schema

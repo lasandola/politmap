@@ -1,0 +1,376 @@
+# KI-Texte zu Geschäft 23.415, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230415
+number: '23.415'
+title:
+  de: Für eine leichtere Anerkennung stressbedingter Krankheiten als Berufskrankheiten
+  fr: Pour une meilleure reconnaissance des maladies liées au stress comme maladies professionnelles
+  it: Per un migliore riconoscimento delle malattie legate allo stress come malattie professionali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Anerkennung stressbedingter Krankheiten als Berufskrankheiten erleichtern.
+      facts: [f5]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass arbeitsbedingte Gesundheitsprobleme und stressbedingte Krankheiten vermehrt als Berufskrankheiten anerkannt werden.
+      facts: [f5]
+    - text: Dazu sieht sie vor, das Adverb stark zu streichen.
+      facts: [f1]
+    - text: Laut Begründung müssen nicht gelistete Berufskrankheiten derzeit zu mehr als 75 Prozent auf die berufliche Tätigkeit zurückzuführen sein, weshalb stressbedingte Erkrankungen kaum anerkannt werden.
+      facts: [f2, f3]
+    - text: Die aktuelle Ungleichbehandlung der Berufskrankheiten entspreche laut Begründung nicht mehr dem Kenntnisstand von Arbeitsmedizin und Arbeitswissenschaft.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will mehr stressbedingte Krankheiten als Berufskrankheiten anerkennen.
+      facts: [f5]
+    - text: Dafür soll ein Wort gestrichen werden.
+      facts: [f1]
+    - text: Laut Begründung werden stressbedingte Krankheiten kaum als Berufskrankheiten anerkannt.
+      facts: [f2]
+    - text: Das liegt laut Begründung an den strengen Regeln für den Nachweis.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Selon le développement, une initiative parlementaire veut faciliter la reconnaissance des maladies liées au stress comme maladies professionnelles.
+      facts: [f5]
+    summary:
+    - text: Une Iv.pa. demande que les troubles de la santé associés au travail et les maladies liées au stress soient davantage reconnus comme maladies professionnelles.
+      facts: [f5]
+    - text: À cet effet, elle prévoit de supprimer l'adverbe nettement.
+      facts: [f1]
+    - text: Selon le développement, les maladies professionnelles ne figurant pas sur la liste doivent actuellement être imputables à plus de 75 % à l'activité professionnelle, c'est pourquoi les maladies liées au stress sont kaum reconnues.
+      facts: [f2, f3]
+    - text: L'inégalité de traitement actuelle des maladies professionnelles ne correspondrait plus, selon le développement, aux connaissances actuelles de la médecine du travail et des sciences du travail.
+      facts: [f4]
+    summaryEasy:
+    - text: Selon le développement, une initiative parlementaire veut reconnaître plus de maladies liées au stress comme maladies professionnelles.
+      facts: [f5]
+    - text: Pour cela, un mot doit être supprimé.
+      facts: [f1]
+    - text: Selon le développement, les maladies liées au stress sont rarement reconnues comme maladies professionnelles.
+      facts: [f2]
+    - text: Cela est dû, selon le développement, aux règles strictes pour la preuve.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole facilitare il riconoscimento delle malattie legate allo stress come malattie professionali.
+      facts: [f5]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che i problemi di salute associati al lavoro e le malattie legate allo stress siano riconosciuti più frequentemente come malattie professionali.
+      facts: [f5]
+    - text: A tal fine, prevede l'eliminazione dell'avverbio «affatto».
+      facts: [f1]
+    - text: Secondo la motivazione, le malattie professionali che non figurano nell'elenco devono attualmente essere dovute all'attività professionale per oltre il 75 per cento, motivo per cui le malattie legate allo stress sono quasi mai riconosciute.
+      facts: [f2, f3]
+    - text: L'attuale disparità di trattamento delle malattie professionali non corrisponderebbe più, secondo la motivazione, alle conoscenze della medicina del lavoro e della scienza del lavoro.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole riconoscere più malattie da stress come malattie professionali.
+      facts: [f5]
+    - text: Per questo deve essere cancellata una parola.
+      facts: [f1]
+    - text: Secondo la motivazione, le malattie da stress sono quasi mai riconosciute come malattie professionali.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò è dovuto alle regole severe per la prova.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, im Unfallversicherungsgesetzes (UVG) das Adverb stark zu streichen.
+  quote: Als Berufskrankheiten gelten auch andere Krankheiten, von denen nachgewiesen wird, dass sie ausschliesslich oder überwiegend durch berufliche Tätigkeit verursacht worden sind. (Streichung des Adverbs "stark").
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass stressbedingte Erkrankungen derzeit kaum als Berufskrankheiten anerkannt werden.
+  quote: Stressbedingte Erkrankungen werden deshalb kaum je als Berufskrankheiten anerkannt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung muss derzeit nachgewiesen werden, dass nicht gelistete Berufskrankheiten zu mehr als 75 Prozent auf die berufliche Tätigkeit zurückzuführen sind.
+  quote: Nach der Rechtsprechung muss für Berufskrankheiten, die nicht auf der Liste der Unfallversicherungsverordnung stehen, nachgewiesen werden, dass sie zu mehr als 75 Prozent auf die berufliche Tätigkeit zurückzuführen sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung argumentiert, dass eine Angleichung der Anerkennungskriterien dem aktuellen Kenntnisstand von Arbeitsmedizin und Arbeitswissenschaft entsprechen würde.
+  quote: Die Ungleichbehandlung der auf der Liste verzeichneten Berufskrankheiten und der anderen Berufskrankheiten entspricht nicht mehr dem Kenntnisstand von Arbeitsmedizin und Arbeitswissenschaft
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Ziel ist es, dass arbeitsbedingte Gesundheitsprobleme und stressbedingte Krankheiten vermehrt als Berufskrankheiten anerkannt werden.
+  quote: Das Parlament wird ersucht, dazu beizutragen, dass arbeitsbedingte Gesundheitsprobleme und durch Stress im Beruf bedingte Krankheiten vermehrt als Berufskrankheiten anerkannt werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 147 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 643 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nettement
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 663 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 3ca2eb43b6d3
+    kindHashes:
+      teaser: c45f37c63b60
+      summary: 0c8f668ae493
+      summaryEasy: ac7eae94a8a3
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13099
+      outputTokens: 3026
+      seconds: 16.5
+      calls: 6
+      chf: 0.016937
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«nettement»: Der deutsche Satz sagt «stark», nicht «nettement» (deutlich/klar). «Stark» und «nettement» sind nicht synonym in diesem Kontext.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '««affatto»»: Der deutsche Satz sagt «stark», nicht «affatto» (ganz/überhaupt). Das Adverb soll stark gestrichen werden, nicht «affatto» gestrichen werden.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve essere cancellata»: Der deutsche Satz sagt «soll» gestrichen werden (Vorschlag), nicht «deve essere cancellata» (muss gestrichen werden/notwendige Konsequenz).'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:05+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:fe0c001e7268e3f7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230415
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  usage:
+    inputTokens: 22870
+    outputTokens: 1981
+    seconds: 33.1
+    calls: 9
+    chf: 0.005366
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.teaser.1, fr.summaryEasy.1]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«im Unfallversicherungsgesetz (UVG)»: Das Zitat nennt nur die Streichung des Adverbs ''stark'', nicht ''stark'' im UVG. Der Satz behauptet fälschlich, das Adverb ''stark'' sei im UVG zu streichen, während das Zitat keine Gesetzesbezeichnung enthält und das Wort ''stark'' im Kontext des Zitats selbst erscheint, nicht als Gesetzesbegriff.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Eine Angleichung der Kriterien»: Das Zitat spricht von ''Ungleichbehandlung'', nicht von ''Angleichung der Kriterien''. Der Satz behauptet das Gegenteil: Eine Angleichung würde dem Kenntnisstand entsprechen, während das Zitat sagt, die Ungleichbehandlung entspricht nicht mehr dem Kenntnisstand. Das sind unterschiedliche Aussagen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«im Unfallversicherungsgesetz»: Das Zitat nennt nur die Streichung eines Adverbs, ohne das UVG zu erwähnen. Der Satz behauptet neu, es handele sich um das Unfallversicherungsgesetz.'
+    previous:
+      de.summary.2: Dazu sieht sie vor, im Unfallversicherungsgesetz (UVG) das Adverb stark zu streichen.
+      de.summary.4: Eine Angleichung der Kriterien würde laut Begründung dem aktuellen Kenntnisstand von Arbeitsmedizin und Arbeitswissenschaft entsprechen.
+      de.summaryEasy.2: Dafür soll ein Wort im Unfallversicherungsgesetz gestrichen werden.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summary.4, fr.summaryEasy.2, it.summary.2, it.summary.4, it.summaryEasy.2]

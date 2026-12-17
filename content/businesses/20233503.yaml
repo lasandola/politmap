@@ -1,0 +1,339 @@
+# KI-Texte zu Geschäft 23.3503, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233503
+number: '23.3503'
+title:
+  de: Zugang zu Orphan Drugs
+  fr: Accès aux médicaments orphelins
+  it: Accesso ai medicamenti orfani
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt einen effizienteren Zugang zu Arzneimitteln für sehr seltene Erkrankungen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert eine effizientere Abstimmung zwischen Swissmedic und dem Bundesamt für Gesundheit (BAG), damit Zulassung und Vergütung über die Spezialitätenliste gleichzeitig erfolgen.
+      facts: [f2]
+    - text: Zudem soll der Orphan Drug-Status automatisch zu einem Early Dialogue führen und Real-World-Daten besser genutzt werden.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Laut Begründung gibt es Medikamente für sehr seltene Krankheiten.
+      facts: [f1]
+    - text: Die Motion will eine bessere Zusammenarbeit zwischen Swissmedic und dem Bundesamt für Gesundheit.
+      facts: [f2]
+    - text: Zulassung und Bezahlung sollen gleichzeitig erfolgen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Selon le développement, la motion demande un accès plus efficace aux médicaments pour les maladies très rares.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande une coordination plus efficace entre Swissmedic et l'Office fédéral de la santé publique (OFSP), afin que l'autorisation et le remboursement via la liste des spécialités s'effectuent simultanément.
+      facts: [f2]
+    - text: De plus, le statut de médicament orphelin doit automatiquement mener à un dialogue précoce et les données issues du monde réel doivent être mieux utilisées.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Selon le développement, il existe des médicaments pour des maladies très rares.
+      facts: [f1]
+    - text: La motion veut une meilleure collaboration entre Swissmedic et l'Office fédéral de la santé publique (OFSP).
+      facts: [f2]
+    - text: L'autorisation et le paiement doivent se faire en même temps.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Secondo la motivazione, la mozione richiede un accesso più efficiente ai medicamenti per malattie molto rare.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede un coordinamento più efficiente tra Swissmedic e l'Ufficio federale della sanità pubblica (UFSP), affinché l'omologazione e il rimborso tramite l'Elenco delle specialità avvengano contemporaneamente.
+      facts: [f2]
+    - text: Inoltre, lo statuto di medicamento orfano dovrebbe portare automaticamente a un dialogo tempestivo (early dialogue) e i dati tratti dal mondo reale (real world data) dovrebbero essere meglio utilizzati.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Secondo la motivazione, esistono medicamenti per malattie molto rare.
+      facts: [f1]
+    - text: La mozione vuole una migliore collaborazione tra Swissmedic e l'Ufficio federale della sanità pubblica (UFSP).
+      facts: [f2]
+    - text: Omologazione e rimborso devono avvenire contemporaneamente.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: statementOfReasons
+  lang: de
+  statement: Orphan Drugs sind Arzneimittel zur Behandlung von Erkrankungen, von denen höchstens 5 von 10 000 Personen betroffen sind.
+  quote: Orphan Drugs sind "wichtige Arzneimittel zur Erkennung, Verhütung oder Behandlung einer lebensbedrohenden oder chronisch invalidisierenden Erkrankung", von der höchstens 5 von 10 000 Personen betroffen sind.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine effizientere Abstimmung zwischen Swissmedic und dem Bundesamt für Gesundheit, damit Zulassung und Vergütungslösung über die Spezialitätenliste gleichzeitig erfolgen.
+  quote: Der Bundesrat wird beauftragt, bei Orphan Drugs die institutionalisierte Koordination zwischen Swissmedic und dem Bundesamt für Gesundheit effizienter abzustimmen, sodass die Begutachtung der Wirksamkeit übereinstimmt, und dafür zu sorgen, dass gleichzeitig mit einer neuen Zulassung von Swissmedic auch eine Vergütungslösung über die Spezialitätenliste vorliegt.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Orphan Drug-Status soll automatisch zu einem Early Dialogue führen.
+  quote: Dabei soll der "Orphan Drug"-Status gemäss Artikel 4 Absatz 1 Buchstabe adecies des Heilmittelgesetzes automatisch für einen "Early Dialogue" qualifizieren.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Es sollen Massnahmen ergriffen werden, um Real-World-Daten für eine qualitätsbasierte Vergütung und den Umgang mit fehlenden Langzeitdaten besser zu nutzen.
+  quote: Der Bundesrat soll ebenfalls Massnahmen ergreifen, damit Real-World-Daten besser gewürdigt werden können, um eine qualitätsbasierte Vergütung implementieren und die bei der Zulassung noch fehlenden Langzeitdaten handhaben zu können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es nicht sachgerecht, wenn das BAG die Wirksamkeit von Orphan Drugs für die Vergütung ohne eigene Beurteilung übernimmt.
+  quote: ist es aus Sicht des Bundesrates nicht sachgerecht, dass das BAG Arzneimittel ohne eigene Beurteilung der Wirksamkeit als vergütungsrelevant erachten muss.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass eine fehlende Prüfung der Wirksamkeit zu einer Privilegierung seltener Krankheiten führen würde.
+  quote: Die fehlende Überprüfung durch das BAG würde zu einer Privilegierung von seltenen Krankheiten gegenüber anderen Krankheiten führen, was im Hinblick auf die Rechtsgleichheit problematisch erscheint.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.9, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «OFSP» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «UFSP» statt Vollname'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 80214496cffd
+    kindHashes:
+      teaser: 50368bc4bb27
+      summary: fc7cf2222da5
+      summaryEasy: 12162aa57d6e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6346
+      outputTokens: 1588
+      seconds: 11.6
+      calls: 3
+      chf: 0.008572
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«Selon le développement»: Die Übersetzung fügt ''laut Begründung'' hinzu, was im deutschen Satz nicht steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», nicht «laut Motivazione/Motivation» – die amtliche Bezeichnung ist «motivazione», aber der deutsche Satz nennt explizit «Begründung», nicht «Motivation». Allerdings: Die Begriffsliste sagt, im Italienischen heisse die Begründung eines Vorstosses amtlich «motivazione». Daher ist dies die korrekte amtliche Bezeichnung. Doch der deutsche Satz lautet «Laut Begründung», und die Übersetzung sagt «Secondo la motivazione». Prüfung: Die Begriffsliste sagt ausdrücklich: «Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione».» Somit ist «motivazione» die korrekte amtliche Entsprechung. Aber der deutsche Satz sagt «Laut Begründung» – ist das ein Problem? Die Anweisung sagt: «amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste sind kein Befund». Also «motivazione» für «Begründung» ist korrekt. Warte – der deutsche Satz lautet «Laut Begründung gibt es Medikamente für sehr seltene Krankheiten.» Die Übersetzung lautet «Secondo la motivazione, esistono medicamenti per malattie molto rare.» Das ist inhaltlich identisch. Aber: Der deutsche Satz in [it.teaser.1] lautet «Die Motion verlangt...» und die Übersetzung sagt «Secondo la motivazione, la mozione richiede...» – dort ist «Secondo la motivazione» zusätzlich. Hier in [it.summaryEasy.1] ist der deutsche Satz aber bereits «Laut Begründung...», also passt es. Verdict: ok.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5204/20261211T151537Z
+  downloadedAt: '2026-12-11T15:16:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2a5a319618126672
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233503
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: swissmedic
+    version: 0.2.0
+    kind: Institut
+    abbreviationAsName: true
+    de:
+      name: Schweizerisches Heilmittelinstitut
+      abbreviation: Swissmedic
+    fr:
+      name: Institut suisse des produits thérapeutiques
+      abbreviation: Swissmedic
+    it:
+      name: Istituto svizzero per gli agenti terapeutici
+      abbreviation: Swissmedic
+  usage:
+    inputTokens: 14334
+    outputTokens: 1541
+    seconds: 28.1
+    calls: 5
+    chf: 0.003483
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

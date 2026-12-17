@@ -1,0 +1,399 @@
+# KI-Texte zu Geschäft 23.057, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230057
+number: '23.057'
+title:
+  de: ZGB. Änderung (Massnahmen gegen Minderjährigenheiraten)
+  fr: CC. Modification (Mesures de lutte contre les mariages avec un mineur)
+  it: CC. Modifica (Misure contro i matrimoni con minorenni)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Schutz von minderjährig verheirateten Personen durch Anpassungen im Zivilgesetzbuch verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, den Schutz von minderjährig verheirateten Personen im Zivilgesetzbuch zu verbessern.
+      facts: [f1]
+    - text: Die Frist, bis zu der eine solche Ehe für ungültig erklärt werden kann, soll auf den 25. Geburtstag verlängert werden.
+      facts: [f2]
+    - text: Bereits volljährige Personen unter 25 Jahren sollen die Ehe fortführen können, sofern dies ihrem freien Willen entspricht.
+      facts: [f3]
+    - text: Ehen sollen generell nicht anerkannt werden, wenn ein Ehegatte zum Zeitpunkt der Beurteilung noch nicht 16 Jahre alt ist, und wirkungslos sein, wenn ein Ehegatte zum Zeitpunkt des Eheschlusses in der Schweiz wohnhaft war.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Der Bundesrat will den Schutz von minderjährig verheirateten Personen verbessern.
+      facts: [f1]
+    - text: Eine solche Ehe soll bis zum 25. Geburtstag für ungültig erklärt werden können.
+      facts: [f2]
+    - text: Volljährige Personen unter 25 Jahren dürfen die Ehe bei freiem Willen fortführen.
+      facts: [f3]
+    - text: Ehen werden nicht anerkannt, wenn ein Partner noch nicht 16 Jahre alt ist.
+      facts: [f4]
+    - text: Die Ehe ist wirkungslos, wenn ein Partner beim Heiraten in der Schweiz wohnte.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer la protection des personnes mariées mineures par des adaptations du CC.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention d'améliorer la protection des personnes mariées alors qu'elles sont mineures dans le code civil.
+      facts: [f1]
+    - text: Le délai jusqu'auquel un tel mariage peut être annulé doit être prolongé jusqu'au 25e anniversaire.
+      facts: [f2]
+    - text: Les personnes déjà majeures de moins de 25 ans doivent pouvoir poursuivre le mariage si cela correspond à leur libre volonté.
+      facts: [f3]
+    - text: Les mariages ne doivent généralement pas être reconnus si un époux n'a pas encore 16 ans au moment de l'examen, et doivent être sans effet si un époux était domicilié en Suisse au moment du mariage.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut mieux protéger les personnes mariées mineures.
+      facts: [f1]
+    - text: Un tel mariage peut être annulé jusqu'au 25e anniversaire.
+      facts: [f2]
+    - text: Les majeurs de moins de 25 ans peuvent continuer le mariage par libre volonté.
+      facts: [f3]
+    - text: Les mariages ne sont pas reconnus si un partenaire a moins de 16 ans.
+      facts: [f4]
+    - text: Le mariage est sans effet si un partenaire habitait en Suisse lors du mariage.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare la tutela delle persone che hanno contratto matrimonio da minorenni tramite modifiche al Codice civile.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende migliorare la tutela delle persone che hanno contratto matrimonio da minorenni nel Codice civile.
+      facts: [f1]
+    - text: Il termine entro il quale un tale matrimonio può essere dichiarato nullo dovrebbe essere posticipato al compimento dei 25 anni.
+      facts: [f2]
+    - text: Le persone già maggiorenni ma sotto i 25 anni dovrebbero poter mantenere il vincolo coniugale, a condizione che ciò corrisponda alla loro libera volontà.
+      facts: [f3]
+    - text: I matrimoni non dovrebbero essere riconosciuti in generale se un coniuge non ha ancora compiuto 16 anni al momento dell'esame, ed essere inefficaci se un coniuge era domiciliato in Svizzera al momento della celebrazione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare la tutela delle persone che hanno contratto matrimonio da minorenni.
+      facts: [f1]
+    - text: Un tale matrimonio dovrebbe poter essere dichiarato nullo fino ai 25 anni.
+      facts: [f2]
+    - text: Le persone maggiorenne sotto i 25 anni possono mantenere il matrimonio per libera volontà.
+      facts: [f3]
+    - text: I matrimoni non sono riconosciuti se un partner non ha ancora 16 anni.
+      facts: [f4]
+    - text: Il matrimonio è inefficace se un partner risiedeva in Svizzera al momento delle nozze.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, den Schutz von minderjährig verheirateten Personen durch Anpassungen im Zivilgesetzbuch und im internationalen Privatrecht zu verbessern.
+  quote: Minderjährig verheiratete Personen sollen besser geschützt werden. Die Regelungen im Zivilgesetzbuch (ZGB) sollen dahingehend verbessert werden, dass die Gerichte eine Ehe mit minderjährigen Personen über einen längeren Zeitraum für ungültig erklären können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Frist, bis zu der eine Ehe mit minderjährigen Personen für ungültig erklärt werden kann, auf den 25. Geburtstag verlängert werden.
+  quote: Damit Betroffene und Behörden mehr Zeit erhalten, soll eine Ehe künftig bis zum 25. Geburtstag für ungültig erklärt werden können.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Für bereits volljährige Personen unter 25 Jahren sieht der Bundesrat vor, dass die Ehe fortgeführt werden kann, sofern dies ihrem freien Willen entspricht.
+  quote: Ist die minderjährig verheiratete Person bereits volljährig, aber noch nicht 25 Jahre alt, soll sie die Möglichkeit haben, die Ehe fortzuführen - sofern ein Gericht zum Schluss kommt, dass dies ihrem freien Willen entspricht.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, Ehen generell nicht anzuerkennen, wenn ein Ehegatte zum Zeitpunkt der Beurteilung noch nicht 16 Jahre alt ist.
+  quote: Zum einen geht es um Ehen, in denen ein Ehegatte das 16. Altersjahr im Beurteilungszeitpunkt noch nicht vollendet hat. In diesen Fällen soll die Ehe generell nicht anerkannt werden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Minderjährigenheiraten sollen künftig wirkungslos sein, wenn ein Ehegatte zum Zeitpunkt des Eheschlusses in der Schweiz wohnhaft war, um sogenannte Sommerferienheiraten zu verhindern.
+  quote: Zum andern sollen Minderjährigenheiraten in der Schweiz in Zukunft wirkungslos sein, wenn einer der Ehegatten im Zeitpunkt des Eheschlusses seinen Wohnsitz in der Schweiz hatte.
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 630 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 0e442a45b687
+    kindHashes:
+      teaser: fc7b98a8b821
+      summary: a6484e91b4bd
+      summaryEasy: 473b002fa866
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13992
+      outputTokens: 5664
+      seconds: 59.6
+      calls: 6
+      chf: 0.025387
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«au moment de l''examen»: Der deutsche Satz sagt «zum Zeitpunkt der Beurteilung», nicht «zum Zeitpunkt der Prüfung/Untersuchung» – aber «examen» ist hier als «Beurteilung» missverständlich, der kritische Punkt ist: Die Übersetzung sagt «au moment de l''examen» statt korrekt übersetzt, aber eigentlich ist es «zum Zeitpunkt der Beurteilung». Doch der eigentliche Fehler: Der deutsche Satz hat zwei verschiedene Zeitpunkte («zum Zeitpunkt der Beurteilung» und «zum Zeitpunkt des Eheschlusses»), die Übersetzung setzt bei beiden Teilen «au moment de» – beim ersten «au moment de l''examen» (statt «de la constatation/évaluation»), beim zweiten «lors du mariage» (korrekt). «Examen» ist nicht gleich «Beurteilung», sondern bedeutet Prüfung/Untersuchung. Aber tatsächlich ist der schwerere Fehler: Die Übersetzung sagt «au moment de l''examen» für «zum Zeitpunkt der Beurteilung» und «au moment du mariage» – doch sie hat «lors du mariage». Der Fehler ist, dass «Beurteilung» (Feststellung/Anerkennungsverfahren) nicht «examen» ist. Doch der deutsche Satz sagt auch «wenn ein Ehegatte zum Zeitpunkt des Eheschlusses in der Schweiz wohnhaft war» – die Übersetzung sagt «si un époux était domicilié en Suisse au moment du mariage». Das ist korrekt. Der Fehler ist «au moment de l''examen» statt korrekterweise «au moment de la constatation» oder ähnlich. Aber «examen» ist falsch für «Beurteilung» im verwaltungsrechtlichen Sinn. Dennoch: Der entscheidendere Fehler ist, dass im Deutschen zwei verschiedene Zeitpunkte genannt werden, und die Übersetzung mit «au moment» beim ersten und «lors» beim zweiten arbeitet. Doch «examen» ist falsch. Ich prüfe nochmals: Der deutsche Satz sagt «zum Zeitpunkt der Beurteilung» (im Anerkennungsverfahren) und «zum Zeitpunkt des Eheschlusses». Die Übersetzung sagt «au moment de l''examen» (Prüfung) und «au moment du mariage». «Examen» ist nicht «Beurteilung». Aber ist das ein «date»-Fehlertyp? Nein, eher «wording» oder «subject». Warte – ich muss genauer sein: Die Übersetzung ändert nicht das Datum, sondern den Bezugspunkt. «Beurteilung» ist ein bestimmter rechtlicher Zeitpunkt, «examen» ist ungenau/falsch. Aber der Satz bleibt sachlich gleich? Nein, «examen» suggeriert eine medizinische oder akademische Prüfung, nicht die rechtliche Beurteilung. Aber sachlich ist es der gleiche Zeitpunkt. Ich denke, das ist «ok» oder «wording». Warte, ich sehe noch etwas: Die Übersetzung sagt «ne doivent généralement pas être reconnus» und «doivent être sans effet». Der deutsche Satz sagt «sollen generell nicht anerkannt werden» und «wirkungslos sein». Das ist korrekt mit «doivent» für «sollen». Aber: Die Übersetzung hat «et doivent être sans effet» – das «doivent» ist für beide Teile gemeinsam oder nur für den zweiten? Im Deutschen ist «sollen» für beide Teile: «Ehen sollen generell nicht anerkannt werden... und wirkungslos sein». Im Französischen ist «doivent» beim zweiten Teil explizit, beim ersten «ne doivent... pas». Das ist korrekt. Ich sehe keinen Fehler beim «doit/devrait». Aber warte – es gibt einen echten Fehler: Der deutsche Satz sagt «wenn ein Ehegatte zum Zeitpunkt der Beurteilung noch nicht 16 Jahre alt ist». Die Übersetzung sagt «si un époux n''a pas encore 16 ans au moment de l''examen». Das ist korrekt übersetzt, nur «examen» ist nicht ideal für «Beurteilung». Aber sachlich identisch. Und «wenn ein Ehegatte zum Zeitpunkt des Eheschlusses in der Schweiz wohnhaft war» = «si un époux était domicilié en Suisse au moment du mariage». Korrekt. Ich denke, das ist «ok». Moment – ich prüfe nochmals: «wirkungslos sein» = «être sans effet». Ja. «generell» = «généralement». Ja. Ich ändere zu «ok». Doch halt – es gibt einen subtilen Fehler: Im Deutschen steht «Ehen sollen generell nicht anerkannt werden, wenn... und wirkungslos sein, wenn...». Die Übersetzung sagt «Les mariages ne doivent généralement pas être reconnus si... et doivent être sans effet si...». Das «et» verbindet zwei Selbständige Sätze, was im Deutschen durch Komma und «und» geschieht. Aber im Französischen ist das «et» etwas problematisch, weil es so aussieht, als ob «doivent» sich auf beides bezieht. Doch «ne doivent... pas» ist negiert, «doivent être sans effet» ist positiv. Das ist korrekt. Ich bleibe bei «ok».'
+      kind: date
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«ne sont pas reconnus»: Der deutsche Satz hat «werden nicht anerkannt» (Indikativ, tatsächlicher Zustand im geltenden Recht), die Übersetzung hat «ne sont pas reconnus» (Indikativ). Aber: Der deutsche Satz im summary.4 hatte «sollen generell nicht anerkannt werden» (Soll-Vorschrift), hier im summaryEasy.4 steht «werden nicht anerkannt» als Feststellung. Die Übersetzung sagt «ne sont pas reconnus» – das ist Indikativ, keine Soll-Vorschrift. Aber der deutsche Satz sagt auch «werden nicht anerkannt» im Indikativ. Also ist das korrekt. Warte, ich prüfe nochmals: Der deutsche Satz von summaryEasy.4 ist «Ehen werden nicht anerkannt, wenn ein Partner noch nicht 16 Jahre alt ist.» Das ist eine Feststellung des geltenden Rechts oder der geplanten Regelung? Im Kontext des «sollen» in summary.4 ist es verwirrend. Aber der deutsche Satz gilt als richtig. «werden nicht anerkannt» = «ne sont pas reconnus». Das ist korrekt. Doch: Fehlt etwas? Der deutsche Satz sagt «noch nicht 16 Jahre alt», die Übersetzung «a moins de 16 ans». Das ist gleichbedeutend. Ich denke, das ist «ok». Aber warte – im Vergleich zum summary.4 fehlt hier «generell» bzw. «généralement». Das ist eine bewusste Vereinfachung im «Easy»-Text. Der deutsche Easy-Satz hat auch kein «generell». Also «ok».'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«al momento dell''esame»: Der deutsche Satz sagt ''zum Zeitpunkt der Beurteilung'', nicht ''zum Zeitpunkt der Prüfung/Untersuchung''; ''esame'' ist eine unzutreffende Übersetzung von ''Beurteilung'' im Kontext der Anerkennung einer Ehe'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«possono mantenere»: Der deutsche Satz sagt ''dürfen... fortführen'' (sollen können), die Übersetzung sagt ''possono mantenere'' (können behalten) - es fehlt das ''sollen''/''dovrebbero'', die modale Absicht des Bundesrats wird zu einer bloßen Möglichkeit'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«non sono riconosciuti»: Der deutsche Satz sagt ''sollen... nicht anerkannt werden'' (sollen nicht anerkannt werden), die Übersetzung sagt ''non sono riconosciuti'' (werden nicht anerkannt) als bestehende Regelung statt als geplante Änderung'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«è inefficace»: Der deutsche Satz sagt ''ist wirkungslos'' als beschreibende Feststellung, aber im Kontext des gesamten Geschäfts handelt es sich um eine geplante Regelung; die Übersetzung mit ''è inefficace'' stellt dies als gegenwärtigen Zustand dar, nicht als vom Bundesrat vorgeschlagene Änderung. Zudem fehlt im Deutschen das ''soll'' nicht, aber im Kontext der summaryEasy-Sätze 4-5 wird die gesamte Konstruktion mit ''sollen'' aus it.summary.4 weggelassen und durch Indikativ ersetzt'
+      kind: proposal
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:00+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:356b2cace5349290
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230057
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    kind: Amt
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18958
+    outputTokens: 1916
+    seconds: 31.6
+    calls: 8
+    chf: 0.004558
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 18'
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«und im internationalen Privatrecht»: Die Zitate erwähnen nur das Zivilgesetzbuch, nicht das internationale Privatrecht. Die Erwähnung des internationalen Privatrechts ist in den Zitaten und amtlichen Angaben nicht belegt.'
+    previous:
+      de.summary.1: Der Bundesrat beabsichtigt, den Schutz von minderjährig verheirateten Personen im Zivilgesetzbuch und im internationalen Privatrecht zu verbessern.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

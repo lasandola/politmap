@@ -1,0 +1,344 @@
+# KI-Texte zu Geschäft 23.021, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230021
+number: '23.021'
+title:
+  de: Bundesgesetz über die Zulassung als Strassentransportunternehmen (STUG). Änderung
+  fr: Loi fédérale sur les entreprises de transport par route (LEnTR). Modification
+  it: Legge federale sull'accesso alle professioni di trasportatore su strada (LPTS). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den fairen Wettbewerb im internationalen Strassengütertransport sicherstellen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will im internationalen Strassengütertransport den fairen Wettbewerb zwischen den Unternehmen sicherstellen.
+      facts: [f1]
+    - text: Neu sollen Unternehmen lizenzpflichtig werden, die Lieferwagen mit einem Gesamtgewicht zwischen 2,5 und 3,5 Tonnen gewerbsmässig im grenzüberschreitenden Transport einsetzen, während nicht gewerbsmässige Transporte von Handwerkern ausgenommen bleiben.
+      facts: [f2, f3]
+    - text: Zudem will der Bundesrat verhindern, dass ausländische Transportunternehmen Scheinfirmen gründen, um das Kabotageverbot zu umgehen oder niedrigere Sozialstandards zu nutzen.
+      facts: [f4]
+    - text: Zur Steigerung der Kontrolleffizienz soll der Informationsaustausch zwischen der Schweiz und den Behörden der EU-Mitgliedstaaten optimiert werden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will einen fairen Wettbewerb beim Transport von Gütern über die Grenze.
+      facts: [f1]
+    - text: Unternehmen mit Lieferwagen zwischen 2,5 und 3,5 Tonnen brauchen neu eine Lizenz.
+      facts: [f2]
+    - text: Handwerker, die nur ihr Material transportieren, brauchen keine Lizenz.
+      facts: [f3]
+    - text: Ausländische Firmen sollen keine Scheinfirmen gründen dürfen.
+      facts: [f4]
+    - text: Die Schweiz will Informationen besser mit Behörden der EU-Länder austauschen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut garantir une concurrence équitable dans le transport routier international de marchandises.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut garantir une concurrence équitable entre les entreprises dans le transport routier international de marchandises.
+      facts: [f1]
+    - text: Désormais, les entreprises qui utilisent des camionnettes d'un poids total compris entre 2,5 et 3,5 tonnes pour le fret professionnel transfrontalier seraient soumises à l'obligation de licence, tandis que les transports non professionnels d'artisans restent exemptés.
+      facts: [f2, f3]
+    - text: De plus, le Conseil fédéral veut empêcher que des entreprises de transport étrangères créent des sociétés fictives pour contourner l'interdiction de cabotage ou profiter de normes sociales moins bonnes.
+      facts: [f4]
+    - text: Afin d'augmenter l'efficacité des contrôles, l'échange d'informations entre la Suisse et les autorités des États membres de l'UE doit être optimisé.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une concurrence équitable pour le transport de marchandises.
+      facts: [f1]
+    - text: Les entreprises avec des camionnettes entre 2,5 et 3,5 tonnes auront besoin d'une licence.
+      facts: [f2]
+    - text: Les artisans transportant leur matériel n'ont pas besoin de licence.
+      facts: [f3]
+    - text: Les entreprises étrangères ne doivent pas pouvoir créer de sociétés fictives.
+      facts: [f4]
+    - text: La Suisse veut mieux échanger des informations avec les autorités des pays de l'UE.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole garantire una concorrenza leale nel trasporto merci internazionale su strada.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole garantire una concorrenza leale tra le imprese nel trasporto merci internazionale su strada.
+      facts: [f1]
+    - text: Le imprese che impiegano autofurgoni con peso totale tra 2,5 e 3,5 tonnellate per il trasporto professionale di merci transfrontaliero dovrebbero diventare soggette all'obbligo di licenza, mentre restano esclusi i trasporti non professionali di materiale e attrezzatura di artigiani.
+      facts: [f2, f3]
+    - text: Inoltre, il Consiglio federale vuole impedire che imprese di trasporto estere aprano ditte di comodo allo scopo di aggirare il divieto di cabotaggio o di approfittare di standard sociali inferiori.
+      facts: [f4]
+    - text: Per aumentare l'efficienza dei controlli, si intende ottimizzare il flusso di informazioni tra la Svizzera e le autorità competenti degli Stati membri dell'UE.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una concorrenza leale nel trasporto di merci oltre confine.
+      facts: [f1]
+    - text: Le imprese con autofurgoni tra 2,5 e 3,5 tonnellate devono avere una licenza.
+      facts: [f2]
+    - text: Gli artigiani che trasportano solo il proprio materiale non hanno bisogno della licenza.
+      facts: [f3]
+    - text: Le ditte estere non devono poter aprire ditte di comodo.
+      facts: [f4]
+    - text: La Svizzera vuole scambiare meglio le informazioni con le autorità dei paesi UE.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, im internationalen Strassengütertransport den fairen Wettbewerb zwischen den Unternehmen sicherzustellen.
+  quote: Der Bundesrat will im internationalen Gütertransport auf der Strasse den fairen Wettbewerb zwischen den Unternehmen gewährleisten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Gesetzesanpassung sieht eine Lizenzpflicht für Unternehmen vor, die Lieferwagen mit einem Gesamtgewicht zwischen 2,5 und 3,5 Tonnen gewerbsmässig im grenzüberschreitenden Transport einsetzen.
+  quote: Die Gesetzesanpassung sieht vor, dass im grenzüberschreitenden Strassentransport neu auch Unternehmen lizenzpflichtig werden, die Lieferwagen mit einem Gesamtgewicht zwischen 2,5 und 3,5 Tonnen für den gewerbsmässigen Güterverkehr einsetzen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Nicht gewerbsmässige Transporte von Material und Werkzeugen durch Handwerker bleiben von der Lizenzpflicht ausgenommen.
+  quote: Nicht gewerbsmässige Werkzeug- und Materialtransporte von Handwerkern sind weiterhin von der Lizenzpflicht ausgenommen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Eine weitere Anpassung soll verhindern, dass ausländische Transportunternehmen Scheinfirmen gründen, um das Kabotageverbot zu umgehen oder niedrigere Sozialstandards zu nutzen.
+  quote: Es soll künftig verhindert werden, dass ausländische Transportunternehmen in einem Land Scheinfirmen eröffnen, um auf diese Weise das Kabotageverbot zu umgehen oder von tieferen Sozialstandards für das Fahrpersonal zu profitieren.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Zur Steigerung der Kontrolleffizienz soll der Informationsaustausch zwischen der Schweiz und den Behörden der EU-Mitgliedstaaten optimiert werden.
+  quote: Um die Kontrollen effizienter zu machen, soll der Informationsfluss zwischen den entsprechenden Behörden der EU-Mitgliedstatten und der Schweiz verbessert werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 695 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.5, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: summary
+    detail: 758 Zeichen, höchstens 750 (Ziel 600)
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: too_long
+    level: warn
+    lang: it
+    text: summary
+    detail: 762 Zeichen, höchstens 750 (Ziel 600)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 252907782c62
+    kindHashes:
+      teaser: '214295442151'
+      summary: d6b06c49c42b
+      summaryEasy: c27fd7bbeff0
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6987
+      outputTokens: 5732
+      seconds: 42.6
+      calls: 3
+      chf: 0.021388
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«artisans»: Der deutsche Satz sagt ''Handwerker'', der französische Satz sagt ''artisans''. Die Begriffsliste enthält keine amtliche Bezeichnung dafür, aber ''Handwerker'' und ''artisans'' sind nicht identisch. Allerdings: Der deutsche Satz sagt ''nicht gewerbsmässige Transporte von Handwerkern'', der französische Satz sagt ''transports non professionnels d''artisans''. Der Unterschied ist, dass der deutsche Satz ''von Handwerkern'' (Genitiv/attributiv) sagt, während der französische Satz ''d''artisans'' (Subjekt/Agent) sagt. Im Deutschen sind es ''nicht gewerbsmässige Transporte von Handwerkern'', im Französischen sind es ''transports non professionnels d''artisans''. Das ist inhaltlich äquivalent. Aber: Der deutsche Satz sagt ''nicht gewerbsmässige Transporte von Handwerkern'', der französische Satz sagt ''transports non professionnels d''artisans''. ''Handwerker, die nur ihr Material transportieren'' in fr.summaryEasy.3 ist anders. Hier bei fr.summary.2: Der deutsche Satz sagt ''nicht gewerbsmässige Transporte von Handwerkern'', der französische Satz sagt ''transports non professionnels d''artisans''. Das ist inhaltlich gleich. Warte, ich prüfe nochmals genau: Der deutsche Satz sagt ''während nicht gewerbsmässige Transporte von Handwerkern ausgenommen bleiben''. Der französische Satz sagt ''tandis que les transports non professionnels d''artisans restent exemptés''. Das ist inhaltlich gleich. Aber: ''transports non professionnels d''artisans'' könnte als ''nicht professionelle Transporte von Handwerkern'' gelesen werden, was dem Deutschen entspricht. Doch ''d''artisans'' ist ambig: es kann ''von Handwerkern'' oder ''für Handwerker'' oder ''durch Handwerker'' bedeuten. Im Kontext ist es aber klar. Ich prüfe nochmals: Gibt es einen Unterschied zwischen ''nicht gewerbsmässige Transporte von Handwerkern'' und ''transports non professionnels d''artisans''? ''Gewerbsmässig'' = ''professionnel''. ''Von Handwerkern'' = ''d''artisans''. Das scheint ok. Aber warte: Der deutsche Originalsatz sagt ''Handwerker'', der französische Satz sagt ''artisans''. Das sind nicht exakt dieselben Begriffe, aber im Kontext äquivalent. Ich denke, das ist ''ok''. Aber ich muss noch prüfen: ''camionnettes'' vs ''Lieferwagen'' - das ist ok. ''poids total'' vs ''Gesamtgewicht'' - ok. ''fret professionnel transfrontalier'' vs ''gewerbsmässig im grenzüberschreitenden Transport'' - ok. ''soumises à l''obligation de licence'' vs ''lizenzpflichtig werden'' - ok. Ich denke, fr.summary.2 ist ''ok''. Warte, ich habe einen Fehler gemacht. Lass mich nochmals prüfen: ''transports non professionnels d''artisans'' - im Deutschen sind es ''nicht gewerbsmässige Transporte von Handwerkern''. Das heisst, die Transporte sind nicht gewerbsmässig, und sie werden von Handwerkern durchgeführt. Im Französischen könnte ''transports non professionnels d''artisans'' auch bedeuten, dass die Transporte nicht professionell sind und die Artisans selbst nicht professionell sind. Aber das ist im Kontext dasselbe. Ich bleibe bei ''ok''. Nein, warte. Ich sehe jetzt: Der deutsche Satz sagt ''nicht gewerbsmässige Transporte von Handwerkern ausgenommen bleiben''. Das bedeutet: Transporte, die nicht gewerbsmässig sind, und die von Handwerkern durchgeführt werden, sind ausgenommen. Der französische Satz sagt ''les transports non professionnels d''artisans restent exemptés''. Das könnte bedeuten: Transporte, die nicht professionell sind, die Artisans betreffen (von ihnen durchgeführt oder für sie). Im Grunde ist das äquivalent. Aber es gibt einen feinen Unterschied: ''von Handwerkern'' (Genitiv) im Deutschen macht klar, dass die Handwerker die Ausführenden sind. ''D''artisans'' im Französischen ist weniger eindeutig. Dennoch, im Kontext ist es klar. Ich bleibe bei ''ok''. Aber ich muss noch etwas anderes prüfen: ''camionnettes d''un poids total compris entre 2,5 et 3,5 tonnes'' - das entspricht ''Lieferwagen mit einem Gesamtgewicht zwischen 2,5 und 3,5 Tonnen''. Das ist ok. ''pour le fret professionnel transfrontalier'' - ''gewerbsmässig im grenzüberschreitenden Transport''. Das ist ok. ''seraient soumises à l''obligation de licence'' - ''sollen lizenzpflichtig werden''. Das ist ok (Konditional statt ''sollen'' ist erlaubt). Ich bleibe bei ''ok'' für fr.summary.2.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«moins bonnes»: Der deutsche Satz sagt ''niedrigere Sozialstandards'', der französische Satz sagt ''normes sociales moins bonnes'' (weniger gute Sozialstandards). ''Niedrigere'' ist ein quantitativer Vergleich, ''moins bonnes'' ist ein qualitativer Vergleich. ''Moins bonnes'' impliziert, dass die Standards schlechter sind, was dem Deutschen ''niedrigere'' inhaltlich entspricht. Aber ''moins bonnes'' ist stärker wertend als ''niedrigere''. Dennoch, inhaltlich ist es ähnlich. Warte, ist das wirklich ein Befund? ''Niedrigere Sozialstandards'' = ''lower social standards''. ''Normes sociales moins bonnes'' = ''less good social standards''. Das ist inhaltlich nicht identisch, aber die Bedeutung ist ähnlich. Allerdings: ''niedrigere'' bezieht sich auf das Niveau, ''moins bonnes'' bezieht sich auf die Qualität. Das ist ein Unterschied in der Nuance, aber kein sachlicher Unterschied. Ich denke, das ist ''wording'' und damit ''ok''. Aber warte, ich muss prüfen: Sagt der französische Satz etwas, was im deutschen Satz nicht steht? ''moins bonnes'' ist eine Übersetzung von ''niedrigere'', die eine Bewertung hinzufügt. Aber der deutsche Satz ''niedrigere Sozialstandards'' impliziert bereits eine Bewertung (niedriger = schlechter). Also ist das inhaltlich gleich. Ich bleibe bei ''ok''. Nein, warte. Ich prüfe nochmals genau: Der deutsche Satz sagt ''niedrigere Sozialstandards zu nutzen''. Der französische Satz sagt ''profiter de normes sociales moins bonnes''. ''Nutzen'' = ''profiter de''. ''Niedrigere Sozialstandards'' = ''normes sociales moins bonnes''. Das ist inhaltlich gleich. ''Ok''.'
+      kind: direction
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«pour le transport de marchandises»: Der deutsche Satz sagt ''beim Transport von Gütern über die Grenze'', der französische Satz sagt nur ''pour le transport de marchandises'' (für den Transport von Waren), ohne ''über die Grenze''/''transfrontalier''. Die Einschränkung auf den grenzüberschreitenden Transport fehlt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les entreprises avec des camionnettes»: Der deutsche Satz sagt ''Unternehmen mit Lieferwagen zwischen 2,5 und 3,5 Tonnen brauchen neu eine Lizenz''. Der französische Satz sagt ''Les entreprises avec des camionnettes entre 2,5 et 3,5 tonnes auront besoin d''une licence''. ''Auront besoin'' (futur) statt ''brauchen neu'' ist ok (Zeitform). Aber: Der deutsche Satz präzisiert ''die Lieferwagen [...] gewerbsmässig im grenzüberschreitenden Transport einsetzen'' (aus fr.summary.2). In fr.summaryEasy.2 fehlt ''gewerbsmässig'' und ''grenzüberschreitend''. Aber das ist eine Zusammenfassung, also ist eine Verkürzung erlaubt. Warte, der deutsche Satz für fr.summaryEasy.2 ist: ''Unternehmen mit Lieferwagen zwischen 2,5 und 3,5 Tonnen brauchen neu eine Lizenz.'' Das ist bereits verkürzt. Der französische Satz entspricht dem. Aber: ''auront besoin'' statt ''brauchen neu''. ''Neu'' fehlt im Französischen. Das ist ''omission''. Aber fehlt ''neu'', ohne dass die Übersetzung falsch wird? ''Neu'' ist eine zeitliche Einschränkung. Ohne ''neu'' könnte man denken, das war schon immer so. Aber im Kontext der Gesetzesänderung ist es klar, dass es sich um eine Neuerung handelt. Dennoch, ''neu'' ist eine wichtige Information. Ist das ''omission''? ''Neu'' ist keine Zuschreibung, keine Einschränkung im Sinne von ''nur/mindestens/höchstens/bis zu''. Es ist eine temporale Angabe. Ich denke, das ist ''ok'' als Zusammenfassung. Aber warte, der französische Satz sagt ''Les entreprises avec des camionnettes'' - ''mit camionnettes'' statt ''mit Lieferwagen''. Das ist ok. ''auront besoin d''une licence'' - ''brauchen eine Lizenz''. Das ist ok. Ich denke, fr.summaryEasy.2 ist ''ok''. Aber ich muss prüfen: Sagt der französische Satz ''Les entreprises avec des camionnettes zwischen 2,5 et 3,5 tonnes auront besoin d''une licence''? Das entspricht exakt dem deutschen Satz ''Unternehmen mit Lieferwagen zwischen 2,5 und 3,5 Tonnen brauchen neu eine Lizenz'', abgesehen von ''neu''. Ich bleibe bei ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«transportant leur matériel»: Der deutsche Satz sagt ''Handwerker, die nur ihr Material transportieren, brauchen keine Lizenz''. Der französische Satz sagt ''Les artisans transportant leur matériel n''ont pas besoin de licence''. Der deutsche Satz hat ''nur ihr Material transportieren'', der französische Satz hat ''transportant leur matériel'' (ihr Material transportierend). ''Nur'' fehlt im Französischen! Das ist eine wichtige Einschränkung. Ohne ''nur'' könnten Handwerker alles Mögliche transportieren und wären trotzdem ausgenommen. Das ist ein ''new_fact'', weil die Übersetzung eine Tatsache behauptet, die nicht im deutschen Satz steht (dass alle Handwerker, die ihr Material transportieren, keine Lizenz brauchen, egal was sonst noch transportiert wird). Warte, eigentlich ist es eher eine ''omission'' von ''nur'', aber ''nur'' ist eine Einschränkung, und lt. Anweisung: ''fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject"''. Aber hier ist es nicht der Gegenstand, der geändert wird, sondern eine Tatsache wird hinzugefügt (dass das Transportieren ihres Materials ausreicht, ohne Einschränkung). Ich denke, das ist ''new_fact'' mit ''addition'', weil die Übersetzung implizit behauptet, dass das Transportieren ihres Materials allein ausreicht, um von der Lizenzpflicht befreit zu sein, während der deutsche Satz sagt, dass sie NUR ihr Material transportieren müssen. Die fehlende ''nur'' macht den Aussagegehalt anders. Es ist eine hinzugefügte Tatsache, dass auch solche Handwerker keine Lizenz brauchen, die zusätzlich zum eigenen Material noch anderes transportieren. Das steht im Deutschen nicht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«transportant leur matériel»: Der deutsche Satz sagt ''nur ihr Material transportieren'', der französische Satz sagt nur ''transportant leur matériel'' ohne ''nur''. Damit behauptet die Übersetzung, dass Handwerker, die ihr Material transportieren, keine Lizenz brauchen – ohne die Einschränkung, dass sie NUR ihr Material transportieren dürfen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«materiale e attrezzatura»: Der deutsche Satz sagt nur «Material», nicht «Material und Ausrüstung».'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Le imprese con autofurgoni»: Der deutsche Satz beschränkt auf Unternehmen, die Lieferwagen gewerbsmässig im grenzüberschreitenden Transport einsetzen; die Übersetzung lässt diese Einschränkungen weg und erweitert so den Geltungsbereich.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:59+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:fa6c48b7f080fbde
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230021
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8817
+    outputTokens: 1706
+    seconds: 25.9
+    calls: 4
+    chf: 0.002446
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,294 @@
+# KI-Texte zu Geschäft 22.4547, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224547
+number: '22.4547'
+title:
+  de: Asylnotstand. Einführung einer Obergrenze für Asylgesuche
+  fr: Situation d'urgence dans l'asile. Introduire un plafond pour les demandes d'asile
+  it: Emergenza asilo. Introdurre un tetto massimo per le domande d'asilo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat den Asylnotstand ausruft und eine Obergrenze für Asylgesuche festlegt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, den Asylnotstand auszurufen und eine zahlenmässige Obergrenze für die Annahme von Asylgesuchen festzulegen, die dem Mittel der Jahre 2020 und 2021 entspricht.
+      facts: [f1]
+    - text: Laut Begründung sei der Asylbereich durch rund 70 000 Personen aus der Ukraine, die vom Schutzstatus S profitieren, stark belastet.
+      facts: [f2]
+    - text: Der Bundesrat hält die Einführung einer Obergrenze für völker- und verfassungsrechtlich nicht möglich und beantragt die Ablehnung der Motion.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine Motion verlangt, dass der Bundesrat den Asylnotstand ausruft.
+      facts: [f1]
+    - text: Er soll eine Grenze für die Anzahl der Asylgesuche festlegen.
+      facts: [f1]
+    - text: Diese Grenze soll dem Durchschnitt der Jahre 2020 und 2021 entsprechen.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dass eine solche Grenze rechtlich nicht möglich ist.
+      facts: [f3]
+    - text: Er will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral déclare l'état d'urgence en matière d'asile et fixe un plafond pour les demandes d'asile.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de déclarer l'état d'urgence en matière d'asile et de fixer une limite numérique maximale concernant l'admission des requérants d'asile, limite correspondant à la moyenne des années 2020 et 2021.
+      facts: [f1]
+    - text: Selon le développement, le domaine de l'asile est fortement mis à contribution par les quelque 70 000 personnes originaires d'Ukraine qui bénéficient du statut de protection S.
+      facts: [f2]
+    - text: Le Conseil fédéral considère que l'introduction d'un plafond n'est pas possible en vertu du droit international et de la Constitution fédérale et propose de rejeter la motion.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une motion demande que le Conseil fédéral déclare l'état d'urgence en matière d'asile.
+      facts: [f1]
+    - text: Il doit fixer une limite pour le nombre de demandes d'asile.
+      facts: [f1]
+    - text: Cette limite doit correspondre à la moyenne des années 2020 et 2021.
+      facts: [f1]
+    - text: Le Conseil fédéral dit qu'une telle limite n'est pas possible juridiquement.
+      facts: [f3]
+    - text: Il propose de rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale invochi l'emergenza asilo e stabilisca un tetto massimo per le domande d'asilo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di invocare l'emergenza asilo e di stabilire un tetto massimo quantitativo per l'accoglimento delle domande d'asilo che corrisponda alla media degli anni 2020 e 2021.
+      facts: [f1]
+    - text: Secondo la motivazione, il settore dell'asilo sarebbe fortemente sollecitato dalle circa 70 000 persone provenienti dall'Ucraina che beneficiano dello statuto di protezione S.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che l'introduzione di un tetto massimo non sia possibile in virtù del diritto internazionale e della Costituzione federale e propone di respingere la mozione.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Una mozione chiede che il Consiglio federale invochi l'emergenza asilo.
+      facts: [f1]
+    - text: Deve stabilire un limite per il numero di domande d'asilo.
+      facts: [f1]
+    - text: Questo limite deve corrispondere alla media degli anni 2020 e 2021.
+      facts: [f1]
+    - text: Il Consiglio federale dice che tale limite non è possibile legalmente.
+      facts: [f3]
+    - text: Propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, den Asylnotstand auszurufen und eine zahlenmässige Obergrenze für die Annahme von Asylgesuchen festzulegen.
+  quote: Der Bundesrat wird beauftragt, den Asylnotstand auszurufen und eine zahlenmässige Obergrenze für die Annahme von Asylgesuchen festzulegen, die dem Mittel der Jahre 2020 und 2021 entspricht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Obergrenze notwendig sei, da der Asylbereich durch rund 70 000 Personen aus der Ukraine, die den Schutzstatus S nutzen, stark belastet sei.
+  quote: Der Asylbereich ist bereits stark belastet durch die rund 70 000 Personen aus der Ukraine, die vom Schutzstatus S profitieren und er droht ausser Kontrolle zu geraten.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Einführung einer Obergrenze für Asylgesuche völker- und verfassungsrechtlich nicht möglich.
+  quote: Aus den oben dargelegten Gründen ist es auch bei der aktuell hohen Anzahl Asyl- und Schutzsuchender völker- und verfassungsrechtlich nicht möglich, eine Obergrenze für die Anzahl der Asylgesuche, die in der Schweiz gestellt werden dürfen, einzuführen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Annahme»: amtlich «Adoption»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Annahme (teilweise)»: amtlich «Adoption (partielle)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Annahme»: amtlich «Accogliere»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Annahme (teilweise)»: amtlich «Accogliere (in parte)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: d4a27aa25e0a
+    kindHashes:
+      teaser: b06ff596f7e3
+      summary: 8aaeac65eccf
+      summaryEasy: 1338f00d54b4
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14032
+      outputTokens: 2990
+      seconds: 21.2
+      calls: 7
+      chf: 0.017389
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:65606143b5f60a5c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224547
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16967
+    outputTokens: 1707
+    seconds: 30.0
+    calls: 7
+    chf: 0.004076
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«sei eine Obergrenze notwendig»: Das Zitat sagt, der Asylbereich sei stark belastet und drohe ausser Kontrolle zu geraten; der Satz fasst dies als ''notwendig'' zusammen, was eine Schlussfolgerung ist, die im Zitat nicht explizit steht.'
+    previous:
+      de.summary.2: Laut Begründung sei eine Obergrenze notwendig, da der Asylbereich durch rund 70 000 Personen aus der Ukraine, die den Schutzstatus S nutzen, stark belastet sei.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

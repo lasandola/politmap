@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 23.400, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230400
+number: '23.400'
+title:
+  de: Spezialgesetzliches Verbot der öffentlichen Verwendung von nationalsozialistischen Symbolen
+  fr: Interdiction par une loi spéciale de l'utilisation en public de symboles nazis
+  it: Vietare l'uso pubblico di simboli nazionalsocialisti attraverso una legge speciale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein Spezialgesetz, um die öffentliche Verwendung nationalsozialistischer Symbole zu verbieten.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt ein Spezialgesetz, um die öffentliche Verwendung und Verbreitung von nationalsozialistischen Symbolen oder deren Abwandlungen zu verbieten.
+      facts: [f1]
+    - text: Das Verbot soll unter anderem Fahnen, Abzeichen, Embleme, Parolen, Grussformen sowie entsprechende Schriften, Ton- oder Bildaufnahmen umfassen.
+      facts: [f2]
+    - text: Zuwiderhandlungen sollen strafbar sein und über das Ordnungsbussenverfahren vollzogen werden können.
+      facts: [f3]
+    - text: Laut Begründung ermögliche ein Spezialgesetz eine präzisere Beschreibung des Verbots und der Ausnahmen, gegebenenfalls durch eine Durchführungsverordnung.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative verlangt ein neues Gesetz.
+      facts: [f1]
+    - text: Dieses Gesetz soll die öffentliche Verwendung von nationalsozialistischen Symbolen verbieten.
+      facts: [f1]
+    - text: Das Verbot soll zum Beispiel für Fahnen, Abzeichen und Grussformen gelten.
+      facts: [f2]
+    - text: Wer gegen das Verbot verstösst, soll bestraft werden.
+      facts: [f3]
+    - text: Der Vollzug soll im Ordnungsbussenverfahren möglich sein.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une loi spéciale pour interdire l'utilisation publique de symboles nazis.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande une loi spéciale pour interdire l'utilisation et la diffusion publiques de symboles nazis ou de variations de ces symboles.
+      facts: [f1]
+    - text: L'interdiction doit comprendre, entre autres, les drapeaux, les insignes, les emblèmes, les slogans, les formes de salut ainsi que les écrits, les enregistrements sonores ou visuels ou les images correspondants.
+      facts: [f2]
+    - text: La violation de cette interdiction doit être punissable et pouvoir être exécutée dans le cadre de la procédure relative aux amendes d'ordre.
+      facts: [f3]
+    - text: Selon le développement, une loi spéciale permettrait une définition plus précise de l'interdiction et de ses exceptions, éventuellement au moyen d'une ordonnance d'exécution.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire demande une nouvelle loi.
+      facts: [f1]
+    - text: Cette loi doit interdire l'utilisation publique de symboles nazis.
+      facts: [f1]
+    - text: L'interdiction doit concerner par exemple les drapeaux, les insignes et les formes de salut.
+      facts: [f2]
+    - text: Toute personne enfreignant l'interdiction doit être punie.
+      facts: [f3]
+    - text: L'exécution doit être possible dans le cadre de la procédure relative aux amendes d'ordre.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede una legge speciale per vietare l'uso pubblico di simboli nazionalsocialisti.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede una legge speciale al fine di vietare l'uso e la diffusione pubblici di simboli nazionalsocialisti o di varianti di tali simboli.
+      facts: [f1]
+    - text: Il divieto deve comprendere, tra l'altro, bandiere, distintivi, emblemi, slogan, forme di saluto, nonché testi, registrazioni sonore o visive oppure immagini corrispondenti.
+      facts: [f2]
+    - text: Le violazioni devono essere punibili e poter essere sanzionate nel quadro della procedura della multa disciplinare.
+      facts: [f3]
+    - text: Secondo la motivazione, una legge speciale consentirebbe una definizione più precisa del divieto e delle sue eccezioni, eventualmente ricorrendo a un'ordinanza d'esecuzione.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede una nuova legge.
+      facts: [f1]
+    - text: Questa legge deve vietare l'uso pubblico di simboli nazionalsocialisti.
+      facts: [f1]
+    - text: Il divieto deve valere, per esempio, per bandiere, distintivi e forme di saluto.
+      facts: [f2]
+    - text: Chi viola il divieto deve essere punito.
+      facts: [f3]
+    - text: L'esecuzione deve essere possibile nel quadro della procedura della multa disciplinare.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert ein Spezialgesetz, um die öffentliche Verwendung und Verbreitung von nationalsozialistischen Symbolen oder deren Abwandlungen zu verbieten.
+  quote: Es seien in einem Spezialgesetz die Grundlagen für ein Verbot des öffentlichen Verwendens und Verbreitens von nationalsozialistischen Symbolen oder Abwandlungen davon zu schaffen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Verbot soll unter anderem Fahnen, Abzeichen, Embleme, Parolen, Grussformen sowie entsprechende Schriften, Ton- oder Bildaufnahmen umfassen.
+  quote: wie beispielsweise Fahnen, Abzeichen, Embleme, Parolen oder Grussformen, oder Gegenstände, die solche Symbole oder Abwandlungen davon darstellen oder enthalten, wie Schriften, Ton- oder Bildaufnahmen oder Abbildungen
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Zuwiderhandlungen gegen das Verbot sollen strafbar sein und über das Ordnungsbussenverfahren vollzogen werden können.
+  quote: Zudem sei die Zuwiderhandlung gegen dieses Verbot mit Strafe zu bedrohen und der Vollzug im Ordnungsbussenverfahren zu ermöglichen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Spezialgesetz eine präzisere Beschreibung des Verbots und der Ausnahmen ermögliche, gegebenenfalls durch eine Durchführungsverordnung.
+  quote: Diese Lösung hat den Vorteil, dass das Verbot und seine Ausnahmen genauer beschrieben werden könnten als in einer Norm des Strafgesetzbuches; dies gegebenenfalls mittels einer Durchführungsverordnung
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Rechtsfragen des Nationalrates befürwortet ein stufenweises Vorgehen, bei dem das Verbot von Symbolen des Dritten Reichs vorgezogen wird.
+  quote: Sie würde allerdings begrüssen, dabei stufenweise vorzugehen, und das Verbot von Symbolen, die mit dem Dritten Reich in Verbindung gebracht werden, vorziehen
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 688 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 627 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 3bf391572201
+    kindHashes:
+      teaser: 210e256c7e69
+      summary: 811347c939e0
+      summaryEasy: 8774b63ce74e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13173
+      outputTokens: 3761
+      seconds: 29.5
+      calls: 6
+      chf: 0.019187
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les écrits, les enregistrements sonores ou visuels ou les images»: Der deutsche Satz sagt nur «entsprechende Schriften, Ton- oder Bildaufnahmen», nicht «écrits» (Schriften) zusätzlich zu den Aufnahmen; die Übersetzung fügt eine separate Kategorie «les écrits» hinzu, die im Deutschen nicht eigenständig aufgeführt ist'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«nonché testi, registrazioni sonore o visive oppure immagini corrispondenti»: Der deutsche Satz nennt ''entsprechende Schriften, Ton- oder Bildaufnahmen'', die Übersetzung fügt zusätzlich ''Teste'' (Schriften) und ''immagini'' (Bilder) als separate Kategorien hinzu, was eine andere Aufteilung und möglicherweise zusätzliche Bedeutungsebenen suggeriert. Genauer: ''nonché testi'' (sowie Texte) ist nicht im Deutschen, und ''immagini'' wird zu ''Bildaufnahmen'' hinzugefügt.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«poter essere sanzionate»: Der deutsche Satz sagt ''vollzogen werden können'' (durch die Behörde), die Übersetzung sagt ''possono essere sanzionate'' (können sanktioniert werden können), was eine Doppelmöglichkeit suggeriert. Eigentlich: ''e poter essere sanzionate'' impliziert, dass die Verletzungen selbst sanktioniert werden können, was dem deutschen ''vollzogen werden'' entspricht. Doch ''poter essere'' ist ungrammatisch/komisch im Italienischen. Warte, nochmal: ''e poter essere sanzionate'' – das ist Infinitiv mit ''poder'', was ''und um sanktioniert werden zu können'' bedeutet. Das ist korrekt als Übersetzung von ''und über ... vollzogen werden können''. Doch der Hauptfehler: Der deutsche Satz sagt ''sollen strafbar sein und über das Ordnungsbussenverfahren vollzogen werden können''. Die Übersetzung sagt ''devono essere punibili e poter essere sanzionate nel quadro della procedura della multa disciplinare''. ''Punibili'' (strafbar) und ''sanzionate'' (sanktioniert) – ''sanzionate'' ist nicht ''vollzogen'', sondern ''sanktioniert''. Das ist ein anderer Akteur/Ablauf: Vollzug durch Behörde vs. Sanktionierung. ''Sanzionate'' bedeutet bestraft/ahndet, nicht vollstreckt. Der Vollzug (esecuzione) ist in it.summaryEasy.5 korrekt, hier aber ''sanzionate'' statt ''vollzutehen''.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:35+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:f4acf07566328c49
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230400
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15249
+    outputTokens: 1728
+    seconds: 31.2
+    calls: 7
+    chf: 0.003741
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Die Strafe soll über das Ordnungsbussenverfahren erfolgen»: Das Zitat nennt Vollzug im Ordnungsbussenverfahren, sagt aber nicht, dass die Strafe selbst über dieses Verfahren erfolgen soll, sondern dass der Vollzug ermöglicht werden soll. Der Satz behauptet jedoch, die Strafe solle über das Ordnungsbussenverfahren erfolgen.'
+    previous:
+      de.summaryEasy.5: Die Strafe soll über das Ordnungsbussenverfahren erfolgen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.5, it.summaryEasy.5]

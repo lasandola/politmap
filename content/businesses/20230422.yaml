@@ -1,0 +1,325 @@
+# KI-Texte zu Geschäft 23.422, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230422
+number: '23.422'
+title:
+  de: Mehr Transparenz auch bei Unterschriftensammlungen auf Bundesebene
+  fr: Plus de transparence aussi pour la récolte de signatures au niveau fédéral
+  it: Maggiore trasparenza anche nella raccolta delle firme a livello federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt Offenlegungspflichten für Unterschriftensammlungen auf Bundesebene.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Bundesgesetz über die politischen Rechte so ergänzt wird, dass Offenlegungspflichten auch für Unterschriftensammlungen von Referenden und Initiativen auf Bundesebene gelten.
+      facts: [f1]
+    - text: Laut Begründung sollen diese Pflichten analog zum Transparenzgesetz eingeführt werden.
+      facts: [f4]
+    - text: Zudem soll die Annahme von anonymen Zuwendungen sowie Zuwendungen aus dem Ausland bei nationalen Unterschriftensammlungen verboten werden.
+      facts: [f2]
+    - text: Laut Begründung habe die Öffentlichkeit ein Interesse daran, die grossen Geldgeber von Kampagnen bereits in diesem Stadium zu kennen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will mehr Transparenz bei Unterschriftensammlungen auf Bundesebene.
+      facts: [f1]
+    - text: Das Bundesgesetz über die politischen Rechte soll ergänzt werden.
+      facts: [f1]
+    - text: Laut Begründung sollen Geldgeber von Kampagnen offengelegt werden.
+      facts: [f1, f3]
+    - text: Anonyme Gelder und Geld aus dem Ausland sollen verboten werden.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des obligations de déclaration pour les récoltes de signatures au niveau fédéral.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi fédérale sur les droits politiques soit complétée de telle sorte que des obligations de déclaration s'appliquent aussi aux récoltes de signatures pour des référendums et des initiatives au niveau fédéral.
+      facts: [f1]
+    - text: Selon le développement, ces obligations devraient être introduites par analogie avec l'ordonnance sur la transparence du financement de la vie politique.
+      facts: [f4]
+    - text: En outre, l'acceptation de libéralités anonymes ainsi que de libéralités provenant de l'étranger devrait être interdite pour les récoltes de signatures au niveau national.
+      facts: [f2]
+    - text: Selon le développement, le public aurait un intérêt à connaître les grands donateurs des campagnes dès ce stade.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut plus de transparence pour les récoltes de signatures au niveau fédéral.
+      facts: [f1]
+    - text: La loi fédérale sur les droits politiques doit être complétée.
+      facts: [f1]
+    - text: Selon le développement, les donateurs des campagnes doivent être déclarés.
+      facts: [f1, f3]
+    - text: L'argent anonyme et l'argent provenant de l'étranger doivent être interdits.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'obbligo di trasparenza per la raccolta delle firme a livello federale.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la legge federale sui diritti politici sia integrata in modo che l'obbligo di trasparenza valga anche per la raccolta di firme di referendum e iniziative a livello federale.
+      facts: [f1]
+    - text: Secondo la motivazione, tali obblighi dovrebbero essere introdotti analogamente alla normativa in materia di trasparenza.
+      facts: [f4]
+    - text: Inoltre, dovrebbe essere vietata l'accettazione di liberalità anonime e di liberalità provenienti dall'estero per le raccolte di firme nazionali.
+      facts: [f2]
+    - text: Secondo la motivazione, l'opinione pubblica ha un interesse a conoscere i principali finanziatori di una campagna già in questa fase.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole più trasparenza per la raccolta delle firme a livello federale.
+      facts: [f1]
+    - text: La legge federale sui diritti politici deve essere integrata.
+      facts: [f1]
+    - text: Secondo la motivazione, i finanziatori delle campagne devono essere resi pubblici.
+      facts: [f1, f3]
+    - text: I fondi anonimi e i fondi dall'estero devono essere vietati.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Bundesgesetz über die politischen Rechte soll so ergänzt werden, dass Offenlegungspflichten auch für Unterschriftensammlungen von Referenden und Initiativen auf Bundesebene gelten.
+  quote: Das Bundesgesetz über die politischen Rechte (BPR) soll so ergänzt werden, dass auch für Unterschriftensammlungen von Referenden und Initiativen auf Bundesebene Offenlegungspflichten gelten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Annahme von anonymen Zuwendungen sowie Zuwendungen aus dem Ausland soll bei nationalen Unterschriftensammlungen von Initiativen und Referenden verboten werden.
+  quote: Die Annahme anonymer Zuwendungen und Zuwendungen aus dem Ausland soll auch bei nationalen Unterschriftensammlungen von Initiativen und Referenden verboten sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Öffentlichkeit ein Interesse daran habe, die grossen Geldgeber von Kampagnen bereits im Stadium der Unterschriftensammlung zu kennen.
+  quote: Die Öffentlichkeit hat also bereits in diesem Stadium ein Interesse, und die Bürger:innen ein Recht darauf, die grossen Geldgeber dieser Kampagnen zu kennen und damit zu wissen, wer hinter einer Initiative/ hinter einem Referendum steht.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Offenlegungspflichten sollen analog zum Transparenzgesetz eingeführt werden.
+  quote: Die Offenlegungspflichten sollen analog zum Transparenzgesetz gelten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 30.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 691 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 613 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Annahme»: amtlich «Adoption»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Annahme (teilweise)»: amtlich «Adoption (partielle)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: '«Annahme»: amtlich «Accogliere»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: '«Annahme (teilweise)»: amtlich «Accogliere (in parte)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e52dc47bbaec
+    kindHashes:
+      teaser: f542f8cc41f1
+      summary: f3636ecfa35f
+      summaryEasy: 72d402bfbf70
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6361
+      outputTokens: 1569
+      seconds: 10.1
+      calls: 3
+      chf: 0.008524
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«l''ordonnance sur la transparence du financement de la vie politique»: Der deutsche Satz sagt ''Transparenzgesetz'', nicht ''Verordnung über die Transparenz der Finanzierung des politischen Lebens'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«liberalità»: Der deutsche Satz sagt ''Zuwendungen'', die Übersetzung sagt ''liberalità'' (Geschenke/Spenden). ''Zuwendungen'' ist weiter gefasst als ''liberalità'', aber im Kontext der Transparenzgesetzgebung sind dies übliche Entsprechungen. Kein Befund nach den Regeln.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«principali finanziatori»: Der deutsche Satz sagt ''die grossen Geldgeber'' (plural, unbestimmt), die Übersetzung sagt ''i principali finanziatori'' (die Hauptfinanzierer). ''Gross'' bezieht sich auf die Höhe der Zuwendung, ''principali'' suggeriert eine Rangfolge der wichtigsten Finanzierer. Dies ist eine andere Tatsachenbehauptung.'
+      kind: number
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:06+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:bb44068fc7264b5c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230422
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 10310
+    outputTokens: 1498
+    seconds: 22.6
+    calls: 5
+    chf: 0.002661
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

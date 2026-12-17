@@ -1,0 +1,266 @@
+# KI-Texte zu Geschäft 23.077, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230077
+number: '23.077'
+title:
+  de: Abkommen zwischen der Schweiz und Slowenien zur Vermeidung der Doppelbesteuerung auf dem Gebiet der Steuern vom Einkommen und vom Vermögen. Protokoll zur Änderung
+  fr: Convention entre la Suisse et la Slovénie en vue d'éviter les doubles impositions en matière d'impôts sur le revenu et sur la fortune. Protocole de modification
+  it: Convenzione tra la Svizzera e la Slovenia per evitare le doppie imposizioni in materia di imposte sul reddito e sul patrimonio. Protocollo di modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will ein Protokoll zur Änderung des Doppelbesteuerungsabkommens mit Slowenien genehmigen.
+      facts: [f1, f3]
+    summary:
+    - text: Der Bundesrat will ein Protokoll zur Änderung des Abkommens mit Slowenien zur Vermeidung der Doppelbesteuerung genehmigen.
+      facts: [f1, f3]
+    - text: Das Protokoll setzt Mindeststandards der OECD aus dem BEPS-Projekt um und enthält eine Missbrauchsklausel, um die missbräuchliche Inanspruchnahme von Vorteilen zu verhindern.
+      facts: [f1, f2]
+    - text: Das Inkrafttreten setzt die Genehmigung durch die Gesetzgeber beider Länder voraus.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Protokoll mit Slowenien genehmigen.
+      facts: [f1, f3]
+    - text: Es geht um Steuern auf Einkommen und Vermögen.
+      facts: [f1]
+    - text: Das Protokoll setzt Mindeststandards der OECD um.
+      facts: [f1]
+    - text: Eine neue Regel soll den Missbrauch von Steuervorteilen verhindern.
+      facts: [f2]
+    - text: Die Gesetzgeber beider Länder müssen das Protokoll genehmigen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut approuver un protocole modifiant la convention contre les doubles impositions avec la Slovénie.
+      facts: [f1, f3]
+    summary:
+    - text: Le Conseil fédéral veut approuver un protocole modifiant la Convention entre la Suisse et la Slovénie en vue d'éviter les doubles impositions en matière d'impôts sur le revenu et sur la fortune.
+      facts: [f1, f3]
+    - text: Le protocole met en œuvre les standards minimaux de l'OCDE issus du projet BEPS et contient une clause contre l'abus pour empêcher l'utilisation abusive d'avantages.
+      facts: [f1, f2]
+    - text: L'entrée en vigueur nécessite l'approbation des législateurs des deux pays.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut approuver un nouveau protocole avec la Slovénie.
+      facts: [f1, f3]
+    - text: Il s'agit des impôts sur le revenu et sur la fortune.
+      facts: [f1]
+    - text: Le protocole met en œuvre des standards minimaux de l'OCDE.
+      facts: [f1]
+    - text: Une nouvelle règle doit empêcher l'abus d'avantages fiscaux.
+      facts: [f2]
+    - text: Les législateurs des deux pays doivent approuver le protocole.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole approvare un Protocollo di modifica della Convenzione per evitare le doppie imposizioni con la Slovenia.
+      facts: [f1, f3]
+    summary:
+    - text: Il Consiglio federale vuole approvare un Protocollo di modifica della Convenzione tra la Svizzera e la Slovenia per evitare le doppie imposizioni in materia di imposte sul reddito e sul patrimonio.
+      facts: [f1, f3]
+    - text: Il Protocollo attua gli standard minimi dell'OCSE del progetto BEPS e contiene una clausola antiabuso per prevenire l'utilizzo abusivo di vantaggi.
+      facts: [f1, f2]
+    - text: L'entrata in vigore presuppone l'approvazione degli organi legislativi di entrambi gli Stati.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole approvare un nuovo Protocollo con la Slovenia.
+      facts: [f1, f3]
+    - text: Riguarda le imposte sul reddito e sul patrimonio.
+      facts: [f1]
+    - text: Il Protocollo attua gli standard minimi dell'OCSE.
+      facts: [f1]
+    - text: Una nuova regola deve prevenire l'abuso di vantaggi fiscali.
+      facts: [f2]
+    - text: I legislatori di entrambi i Paesi devono approvare il Protocollo.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Protokoll dient der Umsetzung der Mindeststandards der OECD aus dem BEPS-Projekt im Bereich der Doppelbesteuerungsabkommen.
+  quote: Das Protokoll setzt die Mindeststandards der OECD aus dem BEPS-Projekt (Base Erosion and Profit Shifting) in Sachen Doppelbesteuerungsabkommen um.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Änderungsprotokoll beinhaltet eine Missbrauchsklausel, um die missbräuchliche Inanspruchnahme von DBA-Vorteilen zu verhindern.
+  quote: Das Änderungsprotokoll enthält eine Missbrauchsklausel, die auf den hauptsächlichen Zweck einer steuerlichen Gestaltung oder einer Transaktion abstellt und damit sicherstellt, dass die Vorteile des DBA nicht missbräuchlich in Anspruch genommen werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Genehmigung des Protokolls durch die Gesetzgeber beider Länder ist Voraussetzung für das Inkrafttreten.
+  quote: Bevor das Protokoll in Kraft treten kann, muss es in beiden Ländern vom Gesetzgeber genehmigt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 577cc8abf299
+    kindHashes:
+      teaser: 22cae10e7828
+      summary: e37c2abb5f4a
+      summaryEasy: ebf219eb13bf
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6443
+      outputTokens: 1599
+      seconds: 15.0
+      calls: 3
+      chf: 0.008663
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«nouvelle règle»: Der deutsche Satz sagt ''eine neue Regel'', nicht dass es sich um eine neue Regel handelt, die erst durch das Protokoll eingeführt wird – aber ''neu'' ist im Deutschen enthalten. Warte: Der deutsche Satz sagt ''Eine neue Regel soll'', die Übersetzung sagt ''Une nouvelle règle doit''. ''Neu'' ist im Deutschen enthalten, also keine neue Tatsache. Aber ''doit'' statt ''soll'' – das ist Modus, kein Befund. Prüfung: ''nouvelle'' = ''neue'', keine neue Tatsache. Doch: Der deutsche Satz im Kontext bezieht sich auf die Missbrauchsklausel aus summary.2, nicht auf eine generelle ''nouvelle règle''. Aber ''Eine neue Regel'' ist wörtlich übersetzt. Kein Befund? Nein, warte – der deutsche Satz sagt ''Eine neue Regel'', die Übersetzung auch ''Une nouvelle règle''. Aber: Ist ''nouvelle'' eine Hinzufügung? Nein, ''neue'' ist im Deutschen. Verdict: ok? Nein, Moment – der deutsche Originalsatz in summary.2 spricht von ''Missbrauchsklausel'', nicht ''Regel''. In summaryEasy.4 ist der deutsche Satz aber ''Eine neue Regel''. Die Übersetzung folgt dem deutschen summaryEasy.4. Also ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:02+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d0b6cb85dce8dfad
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230077
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7348
+    outputTokens: 1253
+    seconds: 20.9
+    calls: 4
+    chf: 0.001971
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

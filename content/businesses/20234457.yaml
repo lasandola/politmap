@@ -1,0 +1,321 @@
+# KI-Texte zu Geschäft 23.4457, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234457
+number: '23.4457'
+title:
+  de: DBG und StHG. Die Prämie für die Deckung von Unfällen durch die Krankenversicherung soll von den Steuern abgezogen werden können
+  fr: LIFD et LHID. Introduire la déduction fiscale de la prime pour la couverture des accidents par l'assurance-maladie
+  it: LIFD e LAID. Il premio per la copertura degli infortuni dall'assicurazione malattie deve poter essere dedotto dalle imposte
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Prämien für die Unfalldeckung bei Personen ohne Anstellungsverhältnis steuerlich abziehbar sind.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung des DBG und des StHG, um den vollen Steuerabzug von Prämien für die Unfalldeckung bei Personen ohne Anstellungsverhältnis zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung können Personen, die nicht in einem Anstellungsverhältnis stehen, diese Beiträge derzeit nicht abziehen.
+      facts: [f1, f2]
+    - text: Der Bundesrat argumentiert, dass die KVG-Unfalldeckung und die UVG-Unfallversicherung nicht vergleichbar seien.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung der Steuergesetze.
+      facts: [f1]
+    - text: Personen ohne Anstellung sollen ihre Prämien für die Unfalldeckung von den Steuern abziehen können.
+      facts: [f1]
+    - text: Laut Begründung geht das für Personen ohne Anstellung heute nicht.
+      facts: [f1, f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les primes pour la couverture des accidents soient déductibles pour les personnes sans emploi.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la LIFD et de la LHID afin de permettre la déduction fiscale complète des primes pour la couverture des accidents pour les personnes sans emploi.
+      facts: [f1]
+    - text: Selon le développement, les personnes qui ne sont pas dans une relation d'emploi ne peuvent pas déduire ces cotisations actuellement.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral argumente que la couverture accidents selon la LAMal et l'assurance-accidents selon la LAA ne sont pas comparables.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut modifier les lois sur les impôts.
+      facts: [f1]
+    - text: Les personnes sans emploi pourraient déduire leurs primes pour la couverture des accidents.
+      facts: [f1]
+    - text: Selon le développement, ce n'est pas possible aujourd'hui pour les personnes sans emploi.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i premi per la copertura degli infortuni per le persone senza rapporto di lavoro siano deducibili.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della LIFD e della LAID per consentire la deduzione integrale dei premi per la copertura degli infortuni per le persone senza rapporto di lavoro.
+      facts: [f1]
+    - text: Secondo la motivazione, le persone che non hanno un rapporto di lavoro non possono attualmente dedurre questi contributi.
+      facts: [f1, f2]
+    - text: Il Consiglio federale sostiene che la copertura di infortuni secondo la LAMal e l'assicurazione contro gli infortuni secondo la LAINF non siano paragonabili.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le leggi sulle imposte.
+      facts: [f1]
+    - text: Chi non ha un impiego deve poter dedurre i premi per gli infortuni.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi questo non è possibile per chi non ha un impiego.
+      facts: [f1, f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, um den vollen Steuerabzug von Prämien für die Unfalldeckung bei Personen ohne Anstellungsverhältnis zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, eine Änderung des DBG und des StHG vorzulegen, die den vollen Abzug der Prämien einführt, die von Personen, die nicht in einem Anstellungsverhältnis stehen, zur Deckung von Berufs- und Nichtberufsunfällen durch die obligatorische Krankenpflegeversicherung gezahlt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Selbstständige, Rentner, Studierende und Nichterwerbstätige ihre Beiträge für die Unfalldeckung derzeit nicht abziehen können.
+  quote: Im Gegensatz zu Arbeitnehmerinnen und Arbeitnehmern kann diese Gruppe diese Beiträge jedoch nicht abziehen, da der Abzug auf die Krankenversicherungsprämien begrenzt ist.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat variierten die Kosten für die Unfalldeckung im Jahr 2022 in den Kantonshauptorten zwischen 96 und 296 Franken pro Person und Jahr.
+  quote: Gemessen an den Prämien in den Kantonshauptorten variierten die Kosten für die Unfalldeckung im Jahr 2022 zwischen CHF 96 und CHF 296 pro Person und Jahr.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die KVG-Unfalldeckung und die UVG-Unfallversicherung aufgrund unterschiedlicher Berechnungen und Leistungen nicht vergleichbar seien.
+  quote: Die Prämien der UVG-Unfallversicherung und diejenigen der KVG-Unfalldeckung sind somit nicht vergleichbar. Dies führt wiederum zur erwähnten unterschiedlichen steuerlichen Behandlung.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein unbeschränkter Abzug bei durchschnittlichen Kosten von 200 Franken lediglich zu einer minimalen Steuerersparnis von 26,40 Franken führen.
+  quote: Würden die Kosten der KVG-Unfalldeckung neu unbeschränkt zum Abzug zugelassen, würde dies für die Steuerpflichtigen bei der direkten Bundessteuer – selbst mit der höchsten Grenzsteuerbelastung von 13,2% –bei jährlichen Kosten von durchschnittlich rund 200 Franken für die Unfalldeckung lediglich zu einer minimalen Steuerersparnis von 26.40 Franken je versicherte Person führen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 104fd1ce529a
+    kindHashes:
+      teaser: 3a2ab06be56c
+      summary: c05c681395fe
+      summaryEasy: c4fed1c6c684
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14235
+      outputTokens: 3639
+      seconds: 34.4
+      calls: 7
+      chf: 0.019458
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«assicurazione contro gli infortuni secondo la LAINF»: Der deutsche Satz sagt UVG-Unfallversicherung, die Übersetzung macht daraus LAINF (Berufsunfallversicherung statt obligatorische Unfallversicherung).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«oggi»: Der deutsche Satz sagt ''heute nicht'', die Übersetzung fügt ''oggi'' hinzu, was ''heute'' bedeutet - aber im Deutschen steht ''heute'' bereits, im Italienischen ist es neu hinzugekommen als ''oggi''. Warte: Im Deutschen steht ''heute'' tatsächlich. Die Übersetzung ist korrekt. Nein, im Deutschen steht ''heute'' am Ende. Prüfung: ''Laut Begründung geht das für Personen ohne Anstellung heute nicht.'' - ''heute'' ist im Deutschen. ''oggi'' entspricht ''heute''. Aber im Deutschen steht ''heute'', nicht ''heute nicht möglich''. Die Übersetzung sagt ''oggi questo non è possibile'', was ''heute ist das nicht möglich'' bedeutet. Der deutsche Satz sagt ''geht das ... heute nicht''. Das ist inhaltlich gleich. Aber: ''oggi'' steht im Italienischen am Anfang, im Deutschen am Ende - das ist nur Satzbau. Allerdings: Ist ''oggi'' im Italienischen eine Hinzufügung? Nein, es entspricht ''heute''. Aber Moment - im Deutschen steht ''heute'', ja. Dann ist es ok. Warte, ich prüfe nochmals: Der deutsche Satz ist ''Laut Begründung geht das für Personen ohne Anstellung heute nicht.'' Die Übersetzung ist ''Secondo la motivazione, oggi questo non è possibile per chi non ha un impiego.'' ''oggi'' = ''heute''. Das ist keine neue Tatsache. Aber: ''Secondo la motivazione'' vs ''Laut Begründung'' - das ist ok. Hmm, aber ich muss prüfen, ob ''oggi'' als Hinweis auf den heutigen Namen gemeint ist. Nein, hier bedeutet ''oggi'' zeitlich ''heute''. Der deutsche Satz hat ''heute''. Also ok. Warte, ich hatte ''new_fact'' überlegt, aber ''heute'' ist im Deutschen. Also ok. Nein, Moment - ich sehe gerade: Im Deutschen steht ''heute'', im Italienischen steht ''oggi''. Das ist keine neue Tatsache, sondern die Übersetzung von ''heute''. Also ok. Aber warte - die Instruktion sagt: ''ein Hinweis auf den heutigen Namen («aujourd''hui …», «oggi …»), den die Begriffsliste mit «alter Name, heute: …» nennt.'' Das ist hier nicht der Fall. ''heute'' ist einfach das Zeitadverb. Also ok.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:912d796cab9629b1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234457
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19223
+    outputTokens: 2048
+    seconds: 34.0
+    calls: 7
+    chf: 0.004664
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Selbstständige, Rentner, Studierende und Nichterwerbstätige»: Das Zitat der Begründung nennt keine konkreten Gruppen wie Selbstständige, Rentner, Studierende und Nichterwerbstätige, sondern spricht nur von ''diese Gruppe'' im Gegensatz zu Arbeitnehmerinnen und Arbeitnehmern.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«aufgrund unterschiedlicher Berechnungen und Leistungen»: Das Zitat des Bundesrats nennt unterschiedliche Berechnungen und Leistungen nicht als Grund für die Nichtvergleichbarkeit, sondern stellt lediglich fest, dass die Prämien nicht vergleichbar sind und dies zur unterschiedlichen steuerlichen Behandlung führt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selbstständige, Rentner, Studierende und Nichterwerbstätige»: Das Zitat der Begründung nennt keine konkreten Gruppen wie Selbstständige, Rentner, Studierende und Nichterwerbstätige, sondern spricht nur von ''diese Gruppe'' im Gegensatz zu Arbeitnehmerinnen und Arbeitnehmern.'
+    previous:
+      de.summary.2: Laut Begründung können Selbstständige, Rentner, Studierende und Nichterwerbstätige diese Beiträge derzeit nicht abziehen.
+      de.summary.3: Der Bundesrat argumentiert, dass die KVG-Unfalldeckung und die UVG-Unfallversicherung aufgrund unterschiedlicher Berechnungen und Leistungen nicht vergleichbar seien.
+      de.summaryEasy.3: Laut Begründung geht das für Selbstständige, Rentner, Studierende und Nichterwerbstätige heute nicht.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.3, it.summary.2, it.summary.3, it.summaryEasy.3]

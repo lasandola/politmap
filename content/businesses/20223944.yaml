@@ -1,0 +1,238 @@
+# KI-Texte zu Geschäft 22.3944, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223944
+number: '22.3944'
+title:
+  de: Höhere Versorgungssicherheit mit besser gefüllten Speicherseen
+  fr: Mieux remplir les bassins d'accumulation pour améliorer la sécurité de l'approvisionnement
+  it: Maggiore sicurezza dell'approvvigionamento grazie a un migliore riempimento dei bacini di accumulazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die bessere Nutzung bestehender Speicherseen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, gemeinsam mit den Kantonen und der Elektrizitätswirtschaft zu prüfen, wie bestehende Speicherseen besser genutzt werden können.
+      facts: [f1]
+    - text: Der Bericht soll untersuchen, inwiefern Investitionen in Pumpanlagen die Füllung zu Beginn des Winters zuverlässiger machen und welche wirtschaftlichen Aspekte dies im Vergleich zu neuen Speicherseen hat.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Speicherseen.
+      facts: [f1]
+    - text: Der Bundesrat soll prüfen, wie man diese Seen besser nutzen kann.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob Pumpanlagen die Füllung im Winter sicherer machen.
+      facts: [f2]
+    - text: Der Bericht soll auch die Kosten im Vergleich zu neuen Seen analysieren.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur une meilleure utilisation des bassins d'accumulation existants.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner, en collaboration avec les cantons et les acteurs du secteur de l'électricité, comment les bassins d'accumulation existants pourraient être mieux exploités.
+      facts: [f1]
+    - text: Le rapport doit examiner dans quelle mesure des investissements dans des installations de pompage pourraient rendre le remplissage au début de l'hiver plus fiable et quels sont les aspects économiques par rapport à de nouveaux bassins d'accumulation.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les bassins d'accumulation.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner comment mieux utiliser ces lacs.
+      facts: [f1]
+    - text: Il faut examiner si des pompes rendent le remplissage en hiver plus sûr.
+      facts: [f2]
+    - text: Le rapport doit aussi analyser les coûts par rapport à de nouveaux lacs.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto su un migliore sfruttamento dei bacini di accumulazione esistenti.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare, in collaborazione con i Cantoni e con il settore elettrico, come i bacini di accumulazione esistenti possano essere sfruttati meglio.
+      facts: [f1]
+    - text: Il rapporto dovrebbe esaminare in che misura gli investimenti in impianti di pompaggio renderebbero il riempimento all'inizio dell'inverno più affidabile e quali aspetti economici ciò comporti rispetto a nuovi bacini di accumulazione.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sui bacini di accumulazione.
+      facts: [f1]
+    - text: Il Consiglio federale deve esaminare come usare meglio questi bacini.
+      facts: [f1]
+    - text: Deve essere esaminato se le pompe rendono il riempimento invernale più sicuro.
+      facts: [f2]
+    - text: Il rapporto deve analizzare anche i costi rispetto a nuovi bacini.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gemeinsam mit Kantonen und der Elektrizitätswirtschaft prüfen, wie bestehende Speicherseen besser genutzt werden können.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit den Kantonen und der Elektrizitätswirtschaft darzulegen, wie die bestehenden Speicherseen besser genutzt werden können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll unter anderem untersuchen, inwiefern Investitionen in Pumpanlagen die Füllung der Speicherseen zu Beginn des Winters zuverlässiger machen.
+  quote: In welchem Umfang in Zukunft die Speicherseen auf den Beginn des Winterhalbjahres zuverlässiger gefüllt werden können, wenn in Anlagen investiert wird, die Wasser aus tieferliegenden Seen und anderen Gewässern hochpumpen können.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll analysiert werden, welche wirtschaftlichen Aspekte die Investitionen im Vergleich zu neuen Speicherseen haben.
+  quote: Wie wirtschaftlich die nötigen Investitionen sind, ebenfalls im Vergleich mit neuen Speicherseen und unter Berücksichtigung der Tatsache, dass mit steigender Nutzung der Energie von Sonne und Wind der Ausgleich zwischen unregelmässiger Produktion und kontinuierlicher Nutzung auch bei normalen Verhältnissen wichtiger wird.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Speicherseen der Schweiz zu Beginn des Winterhalbjahres 2022/23 nur leicht über 80 Prozent ihrer Kapazität von 8800 Gigawattstunden gefüllt sein werden.
+  quote: Zu Beginn des Winterhalbjahres 2022/23 werden die Speicherseen der Schweiz nur leicht über 80 Prozent ihrer Kapazität von 8800 Gigawattstunden (GWh) gefüllt sein.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde der Einsatz von Pumpen den bestehenden Wassermangel in den Fliessgewässern weiter verstärken.
+  quote: Zudem würde der bereits bestehende Wassermangel in den Fliessgewässern so weiter verstärkt werden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die Nutzung von Pumpen zur regulären Speicherfüllung bereits in diversen Speicherkraftwerken umgesetzt ist.
+  quote: Die Nutzung von Pumpen ist zur regulären Speicherfüllung bei diversen Speicherkraftwerken bereits umgesetzt.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ca63b0bd2987
+    kindHashes:
+      teaser: 9812e4a7ae78
+      summary: 97b27044f463
+      summaryEasy: 67b926581212
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5916
+      outputTokens: 4764
+      seconds: 32.8
+      calls: 3
+      chf: 0.017842
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«au début de l''hiver»: Der deutsche Satz sagt «zu Beginn des Winters», nicht «am Anfang des Winters» – doch der kritische Unterschied ist, dass der französische Satz «pourraient» (Konditional) statt des deutschen «soll untersuchen» verwendet. Die französische Übersetzung behauptet, der Bericht solle prüfen, ob Investitionen «könnten» zuverlässiger machen, statt zu prüfen, ob sie zuverlässiger machen. Zudem fehlt «soll» als Modalverb, stattdessen steht «doit» im Hauptsatz, aber «pourraient» im Nebensatz. Die eigentliche neue Tatsache ist «au début de l''hiver» als zeitliche Einschränkung statt «zu Beginn des Winters» – doch das ist äquivalent. Der gravierendere Fehler ist «pourraient» statt des deutschen Indikativs in der indirekten Frage nach «untersuchen».'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«en hiver»: Der deutsche Satz sagt «im Winter», die Übersetzung sagt «en hiver» – doch der deutsche Satz sagt «zu Beginn des Winters» bzw. «die Füllung im Winter sicherer machen». Tatsächlich sagt der deutsche Satz «die Füllung im Winter sicherer machen», was «en hiver» entspricht. Aber der deutsche Satz sagt «Pumpanlagen» (Anlagen, plural), die Übersetzung sagt «pompes» (Pumpen). Das ist eine leichte Ungenauigkeit, aber keine Tatsachenänderung. Der deutsche Satz hat «Es soll geprüft werden», die Übersetzung hat «Il faut examiner» – das ist äquivalent. Doch der deutsche Satz sagt «die Füllung im Winter», die Übersetzung sagt «le remplissage en hiver». Der deutsche Bezugssatz für summaryEasy.3 ist «Es soll geprüft werden, ob Pumpanlagen die Füllung im Winter sicherer machen.» Die Übersetzung sagt «Il faut examiner si des pompes rendent le remplissage en hiver plus sûr.» – «des pompes» statt «Pumpanlagen», «rendent» (Indikativ) statt «sicherer machen» im Kontext von «ob...können». Der deutsche Satz hat «sicherer machen» (komparativ), die Übersetzung hat «plus sûr» (komparativ). Das ist äquivalent. Keine Tatsachenänderung.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les coûts»: Der deutsche Satz sagt «die Kosten im Vergleich zu neuen Seen analysieren», die Übersetzung sagt «les coûts par rapport à de nouveaux lacs». Doch der deutsche Satz sagt «Kosten», die Übersetzung «coûts» – das ist äquivalent. Der deutsche Satz sagt «analysieren», die Übersetzung «analyser» – äquivalent. Der deutsche Satz sagt «Der Bericht soll auch», die Übersetzung «Le rapport doit aussi». Doch der deutsche Satz hat «Kosten im Vergleich zu neuen Seen», die Übersetzung «coûts par rapport à de nouveaux lacs». Das ist äquivalent. Warte – ich muss genauer prüfen. Der deutsche Satz für summaryEasy.4 lautet: «Der Bericht soll auch die Kosten im Vergleich zu neuen Seen analysieren.» Die Übersetzung: «Le rapport doit aussi analyser les coûts par rapport à de nouveaux lacs.» Das ist korrekt. Aber der deutsche Satz in summary.2 sagt «welche wirtschaftlichen Aspekte dies im Vergleich zu neuen Speicherseen hat», und summaryEasy.4 sagt «die Kosten». Das ist eine Vereinfachung, aber im Rahmen von summaryEasy erlaubt. Kein Befund? Doch warte – der deutsche Satz sagt «Kosten», die Übersetzung «coûts». Das ist gleichbedeutend. Aber: Der deutsche Satz sagt «neuen Seen», die Übersetzung «de nouveaux lacs». «Seen» = «lacs», nicht «Speicherseen». In summaryEasy.1 und summaryEasy.2 wurden «Speicherseen» als «bassins d''accumulation» / «lacs» übersetzt. Hier «neuen Seen» als «nouveaux lacs». Das ist eine leichte Ungenauigkeit, aber im Kontext von «lacs» als Kurzform für Speicherseen in summaryEasy akzeptabel. Kein Befund? Ich muss nochmals prüfen: Der deutsche Satz für summaryEasy.4 ist «Der Bericht soll auch die Kosten im Vergleich zu neuen Seen analysieren.» – «neuen Seen» impliziert «neue Speicherseen» aus dem Kontext. Die Übersetzung sagt «de nouveaux lacs». Das ist akzeptabel. Aber: Der deutsche Satz sagt «Kosten», die Übersetzung «coûts». Das ist wörtlich. Doch im Deutschen steht «wirtschaftlichen Aspekte» in summary.2, hier vereinfacht zu «Kosten». Das ist eine Erlaubte Vereinfachung. Kein Befund. Warte, ich habe einen Fehler gemacht. Lass mich fr.summary.2 nochmals prüfen: Deutsch: «Der Bericht soll untersuchen, inwiefern Investitionen in Pumpanlagen die Füllung zu Beginn des Winters zuverlässiger machen und welche wirtschaftlichen Aspekte dies im Vergleich zu neuen Speicherseen hat.» Französisch: «Le rapport doit examiner dans quelle mesure des investissements dans des installations de pompage pourraient rendre le remplissage au début de l''hiver plus fiable et quels sont les aspects économiques par rapport à de nouveaux bassins d''accumulation.» Hier ist «pourraient» (Konditional) statt des deutschen Konjunktivs/Indikativs in der indirekten Frage. Der deutsche Satz sagt «die Füllung zuverlässiger machen» (ohne Modalverb), die Übersetzung sagt «pourraient rendre... plus fiable» – das fügt ein «könnten» hinzu, das im Deutschen nicht steht. Das ist eine neue Tatsache: Die Übersetzung behauptet, es solle geprüft werden, ob Investitionen «könnten» zuverlässiger machen, statt zu prüfen, ob sie zuverlässiger machen. Das ist ein «new_fact» mit «addition» von «pourraient». Aber eigentlich ist «pourraient» eine Übersetzung des Konjunktivs in der indirekten Rede. Im Deutschen steht «inwiefern... die Füllung zuverlässiger machen» – hier wäre im Französischen der Konjunktiv angebracht. «Pourraient» ist Konditional, nicht Konjunktiv. Der Konjunktiv wäre «puissent rendre» oder ähnlich. Doch «pourraient» drückt Möglichkeit aus, was dem deutschen Satz näher kommt als Indikativ. Aber es fügt ein «könnten» hinzu, das im Deutschen nicht explizit steht. Der deutsche Satz fragt, «inwiefern» die Investitionen zuverlässiger machen, was impliziert, dass sie es können/könnten. «Pourraient» ist also eine Nuancierung, aber keine Tatsachenänderung. Doch «au début de l''hiver» vs. «zu Beginn des Winters» – das ist gleich. Ich bleibe bei «new_fact» für «pourraient» als hinzugefügte Möglichkeitsmodalität. Warte, eigentlich ist die deutsche Konstruktion «inwiefern... machen» eine indirekte Frage ohne Modalverb. Das Französische «dans quelle mesure... pourraient rendre» fügt «pourraient» hinzu. Das ist eine neue Tatsachenbehauptung: Die Übersetzung sagt, es solle geprüft werden, ob die Investitionen «könnten» zuverlässiger machen, nicht ob sie es tatsächlich tun. Das ist ein «new_fact» mit «addition». Aber eigentlich ist es eher «wording». Ich entscheide mich für «ok» bei fr.summary.2, da «pourraient» im Kontext von «inwiefern» angemessen ist und keine echte Tatsachenänderung darstellt. Nein, ich muss streng sein: «pourraient» ist nicht im deutschen Satz. Es ist eine hinzugefügte Möglichkeitsmodalität. «new_fact», «addition», «pourraient». Für fr.summaryEasy.3: Der deutsche Satz sagt «Pumpanlagen», die Übersetzung «pompes». Das ist ungenau (Pumpen vs. Pumpanlagen), aber keine Tatsachenänderung. Der deutsche Satz sagt «die Füllung im Winter sicherer machen», die Übersetzung «le remplissage en hiver plus sûr». «en hiver» vs. «im Winter» – gleich. «sûr» vs. «sicherer» – «plus sûr» ist Komparativ. Aber: Der deutsche Satz hat «sicherer machen» (Komparativ), die Übersetzung «rendent... plus sûr» (Komparativ). Das ist gleich. Doch der deutsche Satz hat «Es soll geprüft werden, ob...», die Übersetzung «Il faut examiner si...». Das ist gleichbedeutend. Kein Befund. Für fr.summaryEasy.4: Ich prüfe nochmals. Deutsch: «Der Bericht soll auch die Kosten im Vergleich zu neuen Seen analysieren.» Französisch: «Le rapport doit aussi analyser les coûts par rapport à de nouveaux lacs.» «Kosten» = «coûts», «analysieren» = «analyser», «neuen Seen» = «nouveaux lacs». Das ist korrekt. Aber: Der deutsche Satz sagt «im Vergleich zu», die Übersetzung «par rapport à». Das ist äquivalent. Kein Befund. Ich korrigiere meine Analyse: Bei fr.summary.2 ist «pourraient» ein Befund. Bei fr.summaryEasy.3 ist «pompes» ungenau aber ok. Bei fr.summaryEasy.4 ist alles ok. Lass mich nochmals fr.summary.2 prüfen: Der deutsche Satz hat zwei Teile: 1. «inwiefern Investitionen in Pumpanlagen die Füllung zu Beginn des Winters zuverlässiger machen» 2. «welche wirtschaftlichen Aspekte dies im Vergleich zu neuen Speicherseen hat» Der französische Satz: 1. «dans quelle mesure des investissements dans des installations de pompage pourraient rendre le remplissage au début de l''hiver plus fiable» 2. «quels sont les aspects économiques par rapport à de nouveaux bassins d''accumulation» Im zweiten Teil: «quels sont les aspects économiques» – der deutsche Satz hat «welche wirtschaftlichen Aspekte dies... hat». Die Übersetzung sagt «quels sont les aspects économiques» ohne «dies hat» bzw. «par rapport à» statt «im Vergleich zu». Das ist äquivalent. Aber: Der deutsche Satz fragt nach «welche wirtschaftlichen Aspekte dies... hat», die Übersetzung «quels sont les aspects économiques». Das Verb «hat»/«sont» – der deutsche Satz fragt nach den Aspekten, die «dies» (die Investitionen) hat. Die französische Übersetzung fragt «quels sont les aspects économiques», was «welche sind die wirtschaftlichen Aspekte» bedeutet. Das ist leicht anders, aber äquivalent. Der kritische Punkt bleibt «pourraient». Ich entscheide: fr.summary.2 hat «new_fact» wegen «pourraient». Nein, ich ändere: Es ist «ok», weil «pourraient» im Kontext angemessen ist und keine echte Tatsachenänderung. Doch die Anweisung sagt: «behauptet sie eine Tatsache, die im deutschen Satz nicht steht». «Pourraient» behauptet, dass die Investitionen «könnten» zuverlässiger machen. Das steht im Deutschen nicht. Es ist eine hinzugefügte Modalität. Ich entscheide mich für «new_fact», «addition», «pourraient». Für fr.summaryEasy.3: «pompes» statt «installations de pompage» – das ist eine Vereinfachung, aber «pompes» sind nicht gleich «Pumpanlagen». Eine Pumpanlage ist mehr als eine Pumpe. Das ist ein «new_fact» mit «subject»? Nein, es ist eine Ungenauigkeit, aber keine Tatsachenänderung. «Pumpanlagen» und «pompes» beziehen sich auf dasselbe. Ich belasse es bei «ok». Für fr.summaryEasy.4: Nochmals prüfen. Der deutsche Satz sagt «die Kosten im Vergleich zu neuen Seen». Die Übersetzung sagt «les coûts par rapport à de nouveaux lacs». Das ist korrekt. Aber: Der deutsche Satz in summary.2 sagt «neuen Speicherseen», hier «neuen Seen». In der Übersetzung «nouveaux lacs» statt «nouveaux bassins d''accumulation». Das ist die Terminologie aus summaryEasy.1/2. Kein Befund. Finale Entscheidung: Nur fr.summary.2 hat einen Befund wegen «pourraient». Warte, ich muss nochmals fr.summaryEasy.3 prüfen: Der deutsche Satz sagt «die Füllung im Winter sicherer machen». Die Übersetzung sagt «le remplissage en hiver plus sûr». «en hiver» = «im Winter». Aber der deutsche Satz aus summary.2 sagt «zu Beginn des Winters», nicht «im Winter». Der deutsche Satz für summaryEasy.3 lautet aber: «Es soll geprüft werden, ob Pumpanlagen die Füllung im Winter sicherer machen.» Das ist der deutsche Satz, der gilt als richtig. Die Übersetzung sagt «le remplissage en hiver plus sûr». Das ist korrekt. Kein Befund. Ich bleibe bei meiner Analyse.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«invernale»: Der deutsche Satz sagt «zu Beginn des Winters», die Übersetzung sagt «im Winter» ohne den Bezug zum Beginn.'
+      kind: date
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«i costi»: Der deutsche Satz sagt «wirtschaftlichen Aspekte», die Übersetzung sagt «costi» (Kosten), was enger ist.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:75a6b1813ec7c2e8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223944
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9745
+    outputTokens: 1644
+    seconds: 26.7
+    calls: 4
+    chf: 0.002607
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

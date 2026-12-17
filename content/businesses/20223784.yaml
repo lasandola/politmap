@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 22.3784, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223784
+number: '22.3784'
+title:
+  de: Eine Flugticketabgabe für die zivile Luftfahrt
+  fr: Une taxe sur les billets d'avion pour l'aviation civile
+  it: Una tassa sui biglietti aerei per l'aviazione civile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung einer emissionsabhängigen Flugticketabgabe zur Deckung von Klimafolgeschäden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die gesetzlichen Grundlagen für eine emissionsabhängige Flugticketabgabe einführt, um einen Teil der Klimafolgeschäden abzudecken.
+      facts: [f1]
+    - text: Die Begründung schlägt eine Gestaltung nach Reisedistanz und Beförderungsklasse vor.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Abgabe auf Flugtickets.
+      facts: [f1]
+    - text: Die Höhe der Abgabe soll von den Emissionen abhängen.
+      facts: [f1]
+    - text: Das Geld soll für Schäden durch den Klimawandel sein.
+      facts: [f1]
+    - text: Der Bundesrat will diese Forderung ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande l'introduction d'une taxe sur les billets d'avion selon les émissions pour couvrir les dommages climatiques.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral introduise les bases légales relatives à une taxe sur les billets d'avion conçue en fonction des émissions, afin de couvrir une partie des dommages climatiques.
+      facts: [f1]
+    - text: Selon le développement, une conception en fonction de la distance de voyage et de la classe de transport est proposée.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une nouvelle taxe sur les billets d'avion.
+      facts: [f1]
+    - text: Le montant de la taxe doit dépendre des émissions.
+      facts: [f1]
+    - text: L'argent doit servir pour les dommages du changement climatique.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter cette demande.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di una tassa sui biglietti aerei in funzione delle emissioni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale introduca le basi giuridiche per una tassa sui biglietti aerei definita in funzione delle emissioni per coprire una parte dei danni climatici.
+      facts: [f1]
+    - text: Secondo la motivazione, si propone una definizione in funzione della distanza percorsa e della classe di viaggio.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede una nuova tassa sui biglietti aerei.
+      facts: [f1]
+    - text: L'importo della tassa deve dipendere dalle emissioni.
+      facts: [f1]
+    - text: Il denaro deve servire per i danni del clima.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere questa richiesta.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die gesetzlichen Grundlagen für eine emissionsabhängige Flugticketabgabe einführen, um Klimafolgeschäden abzudecken.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen für eine Flugticketabgabe einzuführen, die einen Teil der verursachten Klimafolgeschäden abdeckt und emissionsabhängig ausgestaltet ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt eine Gestaltung der Abgabe nach Reisedistanz und Beförderungsklasse vor.
+  quote: Die Flugticketabgabe soll emissionsabhängig nach Reisedistanz und Beförderungsklasse ausgestaltet werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Als Beispiel wird eine Abgabe von 20 Franken zuzüglich einem Rappen pro Flugkilometer genannt.
+  quote: Beispielsweise indem zum regulären Ticketpreis eine Abgabe pro Flugticket in der Höhe von 20.- zuzüglich einem Rappen pro zurückgelegtem Flugkilometer erhoben wird.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat orientiert er sich bei Massnahmen in der Luftfahrt an der EU und sieht eine Beimischquote für erneuerbare Flugtreibstoffe vor.
+  quote: Als neues Instrument ist eine Beimischquote für erneuerbare Flugtreibstoffe vorgesehen, die sich ebenfalls an den geplanten Massnahmen in der EU orientiert.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e8e54a07e2cd
+    kindHashes:
+      teaser: e1dd9fa9c6c9
+      summary: 90b387667db2
+      summaryEasy: 19c6ee18da4e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5648
+      outputTokens: 1183
+      seconds: 7.3
+      calls: 3
+      chf: 0.006938
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«in funzione delle emissioni»: Der deutsche Satz sagt ''zur Deckung von Klimafolgeschäden'', die Übersetzung lässt diesen Zweck weg'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuova»: Der deutsche Satz sagt nicht, dass die Abgabe ''neu'' ist'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:33c74ceacca7f678
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223784
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9613
+    outputTokens: 1153
+    seconds: 14.0
+    calls: 4
+    chf: 0.002384
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,240 @@
+# KI-Texte zu Geschäft 22.4519, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224519
+number: '22.4519'
+title:
+  de: Asyl. Nur so viele aufnehmen, wie an vorübergehend Aufgenommenen das Land verlassen
+  fr: Requérants d'asile. N'accepter que le même nombre que celui des personnes admises provisoirement qui quittent le pays
+  it: Asilo. Ammettere solo un numero di richiedenti pari a quello delle persone ammesse provvisoriamente che lasciano il Paese
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die Aufnahme von Asylsuchenden an die Zahl der ausreisenden vorübergehend Aufgenommenen zu koppeln.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der Asylgesetzgebung, damit maximal so viele Asylsuchende aufgenommen werden, wie vorübergehend Aufgenommene die Schweiz verlassen.
+      facts: [f1]
+    - text: Laut Bundesrat ist die Schweiz völkerrechtlich verpflichtet, Personen, die Schutz vor Verfolgung benötigen, diesen Schutz zu gewähren.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Aufnahme von Asylsuchenden begrenzen.
+      facts: [f1]
+    - text: Es sollen nur so viele Personen kommen, wie vorübergehend Aufgenommene das Land verlassen.
+      facts: [f1]
+    - text: Der Bundesrat sagt, die Schweiz muss Menschen vor Verfolgung schützen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande de lier l'admission des requérants d'asile au nombre de personnes admises à titre provisoire qui quittent le pays.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la législation sur l'asile afin que le nombre de requérants d'asile admis ne dépasse pas celui des personnes admises à titre provisoire qui quittent la Suisse.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, la Suisse est tenue, en vertu du droit international, d'accorder sa protection aux personnes qui font l'objet de persécutions.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut limiter l'admission des requérants d'asile.
+      facts: [f1]
+    - text: Seul le nombre de personnes quittant le pays comme admises à titre provisoire doit être admis.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que la Suisse doit protéger les personnes contre la persécution.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di legare l'accoglienza dei richiedenti l'asilo al numero di persone ammesse provvisoriamente che lasciano il Paese.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legislazione in materia d'asilo, affinché venga accolto al massimo un numero di richiedenti l'asilo pari a quello delle persone ammesse provvisoriamente che lasciano la Svizzera.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, la Svizzera è obbligata dal diritto internazionale a concedere protezione alle persone che necessitano di protezione dalla persecuzione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole limitare l'accoglienza dei richiedenti l'asilo.
+      facts: [f1]
+    - text: Devono arrivare solo tante persone quante ne partono tra le ammesse provvisoriamente.
+      facts: [f1]
+    - text: Il Consiglio federale dice che la Svizzera deve proteggere le persone dalla persecuzione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der Asylgesetzgebung, um die Aufnahme von Asylsuchenden an die Zahl der ausreisenden vorübergehend Aufgenommenen zu koppeln.
+  quote: Der Bundesrat wird beauftragt die Asylgesetzgebung so abzuändern, dass maximal nur so viele Asylsuchende in der Schweiz aufgenommen werden, wie die Schweiz an vorübergehend aufgenommenen verlassen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Asylwesen ausgenutzt werde und die Akzeptanz in der Bevölkerung aufgrund einer zu laxen Rückführungspolitik sinke.
+  quote: Das Asylwesen wird ausgenutzt. Viele Wirtschaftsmigranten kommen in unser Land, obwohl sie keine Aussicht auf Asyl haben. Trotzdem dürfen sie in der Schweiz bleiben.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Schweiz völkerrechtlich verpflichtet, Personen, die Schutz vor Verfolgung benötigen, diesen Schutz zu gewähren.
+  quote: Die Schweiz ist aufgrund der Flüchtlingskonvention (SR 0.142.30) völkerrechtlich verpflichtet, Personen, die Schutz vor Verfolgung benötigen, den notwendigen Schutz zu gewähren.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erläutert, dass eine vorläufige Aufnahme als Ersatzmassnahme dient, wenn eine rechtskräftige Wegweisung nicht vollziehbar ist.
+  quote: Die vorläufige Aufnahme stellt damit eine Ersatzmassnahme für eine nicht vollziehbare, rechtskräftige Wegweisungsverfügung dar.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind aktuell etwa 60 Prozent der Personen, die ein Asylgesuch einreichen, effektiv schutzbedürftig.
+  quote: Aktuell sind rund 60 Prozent aller Personen, welche in der Schweiz ein Asylgesuch einreichen, effektiv schutzbedürftig und erhalten Asyl oder eine vorläufige Aufnahme.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c4c10792e10e
+    kindHashes:
+      teaser: 18654558a24b
+      summary: ee47abcb2138
+      summaryEasy: 793198239c8b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5632
+      outputTokens: 1343
+      seconds: 10.4
+      calls: 3
+      chf: 0.007408
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«personnes quittant le pays comme admises à titre provisoire»: Der deutsche Satz sagt ''vorübergehend Aufgenommene das Land verlassen'', die Übersetzung macht daraus ''Personen, die das Land als vorübergehend Aufgenommene verlassen'' – die Struktur ''quittant le pays comme admises à titre provisoire'' ist unklar/verkehrt und legt nahe, dass das Verlassen des Landes die Form der Aufnahme bestimmt, nicht dass es sich um vorübergehend Aufgenommene handelt, die das Land verlassen.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:26591d26b594c98e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224519
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8960
+    outputTokens: 1402
+    seconds: 22.6
+    calls: 4
+    chf: 0.002353
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

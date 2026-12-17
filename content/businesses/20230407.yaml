@@ -1,0 +1,426 @@
+# KI-Texte zu Geschäft 23.407, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230407
+number: '23.407'
+title:
+  de: Gesundheitsfolgenabschätzung als Bestandteil der Botschaften zur Rechtsetzung
+  fr: Intégrer une évaluation de l'impact sur la santé dans les messages du Conseil fédéral
+  it: Valutazione d'impatto sulla salute quale parte integrante dei messaggi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Botschaften zur Rechtsetzung das Ergebnis einer Gesundheitsfolgenabschätzung enthalten.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Botschaften zur Rechtsetzung zusätzlich das Ergebnis einer Gesundheitsfolgenabschätzung enthalten müssen.
+      facts: [f1]
+    - text: Laut Begründung soll diese positive und negative Auswirkungen politischer Vorhaben auf die Gesundheit im Voraus einschätzen, auch ausserhalb des Gesundheitssektors.
+      facts: [f2]
+    - text: Laut Begründung fehlen solche Abschätzungen in den meisten Botschaften, da die aktuellen Vorgaben zu allgemein gefasst sind.
+      facts: [f4]
+    - text: Gemäss Begründung wird die Gleichstellungsfolgenabschätzung des Eidgenössischen Büros für die Gleichstellung von Frau und Mann (EBG) mit einem gestuften Vorgehen als Vorbild vorgeschlagen.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Regel für Botschaften zur Rechtsetzung.
+      facts: [f1]
+    - text: Diese Botschaften sollen eine Gesundheitsfolgenabschätzung enthalten.
+      facts: [f1]
+    - text: Laut Begründung sollen positive und negative Folgen für die Gesundheit im Voraus geschätzt werden.
+      facts: [f2]
+    - text: Laut Begründung gilt das auch für Politikbereiche ausserhalb des Gesundheitssektors.
+      facts: [f2]
+    - text: Laut Begründung dient das Eidgenössische Büro für die Gleichstellung von Frau und Mann als Vorbild.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les messages relatifs à la législation contiennent les résultats d'une évaluation de l'impact sur la santé.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les messages relatifs à la législation doivent en plus contenir les résultats d'une évaluation de l'impact sur la santé.
+      facts: [f1]
+    - text: Selon le développement, celle-ci doit évaluer de manière prospective les effets positifs et négatifs de projets politiques sur la santé, y compris en dehors du secteur de la santé.
+      facts: [f2]
+    - text: Selon le développement, de telles évaluations manquent dans la plupart des messages car les prescriptions actuelles sont formulées de manière trop générale.
+      facts: [f4]
+    - text: Selon le développement, l'analyse d'impact sur l'égalité entre femmes et hommes du Bureau fédéral de l'égalité entre femmes et hommes (BFEG), avec une procédure par étapes, est proposée comme modèle.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle règle pour les messages relatifs à la législation.
+      facts: [f1]
+    - text: Ces messages doivent contenir une évaluation de l'impact sur la santé.
+      facts: [f1]
+    - text: Selon le développement, les effets positifs et négatifs pour la santé doivent être estimés à l'avance.
+      facts: [f2]
+    - text: Selon le développement, cela s'applique aussi aux domaines politiques hors du secteur de la santé.
+      facts: [f2]
+    - text: Selon le développement, le Bureau fédéral de l'égalité entre femmes et hommes sert de modèle.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i messaggi per la legislazione contengano l'esito di una valutazione d'impatto sulla salute.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che i messaggi per la legislazione debbano contenere inoltre l'esito di una valutazione d'impatto sulla salute.
+      facts: [f1]
+    - text: Secondo la motivazione, questa dovrebbe valutare in anticipo le ripercussioni positive e negative di progetti politici sulla salute, anche al di fuori del settore sanitario.
+      facts: [f2]
+    - text: Secondo la motivazione, tali valutazioni mancano nella maggior parte dei messaggi poiché le prescrizioni attuali sono formulate in modo troppo generico.
+      facts: [f4]
+    - text: Secondo la motivazione, viene proposta come modello l'analisi d'impatto sull'uguaglianza di genere dell'Ufficio federale per l'uguaglianza fra donna e uomo (UFU) con un procedimento a fasi.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova regola per i messaggi per la legislazione.
+      facts: [f1]
+    - text: Questi messaggi dovrebbero contenere una valutazione d'impatto sulla salute.
+      facts: [f1]
+    - text: Secondo la motivazione, occorre valutare in anticipo le conseguenze positive e negative per la salute.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò vale anche per settori politici fuori da quello della salute.
+      facts: [f2]
+    - text: Secondo la motivazione, l'Ufficio federale per l'uguaglianza fra donna e uomo serve da modello.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative will das Parlamentsgesetz so ergänzen, dass Botschaften zur Rechtsetzung zusätzlich das Ergebnis einer Gesundheitsfolgenabschätzung enthalten müssen.
+  quote: Botschaften zum Erlass oder zur Änderung von rechtsetzenden Bestimmungen enthalten unter dem Titel "Auswirkungen" zusätzlich zu den bisher nachzuweisenden Auswirkungen das Ergebnis einer Gesundheitsfolgenabschätzung.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Gesundheitsfolgenabschätzung soll positive und negative Auswirkungen politischer Vorhaben auf die Gesundheit im Voraus einschätzen, auch ausserhalb des Gesundheitssektors.
+  quote: Die Gesundheitsfolgenabschätzung (GFA) zielt darauf ab, mögliche positive und negative Gesundheitsauswirkungen von politischen Vorhaben, insbesondere auch in Politikbereichen ausserhalb des Sektors Gesundheit, prospektiv abzuschätzen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Lebensbedingungen wie Umwelt, Bildung und Einkommen wesentlich für die Gesundheit der Bevölkerung sind.
+  quote: Wesentlich für Gesundheit und Wohlbefinden der Bevölkerung oder einzelner Personengruppen sind die Lebensbedingungen, insbesondere Umwelteinflüsse, Bildung, Beschäftigung, Einkommen, Wohnen, Nahrungsangebot, Frieden, soziale Lage, Chancengleichheit, soziale Unterstützung.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung fehlen Abschätzungen der Auswirkungen auf die menschliche Gesundheit in den meisten Botschaften, da die aktuellen Vorgaben zu allgemein gefasst sind.
+  quote: Diese sehr allgemein gehaltene Anweisung lässt nicht unbedingt an Gesundheitsfolgen denken, und in der Tat fehlt eine Abschätzung der Auswirkungen auf die menschliche Gesundheit in den meisten Botschaften.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Als Vorbild für die Umsetzung wird die Gleichstellungsfolgenabschätzung mit einem gestuften Vorgehen aus Vorprüfung und Hauptprüfung vorgeschlagen.
+  quote: 'Das Eidgenössische Büro für die Gleichstellung von Frau und Mann hat 2017 ein Verfahren "Gleichstellungsfolgenabschätzung in Gesetzgebungsprojekten" entwickelt, samt drei Arbeitsinstrumenten. Sie erlauben ein gestuftes Vorgehen: Zuerst die Vorprüfung, danach nur bei Bedarf die Hauptprüfung.'
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 632 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 148 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 699 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 662 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 3c8a23540786
+    kindHashes:
+      teaser: d9b6b686092f
+      summary: 1b15840c79ab
+      summaryEasy: 54c1751da463
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7015
+      outputTokens: 1784
+      seconds: 22.8
+      calls: 3
+      chf: 0.009561
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«doivent en plus contenir»: Der deutsche Satz sagt ''müssen ... enthalten'', die Übersetzung fügt ''en plus'' hinzu, was ''außerdem/noch dazu'' bedeutet und eine zusätzliche Forderung impliziert, während ''zusätzlich'' im Deutschen sich auf den Inhalt bezieht, nicht auf eine weitere Forderung'
+      kind: negation
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«avec une procédure par étapes»: Der deutsche Satz sagt ''mit einem gestuften Vorgehen'' als Teil der Beschreibung des Vorbilds, die Übersetzung fügt ''avec une procédure par étapes'' hinzu, was zwar ähnlich klingt, aber die Struktur ändert – jedoch ist ''gestuftes Vorgehen'' im Deutschen enthalten, also keine Hinzufügung. Korrektur: ''gestuftes Vorgehen'' = ''procédure par étapes'', doch die Übersetzung sagt ''avec une procédure par étapes'', was ''mit einem gestuften Vorgehen'' entspricht. Prüfung: Der deutsche Satz hat ''mit einem gestuften Vorgehen'' direkt nach EBG, die französische Übersetzung hat ''avec une procédure par étapes'' nach BFEG. Dies ist korrekt.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:36+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:d994ebf4bc546dc8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230407
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: ebg
+    version: 0.2.0
+    kind: Amt
+    de:
+      name: Eidgenössisches Büro für die Gleichstellung von Frau und Mann
+      abbreviation: EBG
+    fr:
+      name: Bureau fédéral de l'égalité entre femmes et hommes
+      abbreviation: BFEG
+    it:
+      name: Ufficio federale per l'uguaglianza fra donna e uomo
+      abbreviation: UFU
+  usage:
+    inputTokens: 12101
+    outputTokens: 2196
+    seconds: 38.3
+    calls: 5
+    chf: 0.003299
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 1'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 2'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 4'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 5'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 1'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 1'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 2'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 2'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: 'Zahl ohne Beleg: 5'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 9
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,252 @@
+# KI-Texte zu Geschäft 23.4486, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234486
+number: '23.4486'
+title:
+  de: Einheitliche Meldepflicht bei der Tierverkehrsdatenbank
+  fr: Banque de données sur le trafic des animaux. Pour une harmonisation de l’obligation de notification
+  it: Uniformare l’obbligo di notifica per la banca dati sul traffico di animali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine einheitliche Meldepflicht für Equiden in der Tierverkehrsdatenbank.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Meldevorschriften für Equiden in der Tierseuchenverordnung an die Bedingungen für Klauentiere anpasst und die Zuständigkeit für die Meldung auf die Tierhaltenden überträgt.
+      facts: [f1, f4]
+    - text: Zudem soll die Einzeltiererfassung bei Schweinen geprüft werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für die Meldung von Pferden und Eseln.
+      facts: [f1, f3]
+    - text: Laut Begründung soll die Meldung wie bei Rindern oder Schweinen ablaufen.
+      facts: [f1, f3]
+    - text: Laut Begründung sollen die Tierhaltenden die Meldung machen.
+      facts: [f4]
+    - text: Auch eine Einzel-Erfassung von Schweinen soll geprüft werden.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une motion demande une obligation de notification uniforme pour les équidés dans la banque de données sur le trafic des animaux.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande que le Conseil fédéral adapte les prescriptions de notification applicables aux équidés dans l'ordonnance sur les épizooties aux conditions pour les animaux à onglons et qu'il transfère la compétence de la notification aux détenteurs d'animaux.
+      facts: [f1, f4]
+    - text: En outre, le bien-fondé du recensement individuel des porcs doit être examiné.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour la notification des chevaux et des ânes.
+      facts: [f1, f3]
+    - text: Selon le développement, la notification doit être comme pour les bovins ou les porcs.
+      facts: [f1, f3]
+    - text: Selon le développement, les détenteurs d'animaux doivent faire la notification.
+      facts: [f4]
+    - text: Le recensement individuel des porcs doit aussi être examiné.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Una mozione chiede l'uniformazione dell'obbligo di notifica per gli equidi nella banca dati sul traffico di animali.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede che il Consiglio federale adatti nell'ordinanza sulle epizoozie le prescrizioni in materia di notifica degli equidi alle condizioni previste per gli animali a unghia fessa e che trasferisca la responsabilità della notifica ai detentori di animali.
+      facts: [f1, f4]
+    - text: Inoltre deve essere esaminata la registrazione dei singoli animali per i suini.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per la notifica di cavalli e asini.
+      facts: [f1, f3]
+    - text: Secondo la motivazione, la notifica deve avvenire come per bovini o suini.
+      facts: [f1, f3]
+    - text: Secondo la motivazione, i detentori di animali devono fare la notifica.
+      facts: [f4]
+    - text: Deve essere esaminata anche la registrazione individuale dei suini.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Meldevorschriften für Equiden in der Tierseuchenverordnung so anpassen, dass Zu- und Abgänge denselben Bedingungen wie bei Klauentieren unterliegen.
+  quote: Der Bundesrat wird beauftragt, die Meldevorschriften für Equiden in der Tierseuchenverordnung so anzupassen, dass beim Zu- und Abgang von Equiden die gleichen Bedingungen einzuhalten sind wie bei den Klauentieren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Einzeltiererfassung bei Schweinen soll geprüft werden.
+  quote: Zudem ist die Einzeltiererfassung bei den Schweinen zu prüfen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Meldefrist für Equiden derzeit 30 Tage beträgt, während sie für Klauentiere drei Tage beträgt.
+  quote: Gemäss der Tierseuchengesetzgebung muss jeder Zu- und Abgang von Klauentieren (Rinder, Schafe, Ziegen, Schweine) innert drei Tagen durch die Tierhalterin oder den Tierhalter an die TVD gemeldet werden. Eine Ausnahme bilden die Equiden (Pferde, Esel). Das Verstellen von Equiden muss erst nach 30 Tagen gemeldet werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Zuständigkeit für die Meldung von Equiden soll von den Eigentümern auf die Tierhaltenden übertragen werden.
+  quote: Die Zuständigkeit für die Meldung von Equiden ist deshalb an die Tierhaltenden zu delegieren.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bund, die Identitas AG und die Schweinebranche prüfen derzeit ein Pilotprojekt zur Einführung einer Einzeltierkennzeichnung von Schweinen mittels elektronischer Ohrmarken.
+  quote: Der Bund, die Identitas AG und die Schweinebranche prüfen aktuell (Januar 2024) ein Pilotprojekt zur Einführung einer Einzeltierkennzeichnung von Schweinen mittels elektronischer Ohrmarken.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 035707c663ef
+    kindHashes:
+      teaser: 298e392982f5
+      summary: 747810fd7cde
+      summaryEasy: 897de81e5bd8
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5754
+      outputTokens: 1198
+      seconds: 9.5
+      calls: 3
+      chf: 0.007046
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«bien-fondé»: Der deutsche Satz sagt nur, dass die Einzeltiererfassung geprüft werden soll, nicht dass deren Sinn oder Nutzen (bien-fondé) geprüft werden soll.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«o suini»: Der deutsche Satz nennt nur Rinder, nicht Schweine.'
+      kind: addition
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Umsetzung der Motion für Equidenhaltende zu einer Mehrbelastung führen, insbesondere durch zusätzliche Gebühren für die Anpassung und den Betrieb der Tierverkehrsdatenbank.
+  quote: Für die Equidenhaltenden wird die Umsetzung dieser Motion allerdings zu einer nicht zu unterschätzenden Mehrbelastung führen. Insbesondere werden die für die Umsetzung der Motion erforderlichen Anpassungen der Tierverkehrsdatenbank (TVD) zur Meldung der Zu- und Abgänge und deren Betrieb durch die Identitas AG (Betreiberin der TVD) mit zusätzlichen Gebühren zu finanzieren sein, die bei den Equidenhaltenden zu erheben sind
+  reason: Zitat hat 424 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3649a9b1853e1cb9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234486
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11475
+    outputTokens: 1667
+    seconds: 25.9
+    calls: 5
+    chf: 0.002962
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

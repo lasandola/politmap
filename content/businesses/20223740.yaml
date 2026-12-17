@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 22.3740, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223740
+number: '22.3740'
+title:
+  de: Fertig mit Benachteiligungen von Menschen mit Behinderungen
+  fr: En finir avec les inégalités frappant les personnes handicapées
+  it: Porre fine agli svantaggi per le persone con disabilità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Teilrevision des Behindertengleichstellungsgesetzes zum besseren Schutz von Menschen mit Behinderungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Teilrevision des Behindertengleichstellungsgesetzes, um den Schutz von Menschen mit Behinderungen gegenüber privaten Dienstleistungsanbietern zu erhöhen.
+      facts: [f1]
+    - text: Laut Begründung sind private Anbieter derzeit nicht verpflichtet, öffentlich zugängliche Dienstleistungen anzupassen, und Betroffene können keine Beseitigung der Diskriminierung verlangen.
+      facts: [f2, f3]
+    - text: Der Bundesrat verweist auf das Schwerpunktprogramm Selbstbestimmtes Leben und plant für Ende 2022 eine Gesamtbetrachtung der Behindertenpolitik.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung des Behindertengleichstellungsgesetzes.
+      facts: [f1]
+    - text: Menschen mit Behinderungen sollen besser vor Benachteiligungen durch private Anbieter geschützt werden.
+      facts: [f1]
+    - text: Laut Begründung müssen private Anbieter ihre Dienste aktuell nicht anpassen.
+      facts: [f2]
+    - text: Laut Begründung können Betroffene keine Beseitigung der Diskriminierung verlangen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une révision partielle de la loi sur l'égalité pour les handicapés pour mieux protéger les personnes handicapées.
+      facts: [f1]
+    summary:
+    - text: La motion demande une révision partielle de la loi sur l'égalité pour les handicapés afin de renforcer la protection des personnes handicapées face aux prestataires de services privés.
+      facts: [f1]
+    - text: Selon le développement, les prestataires privés ne sont actuellement pas tenus d'adapter les prestations accessibles au public et les personnes concernées ne peuvent pas demander l'élimination de la discrimination.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral renvoie au programme prioritaire Autonomie et prévoit un examen global de la politique en faveur des personnes handicapées pour fin 2022.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une modification de la loi sur l'égalité pour les handicapés.
+      facts: [f1]
+    - text: Les personnes handicapées doivent être mieux protégées contre les discriminations des prestataires privés.
+      facts: [f1]
+    - text: Selon le développement, les prestataires privés ne doivent pas adapter leurs services actuellement.
+      facts: [f2]
+    - text: Selon le développement, les personnes concernées ne peuvent pas demander la fin de la discrimination.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una revisione parziale della legge sui disabili per proteggere meglio le persone con disabilità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una revisione parziale della legge sui disabili allo scopo di rafforzare la protezione delle persone con disabilità dagli svantaggi nell'accesso a servizi di fornitori privati.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente gli enti privati non sono obbligati ad adattare i loro servizi accessibili al pubblico e le persone interessate non possono chiedere l'eliminazione della discriminazione.
+      facts: [f2, f3]
+    - text: Il Consiglio federale rimanda al programma tematico «Vita autodeterminata» e prevede per la fine del 2022 un'analisi complessiva della politica in favore delle persone disabili.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede una modifica della legge sui disabili.
+      facts: [f1]
+    - text: Le persone con disabilità devono essere meglio protette dai fornitori privati.
+      facts: [f1]
+    - text: Secondo la motivazione, i fornitori privati non devono adattare i servizi.
+      facts: [f2]
+    - text: Secondo la motivazione, le persone colpite non possono chiedere di eliminare la discriminazione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Teilrevision des Behindertengleichstellungsgesetzes, um den Schutz von Menschen mit Behinderungen gegenüber privaten Dienstleistungsanbietern zu erhöhen.
+  quote: Der Bundesrat wird beauftragt, einen Entwurf für eine Teilrevision des Behindertengleichstellungsgesetzes (SR 151.3) vorzulegen, um den Schutz von Menschen mit Behinderungen vor Benachteiligungen durch private Dienstleistungsanbieter zu verstärken.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt aus, dass private Anbieter derzeit nicht verpflichtet sind, öffentlich zugängliche Dienstleistungen an die Bedürfnisse von Menschen mit Behinderungen anzupassen.
+  quote: Aktuell werden jedoch Private im Gegensatz zum Gemeinwesen durch das BehiG nicht verpflichtet, ihre öffentlich zugänglichen Dienstleistungen an die Bedürfnisse von Menschen mit Behinderungen anzupassen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung können betroffene Personen derzeit nur eine Entschädigung von maximal 5000 Franken fordern, aber keine Beseitigung der Diskriminierung.
+  quote: Menschen mit Behinderungen können nicht die Beseitigung der Diskriminierung verlangen, sondern lediglich eine Entschädigung von max. 5000 Franken.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf das 2018 beschlossene Schwerpunktprogramm Selbstbestimmtes Leben zur Verbesserung des Zugangs zu Dienstleistungen.
+  quote: Das Schwerpunktprogramm "Selbstbestimmtes Leben", das der Bundesrat 2018 beschlossen hat, sieht denn auch Massnahmen vor, um diesen Zugang weiter zu verbessern.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat plant für Ende 2022 eine Gesamtbetrachtung der Behindertenpolitik, um über weitere gesetzgeberische Massnahmen zu entscheiden.
+  quote: Der Bundesrat wird Ende 2022 eine Gesamtbetrachtung der Behindertenpolitik vornehmen, in deren Rahmen die von der Motion aufgeworfenen Fragen vertieft und im gesamten Kontext der Förderung der Gleichstellung von Menschen mit Behinderungen beurteilt werden können.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 24.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 606 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 635 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 5925bae6cef1
+    kindHashes:
+      teaser: 7a3ab492056b
+      summary: b8685a0192a1
+      summaryEasy: 2d669013e063
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6313
+      outputTokens: 1586
+      seconds: 12.9
+      calls: 3
+      chf: 0.008546
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ne doivent pas adapter»: Der deutsche Satz sagt, private Anbieter müssen ihre Dienste aktuell nicht anpassen (nicht verpflichtet), die Übersetzung sagt, sie dürfen sie nicht anpassen (Verbot).'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dai fornitori privati»: Der deutsche Satz sagt nur ''besser geschützt werden'', nicht spezifisch ''von privaten Anbietern'' – der italienische Satz fügt ''dai fornitori privati'' hinzu, was im deutschen Satz nicht steht (im Kontext der Gesamtdarstellung zwar impliziert, aber nicht in diesem konkreten Satz).'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«non devono»: Der deutsche Satz sagt ''müssen... nicht'' (nicht verpflichtet), der italienische Satz sagt ''non devono'' (dürfen nicht/haben nicht zu), was eine andere Bedeutung hat – ''müssen nicht'' = keine Pflicht, ''non devono'' = Untersagung oder falsche Modalität.'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:16db09552fd96bb7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223740
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11454
+    outputTokens: 1753
+    seconds: 27.7
+    calls: 5
+    chf: 0.002992
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

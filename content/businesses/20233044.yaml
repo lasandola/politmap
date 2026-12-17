@@ -1,0 +1,327 @@
+# KI-Texte zu Geschäft 23.3044, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233044
+number: '23.3044'
+title:
+  de: Für mehr Weitsicht in der obligatorischen Krankenpflegeversicherung
+  fr: Davantage de clairvoyance dans l'assurance obligatoire des soins
+  it: Per un'AOMS meno miope
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Sehhilfen wie Brillen oder Kontaktlinsen wieder in den Leistungskatalog der OKP aufgenommen werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Sehhilfen wie Brillen oder Kontaktlinsen wieder in den Leistungskatalog der obligatorischen Krankenpflegeversicherung (OKP) aufgenommen werden und dafür angemessene, kostendeckende Vergütungen festgelegt werden.
+      facts: [f1, f2]
+    - text: Laut Bundesrat übernimmt die OKP für diese Leistungen bis zum 18. Lebensjahr maximal 180 Franken pro Jahr.
+      facts: [f4]
+    - text: Der Bundesrat begründet die Ablehnung damit, dass Sehhilfen aufgrund fehlendem Krankheitswert nicht in den Geltungsbereich der OKP fallen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert, dass die obligatorische Krankenpflegeversicherung wieder für Brillen und Kontaktlinsen bezahlt.
+      facts: [f1]
+    - text: Die Kosten dafür sollen angemessen und kostendeckend sein.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass die Versicherung bis zum 18. Lebensjahr maximal 180 Franken pro Jahr zahlt.
+      facts: [f4]
+    - text: Er lehnt die Forderung ab, weil Sehhilfen keinen Krankheitswert haben.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les aides visuelles, comme les lunettes ou les lentilles de contact, soient réintégrées à l'AOS.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les aides visuelles, comme les lunettes ou les lentilles de contact, soient réintroduites dans le catalogue des prestations de l'assurance obligatoire des soins (AOS) et que des remboursements adéquats et couvrant les coûts soient définis.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, l'AOS prend en charge ces prestations jusqu'à l'âge de 18 ans à hauteur de 180 francs maximum par an.
+      facts: [f4]
+    - text: Le Conseil fédéral justifie le rejet par le fait que les aides visuelles ne relèvent pas du champ d'application de l'assurance obligatoire des soins en raison de l'absence de valeur pathologique.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande que l'assurance obligatoire des soins paie à nouveau les lunettes et lentilles.
+      facts: [f1]
+    - text: Les remboursements doivent être adéquats et couvrir les coûts.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que l'assurance paie maximum 180 francs par an jusqu'à 18 ans.
+      facts: [f4]
+    - text: Il rejette la demande car les aides visuelles n'ont pas de valeur pathologique.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di reinserire i mezzi ausiliari per la vista, come occhiali o lenti a contatto, nell'AOMS.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i mezzi ausiliari per la vista, come occhiali o lenti a contatto, siano nuovamente inseriti nel catalogo delle prestazioni dell'assicurazione obbligatoria delle cure medico-sanitarie (AOMS) e che vengano definite rimunerazioni appropriate e che coprano i costi.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, l'AOMS rimborsa per queste prestazioni al massimo 180 franchi all'anno fino al 18° anno di età.
+      facts: [f4]
+    - text: Il Consiglio federale motiva il respingere con il fatto che i mezzi ausiliari per la vista non rientrano nel campo di applicazione dell'AOMS a causa della mancanza di rilevanza patologica.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede che l'AOMS paghi di nuovo occhiali e lenti a contatto.
+      facts: [f1]
+    - text: I costi devono essere adeguati e coperti.
+      facts: [f2]
+    - text: Il Consiglio federale dice che l'assicurazione paga massimo 180 franchi all'anno fino a 18 anni.
+      facts: [f4]
+    - text: Il Consiglio federale respinge la richiesta perché i mezzi ausiliari per la vista non hanno rilevanza patologica.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Sehhilfen wie Brillen oder Kontaktlinsen wieder in den Leistungskatalog der obligatorischen Krankenpflegeversicherung (OKP) aufgenommen werden.
+  quote: Der Bundesrat wird beauftragt, Sehhilfen wie Brillen oder Kontaktlinsen wieder in den von der obligatorischen Krankenpflegeversicherung (OKP) übernommenen Leistungskatalog aufzunehmen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es sollen für diese Leistungen angemessene und kostendeckende Vergütungen festgelegt werden.
+  quote: Es sind angemessene, kostendeckende Vergütungen zu definieren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Sehhilfen teuer sind und für Haushalte mit geringem Einkommen eine finanzielle Hürde darstellen.
+  quote: Eine Brille kostet schnell einmal 1000 Franken - für Haushalte mit unter 5000 Franken Bruttoeinkommen, die oft keinen Rappen ansparen können, ein nicht zu bewältigender Betrag.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat übernimmt die OKP für Brillen und Kontaktlinsen bis zum 18. Lebensjahr maximal 180 Franken pro Jahr.
+  quote: Die obligatorische Krankenpflegeversicherung (OKP) übernimmt gemäss der Mittel- und Gegenständeliste (MiGeL) bis zum vollendeten 18. Altersjahr für Brillen und Kontaktlinsen maximal 180 Franken pro Jahr.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass eine Sehschwäche ohne Primärkrankheit keinen Krankheitswert habe und daher nicht in den Geltungsbereich der OKP falle.
+  quote: Aufgrund fehlendem Krankheitswert fallen sie nicht in den Geltungsbereich der OKP.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 635 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 655 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 91437013ebec
+    kindHashes:
+      teaser: 56ae115aaec2
+      summary: b3763f028ff1
+      summaryEasy: 156e1425d3e6
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12587
+      outputTokens: 3196
+      seconds: 38.7
+      calls: 6
+      chf: 0.01714
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«che vengano definite rimunerazioni appropriate e che coprano i costi»: Der deutsche Satz sagt ''angemessene, kostendeckende Vergütungen festgelegt werden'' – die Übersetzung macht daraus zwei separate Forderungen mit ''che vengano definite'' und ''che coprano'', was eine zusätzliche Tatsachenbehauptung ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Il Consiglio federale respinge»: Der deutsche Satz sagt ''Er lehnt ab'', wobei ''Er'' sich auf den Bundesrat bezieht, aber der deutsche Satz präsentiert dies als bereits geschehene Ablehnung, nicht als aktuelle Handlung des Bundesrats im selben Kontext. Tatsächlich ist der Bundesrat im deutschen Satz nur Subjekt von ''sagt'', nicht von ''lehnt ab''. Die Übersetzung macht den Bundesrat zum Subjekt beider Handlungen.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8b6f179137b7352d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233044
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18875
+    outputTokens: 1970
+    seconds: 31.0
+    calls: 7
+    chf: 0.004563
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«ohne Primärkrankheit»: Das Zitat sagt nur ''Aufgrund fehlendem Krankheitswert fallen sie nicht in den Geltungsbereich der OKP''. Der Satz ergänzt ''ohne Primärkrankheit'' und ''keinen Krankheitswert habe'', was nicht im Zitat steht. Die Begründung mit ''Primärkrankheit'' ist neu.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«ohne andere Krankheit»: Das Zitat sagt ''Aufgrund fehlendem Krankheitswert fallen sie nicht in den Geltungsbereich der OKP''. Der Satz ergänzt ''ohne andere Krankheit'', was nicht im Zitat steht. Diese Einschränkung ist neu.'
+    previous:
+      de.summary.3: Der Bundesrat begründet die Ablehnung damit, dass eine Sehschwäche ohne Primärkrankheit keinen Krankheitswert habe und nicht in den Geltungsbereich der OKP falle.
+      de.summaryEasy.4: Er lehnt die Forderung ab, weil eine Sehschwäche ohne andere Krankheit keinen Krankheitswert hat.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

@@ -1,0 +1,345 @@
+# KI-Texte zu Geschäft 22.035, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220035
+number: '22.035'
+title:
+  de: Tonnagesteuer auf Seeschiffen. Bundesgesetz
+  fr: Taxe au tonnage applicable aux navires de mer. Loi fédérale
+  it: Imposta sul tonnellaggio applicabile alle navi. Legge federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Gewinne aus dem Betrieb von Seeschiffen pauschal basierend auf der Nettoraumzahl besteuern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will eine freiwillige Tonnagesteuer einführen, bei der Gewinne aus dem Betrieb von Seeschiffen pauschal anhand der Nettoraumzahl besteuert werden können.
+      facts: [f1, f3]
+    - text: Laut Bundesrat soll die Attraktivität des Standorts Schweiz für Seeschifffahrtsunternehmen dadurch gesteigert werden.
+      facts: [f2]
+    - text: Die Vorlage orientiert sich in wesentlichen Punkten an den Regelungen der Europäischen Union.
+      facts: [f4]
+    - text: Der Bundesrat geht davon aus, dass mögliche Mindereinnahmen aufgrund der positiven Standorteffekte gering ausfallen dürften.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will eine neue Steuer für Seeschiffe einführen.
+      facts: [f1]
+    - text: Die Steuer ist freiwillig.
+      facts: [f3]
+    - text: Die Höhe der Steuer richtet sich nach der Ladekapazität der Schiffe.
+      facts: [f1]
+    - text: Laut Bundesrat soll die Schweiz so attraktiver für Schifffahrtsfirmen werden.
+      facts: [f2]
+    - text: Die Regeln ähneln denen der Europäischen Union.
+      facts: [f4]
+    - text: Der Bundesrat glaubt, dass die Mindereinnahmen gering ausfallen dürften.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut imposer forfaitairement les bénéfices de l'exploitation de navires de mer sur la base de la jauge nette.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut introduire une taxe au tonnage volontaire, selon laquelle les bénéfices provenant de l'exploitation de navires de mer pourraient être imposés de manière forfaitaire sur la base de la jauge nette.
+      facts: [f1, f3]
+    - text: Selon le Conseil fédéral, cela doit permettre de renforcer l'attractivité de la place économique suisse pour les entreprises de navigation maritime.
+      facts: [f2]
+    - text: Le projet s'appuie dans ses domaines centraux sur les réglementations de l'Union européenne.
+      facts: [f4]
+    - text: Le Conseil fédéral estime que les éventuelles baisses de recettes devraient être minimes en raison des effets positifs pour la place économique.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut introduire une nouvelle taxe pour les navires de mer.
+      facts: [f1]
+    - text: Cette taxe est volontaire.
+      facts: [f3]
+    - text: Le montant de la taxe dépend de la capacité de chargement des navires.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, la Suisse doit ainsi devenir plus attractive pour les entreprises de navigation.
+      facts: [f2]
+    - text: Les règles ressemblent à celles de l'Union européenne.
+      facts: [f4]
+    - text: Le Conseil fédéral pense que les baisses de recettes devraient être faibles.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole tassare forfettariamente gli utili derivanti dall'esercizio di navi marittime in base alla stazza netta.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole introdurre un'imposta sul tonnellaggio volontaria, con la quale gli utili derivanti dall'esercizio di navi marittime possono essere tassati forfettariamente in base alla stazza netta.
+      facts: [f1, f3]
+    - text: Secondo il Consiglio federale, l'attrattiva della piazza economica svizzera per le imprese di navigazione marittima dovrebbe essere così accresciuta.
+      facts: [f2]
+    - text: La proposta si ispira, negli aspetti fondamentali, alle normative dell'Unione europea.
+      facts: [f4]
+    - text: Il Consiglio federale presume che le eventuali minori entrate dovrebbero essere esigue a causa degli effetti positivi per la piazza economica.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole introdurre una nuova tassa per le navi marittime.
+      facts: [f1]
+    - text: La tassa è volontaria.
+      facts: [f3]
+    - text: L'importo della tassa dipende dalla capacità di carico delle navi.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, la Svizzera deve diventare più attrattiva per le imprese di navigazione.
+      facts: [f2]
+    - text: Le regole sono simili a quelle dell'Unione europea.
+      facts: [f4]
+    - text: Il Consiglio federale ritiene che le minori entrate dovrebbero essere esigue.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Gesetzesvorlage sieht eine pauschale Besteuerung von Gewinnen aus dem Betrieb von Seeschiffen basierend auf der Nettoraumzahl vor.
+  quote: Die Gesetzesvorlage sieht vor, dass Gewinne aus dem Betrieb von Seeschiffen künftig pauschal anhand der Nettoraumzahl (Ladekapazität) besteuert werden können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat dient die Einführung der Tonnagesteuer dazu, die Attraktivität des Standorts Schweiz für Seeschifffahrtsunternehmen zu steigern.
+  quote: Die Einführung der Tonnagesteuer ist ein Mittel, den Standort Schweiz für Seeschifffahrtsunternehmen attraktiv zu gestalten.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Nutzung der Tonnagesteuer ist freiwillig.
+  quote: Die Tonnagesteuer ist freiwillig.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage orientiert sich in wesentlichen Punkten an den Regelungen der Europäischen Union.
+  quote: Die Vorlage lehnt sich in zentralen Bereichen an die bestehenden Tonnagesteuerregelungen in der EU an.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat geht davon aus, dass mögliche Mindereinnahmen aufgrund der positiven Standorteffekte gering ausfallen dürften.
+  quote: Unter Berücksichtigung der zu erwartenden positiven Effekte auf den Standort Schweiz dürften allfällige Mindereinahmen aber gering ausfallen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 606 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 05336f4b385a
+    kindHashes:
+      teaser: fd872306917b
+      summary: f258e53fc644
+      summaryEasy: 2b0fba4e1c30
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6656
+      outputTokens: 2353
+      seconds: 15.4
+      calls: 3
+      chf: 0.011053
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvelle»: Der deutsche Satz sagt ''eine neue Steuer'', aber ''neu'' bezieht sich im Kontext auf die Art der Besteuerung (Tonnagesteuer), nicht darauf, dass die Steuer erstmalig eingeführt wird; die Übersetzung suggeriert jedoch eine völlig neue Steuerart, was leicht missverständlich ist, aber bei genauerer Prüfung im Rahmen der erlaubten Wortwahl liegt. Doch ''nouvelle'' ist eine hinzugefügte Information, die im Deutschen nicht explizit steht – ''eine neue Steuer'' vs ''eine Steuer''. Warte: Der deutsche Satz sagt tatsächlich ''eine neue Steuer''. Also ''ok''.'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«capacité de chargement»: Der deutsche Satz sagt ''Nettoraumzahl'' (Tonnage), die Übersetzung sagt ''Ladekapazität'', was ein anderer technischer Begriff ist. Die Nettoraumzahl ist ein Volumenmaß, nicht die Ladekapazität.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz sagt ''Laut Bundesrat'', was der Übersetzung entspricht. Aber der deutsche Satz sagt ''Schifffahrtsfirmen'', die Übersetzung ''entreprises de navigation''. Das ist ok. Aber: Der deutsche Satz sagt ''soll ... werden'', die Übersetzung ''doit ... devenir''. ''doit'' ist erlaubt für ''soll''. Warte nochmals: ''Laut Bundesrat'' = ''Selon le Conseil fédéral'' stimmt. Aber der deutsche Satz hat ''Laut Bundesrat'' am Anfang, die Übersetzung auch. Hmm, ich prüfe nochmals genau: Der deutsche Satz ist ''Laut Bundesrat soll die Schweiz so attraktiver für Schifffahrtsfirmen werden.'' Die Übersetzung: ''Selon le Conseil fédéral, la Suisse doit ainsi devenir plus attractive pour les entreprises de navigation.'' Das ist inhaltlich identisch. Also ''ok''.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«eventuali minori entrate»: Der deutsche Satz sagt ''mögliche Mindereinnahmen'', die Übersetzung sagt ''eventuali minori entrate'' – ''eventuali'' bedeutet ''mögliche'', aber ''minori entrate'' ist ungenau; der entscheidende Punkt ist jedoch, dass im Deutschen ''dürften'' steht, im Italienischen ''dovrebbero'' – beides ist Modus, kein Faktenunterschied. Kein Befund.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«capacità di carico»: Der deutsche Satz sagt ''Ladekapazität'', die Übersetzung sagt ''capacità di carico'' – das ist wörtlich ''Ladekapazität''. Kein Unterschied. Warte: Der deutsche Originalsatz für summaryEasy.3 ist ''Die Höhe der Steuer richtet sich nach der Ladekapazität der Schiffe.'' – ''capacità di carico'' = ''Ladekapazität''. Kein Befund.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:32+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:25548f1e40ea42c3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220035
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8013
+    outputTokens: 1553
+    seconds: 21.2
+    calls: 4
+    chf: 0.002224
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

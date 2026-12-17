@@ -1,0 +1,268 @@
+# KI-Texte zu Geschäft 23.3490, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233490
+number: '23.3490'
+title:
+  de: Prävention gegen Klimaextremismus
+  fr: Prévenir l'extrémisme climatique
+  it: Prevenzione contro l'estremismo per il clima
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass mutwillige Verkehrsblockaden im Strafgesetzbuch mit Freiheits- oder Geldstrafen belegt werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Ergänzung des Strafgesetzbuchs, um mutwillige Verkehrsblockaden mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe zu bestrafen.
+      facts: [f1]
+    - text: Laut Begründung können Strassenblockaden Leib und Leben von Menschen gefährden.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass das Strafgesetzbuch und das Nebenstrafrecht bereits zahlreiche Bestimmungen sowie den geforderten Strafrahmen bieten.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Strafgesetzbuchs.
+      facts: [f1]
+    - text: Mutwillige Verkehrsblockaden sollen mit Geldstrafen oder Freiheitsstrafe bis zu drei Jahren bestraft werden.
+      facts: [f1]
+    - text: Laut Begründung können solche Blockaden Menschen gefährden.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass es dafür bereits genug Strafen gibt.
+      facts: [f3, f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les blocages intentionnels de la circulation soient sanctionnés par le code pénal.
+      facts: [f1]
+    summary:
+    - text: La motion demande un complément au code pénal afin de punir tout blocage intentionnel de la circulation d'une peine privative de liberté de trois ans au plus ou d'une peine pécuniaire.
+      facts: [f1]
+    - text: Selon le développement, les blocages de rues peuvent mettre en danger la vie et l'intégrité corporelle des personnes.
+      facts: [f2]
+    - text: Le Conseil fédéral argumente que le code pénal et le droit pénal accessoire contiennent déjà de nombreuses dispositions ainsi que le cadre des peines demandé.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut modifier le code pénal.
+      facts: [f1]
+    - text: Les blocages intentionnels de la circulation seraient punis d'amendes ou de prison.
+      facts: [f1]
+    - text: Selon le développement, ces blocages peuvent être dangereux pour les gens.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'il existe déjà assez de sanctions.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che i blocchi del traffico deliberati siano puniti con pene detentive o pecuniarie.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di integrare il Codice penale per punire i blocchi del traffico deliberati con una pena detentiva fino a tre anni o una pena pecuniaria.
+      facts: [f1]
+    - text: Secondo la motivazione, i blocchi stradali possono mettere in pericolo la vita e l'integrità fisica delle persone.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che il Codice penale e il diritto penale accessorio prevedano già numerose disposizioni e l'entità della pena richiesta.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare il Codice penale.
+      facts: [f1]
+    - text: I blocchi del traffico deliberati devono essere puniti con multe o prigione fino a tre anni.
+      facts: [f1]
+    - text: Secondo la motivazione, tali blocchi possono mettere in pericolo le persone.
+      facts: [f2]
+    - text: Il Consiglio federale dice che esistono già sanzioni sufficienti.
+      facts: [f3, f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Ergänzung des Strafgesetzbuchs, um mutwillige Verkehrsblockaden mit Freiheits- oder Geldstrafen zu belegen.
+  quote: Der Bundesrat wird eingeladen, das Strafgesetzbuch mit einer Bestimmung zu ergänzen die besagt, dass mutwillig herbeigeführte Verkehrsblockaden mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe bestraft werden können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass auf aktuelle Entwicklungen gesetzestechnisch spezifisch reagiert werden muss, da Strassenblockaden Menschenleben gefährden können.
+  quote: Auf die aktuellen Entwicklungen muss jedoch auch gesetzestechnisch spezifisch reagiert werden, da auch Strassenblockaden Leib und Leben von Menschen gefährden können.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat bieten das Strafgesetzbuch und das Nebenstrafrecht bereits zahlreiche Bestimmungen zur Ahndung solcher Taten.
+  quote: Zur Ahndung dieser Taten bieten das Strafgesetzbuch (StGB; SR 311.0) sowie das Nebenstrafrecht (z.B. das Strassenverkehrsgesetz, SVG; SR 741.01) eine Fülle von Strafbestimmungen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass der geforderte Strafrahmen in den einschlägigen Fällen bereits im geltenden Recht gegeben ist.
+  quote: Der in der Motion geforderte Strafrahmen ist also in den einschlägigen Fällen bereits gegeben.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.7, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 86c849df2576
+    kindHashes:
+      teaser: 0708c663b0a6
+      summary: 145611277b10
+      summaryEasy: dafe5ab4edc2
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6114
+      outputTokens: 1389
+      seconds: 9.2
+      calls: 3
+      chf: 0.007835
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«amendes ou de prison»: Der deutsche Satz nennt explizit «bis zu drei Jahren», die Übersetzung lässt diese Frist aus'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«assez»: Der deutsche Satz sagt «genug Strafen», die Übersetzung sagt «déjà assez de sanctions» – «déjà» ist nicht im deutschen Satz enthalten'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«l''entità della pena richiesta»: Der deutsche Satz sagt, das Nebenstrafrecht biete ''den geforderten Strafrahmen'', nicht ''die geforderte Strafhöhe''.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ac1a2f9612a994ec
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233490
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9661
+    outputTokens: 1459
+    seconds: 27.4
+    calls: 4
+    chf: 0.002516
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

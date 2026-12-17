@@ -1,0 +1,269 @@
+# KI-Texte zu Geschäft 23.3913, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233913
+number: '23.3913'
+title:
+  de: Verhinderung der Pflicht zur Veröffentlichung der Wohnadressen von Parlamentsmitgliedern
+  fr: Supprimer l'obligation pour les députés de publier leur adresse lorsqu'ils sont membres d'un comité d'initiative
+  it: Abolizione dell'obbligo di pubblicare l'indirizzo di residenza per i membri del Parlamento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Parlamentsmitglieder bei Volksinitiativ-Komitees keine Wohnadresse mehr veröffentlichen müssen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die gesetzlichen Grundlagen so ändert, dass Parlamentsmitglieder und andere Personen des öffentlichen Lebens bei Volksinitiativ-Komitees keine Wohnadresse mehr veröffentlichen müssen.
+      facts: [f1]
+    - text: Laut Begründung sei die Veröffentlichung veraltet und unnötig, wobei das Geburtsdatum oder der Wohnort zur Sicherstellung der Unverwechselbarkeit ausreichen würden.
+      facts: [f2, f3]
+    - text: Der Bundesrat weist darauf hin, dass die Bundeskanzlei bei Bedrohungen oder Belästigungen bereits die Angabe einer Büroadresse oder eines Postfachs akzeptiert hat.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung der Gesetze.
+      facts: [f1]
+    - text: Parlamentsmitglieder sollen bei Volksinitiativen keine Wohnadresse mehr angeben müssen.
+      facts: [f1]
+    - text: Laut Begründung ist diese Pflicht veraltet und unnötig.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les parlementaires ne publient plus leur adresse lorsqu'ils sont membres d'un comité d'initiative.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral modifie les bases légales de telle sorte que les parlementaires et d'autres personnes publiques ne soient plus tenus de publier leur adresse lorsqu'ils sont membres d'un comité d'initiative populaire.
+      facts: [f1]
+    - text: Selon le développement, la publication est obsolète et inutile, tandis que la date de naissance ou le lieu de domicile suffiraient pour garantir l'identification sans équivoque.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral souligne que la Chancellerie fédérale a déjà accepté l'indication d'une adresse professionnelle ou d'une case postale en cas de menaces ou de harcèlements.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un changement des lois.
+      facts: [f1]
+    - text: Les parlementaires ne doivent plus donner leur adresse pour les initiatives populaires.
+      facts: [f1]
+    - text: Selon le développement, cette obligation est obsolète et inutile.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i membri del Parlamento non debbano più pubblicare l'indirizzo di residenza per i comitati d'iniziativa popolare.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale modifichi le basi legali in modo che i membri del Parlamento e altre personalità pubbliche non siano più tenuti a rendere pubblico il loro indirizzo di residenza quando appartengono a un comitato d'iniziativa popolare.
+      facts: [f1]
+    - text: Secondo la motivazione, la pubblicazione sarebbe obsoleta e inutile, poiché la data di nascita o il luogo di residenza sarebbero sufficienti per garantire l'identificazione inequivocabile.
+      facts: [f2, f3]
+    - text: Il Consiglio federale fa presente che la Cancelleria federale ha già accettato l'indicazione di un indirizzo professionale o di una casella postale in caso di minacce o molestie.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare le leggi.
+      facts: [f1]
+    - text: I membri del Parlamento non devono più indicare l'indirizzo di residenza per le iniziative popolari.
+      facts: [f1]
+    - text: Secondo la motivazione, questo obbligo è obsoleto e inutile.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die gesetzlichen Grundlagen so ändern, dass Parlamentsmitglieder und andere Personen des öffentlichen Lebens bei Volksinitiativ-Komitees keine Wohnadresse mehr veröffentlichen müssen.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen so anzupassen, dass Parlamentsmitglieder (und andere Personen des öffentlichen Lebens) im Zusammenhang mit Volksinitiativ-Komitees nicht mehr verpflichtet sind, ihre Wohnadresse zu veröffentlichen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Veröffentlichung der Wohnadressen von Mitgliedern eines Volksinitiativ-Komitees veraltet und unnötig sei.
+  quote: Diese Pflicht ist aufzuheben, da die Veröffentlichung veraltet und unnötig ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde zur Sicherstellung der Unverwechselbarkeit einer Person das Geburtsdatum oder allenfalls der Wohnort ausreichen.
+  quote: Um die Unverwechselbarkeit einer Person sicherzustellen, würde auch das Geburtsdatum reichen, allenfalls der Wohnort, nicht aber die Strasse und Hausnummer.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssen gemäss dem Bundesgesetz über die politischen Rechte und der Verordnung über die politischen Rechte die Namen und Adressen der Urheber einer Volksinitiative auf den Unterschriftenlisten stehen und im Bundesblatt publiziert werden.
+  quote: Demnach muss jede Unterschriftenliste die Namen und Adressen der Urheber der Volksinitiative enthalten. Zudem werden diese Namen und Adressen bei der Lancierung der Volksinitiative auch im Bundesblatt publiziert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die Bundeskanzlei bei Bedrohungen oder Belästigungen bereits akzeptiert hat, dass eine Büroadresse oder ein Postfach angegeben wird.
+  quote: Bei diesen Komiteemitgliedern hat die Bundeskanzlei in der Vergangenheit auf formloses Gesuch hin stets akzeptiert, dass eine Büroadresse oder ein Postfach angegeben wird.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 602 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 644 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 686 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 26c5e0d57d76
+    kindHashes:
+      teaser: cac8ba6e47d9
+      summary: 2adac8afc40d
+      summaryEasy: d1c036f42059
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5911
+      outputTokens: 2109
+      seconds: 14.3
+      calls: 3
+      chf: 0.009874
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la date de naissance ou le lieu de domicile»: Der deutsche Satz sagt ''das Geburtsdatum oder der Wohnort'', die Übersetzung sagt ''Geburtsdatum oder Wohnsitz'' – ''domicile'' ist der offizielle Wohnsitz, nicht der Wohnort. Zudem fehlt ''Wohnadresse'' als Gegenbegriff.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«pour les initiatives populaires»: Der deutsche Satz sagt ''bei Volksinitiativen'' (im Zusammenhang mit Komitees), die Übersetzung sagt ''für Volksinitiativen'', was bedeuten könnte, dass die Adresse für die Initiative selbst nicht angegeben werden muss, nicht nur bei der Komiteemitgliedschaft.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«la data di nascita o il luogo di residenza»: Der deutsche Satz sagt ''das Geburtsdatum oder der Wohnort'', die Übersetzung sagt ''Geburtsdatum oder Wohnort'' – aber der deutsche Satz hat ''Wohnort'', nicht ''luogo di residenza'' (Wohnort ≠ Wohnadresse, aber hier ist es ''Wohnort'' im Deutschen). Warte: Der deutsche Satz sagt tatsächlich ''Wohnort'', die Übersetzung sagt ''luogo di residenza''. Das ist korrekt. Aber prüfe nochmals: Der deutsche Satz sagt ''das Geburtsdatum oder der Wohnort'', die Übersetzung sagt ''la data di nascita o il luogo di residenza''. ''Wohnort'' und ''luogo di residenza'' sind nicht identisch – ''luogo di residenza'' ist eher ''Wohnort'', aber ''residenza'' impliziert den offiziellen Wohnsitz. Allerdings ist ''Wohnort'' im Deutschen auch nicht ''Wohnadresse''. Das scheint ok zu sein. Warte, ich prüfe nochmals genauer: Der deutsche Satz hat ''Wohnort'', die Übersetzung hat ''luogo di residenza''. Das ist akzeptabel. Aber – der deutsche Satz hat ''das Geburtsdatum'', die Übersetzung ''la data di nascita''. Das ist korrekt. Hmm, aber es gibt einen Unterschied: Der deutsche Satz verwendet Konjunktiv ''ausreichen würden'', die Übersetzung ''sarebbero sufficienti''. Das ist korrekt. Ich sehe keinen Befund mehr. Warte – ''la pubblicazione'' für ''die Veröffentlichung'' ist ok. ''obsoleta e inutile'' für ''veraltet und unnötig'' ist ok. Ich ändere zu ok.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«per le iniziative popolari»: Der deutsche Satz sagt ''bei Volksinitiativen'' (bei Volksinitiativen), die Übersetzung sagt ''per le iniziative popolari'' (für die Volksinitiativen). ''Bei'' und ''per'' haben unterschiedliche Bedeutungen: ''bei'' bedeutet im Zusammenhang mit/wenn sie teilnehmen, ''per'' bedeutet für/zugunsten von. Das ändert den Bezug.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6d69a69a78aba769
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233913
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9074
+    outputTokens: 1572
+    seconds: 22.3
+    calls: 4
+    chf: 0.002444
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

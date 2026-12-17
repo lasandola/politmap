@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 21.504, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210504
+number: '21.504'
+title:
+  de: Bei häuslicher Gewalt die Härtefallpraxis nach Artikel 50 AIG garantieren
+  fr: Garantir la pratique pour raisons personnelles majeures visée à l'article 50 LEI en cas de violence domestique
+  it: Garantire la prassi dei casi di rigore secondo l'articolo 50 LStrI in caso di violenza nel matrimonio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will den Schutz von Opfern häuslicher Gewalt durch eine Erweiterung der Härtefallregelung verbessern.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative der Staatspolitischen Kommission Nationalrat (SPK-N) verlangt eine Erweiterung und Präzisierung der Härtefallregelung im Ausländer- und Integrationsgesetz, um Gewaltbetroffene besser zu schützen.
+      facts: [f1]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Opfern von Gewalt zu Hause besser helfen.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut améliorer la protection des victimes de violence domestique en élargissant la réglementation des cas de rigueur.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire de la Commission des institutions politiques Conseil national (CIP-N) demande un élargissement et une précision de la réglementation des cas de rigueur dans la loi fédérale sur les étrangers et l'intégration afin de mieux protéger les personnes victimes de violence.
+      facts: [f1]
+    summaryEasy:
+    - text: Une initiative parlementaire veut mieux aider les victimes de violence à la maison.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare mira a migliorare la protezione delle vittime di violenza domestica ampliando la disciplina dei casi di rigore.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare della Commissione delle istituzioni politiche Consiglio nazionale (CIP-N) richiede un'estensione e una precisazione della disciplina dei casi di rigore nella legge federale sugli stranieri e la loro integrazione (LStrI) per proteggere meglio le persone vittime di violenza.
+      facts: [f1]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole aiutare meglio le vittime di violenza domestica.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Staatspolitische Kommission des Nationalrates will den Schutz von Opfern häuslicher Gewalt durch eine Erweiterung der Härtefallregelung im Ausländer- und Integrationsgesetz verbessern.
+  quote: Durch die Erweiterung und Präzisierung der Härtefallregelung im Ausländer- und Integrationsgesetz (AIG) will die Staatspolitische Kommission (SPK) des Nationalrates die Gewaltbetroffenen besser schützen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Neu sollen auch Personen mit einer Aufenthalts- oder Kurzaufenthaltsbewilligung sowie vorläufig Aufgenommene einen besseren Schutz erhalten.
+  quote: Neu sollen auch Personen mit einer Aufenthalts- oder einer Kurzaufenthaltsbewilligung sowie vorläufig Aufgenommene einen besseren Schutz erhalten.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Regelung soll neben Ehepartnern auch Personen in eingetragenen Partnerschaften sowie Konkubinatspartner betreffen.
+  quote: Neben Personen in einer ehelichen Gemeinschaft betrifft die Regelung auch Personen in einer eingetragenen Partnerschaft sowie Konkubinatspartnerinnen und -partner.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, Merkmale häuslicher Gewalt beispielhaft im Gesetz aufzuführen, wobei die Kantone für die Anwendung zuständig sein sollen.
+  quote: Mit ihrer Vorlage will die Kommission gleichzeitig den Begriff der häuslichen Gewalt konkretisieren, indem im Gesetz Hinweise und Merkmale häuslicher Gewalt bespielhaft aufgeführt werden. Für die Anwendung der neuen Regelung sollen die Kantone zuständig sein.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, auf die Vorlage einzutreten und diese anzunehmen.
+  quote: Der Bundesrat beantragt dem Parlament in seiner Stellungnahme, auf die Vorlage einzutreten und diese anzunehmen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt die Streichung eines Absatzes vor, der eine Ausnahme von den Integrationskriterien bei der Verlängerung des Aufenthaltsrechts vorsieht.
+  quote: Um Auslegungsprobleme zu vermeiden, schlägt er jedoch die Streichung eines Absatzes vor, der eine Ausnahme von den Anforderungen an die Erfüllung der Integrationskriterien in jenen Fällen vorsieht, in welchen das Aufenthaltsrecht eines Opfers häuslicher Gewalt verlängert wird.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 30.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 49.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 14222c621c77
+    kindHashes:
+      teaser: 4b57163a71a2
+      summary: 222e5b5d27fc
+      summaryEasy: 837694b32dba
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 5186
+      outputTokens: 446
+      seconds: 3.2
+      calls: 3
+      chf: 0.00445
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:30+00:00'
+  fields: [title, initialSituation, submittedText]
+  hash: sha256:63aef1ff16d00bb0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210504
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121071'
+    business: 20210504
+    kind: Generalsekretariat
+    de:
+      name: Generalsekretariat EJPD
+      abbreviation: GS-EJPD
+    fr:
+      name: Secrétariat général DFJP
+      abbreviation: SG-DFJP
+    it:
+      name: Segreteria generale DFGP
+      abbreviation: SG-DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12070
+    outputTokens: 1008
+    seconds: 14.1
+    calls: 4
+    chf: 0.002817
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

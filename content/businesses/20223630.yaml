@@ -1,0 +1,287 @@
+# KI-Texte zu Geschäft 22.3630, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223630
+number: '22.3630'
+title:
+  de: Neuer Status für Selbstständige in Plattformbeschäftigung. Soziale Absicherung sicherstellen
+  fr: Créer un nouveau statut pour les travailleurs de plateforme indépendants et garantir leur protection sociale
+  it: Indipendenti che lavorano per piattaforme digitali. Nuovo statuto per garantire la copertura sociale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat einen neuen Status für selbstständige Plattformarbeitende schafft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, einen neuen Status für selbstständige Plattformarbeitende zu schaffen, der primär einen verhältnismässigen Sozialversicherungsschutz bei der Altersvorsorge beinhalten soll.
+      facts: [f1, f3]
+    - text: Dieser Status könnte als alternative Form des Arbeitsvertrags im Obligationenrecht verankert werden.
+      facts: [f2]
+    - text: Laut Bundesrat würde ein dritter Status zu Abgrenzungsschwierigkeiten führen und eine Verfassungsänderung erfordern.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion verlangt einen neuen Status für selbstständige Plattformarbeitende.
+      facts: [f1]
+    - text: Laut Begründung soll dieser Status vor allem die Altersvorsorge absichern.
+      facts: [f3]
+    - text: Der Bundesrat sieht darin Probleme bei der Abgrenzung.
+      facts: [f4]
+    - text: Zudem müsste die Bundesverfassung geändert werden.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral crée un nouveau statut pour les travailleurs de plateforme indépendants.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande au Conseil fédéral de créer un nouveau statut pour les travailleurs de plateforme indépendants, qui devrait principalement inclure une couverture sociale appropriée en matière de prévoyance vieillesse.
+      facts: [f1, f3]
+    - text: Ce statut pourrait être inscrit dans le code des obligations en tant que forme alternative au contrat de travail.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, un troisième statut entraînerait des problèmes de délimitation et nécessiterait une modification de la Constitution.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un nouveau statut pour les travailleurs de plateforme indépendants.
+      facts: [f1]
+    - text: Selon le développement, ce statut doit surtout assurer la prévoyance vieillesse.
+      facts: [f3]
+    - text: Le Conseil fédéral y voit des problèmes de délimitation.
+      facts: [f4]
+    - text: De plus, la Constitution fédérale devrait être modifiée.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale crei un nuovo statuto per gli indipendenti che lavorano per piattaforme digitali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di creare un nuovo statuto per gli indipendenti che lavorano per piattaforme digitali, che secondo la motivazione dovrebbe includere primariamente una protezione sociale commisurata in relazione alla previdenza per la vecchiaia.
+      facts: [f1, f3]
+    - text: Questo statuto potrebbe essere sancito nel Codice delle obbligazioni quale forma alternativa di contratto di lavoro.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, un terzo statuto porterebbe a difficoltà di delimitazione e richiederebbe una modifica della Costituzione federale.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un nuovo statuto per gli indipendenti che lavorano per piattaforme digitali.
+      facts: [f1]
+    - text: Secondo la motivazione, questo statuto deve assicurare soprattutto la previdenza per la vecchiaia.
+      facts: [f3]
+    - text: Il Consiglio federale vede in ciò problemi di delimitazione.
+      facts: [f4]
+    - text: Inoltre dovrebbe essere modificata la Costituzione federale.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen neuen Status für selbstständige Plattformarbeitende zu schaffen.
+  quote: Der Bundesrat wird beauftragt, einen neuen Status für selbstständige Plattformarbeitende zu schaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Dieser neue Status könnte als alternative Form des Arbeitsvertrags im Obligationenrecht verankert werden.
+  quote: Dieser neue Status kann im Obligationenrecht festgehalten werden als alternative Form des Arbeitsvertrags.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass der neue Status primär einen verhältnismässigen Sozialversicherungsschutz bei der Altersvorsorge beinhalten soll.
+  quote: Der verbindliche Inhalt des neuen Status muss so gering wie möglich gehalten werden und in erster Linie einen verhältnismässigen Sozialversicherungsschutz in Bezug auf die Altersvorsorge umfassen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein dritter Status zu Abgrenzungsschwierigkeiten und langdauernden Streitigkeiten führen.
+  quote: Der Bericht zeigt auf, dass die Frage, ob eine Person unter einen solchen neuen Status fallen würde oder nicht, zu neuen Abgrenzungsschwierigkeiten und langdauernden Streitigkeiten führen würde.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass aufgrund der Verankerung des dualen Systems in der Bundesverfassung eine Verfassungsänderung nötig wäre.
+  quote: Da das duale System in der Bundesverfassung verankert ist (Art. 113 und 114 BV), müsste diese vorgängig geändert werden, bevor Gesetzesanpassungen eingeleitet werden könnten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 78f05eff9572
+    kindHashes:
+      teaser: 2dcc713fee5f
+      summary: f4a8f6c2b8c2
+      summaryEasy: '617143177439'
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6265
+      outputTokens: 1227
+      seconds: 7.4
+      calls: 3
+      chf: 0.00744
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c165657602cd1dd0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223630
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.organ
+    key: '20001'
+    business: 20244507
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11806
+    outputTokens: 1524
+    seconds: 23.6
+    calls: 5
+    chf: 0.002971
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

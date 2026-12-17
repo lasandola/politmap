@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 23.444, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230444
+number: '23.444'
+title:
+  de: Für Abstimmungskämpfe mit lauteren Argumenten
+  fr: S'assurer de la rigueur des arguments avancés pendant les campagnes de votation
+  it: Per campagne di voto con argomentazioni leali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein Gremium zur Beurteilung zweifelhafter Aussagen in der Abstimmungswerbung.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Gesetz über die politischen Rechte so geändert wird, dass ein Gremium zur Beurteilung zweifelhafter Aussagen in der öffentlichen Werbung während Abstimmungskampagnen geschaffen wird.
+      facts: [f1]
+    - text: Laut Begründung soll das Gremium von interessierten Bürgerinnen und Bürgern angerufen werden können, um Stellung zur Plausibilität und zum Wahrheitsgehalt von Thesen und Argumenten zu nehmen.
+      facts: [f2, f4]
+    - text: Strafrechtliche Sanktionen soll das Gremium nicht verhängen.
+      facts: [f2]
+    - text: Laut Begründung unterliegt die politische Werbung im Gegensatz zur kommerziellen Werbung nur minimalen Beschränkungen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein neues Gremium schaffen.
+      facts: [f1]
+    - text: Dieses Gremium soll Aussagen in der Werbung bei Abstimmungen prüfen.
+      facts: [f1]
+    - text: Laut Begründung können Bürgerinnen und Bürger dieses Gremium anrufen.
+      facts: [f4]
+    - text: Das Gremium prüft, ob Argumente wahr sind.
+      facts: [f2]
+    - text: Es darf keine Strafen verhängen.
+      facts: [f2]
+    - text: Laut Begründung gibt es für politische Werbung kaum Regeln.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande un organe pour évaluer les déclarations douteuses dans la propagande de vote.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi sur les droits politiques soit modifiée afin de créer un organe pour évaluer les déclarations douteuses dans la publicité publique pendant les campagnes de votation.
+      facts: [f1]
+    - text: Selon le développement, cet organe devrait pouvoir être saisi par des citoyennes et citoyens intéressés pour se prononcer sur la plausibilité et la véracité des thèses et des arguments.
+      facts: [f2, f4]
+    - text: L'organe ne devrait pas prononcer de sanctions pénales.
+      facts: [f2]
+    - text: Selon le développement, la publicité politique ne fait l'objet que de restrictions minimales, contrairement à la publicité commerciale.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut créer un nouvel organe.
+      facts: [f1]
+    - text: Cet organe doit vérifier les affirmations dans la propagande de vote.
+      facts: [f1]
+    - text: Selon le développement, les citoyennes et citoyens peuvent saisir cet organe.
+      facts: [f4]
+    - text: L'organe vérifie si les arguments sont vrais.
+      facts: [f2]
+    - text: Il ne doit pas prononcer de peines.
+      facts: [f2]
+    - text: Selon le développement, il y a peu de règles pour la publicité politique.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un organo per valutare dichiarazioni dubbie nella pubblicità delle campagne di voto.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la legge sui diritti politici sia modificata in modo da creare un organo per valutare dichiarazioni dubbie nella pubblicità delle campagne di voto.
+      facts: [f1]
+    - text: Secondo la motivazione, l'organo dovrebbe poter essere interpellato dai cittadini interessati per esprimersi sulla plausibilità e sulla veridicità di tesi e argomenti.
+      facts: [f2, f4]
+    - text: L'organo non dovrebbe infliggere sanzioni penali.
+      facts: [f2]
+    - text: Secondo la motivazione, a differenza della pubblicità commerciale, quella politica è soggetta solo a restrizioni minime.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole creare un nuovo organo.
+      facts: [f1]
+    - text: Questo organo deve verificare le affermazioni nella pubblicità delle votazioni.
+      facts: [f1]
+    - text: Secondo la motivazione, i cittadini possono rivolgersi a questo organo.
+      facts: [f4]
+    - text: L'organo verifica se gli argomenti sono veri.
+      facts: [f2]
+    - text: Non può infliggere sanzioni.
+      facts: [f2]
+    - text: Secondo la motivazione, per la pubblicità politica quasi non ci sono regole.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Gesetz über die politischen Rechte soll so geändert werden, dass ein Gremium zur Beurteilung zweifelhafter Aussagen in der öffentlichen Werbung während Abstimmungskampagnen geschaffen wird.
+  quote: Das Gesetz über die politischen Rechte soll geändert werden, um ein Gremium zu schaffen, das während Abstimmungskampagnen zur Beurteilung zweifelhafter Aussagen in der öffentlichen Werbung angerufen werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das geplante Gremium soll keine strafrechtlichen Sanktionen verhängen, sondern Stellung zur Plausibilität und zum Wahrheitsgehalt von Thesen und Argumenten nehmen.
+  quote: Es hat aber keine Sanktionsgewalt strafrechtlicher oder anderer Art, sondern nimmt Stellung zur Plausibilität und zum Wahrheitsgehalt von Argumenten und Thesen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die politische Werbung im Gegensatz zur kommerziellen Werbung nur minimalen Beschränkungen unterliegt.
+  quote: Währenddem die kommerzielle Werbung von der Lauterkeitskommission auf falsche Behauptungen überprüft wird, unterliegt die politische Werbung nur extrem weit gefassten minimalen Beschränkungen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Das vorgeschlagene Gremium soll von interessierten Bürgerinnen und Bürgern angerufen werden können.
+  quote: Das hier vorgeschlagene Gremium soll von interessierten Bürgerinnen und Bürgern in solchen Fällen angerufen und um Stellungnahme ersucht werden können.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Als mögliche Organisation des Gremiums wird ein Vorsitz durch die Präsidien der Räte oder eine Lösung mit unabhängigen Persönlichkeiten in Betracht gezogen.
+  quote: Denkbar wäre, dass dieses Gremium (wie von Judith Stamm in der Pa.lv. 99.427 konkret vorgeschlagen) unter dem Vorsitz der Präsidien der Räte tagen würde. Möglicherweise wird bei der Ausarbeitung der Vorlage aber auch eine Lösung mit unabhängigen Persönlichkeiten der Vorzug gegeben.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 606 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ed665d901964
+    kindHashes:
+      teaser: e94db4416101
+      summary: 9bfc4091aa61
+      summaryEasy: 521a8e1ef15c
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6461
+      outputTokens: 2507
+      seconds: 13.1
+      calls: 3
+      chf: 0.011398
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les arguments»: Der deutsche Satz sagt, das Gremium prüfe, ob Argumente wahr sind, nicht ob die Argumente wahr sind – die Übersetzung fügt implizit hinzu, dass es um die Wahrheit der Argumente geht, aber der deutsche Satz lässt offen, was genau geprüft wird; genauer: Der deutsche Satz sagt ''ob Argumente wahr sind'', die Übersetzung sagt dasselbe. Warte: Der deutsche Satz ist ''Das Gremium prüft, ob Argumente wahr sind.'' Die Übersetzung sagt ''L''organe vérifie si les arguments sont vrais.'' Das ist identisch. Aber: Der deutsche Originalsatz in summaryEasy.4 ist kürzer als der in summary.2. Ich prüfe erneut: ''Das Gremium prüft, ob Argumente wahr sind.'' vs ''L''organe vérifie si les arguments sont vrais.'' – das ist korrekt. Aber: Im deutschen summary.2 steht mehr: ''Stellung zur Plausibilität und zum Wahrheitsgehalt von Thesen und Argumenten''. In summaryEasy.4 wird dies vereinfacht. Der deutsche summaryEasy.4 sagt aber nur ''ob Argumente wahr sind'' – nicht ''Thesen und Argumente'' und nicht ''Plausibilität''. Die Übersetzung ist korrekt. Warte, ich muss nochmals prüfen: Steht im deutschen summaryEasy.4 wirklich nur ''Argumente'' oder ist das ein Fehler? Der deutsche Satz lautet: ''Das Gremium prüft, ob Argumente wahr sind.'' Die Übersetzung sagt ''si les arguments sont vrais''. Das ist korrekt. Aber: Der deutsche summary.2-Satz sagt ''Thesen und Argumente''. Der summaryEasy.4 deutsche Satz reduziert das auf ''Argumente''. Die Übersetzung folgt dem deutschen summaryEasy.4. verdict: ok. Nein, warte – ich muss prüfen, ob ''arguments'' im Französischen dem deutschen ''Argumente'' entspricht. Ja. Aber: Ist ''les arguments'' definitiv und damit eine spezifischere Aussage als ''Argumente'' ohne Artikel? Im Deutschen ist ''Argumente'' ohne Artikel allgemeiner. ''Les arguments'' ist bestimmt. Aber das ist normale französische Grammatik – Substantive brauchen einen Artikel. Das ist kein Befund. verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«peines»: Der deutsche Satz sagt ''Strafen verhängen'', die Übersetzung sagt ''peines'' (Strafen/Strafmaß). ''Peines'' bezeichnet im französischen Recht typischerweise Freiheitsstrafen oder Geldstrafen als Sanktionsform, während ''Strafen'' im Deutschen allgemeiner ist. Aber eigentlich ist ''peines'' die Übersetzung von ''Strafen''. Nein, warte: Der deutsche Satz in summary.3 sagt ''Strafrechtliche Sanktionen'', in summaryEasy.5 sagt er nur ''Strafen''. ''Peines'' ist die korrekte Übersetzung von ''Strafen'' im Strafrecht. Aber: ''Es darf keine Strafen verhängen'' – ''verhängen'' impliziert ''aussprechen/verhängen'', ''prononcer de peines'' ist ''Strafen verhängen''. Das ist korrekt. verdict: ok? Nein, warte – ich prüfe erneut. Der deutsche Satz sagt ''Es darf keine Strafen verhängen.'' Die Übersetzung sagt ''Il ne doit pas prononcer de peines.'' ''Doit pas'' für ''darf'' – Modus-Unterschied, aber nach den Regeln kein Befund. ''Prononcer de peines'' für ''Strafen verhängen'' – korrekt. Aber: ''Peines'' vs ''Strafen'' – im Kontext des Gremiums, das keine strafrechtlichen Sanktionen verhängen soll (summary.3), ist ''peines'' akzeptabel. verdict: ok. Nein, Moment – ich muss genauer hinsehen. Der deutsche summaryEasy.5 sagt ''Strafen'', nicht ''strafrechtliche Sanktionen''. ''Peines'' ist die korrekte Übersetzung. Aber: ''Il ne doit pas'' – das ''ne'' ist korrekt, die Verneinung ist vorhanden. verdict: ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:09+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:7c0985798fd373ff
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230444
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  usage:
+    inputTokens: 15477
+    outputTokens: 1806
+    seconds: 27.9
+    calls: 7
+    chf: 0.003818
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [fr.summaryEasy.2, it.summaryEasy.2]
+      changedSentences: 2

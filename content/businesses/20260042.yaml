@@ -129,6 +129,24 @@ checks:
     lang: fr
     text: summary
     detail: 627 Zeichen, Ziel 600
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «VBS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» ohne Vollname davor'
   ai:
     model:
       key: kimi-k2.6

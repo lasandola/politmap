@@ -1,0 +1,291 @@
+# KI-Texte zu Geschäft 23.4083, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234083
+number: '23.4083'
+title:
+  de: Wahlkreise für die Auslandschweizerinnen und Auslandschweizer
+  fr: Des circonscriptions pour les Suisses de l'étranger
+  it: Istituire circondari elettorali per gli Svizzeri all'estero
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eigene Wahlkreise bei Nationalratswahlen für Auslandschweizerinnen und Auslandschweizer.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Erarbeitung von Grundlagen für eigene Wahlkreise bei Nationalratswahlen, um die Vertretung der Auslandschweizerinnen und Auslandschweizer zu verbessern.
+      facts: [f1]
+    - text: Laut Bundesrat würde dies eine Änderung der Bundesverfassung erfordern und die Interessen könnten durch Parlamentarier in bestehenden Wahlkreisen sichergestellt werden.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eigene Wahlkreise bei Nationalratswahlen für Auslandschweizerinnen und Auslandschweizer.
+      facts: [f1]
+    - text: Das soll ihre Vertretung in der Politik verbessern.
+      facts: [f1]
+    - text: Der Bundesrat sagt, dass dies eine Änderung der Bundesverfassung braucht.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande des circonscriptions propres pour les Suisses de l'étranger lors des élections au Conseil national.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'élaboration de bases pour des circonscriptions propres lors des élections au Conseil national, afin d'améliorer la représentation des Suisses de l'étranger.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, cela nécessiterait une modification de la Constitution fédérale et les intérêts pourraient être assurés par des parlementaires dans les circonscriptions actuelles.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut des circonscriptions propres pour les Suisses de l'étranger.
+      facts: [f1]
+    - text: Cela doit améliorer leur représentation en politique.
+      facts: [f1]
+    - text: Le Conseil fédéral dit que cela nécessite une modification de la Constitution fédérale.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede circondari elettorali propri per gli Svizzeri all'estero nelle elezioni del Consiglio nazionale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'elaborazione di basi legali o costituzionali per circondari elettorali propri nelle elezioni del Consiglio nazionale, al fine di migliorare la rappresentanza degli Svizzeri all'estero.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, ciò richiederebbe una modifica della Costituzione federale e gli interessi potrebbero essere garantiti da parlamentari nei circondari elettorali esistenti.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede circondari elettorali propri per gli Svizzeri all'estero.
+      facts: [f1]
+    - text: Questo deve migliorare la loro rappresentanza in politica.
+      facts: [f1]
+    - text: Il Consiglio federale dice che serve una modifica della Costituzione federale.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Erarbeitung von Grundlagen für eigene Wahlkreise bei Nationalratswahlen, um die Vertretung der Auslandschweizerinnen und Auslandschweizer zu verbessern.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen oder verfassungsrechtlichen Grundlagen zu erarbeiten, um sicherzustellen, dass die Auslandschweizerinnen und Auslandschweizer besser in unseren politischen Institutionen vertreten sind, indem für die Nationalratswahlen eigene Wahlkreise geschaffen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass fast 10 Prozent der Schweizer Wohnbevölkerung Auslandschweizerinnen und Auslandschweizer sind.
+  quote: Die Auslandschweizerinnen und Auslandschweizer entsprechen einem Anteil von fast 10 Prozent der Schweizer Wohnbevölkerung.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde die Schaffung von Wahlkreisen für Ständeratswahlen der föderalistischen Struktur der Schweiz widersprechen.
+  quote: Die Schaffung eines oder mehrerer Wahlkreise für die Ständeratswahlen in diesem Zusammenhang würde der föderalistischen Struktur unseres Landes diametral widersprechen
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat können die Interessen der Auslandschweizer im Nationalrat durch Parlamentarier sichergestellt werden, die in den bestehenden Wahlkreisen gewählt wurden.
+  quote: Aus Sicht des Bundesrates kann die Vertretung der Interessen von Auslandschweizerinnen und Auslandschweizern im Nationalrat durch Parlamentarierinnen und Parlamentarier sichergestellt werden, die in den heutigen Wahlkreisen gewählt wurden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass eigene Wahlkreise für Auslandschweizer bei Nationalratswahlen eine Änderung der Bundesverfassung erfordern würden.
+  quote: Die Schaffung eines eigenen Wahlkreises für Auslandschweizer Stimmberechtigte bei den Nationalratswahlen würde eine Änderung der Bundesverfassung bedingen (Art. 149 BV)
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 7d444502fba9
+    kindHashes:
+      teaser: a7efcaedc076
+      summary: 1e08000077f9
+      summaryEasy: 0fcfb5db148e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5740
+      outputTokens: 1378
+      seconds: 12.8
+      calls: 3
+      chf: 0.007578
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Une motion veut des circonscriptions propres pour les Suisses de l''étranger»: Der deutsche Satz sagt explizit «bei Nationalratswahlen», was in der Übersetzung fehlt'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«legali o costituzionali»: Der deutsche Satz sagt nur ''Grundlagen'', nicht spezifisch ''rechtliche oder verfassungsmässige Grundlagen'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:65c7e4334211ec8d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234083
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8717
+    outputTokens: 1402
+    seconds: 21.2
+    calls: 4
+    chf: 0.002304
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

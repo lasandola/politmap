@@ -1,0 +1,241 @@
+# KI-Texte zu Geschäft 22.3752, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223752
+number: '22.3752'
+title:
+  de: Für einen attraktiveren Halbtaxpreis
+  fr: Pour un prix du demi-tarif plus attractif
+  it: Per un prezzo allettante del metà-prezzo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat preislich attraktivere Angebote für den Erwerb von Halbtax-Abos fördert.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Lösung findet, damit die Alliance SwissPass preislich attraktivere Angebote schaffen kann, um den Erwerb von Halbtax-Abos durch Personen ohne solches Abo zu fördern. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion verlangt eine Lösung vom Bundesrat.
+      facts: [f1]
+    - text: Die Alliance SwissPass soll günstigere Angebote machen.
+      facts: [f1]
+    - text: So sollen mehr Menschen ein Halbtax-Abo kaufen.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral encourage des offres à prix attractifs pour l'acquisition d'abonnements demi-tarif.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral propose une solution pour que l'Alliance SwissPass puisse proposer des offres à prix attractifs afin de promouvoir l'acquisition d'abonnements demi-tarif par les personnes qui n'en possèdent pas. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une motion demande une solution au Conseil fédéral.
+      facts: [f1]
+    - text: L'Alliance SwissPass doit proposer des offres moins chères.
+      facts: [f1]
+    - text: Ainsi, plus de personnes achèteraient un abonnement demi-tarif.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale promuova offerte più allettanti per l'acquisto dell'abbonamento metà-prezzo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale trovi una soluzione affinché l'Alliance SwissPass possa creare offerte con prezzi più allettanti, per incoraggiare l'acquisto dell'abbonamento metà-prezzo da parte di chi non ne possiede uno. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione chiede una soluzione al Consiglio federale.
+      facts: [f1]
+    - text: L'Alliance SwissPass deve fare offerte più economiche.
+      facts: [f1]
+    - text: Così più persone compreranno l'abbonamento metà-prezzo.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Lösung finden, damit die Alliance SwissPass preislich attraktivere Angebote schaffen kann, um den Erwerb von Halbtax-Abos durch Personen ohne solches Abo zu fördern.
+  quote: Der Bundesrat wird beauftragt, eine Lösung zu unterbreiten, damit die Alliance SwissPass preislich attraktivere Angebote unterbringen kann, sodass der Erwerb von Halbtax-Abos durch Personen, die derzeit kein solches besitzen, gefördert wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuellen Preise für Personen ohne Halbtax-Abo abschreckend wirken können.
+  quote: Denn für diejenigen, die kein Halbtax-Abo besitzen, sind die Preise hoch und können abschreckend wirken.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Unterzeichneten fordern eine Unterstützung für Personen ohne Halbtax-Abo als Anreiz für den Erwerb.
+  quote: Deshalb fordern die Unterzeichneten den Bundesrat auf, denjenigen, die kein Halbtax-Abo besitzen, als gezielten Anreiz für dessen Erwerb eine Unterstützung zu bieten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Transportunternehmen im Rahmen der Alliance Swiss Pass für die Tarifgestaltung und Marketingmassnahmen zuständig.
+  quote: Für die Festlegung der Tarife im öffentlichen Verkehr und für Marketingmassnahmen sind gemäss Gesetz die Transportunternehmen zuständig, welche diese Aufgaben im Rahmen der Alliance Swiss Pass wahrnehmen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält den aktuellen Preis des Halbtaxabos für gerechtfertigt.
+  quote: Der Bundesrat erachtet deshalb den heutigen Preis des Halbtaxabos als gerechtfertigt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ab5ce9a23e8e
+    kindHashes:
+      teaser: 0ee308729422
+      summary: 7803bceb812c
+      summaryEasy: 7f8bd12a8962
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 5179
+      outputTokens: 742
+      seconds: 4.8
+      calls: 3
+      chf: 0.005333
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:375d305c75c1b18b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223752
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9963
+    outputTokens: 1164
+    seconds: 16.1
+    calls: 5
+    chf: 0.002458
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
