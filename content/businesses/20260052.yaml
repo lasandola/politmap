@@ -113,7 +113,25 @@ facts:
   quote: Ab ca. 2030 tragen diese mit CO2-neutralem Brennstoff betriebenen Anlagen zur Absicherung der Stromversorgung in ausserordentlichen Situationen bei. Die Reserve der vier Kraftwerke von insgesamt 583 MW entspricht der Empfehlung der ElCom.
 checks:
   status: warn
-  rules: []
+  rules:
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «ElCom» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «ElCom» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «ElCom» ohne Vollname davor'
   ai:
     model:
       key: kimi-k2.6
