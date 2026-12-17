@@ -378,6 +378,8 @@ test('Hosting: nicht lesbar, veraltet, nicht abrufbar', () => {
   const missing = hostingView(d, NOW)
   assert.equal(missing.bar.value, 'Nicht abrufbar')
   assert.match(missing.rows[0].line.text, /^nicht abrufbar: GitHub/)
+  assert.match(missing.empty, /nicht abrufbar/)
+  assert.match(hostingView(fixture(), NOW).empty, /noch nicht verbunden/)
   // ohne Artefakt: Platzhalter wie vor M17
   assert.equal(hostingView(fixture(), NOW).bar.value, 'Nicht verbunden')
   assert.equal(asStatus({ fetchedAt: 'x', site: {}, metanet: { readable: 'ja' }, metanetPage: 'javascript:x' }).metanet, null)
