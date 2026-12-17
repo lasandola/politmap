@@ -109,11 +109,20 @@ keep="$keep --exclude ^\.?pruefung\.json"
 keep_upload="$keep --exclude ^assets/ --exclude ^\.politmap-assets\$"
 
 guard_target() {
-  local listing dry deletions
-  listing=$(lftp_run "cd '${remote:-/}'; cls -1") || {
-    echo "Zielordner nicht lesbar: ${remote:-/}" >&2
-    exit 1
-  }
+  local listing dry deletions try
+  # Das Hosting nimmt Verbindungen von GitHub zeitweise nicht an (7.12.2026 nach Uploads einige
+  # Minuten, 17.12.2026 nachts über 20 Minuten). Darum sechs Versuche, je nach Fehlerart 12 bis
+  # 20 Minuten: Scheitert erst das Auflisten, ist noch nichts hochgeladen und nichts gelöscht.
+  # Bleibende Fehler (Passwort, Pfad) melden sich so erst nach dieser Wartezeit.
+  for try in 1 2 3 4 5 6; do
+    listing=$(lftp_run "cd '${remote:-/}'; cls -1") && break
+    if [ "$try" = 6 ]; then
+      echo "Zielordner nicht lesbar: ${remote:-/}" >&2
+      exit 1
+    fi
+    echo "Hosting nicht erreichbar, neuer Versuch in 60 s ($try von 6)" >&2
+    sleep 60
+  done
   # Ein Ordner mit httpdocs/ oder logs/ ist der ganze Webspace (Plesk), nicht der Ordner der
   # Website. Dort würde --delete andere Websites löschen.
   if grep -qE '(^|/)(httpdocs|logs)/?$' <<<"$listing"; then
