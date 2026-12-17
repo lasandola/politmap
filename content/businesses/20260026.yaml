@@ -12,6 +12,18 @@ review:
   date: null
   languages: []
   note: null
+  kinds:
+    teaser:
+      status: rejected
+      date: '2026-12-17'
+      languages: []
+      hashes: {}
+      edited: []
+  history:
+  - date: '2026-12-17'
+    kind: teaser
+    action: rejected
+    languages: []
 texts:
   de:
     teaser:
@@ -161,6 +173,10 @@ checks:
       sentence: 5
       detail: '«assez bonne»: Der deutsche Satz sagt ''gut genug'', der französische Satz sagt ''assez bonne'' (genug gut/ganz gut) – ''gut genug'' impliziert, dass die Schwelle gerade erreicht ist, ''assez bonne'' ist schwächer und lässt mehr Spielraum'
       kind: wording
+    kindHashes:
+      teaser: 49620ab85d97
+      summary: 26bab30755a3
+      summaryEasy: 47a65955cd4f
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:25+00:00'
