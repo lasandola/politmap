@@ -342,6 +342,19 @@ def _history(record: dict, settings: TextSettings) -> list[dict]:
     return sorted(out, key=lambda x: str(x.get("date") or ""))
 
 
+def _all_kinds_rejected(review: dict) -> bool:
+    """Alle Textarten von Hand abgelehnt (review.kinds, «Ganzes Geschäft ablehnen» im Dashboard):
+    zählt im Dashboard als «abgelehnt», nicht als «nichts». Nur der Zustand fürs Dashboard, die
+    Freigabe rechnet release_state wie bisher."""
+    kinds = review.get("kinds")
+    if not isinstance(kinds, dict):
+        return False
+    return all(
+        isinstance(kinds.get(kind), dict) and kinds[kind].get("status") == "rejected"
+        for kind in TEXT_KINDS
+    )
+
+
 def business_entry(
     record: dict,
     path: Path,
@@ -364,6 +377,8 @@ def business_entry(
         state = "abgelehnt"
     elif review.get("status") == "source_changed" or changed:
         state = "quelle"
+    elif _all_kinds_rejected(review):
+        state = "abgelehnt"
     elif len(rel.released) == len(TEXT_KINDS):
         state = "ganz"
     else:
