@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 22.3723, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223723
+number: '22.3723'
+title:
+  de: Umfassende Wohlfahrtsmessung. Ablösung des BIP
+  fr: Remplacement du produit intérieur brut par un indicateur mesurant le bien-être de façon globale
+  it: Rilevazione completa del benessere. Sostituzione del PIL
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Ablösung des Bruttoinlandprodukts durch eine Wohlfahrtsmessung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie das Bruttoinlandprodukt (BIP) durch einen Indikator oder ein Indikatorensystem für eine umfassende Wohlfahrtsmessung ersetzt werden kann.
+      facts: [f1]
+    - text: Als Orientierung könnten die WHO-Ziele der Nachhaltigen Entwicklung sowie das Konzept der planetaren Belastungsgrenzen dienen.
+      facts: [f2]
+    - text: Laut Bundesrat ist das BIP die internationale Referenzgrösse zur Messung der wirtschaftlichen Leistung.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht.
+      facts: [f1]
+    - text: Es geht darum, das Bruttoinlandprodukt durch eine neue Messung der Wohlfahrt zu ersetzen.
+      facts: [f1]
+    - text: Die WHO-Ziele der Nachhaltigen Entwicklung könnten dabei helfen.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le remplacement du PIB par une mesure du bien-être.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière dont le produit intérieur brut (PIB) peut être remplacé par un indicateur ou un système d'indicateurs pour une mesure globale du bien-être.
+      facts: [f1]
+    - text: Les objectifs de l'OMS en matière de développement durable ainsi que la notion de respect des limites de la planète pourraient servir d'orientation.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le PIB est la référence internationale pour mesurer l'activité économique.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de remplacer le produit intérieur brut par une nouvelle mesure du bien-être.
+      facts: [f1]
+    - text: Les objectifs de l'OMS en matière de développement durable pourraient aider.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla sostituzione del PIL con una rilevazione del benessere.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come sostituire il prodotto interno lordo (PIL) con un indicatore o un sistema di indicatori per una rilevazione completa del benessere.
+      facts: [f1]
+    - text: Come orientamento potrebbero servire gli obiettivi di sviluppo sostenibile dell'OMS e il concetto di rispetto dei limiti del pianeta.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il PIL è l'aggregato di riferimento internazionale per misurare la prestazione economica.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Si vuole sostituire il PIL con una nuova misura del benessere.
+      facts: [f1]
+    - text: Gli obiettivi di sviluppo sostenibile dell'OMS potrebbero aiutare.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht aufzeigen, wie das Bruttoinlandprodukt (BIP) durch einen Indikator oder ein Indikatorensystem für eine umfassende Wohlfahrtsmessung ersetzt werden kann.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht darzulegen, wie der Indikator des Bruttoinlandprodukts BIP abgelöst werden kann durch einen Indikator oder ein Indikatorensystem, welches eine Wohlfahrtsmessung in einem umfassenden Sinn ermöglicht.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Als Orientierung für das neue System könnten die WHO-Ziele der Nachhaltigen Entwicklung sowie das Konzept der planetaren Belastungsgrenzen dienen.
+  quote: Als Orientierung für ein solches System können die WHO-Ziele der Nachhaltigen Entwicklung dienen (Sustainable Development Goals) sowie das Konzept der Respektierung planetarer Belastungsgrenzen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das BIP nur Transaktionen mit einem Marktpreis erfasst und dadurch wohlfahrtsmindernde sowie wohlfahrtsstiftende Nutzen unreflektiert aufsummiert.
+  quote: 'Die Problematik dabei ist allerdings, dass das BIP nur Transaktionen erfasst, die einen Marktpreis haben: Es aggregiert diese unreflektiert. Damit werden wohlfahrtsmindernde und wohlfahrtsstiftende Nutzen aufsummiert.'
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das BIP die internationale Referenzgrösse zur Messung der wirtschaftlichen Leistung und für verschiedene wirtschaftspolitische Bereiche zentral.
+  quote: Das Bruttoinlandprodukt (BIP) ist international die Referenzgrösse zur Messung der wirtschaftlichen Leistung eines Landes. Es ist methodisch breit abgestützt, gut etabliert und spielt für verschiedene wirtschaftspolitische Bereiche eine zentrale Rolle
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf die bereits bestehenden Indikatorensysteme MONET 2030 und Wohlfahrtsmessung zur Untersuchung von Nachhaltigkeit und Wohlfahrt.
+  quote: Der Bundesrat hat deshalb das Indikatorensystem Monitoring der Nachhaltigen Entwicklung (MONET 2030) und das Indikatorensystem Wohlfahrtsmessung ausarbeiten lassen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 710192c83935
+    kindHashes:
+      teaser: 1fe62fec9ec3
+      summary: 838aa6804a3d
+      summaryEasy: 3da708932017
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11950
+      outputTokens: 3392
+      seconds: 26.1
+      calls: 6
+      chf: 0.017346
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«OMS»: Der deutsche Satz sagt WHO, nicht OMS. OMS ist die französische Abkürzung für Organisation mondiale de la santé, aber der deutsche Satz verwendet die deutsche Bezeichnung WHO.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«nouvelle»: Der deutsche Satz sagt nicht, dass die Messung ''neu'' sein soll.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dell''OMS»: Der deutsche Satz nennt nur die WHO-Ziele der Nachhaltigen Entwicklung, nicht die OMS (italienisches Kürzel für WHO). Die Übersetzung fügt ''dell''OMS'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dell''OMS»: Der deutsche Satz nennt nur die WHO-Ziele der Nachhaltigen Entwicklung, nicht die OMS. Die Übersetzung fügt ''dell''OMS'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:28+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:33b7963bda3120c2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223723
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18844
+    outputTokens: 1616
+    seconds: 31.7
+    calls: 7
+    chf: 0.004415
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Die Ziele der Weltgesundheitsorganisation»: Das Zitat nennt ''die WHO-Ziele der Nachhaltigen Entwicklung''. Der Satz verkürzt dies zu ''Die Ziele der Weltgesundheitsorganisation''. Allerdings sagt das Zitat explizit ''WHO-Ziele der Nachhaltigen Entwicklung'', also die SDGs. Die WHO-Ziele an sich sind etwas anderes als die Nachhaltigen Entwicklungsziele (SDGs) der UNO. Der Satz behauptet, die WHO-Ziele selbst könnten helfen, was nicht im Zitat steht – im Zitat sind es die SDGs, die mit ''WHO-Ziele'' bezeichnet werden (fehlerhaft oder als Überbegriff). Der Satz macht daraus eigene Ziele der WHO.'
+    previous:
+      de.summaryEasy.3: Die Ziele der Weltgesundheitsorganisation könnten dabei helfen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

@@ -1,0 +1,330 @@
+# KI-Texte zu Geschäft 23.3699, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233699
+number: '23.3699'
+title:
+  de: Verstärkte Unterstützung für Weiterbildungen und berufliche Umschulungen, um die Rückkehr in die Arbeitswelt zu erleichtern
+  fr: Renforcer le soutien aux formations continues et aux reconversions professionnelles pour favoriser le retour dans le monde du travail
+  it: Potenziare il sostegno alla formazione continua e alle riqualificazioni professionali per favorire il reinserimento nel mondo del lavoro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Pilotprojekt zur finanziellen Unterstützung bei Umschulungen oder Weiterbildungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat mit Kantonen ein Pilotprojekt zur finanziellen Unterstützung von Personen bei Umschulungen oder Weiterbildungen durchführt.
+      facts: [f1]
+    - text: Dies soll insbesondere Personen zugutekommen, die ihre Arbeit freiwillig aufgeben und nicht durch die Arbeitslosenversicherung abgedeckt sind.
+      facts: [f2]
+    - text: Laut Bundesrat besteht aufgrund bereits ergriffener Massnahmen derzeit kein Bedarf für ein Pilotprojekt, weshalb er die Ablehnung der Motion beantragt.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion fordert ein Pilotprojekt für Geld bei Umschulungen oder Weiterbildungen.
+      facts: [f1]
+    - text: Das Geld soll besonders Personen helfen, die ihre Arbeit freiwillig aufgeben.
+      facts: [f2]
+    - text: Sie sollen nicht unter die Massnahmen der Arbeitslosenversicherung fallen.
+      facts: [f2]
+    - text: Der Bundesrat sieht aktuell keinen Bedarf für ein solches Projekt.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande un projet pilote pour le soutien financier aux reconversions ou formations continues.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral mène avec des cantons un projet pilote pour le soutien financier de personnes lors de reconversions ou de formations continues.
+      facts: [f1]
+    - text: Ceci doit profiter en particulier aux personnes qui ont quitté leur travail de manière volontaire et qui ne sont pas couvertes par l'assurance-chômage.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, il n'y a actuellement pas de besoin pour un projet pilote en raison des mesures déjà prises, c'est pourquoi il propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion demande un projet pilote pour aider financièrement les reconversions ou formations continues.
+      facts: [f1]
+    - text: Cet argent doit aider surtout les personnes qui quittent volontairement leur travail.
+      facts: [f2]
+    - text: Elles ne doivent pas dépendre des mesures de l'assurance-chômage.
+      facts: [f2]
+    - text: Le Conseil fédéral ne voit pas de besoin actuel pour un tel projet.
+      facts: [f5]
+    - text: Il propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede un progetto pilota per il sostegno finanziario a riqualificazioni o formazioni continue.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale realizzi con i Cantoni un progetto pilota per il sostegno finanziario a persone che intraprendono riqualificazioni professionali o formazioni continue.
+      facts: [f1]
+    - text: Ciò dovrebbe favorire in particolare le persone che hanno lasciato volontariamente il mercato del lavoro e che non sono coperte dall'assicurazione contro la disoccupazione.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, a causa delle misure già adottate, non vi è attualmente bisogno di un progetto pilota, per cui propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione chiede un progetto pilota per aiuti finanziari per riqualificazioni o formazioni continue.
+      facts: [f1]
+    - text: Il denaro deve aiutare soprattutto chi lascia il lavoro volontariamente.
+      facts: [f2]
+    - text: Non devono rientrare nelle misure dell'assicurazione contro la disoccupazione.
+      facts: [f2]
+    - text: Il Consiglio federale non vede attualmente bisogno di un tale progetto.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll mit Kantonen ein Pilotprojekt zur finanziellen Unterstützung von Personen bei Umschulungen oder Weiterbildungen durchführen.
+  quote: Der Bundesrat wird beauftragt, mit einem oder mehreren Kantonen ein Pilotprojekt durchzuführen, das darauf abzielt, Personen stärker zu unterstützen, die zu Umschulungszwecken finanzielle Unterstützung für eine Weiterbildung oder eine neue Berufsausbildung benötigen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Unterstützung soll insbesondere Personen zugutekommen, die ihre Arbeit freiwillig aufgeben und nicht durch die Arbeitslosenversicherung abgedeckt sind.
+  quote: Diese finanzielle Unterstützung soll insbesondere Personen zugutekommen, die ihre Arbeit freiwillig aufgeben, z. B. um sich um ihre Kinder zu kümmern, die aber nicht unter die arbeitsmarktlichen Massnahmen der Arbeitslosenversicherung fallen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass finanzielle Schwierigkeiten und fehlender Zugang zu Finanzierungen die geringe Bereitschaft zur Weiterbildung erklären.
+  quote: Das ist jedenfalls das Ergebnis einer kürzlich vom BSV in Auftrag gegebenen Studie [1], die hervorhebt, dass finanzielle Schwierigkeiten in Kombination mit dem fehlenden Zugang zur Finanzierung von Bildungsangeboten die geringe Bereitschaft zur Weiterbildung erklären.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat besteht aufgrund bereits ergriffener Massnahmen derzeit kein Bedarf für ein Pilotprojekt.
+  quote: Der Bundesrat sieht aufgrund der ergriffenen Massnahmen aktuell keinen Bedarf für ein Pilotprojekt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: dc9b6304869c
+    kindHashes:
+      teaser: 91c0461fd501
+      summary: e68c8b5a90c3
+      summaryEasy: 5317b73957ba
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13121
+      outputTokens: 3347
+      seconds: 19.3
+      calls: 6
+      chf: 0.017914
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Cet argent»: Der deutsche Satz sagt ''Das Geld'', die Übersetzung macht daraus ''Dieses Geld'' als Bezug auf das Pilotprojekt, während der deutsche Satz allgemeiner ''Das Geld'' sagt – jedoch ist dies im Kontext derselbe Bezug. Genauer: Der deutsche Satz sagt ''Das Geld soll besonders Personen helfen'', die Übersetzung ''Cet argent doit aider surtout les personnes'' – ''Cet argent'' impliziert das Geld aus dem Pilotprojekt, was derselbe Bezug ist. Kein Befund.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«dépendre des mesures de l''assurance-chômage»: Der deutsche Satz sagt ''unter die Massnahmen der Arbeitslosenversicherung fallen'' (d.h. erfasst werden von/reguliert sein durch), die Übersetzung sagt ''von den Massnahmen der Arbeitslosenversicherung abhängen'' – das ist eine andere Bedeutung. ''Unter die Massnahmen fallen'' bedeutet, dass sie von der Arbeitslosenversicherung erfasst/abgedeckt werden, nicht dass sie davon abhängen.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Non devono rientrare»: Der deutsche Satz sagt ''sollen nicht unter die Massnahmen fallen'' (sollen nicht abgedeckt sein), die Übersetzung sagt ''non devono rientrare'' (müssen nicht einbezogen sein) – die Negation betrifft das falsche Verb: Es geht um ''nicht abgedeckt sein'', nicht um ''nicht einbezogen werden müssen''.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f81f72672853ff4b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233699
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    kind: Amt
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21832
+    outputTokens: 1515
+    seconds: 29.3
+    calls: 7
+    chf: 0.004972
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«nicht durch die Arbeitslosenversicherung abgedeckt sein»: Das Zitat sagt, die Personen sollen ''nicht unter die arbeitsmarktlichen Massnahmen der Arbeitslosenversicherung fallen''. Der Satz formuliert dies als ''nicht durch die Arbeitslosenversicherung abgedeckt sein'', was inhaltlich dem Zitat widerspricht: Nicht unter die arbeitsmarktlichen Massnahmen fallen ist nicht dasselbe wie nicht abgedeckt sein. Die Arbeitslosenversicherung kann auch Leistungen ausserhalb der arbeitsmarktlichen Massnahmen gewähren (z.B. Taggeld).'
+    previous:
+      de.summaryEasy.3: Diese Personen dürfen nicht durch die Arbeitslosenversicherung abgedeckt sein.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

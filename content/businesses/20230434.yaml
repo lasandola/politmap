@@ -1,0 +1,350 @@
+# KI-Texte zu Geschäft 23.434, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230434
+number: '23.434'
+title:
+  de: Synthetische oder aus Stammzellen hergestellte Lebensmittel. Es braucht strenge Vorgaben
+  fr: Denrées alimentaires de synthèse ou produites à partir de cellules souches. Un encadrement rigoureux est nécessaire
+  it: Alimenti sintetici o prodotti da cellule staminali. È necessaria una regolamentazione rigorosa
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt Regeln für die Herstellung und Vermarktung von synthetischen Lebensmitteln.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die Herstellung und Vermarktung von synthetischen oder aus Stammzellen produzierten Lebensmitteln geregelt und gekennzeichnet werden, um Verwechslungen mit Produkten natürlichen Ursprungs zu vermeiden.
+      facts: [f1]
+    - text: Zudem sollen vor der Zulassung von Produktion oder Import eindeutige Gesundheitsvorschriften definiert werden.
+      facts: [f2]
+    - text: Laut Bundesrat unterstehen neuartige Lebensmittel zur Sicherheit der Konsumentinnen und Konsumenten einer Bewilligungspflicht, wobei er derzeit keine Notwendigkeit für ein Verbot sieht.
+      facts: [f3, f4]
+    - text: Laut Begründung gibt der Bundesrat an, dass bisher keine Bewilligungsgesuche für Fleischalternativen vorliegen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Regeln für synthetische Lebensmittel.
+      facts: [f1]
+    - text: Diese Lebensmittel sollen klar gekennzeichnet werden.
+      facts: [f1]
+    - text: So werden sie nicht mit natürlichen Produkten verwechselt.
+      facts: [f1]
+    - text: Es braucht klare Gesundheitsvorschriften vor der Produktion oder dem Import.
+      facts: [f2]
+    - text: Laut Bundesrat brauchen neuartige Lebensmittel eine Bewilligung.
+      facts: [f3]
+    - text: Laut Begründung sieht der Bundesrat kein Verbot als notwendig an.
+      facts: [f4]
+    - text: Laut Begründung gibt es keine Gesuche für Fleischalternativen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des règles pour la production et la commercialisation de denrées alimentaires de synthèse.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la production et la commercialisation de denrées alimentaires de synthèse ou produites à partir de cellules souches soient encadrées et déclarées afin d'éviter toute confusion avec des produits d'origine naturelle.
+      facts: [f1]
+    - text: En outre, des règles sanitaires claires doivent être définies avant d'autoriser la production ou l'importation.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les denrées alimentaires nouvelles sont soumises à une obligation d'autorisation pour garantir la sécurité des consommateurs, tout en précisant qu'il ne voit actuellement aucune nécessité d'interdiction.
+      facts: [f3, f4]
+    - text: Selon le développement, le Conseil fédéral indique qu'aucune demande d'autorisation pour des alternatives à la viande n'a été déposée jusqu'à présent.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut des règles pour les denrées alimentaires de synthèse.
+      facts: [f1]
+    - text: Ces denrées alimentaires doivent être clairement déclarées.
+      facts: [f1]
+    - text: Ainsi, on ne les confondra pas avec des produits naturels.
+      facts: [f1]
+    - text: Il faut des règles sanitaires claires avant la production ou l'importation.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les denrées alimentaires nouvelles ont besoin d'une autorisation.
+      facts: [f3]
+    - text: Selon le développement, le Conseil fédéral ne juge pas une interdiction nécessaire.
+      facts: [f4]
+    - text: Selon le développement, il n'y a pas de demandes pour des alternatives à la viande.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede regole per la produzione e la commercializzazione di alimenti sintetici.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la produzione e la commercializzazione di alimenti sintetici o prodotti da cellule staminali siano regolamentate e dichiarate, per evitare confusioni con i prodotti di origine naturale.
+      facts: [f1]
+    - text: Inoltre, prima di autorizzare la produzione o l'importazione, devono essere definite regole sanitarie chiare.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, per garantire la sicurezza dei consumatori, i nuovi alimenti sono soggetti a un'obbligo di autorizzazione, pur non ravvisando attualmente la necessità di un divieto.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, il Consiglio federale indica che finora non sono state presentate domande di autorizzazione per alternative alla carne.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole regole per gli alimenti sintetici.
+      facts: [f1]
+    - text: Questi alimenti devono essere chiaramente dichiarati.
+      facts: [f1]
+    - text: Così non verranno confusi con i prodotti naturali.
+      facts: [f1]
+    - text: Servono regole sanitarie chiare prima della produzione o dell'importazione.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, i nuovi alimenti richiedono un'autorizzazione.
+      facts: [f3]
+    - text: Secondo la motivazione, il Consiglio federale non ritiene necessario un divieto.
+      facts: [f4]
+    - text: Secondo la motivazione, non ci sono domande per alternative alla carne.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Gesetzgebung soll so angepasst werden, dass die Herstellung und Vermarktung von synthetischen oder aus Stammzellen produzierten Lebensmitteln geregelt und als solche gekennzeichnet werden.
+  quote: Die Gesetzgebung soll dahingehend geändert werden, dass die Methoden zur Herstellung und Vermarktung von synthetischen oder aus Stammzellen produzierten Lebensmitteln geregelt und als solche Produkte ausgewiesen werden, sodass sie nicht mit den Produkten natürlichen Ursprungs verwechselt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Vor der Zulassung von Produktion oder Import solcher Lebensmittel sollen eindeutige Gesundheitsvorschriften definiert werden.
+  quote: Klare Gesundheitsvorschriften müssen festgelegt werden, bevor die Produktion oder der Import solcher Lebensmittel erlaubt wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Bundesrat unterstehen neuartige Lebensmittel zur Sicherheit der Konsumentinnen und Konsumenten einer Bewilligungspflicht.
+  quote: In seiner Antwort auf die Interpellation 23.3470 über ein Verbot der Herstellung von Kunstfleisch erwähnt der Bundesrat, dass diese neuartigen Lebensmittel noch nicht Bestandteil unserer üblichen Ernährung seien und dass sie zur Sicherheit der Konsumentinnen und Konsumenten einer Bewilligungspflicht unterstehen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Der Bundesrat sieht derzeit keine Notwendigkeit für ein Verbot und gibt an, dass bisher keine Bewilligungsgesuche für Fleischalternativen vorliegen.
+  quote: Der Bundesrat stellt klar, dass er ein Verbot nicht als notwendig erachtet und dass noch keine Bewilligungsgesuche für Fleischalternativen eingereicht worden seien.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 658 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: Notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: klar
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 6
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 748 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 674 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: d29ab5012776
+    kindHashes:
+      teaser: e48d248cf6dc
+      summary: 8315cc048cde
+      summaryEasy: b1e98c65e89a
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 7228
+      outputTokens: 2350
+      seconds: 18.4
+      calls: 3
+      chf: 0.011387
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«avant la production ou l''importation»: Der deutsche Satz sagt ''vor der Produktion oder dem Import'', aber meint im Kontext ''vor der Zulassung von Produktion oder Import'' (fr.summary.2). Die summaryEasy-Version suggeriert, die Gesundheitsvorschriften müssten vor jeder Produktion/Import definiert werden, nicht vor deren Zulassung.'
+      kind: proposal
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«il Consiglio federale indica»: Der deutsche Satz sagt nur ''gibt der Bundesrat an'', nicht dass der Bundesrat dies in der Begründung ''indica'' (angibt/erklärt) – aber eigentlich ist ''gibt an'' = ''indica''. Warte: Der deutsche Satz sagt ''Laut Begründung gibt der Bundesrat an'', die Übersetzung sagt ''Secondo la motivazione, il Consiglio federale indica''. Das ist korrekt. Aber: ''Secondo la motivazione'' steht am Satzanfang, im Deutschen steht ''Laut Begründung'' ebenfalls am Anfang. Das ist ok. Nein, warte – ich prüfe nochmals: Der deutsche Satz sagt ''gibt der Bundesrat an'', die Übersetzung ''il Consiglio federale indica''. ''Indicare'' ist ''angeben''. Das ist ok. Aber: Fehlt etwas? Nein. Warte, ich sehe: Im Deutschen steht ''Laut Begründung gibt der Bundesrat an'', im Italienischen ''Secondo la motivazione, il Consiglio federale indica''. Das ist korrekt. Aber ''indica'' könnte stärker sein als ''gibt an''? Nein, das ist nuance. Hmm, aber ''gibt an'' = ''indica/fa sapere/mitteilt''. Ich denke das ist ok. Nein, Moment – ich muss genauer lesen: ''Secondo la motivazione, il Consiglio federale indica che...'' – ''Laut Begründung gibt der Bundesrat an, dass...''. Das ist korrekt. Aber: ''indica'' bedeutet auch ''weist hin'', ''gibt an'' bedeutet ''states/announces''. Das ist in Ordnung. Ich ändere zu ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:07+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:df8bb51a91f7e3fd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230434
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10965
+    outputTokens: 1801
+    seconds: 28.5
+    calls: 5
+    chf: 0.002913
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

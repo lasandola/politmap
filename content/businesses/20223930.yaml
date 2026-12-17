@@ -1,0 +1,338 @@
+# KI-Texte zu Geschäft 22.3930, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223930
+number: '22.3930'
+title:
+  de: Die gesamten Kapitalmarkterträge der Krankenversicherer für die Prämiensenkung verwenden
+  fr: Affecter la totalité des revenus du capital placé sur les marchés financiers par les assureurs-maladie à la réduction des primes
+  it: Utilizzare la totalità dei redditi da capitale investiti sui mercati finanziari dagli assicuratori-malattie per la riduzione dei premi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung, ob Krankenversicherer ihre gesamten Kapitalerträge für Prämiensenkungen nutzen müssen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, ob Versicherer der obligatorischen Krankenpflegeversicherung verpflichtet werden sollen, ihre gesamten Kapitalerträge zur Senkung der Prämien zu nutzen.
+      facts: [f1]
+    - text: Laut Begründung haben die Versicherer derzeit die Möglichkeit, aber nicht die Pflicht, diese Erträge für Prämiensenkungen einzusetzen.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass eine solche Pflicht die Reservebildung einschränken und zu unvermeidbaren Prämiensprüngen führen könnte.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f3]
+    summaryEasy:
+    - text: Ein Postulat verlangt eine Prüfung vom Bundesrat.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob Versicherer ihre Kapitalerträge für tiefere Prämien nutzen müssen.
+      facts: [f1]
+    - text: Laut Begründung müssen die Versicherer das aktuell nicht tun.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dies könnte die Reserven der Versicherer einschränken.
+      facts: [f5]
+    - text: Zudem könnten die Prämien dadurch stark schwanken.
+      facts: [f4]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner si les assureurs-maladie doivent utiliser tous leurs revenus du capital pour réduire les primes.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner s'il convient d'obliger les assureurs de l'assurance-maladie obligatoire à utiliser la totalité de leurs revenus du capital pour réduire les primes.
+      facts: [f1]
+    - text: Selon le développement, les assureurs ont actuellement la possibilité, mais pas l'obligation, d'utiliser ces revenus pour réduire les primes.
+      facts: [f2]
+    - text: Le Conseil fédéral argue qu'une telle obligation pourrait limiter la constitution des réserves et conduire à des sauts de primes inévitables.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'examiner si les assureurs doivent utiliser leurs revenus du capital pour baisser les primes.
+      facts: [f1]
+    - text: Selon le développement, les assureurs ne doivent pas le faire actuellement.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que cela pourrait limiter les réserves des assureurs.
+      facts: [f5]
+    - text: De plus, les primes pourraient ainsi fortement fluctuer.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare se gli assicuratori-malattie debbano usare tutti i redditi da capitale per ridurre i premi.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare se gli assicuratori dell'assicurazione obbligatoria delle cure medico-sanitarie debbano essere obbligati a utilizzare la totalità dei redditi da capitale per la riduzione dei premi.
+      facts: [f1]
+    - text: Secondo la motivazione, gli assicuratori hanno attualmente la possibilità, ma non l'obbligo, di utilizzare questi rendimenti per ridurre i premi.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che un tale obbligo potrebbe limitare la costituzione delle riserve e portare a inevitabili sbalzi dei premi.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulato chiede un esame al Consiglio federale.
+      facts: [f1]
+    - text: Si deve esaminare se gli assicuratori debbano usare i rendimenti da capitale per ridurre i premi.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente gli assicuratori non devono farlo.
+      facts: [f2]
+    - text: Il Consiglio federale dice che ciò potrebbe limitare le riserve degli assicuratori.
+      facts: [f5]
+    - text: Inoltre, i premi potrebbero oscillare fortemente.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob Versicherer der obligatorischen Krankenpflegeversicherung verpflichtet werden sollen, ihre gesamten Kapitalerträge zur Senkung der Prämien zu nutzen.
+  quote: Der Bundesrat wird beauftragt, zu prüfen, ob die Versicherer der obligatorischen Krankenpflegeversicherung verpflichtet werden sollen, ihre gesamten Kapitalerträge für die Prämiensenkung zu verwenden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Krankenversicherer die Möglichkeit, aber nicht die Pflicht haben, Kapitalerträge für Prämiensenkungen einzusetzen.
+  quote: Das Problem liegt darin, dass die Krankenversicherer die Möglichkeit, nicht aber die Pflicht haben, ihre Kapitalerträge für die Prämiensenkung zu verwenden.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte eine Verpflichtung zur Einbeziehung aller Kapitalerträge zu unvermeidbaren Prämiensprüngen führen und die Stabilität gefährden.
+  quote: Er hält diesen Weg nicht für geeignet, um eine gewisse Stabilität bei den Prämien zu gewährleisten, weil unerwünschte Prämiensprünge unvermeidbar wären.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Verpflichtung zur vollständigen Verwendung der Kapitalerträge die Reservebildung der Versicherer einschränken würde.
+  quote: Die Versicherer dazu zu verpflichten, jedes Jahr die Kapitalerträge gesamthaft für die Berechnung der Prämien zu verwenden, hiesse, ihnen eine Quelle zur Reservebildung zu entziehen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c827095ad3ec
+    kindHashes:
+      teaser: 7cc5dba0b2b6
+      summary: 767cca308dca
+      summaryEasy: 261abe62f688
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 13312
+      outputTokens: 3462
+      seconds: 25.4
+      calls: 6
+      chf: 0.018373
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«fortement fluctuer»: Der deutsche Satz sagt ''stark schwanken'' im Sinne von plötzlichen Sprüngen (Prämiensprünge), ''fluctuer'' bedeutet allgemeiner auf-und-ab-Schwanken, aber im Kontext der vorherigen Sätze (unvermeidbare Prämiensprünge) ist ''fortement fluctuer'' eine Abweichung von der spezifischen Bedeutung ''Sprünge'''
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«degli assicuratori»: Der deutsche Satz sagt ''die Reserven'', nicht ''die Reserven der Versicherer''; die Zugehörigkeit zu den Versicherern ist eine Hinzufügung'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:72424997fb90d912
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223930
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21223
+    outputTokens: 1753
+    seconds: 32.0
+    calls: 8
+    chf: 0.004946
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«sollen ihre gesamten Kapitalerträge für tiefere Prämien nutzen»: Das Zitat sagt, der Bundesrat soll prüfen, ob Versicherer verpflichtet werden sollen; der Satz behauptet dagegen, sie sollen es tun (als Fakt, nicht als Prüfauftrag).'
+    previous:
+      de.summaryEasy.2: Krankenversicherer sollen ihre gesamten Kapitalerträge für tiefere Prämien nutzen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

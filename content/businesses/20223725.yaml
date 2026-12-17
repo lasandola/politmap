@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 22.3725, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223725
+number: '22.3725'
+title:
+  de: Alternativen zur Ferkelkastration mit lsofluran prüfen
+  fr: Castration des porcelets sans anesthésie à l'isoflurane. D'autres solutions sont-elles possibles?
+  it: Valutare alternative alla castrazione dei lattonzoli con isoflurano
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat die Prüfung von praxistauglichen Alternativen zur Isofluran-Betäubung von Ferkeln.
+      facts: [f1]
+    summary:
+    - text: Ein Postulat verlangt vom Bundesrat, praxistaugliche Alternativen zur Isofluran-Betäubung von Ferkeln zu prüfen und vorzuschlagen.
+      facts: [f1]
+    - text: Laut Begründung wird als Alternative die Immunokastration mit dem Wirkstoff Improvac vorgeschlagen.
+      facts: [f3]
+    - text: Laut Bundesrat wird diese Methode vom Handel nicht akzeptiert, da eine mangelnde Akzeptanz bei den Konsumenten befürchtet wird.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung von Alternativen zur Betäubung von Ferkeln.
+      facts: [f1]
+    - text: Laut Begründung wird die Immunokastration mit Improvac vorgeschlagen.
+      facts: [f3]
+    - text: Laut Bundesrat will der Handel diese Methode nicht.
+      facts: [f4]
+    - text: Die Kunden würden das Fleisch dann nicht kaufen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner des alternatives pratiques à l'anesthésie des porcelets à l'isoflurane.
+      facts: [f1]
+    summary:
+    - text: Un postulat demande au Conseil fédéral d'examiner et de proposer des alternatives pratiques à l'anesthésie des porcelets à l'isoflurane.
+      facts: [f1]
+    - text: Selon le développement, l'immunocastration avec le principe actif Improvac est proposée comme alternative.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, cette méthode n'est pas acceptée par le commerce, car on redoute un manque d'acceptation de la part des consommateurs.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande au Conseil fédéral d'examiner des alternatives pour l'anesthésie des porcelets.
+      facts: [f1]
+    - text: Selon le développement, l'immunocastration avec Improvac est proposée.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, le commerce ne veut pas de cette méthode.
+      facts: [f4]
+    - text: Les clients n'achèteraient alors pas la viande.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di valutare alternative praticabili allo stordimento dei lattonzoli con isoflurano.
+      facts: [f1]
+    summary:
+    - text: Un postulato chiede al Consiglio federale di valutare e proporre alternative praticabili allo stordimento dei lattonzoli con isoflurano.
+      facts: [f1]
+    - text: Secondo la motivazione, come alternativa viene proposta l'immunocastrazione con il principio attivo Improvac.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, questo metodo non è accettato dal commercio poiché si teme una mancanza di accettazione da parte dei consumatori.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale di valutare alternative per l'anestesia dei lattonzoli.
+      facts: [f1]
+    - text: Secondo la motivazione, viene proposta l'immunocastrazione con Improvac.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, il commercio non vuole questo metodo.
+      facts: [f4]
+    - text: I clienti non comprerebbero quindi la carne.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll praxistaugliche Alternativen zur Isofluran-Betäubung von Ferkeln prüfen und vorschlagen.
+  quote: Der Bundesrat wird beauftragt Alternativen zur Isofluran-Betäubung von Ferkeln zu prüfen und praxistaugliche Alternativen vorzuschlagen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Als Alternative wird die Immunokastration mit dem Wirkstoff Improvac vorgeschlagen.
+  quote: Da die Methode mit dem Wirkstoff "Improvac" sehr zuverlässig ist, keine Rückstände entstehen und auch keine Absetzfristen vor der Schlachtung einzuhalten sind, ist sie als Alternative zu prüfen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird die Immunokastration vom Handel nicht akzeptiert, da eine mangelnde Akzeptanz bei den Konsumenten befürchtet wird.
+  quote: Allerdings wird diese Methode vom Handel nicht akzeptiert, weil befürchtet wird, dass die Konsumentinnen und Konsumenten Fleisch von so behandelten Tieren nicht kaufen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 49.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: af38f23ab7c5
+    kindHashes:
+      teaser: 15c194ed2be6
+      summary: d767f9941383
+      summaryEasy: c666341ed87b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5873
+      outputTokens: 1362
+      seconds: 14.3
+      calls: 3
+      chf: 0.00761
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«anestesia»: Der deutsche Satz sagt ''Betäubung'', die Übersetzung sagt ''Anästhesie'' (Narkose). Betäubung und Narkose sind unterschiedliche medizinische Verfahren; Isofluran wird zur Inhalationsnarkose eingesetzt, aber der deutsche Satz verwendet den allgemeineren Begriff ''Betäubung''.'
+      kind: subject
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Isofluran-Kastration problematisch sei, da Tierhalter über Kopfschmerzen klagen und das Gas klimawirksam ist.
+  quote: 'Die Isofluran-Kastration ist aus folgenden Gründen problematisch: 1. Tierhalter klagen über Kopfschmerzen. Räume, in denen Isofluran eingesetzt wird, müssten darum mit einem aktiven Abzug ausgerüstet sein. 3. Isofluran ist als Treibhausgas rund 500 mal stärker klimawirksam als CO2'
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:28+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0654eab8b8295893
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223725
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12181
+    outputTokens: 1514
+    seconds: 31.8
+    calls: 5
+    chf: 0.003042
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

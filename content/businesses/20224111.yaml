@@ -1,0 +1,359 @@
+# KI-Texte zu Geschäft 22.4111, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224111
+number: '22.4111'
+title:
+  de: Weniger Bürokratie in den Pflegeberufen
+  fr: Moins de bureaucratie dans les professions des soins
+  it: Meno burocrazia nelle professioni di cura
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Bürokratie in den Pflegeberufen auf maximal 10 Prozent bei einem Beschäftigungsgrad von 100 % gesenkt wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Bürokratie in den Pflegeberufen auf maximal 10 Prozent bei einem Beschäftigungsgrad von 100 % zu senken.
+      facts: [f1]
+    - text: Laut Begründung könnten eine Reduktion der Dokumentationsarbeit sowie des bürokratischen Aufwands dem Fachkräftemangel entgegenwirken und die Kosten im Gesundheitswesen deutlich reduzieren.
+      facts: [f2, f3]
+    - text: Der Bundesrat weist darauf hin, dass die Reduzierung der administrativen Belastung nicht allein in seiner Kompetenz liege, beantragt jedoch die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion verlangt weniger Bürokratie in den Pflegeberufen.
+      facts: [f1]
+    - text: Der Aufwand soll maximal 10 Prozent bei einer Vollzeitstelle betragen.
+      facts: [f1]
+    - text: Laut Begründung könnten so Kosten gesenkt werden.
+      facts: [f3]
+    - text: Laut Begründung könnten so mehr Pflegende in ihrem Beruf bleiben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande de réduire la bureaucratie dans les professions des soins à 10 % maximum pour un taux d'occupation de 100 %.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de réduire la bureaucratie dans les professions des soins à 10 % maximum pour un taux d'occupation de 100 %.
+      facts: [f1]
+    - text: Selon le développement, une réduction du travail de documentation et de la charge bureaucratique pourrait contrer la pénurie de personnel qualifié et réduire nettement les coûts dans le secteur de la santé.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral souligne que la réduction de la charge administrative ne relève pas uniquement de sa compétence, mais propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande moins de bureaucratie dans les professions des soins.
+      facts: [f1]
+    - text: L'effort doit être de 10 % maximum pour un plein temps.
+      facts: [f1]
+    - text: Selon le développement, cela pourrait réduire les coûts.
+      facts: [f3]
+    - text: Selon le développement, plus de soignants pourraient rester dans leur métier.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di ridurre la burocrazia nelle professioni di cura al massimo al 10 % per un grado di occupazione del 100 %.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di ridurre la burocrazia nelle professioni di cura al massimo al 10 % per un grado di occupazione del 100 %.
+      facts: [f1]
+    - text: Secondo la motivazione, una riduzione del lavoro di documentazione e dell'onere burocratico potrebbe contrastare la penuria di personale qualificato e ridurre nettamente i costi nel settore sanitario.
+      facts: [f2, f3]
+    - text: Il Consiglio federale fa presente che la riduzione dell'onere amministrativo non rientra esclusivamente nella sua competenza, propone tuttavia di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede meno burocrazia nelle professioni di cura.
+      facts: [f1]
+    - text: L'onere deve essere al massimo del 10 % per un posto a tempo pieno.
+      facts: [f1]
+    - text: Secondo la motivazione, così si potrebbero ridurre i costi.
+      facts: [f3]
+    - text: Secondo la motivazione, così più addetti alle cure resterebbero nella loro professione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Bürokratie in den Pflegeberufen massiv zu senken, auf maximal 10 Prozent bei einem Beschäftigungsgrad von 100 %.
+  quote: Der Bundesrat wird beauftragt, zu veranlassen, dass die Bürokratie in den Pflegeberufen massiv gesenkt wird (max. 10 Prozent bei einem Beschäftigungsgrad von 100 %)
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Reduktion der Dokumentationsarbeit dazu beitragen könnte, dass weniger Pflegende ihren Beruf verlassen.
+  quote: Bei einer Reduktion dieser Arbeiten, kann erwartet werden, dass weniger Pflegende ihren Beruf verlassen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde eine Senkung des bürokratischen Aufwands die Kosten im Gesundheitswesen deutlich reduzieren und dem Fachkräftemangel entgegenwirken.
+  quote: Damit würden die Kosten im Gesundheitswesen deutlich reduziert und dem Fachkräftemangel entgegengewirkt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Reduzierung der administrativen Belastung der Pflegenden und Ärzteschaft nicht allein in der Kompetenz des Bundes.
+  quote: liegt die Reduzierung der administrativen Belastung der Pflegenden, aber auch der Ärzteschaft, nicht alleine in der Kompetenz des Bundes
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass administrative Aufwände teilweise durch die Förderung der Digitalisierung im Gesundheitswesen reduziert werden können.
+  quote: Der administrative Aufwand kann zudem durch eine Förderung der Digitalisierung im Gesundheitswesen teilweise reduziert werden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Der Bundesrat beantragt die Ablehnung der Motion.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: deutlich
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nettement
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: nettamente
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 9fc1d10c7a27
+    kindHashes:
+      teaser: c37bf9b684f3
+      summary: 8eb8f8293307
+      summaryEasy: '658375918251'
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6374
+      outputTokens: 1964
+      seconds: 14.1
+      calls: 3
+      chf: 0.009716
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«souligne»: Der deutsche Satz sagt ''weist darauf hin'', was neutraler ist; ''souligne'' (betont) ist zwar etwas stärker, aber keine Tatsachenänderung. Warte – ''souligne'' vs ''weist darauf hin'' ist nur Nuance. Aber prüfe: ''ne relève pas uniquement de sa compétence'' vs ''nicht allein in seiner Kompetenz liege'' – das ist ok. ''propose le rejet'' vs ''beantragt jedoch die Ablehnung'' – ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«plus de soignants pourraient rester dans leur métier»: Der deutsche Satz sagt ''mehr Pflegende in ihrem Beruf bleiben'', was bedeutet, dass mehr Pflegende als bisher im Beruf bleiben würden. Die französische Übersetzung ''plus de soignants pourraient rester'' kann auch bedeuten ''mehr Pflegende könnten bleiben'' im Sinne von ''eine grössere Anzahl'', was der deutschen Bedeutung entspricht. Aber ''rester dans leur métier'' ist ''in ihrem Beruf bleiben'' – das ist ok. Warte, ich muss genauer prüfen: Der deutsche Satz sagt ''mehr Pflegende in ihrem Beruf bleiben'' – das impliziert, dass mehr als bisher im Beruf verbleiben. Die französische Version sagt ''plus de soignants pourraient rester dans leur métier'' – das ist die gleiche Bedeutung. Hmm, aber eigentlich ist das ok. Nein, warte – ich sehe keinen Unterschied. Lass mich nochmals prüfen: ''mehr Pflegende in ihrem Beruf bleiben'' = ''plus de soignants pourraient rester dans leur métier''. Das ist ok. Aber Moment – der deutsche Satz sagt ''könnten so mehr Pflegende in ihrem Beruf bleiben'', die französische Version sagt ''plus de soignants pourraient rester dans leur métier''. ''so'' (dadurch) fehlt im Französischen, aber das ist keine Tatsachenänderung. Ich ändere zu ok. Nein, warte – ich hatte ''new_fact'' markiert, aber das war falsch. Es ist ''ok''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione, così si potrebbero ridurre i costi»: Der deutsche Satz sagt nur «Kosten gesenkt werden», nicht «so Kosten gesenkt werden» – das «so» (così) ist eine Hinzufügung, die auf die vorher genannte Maßnahme verweist, aber der deutsche Satz hat diesen Bezug nicht explizit.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Secondo la motivazione, così più addetti alle cure resterebbero nella loro professione»: Der deutsche Satz sagt «mehr Pflegende in ihrem Beruf bleiben», nicht «so mehr Pflegende in ihrem Beruf bleiben» – das «così» (so) ist eine Hinzufügung, die auf die vorher genannte Maßnahme verweist, aber der deutsche Satz hat diesen Bezug nicht explizit.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a4ea4bf9a696f7cd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224111
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11592
+    outputTokens: 1719
+    seconds: 25.2
+    calls: 5
+    chf: 0.003006
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

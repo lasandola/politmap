@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 23.076, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230076
+number: '23.076'
+title:
+  de: Programm zur Förderung der digitalen Transformation im Gesundheitswesen (DigiSanté). Verpflichtungskredit
+  fr: Programme pour promouvoir la transformation numérique dans le système de santé (DigiSanté). Crédit d’engagement
+  it: Programma di promozione della trasformazione digitale nel settore sanitario (Digisanté). Credito d'impegno
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will mit dem Programm DigiSanté die Digitalisierung im Gesundheitswesen beschleunigen.
+      facts: [f1]
+    summary:
+    - text: Mit dem Programm DigiSanté will der Bundesrat die Digitalisierung im Gesundheitswesen beschleunigen und die Akteure besser vernetzen, wobei der Bund die Koordination übernimmt.
+      facts: [f1, f6]
+    - text: Das Programm umfasst von 2025 bis 2034 etwa 50 Vorhaben in den Bereichen Voraussetzungen, Nationale Infrastruktur, Behördenleistungen und Sekundärnutzung.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt für diesen Zeitraum einen Verpflichtungskredit von 392 Millionen Franken, wovon der grösste Teil in die Digitalisierung der Behördenleistungen fliesst.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Der Bundesrat will die Digitalisierung im Gesundheitswesen beschleunigen.
+      facts: [f1]
+    - text: Das Programm DigiSanté läuft von 2025 bis 2034.
+      facts: [f2]
+    - text: Es umfasst etwa 50 Vorhaben.
+      facts: [f2]
+    - text: Der Bundesrat beantragt dafür 392 Millionen Franken.
+      facts: [f4]
+    - text: Der grösste Teil des Geldes ist für digitale Behördenleistungen vorgesehen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut accélérer la numérisation du système de santé avec le programme DigiSanté.
+      facts: [f1]
+    summary:
+    - text: Avec le programme DigiSanté, le Conseil fédéral veut accélérer la numérisation du système de santé et mieux relier les acteurs, la Confédération assurant la coordination.
+      facts: [f1, f6]
+    - text: De 2025 à 2034, le programme comprend environ 50 projets dans les domaines des conditions requises, de l'infrastructure nationale, des prestations des autorités et de l'utilisation secondaire.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose pour cette période un crédit d'engagement de 392 millions de francs, dont la plus grande partie est destinée à la numérisation des prestations des autorités.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut accélérer la numérisation du système de santé.
+      facts: [f1]
+    - text: Le programme DigiSanté dure de 2025 à 2034.
+      facts: [f2]
+    - text: Il comprend environ 50 projets.
+      facts: [f2]
+    - text: Le Conseil fédéral demande 392 millions de francs pour cela.
+      facts: [f4]
+    - text: La plus grande partie de l'argent est prévue pour des prestations numériques des autorités.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende accelerare la digitalizzazione nel settore sanitario con il programma DigiSanté.
+      facts: [f1]
+    summary:
+    - text: Con il programma DigiSanté, il Consiglio federale vuole accelerare la digitalizzazione nel settore sanitario e migliorare il collegamento fra i vari attori, con la Confederazione che assume il compito della coordinazione.
+      facts: [f1, f6]
+    - text: Il programma comprende, dal 2025 al 2034, circa 50 progetti nei settori dei presupposti per la trasformazione digitale, dell'infrastruttura nazionale, della digitalizzazione dei servizi delle autorità e dell'uso secondario dei dati.
+      facts: [f2, f3]
+    - text: Il Consiglio federale chiede per questo periodo un credito d'impegno di 392 milioni di franchi, di cui la parte maggiore è destinata alla digitalizzazione dei servizi delle autorità.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole accelerare la digitalizzazione nel settore sanitario.
+      facts: [f1]
+    - text: Il programma DigiSanté dura dal 2025 al 2034.
+      facts: [f2]
+    - text: Comprende circa 50 progetti.
+      facts: [f2]
+    - text: Il Consiglio federale chiede 392 milioni di franchi.
+      facts: [f4]
+    - text: La parte maggiore dei soldi è per i servizi digitali delle autorità.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Mit dem Programm DigiSanté will der Bundesrat die Digitalisierung im Gesundheitswesen beschleunigen und die Akteure besser vernetzen.
+  quote: Mit dem Programm zur Förderung der digitalen Transformation im Gesundheitswesen (DigiSanté) will der Bundesrat die Digitalisierung in den kommenden Jahren vorantreiben und die verschiedenen Akteure besser vernetzen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Programm hat eine Laufzeit von zehn Jahren von 2025 bis 2034 und umfasst etwa 50 Vorhaben.
+  quote: Es hat eine Laufzeit von zehn Jahren (2025 bis 2034), umfasst rund 50 Vorhaben und ist in vier Pakete unterteilt
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Programm gliedert sich in die Bereiche Voraussetzungen für die digitale Transformation, Nationale Infrastruktur, Digitalisierung von Behördenleistungen sowie Sekundärnutzung für Planung, Steuerung und Forschung.
+  quote: 'und ist in vier Pakete unterteilt: Voraussetzungen für die digitale Transformation – Nationale Infrastruktur – Behördenleistungen digitalisieren – Sekundärnutzung für Planung, Steuerung und Forschung.'
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament einen Verpflichtungskredit von 392 Millionen Franken für den Zeitraum 2025 bis 2034.
+  quote: Für die Umsetzung des Programms im Zeitraum von zehn Jahren (2025 – 2034) beantragt der Bundesrat dem Parlament einen Verpflichtungskredit von 392 Millionen Franken.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der grösste Teil der Mittel ist für die Digitalisierung der Behördenleistungen vorgesehen.
+  quote: Der weitaus grösste Teil der vorgesehenen Mittel fliessen in die Digitalisierung der Behördenleistungen (221 Mio.)
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat übernimmt der Bund die Rolle der Koordination der digitalen Vorhaben der Akteure.
+  quote: Dazu müssen die digitalen Vorhaben der Akteure gut koordiniert und aufeinander abgestimmt werden. Der Bund übernimmt diese Rolle.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 637 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 93682be27908
+    kindHashes:
+      teaser: 2fba0ebd1b5b
+      summary: 7c63170e6534
+      summaryEasy: 55fb911c37b8
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6961
+      outputTokens: 1255
+      seconds: 6.8
+      calls: 3
+      chf: 0.007942
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dei presupposti per la trasformazione digitale»: Der deutsche Satz nennt nur ''Voraussetzungen'', nicht ''Voraussetzungen für die digitale Transformation''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5202/20261211T151526Z
+  downloadedAt: '2026-12-11T15:17:45+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:11a68cd41c589604
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230076
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11437
+    outputTokens: 1744
+    seconds: 28.7
+    calls: 4
+    chf: 0.002985
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 23.3051, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233051
+number: '23.3051'
+title:
+  de: Gut sichtbare Kennzeichnung von Lebensmitteln, die Insekten und andere Kleintiere beinhalten
+  fr: Pour un étiquetage bien visible des denrées alimentaires contenant des insectes
+  it: Caratterizzare in modo ben visibile le derrate alimentari contenenti insetti e altri piccoli animali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine explizite Kennzeichnung von Lebensmitteln mit Insekten, Proteinen oder Eiweissträgern.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass die Lebensmittelverordnung so angepasst wird, dass beigemengte Insekten, Proteine oder Eiweissträger explizit ausgewiesen werden.
+      facts: [f1]
+    - text: Laut Begründung erfolgen aktuelle Kennzeichnungen nur in der Zutatenliste und in lateinischer Sprache, was für Allergiker mit einer Hausstaubmilbenallergie ein Risiko darstelle.
+      facts: [f2, f3]
+    - text: Der Bundesrat argumentiert, dass zusätzliche Kennzeichnungsvorschriften zu Handelshemmnissen führen würden, und beantragt die Ablehnung der Motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung der Lebensmittelverordnung.
+      facts: [f1]
+    - text: Insekten, Proteine oder Eiweissträger sollen in Lebensmitteln klar benannt werden.
+      facts: [f1]
+    - text: Laut Begründung stehen diese Zusätze heute nur in der Zutatenliste auf Latein.
+      facts: [f2]
+    - text: Der Bundesrat sagt, neue Regeln würden den Handel behindern.
+      facts: [f6]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande un étiquetage explicite des denrées alimentaires contenant des insectes, des protéines ou des supports protéiques.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'ordonnance sur les denrées alimentaires soit adaptée afin que les insectes, protéines ou supports protéiques ajoutés soient explicitement indiqués.
+      facts: [f1]
+    - text: Selon le développement, les étiquetages actuels ne figurent que dans la liste des ingrédients et en latin, ce qui représenterait un risque pour les personnes allergiques aux acariens.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral argue que des prescriptions d'étiquetage supplémentaires entraîneraient des entraves au commerce et propose le rejet de la motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Une motion veut une modification de l'ordonnance sur les denrées alimentaires.
+      facts: [f1]
+    - text: Les insectes, protéines ou protéines animales doivent être clairement nommés dans les aliments.
+      facts: [f1]
+    - text: Selon le développement, ces additifs ne figurent aujourd'hui que dans la liste des ingrédients en latin.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que de nouvelles règles gêneraient le commerce.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'indicazione esplicita di alimenti contenenti insetti, proteine o fonti proteiche.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'ordinanza sulle derrate alimentari sia adeguata in modo che l'aggiunta di insetti, proteine o fonti proteiche sia indicata esplicitamente.
+      facts: [f1]
+    - text: Secondo la motivazione, le attuali indicazioni figurano solo nell'elenco degli ingredienti e in lingua latina, il che rappresenterebbe un rischio per chi soffre di allergia agli acari della polvere.
+      facts: [f2, f3]
+    - text: Il Consiglio federale sostiene che ulteriori prescrizioni in materia di caratterizzazione porterebbero a ostacoli al commercio e propone di respingere la mozione.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Una mozione chiede una modifica dell'ordinanza sulle derrate alimentari.
+      facts: [f1]
+    - text: Insetti, proteine o fonti proteiche devono essere indicati chiaramente negli alimenti.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi questi additivi figurano solo nell'elenco degli ingredienti in latino.
+      facts: [f2]
+    - text: Il Consiglio federale afferma che nuove regole ostacolerebbero il commercio.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Lebensmittelverordnung soll so angepasst werden, dass beigemengte Insekten, Proteine oder Eiweissträger explizit ausgewiesen werden.
+  quote: Die Lebensmittelverordnung soll dahingehend angepasst werden, dass in Lebensmittel beigemengte Insekten, wie Heuschrecken, Mehlwürmer, Proteine und/oder Eiweissträger explizit ausgewiesen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass aktuelle Kennzeichnungen dieser Zusätze nur in der Zutatenliste und in lateinischer Sprache erfolgen.
+  quote: Natürlich sind diese Zusätze gekennzeichnet, aber leider nur in der Zutatenliste und dann noch in lateinischer Sprache.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung besteht für Allergiker ein Risiko bei einer gleichzeitigen Allergie gegen Hausstaubmilben.
+  quote: Allergiker können laut deutschen Medienberichten durchaus allergisch reagieren, wenn sie auch auf Hausstaubmilben allergisch sind.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssen die Sachbezeichnung und die wissenschaftliche Bezeichnung der Tierart angegeben werden, wenn Insekten als Zutat verwendet werden.
+  quote: Entsprechend muss die Sachbezeichnung die ausdrückliche Nennung der Tierart unter Angabe der gemeinen und der wissenschaftlichen Bezeichnung enthalten, auch wenn das Insekt nur als Zutat verwendet wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass Lebensmittel mit Insektenpulver nicht als vegan, vegetabil oder vegetarisch gekennzeichnet werden dürfen.
+  quote: Da Insekten als Lebensmittel tierischer Herkunft gelten, darf ein Lebensmittel, das Insektenpulver enthält, weder als "vegan" noch als "vegetabil" oder "vegetarisch" gekennzeichnet werden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass zusätzliche Kennzeichnungsvorschriften zu Handelshemmnissen führen würden.
+  quote: Schliesslich ist zu beachten, dass die Einführung zusätzlicher unilateraler Kennzeichnungsvorschriften zu Handelshemmnissen führen würde.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: klar
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 8b37c3385738
+    kindHashes:
+      teaser: 6eb0372b568a
+      summary: a6d97e83191e
+      summaryEasy: 6b5c54a0befa
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 19158
+      outputTokens: 6112
+      seconds: 64.3
+      calls: 10
+      chf: 0.029831
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«aux acariens»: Der deutsche Satz nennt explizit ''Hausstaubmilbenallergie'', die Übersetzung sagt nur ''acariens'' (Milben), was allgemeiner ist und nicht spezifisch Hausstaubmilben meint'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«protéines animales»: Der deutsche Satz sagt ''Eiweissträger'', die Übersetzung sagt ''protéines animales'' (tierische Proteine), was eine andere Bedeutung ist'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«chi soffre di allergia agli acari della polvere»: Der deutsche Satz sagt ''Allergiker mit einer Hausstaubmilbenallergie'', die Übersetzung sagt ''chi soffre di allergia agli acari della polvere'' (Menschen, die unter einer Allergie gegen Staubmilben leiden). Das ist inhaltlich gleich, aber der deutsche Satz sagt ''Allergiker mit einer Hausstaubmilbenallergie'', nicht nur ''Menschen mit Hausstaubmilbenallergie''. Die Übersetzung lässt ''Allergiker'' weg und sagt nur ''chi soffre di allergia''. Aber eigentlich ist das inhaltlich gleich. Warte, ich prüfe nochmals: Der deutsche Satz sagt ''für Allergiker mit einer Hausstaubmilbenallergie ein Risiko'', die Übersetzung sagt ''un rischio per chi soffre di allergia agli acari della polvere''. Das ist inhaltlich identisch. ''Allergiker'' = ''chi soffre di allergia''. OK, verdict ok.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:82bdf2cc3dc2d67a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233051
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 27985
+    outputTokens: 2532
+    seconds: 43.2
+    calls: 11
+    chf: 0.00661
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«aus Insekten»: Das Zitat nennt ''Proteine und/oder Eiweissträger'' als zu explizit ausweisend, der Satz sagt ''aus Insekten'', was das Zitat nicht explizit sagt – das Zitat nennt Proteine und Eiweissträger als eigenständige Kategorie neben Insekten, nicht unbedingt aus Insekten.'
+    previous:
+      de.summaryEasy.2: Auch Proteine oder Eiweissträger aus Insekten sollen klar benannt werden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Eine Motion will eine bessere Kennzeichnung von Lebensmitteln mit Insekten.
+      - Auch Proteine oder Eiweissträger sollen klar benannt werden.
+      - Laut Begründung stehen die Namen heute nur auf Latein in der Zutatenliste.
+      - Laut Begründung sei das ein Risiko für Menschen mit Hausstaubmilbenallergie.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8050
+        outputTokens: 799
+        seconds: 13.8
+        calls: 3
+        chf: 0.00193
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5994
+        outputTokens: 1724
+        seconds: 17.6
+        calls: 3
+        chf: 0.008768
+        structuredOutput: json_schema

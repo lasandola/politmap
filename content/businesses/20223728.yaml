@@ -1,0 +1,298 @@
+# KI-Texte zu Geschäft 22.3728, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223728
+number: '22.3728'
+title:
+  de: Afrikanische Schweinepest. Schlachtbetriebe und damit die Versorgungssicherheit gefährden?
+  fr: Peste porcine africaine. Une menace pour les abattoirs et la sécurité de l’approvisionnement ?
+  it: Peste suina africana. Un pericolo per l'esistenza di macelli e quindi per la sicurezza dell'approvvigionamento?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Entschädigungslösung für Mehraufwände von Betrieben bei behördlich verordneten Schliessungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Entschädigungslösung für Mehraufwände von Schlacht-, Zerlegungs-, Verarbeitungs- und Entsorgungsbetrieben bei behördlich verordneten Schliessungen oder Notschlachtungen.
+      facts: [f1]
+    - text: Laut Bundesrat sieht das Tierseuchengesetz derzeit nur die Entschädigung von Tierverlusten vor.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert Geld für Betriebe bei behördlichen Schliessungen.
+      facts: [f1]
+    - text: Das betrifft Betriebe für Schlachtung, Zerlegung, Verarbeitung und Entsorgung.
+      facts: [f1]
+    - text: Laut Bundesrat gibt es derzeit nur Geld für verlorene Tiere.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande une solution d'indemnisation pour les frais supplémentaires des entreprises lors de fermetures ordonnées.
+      facts: [f1]
+    summary:
+    - text: La motion demande une solution d'indemnisation pour les frais supplémentaires des entreprises d'abattage, de découpe, de transformation et d'élimination en cas de fermetures des établissements ou de mises à mort d'urgence ordonnées par les autorités.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, la loi sur les épizooties ne prévoit actuellement que l'indemnisation des pertes d'animaux.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de l'argent pour les entreprises lors de fermetures officielles.
+      facts: [f1]
+    - text: Cela concerne les entreprises d'abattage, de découpe, de transformation et d'élimination.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, il n'y a actuellement de l'argent que pour les animaux perdus.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede una soluzione per indennizzare gli oneri supplementari delle aziende in caso di chiusure ordinate dalle autorità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una soluzione per indennizzare gli oneri supplementari sostenuti dai macelli, dalle aziende di sezionamento, di trasformazione e di eliminazione in caso di chiusure o di abbattimenti d'emergenza ordinati dalle autorità.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, la legge sulle epizoozie prevede attualmente solo l'indennità per la perdita di animali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede soldi per le aziende in caso di chiusure ordinate dalle autorità.
+      facts: [f1]
+    - text: Riguarda le aziende di macellazione, sezionamento, trasformazione ed eliminazione.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, oggi ci sono soldi solo per gli animali persi.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Entschädigungslösung für Mehraufwände von Schlacht-, Zerlegungs-, Verarbeitungs- und Entsorgungsbetrieben bei behördlich verordneten Schliessungen oder Notschlachtungen.
+  quote: Der Bundesrat wird beauftragt, für behördlich verordnete Schliessungen bzw. angeordnete Notschlachtungen von verseuchten Tierbeständen raschmöglichst eine Entschädigungslösung für die entstandenen Mehraufwände der jeweiligen Schlacht-, Zerlegungs-, Verarbeitungs- und Entsorgungsbetriebe zu schaffen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, eine Entschädigungslösung etwa über einen Fonds aus Einnahmen der Versteigerung von Teilzollkontingenten bei der Fleischeinfuhr zu realisieren.
+  quote: Analog dazu ist nun auch für den Tierseuchenfall eine entsprechende Entschädigungslösung (z.B. Fonds, laufende Mittel, weitere Alternativen) zu schaffen, wobei sich ein Fonds durchaus aus den nicht zweckgebundenen Einnahmen der Versteigerung von Teilzollkontingenten bei der Fleischeinfuhr und analog zu den Entsorgungsbeiträgen (TSG, Art. 45a, Ziffer 5) realisieren liesse.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht das Tierseuchengesetz derzeit nur die Entschädigung von Tierverlusten vor.
+  quote: das Tierseuchengesetz (TSG; SR 916.40) bei einem Tierseuchenausbruch einzig die Entschädigung von Tierverlusten vorsieht (Art. 31 und 32 TSG)
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 1ab6538bb784
+    kindHashes:
+      teaser: 1f027ade01ce
+      summary: 219c99dbdba6
+      summaryEasy: 98ddf221078a
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6101
+      outputTokens: 1402
+      seconds: 9.0
+      calls: 3
+      chf: 0.007867
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«il n''y a actuellement de l''argent que pour les animaux perdus»: Der deutsche Satz sagt, es gibt Geld für ''verlorene Tiere'' (Tierverluste), die Übersetzung sagt ''animaux perdus'' (verlorene Tiere) – das ist inhaltlich gleich, aber ''il n''y a...que'' ist eine stilistische Umformulierung. Doch ''animaux perdus'' ist eigentlich inhaltlich ok. Warte: ''il n''y a actuellement de l''argent que'' – das ist korrekt. Nein, das ist ok. Warte nochmals: ''animaux perdus'' = verlorene Tiere, ''verlorene Tiere'' = ''Tierverluste''? ''Tierverluste'' sind tote Tiere, ''verlorene Tiere'' könnte missverstanden werden. Aber im Kontext ist das gleich. Doch ''il n''y a...que'' = ''es gibt nur''. Das ist ok.'
+      kind: wording
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Mehraufwände durch Personaleinsatz oder Reinigung die Existenz der betroffenen Betriebe gefährden können.
+  quote: Im Rahmen der Vorbereitungen für den Seuchenfall hat sich eben gezeigt, dass die jeweiligen Einschränkungen für die einzelnen Schlacht-, Zerlegungs-, Verarbeitungs- bzw. Entsorgungsbetriebe rasch einmal Mehraufwände (z.B. Personaleinsatz, Reinigung und Desinfektion, erschwerte Betriebs- bzw. Transportabläufe, etc.) zur Folge haben können, die weit über die Entschädigung der Tierwerte nach Artikel 31 und 32 des Tierseuchengesetzes (TSG, SR 916.40) hinaus reichen und so innert Kürze die Existenz der jeweiligen Betriebe gefährden.
+  reason: Zitat hat 533 Zeichen
+- id: f5
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt weitergehende Entschädigungen ab, um eine Benachteiligung anderer Betroffener, wie etwa Tierhaltender, zu vermeiden.
+  quote: Der Bundesrat spricht sich gegen weitergehende Entschädigungslösungen bei der Afrikanischen Schweinepest aus. So wären bei einer branchenspezifischen Lösung für Schlacht-, Zerlegungs-, Verarbeitungs- und Entsorgungsbetriebe andere Betroffene wie die Tierhaltenden oder bei anderen Tierseuchenausbrüchen (z. B. bei der Maul- und Klauenseuche) auch weitere Betroffene (z. B. Milchverarbeitungs- oder Futtermittelherstellungsbetriebe) benachteiligt, weil dort solche Regelungen fehlen.
+  reason: Zitat hat 482 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:29+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b238b75dae337bce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223728
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10583
+    outputTokens: 1841
+    seconds: 32.0
+    calls: 4
+    chf: 0.002853
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

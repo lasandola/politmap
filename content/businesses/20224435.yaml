@@ -1,0 +1,224 @@
+# KI-Texte zu Geschäft 22.4435, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224435
+number: '22.4435'
+title:
+  de: KVG. Schutz der Bevölkerung vor einer Prämienexplosion ohne Mehrwert
+  fr: LAMal. Protéger la population d'une explosion des primes sans contrepartie
+  it: LAMal. Proteggere la popolazione da un'esplosione dei premi senza contropartita
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass ein Wechsel des Tarifmodells im KVG statisch und dynamisch kostenneutral erfolgen muss.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass ein Wechsel des Tarifmodells im KVG sowohl statisch als auch dynamisch kostenneutral erfolgen muss.
+      facts: [f1]
+    - text: Laut Begründung besteht insbesondere bei der Einführung der Tarifstruktur TARDOC die Gefahr von Prämienanstiegen ohne Mehrwert.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für Tarifmodelle im KVG.
+      facts: [f1]
+    - text: Ein Wechsel der Modelle soll keine Mehrkosten verursachen.
+      facts: [f1]
+    - text: Das gilt für die statische und die dynamische Kostenneutralität.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande qu'un changement de modèle tarifaire dans la LAMal soit neutre sur le plan des coûts.
+      facts: [f1]
+    summary:
+    - text: La motion demande qu'un changement de modèle tarifaire dans la LAMal s'effectue de manière neutre sur le plan des coûts, tant statiquement que dynamiquement.
+      facts: [f1]
+    - text: Selon le développement, il existe un risque d'augmentation des primes sans contrepartie, notamment lors de l'introduction de la structure tarifaire TARDOC.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour les modèles tarifaires de la LAMal.
+      facts: [f1]
+    - text: Un changement de modèle ne doit pas causer de coûts supplémentaires.
+      facts: [f1]
+    - text: Cela concerne la neutralité statique et dynamique des coûts.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che un cambiamento del modello tariffale nella LAMal avvenga con neutralità statica e dinamica dei costi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che un cambiamento del modello tariffale nella LAMal avvenga in modo neutrale dal punto di vista dei costi, sia staticamente che dinamicamente.
+      facts: [f1]
+    - text: Secondo la motivazione, esiste il rischio di aumenti dei premi senza valore aggiunto, in particolare con l'introduzione della struttura tariffale TARDOC.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per i modelli tariffali nella LAMal.
+      facts: [f1]
+    - text: Un cambio di modelli non deve causare costi aggiuntivi.
+      facts: [f1]
+    - text: Questo vale per la neutralità statica e dinamica dei costi.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass ein Wechsel des Tarifmodells im KVG sowohl statisch als auch dynamisch kostenneutral erfolgen muss.
+  quote: In den entsprechenden Gesetzen wird festgelegt, dass ein Wechsel des Tarifmodells sowohl statisch als auch dynamisch kostenneutral erfolgen muss.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass insbesondere bei der Einführung der neuen Tarifstruktur TARDOC die Gefahr von Prämienanstiegen ohne Mehrwert besteht.
+  quote: Konkret besteht genau diese Gefahr, wenn die neue, momentan diskutierte Tarifstruktur für den ambulanten Bereich TARDOC in Kraft tritt, was voraussichtlich 2025 der Fall sein wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die dynamische Kostenneutralität bei TARDOC stabile Kosten für einen Zeitraum von drei bis fünf Jahren bewirken.
+  quote: Die dynamische Kostenneutralität bringt bei der Einführung des neuen Tarifs für den ambulanten Bereich TARDOC stabile Kosten während mindestens drei und höchstens fünf Jahren.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat darf ein Wechsel eines Tarifmodells gemäss Artikel 59c Absatz 1 Buchstabe c KVV keine Mehrkosten verursachen.
+  quote: Nach Artikel 59c Absatz 1 Buchstabe c KVV darf ein Wechsel eines Tarifmodells keine Mehrkosten verursachen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat definiert statische Kostenneutralität so, dass für ein Datenjahr das gleiche Leistungsvolumen resultieren soll wie bei der vorhergehenden Struktur.
+  quote: Für ein gegebenes Datenjahr soll aus der Tarifstruktur somit das gleiche Leistungsvolumen resultieren, wie die vorhergehende Tarifstruktur für dasselbe Jahr (statische Kostenneutralität).
+- id: f6
+  field: response
+  lang: de
+  statement: Gemäss Bundesrat müssen Tarifpartner aufzeigen, wie eine ungerechtfertigte Zunahme des abgerechneten Leistungsvolumens nach der Einführung verhindert wird, um die dynamische Kostenneutralität zu wahren.
+  quote: Die Tarifpartner müssen bei Einreichung eines Antrags auf Genehmigung einer revidierten oder neuen Tarifstruktur aufzeigen, wie verhindert werden soll, dass die effektive Anwendung der Tarifstruktur in den Jahren nach deren Einführung zu einer ungerechtfertigten Zunahme des abgerechneten Leistungsvolumens führt (dynamische Kostenneutralität).
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: b9a0b0723252
+    kindHashes:
+      teaser: 4b23c25b559b
+      summary: 36ac738bef32
+      summaryEasy: 4c2e81c2232c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5287
+      outputTokens: 1136
+      seconds: 6.6
+      calls: 3
+      chf: 0.00658
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Selon le développement''. Im Französischen heisst die Begründung eines Vorstosses amtlich ''développement'', aber der deutsche Satz enthält diesen Hinweis auf die amtliche französische Bezeichnung nicht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f2e202ec956096db
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224435
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10260
+    outputTokens: 1427
+    seconds: 26.0
+    calls: 4
+    chf: 0.002623
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

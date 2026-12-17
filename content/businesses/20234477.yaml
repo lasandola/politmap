@@ -1,0 +1,240 @@
+# KI-Texte zu Geschäft 23.4477, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234477
+number: '23.4477'
+title:
+  de: Listenflut beseitigen
+  fr: Mettre un terme au foisonnement de listes
+  it: Eliminare la marea di liste
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass maximal fünf Listen verbunden werden können.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Bundesgesetzes über die Politischen Rechte, um die Anzahl der verbindbaren Listen auf maximal fünf zu begrenzen.
+      facts: [f1]
+    - text: Laut Begründung waren viele Wählerinnen und Wähler durch die Vielzahl an verbundenen Listen bei den Wahlen 2023 irritiert oder überfordert.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Regelung für Wahlen.
+      facts: [f1]
+    - text: Es sollen maximal fünf Listen verbunden werden können.
+      facts: [f1]
+    - text: Laut Begründung waren viele Wähler bei den Wahlen 2023 überfordert.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que maximum cinq listes puissent être apparentées.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi fédérale sur les droits politiques afin de limiter le nombre de listes pouvant être apparentées à cinq au plus.
+      facts: [f1]
+    - text: Selon le développement, de nombreux électeurs ont été irrités ou dépassés par la multitude de listes apparentées lors des élections 2023.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut une règle pour les élections.
+      facts: [f1]
+    - text: Maximum cinq listes devraient pouvoir être apparentées.
+      facts: [f1]
+    - text: Selon le développement, beaucoup d'électeurs étaient dépassés lors des élections 2023.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che possano essere congiunte al massimo cinque liste.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sui diritti politici per limitare il numero di liste congiungibili a un massimo di cinque.
+      facts: [f1]
+    - text: Secondo la motivazione, molti elettori sono rimasti irritati o sopraffatti dalla moltitudine di liste congiunte durante le elezioni 2023.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole una regola per le elezioni.
+      facts: [f1]
+    - text: Si dovrebbero poter congiungere al massimo cinque liste.
+      facts: [f1]
+    - text: Secondo la motivazione, molti elettori erano sopraffatti nelle elezioni 2023.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Bundesgesetzes über die Politischen Rechte, um die Anzahl der verbindbaren Listen auf maximal fünf zu begrenzen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament eine Änderung des Bundesgesetzes über die Politischen Rechte vorzuschlagen mit dem Inhalt, dass maximal fünf Listen verbunden werden können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Wählerinnen und Wähler durch die Vielzahl an verbundenen Haupt- und Unterlisten bei den Wahlen 2023 irritiert oder überfordert waren.
+  quote: Bei den nationalen Wahlen im Oktober 2023 gab es in vielen Kantonen im wahrsten Sinne des Wortes eine Listenflut. Einerseits wurden Hauptlisten miteinander verbunden, andererseits Unterlisten. Viele Wählerinnen und Wähler waren dabei irritiert oder gar überfordert.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der Neuregelung ist es, die Listenflut zu beseitigen, während eine gewisse Vielfalt an Listenverbindungen weiterhin zulässig bleibt.
+  quote: Mit der beantragten Neuregelung soll eine gewisse Vielfalt zulässig sein, die Listenflut aber beseitigt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegen derzeit kaum gesicherte Erkenntnisse über die Effekte der aktuellen Listenpraxis auf das Wahlverhalten der Stimmberechtigten vor.
+  quote: Allerdings liegen heute kaum gesicherte Erkenntnisse bezüglich möglicher Effekte (beispielsweise auf das Wahlverhalten der Stimmberechtigten u.ä.) vor.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht es als angezeigt an, den aktuellen Arbeiten der Staatspolitischen Kommissionen beider Räte zu den Wahlsystemen nicht vorzugreifen.
+  quote: Es scheint dem Bundesrat angezeigt, diesen Bestrebungen und den geplanten Arbeiten nicht vorzugreifen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c13344f19532
+    kindHashes:
+      teaser: 6f6de89ceede
+      summary: c5bc52f87095
+      summaryEasy: 7ab8cf03a9ae
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5224
+      outputTokens: 1942
+      seconds: 15.4
+      calls: 3
+      chf: 0.00896
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ou dépassés»: Der deutsche Satz sagt nur ''irritiert oder überfordert'', nicht ''irritiert oder überfordert'' – ''dépassés'' ist zusätzlich und nicht im Deutschen enthalten. Warte: ''dépassés'' = ''überfordert'', also eigentlich ok? Nein, ''dépassés'' ist synonym zu ''überfordert'', aber im Deutschen steht ''irritiert oder überfordert'', im Französischen ''irrités ou dépassés''. ''Dépassés'' = ''überfordert'' ist ok. Aber: Der deutsche Satz hat ''Wählerinnen und Wähler'', der französische nur ''électeurs''. Das ist aber keine Tatsachenänderung. Warte nochmals: Der deutsche Satz sagt ''irritiert oder überfordert'', der französische ''irrités ou dépassés'' – ''dépassés'' ist ''überfordert'', also ok. Aber der deutsche Satz hat ''durch die Vielzahl an verbundenen Listen'', der französische ''par la multitude de listes apparentées'' – ok. Hmm, aber ''dépassés'' vs ''überfordert'' – eigentlich ok. Warte, ich prüfe nochmals genau: Der deutsche Satz ist ''irritiert oder überfordert''. Der französische ist ''irrités ou dépassés''. ''Dépassés'' bedeutet ''überfordert''. Das ist ok. Aber: Im deutschen Satz steht ''Wählerinnen und Wähler'', im französischen ''électeurs''. Das ist keine Tatsachenänderung, nur geschlechtsspezifische Formulierung. Also ok? Nein, warte – ich muss nochmals prüfen. Eigentlich ist alles ok. Aber: ''dépassés'' könnte auch ''überholt'' bedeuten, im Kontext ist es aber ''überfordert''. Also ok. Hmm, aber der Benutzer will präzise sein. Ich bleibe bei ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«beaucoup d''électeurs»: Der deutsche Satz sagt ''viele Wähler'', der französische ''beaucoup d''électeurs'' – warte, das ist gleich. Aber: Der deutsche Satz sagt ''überfordert'', der französische ''dépassés'' – ''dépassés'' = ''überfordert'', ok. Aber im deutschen Satz fehlt ''irrités''/''irritiert''! Der deutsche Satz sagt nur ''überfordert'', nicht ''irritiert oder überfordert''. Der französische Satz sagt ''dépassés'' ohne ''irrités''. Warte, der deutsche Satz ist: ''Laut Begründung waren viele Wähler bei den Wahlen 2023 überfordert.'' Der französische: ''Selon le développement, beaucoup d''électeurs étaient dépassés lors des élections 2023.'' Das ist ok, ''dépassés'' = ''überfordert''. Aber: Im deutschen Satz steht ''Wähler'', im französischen ''électeurs''. Das ist ok. Hmm, aber ''beaucoup'' vs ''viele'' – ok. Also eigentlich ok. Warte, ich prüfe nochmals: Der deutsche Satz ist ''viele Wähler... überfordert''. Der französische ''beaucoup d''électeurs... dépassés''. ''Dépassés'' = ''überfordert''. Alles ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«elettori»: Der deutsche Satz sagt ''Wählerinnen und Wähler'', die Übersetzung lässt die weibliche Form weg.'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«elettori»: Der deutsche Satz sagt ''viele Wähler'', die Übersetzung lässt ''viele'' weg.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ca3398daed98db0c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234477
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7853
+    outputTokens: 1272
+    seconds: 25.1
+    calls: 4
+    chf: 0.002079
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

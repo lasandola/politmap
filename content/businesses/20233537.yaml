@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 23.3537, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233537
+number: '23.3537'
+title:
+  de: Den 20-Millionen-Kredit für Italien einfrieren, solange das Land das Dublin-Abkommen nicht einhält
+  fr: Suspendre le crédit de 20 millions de francs à l'Italie jusqu'à ce qu'elle respecte de nouveau l'accord de Dublin
+  it: Sospensione del credito di 20 milioni di franchi all'Italia fino a quando non tornerà a rispettare l'Accordo di Dublino
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, den 20 Millionen Schweizer Franken grossen Kredit für Italien einzufrieren, bis es das Dublin-Abkommen einhält.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, den für Italien im Rahmenkredit Migration vorgesehenen Beitrag von 20 Millionen Schweizer Franken einzufrieren, bis das Land das Dublin-Abkommen wieder einhält.
+      facts: [f1, f2]
+    - text: Laut Begründung wendet Italien das Abkommen seit Dezember 2022 nicht mehr an.
+      facts: [f3]
+    - text: Der Bundesrat argumentiert, dass die Schweiz von einer verbesserten Migrationsgouvernanz Italiens profitiere.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert den Bundesrat auf, Geld für Italien zu stoppen.
+      facts: [f1]
+    - text: Laut Begründung geht es um 20 Millionen Schweizer Franken.
+      facts: [f2]
+    - text: Italien soll das Dublin-Abkommen wieder einhalten.
+      facts: [f1]
+    - text: Laut Begründung wendet Italien dieses Abkommen seit Dezember 2022 nicht mehr an.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande de geler le crédit de 20 millions de francs en faveur de l'Italie jusqu'à ce qu'elle respecte l'accord de Dublin.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande au Conseil fédéral de geler la contribution de 20 millions de francs suisses prévue pour l'Italie dans le cadre du crédit-cadre pour la migration, jusqu'à ce que le pays respecte de nouveau l'accord de Dublin.
+      facts: [f1, f2]
+    - text: Selon le développement, l'Italie n'applique plus l'accord depuis décembre 2022.
+      facts: [f3]
+    - text: Le Conseil fédéral argumente que la Suisse profite d'une gouvernance migratoire améliorée de l'Italie.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande au Conseil fédéral d'arrêter l'argent pour l'Italie.
+      facts: [f1]
+    - text: Selon le développement, il s'agit de 20 millions de francs suisses.
+      facts: [f2]
+    - text: L'Italie doit respecter à nouveau l'accord de Dublin.
+      facts: [f1]
+    - text: Selon le développement, l'Italie n'applique plus cet accord depuis décembre 2022.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede di congelare il credito di 20 milioni di franchi svizzeri per l'Italia finché non rispetterà l'Accordo di Dublino.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede al Consiglio federale di congelare il contributo di 20 milioni di franchi svizzeri previsto per l'Italia nel quadro del credito quadro per la migrazione, finché il Paese non rispetterà nuovamente l'Accordo di Dublino.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l'Italia non applica più l'accordo dal dicembre 2022.
+      facts: [f3]
+    - text: Il Consiglio federale sostiene che la Svizzera tragga vantaggio da una migliore gestione della migrazione in Italia.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede al Consiglio federale di bloccare i soldi per l'Italia.
+      facts: [f1]
+    - text: Secondo la motivazione si tratta di 20 milioni di franchi svizzeri.
+      facts: [f2]
+    - text: L'Italia deve rispettare di nuovo l'Accordo di Dublino.
+      facts: [f1]
+    - text: Secondo la motivazione, l'Italia non applica più questo accordo dal dicembre 2022.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, den für Italien bestimmten Beitrag aus dem Rahmenkredit Migration einzufrieren, bis das Land das Dublin-Abkommen wieder einhält.
+  quote: Der Bundesrat wird beauftragt, den für Italien bestimmten Beitrag so lange einzufrieren, bis Italien das Dublin-Abkommen wieder einhält.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Für Italien sind im Rahmenkredit Migration (2022-2026) 20 Millionen Schweizer Franken vorgesehen.
+  quote: Für Italien sind 20 Millionen Schweizer Franken vorgesehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Italien das Dublin-Abkommen seit Dezember 2022 nicht mehr anwendet.
+  quote: Italien wendet seit Dezember 2022 das Dublin-Abkommen nicht mehr an.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat nimmt Italien seit Dezember 2022 keine Asylsuchenden mehr zurück, für die es gemäss Dublin-Abkommen zuständig ist, aufgrund steigender Anlandungszahlen.
+  quote: Vor dem Hintergrund der steigenden Anlandungszahlen nimmt Italien seit Dezember 2022 keine Asylsuchenden mehr zurück, für die das Land gemäss Dublin-Abkommen zuständig ist.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Unterstützung Italiens bei der Stärkung der Migrationsstrukturen auch der Schweiz zugutekomme.
+  quote: Wenn Italien, mit dem wir die längste Grenze teilen, seine Migrationsgouvernanz verbessert, profitiert auch die Schweiz.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: verbessert
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: amélior
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 302cf3e6cc21
+    kindHashes:
+      teaser: 06abf4ec3162
+      summary: a0c83b169f34
+      summaryEasy: b577abd50bdd
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 17687
+      outputTokens: 4244
+      seconds: 32.9
+      calls: 9
+      chf: 0.023344
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a457b6042970d73a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233537
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 34684
+    outputTokens: 2338
+    seconds: 42.7
+    calls: 13
+    chf: 0.007872
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 2026'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [], nur fr: [''20 million'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [], nur it: [''20 million'']'
+      sentences: [fr.teaser.1, it.teaser.1]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«aus einem Kredit für Migration»: Das Zitat nennt nur ''20 Millionen Schweizer Franken vorgesehen'', nicht ''aus einem Kredit für Migration''. Die Zuschreibung ''aus einem Kredit für Migration'' findet sich weder in den Zitaten noch in den amtlichen Angaben.'
+    previous:
+      de.summaryEasy.2: Laut Begründung geht es um 20 Millionen Schweizer Franken aus einem Kredit für Migration.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: teaser
+    - check: numbers_differ_between_languages
+      lang: it
+      text: teaser
+    previous:
+      teaser:
+      - Eine Motion verlangt, den 20-Millionen-Kredit für Italien einzufrieren, solange das Land das Dublin-Abkommen nicht einhält.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7979
+        outputTokens: 411
+        seconds: 7.5
+        calls: 3
+        chf: 0.00176
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5891
+        outputTokens: 1314
+        seconds: 11.0
+        calls: 3
+        chf: 0.007477
+        structuredOutput: json_schema

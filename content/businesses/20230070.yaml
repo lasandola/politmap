@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 23.070, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230070
+number: '23.070'
+title:
+  de: Austausch von Daten betreffend gesperrte Spielerinnen und Spieler im Geldspielbereich. Abkommen mit dem Fürstentum Liechtenstein
+  fr: Echange de données concernant les joueurs frappés d’une mesure d’exclusion liée au domaine des jeux d’argent. Accord avec la Principauté de Liechtenstein
+  it: Messaggio concernente l’approvazione dell’accordo tra la Svizzera e il Liechtenstein concernente lo scambio di dati sui giocatori oggetto di una misura di esclusione dal gioco in denaro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Schutz von Spielern vor exzessivem Geldspiel durch ein Abkommen mit Liechtenstein verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will den Schutz von Spielerinnen und Spielern vor exzessivem Geldspiel stärken.
+      facts: [f1]
+    - text: Das Abkommen sieht vor, dass Geldspielveranstalter beider Länder notwendige Daten austauschen und Spielsperren gegenseitig anerkennen müssen.
+      facts: [f3]
+    - text: Damit soll verhindert werden, dass Personen in Casinos des Nachbarlandes weiterspielen, wenn sie im eigenen Land gesperrt sind.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will den Schutz von Spielern vor zu viel Geldspiel stärken.
+      facts: [f1]
+    - text: Die Schweiz und Liechtenstein wollen Daten über gesperrte Spieler austauschen.
+      facts: [f3]
+    - text: Beide Länder sollen Spielsperren gegenseitig anerkennen.
+      facts: [f3]
+    - text: So sollen gesperrte Personen nicht im Nachbarland in Casinos weiterspielen können.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer la protection des joueurs contre le jeu excessif via un accord avec le Liechtenstein.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut renforcer la protection des joueuses et des joueurs contre le jeu excessif.
+      facts: [f1]
+    - text: L'accord prévoit que les exploitants de jeux d'argent des deux pays doivent échanger les données nécessaires et reconnaître mutuellement les exclusions de jeu.
+      facts: [f3]
+    - text: Il s'agit ainsi d'empêcher que des personnes continuent de jouer dans les casinos du pays voisin lorsqu'elles sont exclues dans leur propre pays.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut mieux protéger les joueurs contre le jeu excessif.
+      facts: [f1]
+    - text: La Suisse et le Liechtenstein veulent échanger des données sur les joueurs exclus.
+      facts: [f3]
+    - text: Les deux pays doivent reconnaître mutuellement les exclusions de jeu.
+      facts: [f3]
+    - text: Ainsi, les personnes exclues ne pourront plus jouer dans les casinos du pays voisin.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare la protezione dei giocatori dal gioco in denaro eccessivo con un accordo con il Liechtenstein.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole rafforzare la protezione delle giocatrici e dei giocatori dal gioco in denaro eccessivo.
+      facts: [f1]
+    - text: L'accordo prevede che gli organizzatori di giochi in denaro di entrambi i Paesi debbano scambiare i dati necessari e riconoscere reciprocamente le esclusioni dal gioco.
+      facts: [f3]
+    - text: L'obiettivo è impedire che persone escluse dal gioco nel proprio Paese continuino a giocare nei casinò del Paese vicino.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole rafforzare la protezione dei giocatori dal gioco eccessivo.
+      facts: [f1]
+    - text: Svizzera e Liechtenstein vogliono scambiare dati sui giocatori esclusi.
+      facts: [f3]
+    - text: Entrambi i Paesi devono riconoscere reciprocamente le esclusioni dal gioco.
+      facts: [f3]
+    - text: Così le persone escluse non potranno giocare nei casinò del Paese vicino.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz und Liechtenstein beabsichtigen, den Schutz von Spielern vor exzessivem Geldspiel zu verbessern.
+  quote: Die Schweiz und Liechtenstein wollen den Schutz von Spielerinnen und Spielern vor exzessivem Geldspiel stärken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die gegenseitige Anerkennung von Spielsperren soll verhindern, dass Personen in Casinos des Nachbarlandes weiterspielen, wenn sie im eigenen Land gesperrt sind.
+  quote: Die geografische Nähe der Schweiz und Liechtensteins erlaubt es Personen, die in einem der beiden Länder gesperrt sind, in Casinos auf der anderen Seite der Grenze weiterzuspielen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen sieht vor, dass Geldspielveranstalter beider Länder notwendige Daten austauschen und Spielsperren gegenseitig anerkennen müssen.
+  quote: Dieses sieht vor, dass Veranstalter von Geldspielen beider Länder künftig die für die Anwendung der Sperre notwendigen Daten der gesperrten Personen austauschen und Spielsperren gegenseitig anerkennen müssen.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 1e474d7bc531
+    kindHashes:
+      teaser: 203d307b540e
+      summary: c95ffc7f1b94
+      summaryEasy: afa9844d0fdd
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6187
+      outputTokens: 1053
+      seconds: 6.2
+      calls: 3
+      chf: 0.006871
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:01+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d376eeab22607bfa
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230070
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    kind: Amt
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7599
+    outputTokens: 1131
+    seconds: 20.8
+    calls: 4
+    chf: 0.001972
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

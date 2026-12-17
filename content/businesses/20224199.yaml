@@ -1,0 +1,425 @@
+# KI-Texte zu Geschäft 22.4199, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224199
+number: '22.4199'
+title:
+  de: Anpassung der Bauarbeitenverordnung hinsichtlich der Notwendigkeit zur Einreichung eines Gesundheits- und Sicherheitsschutzkonzeptes
+  fr: Ordonnance sur les travaux de construction. Adapter à la pratique la nécessité de soumettre un plan de sécurité et de protection de la santé
+  it: Modifica dell'ordinanza sui lavori di costruzione riguardo alla necessità di presentare un piano di sicurezza e di protezione della salute
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Suva Ausnahmen von der Pflicht zur Einreichung eines Gesundheitsschutzkonzepts vorsehen kann.
+      facts: [f3]
+    summary:
+    - text: Laut Begründung sind Arbeitgeber neu verpflichtet, vor Beginn von Bauarbeiten ein schriftliches Sicherheits- und Gesundheitsschutzkonzept zu erstellen.
+      facts: [f1]
+    - text: Die Motion fordert eine Ergänzung der Bauarbeitenverordnung, damit die Suva Ausnahmen von der Pflicht zur Einreichung dieses Konzeptes vorsehen kann.
+      facts: [f3]
+    - text: Laut Bundesrat dürfen Ausnahmen nur durch den Gesetzgeber und nicht durch die Suva festgelegt werden.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Arbeitgeber müssen neu ein Konzept für den Gesundheitsschutz erstellen.
+      facts: [f1]
+    - text: Eine Motion verlangt eine Änderung der Bauarbeitenverordnung.
+      facts: [f3]
+    - text: Die Suva soll Ausnahmen von dieser Pflicht erlauben können.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que la SUVA puisse prévoir des exceptions à l'obligation de soumettre un plan de sécurité et de protection de la santé.
+      facts: [f3]
+    summary:
+    - text: Selon le développement, les employeurs sont désormais tenus d'établir un plan de sécurité et de protection de la santé écrit avant le début des travaux de construction.
+      facts: [f1]
+    - text: La motion demande un complément à l'ordonnance sur les travaux de construction afin que la SUVA puisse prévoir des exceptions à l'obligation de soumettre ce plan.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, seules des exceptions prévues par le législateur et non par la SUVA sont admissibles.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Selon le développement, les employeurs doivent désormais créer un concept pour la protection de la santé.
+      facts: [f1]
+    - text: Une motion demande une modification de l'ordonnance sur les travaux de construction.
+      facts: [f3]
+    - text: La SUVA devrait pouvoir autoriser des exceptions à cette obligation.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Suva possa prevedere eccezioni all'obbligo di presentare un piano di sicurezza e di protezione della salute.
+      facts: [f3]
+    summary:
+    - text: Secondo la motivazione, i datori di lavoro sono ora tenuti a redigere un piano di sicurezza e di protezione della salute scritto prima dell'inizio dei lavori di costruzione.
+      facts: [f1]
+    - text: La mozione chiede un'integrazione dell'ordinanza sui lavori di costruzione affinché la Suva possa prevedere eccezioni all'obbligo di presentare tale piano.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, le eccezioni possono essere stabilite solo dal legislatore e non dalla Suva.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Secondo la motivazione, i datori di lavoro devono ora creare un piano per la protezione della salute.
+      facts: [f1]
+    - text: Una mozione chiede una modifica dell'ordinanza sui lavori di costruzione.
+      facts: [f3]
+    - text: La Suva dovrebbe poter permettere eccezioni a questo obbligo.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: statementOfReasons
+  lang: de
+  statement: Seit dem 1. Januar 2022 sind Arbeitgeber verpflichtet, vor Beginn von Bauarbeiten ein schriftliches Sicherheits- und Gesundheitsschutzkonzept zu erstellen.
+  quote: Arbeitgeber sind neu verpflichtet, vor Beginn der Bauarbeiten ein Sicherheits- und Gesundheitsschutzkonzept zu erstellen, in dem die für ihre Arbeiten auf der Baustelle erforderlichen Sicherheits- und Gesundheitsschutzmassnahmen aufgezeigt werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der administrative Aufwand für die Erstellung solcher Konzepte bei Bagatell- und Kleinstarbeiten in keinem Verhältnis zum Gefahrenpotential steht.
+  quote: In der Praxis hat sich jedoch gezeigt, dass das ausführliche Standardmusterkonzept für Bagatell- sowie kleinere und standardisierte Arbeiten mit geringem bis gar keinem Gefahrenpotential nicht zweckmässig und zielführend ist.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Ergänzung der Bauarbeitenverordnung, damit die SUVA Ausnahmen von der Pflicht zur Einreichung des Konzeptes vorsehen kann.
+  quote: 'Der Bundesrat wird beauftragt, die Bauarbeitenverordnung in Artikel 4 folgendermassen zu ergänzen: Neuer Absatz 3: Die SUVA kann Ausnahmen vorsehen.'
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es derzeit zu früh, um die Wirksamkeit der neuen Standardkonzepte für Kleinstarbeiten beurteilen zu können.
+  quote: Der Bundesrat ist daher der Auffassung, dass es aktuell noch zu früh ist, um die Wirksamkeit und Effizienz des schriftlichen Sicherheits- und Gesundheitsschutzkonzeptes, insbesondere der neuen Standardkonzepte für Kleinstarbeiten, beurteilen zu können.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass Ausnahmen von der Erstellung des Konzepts nur durch den Gesetzgeber und nicht durch die SUVA festgelegt werden dürfen.
+  quote: Zudem ist der Bundesrat der Meinung, dass allfällige Ausnahmen von der Erstellung des schriftlichen Sicherheits- und Gesundheitsschutzkonzeptes nach Artikel 4 BauAV nur vom Gesetzgeber selbst, jedoch nicht von der Suva, die mit dem Vollzug von Artikel 4 BauAV beauftragt ist, vorgesehen werden können.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: a2d74ecfc581
+    kindHashes:
+      teaser: cefd62c232dd
+      summary: a55635f6d409
+      summaryEasy: 2dace99d4db6
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12357
+      outputTokens: 2779
+      seconds: 17.2
+      calls: 6
+      chf: 0.015751
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung des Vorstosses.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Secondo la motivazione'' (laut Motivierung). Die amtliche Bezeichnung für die Begründung eines Vorstosses im Italienischen ist ''motivazione'', das ist korrekt gemäss Anweisung. Kein Befund.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«piano per la protezione della salute»: Der deutsche Satz sagt ''Konzept für den Gesundheitsschutz'', die Übersetzung fügt ''piano'' (Plan) hinzu, was im Deutschen nicht steht. Zudem fehlt ''schriftliches'' und ''Sicherheits-'', aber das ist keine Tatsachenänderung.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b570446f60ceb0ce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224199
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 32741
+    outputTokens: 2753
+    seconds: 50.4
+    calls: 12
+    chf: 0.007649
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 1.1.2022'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 1.1.2022'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 0
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.1: Zahl ohne Beleg steht noch im Satz: 1.1.2022)'
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 1.1.2022'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 1.1.2022'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 1.1.2022'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 1.1.2022'
+      sentences: [fr.summary.1, fr.summaryEasy.1, it.summary.1, it.summaryEasy.1]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«1. Januar 2022»: Das Zitat nennt keine spezifische Datumsangabe ''1. Januar 2022''; diese Information steht weder im Zitat noch in den amtlichen Angaben.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«1. Januar 2022»: Das Zitat nennt keine spezifische Datumsangabe ''1. Januar 2022''; diese Information steht weder im Zitat noch in den amtlichen Angaben.'
+    previous:
+      de.summary.1: Seit dem 1. Januar 2022 müssen Arbeitgeber vor Beginn von Bauarbeiten ein schriftliches Sicherheits- und Gesundheitsschutzkonzept erstellen.
+      de.summaryEasy.1: Arbeitgeber müssen seit dem 1. Januar 2022 ein Konzept für den Gesundheitsschutz erstellen.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.1, it.summary.1, it.summaryEasy.1]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: missing_attribution
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Arbeitgeber müssen neu ein Konzept für den Gesundheitsschutz erstellen.
+      - Eine Motion verlangt eine Änderung der Bauarbeitenverordnung.
+      - Die Suva soll Ausnahmen von dieser Pflicht erlauben können.
+      - Der Bundesrat will die Motion ablehnen.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 2241
+        outputTokens: 305
+        seconds: 9.9
+        calls: 1
+        chf: 0.00057
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

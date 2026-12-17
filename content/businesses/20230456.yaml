@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 23.456, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230456
+number: '23.456'
+title:
+  de: Entlastung für Familien und KMU. Anwendung des reduzierten Mehrwertsteuersatzes auch auf Strom
+  fr: Soulager les familles et les PME. Application du taux réduit de la TVA également à l'électricité
+  it: Alleggerire i costi per le famiglie e le PMI applicando l'aliquota IVA ridotta anche all'elettricità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt den reduzierten Mehrwertsteuersatz für Strom, Netznutzung und den Zuschlag darauf.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Strom, Netznutzung und der Zuschlag auf die Netznutzung dem reduzierten Mehrwertsteuersatz unterliegen.
+      facts: [f1]
+    - text: Laut Begründung könnten Verbraucher dadurch 6 Prozent ihrer Stromrechnung einsparen.
+      facts: [f2]
+    - text: Ein KMU mit einem Mediantarif und einem Verbrauch von 150 000 kWh pro Jahr würde laut Begründung rund 2400 Franken sparen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Steuern auf Strom senken.
+      facts: [f1]
+    - text: Der reduzierte Mehrwertsteuersatz soll für Strom und Netznutzung gelten.
+      facts: [f1]
+    - text: Verbraucher könnten laut Begründung 6 Prozent ihrer Stromrechnung sparen.
+      facts: [f2]
+    - text: Ein KMU könnte laut Begründung rund 2400 Franken sparen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande le taux réduit de la TVA pour l'électricité, le réseau et le supplément.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que l'électricité, l'utilisation du réseau et le supplément prélevé sur l'utilisation du réseau soient soumis au taux réduit de la TVA.
+      facts: [f1]
+    - text: Selon le développement, les consommateurs pourraient ainsi économiser 6 % sur leur facture d'électricité.
+      facts: [f2]
+    - text: Une PME avec un tarif médian et une consommation de 150 000 kWh par an économiserait environ 2400 francs selon le développement.
+      facts: [f3]
+    summaryEasy:
+    - text: Une Iv.pa. veut baisser les taxes sur l'électricité.
+      facts: [f1]
+    - text: Le taux réduit de la TVA doit s'appliquer à l'électricité et au réseau.
+      facts: [f1]
+    - text: Les consommateurs pourraient économiser 6 % de leur facture selon le développement.
+      facts: [f2]
+    - text: Une PME pourrait économiser environ 2400 francs selon le développement.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'aliquota IVA ridotta per l'energia, l'utilizzo della rete e la tassa federale.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che l'energia, l'utilizzo della rete e il supplemento riscosso sull'utilizzo della rete siano soggetti all'aliquota IVA ridotta.
+      facts: [f1]
+    - text: Secondo la motivazione, i consumatori potrebbero così risparmiare il 6 per cento della bolletta dell'elettricità.
+      facts: [f2]
+    - text: Una PMI con una tariffa mediana e un consumo di 150 000 kWh all'anno risparmierebbe, secondo la motivazione, circa 2400 franchi.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole ridurre le tasse sull'elettricità.
+      facts: [f1]
+    - text: L'aliquota IVA ridotta deve valere per l'energia e l'utilizzo della rete.
+      facts: [f1]
+    - text: I consumatori potrebbero risparmiare il 6 per cento della bolletta, secondo la motivazione.
+      facts: [f2]
+    - text: Una PMI potrebbe risparmiare circa 2400 franchi, secondo la motivazione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert, dass Netznutzung, Strom und der Zuschlag auf die Netznutzung dem reduzierten Mehrwertsteuersatz unterliegen.
+  quote: Der Katalog der Gegenstände, die nach Artikel 25 Absatz 2 des Bundesgesetzes über die Mehrwertsteuer (MWSTG) dem reduzierten Mehrwertsteuersatz von 2,5 Prozent (2,6 % ab dem 1. 1. 2024) unterliegen, wird ergänzt mit der Netznutzung, dem Strom und dem auf der Netznutzung erhobenen Zuschlag.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Verbraucher durch den reduzierten Satz 6 Prozent ihrer Stromrechnung einsparen könnten.
+  quote: Dank der Einführung eines reduzierten Mehrwertsteuersatzes von 2,5 Prozent (2,6 % ab dem 01. 01. 2024) könnten Verbraucherinnen und Verbraucher 6 Prozent ihrer Stromrechnung einsparen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde ein KMU mit einem Mediantarif und einem Verbrauch von 150 000 kWh pro Jahr rund 2400 Franken sparen.
+  quote: Ein KMU mit einem Mediantarif, das 150 000 kWh pro Jahr verbraucht (z.B. eine Bäckerei), spart rund 2400 Franken, in den Zonen mit den höchsten Tarifen sind es gar über 3800 Franken.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.1, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 92910ff1d48e
+    kindHashes:
+      teaser: 23b9056c58d8
+      summary: 97b352518e50
+      summaryEasy: 2d9bb8b194aa
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6348
+      outputTokens: 1205
+      seconds: 6.9
+      calls: 3
+      chf: 0.007424
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«tassa federale»: Der deutsche Satz sagt «den Zuschlag darauf» (auf die Netznutzung), nicht «Bundessteuer»'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«potrebbe»: Der deutsche Satz sagt nicht «könnte», sondern behauptet das Sparen als Tatsache gemäss Begründung; das italienische «potrebbe» macht daraus eine Möglichkeit'
+      kind: addition
+rejectedFacts:
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, den reduzierten Satz anzuwenden, wenn der Medianpreis der Profile H4 und C3 25 Rp./kWh übersteigt und die Differenz zum höchsten Preis 20 Rp. oder mehr beträgt.
+  quote: Um sowohl Haushalten als auch KMU zu helfen, ihre Rechnungen auch in Zeiten hoher Preise zu bezahlen, wird davon ausgegangen, dass ein reduzierter Mehrwertsteuersatz auf die Netznutzung, die Energie und den auf die Netznutzung erhobenen Zuschlag (nach Art. 35 EnG) angewendet wird, wenn der Medianpreis der Profile H4 und C3 (nach den Kategorien der ElCom) 25 Rp./kWh übersteigt und der Abstand die Differenz zum höchsten Preis 20 Rp. oder mehr beträgt.
+  reason: Zitat hat 453 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:10+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:f895ca55f76c5c73
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230456
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: elcom
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Eidgenössische Elektrizitätskommission
+      abbreviation: ElCom
+    fr:
+      name: Commission fédérale de l'électricité
+      abbreviation: ElCom
+    it:
+      name: Commissione federale dell'energia elettrica
+      abbreviation: ElCom
+  usage:
+    inputTokens: 8973
+    outputTokens: 1515
+    seconds: 24.2
+    calls: 4
+    chf: 0.002401
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

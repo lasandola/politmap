@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 22.3621, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223621
+number: '22.3621'
+title:
+  de: Rahmenbedingungen für den Bau neuer Kernkraftwerke schaffen
+  fr: Instaurer les conditions nécessaires à la construction de nouvelles centrales nucléaires
+  it: Creare le condizioni quadro per la costruzione di nuove centrali nucleari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Rahmenbedingungen für den Bau neuer Kernkraftwerke.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung der Bedingungen für Investoren von Kernreaktoren der dritten oder vierten Generation sowie einen Zeitplan für die Einspeisung neuer Anlagen ins Stromnetz nach einer Aufhebung des Verbots von Rahmenbewilligungen.
+      facts: [f1, f2]
+    - text: Zudem soll berichtet werden, wie in der Schweiz über diese Reaktoren geforscht wird und ob dies ausgebaut werden kann.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates, da die Prüfung der Rahmenbedingungen laut Bundesrat nicht zielführend sei.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über neue Kernkraftwerke.
+      facts: [f1, f2, f3]
+    - text: Der Bundesrat soll prüfen, welche Bedingungen Investoren für neue Reaktoren erfüllen müssen.
+      facts: [f1]
+    - text: Er soll einen Zeitplan für den Anschluss neuer Anlagen an das Stromnetz erstellen.
+      facts: [f2]
+    - text: Zudem soll er über die Forschung an diesen Reaktoren in der Schweiz berichten.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f7]
+    - text: Laut Bundesrat ist die Prüfung nicht zielführend.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les conditions-cadres pour la construction de nouvelles centrales nucléaires.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner les conditions pour les investisseurs de réacteurs nucléaires de troisième ou quatrième génération ainsi qu'un calendrier pour le raccordement de nouvelles installations au réseau électrique après l'abrogation de l'interdiction d'accorder une autorisation générale.
+      facts: [f1, f2]
+    - text: Il doit également être rapporté comment les recherches sur ces réacteurs sont menées en Suisse et si celles-ci peuvent être étendues.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat, car l'examen des conditions-cadres ne serait pas opportun selon le Conseil fédéral.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les nouvelles centrales nucléaires.
+      facts: [f1, f2, f3]
+    - text: Le Conseil fédéral doit examiner les conditions pour les investisseurs de nouveaux réacteurs.
+      facts: [f1]
+    - text: Il doit établir un calendrier pour le raccordement des nouvelles installations au réseau électrique.
+      facts: [f2]
+    - text: Il doit aussi rapporter sur la recherche sur ces réacteurs en Suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter le postulat.
+      facts: [f7]
+    - text: Selon le Conseil fédéral, l'examen n'est pas opportun.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulle condizioni quadro per la costruzione di nuove centrali nucleari.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare le condizioni per gli investitori in reattori nucleari di terza o quarta generazione e di definire un calendario per il collegamento di nuovi impianti alla rete elettrica dopo l'abrogazione del divieto di rilascio di autorizzazioni di massima.
+      facts: [f1, f2]
+    - text: Inoltre deve essere riferito in che misura si conduca in Svizzera la ricerca su questi reattori e se tale attività possa essere ampliata.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato, poiché l'esame delle condizioni quadro non sarebbe opportuno secondo il Consiglio federale.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto su nuove centrali nucleari.
+      facts: [f1, f2, f3]
+    - text: Il Consiglio federale deve esaminare le condizioni per gli investitori in nuovi reattori.
+      facts: [f1]
+    - text: Deve creare un calendario per il collegamento di nuovi impianti alla rete elettrica.
+      facts: [f2]
+    - text: Inoltre deve riferire sulla ricerca di questi reattori in Svizzera.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f7]
+    - text: Secondo il Consiglio federale, l'esame non è opportuno.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, welche Bedingungen potenzielle Investoren für Neubauprojekte von Kernreaktoren der dritten oder vierten Generation erfüllen müssen.
+  quote: Der Bundesrat soll prüfen, welche Bedingungen potentielle Investoren von Kernreaktoren der dritten oder vierten Generation (z.B. Flüssigsalz- oder Thorium-Reaktoren) zu erfüllen haben, wenn diese ein Neubauprojekt für solche Kraftwerke planen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll ein Zeitplan erstellt werden, ab wann eine neue Anlage nach der Aufhebung des Verbots von Rahmenbewilligungen ins Stromnetz einspeisen könnte.
+  quote: Weiter soll ein Zeitplan ausgearbeitet werden, bis wann frühestens eine solche neue Anlage nach Aufhebung von Artikel 12a des Kernenergiegesetzes (Verbot des Erteilens der Rahmenbewilligung für Kernkraftwerke) ans Schweizerische Stromnetz gehen könnte.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll berichten, wie in der Schweiz über Reaktoren der dritten oder vierten Generation geforscht wird und ob dies ausgebaut werden kann.
+  quote: Der Bundesrat erstattet Bericht, inwiefern und in welcher Form in der Schweiz über die oben erwähnten Reaktor-Generationen geforscht wird, und ob diese Forschungsarbeit ausgebaut werden könne.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Ziel darin besteht, Investoren für Reaktoren der 4. Generation die notwendigen Rahmenbedingungen für eine Realisierung aufzuzeigen.
+  quote: Ziel des Vorstosses ist es, möglichen Investoren neuer Reaktoren der 4. Generation die notwendigen Rahmenbedingungen aufzuzeigen, welche für deren Realisierung zu erfüllen sei.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Prüfung der Rahmenbedingungen für neue Kernkraftwerke nicht zielführend, da die Stimmbevölkerung dem schrittweisen Ausstieg aus der Kernenergie zugestimmt hat.
+  quote: Vor diesem Hintergrund ist es für den Bundesrat denn auch nicht zielführend, wie im Postulat gefordert, die Rahmenbedingungen für den Bau neuer Kernkraftwerke zu prüfen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass Reaktoren der vierten Generation noch nicht kommerziell verfügbar sind und sich in der Konzept- und Designphase befinden.
+  quote: Schliesslich ist zu erwähnen, dass die Reaktoren der vierten Generation (z.B. Flüssigsalz- oder Thorium-Reaktoren) erst in der Konzept- und Designphase und noch nicht kommerziell verfügbar sind.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 0ff8861d8e6f
+    kindHashes:
+      teaser: c23097e28309
+      summary: 35327ca6e8be
+      summaryEasy: 15d71834074d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 18403
+      outputTokens: 4193
+      seconds: 40.6
+      calls: 9
+      chf: 0.023621
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«l''abrogation de l''interdiction d''accorder une autorisation générale»: Der deutsche Satz sagt ''Aufhebung des Verbots von Rahmenbewilligungen'', die Übersetzung sagt ''Aufhebung des Verbots, eine allgemeine Bewilligung zu erteilen'' – ''Rahmenbewilligung'' und ''autorisation générale'' sind unterschiedliche Bewilligungsarten'
+      kind: proposal
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«esaminare le condizioni per gli investitori»: Der deutsche Satz sagt, der Bundesrat soll prüfen, welche Bedingungen Investoren erfüllen müssen (d.h. Anforderungen an Investoren); die Übersetzung sagt, er soll die Bedingungen für Investoren prüfen (d.h. günstige Umstände für Investoren).'
+      kind: subject
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:17d9dee97fa9d612
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223621
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17585
+    outputTokens: 2340
+    seconds: 32.3
+    calls: 7
+    chf: 0.004453
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«da die Prüfung der Rahmenbedingungen laut Bundesrat nicht zielführend sei, weil die Stimmbevölkerung dem schrittweisen Ausstieg aus der Kernenergie zugestimmt habe»: Die Zitate bestätigen, dass der Bundesrat die Ablehnung beantragt und die Prüfung nicht zielführend findet; die Begründung mit der Stimmbevölkerung und dem schrittweisen Ausstieg steht jedoch nicht in den Zitaten oder amtlichen Angaben.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: '«Die Stimmbevölkerung will nämlich schrittweise aus der Kernenergie aussteigen»: Das Zitat sagt nur, dass die Prüfung nicht zielführend ist, erwähnt aber nicht, dass die Stimmbevölkerung den schrittweisen Ausstieg will; dies steht weder im Zitat noch in den amtlichen Angaben.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung des Postulates, da die Prüfung der Rahmenbedingungen laut Bundesrat nicht zielführend sei, weil die Stimmbevölkerung dem schrittweisen Ausstieg aus der Kernenergie zugestimmt habe.
+      de.summaryEasy.7: Die Stimmbevölkerung will nämlich schrittweise aus der Kernenergie aussteigen.
+    changedSentences: 2
+    retranslated: [fr.summary.3, it.summary.3]

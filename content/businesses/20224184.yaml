@@ -1,0 +1,231 @@
+# KI-Texte zu Geschäft 22.4184, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224184
+number: '22.4184'
+title:
+  de: Schärfere Einfuhrbestimmungen für Teile bedrohter Tierarten beispielsweise als Jagdtrophäen
+  fr: Espèces menacées. Durcir les conditions d'importation des trophées de chasse
+  it: Introdurre disposizioni più severe per l'importazione di parti di specie animali minacciate come trofei di caccia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die Einfuhrbewilligungspflicht auf alle bedrohten toten Wildtiere und deren Teile auszuweiten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die Einfuhrbewilligungspflicht künftig nicht nur für CITES-gelistete Arten, sondern für alle in der Roten Liste der IUCN als bedroht eingestuften Wildtiere gilt.
+      facts: [f2]
+    - text: Laut Begründung könnten so der Handel und die Folgen von Jagdtourismus besser dokumentiert werden.
+      facts: [f3]
+    - text: Der Bundesrat sieht rechtliche Probleme bei der automatischen Übernahme der Liste einer Nichtregierungsorganisation in das Bundesrecht und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will strengere Regeln für den Import von toten Wildtieren.
+      facts: [f1]
+    - text: Die Pflicht für eine Bewilligung soll für alle bedrohten Tiere gelten.
+      facts: [f2]
+    - text: Die Liste der bedrohten Tiere kommt von einer Organisation ohne staatlichen Auftrag.
+      facts: [f5]
+    - text: Der Bundesrat sagt, die Übernahme dieser Liste in das Gesetz ist rechtlich schwierig.
+      facts: [f5]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande d'étendre l'obligation de permis d'importation à tous les cadavres d'animaux sauvages menacés.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'obligation de permis d'importation s'applique à l'avenir non seulement aux espèces listées par la CITES, mais à tous les animaux sauvages classés comme menacés dans la Liste rouge de l'UICN.
+      facts: [f2]
+    - text: Selon le développement, le commerce et les conséquences du tourisme de chasse pourraient ainsi être mieux documentés.
+      facts: [f3]
+    - text: Le Conseil fédéral voit des problèmes juridiques à l'intégration automatique dans le droit fédéral de la liste d'une organisation non gouvernementale et propose le rejet de la motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion veut des règles plus strictes pour l'importation d'animaux sauvages morts.
+      facts: [f1]
+    - text: L'obligation d'un permis doit s'appliquer à tous les animaux menacés.
+      facts: [f2]
+    - text: La liste des animaux menacés vient d'une organisation sans mandat étatique.
+      facts: [f5]
+    - text: Le Conseil fédéral dit que l'intégration de cette liste dans la loi est juridiquement difficile.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di estendere l'obbligo di autorizzazione all'importazione a tutti gli animali selvatici morti di specie minacciate e alle loro parti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'obbligo di autorizzazione all'importazione valga in futuro non solo per le specie contenute nell'elenco CITES, ma per tutti gli animali selvatici classificati come minacciati nella Lista rossa dell'IUCN.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò permetterebbe di documentare meglio il commercio e le conseguenze del turismo venatorio.
+      facts: [f3]
+    - text: Il Consiglio federale ravvisa problemi giuridici nell'integrazione automatica nel diritto federale della lista di un'organizzazione non governativa e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole regole più severe per l'importazione di animali selvatici morti.
+      facts: [f1]
+    - text: L'obbligo di una licenza deve valere per tutti gli animali minacciati.
+      facts: [f2]
+    - text: La lista degli animali minacciati proviene da un'organizzazione non governativa.
+      facts: [f5]
+    - text: Il Consiglio federale dice che inserire questa lista nella legge è difficile giuridicamente.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, die Einfuhrbewilligungspflicht auf alle bedrohten toten Wildtiere und deren Teile auszuweiten.
+  quote: Der Bundesrat wird beauftragt, die Einfuhrbewilligungspflicht auf alle bedrohten toten Wildtiere (und Teile davon) auszuweiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Pflicht soll künftig nicht nur für CITES-gelistete Arten, sondern für alle in der Roten Liste der IUCN als bedroht eingestuften Wildtiere gelten.
+  quote: Die Einfuhrbewilligungspflicht soll damit nicht nur für CITES-gelistete Arten, sondern für alle gemäss der Roten Liste der IUCN bedrohten Wildtiere und -Bestandteile gelten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch die Ausweitung der Bewilligungspflicht der Handel und die Folgen von Jagdtourismus besser dokumentiert werden könnten.
+  quote: Mit der Ausweitung der Einfuhrbewilligungspflicht auf alle toten Wildtiere (und Teile davon) können nicht nur der Handel, sondern auch die Auswirkungen von z.B. Jagdtourismus auf die Wildbestände, besser dokumentiert werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würden bei einer Annahme der Motion rund 16'000 Tierarten erfasst, von denen nur ein geringer Anteil vom internationalen Handel betroffen ist.
+  quote: Würde die Motion in der vorliegenden Form angenommen werden, wären rund 16'000 Tierarten erfasst, welche gemäss Roter Liste der IUCN als gefährdet eingestuft werden (also Status VU [gefährdet], EN [stark gefährdet] und CR [vom Aussterben bedroht]). Von diesen ist jedoch nur ein sehr geringer Anteil vom internationalen Handel betroffen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht rechtliche Probleme in der automatischen Übernahme der Roten Liste der IUCN in das Bundesrecht, da es sich um ein Instrument einer Nichtregierungsorganisation handelt.
+  quote: Diese Rote Liste ist zudem, im Gegensatz zu den Anhängen des CITES Übereinkommens, kein staatliches Regelwerk, sondern ein Fachinstrument einer Nichtregierungsorganisation. Deren automatische Übernahme in das Bundesrecht wäre rechtlich problematisch.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 152 Zeichen, höchstens 150 (Ziel 120)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 847011e83f74
+    kindHashes:
+      teaser: c248f626c5ff
+      summary: 9b4bbc9e9801
+      summaryEasy: bfb5fa9348e2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5996
+      outputTokens: 1436
+      seconds: 8.6
+      calls: 3
+      chf: 0.007906
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«cadavres d''animaux sauvages menacés»: Der deutsche Satz sagt ''bedrohten toten Wildtiere und deren Teile'', die Übersetzung lässt ''und deren Teile'' weg.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«le commerce et les conséquences du tourisme de chasse»: Der deutsche Satz sagt ''der Handel und die Folgen von Jagdtourismus'', die Übersetzung fügt ''commerce'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e70d357d844d7991
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224184
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9200
+    outputTokens: 1839
+    seconds: 31.1
+    calls: 4
+    chf: 0.002576
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

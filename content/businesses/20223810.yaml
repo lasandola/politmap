@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 22.3810, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223810
+number: '22.3810'
+title:
+  de: Keine Vernichtung von konsumierbaren Fleischwaren im Detailhandel!
+  fr: Non à la destruction de produits carnés consommables dans le commerce de détail
+  it: No alla distruzione di prodotti a base di carne ancora commestibili nel commercio al dettaglio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Vernichtung von konsumierbaren Fleischwaren durch den Detailhandel verbietet.
+      facts: [f1]
+    summary:
+    - text: Eine Motion verlangt, dass der Bundesrat die Vernichtung von konsumierbaren Fleischwaren durch den Detailhandel verbietet.
+      facts: [f1]
+    - text: Laut Begründung werden gemäss Recherchen des K-Tipp jährlich rund 5000 Tonnen Fleisch entsorgt.
+      facts: [f2]
+    - text: Laut Bundesrat liegt die Beurteilung über die Vernichtung oder Weitergabe des Fleisches in der Verantwortung des Detailhändlers.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion verlangt ein Verbot für die Vernichtung von essbarem Fleisch im Detailhandel.
+      facts: [f1]
+    - text: Laut Begründung werden gemäss K-Tipp jährlich rund 5000 Tonnen Fleisch entsorgt.
+      facts: [f2]
+    - text: Der Bundesrat sagt, der Detailhandel entscheidet selbst über die Vernichtung.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral interdise la destruction de produits carnés consommables dans le commerce de détail.
+      facts: [f1]
+    summary:
+    - text: Une motion demande que le Conseil fédéral interdise la destruction de produits carnés consommables dans le commerce de détail.
+      facts: [f1]
+    - text: Selon le développement, environ 5000 tonnes de viande sont éliminées chaque année d'après des recherches de K-Tipp.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'évaluation concernant la destruction ou la remise de la viande relève de la responsabilité du détaillant.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande l'interdiction de détruire de la viande comestible dans le commerce de détail.
+      facts: [f1]
+    - text: Selon le développement, K-Tipp indique qu'environ 5000 tonnes de viande sont jetées par an.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que le commerce de détail décide lui-même de la destruction.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale vieti la distruzione di prodotti a base di carne commestibili.
+      facts: [f1]
+    summary:
+    - text: Una mozione chiede che il Consiglio federale vieti la distruzione di prodotti a base di carne commestibili nel commercio al dettaglio.
+      facts: [f1]
+    - text: Secondo la motivazione, in base a ricerche di K-Tipp, ogni anno vengono smaltite circa 5000 tonnellate di carne.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la valutazione sulla distruzione o la cessione della carne è responsabilità del venditore al dettaglio.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede di vietare la distruzione di carne commestibile nel commercio al dettaglio.
+      facts: [f1]
+    - text: Secondo la motivazione, K-Tipp dice che ogni anno vengono smaltite circa 5000 tonnellate di carne.
+      facts: [f2]
+    - text: Il Consiglio federale dice che il commercio al dettaglio decide sulla distruzione.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Vernichtung von konsumierbaren Fleischwaren durch den Detailhandel verbieten.
+  quote: Der Bundesrat wird beauftragt, die Vernichtung von konsumierbaren Fleischwaren durch den Detailhandel zu verbieten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass jährlich rund 5000 Tonnen Fleisch entsorgt werden.
+  quote: Gemäss Recherchen des K-Tipp werden so rund 5000 Tonnen Fleisch pro Jahr entsorgt.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das Einfrieren von Fleisch am Tag des Verbrauchsdatums und die freiwillige Abgabe an karitative Organisationen bereits möglich.
+  quote: Das Einfrieren von Fleisch am Tag des Verbrauchsdatums und die freiwillige Abgabe an karitative Organisationen ist bereits heute möglich.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Beurteilung, ob Fleisch eingefroren, weitergegeben oder vernichtet werden muss, in der Verantwortung des Detailhändlers.
+  quote: Es liegt in der Verantwortung des Detailhändlers, im Rahmen seiner lebensmittelrechtlichen Selbstkontrolle zu beurteilen, ob sich das Fleisch zum Einfrieren und Weitergeben noch eignet, oder ob es vernichtet werden muss.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat will bis 2030 die vermeidbaren Lebensmittelverluste in der Schweiz gegenüber 2017 halbieren.
+  quote: Damit will er bis 2030 unter anderem die vermeidbaren Lebensmittelverluste in der Schweiz gegenüber 2017 halbieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 75c5684efbf9
+    kindHashes:
+      teaser: 7aff31391c8b
+      summary: 033ed6d62de8
+      summaryEasy: 7bd453f55824
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11345
+      outputTokens: 3475
+      seconds: 25.0
+      calls: 6
+      chf: 0.017232
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«ou la remise»: Der deutsche Satz sagt nur ''Vernichtung'', die Übersetzung fügt ''oder Weitergabe'' hinzu'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«K-Tipp indique»: Der deutsche Satz sagt ''gemäss Recherchen des K-Tipp'', nicht dass K-Tipp selbst angibt; ''indique'' behauptet eine Tatsache, die nicht explizit im deutschen Satz steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«décide lui-même»: Der deutsche Satz sagt ''entscheidet selbst über die Vernichtung'', die Übersetzung lässt ''über die Vernichtung'' weg und suggeriert damit generelle Selbstentscheidung statt Entscheidung spezifisch über die Vernichtung'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«o la cessione»: Der deutsche Satz sagt nur ''Vernichtung oder Weitergabe'', nicht ''oder Verkauf/Übertragung'' als zusätzliche Alternative; ''cessione'' impliziert einen zusätzlichen Aspekt'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«K-Tipp dice che»: Der deutsche Satz sagt ''gemäss K-Tipp'', nicht dass K-Tipp selbst etwas sagt; die Übersetzung behauptet, K-Tipp sage es aktiv'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il commercio al dettaglio decide»: Der deutsche Satz sagt der Detailhandel ''entscheidet selbst'', die Übersetzung sagt der Detailhandel ''decide'' ohne ''selbst'', ändert aber auch die Bedeutung: Der deutsche Satz sagt der Bundesrat sagt der Detailhandel entscheidet selbst, die Übersetzung verkürzt zu ''der Detailhandel entscheidet'''
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1f61d592d6bac518
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223810
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17350
+    outputTokens: 1665
+    seconds: 28.9
+    calls: 7
+    chf: 0.004136
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Die Begründung führt an»: Die Begründung nennt ''Gemäss Recherchen des K-Tipp'' als Quelle, der Satz lässt diese Herkunft weg und behauptet ''Die Begründung führt an'', als sei es eine eigene Feststellung der Begründung. Die Zahl selbst steht im Zitat, aber die Zuschreibung ohne Quellenangabe ist eine neue Tatsache.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Laut Begründung»: Die Begründung nennt ''Gemäss Recherchen des K-Tipp'' als Quelle. Der Satz lässt diese Herkunft weg und schreibt die Aussage der Begründung selbst zu (''Laut Begründung''). Die Zahl selbst steht im Zitat, aber die Zuschreibung ohne Quellenangabe ist eine neue Tatsache.'
+    previous:
+      de.summary.2: Die Begründung führt an, dass jährlich rund 5000 Tonnen Fleisch entsorgt werden.
+      de.summaryEasy.2: Laut Begründung werden jedes Jahr rund 5000 Tonnen Fleisch entsorgt.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]

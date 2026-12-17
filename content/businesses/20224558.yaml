@@ -1,0 +1,374 @@
+# KI-Texte zu Geschäft 22.4558, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224558
+number: '22.4558'
+title:
+  de: Volles Ständerecht für beide Basel
+  fr: Faire des deux Bâle des cantons à part entière
+  it: Rendere Basilea Città e Basilea Campagna Cantoni a pieno titolo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung der Aufwertung von Basel-Stadt und Basel-Landschaft zu Vollkantonen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Aufwertung von Basel-Stadt und Basel-Landschaft zu Vollkantonen unter dem Aspekt der bundesstaatlichen Rechtsgleichheit. Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung.
+      facts: [f1]
+    - text: Die Aufwertung zu Vollkantonen soll geprüft werden.
+      facts: [f1]
+    - text: Der Bericht soll das Gleichgewicht im Bundesstaat prüfen.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner la transformation de Bâle-Ville et Bâle-Campagne en cantons à part entière.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la transformation de Bâle-Ville et Bâle-Campagne en cantons à part entière sous l'angle de l'égalité des droits au sein de la Confédération. Le Conseil fédéral propose le rejet du postulat.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Un postulat demande un examen.
+      facts: [f1]
+    - text: L'accession au statut de cantons à part entière doit être examinée.
+      facts: [f1]
+    - text: Le rapport doit examiner l'équilibre confédéral.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare la trasformazione di Basilea-Città e Basilea-Campagna in Cantoni a pieno titolo.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla trasformazione di Basilea-Città e Basilea-Campagna in Cantoni a pieno titolo sotto l'aspetto dell'uguaglianza giuridica tra gli Stati membri della Confederazione. Il Consiglio federale propone di respingere il postulato.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Un postulato chiede un esame.
+      facts: [f1]
+    - text: Si vuole esaminare la possibilità di renderli Cantoni a pieno titolo.
+      facts: [f1]
+    - text: Il rapporto deve esaminare l'equilibrio federale.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, die Aufwertung von Baselland und Basel-Stadt zu Vollkantonen unter dem Aspekt der bundesstaatlichen Rechtsgleichheit zu prüfen.
+  quote: Der Bundesrat wird gebeten, unter dem Aspekt des Gebots der bundesstaatlichen Rechtsgleichheit die Aufwertung der ehemaligen Halbkantone Baselland und Basel-Stadt zu Vollkantonen zu prüfen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll insbesondere das bundesstaatliche Gleichgewicht fokussieren.
+  quote: Der Bericht soll dabei den Fokus insbesondere auf das bundesstaatliche Gleichgewicht legen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Unterrepräsentation urbaner Gebiete im Ständerat durch eine Aufwertung von Basel-Stadt und Baselland verbessert werden könnte.
+  quote: Hier könnte eine Aufwertung des Stadtkantons Basel-Stadt und des Kantons Baselland mit seiner grossen Agglomeration das Gleichgewicht sogar verbessern.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es keine neuen Erkenntnisse, die eine Studie über ein neues föderales Gleichgewicht oder eine Statusänderung der beiden Basel rechtfertigen.
+  quote: Dem Bundesrat liegen keine neueren Erkenntnisse vor, die eine Studie über ein neues föderales Gleichgewicht oder über die Änderung des Status der Kantone Basel-Stadt und Basel-Landschaft rechtfertigen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet, dass eine Statusänderung nur für diese beiden Kantone wahrscheinlich nicht von den anderen Kantonen akzeptiert würde.
+  quote: Eine Änderung des Status nur dieser beiden Kantone würde zudem das Feld für viele weitere Fragen öffnen und würde wahrscheinlich von den anderen Kantonen nicht akzeptiert werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: efd26a58a9e4
+    kindHashes:
+      teaser: 4bbb115b9efe
+      summary: 53207330f2a0
+      summaryEasy: d23d2a2c5fc1
+    sentences: 15
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«das Gleichgewicht im Bundesstaat prüfen»: Das Zitat sagt, der Bericht soll den Fokus insbesondere auf das bundesstaatliche Gleichgewicht legen; der Satz behauptet, der Bericht soll ''das Gleichgewicht im Bundesstaat prüfen''. Das Zitat spricht vom ''bundesstaatlichen Gleichgewicht'' als Fokus des Berichts, nicht als Prüfgegenstand. Der Satz verdreht dies zu ''prüfen'' statt ''Fokus legen'', und verwendet ''Gleichgewicht im Bundesstaat'' statt ''bundesstaatliches Gleichgewicht''.'
+    usage:
+      inputTokens: 15879
+      outputTokens: 2709
+      seconds: 24.4
+      calls: 9
+      chf: 0.017654
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«possibilità»: Der deutsche Satz sagt nicht, dass die Möglichkeit geprüft werden soll, sondern dass die Aufwertung selbst geprüft werden soll.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve»: Der deutsche Satz sagt ''soll prüfen'', nicht ''muss prüfen''.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:57+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1537695dc1048e0d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224558
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661004'
+    business: 20250317
+    de:
+      name: Basel-Landschaft
+      abbreviation: BL
+    fr:
+      name: Bâle-Campagne
+      abbreviation: BL
+    it:
+      name: Basilea-Campagna
+      abbreviation: BL
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26824
+    outputTokens: 1658
+    seconds: 31.2
+    calls: 11
+    chf: 0.006028
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«sollen Vollkantone werden»: Das Zitat sagt, die Aufwertung zu Vollkantonen soll geprüft werden, nicht dass sie sollen; das Postulat fordert nur eine Prüfung, keine Umsetzung.'
+    previous:
+      de.summaryEasy.2: Basel-Stadt und Basel-Landschaft sollen Vollkantone werden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Ein Postulat fordert eine Prüfung.
+      - Die Aufwertung zu Vollkantonen soll geprüft werden.
+      - Der Bericht soll das Gleichgewicht im Bundesstaat prüfen.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7875
+        outputTokens: 372
+        seconds: 7.1
+        calls: 3
+        chf: 0.001724
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5313
+        outputTokens: 984
+        seconds: 9.9
+        calls: 3
+        chf: 0.00614
+        structuredOutput: json_schema

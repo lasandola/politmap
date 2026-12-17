@@ -1,0 +1,267 @@
+# KI-Texte zu Geschäft 22.3645, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223645
+number: '22.3645'
+title:
+  de: Kein ökologischer Wandel ohne Planung
+  fr: Pas de transition écologique sans planification
+  it: Nessuna transizione ecologica senza pianificazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen nationalen Plan zur Steuerung des Ersatzes fossiler Energien durch erneuerbare Energien.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen nationalen Plan vorlegt, der verbindliche Massnahmen mit Anreizen kombiniert und präzise Ziele für die Erzeugung erneuerbarer Energien sowie deren Auswirkungen auf Klima, Umwelt und Biodiversität definiert.
+      facts: [f1, f2, f3]
+    - text: Laut Bundesrat würde ein umfassender nationaler Plan aufgrund der kantonalen Zuständigkeiten bei der Wärmeerzeugung eine Verfassungsänderung erfordern.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert einen nationalen Plan für erneuerbare Energien.
+      facts: [f1]
+    - text: Dieser Plan soll verbindliche Regeln und Anreize enthalten.
+      facts: [f2]
+    - text: Es sollen genaue Ziele für Klima, Umwelt und Biodiversität geben.
+      facts: [f3]
+    - text: Der Bundesrat sagt, dafür müsste man die Verfassung ändern.
+      facts: [f6]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande un plan national pour piloter le remplacement des énergies fossiles par les énergies renouvelables.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente un plan national combinant des mesures contraignantes et des incitations, et définissant des objectifs précis pour la production d'énergies renouvelables ainsi que leurs conséquences sur le climat, l'environnement et la biodiversité.
+      facts: [f1, f2, f3]
+    - text: Selon le Conseil fédéral, un plan national global nécessiterait une modification de la Constitution en raison des compétences cantonales en matière de production de chaleur.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un plan national pour les énergies renouvelables.
+      facts: [f1]
+    - text: Ce plan doit contenir des règles contraignantes et des incitations.
+      facts: [f2]
+    - text: Il doit y avoir des objectifs précis pour le climat, l'environnement et la biodiversité.
+      facts: [f3]
+    - text: Le Conseil fédéral dit qu'il faudrait modifier la Constitution.
+      facts: [f6]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede un piano nazionale per pilotare la sostituzione delle energie fossili con quelle rinnovabili.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un piano nazionale che combini misure vincolanti e incentivi e definisca obiettivi precisi per la produzione di energie rinnovabili e i loro effetti su clima, ambiente e biodiversità.
+      facts: [f1, f2, f3]
+    - text: Secondo il Consiglio federale, un piano nazionale globale richiederebbe una modifica della Costituzione a causa delle competenze cantonali nel settore della produzione di calore.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede un piano nazionale per le energie rinnovabili.
+      facts: [f1]
+    - text: Il piano deve contenere regole vincolanti e incentivi.
+      facts: [f2]
+    - text: Ci devono essere obiettivi precisi per clima, ambiente e biodiversità.
+      facts: [f3]
+    - text: Il Consiglio federale dice che servirebbe una modifica della Costituzione.
+      facts: [f6]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen nationalen Plan zur Steuerung des Ersatzes fossiler Energien durch erneuerbare Energien vorlegen.
+  quote: Der Bundesrat wird beauftragt, einen Plan vorzulegen, mit dem er den Ersatz der fossilen Energien durch erneuerbare Energien steuert.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Plan soll verbindliche Massnahmen mit Anreizen kombinieren und bereits ersetzte fossile Energieträger sowie Potenziale berücksichtigen.
+  quote: Die Steuerung soll anhand eines nationalen Plans erfolgen, der verbindliche Massnahmen mit Anreizen kombiniert und mitberücksichtigt, wie viele fossile Energieträger bereits ersetzt wurden wie gross das Potenzial ist.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Für die Erzeugung erneuerbarer Energien und deren Auswirkungen auf Klima, Umwelt und Biodiversität sollen präzise Ziele definiert werden.
+  quote: Für die verschiedenen Formen der Erzeugung von erneuerbarer Energie und ihre Auswirkungen auf das Klima, die Umwelt und die Biodiversität sollen genaue Ziele festgelegt werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Politik aus individuellen Entscheidungen und staatlichen Subventionen besteht, was keine harmonische Entwicklung garantiere.
+  quote: Die heutige Politik kombiniert den individuellen Entscheid der Besitzerinnen und Besitzer mit staatlichen Subventionen. Die Summe der individuellen Entscheide, die vom Markt beeinflusst ist, garantiert jedoch nicht, dass die Entwicklung harmonisch verläuft
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnten technologiespezifische Ziele die effizienteste Zubauentwicklung behindern, weshalb Gesamtziele für den Ausbau der erneuerbaren Energien vorgesehen sind.
+  quote: Technologiespezifische Ziele wären zwar grundsätzlich möglich, aber mit der Schwierigkeit behaftet, dass da die effizienteste Zubauentwicklung nicht vorhergesagt werden kann. Entsprechend würde den einzelnen Technologien ein eher starrer Rahmen gesetzt. Die Vorlage zum genannten Bundesgesetz enthält daher Gesamtziele für den Ausbau der erneuerbaren Energien.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass ein umfassender nationaler Plan aufgrund der Zuständigkeiten der Kantone bei der Wärmeerzeugung eine Verfassungsänderung erfordern würde.
+  quote: So sind beispielsweise im Bereich der Wärmeerzeugung vor allem die Kantone in Bezug auf Vorschriften zum Ersatz fossil betriebener Heizungen zuständig (Art. 89 Abs. 4 BV). Der von der Motion verlangte umfassende nationale Plan könnte deshalb erst nach einer Änderung der Bundesverfassung umgesetzt werden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e3a72cb51122
+    kindHashes:
+      teaser: 905f417ef816
+      summary: c3e2a7e7e3d5
+      summaryEasy: b37029a9a6f5
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6156
+      outputTokens: 1388
+      seconds: 12.1
+      calls: 3
+      chf: 0.007858
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«dit qu''il faudrait»: Der deutsche Satz sagt ''müsste man'', nicht ''sagt, dass es nötig wäre'' – die Übersetzung fügt ''dit que'' hinzu, was eine indirekte Redeeinleitung ist, die im Deutschen fehlt; zudem wird aus dem konstatierenden ''müsste'' ein konditionales ''faudrait''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:68b889e0c35b2bc2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223645
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    kind: Amt
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10894
+    outputTokens: 1778
+    seconds: 25.6
+    calls: 4
+    chf: 0.00289
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

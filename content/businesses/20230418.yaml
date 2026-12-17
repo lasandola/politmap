@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 23.418, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230418
+number: '23.418'
+title:
+  de: Nationalbankgewinne für den Schuldenabbau nutzen
+  fr: Affectation du bénéfice de la Banque nationale suisse à la réduction de la dette
+  it: Utilizzare gli utili della Banca nazionale per ridurre il debito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, Gewinne der Nationalbank für den Bund nur für den Schuldenabbau zu nutzen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die gesetzlichen Grundlagen so geändert werden, dass Gewinne der Nationalbank für den Bund nur noch für den Schuldenabbau verwendet werden dürfen.
+      facts: [f1]
+    - text: Eventuelle Ausnahmen von dieser Regelung sollen gesetzlich festgelegt werden.
+      facts: [f2]
+    - text: Laut Begründung sollen die Gewinne nicht mehr direkt in den Bundeshaushalt fliessen, sondern für den Schuldenabbau eingesetzt werden müssen.
+      facts: [f3]
+    - text: In der Begründung wird erwähnt, dass die Schweizerische Nationalbank im Jahr 2022 einen Verlust von 132 Milliarden Franken erlitten hat.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Regel für Gewinne der Nationalbank.
+      facts: [f1]
+    - text: Diese Gewinne für den Bund sollen nur für den Schuldenabbau genutzt werden.
+      facts: [f1]
+    - text: Ausnahmen sollen im Gesetz stehen.
+      facts: [f2]
+    - text: Laut Begründung sollen Gewinne nicht direkt in den Haushalt des Bundes fliessen.
+      facts: [f3]
+    - text: Laut Begründung sollen sie für den Schuldenabbau genutzt werden.
+      facts: [f3]
+    - text: Laut Begründung hatte die Schweizerische Nationalbank 2022 einen Verlust von 132 Milliarden Franken.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande d'utiliser les bénéfices de la BNS pour la Confédération uniquement pour réduire la dette.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les bases légales soient modifiées de telle sorte que les bénéfices de la BNS pour la Confédération ne puissent plus être utilisés que pour la réduction de la dette.
+      facts: [f1]
+    - text: D'éventuelles exceptions à cette réglementation doivent être fixées par la loi.
+      facts: [f2]
+    - text: Selon le développement, les bénéfices ne doivent plus être versés directement dans le budget fédéral, mais doivent être utilisés pour la réduction de la dette.
+      facts: [f3]
+    - text: Le développement mentionne que la Banque nationale suisse a subi une perte de 132 milliards de francs en 2022.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle règle pour les bénéfices de la BNS.
+      facts: [f1]
+    - text: Ces bénéfices pour la Confédération doivent servir uniquement à réduire la dette.
+      facts: [f1]
+    - text: Les exceptions doivent figurer dans la loi.
+      facts: [f2]
+    - text: Selon le développement, les bénéfices ne doivent pas aller directement au budget de la Confédération.
+      facts: [f3]
+    - text: Selon le développement, ils doivent servir à réduire la dette.
+      facts: [f3]
+    - text: Selon le développement, la Banque nationale suisse a eu une perte de 132 milliards de francs en 2022.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di utilizzare gli utili della Banca nazionale per la Confederazione solo per ridurre il debito.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le basi legali siano modificate in modo che gli utili della Banca nazionale per la Confederazione possano essere impiegati esclusivamente per ridurre il debito.
+      facts: [f1]
+    - text: Eventuali eccezioni a questa regolamentazione devono essere disciplinate per legge.
+      facts: [f2]
+    - text: Secondo la motivazione, gli utili non devono più confluire direttamente nelle finanze della Confederazione, ma devono essere impiegati per ridurre il debito.
+      facts: [f3]
+    - text: Nella motivazione viene menzionato che la Banca nazionale svizzera ha registrato una perdita di 132 miliardi di franchi nel 2022.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova regola per gli utili della Banca nazionale.
+      facts: [f1]
+    - text: Questi utili per la Confederazione devono servire solo a ridurre il debito.
+      facts: [f1]
+    - text: Le eccezioni devono essere scritte nella legge.
+      facts: [f2]
+    - text: Secondo la motivazione, gli utili non devono andare direttamente nel budget della Confederazione.
+      facts: [f3]
+    - text: Secondo la motivazione, devono essere usati per ridurre il debito.
+      facts: [f3]
+    - text: Secondo la motivazione, la Banca nazionale svizzera ha avuto una perdita di 132 miliardi di franchi nel 2022.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die gesetzlichen Grundlagen sollen so geändert werden, dass Gewinne der Nationalbank für den Bund nur noch für den Schuldenabbau verwendet werden dürfen.
+  quote: Entsprechende gesetzliche Grundlagen sind so anzupassen, dass allfällige Gewinne der Nationalbank zuhanden des Bundes ausschliesslich für den Schuldenabbau eingesetzt werden dürfen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Eventuelle Ausnahmen von dieser Regelung sollen gesetzlich festgelegt werden.
+  quote: Ausnahmen sind im Gesetz zu regeln.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Nationalbankgewinne nicht mehr direkt in den Bundeshaushalt fliessen sollen, um zu hoch veranschlagte Budgets zu vermeiden.
+  quote: Deshalb sollen sie auch nicht mehr wie bis anhin direkt in den Bundeshaushalt fliessen, sondern sollen für den Schuldenabbau eingesetzt werden müssen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung hat die Schweizerische Nationalbank im Jahr 2022 einen Verlust von 132 Milliarden Franken erlitten.
+  quote: Denn die Schweizerische Nationalbank hat 2022 einen Verlust von 132 Milliarden Franken gemacht und die Gewinnausschüttungen an den Bund und die Kantone ausgesetzt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c0eabf0d2617
+    kindHashes:
+      teaser: b615743da9da
+      summary: 6e978f019e1b
+      summaryEasy: 34f379eee90f
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 12528
+      outputTokens: 2942
+      seconds: 15.2
+      calls: 6
+      chf: 0.016343
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:37+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:098b04c8db2488fc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230418
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 15957
+    outputTokens: 1916
+    seconds: 33.1
+    calls: 8
+    chf: 0.003958
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«um zu hoch veranschlagte Budgets zu vermeiden»: Das Zitat sagt, die Gewinne sollen nicht mehr direkt in den Bundeshaushalt fliessen, sondern für den Schuldenabbau eingesetzt werden müssen; der Satz ergänzt die Begründung ''um zu hoch veranschlagte Budgets zu vermeiden'', die nicht im Zitat steht und in den amtlichen Angaben nicht belegt ist.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«zu hohe Budgets verhindern»: Das Zitat sagt, die Gewinne sollen nicht mehr direkt in den Bundeshaushalt fliessen, sondern für den Schuldenabbau eingesetzt werden müssen; der Satz behauptet, dies solle ''zu hohe Budgets verhindern'', was weder im Zitat noch in den amtlichen Angaben steht.'
+    previous:
+      de.summary.3: Laut Begründung sollen die Gewinne nicht mehr direkt in den Bundeshaushalt fliessen, um zu hoch veranschlagte Budgets zu vermeiden.
+      de.summaryEasy.5: Laut Begründung soll das zu hohe Budgets verhindern.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]

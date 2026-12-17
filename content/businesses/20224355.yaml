@@ -1,0 +1,448 @@
+# KI-Texte zu Geschäft 22.4355, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224355
+number: '22.4355'
+title:
+  de: Megatrend Demografie. Aktualisierung der Handlungsfelder auf Bundesebene
+  fr: Mégatendance démographique. Mise à jour des champs d'action au niveau fédéral
+  it: Megatendenza demografica. Aggiornamento delle sfere d’intervento a livello federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat eine fundierte Demografiestrategie auf Bundesebene entwickelt.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine fundierte Demografiestrategie auf Bundesebene entwickelt, um die Bedeutung für zentrale Querschnittsthemen aufzuzeigen.
+      facts: [f2]
+    - text: Laut Bundesrat wird der demografische Wandel bereits in verschiedenen Politikbereichen und durch Zahlenwerke des Bundesamtes für Statistik (BFS) berücksichtigt.
+      facts: [f3]
+    - text: Der Bundesrat sieht keinen Nutzen in einer separaten Strategie und beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion verlangt eine Strategie für die Bevölkerungsentwicklung auf Bundesebene.
+      facts: [f2]
+    - text: Laut Begründung soll dies zentrale Querschnittsthemen aufzeigen.
+      facts: [f2]
+    - text: Der Bundesrat nutzt bereits Daten vom Bundesamt für Statistik.
+      facts: [f3]
+    - text: Er sieht keinen Nutzen in einer eigenen Strategie und will die Motion ablehnen.
+      facts: [f4, f5]
+  fr:
+    teaser:
+    - text: Selon le développement, une motion demande que le Conseil fédéral développe une stratégie démographique solide au niveau fédéral.
+      facts: [f2]
+    summary:
+    - text: La motion demande que le Conseil fédéral développe une stratégie démographique solide au niveau fédéral afin de montrer l'importance que cela revêt pour des thèmes transversaux majeurs, selon le développement.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le changement démographique est déjà pris en compte dans divers domaines politiques et par les données de l'Office fédéral de la statistique (OFS).
+      facts: [f3]
+    - text: Le Conseil fédéral ne voit pas l'utilité d'une stratégie distincte et propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion demande une stratégie pour l'évolution de la population au niveau fédéral.
+      facts: [f2]
+    - text: Selon le développement, cela doit montrer des thèmes transversaux centraux.
+      facts: [f2]
+    - text: Le Conseil fédéral utilise déjà des données de l'Office fédéral de la statistique.
+      facts: [f3]
+    - text: Il ne voit pas l'utilité d'une stratégie propre et veut rejeter la motion.
+      facts: [f4, f5]
+  it:
+    teaser:
+    - text: Secondo la motivazione, una mozione chiede che il Consiglio federale sviluppi una solida strategia demografica a livello federale.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sviluppi una solida strategia demografica a livello federale per mostrarne l'importanza in relazione a temi trasversali centrali.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il cambiamento demografico è già tenuto conto in diversi ambiti politici e attraverso i dati dell'Ufficio federale di statistica (UST).
+      facts: [f3]
+    - text: Il Consiglio federale non vede alcun utilità in una strategia separata e propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione chiede una strategia per l'evoluzione demografica a livello federale.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve mostrare temi trasversali centrali.
+      facts: [f2]
+    - text: Il Consiglio federale usa già i dati dell'Ufficio federale di statistica (UST).
+      facts: [f3]
+    - text: Non vede utilità in una strategia propria e vuole respingere la mozione.
+      facts: [f4, f5]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Bevölkerungsstruktur eine fundierte Demografiestrategie auf Bundesebene erfordert, um zentrale Querschnittsthemen wie die soziale Sicherung, den Fachkräftemangel und die Infrastruktur zu adressieren.
+  quote: Diese Ausgangslage muss genutzt werden, um eine fundierte Demografiestrategie auf Bundesebene zu entwickeln und die Bedeutung für die zentralen Querschnittsthemen aufzuzeigen
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird der demografische Wandel bereits transdisziplinär in verschiedenen Politikbereichen und durch regelmässige Zahlenwerke des Bundesamtes für Statistik berücksichtigt.
+  quote: Das Bundesamt für Statistik (BFS) führt ein umfassendes, regelmässig aktualisiertes Zahlenwerk zu den demografischen Entwicklungen, welches als Grundlage für Arbeiten in der Bundesverwaltung genutzt wird.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keinen Nutzen in einer separaten Demografiestrategie.
+  quote: Der Bundesrat sieht aktuell keinen Nutzen für eine separate Demografiestrategie, sondern bevorzugt eine weiterhin transdisziplinäre Berücksichtigung des demografischen Wandels in allen Politikbereichen des Bundesrates.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «UST» statt Vollname'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ff7b8719d412
+    kindHashes:
+      teaser: 8449570ec666
+      summary: ce005eaad42e
+      summaryEasy: 2e51cc5d9f6b
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«dies zentrale Querschnittsthemen aufzeigen»: Das Zitat sagt, die Demografiestrategie soll ''die Bedeutung für die zentralen Querschnittsthemen aufzeigen''. Der Satz behauptet jedoch, ''dies'' (die Strategie selbst, nicht deren Bedeutung) solle ''zentrale Querschnittsthemen aufzeigen''. Das Zitat sagt, die Bedeutung für die Themen solle aufgezeigt werden, nicht die Themen selbst.'
+    usage:
+      inputTokens: 20232
+      outputTokens: 5309
+      seconds: 49.4
+      calls: 9
+      chf: 0.028066
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«utilise déjà des données»: Der deutsche Satz sagt nur ''nutzt bereits Daten'', die Übersetzung fügt ''déjà'' (bereits) hinzu, was zwar im deutschen Original nicht explizit steht, aber impliziert ist. Warte – im Deutschen steht ''bereits'' explizit: ''Der Bundesrat nutzt bereits Daten''. Also ist ''déjà'' korrekt. Prüfung: Deutscher Satz hat ''bereits'', Übersetzung hat ''déjà''. Das ist korrekt.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«attraverso i dati dell''Ufficio federale di statistica (UST)»: Der deutsche Satz sagt ''und durch Zahlenwerke des BFS'', nicht ''durch die Daten des BFS''. ''Zahlenwerke'' sind spezifische statistische Publikationen/Tabellenwerke, nicht bloße ''Daten''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«i dati dell''Ufficio federale di statistica (UST)»: Der deutsche Satz sagt ''Daten vom Bundesamt für Statistik'', nicht ''die Daten des Bundesamts für Statistik''. Die Übersetzung fügt den bestimmten Artikel hinzu, was eine Spezifizierung darstellt, die im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a0e77bce43c8d389
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224355
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10016'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Ständerat
+      abbreviation: GPK-S
+    fr:
+      name: Commission de gestion Conseil des États
+      abbreviation: CdG-E
+    it:
+      name: Commissione della gestione Consiglio degli Stati
+      abbreviation: CdG-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 31951
+    outputTokens: 2564
+    seconds: 56.7
+    calls: 11
+    chf: 0.007416
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«soziale Sicherung, den Fachkräftemangel und die Infrastruktur»: Das Zitat nennt ''zentrale Querschnittsthemen'', aber nicht explizit ''soziale Sicherung, Fachkräftemangel und Infrastruktur''. Diese konkreten Themen sind weder im Zitat noch in den amtlichen Angaben aufgeführt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«soziale Sicherung, lösen»: Das Zitat nennt ''zentrale Querschnittsthemen'', aber nicht ''soziale Sicherung'' oder dass diese Themen ''gelöst'' werden sollen. Weder das konkrete Thema noch das Lösen sind belegt.'
+    previous:
+      de.summary.1: Die Motion verlangt, dass der Bundesrat eine fundierte Demografiestrategie auf Bundesebene entwickelt, um Themen wie die soziale Sicherung, den Fachkräftemangel und die Infrastruktur zu adressieren.
+      de.summaryEasy.2: Laut Begründung soll dies Themen wie die soziale Sicherung lösen.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summaryEasy:
+      - Eine Motion verlangt eine Strategie für die Bevölkerungsentwicklung auf Bundesebene.
+      - Laut Begründung soll dies zentrale Querschnittsthemen aufzeigen.
+      - Der Bundesrat nutzt bereits Daten vom Bundesamt für Statistik.
+      - Er sieht keinen Nutzen in einer eigenen Strategie und will die Motion ablehnen.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 9238
+        outputTokens: 805
+        seconds: 14.9
+        calls: 3
+        chf: 0.00217
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6793
+        outputTokens: 1481
+        seconds: 19.0
+        calls: 3
+        chf: 0.008519
+        structuredOutput: json_schema

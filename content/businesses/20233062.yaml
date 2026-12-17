@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 23.3062, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233062
+number: '23.3062'
+title:
+  de: Informationskampagne gegen Armut aufgrund von unbezahlter Familienarbeit
+  fr: Organiser une campagne d'information pour lutter contre la pauvreté découlant du travail familial non rémunéré
+  it: Campagna d'informazione contro la povertà dovuta al lavoro familiare non retribuito
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat die Prüfung von Massnahmen gegen Armutsrisiken durch unbezahlte Familienarbeit.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, Massnahmen zur Vorbeugung von Armutsrisiken nach einer Scheidung oder Trennung von Konkubinatspaaren zu prüfen, die aus unbezahlter Familienarbeit resultieren.
+      facts: [f1]
+    - text: Eine Informationskampagne soll über finanzielle Risiken bei Erwerbsunterbrüchen sowie über Absicherungsmöglichkeiten aufklären.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass gesellschaftliche Trends nicht durch eine solche Kampagne verändert werden können, und beantragt die Ablehnung des Postulates.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung von Massnahmen.
+      facts: [f1]
+    - text: Es geht um Armut nach einer Scheidung oder Trennung.
+      facts: [f1]
+    - text: Die Ursache ist unbezahlte Familienarbeit.
+      facts: [f1]
+    - text: Eine Informationskampagne soll über finanzielle Risiken aufklären.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner des mesures contre les risques de pauvreté liés au travail familial non rémunéré.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner des mesures destinées à prévenir les risques de pauvreté découlant du travail familial non rémunéré après un divorce ou la séparation de concubins.
+      facts: [f1]
+    - text: Une campagne d'information doit sensibiliser aux risques financiers liés aux interruptions de l'activité professionnelle ainsi qu'aux possibilités de couverture.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis qu'une telle campagne ne pourra pas faire évoluer les tendances sociétales et propose le rejet du postulat.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Un postulat demande au Conseil fédéral d'examiner des mesures.
+      facts: [f1]
+    - text: Il s'agit de la pauvreté après un divorce ou une séparation.
+      facts: [f1]
+    - text: La cause est le travail familial non rémunéré.
+      facts: [f1]
+    - text: Une campagne d'information doit informer sur les risques financiers.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare misure contro i rischi di povertà dovuti al lavoro familiare non retribuito.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare misure per prevenire i rischi di povertà derivanti dal lavoro familiare non retribuito dopo un divorzio o una separazione di coppie di concubini.
+      facts: [f1]
+    - text: Una campagna d'informazione dovrebbe informare sui rischi finanziari legati all'interruzione dell'attività lucrativa e sulle possibilità di protezione sociale.
+      facts: [f2]
+    - text: Il Consiglio federale è dell'avviso che le tendenze sociali non possono essere modificate da una tale campagna e propone di respingere il postulato.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale di esaminare delle misure.
+      facts: [f1]
+    - text: Riguarda la povertà dopo un divorzio o una separazione.
+      facts: [f1]
+    - text: La causa è il lavoro familiare non retribuito.
+      facts: [f1]
+    - text: Una campagna d'informazione deve informare sui rischi finanziari.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen prüfen, um Armutsrisiken nach einer Scheidung oder Trennung von Konkubinatspaaren vorzubeugen, die aus unbezahlter Familienarbeit resultieren.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu prüfen, die geeignet sind, Armutsrisiken aufgrund von unbezahlter Familienarbeit nach einer Scheidung oder bei der Trennung von Konkubinatspaaren vorzubeugen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Eine Informationskampagne soll über finanzielle Risiken bei Erwerbsunterbrüchen sowie über Absicherungsmöglichkeiten unentgeltlicher Familienarbeit aufklären.
+  quote: lm Rahmen einer Informations-Kampagne sollen finanzielle Risiken familienbedingter Erwerbsunterbrüche und Kleinstpensen sowie die Absicherungsmöglichkeiten unentgeltlicher Familienarbeit aufgezeigt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass neue Leitentscheide des Bundesgerichts die Selbstversorgung beider Ehepartner über Erwerbsarbeit priorisieren.
+  quote: Neu wird die Selbstversorgung über Erwerbsarbeit beider Ehepartnerinnen priorisiert.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung besteht für Konkubinatspaare ein besonders hohes Risiko, da sie keine rechtliche Absicherung geniessen, sofern sie diese nicht selbst regeln.
+  quote: Noch grösser ist dieses Risiko für Konkubinatspaare, die keinerlei rechtliche Absicherung geniessen, sofern sie diese nicht selbständig geregelt haben.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Bekämpfung von Familienarmut primär in der Kompetenz der Kantone, Städte und Gemeinden.
+  quote: Die Bekämpfung von Familienarmut ist zudem primär in der Kompetenz der Kantone, Städte und Gemeinden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass gesellschaftliche Trends und der Rollenwandel nicht durch eine Informationskampagne des Bundes verändert werden können.
+  quote: Der Bundesrat vertritt die Ansicht, dass diese Trends sowie der gesellschaftliche Rollen- und Wertewandel mittels einer Informationskampagne des Bundes weder verändert noch beschleunigt werden können.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 209f832d501e
+    kindHashes:
+      teaser: c7a379bba31b
+      summary: 86a37db6037d
+      summaryEasy: 3bc02970289b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6070
+      outputTokens: 1496
+      seconds: 17.6
+      calls: 3
+      chf: 0.00813
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«legati all''interruzione dell''attività lucrativa»: Der deutsche Satz sagt nur ''bei Erwerbsunterbrüchen'', nicht dass diese Erwerbsunterbrüche spezifisch mit der Familienarbeit zusammenhängen oder dass die Kampagne über die Risiken bei Unterbrechung der Erwerbstätigkeit informiert – die italienische Übersetzung fügt ''legati all''interruzione dell''attività lucrativa'' hinzu, was eine spezifischere Verknüpfung suggeriert.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c5119c918679434a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233062
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11249
+    outputTokens: 1732
+    seconds: 32.8
+    calls: 4
+    chf: 0.002943
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

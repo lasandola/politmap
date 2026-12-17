@@ -1,0 +1,234 @@
+# KI-Texte zu Geschäft 23.3465, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233465
+number: '23.3465'
+title:
+  de: Irreführende Angaben zur Herkunft von Lebensmitteln. Welche Sanktionen gibt es?
+  fr: Désignation mensongère sur la provenance de denrées alimentaires. De quel système de sanctions dispose-t-on pour enrayer ces pratiques?
+  it: Dichiarazioni di provenienza non rispondenti al vero sull’etichetta di derrate alimentari. Quale sistema di sanzioni è in atto per arginare simili pratiche?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Geschäft betrifft Sanktionen bei irreführenden Angaben zur Herkunft von Lebensmitteln.
+      facts: [f1, f2]
+    summary:
+    - text: Das Geschäft betrifft die Forderung nach Sanktionen gegen den Missbrauch von Labels und falsche Angaben zum Produktionsland von Lebensmitteln.
+      facts: [f1, f2]
+    - text: Laut Bundesrat sind Widerhandlungen gegen den Täuschungsschutz sowie die unrechtmässige Verwendung von Marken oder Herkunftsangaben strafbar.
+      facts: [f6]
+    - text: Das aktuelle Kontroll- und Sanktionssystem sei ausreichend, rechtliche Anpassungen zur Prävention von Lebensmittelbetrug sollen jedoch in der nächsten Revision des Lebensmittelgesetzes umgesetzt werden.
+      facts: [f7]
+    summaryEasy:
+    - text: Das Geschäft betrifft falsche Angaben zur Herkunft von Lebensmitteln.
+      facts: [f1]
+    - text: Es wird gefordert, dass es Strafen für solche falschen Angaben gibt.
+      facts: [f2]
+    - text: Laut Bundesrat sind falsche Angaben zur Herkunft bereits strafbar.
+      facts: [f6]
+    - text: Das System sei ausreichend.
+      facts: [f7]
+    - text: Das Lebensmittelgesetz soll aber bald verbessert werden.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: L'objet concerne les sanctions en cas de désignation mensongère sur la provenance de denrées alimentaires.
+      facts: [f1, f2]
+    summary:
+    - text: L'objet concerne la demande de sanctions contre l'usurpation de labels et les indications mensongères sur le pays de production de denrées alimentaires.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, les infractions à la protection contre la tromperie ainsi que l'utilisation illicite de marques ou d'indications de provenance sont punissables.
+      facts: [f6]
+    - text: Le système de contrôle et de sanction actuel serait suffisant, mais des aménagements juridiques pour la prévention de la fraude alimentaire doivent être mis en œuvre dans le cadre de la prochaine révision de la loi sur les denrées alimentaires.
+      facts: [f7]
+    summaryEasy:
+    - text: L'objet concerne les fausses indications sur la provenance des aliments.
+      facts: [f1]
+    - text: Il est demandé qu'il y ait des peines pour ces fausses indications.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les fausses indications de provenance sont déjà punissables.
+      facts: [f6]
+    - text: Le système serait suffisant.
+      facts: [f7]
+    - text: La loi sur les denrées alimentaires doit toutefois être bientôt améliorée.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il caso riguarda le sanzioni per indicazioni fuorvianti sulla provenienza di derrate alimentari.
+      facts: [f1, f2]
+    summary:
+    - text: Il caso riguarda la richiesta di sanzioni contro l'abuso di etichette e le indicazioni false sul Paese di produzione di derrate alimentari.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, le violazioni della protezione dagli inganni e l'uso illecito di marchi o indicazioni di provenienza sono punibili.
+      facts: [f6]
+    - text: L'attuale sistema di controllo e di sanzionamento sarebbe sufficiente, tuttavia adeguamenti legali per la prevenzione delle frodi alimentari dovranno essere attuati nella prossima revisione della legge sulle derrate alimentari.
+      facts: [f7]
+    summaryEasy:
+    - text: Il caso riguarda indicazioni false sulla provenienza di derrate alimentari.
+      facts: [f1]
+    - text: Si chiede che vi siano sanzioni per tali indicazioni false.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, le indicazioni false sulla provenienza sono già punibili.
+      facts: [f6]
+    - text: Il sistema sarebbe sufficiente.
+      facts: [f7]
+    - text: La legge sulle derrate alimentari dovrà però essere presto migliorata.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft kritisiert, dass im Detailhandel Lebensmittel mit falschen Angaben zum Produktionsland verkauft oder Labels missbraucht werden.
+  quote: Immer wieder werden im Detailhandel, und ganz besonders bei den Grossverteilern, Lebensmittel in den Verkauf gebracht, bei denen die Angaben zum Produktionsland falsch sind oder ein anerkanntes Label missbraucht wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft fordert Sanktionen gegen die Irreführung von Konsumenten und Produzenten sowie gegen den Missbrauch von Labels.
+  quote: Da von den Produzentinnen und Produzenten bis zu den Konsumentinnen und Konsumenten viele Personen geschädigt und irregeführt werden und Labels missbräuchlich verwendet werden, braucht es hier Sanktionen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat enthalten das Lebensmittelgesetz und die Swissness-Regelung klare Vorgaben zum Täuschungsschutz und zur Angabe des Produktionslandes.
+  quote: Das Lebensmittelgesetz (LMG; SR 817.0) enthält sowohl zum Täuschungsschutz (Art. 18) wie auch zur Art und Weise der obligatorischen Angabe des Produktionslandes (Art. 12) klare Vorgaben.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass die Kontrolle über das Reglement von Garantiemarken wie IP Suisse beim Markeninhaber liegt.
+  quote: Labels wie "IP Suisse" sind eingetragene Garantiemarken. Die Kontrolle über das Reglement solcher Marken obliegt dem Markeninhaber.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat besteht das Kontrollsystem aus der Selbstkontrolle der Unternehmen sowie dem kantonalen Vollzug.
+  quote: Das im Lebensmittelrecht verankerte Kontrollsystem besteht aus der Selbstkontrolle der Unternehmen und dem kantonalen Vollzug.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass Widerhandlungen gegen den Täuschungsschutz bei Lebensmitteln sowie die unrechtmässige Verwendung von Marken oder Herkunftsangaben strafbar sind.
+  quote: Strafbar sind Widerhandlungen gegen die Vorschriften über den Täuschungsschutz bei Lebensmitteln (Art. 64 LMG). Ebenfalls strafbar sind die unrechtmässige Verwendung von Marken (Art. 63 MSchG), geschützten Ursprungbezeichnungen und geschützten geografischen Angaben (Art. 172 Landwirtschaftsgesetz [RS 910.1]) oder Herkunftsangaben (Art. 64 MSchG).
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das aktuelle Kontroll- und Sanktionssystem ausreichend, rechtliche Anpassungen zur Prävention von Lebensmittelbetrug sollen jedoch in der nächsten Revision des Lebensmittelgesetzes umgesetzt werden.
+  quote: Das Kontroll- und Sanktionssystem hat sich bewährt und ist ausreichend, um die Einhaltung der rechtlichen Vorgaben sicherzustellen. Zur verbesserten Prävention und Aufdeckung von Lebensmittelbetrug braucht es hingegen, wie in den überwiesenen Motionen 21.3691, 21.3903 und 21.3936 gefordert, rechtliche Anpassungen; sie werden im Rahmen der nächsten Revision des Lebensmittelgesetzes umgesetzt.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: verbessert
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 512d64d8a5a1
+    kindHashes:
+      teaser: 7a34f05ceee1
+      summary: aa45d73587de
+      summaryEasy: a6208af64f42
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6416
+      outputTokens: 1225
+      seconds: 8.5
+      calls: 3
+      chf: 0.007525
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5204/20261211T151537Z
+  downloadedAt: '2026-12-11T15:16:26+00:00'
+  fields: [title, submittedText, response]
+  hash: sha256:f55c49f5ca5c2e88
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233465
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9309
+    outputTokens: 1763
+    seconds: 29.2
+    calls: 4
+    chf: 0.002567
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

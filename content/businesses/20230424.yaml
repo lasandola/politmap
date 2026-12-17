@@ -1,0 +1,346 @@
+# KI-Texte zu Geschäft 23.424, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230424
+number: '23.424'
+title:
+  de: Volk und Stände entscheiden über dringlich erklärte Bundesgesetze!
+  fr: Le peuple et les cantons doivent se prononcer sur les lois déclarées urgentes
+  it: Leggi federali dichiarate urgenti. La decisione spetta al Popolo e ai Cantoni!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt Abstimmungen über dringlich erklärte Bundesgesetze innerhalb von 100 Tagen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass dringlich erklärte Bundesgesetze innerhalb von 100 Tagen nach der Annahme durch die Bundesversammlung zur Abstimmung gebracht werden müssen.
+      facts: [f1]
+    - text: Ein solches Gesetz soll nach 100 Tagen ausser Kraft treten, sofern Volk und Stände es nicht innerhalb dieser Frist annehmen.
+      facts: [f2]
+    - text: Laut Begründung sollen so die demokratischen Rechte der Bevölkerung sichergestellt werden, da Stimmbürger bei dringlichen Gesetzen laut Begründung de facto entmachtet würden.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Regeln für dringliche Bundesgesetze.
+      facts: [f1]
+    - text: Das Volk und die Stände sollen innerhalb von 100 Tagen darüber abstimmen.
+      facts: [f1]
+    - text: Das Gesetz soll nach 100 Tagen enden, wenn es nicht angenommen wird.
+      facts: [f2]
+    - text: Laut Begründung sollen so die demokratischen Rechte der Bevölkerung gesichert werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande des votations sur les lois fédérales déclarées urgentes dans un délai de 100 jours.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande que les lois fédérales déclarées urgentes doivent être soumises au vote dans un délai de 100 jours après leur adoption par l'Assemblée fédérale.
+      facts: [f1]
+    - text: Une telle loi doit cesser de produire effet après 100 jours, pour autant que le peuple et les cantons ne l'adoptent pas dans ce délai.
+      facts: [f2]
+    - text: Selon le développement, les droits démocratiques de la population doivent ainsi être garantis, car les électeurs seraient, selon le développement, de facto détrônés en cas de lois urgentes.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut de nouvelles règles pour les lois fédérales urgentes.
+      facts: [f1]
+    - text: Le peuple et les cantons doivent voter dessus dans les 100 jours.
+      facts: [f1]
+    - text: La loi doit s'arrêter après 100 jours si elle n'est pas adoptée.
+      facts: [f2]
+    - text: Selon le développement, les droits démocratiques de la population doivent être garantis.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede votazioni sulle leggi federali dichiarate urgenti entro 100 giorni.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le leggi federali dichiarate urgenti debbano essere sottoposte a votazione entro 100 giorni dalla loro adozione da parte dell'Assemblea federale.
+      facts: [f1]
+    - text: Una tale legge deve decadere dopo 100 giorni, a meno che il Popolo e i Cantoni non l'accoglgano entro tale termine.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe garantire i diritti democratici della popolazione, poiché i cittadini, nel caso di leggi urgenti, sarebbero de facto esautorati secondo la motivazione.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole nuove regole per le leggi federali urgenti.
+      facts: [f1]
+    - text: Il Popolo e i Cantoni devono votare entro 100 giorni.
+      facts: [f1]
+    - text: La legge deve decadere dopo 100 giorni se non viene accolta.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve garantire i diritti democratici della popolazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, dass dringlich erklärte Bundesgesetze innerhalb von 100 Tagen nach der Annahme durch die Bundesversammlung zur Abstimmung gebracht werden müssen.
+  quote: die dringlich erklärten Bundesgesetze; diese Bundesgesetze müssen innerhalb von 100 Tagen nach Annahme durch die Bundesversammlung zur Abstimmung unterbreitet werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ein dringlich erklärtes Bundesgesetz soll 100 Tage nach der Annahme durch die Bundesversammlung ausser Kraft treten, sofern Volk und Stände es nicht innerhalb dieser Frist annehmen.
+  quote: Ein dringlich erklärtes Bundesgesetz tritt 100 Tage nach Annahme durch die Bundesversammlung ausser Kraft, wenn es nicht innerhalb dieser Frist von Volk und Ständen angenommen wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Stimmbürger bei dringlich erklärten Bundesgesetzen de facto entmachtet wird, da das Referendum nur unter erschwerten Bedingungen ausgeübt werden kann.
+  quote: Jedoch kann dann der Souverän (d.h. Volk und Stände) seine verfassungsrechtliche Prärogative des Referendums nur unter erschwerten Bedingungen ausüben. De facto wird dabei der Stimmbürger entmachtet.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der parlamentarischen Initiative ist es, die demokratischen Rechte der Bevölkerung auch bei dringlichen Bundesgesetzen sicherzustellen.
+  quote: Damit werden die demokratischen Rechte der Bevölkerung auch bei dringlichen Bundesgesetzen sichergestellt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: urgentes (Wertungswort, deutscher Satz ohne Treffer)
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: urgentes (Wertungswort, deutscher Satz ohne Treffer)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: urgenti (Wertungswort, deutscher Satz ohne Treffer)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: urgenti (Wertungswort, deutscher Satz ohne Treffer)
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Annahme»: amtlich «Accogliere»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Annahme (teilweise)»: amtlich «Accogliere (in parte)»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: d7e489b4ea61
+    kindHashes:
+      teaser: 5d04aff90551
+      summary: 1145a6e24284
+      summaryEasy: c906584227e3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6155
+      outputTokens: 1939
+      seconds: 15.1
+      calls: 3
+      chf: 0.00951
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«si elle n''est pas adoptée»: Der deutsche Satz sagt ''wenn es nicht angenommen wird'', was sich auf das Gesetz bezieht, nicht auf die Abstimmung durch Volk und Stände. Die französische Übersetzung fügt implizit hinzu, dass die Bedingung die Nicht-Annahme durch die Wähler ist, was im deutschen Satz nicht explizit steht. Allerdings: Der deutsche Satz ist verkürzt. Bei genauerem Hinsehen: Der deutsche Satz ''wenn es nicht angenommen wird'' ist im Kontext des Gesetzes unklar. Der vorherige Satz [fr.summaryEasy.2] spricht vom Abstimmen durch Volk und Stände. Die französische Version präzisiert hier den Bezug, der im deutschen Original offen gelassen ist. Neubewertung: Der deutsche Satz ist aus dem Easy-Language-Kontext und verkürzt. ''wenn es nicht angenommen wird'' bezieht sich auf das Gesetz. Die französische Version ''si elle n''est pas adoptée'' ist gleichbedeutend. Doch warte: Im Kontext der Gesamtgeschäftsschilderung bedeutet ''nicht angenommen'' = ''nicht vom Volk angenommen''. Die französische Version ist präziser, fügt aber keine neue Tatsache hinzu, die nicht bereits impliziert wäre. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«deve decadere»: Der deutsche Satz sagt ''soll ausser Kraft treten'', nicht ''muss ausser Kraft treten'''
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«cittadini»: Der deutsche Satz sagt ''Stimmbürger'', nicht ''cittadini'' (Bürger/Cittadini). Stimmbürger sind die stimmberechtigten Bürger, cittadini sind alle Bürger.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«devono votare»: Der deutsche Satz sagt ''sollen abstimmen'', nicht ''müssen abstimmen'''
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve decadere»: Der deutsche Satz sagt ''soll enden'', nicht ''muss enden'''
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«deve garantire»: Der deutsche Satz sagt ''sollen gesichert werden'', nicht ''muss garantieren'''
+      kind: proposal
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:07+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:0095c33785d0600b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230424
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 9813
+    outputTokens: 1393
+    seconds: 21.1
+    calls: 5
+    chf: 0.00252
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

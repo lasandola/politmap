@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 22.071, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220071
+number: '22.071'
+title:
+  de: Strafgesetzbuch und Jugendstrafgesetz. Änderung
+  fr: Code pénal et droit pénal des mineurs. Modification
+  it: Codice penale e diritto penale minorile. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Sicherheit im Straf- und Massnahmenvollzug durch gezielte Massnahmen erhöhen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, die Sicherheit im Straf- und Massnahmenvollzug zu erhöhen.
+      facts: [f1]
+    - text: Unbegleiteter Hafturlaub für verwahrte Personen im geschlossenen Vollzug soll untersagt werden, während die Vollzugsbehörde ein Beschwerderecht erhalten soll.
+      facts: [f2, f3]
+    - text: Geplant sind Anpassungen bei der Zusammensetzung der Fachkommissionen zur Gefährlichkeitsbeurteilung sowie beim Überprüfungsrhythmus der Verwahrungen.
+      facts: [f4]
+    - text: Für Jugendliche über 16 Jahre, die einen Mord begangen haben, schlägt der Bundesrat eine mögliche Verwahrung direkt nach der jugendstrafrechtlichen Sanktion vor, falls eine ernsthafte Gefahr besteht.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will die Sicherheit im Strafvollzug erhöhen.
+      facts: [f1]
+    - text: Verwahrte Personen im geschlossenen Vollzug sollen keinen unbegleiteten Hafturlaub mehr erhalten.
+      facts: [f2]
+    - text: Die Vollzugsbehörde soll ein Recht auf Beschwerde bekommen.
+      facts: [f3]
+    - text: Es gibt Änderungen bei der Beurteilung der Gefährlichkeit von Straftätern.
+      facts: [f4]
+    - text: Jugendliche über 16 Jahre können nach einem Mord verwahrt werden.
+      facts: [f5]
+    - text: Dies gilt, wenn sie weiterhin eine ernsthafte Gefahr sind.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut accroître la sécurité dans l'exécution des peines et des mesures par des mesures ciblées.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention d'accroître la sécurité dans l'exécution des peines et des mesures.
+      facts: [f1]
+    - text: Les congés non accompagnés pour les délinquants internés dans un établissement fermé doivent être interdits, tandis que l'autorité d'exécution doit obtenir un droit de recours.
+      facts: [f2, f3]
+    - text: Des adaptations sont prévues concernant la composition des commissions d'évaluation de la dangerosité ainsi que le rythme de réexamen de l'internement.
+      facts: [f4]
+    - text: Pour les jeunes de plus de 16 ans ayant commis un assassinat, le Conseil fédéral propose la possibilité de prononcer un internement directement après la sanction de droit pénal des mineurs, s'il existe un danger sérieux.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut augmenter la sécurité dans l'exécution des peines.
+      facts: [f1]
+    - text: Les personnes internées en établissement fermé ne doivent plus avoir de congés non accompagnés.
+      facts: [f2]
+    - text: L'autorité d'exécution doit obtenir un droit de recours.
+      facts: [f3]
+    - text: Il y a des changements pour l'évaluation de la dangerosité des délinquants.
+      facts: [f4]
+    - text: Les jeunes de plus de 16 ans peuvent être internés après un assassinat.
+      facts: [f5]
+    - text: Cela s'applique s'ils représentent toujours un danger sérieux.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole aumentare la sicurezza nell'esecuzione delle pene e delle misure con misure mirate.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende aumentare la sicurezza nell'esecuzione delle pene e delle misure.
+      facts: [f1]
+    - text: I congedi non accompagnati per le persone soggette a internamento in regime chiuso dovrebbero essere vietati, mentre l'autorità d'esecuzione dovrebbe ricevere il diritto a ricorrere.
+      facts: [f2, f3]
+    - text: Sono previsti adeguamenti nella composizione delle commissioni di valutazione della pericolosità e nella frequenza del riesame dell'internamento.
+      facts: [f4]
+    - text: Per i giovani di oltre 16 anni che hanno commesso un assassinio, il Consiglio federale propone la possibilità di ordinare l'internamento direttamente al termine della sanzione di diritto penale minorile, se sussiste un serio pericolo.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole aumentare la sicurezza nell'esecuzione delle pene.
+      facts: [f1]
+    - text: Le persone internate in regime chiuso non devono più avere congedi non accompagnati.
+      facts: [f2]
+    - text: L'autorità d'esecuzione deve ricevere il diritto a ricorrere.
+      facts: [f3]
+    - text: Ci sono cambiamenti nella valutazione della pericolosità dei rei.
+      facts: [f4]
+    - text: I giovani di oltre 16 anni possono essere internati dopo un assassinio.
+      facts: [f5]
+    - text: Questo vale se continuano a costituire un serio pericolo.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Sicherheit im Straf- und Massnahmenvollzug durch gezielte Massnahmen zu erhöhen.
+  quote: Der Bundesrat will mit gezielten Massnahmen die Sicherheit im Straf- und Massnahmenvollzug verbessern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll unbegleiteter Hafturlaub für verwahrte Personen im geschlossenen Vollzug untersagt werden.
+  quote: Namentlich soll der unbegleitete Hafturlaub für verwahrte Straftäterinnen und Straftäter im geschlossenen Vollzug nicht mehr möglich sein.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, dass die Vollzugsbehörde bei entsprechenden Entscheiden ein Beschwerderecht erhalten soll.
+  quote: Hingegen schlägt er vor, dass künftig auch die Vollzugsbehörde bei entsprechenden Entscheiden ein Beschwerderecht haben soll.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant Anpassungen bei der Zusammensetzung der Fachkommissionen zur Gefährlichkeitsbeurteilung sowie beim Überprüfungsrhythmus der Verwahrungen.
+  quote: Weitere punktuelle Anpassungen betreffen namentlich die Zusammensetzung der Fachkommissionen zur Beurteilung der Gefährlichkeit von Straftätern und Straftäterinnen und den automatischen Überprüfungsrhythmus der Verwahrungen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Für Jugendliche über 16 Jahre, die einen Mord begangen haben, schlägt der Bundesrat eine mögliche Verwahrung direkt nach der jugendstrafrechtlichen Sanktion vor, falls eine ernsthafte Gefahr besteht.
+  quote: Der Bundesrat schlägt darum eine Änderung im Jugendstrafrecht vor, die sich auf Jugendliche beschränkt, welche das 16. Altersjahr vollendet und einen Mord begangen haben. Sofern sie weiterhin eine ernsthafte Gefahr darstellen, soll gegen sie direkt im Anschluss an die Sanktion gemäss Jugendstrafrecht eine Verwahrung angeordnet werden können.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 650 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 659 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 25bee5ba29f9
+    kindHashes:
+      teaser: ee4f544f146d
+      summary: b4e3dc6a9387
+      summaryEasy: 855d69cd7260
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 7073
+      outputTokens: 2373
+      seconds: 12.4
+      calls: 3
+      chf: 0.011363
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«ordinare l''internamento»: Der deutsche Satz sagt ''eine mögliche Verwahrung'', die Übersetzung sagt ''ordinare'' (anordnen), was stärker ist als ''möglich''.'
+      kind: proposal
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nell''esecuzione delle pene»: Der deutsche Satz erwähnt ''Strafvollzug'', die Übersetzung lässt ''und Massnahmenvollzug'' weg, was eine Tatsachenänderung ist, da der deutsche Satz nur den Strafvollzug erwähnt. Tatsächlich ist der deutsche Satz kürzer, also keine Änderung. Warte: Der deutsche Satz ist ''Strafvollzug'' ohne Massnahmen. Die Übersetzung sagt ''esecuzione delle pene'' = Strafvollzug. Das stimmt überein.'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«dei rei»: Der deutsche Satz sagt ''bei der Beurteilung der Gefährlichkeit'', die Übersetzung sagt ''valutazione della pericolosità dei rei'' (der Straftäter), was eine Einschränkung auf Täter ist, während der deutsche Satz allgemeiner ''bei der Beurteilung der Gefährlichkeit'' sagt. Zudem fehlt die Zusammensetzung der Fachkommissionen und der Überprüfungsrhythmus.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«possono essere internati»: Der deutsche Satz sagt ''können ... verwahrt werden'' als Möglichkeit, die Übersetzung sagt ebenfalls ''possono essere internati''. Aber der deutsche Satz in summaryEasy.5 ist ''Jugendliche über 16 Jahre können nach einem Mord verwahrt werden.'' Die Übersetzung stimmt. Warte, ich prüfe nochmals: Der deutsche Originalsatz in summary.4 sagt ''schlägt ... eine mögliche Verwahrung ... vor'', summaryEasy.5 sagt ''können ... verwahrt werden''. Das ist korrekt. Aber ''possono'' = können, ''essere internati'' = verwahrt werden. Das stimmt.'
+      kind: proposal
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:33+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:c669972efd8d5906
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220071
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9243
+    outputTokens: 1723
+    seconds: 22.3
+    calls: 4
+    chf: 0.002538
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

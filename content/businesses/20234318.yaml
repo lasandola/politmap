@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 23.4318, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234318
+number: '23.4318'
+title:
+  de: Verbot der öffentlichen Verwendung von rassendiskriminierenden, gewaltverherrlichenden oder extremistischen, wie beispielsweise nationalsozialistischen Symbolen
+  fr: Interdiction de l'utilisation publique de symboles racistes, faisant l'apologie de la violence et extrémistes, comme les symboles nazis
+  it: Divieto dell'uso pubblico di simboli razzisti, inneggianti alla violenza e estremisti, quali ad esempio i simboli nazionalsocialisti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion will die öffentliche Verwendung von rassendiskriminierenden, gewaltverherrlichenden oder extremistischen Symbolen verbieten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine gesetzliche Grundlage schafft, um das öffentliche Tragen und Verbreiten von rassendiskriminierenden, gewaltverherrlichenden oder extremistischen Symbolen unter Strafe zu stellen. Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f2, f4]
+    summaryEasy:
+    - text: Die Motion will ein Verbot für bestimmte Zeichen und Symbole.
+      facts: [f1]
+    - text: Das Tragen und Verbreiten von extremistischen Symbolen soll bestraft werden.
+      facts: [f2]
+    - text: Das gilt besonders für Symbole einer Vereinigung, die Menschen systematisch herabsetzt oder verleumdet.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion veut interdire l'utilisation publique de symboles racistes, faisant l'apologie de la violence ou extrémistes.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral crée une base légale pour punir le fait de porter et de diffuser publiquement des symboles racistes, faisant l'apologie de la violence ou extrémistes. Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f2, f4]
+    summaryEasy:
+    - text: La motion veut interdire certains signes et symboles.
+      facts: [f1]
+    - text: Porter et diffuser des symboles extrémistes doit être puni.
+      facts: [f2]
+    - text: Cela vaut surtout pour les symboles d'une organisation qui rabaisse ou dénigre systématiquement des personnes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione mira a vietare l'uso pubblico di simboli razzisti, inneggianti alla violenza o estremisti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale crei una base legale per rendere punibili l'uso e la diffusione pubblici di simboli razzisti, inneggianti alla violenza o estremisti. Il Consiglio federale propone di accogliere la mozione.
+      facts: [f2, f4]
+    summaryEasy:
+    - text: La mozione vuole vietare certi segni e simboli.
+      facts: [f1]
+    - text: L'uso e la diffusione di simboli estremisti devono essere puniti.
+      facts: [f2]
+    - text: Questo vale soprattutto per i simboli di un'associazione che sminuisce o calunnia sistematicamente le persone.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Die Vorlage befasst sich mit dem Verbot der öffentlichen Verwendung von rassendiskriminierenden, gewaltverherrlichenden oder extremistischen Symbolen.
+  quote: Verbot der öffentlichen Verwendung von rassendiskriminierenden, gewaltverherrlichenden oder extremistischen, wie beispielsweise nationalsozialistischen Symbolen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine gesetzliche Grundlage, um das öffentliche Tragen und Verbreiten bestimmter extremistischer Zeichen und Symbole unter Strafe zu stellen.
+  quote: Der Bundesrat schafft eine gesetzliche Grundlage, welche die öffentliche Verwendung, das öffentliche Tragen, das öffentliche Zeigen sowie das öffentliche Verbreiten von rassendiskriminierenden, gewaltverherrlichenden oder extremistischen, wie beispielsweise nationalsozialistische Propagandamitteln, Zeichen und Symbolen
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Insbesondere sollen Symbole von Vereinigungen verboten werden, die auf die systematische Herabsetzung von Angehörigen einer Rasse, Ethnie oder Religion abzielen.
+  quote: insbesondere einer Vereinigung, die auf die systematische Herabsetzung oder Verleumdung von Angehörigen einer Rasse, Ethnie oder Religion gerichtet ist
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.5, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 9512b40a8521
+    kindHashes:
+      teaser: 7204a7ea87a4
+      summary: 87b18f870c45
+      summaryEasy: f3e2053b1679
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 11436
+      outputTokens: 2016
+      seconds: 32.8
+      calls: 6
+      chf: 0.01291
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«rabaisse ou dénigre»: Der deutsche Satz sagt ''herabsetzt oder verleumdet'', die Übersetzung sagt ''rabaisse ou dénigre'' (herabsetzt oder herabwürdigt/diffamiert). ''Dénigrer'' ist nicht gleich ''verleumden'' (verleumden = diffamer, calomnier).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«sminuisce o calunnia»: Der deutsche Satz sagt ''herabsetzt oder verleumdet'', die Übersetzung vertauscht die Reihenfolge und verwendet ''sminuisce'' für ''herabsetzt'' und ''calunnia'' für ''verleumdet'', was der gleichen Bedeutung entspricht. Kein Befund – aber: ''sminuisce'' ist nicht die Standardübersetzung, jedoch keine Tatsachenänderung. Warte – Prüfung: ''herabsetzen'' = ''sminuire'', ''verleumden'' = ''calunniare''. Kein Befund.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:45+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:4da366da79bde0da
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234318
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15745
+    outputTokens: 1489
+    seconds: 28.2
+    calls: 9
+    chf: 0.003745
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«besonders für Symbole von Gruppen»: Das Zitat nennt ''insbesondere'' eine Vereinigung mit bestimmter Ausrichtung, der Satz behauptet jedoch ''besonders für Symbole von Gruppen'', was eine Umdeutung ist: Das Zitat bezieht ''insbesondere'' auf die Vereinigung selbst, nicht auf Symbole von Gruppen. Zudem fehlt im Satz das Element der ''systematischen Verleumdung''.'
+    previous:
+      de.summaryEasy.3: Das gilt besonders für Symbole von Gruppen, die Menschen wegen ihrer Rasse, Ethnie oder Religion herabsetzen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

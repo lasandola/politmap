@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 22.485, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220485
+number: '22.485'
+title:
+  de: Transparenz bei Einkünften aus Nebentätigkeiten von Parlamentarierinnen und Parlamentariern durch Spannbreiten
+  fr: Transparence par catégorie des revenus des activités accessoires des parlementaires
+  it: Trasparenza per categoria di reddito da attività accessorie dei parlamentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt mehr Transparenz bei den Einkünften aus Nebentätigkeiten von Ratsmitgliedern.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Ratsmitglieder für bestimmte Nebentätigkeiten das Beginndatum sowie die jährliche Entschädigungsspanne angeben.
+      facts: [f1]
+    - text: Die vorgeschlagenen Spannen reichen von 0-6000 Franken bis über 200 000 Franken, wobei Spesenentschädigungen nicht berücksichtigt werden sollen.
+      facts: [f2, f3]
+    - text: Laut Begründung würde eine höhere Transparenz das Vertrauen in das Parlament erhöhen und die Spannen eine gewisse Vertraulichkeit bei gleichzeitigem Aufschluss über die Grössenordnung gewährleisten.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will mehr Offenheit bei Nebenjobs von Ratsmitgliedern.
+      facts: [f1]
+    - text: Die Mitglieder sollen das Startdatum und die Entschädigungsspanne angeben.
+      facts: [f1]
+    - text: Der Lohn wird in Gruppen angegeben, zum Beispiel von 0 bis 6000 Franken.
+      facts: [f2]
+    - text: Die Gruppen gehen bis über 200 000 Franken.
+      facts: [f2]
+    - text: Spesen gehören nicht dazu.
+      facts: [f3]
+    - text: Laut Begründung soll das Vertrauen in das Parlament so steigen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande plus de transparence sur les revenus des activités accessoires des parlementaires.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les membres du parlement indiquent la date de début ainsi que la tranche de rémunération annuelle pour certaines activités accessoires.
+      facts: [f1]
+    - text: Les tranches proposées vont de 0-6000 francs à plus de 200 000 francs, les défraiements ne devant pas être pris en compte.
+      facts: [f2, f3]
+    - text: Selon le développement, une plus grande transparence augmenterait la confiance envers le Parlement et les tranches garantiraient une certaine confidentialité tout en donnant une indication sur l'ordre de grandeur.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut plus de transparence sur les activités accessoires des parlementaires.
+      facts: [f1]
+    - text: Les membres doivent indiquer la date de début et la tranche de rémunération.
+      facts: [f1]
+    - text: Le salaire est indiqué par tranches, par exemple de 0 à 6000 francs.
+      facts: [f2]
+    - text: Les tranches vont jusqu'à plus de 200 000 francs.
+      facts: [f2]
+    - text: Les défraiements n'en font pas partie.
+      facts: [f3]
+    - text: Selon le développement, cela doit augmenter la confiance envers le Parlement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede maggiore trasparenza sui redditi da attività accessorie dei membri dei consigli.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che i membri dei consigli indichino la data d'inizio e l'intervallo della retribuzione annua per determinate attività accessorie.
+      facts: [f1]
+    - text: Gli intervalli proposti vanno da 0-6000 franchi a oltre 200 000 franchi, mentre le indennità per il rimborso delle spese non dovrebbero essere prese in considerazione.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, una maggiore trasparenza aumenterebbe la fiducia nel Parlamento e gli intervalli garantirebbero una certa riservatezza fornendo al contempo indicazioni sull'ordine di grandezza.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole più trasparenza sugli altri lavori dei membri dei consigli.
+      facts: [f1]
+    - text: I membri devono indicare la data d'inizio e la fascia di retribuzione.
+      facts: [f1]
+    - text: Il salario viene indicato in gruppi, per esempio da 0 a 6000 franchi.
+      facts: [f2]
+    - text: I gruppi arrivano a oltre 200 000 franchi.
+      facts: [f2]
+    - text: Le spese non ne fanno parte.
+      facts: [f3]
+    - text: Secondo la motivazione, in questo modo dovrebbe aumentare la fiducia nel Parlamento.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, dass Ratsmitglieder für bestimmte Nebentätigkeiten das Beginndatum sowie die entsprechende jährliche Entschädigungsspanne angeben müssen.
+  quote: Für jede der Tätigkeiten nach Absatz 1 Buchstaben b-e, die das Ratsmitglied ausübt, gibt es das Datum des Beginns der Tätigkeit an und ob die jährliche Entschädigung in die folgende Spanne fällt
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die vorgeschlagenen Entschädigungsspannen reichen von 0-6000 Franken bis hin zu Beträgen über 200 000 Franken.
+  quote: |-
+    a. 0-6000 Franken;
+    b. 6000-12 000 Franken;
+    c. 12 001-20 000 Franken;
+    d. 20 001-50 0000 Franken;
+    e. 50 001-100 000 Franken;
+    f. 100 001-200 000 Franken;
+    g. über 200 000 Franken.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Spesenentschädigungen sollen nicht berücksichtigt werden.
+  quote: Spesenentschädigungen fallen nicht in Betracht.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine höhere Transparenz über die Tätigkeiten der Parlamentarier das Vertrauen in das Parlament erhöhen würde.
+  quote: Dank einer solchen Transparenz wäre die Bevölkerung besser über die Tätigkeiten der Parlamentarierinnen und Parlamentarier informiert und das Vertrauen in das Parlament würde erhöht.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung gewährleistet die Ausweisung von Entschädigungen in Spannen eine gewisse Vertraulichkeit bei gleichzeitigem Aufschluss über die Grössenordnung.
+  quote: Schliesslich hat eine transparente Ausweisung der Höhe von Entschädigungen in Form von Spannen den Vorteil, dass sie eine gewisse Vertraulichkeit in Bezug auf die genauen Einkünfte gewährleistet und gleichzeitig einen ausreichenden Aufschluss über deren Grössenordnung gibt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ed62163e14c6
+    kindHashes:
+      teaser: 12cb1dd8ae3d
+      summary: c6516eaa8a6b
+      summaryEasy: 44aa372f7aed
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13380
+      outputTokens: 3381
+      seconds: 18.6
+      calls: 6
+      chf: 0.018171
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«non dovrebbero essere prese in considerazione»: Der deutsche Satz sagt ''nicht berücksichtigt werden sollen'' (sollen nicht), die Übersetzung sagt ''non dovrebbero'' (sollten nicht) – das ist ein anderer Modus, aber bei genauerer Prüfung: Der deutsche Satz enthält eine klare Verneinung ''nicht'', die Übersetzung mit ''non dovrebbero'' drückt dasselbe aus. Warte – ''sollen nicht'' vs ''non dovrebbero'': Der deutsche Satz verwendet ''sollen'' im Sinne einer Forderung, die Übersetzung ''dovrebbero'' ist Konjunktiv/Konditional. Aber laut Anweisung: «doit» oder «devrait» für «soll» ist kein Befund. Also ok.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5204/20261211T151537Z
+  downloadedAt: '2026-12-11T15:16:16+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:4af6313995407a83
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220485
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    kind: Amt
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  usage:
+    inputTokens: 15477
+    outputTokens: 1781
+    seconds: 25.9
+    calls: 7
+    chf: 0.003808
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«die Höhe des Lohns»: Das Zitat spricht von ''Entschädigung'' und ''Spanne'', nicht von ''Lohn'' und ''Höhe des Lohns''. Es soll nicht die genaue Höhe, sondern die Spanne angegeben werden.'
+    previous:
+      de.summaryEasy.2: Die Mitglieder sollen das Startdatum und die Höhe des Lohns angeben.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

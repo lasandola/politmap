@@ -1,0 +1,317 @@
+# KI-Texte zu Geschäft 22.3727, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223727
+number: '22.3727'
+title:
+  de: Parkgebührenbefreiung für gehbehinderte Personen (Art. 20a Abs. 1 Bst. b VRV)
+  fr: Exempter les personnes handicapées des taxes de stationnement (art. 20a al. 1 let. b OCR)
+  it: Esentare dal pagamento della sosta le persone disabili (art. 20a cpv. 1 lett. b ONC)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass gehbehinderte Personen auf öffentlichen Parkplätzen von Parkgebühren befreit werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass gehbehinderte Personen durch eine Änderung von Artikel 20a Absatz 1 Bst. b VRV auf öffentlichen Parkplätzen von Parkgebühren befreit werden. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Regelung für gehbehinderte Personen.
+      facts: [f1]
+    - text: Diese Personen sollen auf öffentlichen Parkplätzen keine Parkgebühren bezahlen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande d'exempter les personnes handicapées des taxes de stationnement sur les places de parc publiques.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les personnes handicapées soient exemptées des taxes de stationnement sur les places de parc publiques par une modification de l'art. 20a, al. 1, let. b, OCR. Le Conseil fédéral propose le rejet.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Une motion demande une règle pour les personnes handicapées.
+      facts: [f1]
+    - text: Ces personnes ne doivent pas payer de taxes de stationnement sur les places publiques.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'esenzione dal pagamento della sosta nei posteggi pubblici per le persone disabili.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le persone disabili siano esentate dal pagamento della sosta nei posteggi pubblici attraverso una modifica dell'articolo 20a capoverso 1 lettera b ONC. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Una mozione chiede una regola per le persone disabili.
+      facts: [f1]
+    - text: Queste persone non devono pagare la sosta nei posteggi pubblici.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass gehbehinderte Personen auf öffentlichen Parkplätzen von Parkgebühren befreit werden.
+  quote: Der Bundesrat wird beauftragt, gehbehinderte Personen auf öffentlichen Parkplätzen von der Entrichtung von Parkgebühren zu befreien
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Umsetzung soll durch eine Änderung von Artikel 20a Absatz 1 Bst. b VRV erfolgen.
+  quote: und zwar durch eine Änderung von Artikel 20a Absatz 1 Bst. b VRV ("auf Parkplätzen zeitlich unbeschränkt und kostenlos parkieren")
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Befreiung nur auf öffentlichen Parkplätzen gelten soll.
+  quote: Bei der Befreiung von den Parkgebühren handelt es sich ebenfalls um eine Parkierungserleichterung, die daher nur auf öffentlichen Parkplätzen angewendet wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass der Bund den Kantonen und Gemeinden den Verzicht auf Parkgebühren nicht vorschreiben kann.
+  quote: Der Bund kann den Kantonen und Gemeinden nicht vorschreiben, auf Parkgebühren zu verzichten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 29bae3c17b83
+    kindHashes:
+      teaser: 2a3d5786e750
+      summary: a0df5d2c2ad0
+      summaryEasy: 463fd241a8ed
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 5487
+      outputTokens: 674
+      seconds: 4.6
+      calls: 3
+      chf: 0.005314
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f4
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:37+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e81ec5c6127fc063
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223727
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10808
+    outputTokens: 1120
+    seconds: 15.8
+    calls: 5
+    chf: 0.00261
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

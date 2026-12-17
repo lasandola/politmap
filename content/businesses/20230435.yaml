@@ -1,0 +1,354 @@
+# KI-Texte zu Geschäft 23.435, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230435
+number: '23.435'
+title:
+  de: Rückkehrrecht für Mieterinnen und Mieter nach Sanierung und Umbau
+  fr: Droit pour les locataires de revenir habiter dans leur immeuble après des travaux de transformation ou d'assainissement
+  it: Diritto al ritorno dei locatari dopo il risanamento e la trasformazione di un immobile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Kantone Bestimmungen zum Rückkehrrecht von Mietparteien erlassen können.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt einen Vorbehalt im Mietrecht, der kantonale Bestimmungen zum Rückkehrrecht von Mietparteien zulässig macht.
+      facts: [f1]
+    - text: Die Kantone sollen die Bewilligung für Umbau, Renovation oder Sanierung an ein Rückkehrrecht der bisherigen Mietparteien knüpfen können.
+      facts: [f2]
+    - text: Laut Begründung hat das Bundesgericht ein Rückkehrrecht des Kantons Basel-Stadt für ungültig erklärt, weil das Verhältnis von Mietenden und Vermietenden bundesrechtlich abschliessend geklärt sei.
+      facts: [f4]
+    - text: Aufgrund des knappen bezahlbaren Wohnraums sieht die Begründung eine Korrektur auf Bundesebene als notwendig an.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative verlangt eine Änderung im Mietrecht.
+      facts: [f1]
+    - text: Kantone sollen eigene Regeln für ein Rückkehrrecht von Mietern machen dürfen.
+      facts: [f1]
+    - text: Die Bewilligung für einen Umbau könnte dann an dieses Rückkehrrecht geknüpft werden.
+      facts: [f2]
+    - text: Laut Begründung ist bezahlbarer Wohnraum knapp.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les cantons puissent édicter des dispositions sur le droit de retour des locataires.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande une réserve dans le droit du bail permettant des dispositions cantonales sur le droit de retour des locataires.
+      facts: [f1]
+    - text: Les cantons devraient pouvoir subordonner l'autorisation de transformer, de rénover ou d'assainir un immeuble à un droit de retour des locataires actuels.
+      facts: [f2]
+    - text: Selon le développement, le Tribunal fédéral a déclaré nul un droit de retour du canton de Bâle-Ville, car les relations entre locataires et bailleurs sont régies par le droit fédéral.
+      facts: [f4]
+    - text: En raison de la pénurie de logements abordables, le développement considère qu'une correction au niveau fédéral est nécessaire.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire demande un changement du droit du bail.
+      facts: [f1]
+    - text: Les cantons devraient pouvoir créer leurs propres règles pour le droit de retour des locataires.
+      facts: [f1]
+    - text: L'autorisation d'un chantier pourrait alors être liée à ce droit de retour.
+      facts: [f2]
+    - text: Selon le développement, les logements abordables sont rares.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i Cantoni possano emanare disposizioni sul diritto al ritorno dei locatari.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare richiede una riserva nel diritto della locazione che renda ammissibili disposizioni cantonali sul diritto al ritorno dei locatari.
+      facts: [f1]
+    - text: I Cantoni dovrebbero poter condizionare l'autorizzazione per la trasformazione, la ristrutturazione o il risanamento a un diritto al ritorno dei locatari precedenti.
+      facts: [f2]
+    - text: Secondo la motivazione, il Tribunale federale ha annullato un diritto al ritorno del Cantone Basilea-Città poiché i rapporti tra locatari e locatori sono disciplinati in modo esaustivo dal diritto federale.
+      facts: [f4]
+    - text: A causa della scarsità di alloggi a prezzi accessibili, secondo la motivazione è necessario un adeguamento a livello federale.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede un cambiamento nel diritto della locazione.
+      facts: [f1]
+    - text: I Cantoni dovrebbero poter stabilire regole proprie per il diritto al ritorno dei locatari.
+      facts: [f1]
+    - text: L'autorizzazione per un risanamento potrebbe essere legata a questo diritto al ritorno.
+      facts: [f2]
+    - text: Secondo la motivazione, gli alloggi a prezzi accessibili sono scarsi.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert einen Vorbehalt im Mietrecht, der kantonale Bestimmungen zum Rückkehrrecht von Mietparteien zulässig macht.
+  quote: Das Mietrecht (OR 253ff.) ist im Sinne von ZGB Artikel 5 mit einem Vorbehalt zu versehen, der kantonale zivilrechtliche Bestimmungen im Bereich des Rückkehrrechts von Mietparteien zulässig macht.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Kantone sollen die Bewilligung für Umbau, Renovation oder Sanierung an ein Rückkehrrecht der bisherigen Mietparteien knüpfen können.
+  quote: Namentlich soll es den Kantonen in Zeiten von Wohnungsnot möglich sein, die erforderliche Bewilligung zum Umbau, zur Renovation oder zur Sanierung einer Liegenschaft davon abhängig zu machen, ob den bisherigen Mietparteien ein Rückkehrrecht zusteht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Mieterinnen und Mieter bei Sanierungen oft ihr Zuhause und ihr soziales Umfeld verlieren.
+  quote: Gerade langjährige und ältere Mieterinnen und Mieter verlieren bei einer Wohnungskündigung oft nicht nur ihr Zuhause, sondern ihr gesamtes soziales Umfeld.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung hat das Bundesgericht ein Rückkehrrecht des Kantons Basel-Stadt für ungültig erklärt, da ein entsprechender Vorbehalt im Bundeszivilrecht fehle.
+  quote: Allerdings hat das Bundesgericht dieses Rückkehrrecht in seinem Urteil 1C_759/2021 vom 19. Dezember 2022 für ungültig erklärt. Das Verhältnis von Mietenden und Vermietenden sei bundesrechtlich abschliessend geklärt.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht aufgrund des knappen bezahlbaren Wohnraums eine Korrektur auf Bundesebene als notwendig an.
+  quote: Angesichts des knappen bezahlbaren Wohnraum insbesondere in urbanen Gebieten und im Nachgang zum Referenzzinssatzerhöhung und den Verwerfungen in Windisch drängt sich eine entsprechende Korrektur auf Bundesebene auf.
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 615 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 657 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e5f92b4f2174
+    kindHashes:
+      teaser: f5af4b6bc487
+      summary: 9d2fd33982af
+      summaryEasy: 988f5c6e5c90
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«des Kantons Basel-Stadt»: Das Zitat nennt das Bundesgericht, nicht den Kanton Basel-Stadt, als Urheber des Urteils; es war ein Urteil des Bundesgerichts gegen den Kanton, nicht ein Rückkehrrecht des Kantons, das für ungültig erklärt wurde.'
+    usage:
+      inputTokens: 20095
+      outputTokens: 4650
+      seconds: 33.3
+      calls: 9
+      chf: 0.026007
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«les relations entre locataires et bailleurs sont régies par le droit fédéral»: Der deutsche Satz sagt, das Verhältnis sei ''bundesrechtlich abschliessend geklärt'', nicht nur ''durch Bundesrecht geregelt''. Die französische Übersetzung schwächt dies zu ''régies par le droit fédéral'' ab und lässt den abschliessenden Charakter weg.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:08+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:ad50d9a31cccaa8e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230435
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  usage:
+    inputTokens: 22862
+    outputTokens: 2826
+    seconds: 42.1
+    calls: 10
+    chf: 0.005703
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«des Kantons Basel-Stadt»: Das Zitat erwähnt das Urteil des Bundesgerichts, aber nicht, dass es das Rückkehrrecht des Kantons Basel-Stadt betraf. Basel-Stadt steht weder im Zitat noch in den amtlichen Angaben.'
+    previous:
+      de.summary.3: Laut Begründung hat das Bundesgericht ein Rückkehrrecht des Kantons Basel-Stadt für ungültig erklärt, da ein Vorbehalt im Bundeszivilrecht fehle.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt einen Vorbehalt im Mietrecht, der kantonale Bestimmungen zum Rückkehrrecht von Mietparteien zulässig macht.
+      - Die Kantone sollen die Bewilligung für Umbau, Renovation oder Sanierung an ein Rückkehrrecht der bisherigen Mietparteien knüpfen können.
+      - Laut Begründung hat das Bundesgericht ein Rückkehrrecht für ungültig erklärt, da ein Vorbehalt im Bundeszivilrecht fehle.
+      - Aufgrund des knappen bezahlbaren Wohnraums sei eine Korrektur auf Bundesebene notwendig, so die Begründung.
+      summaryEasy:
+      - Eine parlamentarische Initiative will ein neues Recht für Mieter.
+      - Kantone sollen Regeln für ein Rückkehrrecht von Mietern machen dürfen.
+      - Das gilt für den Umbau, die Renovation oder die Sanierung von Häusern.
+      - Die Kantone könnten die Bewilligung für diese Arbeiten an das Rückkehrrecht knüpfen.
+      - Laut Begründung gibt es zu wenig bezahlbaren Wohnraum.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7511
+        outputTokens: 987
+        seconds: 15.0
+        calls: 3
+        chf: 0.001897
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6595
+        outputTokens: 1323
+        seconds: 7.7
+        calls: 3
+        chf: 0.007926
+        structuredOutput: json_schema

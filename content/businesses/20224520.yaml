@@ -1,0 +1,232 @@
+# KI-Texte zu Geschäft 22.4520, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224520
+number: '22.4520'
+title:
+  de: Asylnotstand. Aufnahmestopp
+  fr: Situation d'urgence dans l'asile. Arrêtons les admissions
+  it: Emergenza asilo. Stop alle ammissioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat einen sofortigen Aufnahmestopp für Asylsuchende verfügt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert einen sofortigen Aufnahmestopp für Asylsuchende, da Kantone und Gemeinden die Tausenden von Personen laut Begründung nicht mehr beherbergen könnten.
+      facts: [f1, f2]
+    - text: Zudem nähmen die Asylgesuche aus Ländern wie Afghanistan, Türkei, Burundi und Algerien seit September laut Begründung sprunghaft zu.
+      facts: [f3]
+    - text: Der Bundesrat hält einen Aufnahmestopp für völker- und verfassungsrechtlich nicht möglich und beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion verlangt einen sofortigen Aufnahmestopp für Asylsuchende.
+      facts: [f1]
+    - text: Laut Begründung können Kantone und Gemeinden die vielen Personen nicht mehr beherbergen.
+      facts: [f2]
+    - text: Der Bundesrat sagt, ein Aufnahmestopp sei rechtlich nicht möglich.
+      facts: [f4]
+    - text: Der Bundesrat will, dass die Motion abgelehnt wird.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral ordonne l'arrêt immédiat de l'admission des requérants d'asile.
+      facts: [f1]
+    summary:
+    - text: La motion demande un arrêt immédiat de l'admission des requérants d'asile, car les cantons et les communes ne pourraient plus héberger les milliers de personnes selon le développement.
+      facts: [f1, f2]
+    - text: De plus, les demandes d'asile provenant de pays comme l'Afghanistan, la Turquie, le Burundi et l'Algérie augmenteraient de manière exponentielle depuis septembre selon le développement.
+      facts: [f3]
+    - text: Le Conseil fédéral considère qu'un arrêt des admissions n'est pas possible au regard du droit international et de la Constitution fédérale et propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion demande l'arrêt immédiat de l'admission des requérants d'asile.
+      facts: [f1]
+    - text: Selon le développement, les cantons et communes ne peuvent plus héberger ces personnes.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'un arrêt des admissions est impossible juridiquement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale disponga il blocco immediato delle ammissioni di richiedenti l'asilo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un blocco immediato delle ammissioni di richiedenti l'asilo, poiché i Cantoni e i Comuni non potrebbero più ospitare le migliaia di persone secondo la motivazione.
+      facts: [f1, f2]
+    - text: Inoltre, le domande d'asilo da Paesi quali l'Afghanistan, la Turchia, il Burundi e l'Algeria sarebbero aumentate bruscamente da settembre secondo la motivazione.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che un blocco delle ammissioni non sia possibile in virtù del diritto internazionale e della Costituzione federale e propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione chiede il blocco immediato delle ammissioni di richiedenti l'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, i Cantoni e i Comuni non possono più ospitare tante persone.
+      facts: [f2]
+    - text: Il Consiglio federale dice che un blocco delle ammissioni non è possibile per legge.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen sofortigen Aufnahmestopp für Asylsuchende zu verfügen.
+  quote: Der Bundesrat wird beauftragt, den sofortigen Aufnahme-Stopp für Asylsuchende zu verfügen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es für Kantone und Gemeinden unmöglich geworden sei, die Tausenden von Asylsuchenden zu beherbergen.
+  quote: Es ist für die Kantone und Gemeinden unmöglich geworden, die Tausenden von Asylsuchenden zu beherbergen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung nehmen die Asylgesuche von Personen aus Ländern wie Afghanistan, Türkei, Burundi und Algerien seit September sprunghaft zu.
+  quote: nehmen zusätzlich auch die Asylgesuche von Personen aus Herkunftsländern wie Afghanistan, Türkei, Burundi und Algerien seit September sprunghaft zu.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein Aufnahmestopp für Asylsuchende völker- und verfassungsrechtlich nicht möglich.
+  quote: Aus den oben dargelegten Gründen ist es auch bei der aktuell hohen Anzahl Asyl- und Schutzsuchender völker- und verfassungsrechtlich nicht möglich, einen Aufnahme-Stopp für Asylsuchende zu verfügen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 9d6495b04a05
+    kindHashes:
+      teaser: b4bf6b75b56f
+      summary: 5c139f43cff6
+      summaryEasy: 70f5818edc5b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5690
+      outputTokens: 1370
+      seconds: 11.0
+      calls: 3
+      chf: 0.007524
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«de manière exponentielle»: Der deutsche Satz sagt ''sprunghaft zu'', nicht ''exponentiell'''
+      kind: wording
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«ces personnes»: Der deutsche Satz sagt ''die vielen Personen'' (Tausenden), die Übersetzung lässt die Mengenangabe weg'
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«migliaia»: Der deutsche Satz sagt ''Tausende'', die Übersetzung sagt ''migliaia'' (Tausende), das ist gleichbedeutend. Kein Befund. - Korrektur: Beide sagen ''Tausende'', es ist ok.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«bruscamente»: Der deutsche Satz sagt ''sprunghaft zu'', was ''bruscamente aumentate'' entspricht. Kein Befund. - Korrektur: ''bruscamente'' entspricht ''sprunghaft'', es ist ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:03bd8827cc522d0b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224520
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8690
+    outputTokens: 1343
+    seconds: 21.6
+    calls: 4
+    chf: 0.002275
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

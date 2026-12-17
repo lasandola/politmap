@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 24.3001, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243001
+number: '24.3001'
+title:
+  de: Prüfung von Massnahmen zur Verbesserung der politischen Teilhabe von Menschen mit Behinderungen
+  fr: Examen de mesures destinées à améliorer la participation politique des personnes en situation de handicap
+  it: Esame di misure volte a migliorare la partecipazione politica dei disabili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung von Massnahmen zur Verbesserung der politischen Teilhabe von Menschen mit Behinderungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung, welche Massnahmen die politische Teilhabe von Menschen mit Behinderungen gewährleisten können. Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le postulat demande au Conseil fédéral d'examiner des mesures pour améliorer la participation politique des personnes en situation de handicap.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner quelles mesures peuvent garantir la participation politique des personnes en situation de handicap. Le Conseil fédéral propose d'accepter le postulat.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Le postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale di esaminare misure per migliorare la partecipazione politica dei disabili.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare quali misure possano garantire la partecipazione politica dei disabili. Il Consiglio federale propone di accogliere il postulato.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Il postulato chiede un esame al Consiglio federale.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, welche Massnahmen nötig sind, um die politische Teilhabe von Menschen mit Behinderungen zu gewährleisten.
+  quote: Der Bundesrat wird aufgefordert zu prüfen, welche Massnahmen nötig sind, um die politische Teilhabe von Menschen mit Behinderungen zu gewährleisten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, wie Bund und Kantone die chancengleiche und selbstbestimmte Teilhabe am politischen Leben durch Unterstützungsmassnahmen und Nachteilsausgleiche fördern können.
+  quote: Wie Bund und Kantone in Zusammenarbeit und unter Berücksichtigung der jeweiligen Kompetenzen durch Unterstützungsmassnahmen und Nachteilsausgleiche die chancengleiche und selbstbestimmte Teilhabe am politischen Leben fördern können.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Prüfung umfasst geeignete Modelle für finanzielle Nachteilsausgleiche für das Engagement in Parteien, zivilgesellschaftlichen Organisationen und bei Wahlkämpfen.
+  quote: Welche Modelle sich für solche finanziellen Nachteilsausgleiche für das politische Engagement in Parteien, zivilgesellschaftlichen Organisationen und bei Wahlkämpfen eignen
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Es soll untersucht werden, wie eine bessere Konsultation von Menschen mit Behinderungen in den ständigen ausserparlamentarischen Kommissionen erreicht werden kann.
+  quote: Wie eine bessere Konsultation von Menschen mit Behinderungen in den ständigen ausserparlamentarischen Kommissionen gewährleistet werden kann.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Menschen mit Behinderungen in der Politik unterrepräsentiert sind und Hindernisse abgebaut werden müssen.
+  quote: Menschen mit Behinderungen machen 22% der Schweizer Bevölkerung aus, sind in der Politik heute jedoch klar unterrepräsentiert. Damit diese Bevölkerungsgruppe mit ihrem Engagement und Ihr Wissen aktiv in die Politik einbringen kann, müssen Hindernisse abgebaut werden
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung fehlen spezifische Regelungen für Finanzierungen, Assistenzleistungen und Nachteilsausgleiche, die für die politische Teilhabe oder Wahlkämpfe Voraussetzung sind.
+  quote: Ein Problem sind dabei auch fehlende Finanzierungen, Assistenzleistungen und Nachteilsausgleiche, die eine Voraussetzung für eine politische Teilhabe, für Wahlkämpfe oder die Ausübung eines Amtes sind.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Der Bundesrat beantragt die Annahme des Postulates.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 51.7, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Annahme»: amtlich «Adoption»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Annahme (teilweise)»: amtlich «Adoption (partielle)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 7cefc5430110
+    kindHashes:
+      teaser: 9ff345f938e0
+      summary: 52a6df8f9dd3
+      summaryEasy: 4353e4f7fb70
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 4832
+      outputTokens: 520
+      seconds: 4.0
+      calls: 3
+      chf: 0.004459
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b7fba9f7d891ca4b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243001
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PETITION
+    business: 20262001
+    de:
+      name: Petition
+      abbreviation: Pet.
+    fr:
+      name: Pétition
+      abbreviation: Pét.
+    it:
+      name: Petizione
+      abbreviation: Pet.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10415
+    outputTokens: 1073
+    seconds: 17.7
+    calls: 5
+    chf: 0.002512
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,214 @@
+# KI-Texte zu Geschäft 23.3089, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233089
+number: '23.3089'
+title:
+  de: Wie steht es um die langfristige Finanzierung der Gesundheitskosten?
+  fr: Quid du financement à long terme des coûts de la santé?
+  it: Come finanziare i costi sanitari a lungo termine?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Entwicklung und die zukünftige Finanzierung der Gesundheitskosten.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Entwicklung der Gesundheitskosten und Möglichkeiten ihrer zukünftigen Finanzierung.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über die Kosten für die Gesundheit.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur l'évolution et le financement futur des coûts de la santé.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport établissant les perspectives d'évolution des coûts de la santé et les différentes voies possibles pour répondre à leur financement futur.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les coûts de la santé.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'evoluzione e il futuro finanziamento dei costi sanitari.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sull'evoluzione dei costi sanitari e sulle possibilità per il loro finanziamento futuro.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sui costi della salute.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über die Entwicklung der Gesundheitskosten und Möglichkeiten ihrer zukünftigen Finanzierung erstellen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht zu erstellen, der Perspektiven zur Entwicklung der Gesundheitskosten und vor allem zu den verschiedenen Möglichkeiten ihrer zukünftigen Finanzierung aufzeigt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Ziel des Berichts ist eine gesellschaftlich tragbarere und solidarischere Finanzierung.
+  quote: Dies mit dem prioritären Ziel, die genannte Finanzierung in der Zukunft gesellschaftlich tragbarer und solidarischer zu machen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Gesundheitskosten jährlich um über eine Milliarde Franken steigen könnten.
+  quote: Es ist von einer jährlichen Zunahme von über einer Milliarde Franken die Rede
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten die Ausgaben für das Gesundheitswesen bis 2050 15 Prozent des BIP erreichen.
+  quote: man schätzt, dass derjenige Teil des BIP, der für das Gesundheitswesen aufgewendet wird, bis zum Jahr 2050 15 Prozent erreichen könnte.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 93719d6e407d
+    kindHashes:
+      teaser: 5f15276f730f
+      summary: 63dbfc5f3548
+      summaryEasy: d3dc7b622d62
+    sentences: 12
+    findings: []
+    usage:
+      inputTokens: 4647
+      outputTokens: 628
+      seconds: 5.1
+      calls: 3
+      chf: 0.004672
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:295644a38af1b4d7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233089
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11496
+    outputTokens: 811
+    seconds: 15.1
+    calls: 5
+    chf: 0.002624
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

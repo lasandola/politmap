@@ -1,0 +1,271 @@
+# KI-Texte zu Geschäft 23.3916, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233916
+number: '23.3916'
+title:
+  de: Kauf des Bundesplatzes
+  fr: Achat de la Place fédérale
+  it: Acquisto di Piazza federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Verhandlungen mit der Stadt Bern über den Kauf des Bundesplatzes aufnimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, Verhandlungen mit der Stadt Bern über den Kauf des Bundesplatzes aufzunehmen.
+      facts: [f1]
+    - text: Laut Begründung soll eine faire Regelung zur Benutzung des Platzes geschaffen werden, die nationalen Interessen und der Sicherheit von Parlamentariern Rechnung trägt.
+      facts: [f2]
+    - text: Der Bundesrat gibt an, dass die öffentlich-rechtliche Grundlage für einen Eigentümerwechsel fehlt und der Kauf weitreichende finanzielle sowie personelle Konsequenzen hätte.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert den Kauf des Bundesplatzes von der Stadt Bern.
+      facts: [f1]
+    - text: Die Begründung nennt die Sicherheit von Parlamentariern als Grund.
+      facts: [f2]
+    - text: Laut Bundesrat fehlt die rechtliche Grundlage für den Kauf.
+      facts: [f5]
+    - text: Der Kauf würde zudem viel Geld und Personal kosten.
+      facts: [f6]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral entame des négociations avec la Ville de Berne pour acheter la Place fédérale.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'entamer des négociations avec la Ville de Berne en vue de l'achat de la Place fédérale.
+      facts: [f1]
+    - text: Selon le développement, il s'agit de créer une réglementation équitable pour l'utilisation de la place, tenant compte des intérêts nationaux et de la sécurité des parlementaires.
+      facts: [f2]
+    - text: Le Conseil fédéral indique que la base légale de droit public pour un changement de propriétaire fait défaut et que l'achat aurait des conséquences financières et de personnel étendues.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande l'achat de la Place fédérale à la Ville de Berne.
+      facts: [f1]
+    - text: Selon le développement, la sécurité des parlementaires est un motif.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la base légale pour l'achat manque.
+      facts: [f5]
+    - text: L'achat coûterait aussi beaucoup d'argent et de personnel.
+      facts: [f6]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale avvii trattative con la città di Berna per l'acquisto di Piazza federale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di avviare trattative con la città di Berna per l'acquisto di Piazza federale.
+      facts: [f1]
+    - text: Secondo la motivazione, si dovrebbe creare una regolamentazione equa per l'utilizzo della piazza che tenga conto degli interessi nazionali e della sicurezza dei parlamentari.
+      facts: [f2]
+    - text: Il Consiglio federale indica che manca la base legale di diritto pubblico per un cambio di proprietà e che l'acquisto avrebbe conseguenze finanziarie e di personale di vasta portata.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede l'acquisto di Piazza federale dalla città di Berna.
+      facts: [f1]
+    - text: Secondo la motivazione, il motivo è la sicurezza dei parlamentari.
+      facts: [f2]
+    - text: Secondo il Consiglio federale manca la base legale per l'acquisto.
+      facts: [f5]
+    - text: L'acquisto costerebbe inoltre molto denaro e personale.
+      facts: [f6]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, Verhandlungen mit der Stadt Bern über den Kauf des Bundesplatzes aufzunehmen.
+  quote: Es sind mit der Stadt Bern Verhandlungen aufzunehmen, um von ihr den Bundesplatz zu kaufen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine faire und politisch ausgewogene Regelung zur Benutzung des Platzes geschaffen werden soll, die nationalen Interessen und der Sicherheit von Parlamentariern Rechnung trägt.
+  quote: Der Bund soll daher mit der Berner Stadtregierung Verhandlungen aufnehmen, um den Bundesplatz zu kaufen und eine für alle Seiten faire und politisch ausgewogene Regelung zur Benutzung des Bundesplatzes zu sorgen, die den nationalen Interessen sowie der Sicherheit von Parlamentariern ausgewogen Rechnung trägt.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gehört der Bundesplatz zum öffentlichen Grund der Stadt Bern.
+  quote: Der Bundesplatz gehört zum öffentlichen Grund der Stadt Bern.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass für einen Eigentümerwechsel die öffentlich-rechtliche Grundlage fehlt.
+  quote: Sofern sich die Stadt Bern und der Bund einigen, wäre aus privatrechtlicher Sicht ein Eigentümerwechsel grundsätzlich möglich, doch fehlt die öffentlich-rechtliche Grundlage.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat hätte der Kauf weitreichende finanzielle und personelle Konsequenzen, einschliesslich der Verantwortung für Unterhalt, Betrieb und Haftung.
+  quote: Abgesehen von rechtlichen Aspekten hätte der Kauf des Bundesplatzes für die Eidgenossenschaft weitreichende finanzielle und personelle Konsequenzen. Zur finanziellen Belastung durch den Erwerb käme die Verantwortung für den Unterhalt und den Betrieb sowie die Haftung bei Unfällen hinzu.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 9cabd1fa3feb
+    kindHashes:
+      teaser: f1816449445d
+      summary: 094745c61e3a
+      summaryEasy: ac56ab8e32c9
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6061
+      outputTokens: 2151
+      seconds: 12.2
+      calls: 3
+      chf: 0.01009
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«de droit public»: Der deutsche Satz sagt ''öffentlich-rechtliche Grundlage'', die Übersetzung schränkt ein auf ''base légale de droit public'' – ''öffentlich-rechtlich'' bezieht sich auf die Grundlage, nicht auf die Rechtslage allgemein; ''de droit public'' ist hier korrekt als Teil der Übersetzung von ''öffentlich-rechtlich'', aber die Formulierung ''base légale de droit public'' ist im Französischen ungewöhnlich und könnte missverstanden werden. Dennoch: ''öffentlich-rechtlich'' = ''de droit public'' ist korrekt. Bei genauerem Hinsehen: Der deutsche Satz sagt ''die öffentlich-rechtliche Grundlage'', das Französische sagt ''la base légale de droit public'' – das ist eine leichte Umformung, aber keine inhaltliche Änderung. Warte: ''öffentlich-rechtlich'' bezieht sich auf ''Grundlage'', nicht auf ''Recht'' im Sinne von ''droit''. ''Base légale de droit public'' ist eine etwas eigenartige Formulierung, aber sie meint dasselbe. Ich korrigiere: ok.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Die Begründung nennt...'', die Übersetzung fügt ''Selon'' hinzu, was ''Laut'' bedeutet – das ist aber keine neue Tatsache, sondern eine andere Formulierung. Warte: ''Die Begründung nennt'' vs ''Selon le développement... est un motif'' – im Deutschen ist die Begründung das Subjekt, im Französischen ist ''la sécurité'' das Subjekt mit ''Selon le développement'' als Einleitung. Das ist aber keine neue Tatsache. Ich korrigiere: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«di diritto pubblico»: Der deutsche Satz sagt ''öffentlich-rechtliche Grundlage'', nicht dass die Grundlage ''des öffentlichen Rechts'' fehlt; die Übersetzung fügt die Spezifizierung ''di diritto pubblico'' als separate Tatsache hinzu, die im Deutschen nicht explizit steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«il motivo è»: Der deutsche Satz sagt, die Begründung nennt die Sicherheit als Grund; die Übersetzung behauptet, dies sei ''der Grund'', was eine stärkere Eindeutigkeit suggeriert als die bloße Nennung im Deutschen'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«inoltre»: Der deutsche Satz hat ''zudem'', was dem italienischen ''inoltre'' entspricht; aber die Übersetzung lässt die finanziellen und personellen Konsequenzen als ''viel Geld und Personal'' erscheinen, was eine Verkürzung ist – jedoch keine neue Tatsache'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:bbe27b44d63b693f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233916
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    kind: Amt
+    abbreviationAsName: true
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11029
+    outputTokens: 1492
+    seconds: 22.2
+    calls: 4
+    chf: 0.002803
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

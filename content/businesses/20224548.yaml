@@ -1,0 +1,258 @@
+# KI-Texte zu Geschäft 22.4548, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224548
+number: '22.4548'
+title:
+  de: Änderung des Asylgesetzes. Abschaffung des Status S
+  fr: Modification de la loi sur l'asile. Abolir le statut S
+  it: Modifica della legge sull'asilo. Abrogare lo statuto S
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aufhebung der Bestimmungen zur Gewährung von vorübergehendem Schutz im Asylgesetz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Aufhebung der Bestimmungen zur Gewährung von vorübergehendem Schutz im Asylgesetz.
+      facts: [f1]
+    - text: Laut Begründung sieht das Gesetz den Status S für Personen vor, die vom Bundesrat aufgrund der Lage in ihrem Heimatland als schutzbedürftig eingestuft werden.
+      facts: [f2]
+    - text: Laut Bundesrat dient dieser Status dazu, Betroffenen rasch Schutz zu gewähren und eine Überlastung des Asylsystems zu verhindern.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung im Asylgesetz.
+      facts: [f1]
+    - text: Die Bestimmungen für den vorübergehenden Schutz sollen wegfallen.
+      facts: [f1]
+    - text: Laut Begründung heisst dieser Schutz Status S.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'abrogation des dispositions relatives à l'octroi de la protection provisoire dans la loi sur l'asile.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'abrogation des dispositions relatives à l'octroi de la protection provisoire dans la loi sur l'asile.
+      facts: [f1]
+    - text: Selon le développement, la loi prévoit le statut S pour les personnes considérées par le Conseil fédéral comme étant à protéger en raison de la situation dans leur pays d'origine.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, ce statut sert à garantir rapidement une protection aux personnes concernées et à éviter une surcharge du système d'asile.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut modifier la loi sur l'asile.
+      facts: [f1]
+    - text: Les règles pour la protection provisoire doivent être supprimées.
+      facts: [f1]
+    - text: Selon le développement, cette protection s'appelle statut S.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'abrogazione delle disposizioni sulla concessione della protezione provvisoria nella legge sull'asilo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'abrogazione delle disposizioni sulla concessione della protezione provvisoria nella legge sull'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, la legge prevede lo statuto S per le persone considerate dal Consiglio federale come bisognose di protezione a causa della situazione nel loro Paese d'origine.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, questo statuto serve a accordare rapidamente protezione agli interessati ed evitare un sovraccarico del sistema d'asilo.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole una modifica della legge sull'asilo.
+      facts: [f1]
+    - text: Le norme sulla protezione provvisoria devono essere abrogate.
+      facts: [f1]
+    - text: Secondo la motivazione, questa protezione si chiama statuto S.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Aufhebung der Bestimmungen zur Gewährung von vorübergehendem Schutz im Asylgesetz.
+  quote: Der Bundesrat wird beauftragt, das Asylgesetz dahingehend zu ändern, dass die Bestimmungen zur Gewährung von vorübergehendem Schutz gemäss den aktuellen Artikel 4 und 66 ff. AsylG aufgehoben werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sieht das Asylgesetz den Status S für Personen vor, die vom Bundesrat aufgrund der Lage in ihrem Heimatland als schutzbedürftig eingestuft werden.
+  quote: Das geltende Asylgesetz sieht den Status S für Personen vor, die vom Bundesrat aufgrund der Lage in ihrem Heimatland als schutzbedürftig eingestuft werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Aufnahme von Personen mit Schutzstatus S ohne Asylverfahren und befristet erfolgt.
+  quote: Die Aufnahme dieser Personen in der Schweiz erfolgt ohne Asylverfahren und ist befristet, kann aber immer wieder verlängert werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient der Schutzstatus S dazu, Betroffenen rasch Schutz zu gewähren und eine Überlastung des Asylsystems zu verhindern.
+  quote: Der Schutzstatus S wurde vom Bundesrat aktiviert, um den Betroffenen rasch und unbürokratisch Schutz zu gewähren. Dadurch soll zugleich eine Überlastung des Asylsystems verhindert werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass ein Anspruch auf Sozialhilfeleistungen nur besteht, wenn der Lebensunterhalt nicht aus eigenen Mitteln bestritten werden kann.
+  quote: Personen mit Schutzstatus S haben nur dann einen Anspruch auf Sozialhilfeleistungen, wenn sie ihren Lebensunterhalt nicht aus eigenen Mitteln bestreiten können (Art. 81 Asylgesetz; SR 142.31).
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 3a4432995bfb
+    kindHashes:
+      teaser: cda91ca96dff
+      summary: ebf975d218ee
+      summaryEasy: 85786619fab5
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5787
+      outputTokens: 1155
+      seconds: 7.0
+      calls: 3
+      chf: 0.006937
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:57+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1cbddc3c1035e12a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224548
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11716
+    outputTokens: 1626
+    seconds: 26.5
+    calls: 5
+    chf: 0.002994
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

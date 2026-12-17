@@ -1,0 +1,259 @@
+# KI-Texte zu Geschäft 22.3941, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223941
+number: '22.3941'
+title:
+  de: Rekordhohe Übersterblichkeit aufklären. Einsetzung einer ausserparlamentarischen Untersuchungskommission
+  fr: Surmortalité record. Institution d'une commission d'enquête extraparlementaire
+  it: Istituire una commissione extraparlamentare d'inchiesta indipendente per fare luce sulla sovramortalità record
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Untersuchungskommission zur Aufklärung der hohen Übersterblichkeit im Jahr 2022.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Einsetzung einer unabhängigen, ausserparlamentarischen Untersuchungskommission zur Aufklärung der hohen Übersterblichkeit im Jahr 2022.
+      facts: [f1]
+    - text: Es soll insbesondere geprüft werden, ob ein Zusammenhang zwischen der Übersterblichkeit und der gestiegenen Impfquote gegen Covid-19 besteht.
+      facts: [f2]
+    - text: Laut Bundesrat gibt es eine Korrelation zwischen der Übersterblichkeit und den Covid-19-Wellen, jedoch keine Anzeichen, dass Impfstoffe Todesfälle direkt verursacht haben.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine unabhängige Kommission.
+      facts: [f1]
+    - text: Diese soll die hohe Übersterblichkeit im Jahr 2022 untersuchen.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob es einen Zusammenhang mit den Covid-19-Impfungen gibt.
+      facts: [f2]
+    - text: Der Bundesrat sieht keinen Zusammenhang mit den Impfstoffen.
+      facts: [f5]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une commission d'enquête pour éclaircir la surmortalité élevée en 2022.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'institution d'une commission d'enquête extraparlementaire indépendante pour éclaircir la surmortalité élevée en 2022.
+      facts: [f1]
+    - text: Il s'agit notamment d'examiner s'il existe un lien entre la surmortalité et l'augmentation du taux de vaccination contre le COVID-19.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, il existe une corrélation entre la surmortalité et les vagues de COVID-19, mais aucun signe que des vaccins aient directement causé des décès.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande une commission indépendante.
+      facts: [f1]
+    - text: Elle doit examiner la surmortalité élevée en 2022.
+      facts: [f1]
+    - text: Elle doit vérifier s'il y a un lien avec les vaccinations COVID-19.
+      facts: [f2]
+    - text: Le Conseil fédéral ne voit pas de lien avec les vaccins.
+      facts: [f5]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una commissione d'inchiesta per chiarire l'elevata sovramortalità del 2022.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'istituzione di una commissione extraparlamentare d'inchiesta indipendente per fare luce sull'elevata sovramortalità nel 2022.
+      facts: [f1]
+    - text: In particolare, deve essere verificato se esista un collegamento tra la sovramortalità e l'aumento del tasso di vaccinazione anti-COVID-19.
+      facts: [f2]
+    - text: Secondo il Consiglio federale esiste una correlazione tra la sovramortalità e le ondate di COVID-19, ma non vi sono indizi che i vaccini abbiano causato direttamente dei decessi.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede una commissione indipendente.
+      facts: [f1]
+    - text: Questa deve indagare l'elevata sovramortalità del 2022.
+      facts: [f1]
+    - text: Deve essere verificato il legame con le vaccinazioni anti-COVID-19.
+      facts: [f2]
+    - text: Il Consiglio federale non vede un legame con i vaccini.
+      facts: [f5]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einsetzung einer unabhängigen, ausserparlamentarischen Untersuchungskommission zur Aufklärung der hohen Übersterblichkeit im Jahr 2022.
+  quote: Der Bundesrat wird beauftragt, eine unabhängige, ausserparlamentarische Untersuchungskommission (APUK) einzusetzen, welche die Gründe der vom Bundesamt für Statistik (BFS) ausgewiesenen, auffällig hohen Übersterblichkeit im Jahr 2022 untersucht
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll insbesondere geprüft werden, ob es einen Zusammenhang zwischen der Übersterblichkeit und der gestiegenen Impfquote gegen Covid-19 gibt.
+  quote: Dabei ist insbesondere zu prüfen, ob Zusammenhänge zwischen der Zunahme der Übersterblichkeit und der gestiegenen Impfquote gegen Covid-19 bestehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass im Jahr 2022 bis Mitte September über 3000 Menschen mehr starben als prognostiziert.
+  quote: Gemäss Publikationen des Bundesamts für Statistik (BFS) sind in der Schweiz im Jahr 2022 bis Mitte September mehr als 3000 Menschen mehr gestorben als prognostiziert.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es eine Korrelation zwischen der beobachteten Übersterblichkeit und den Covid-19-Wellen, was auch für das Jahr 2022 zutrifft.
+  quote: Seit Beginn der Pandemie ist in der Schweiz auf nationaler wie auf kantonaler Ebene eine Korrelation zwischen der vom BFS beobachteten Übersterblichkeit und den Covid-19-Wellen zu beobachten. Dies trifft auch für das Jahr 2022 zu.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass es keine Anzeichen dafür gibt, dass die Impfstoffe Todesfälle direkt verursacht haben oder zu einer Übersterblichkeit führen.
+  quote: Weder die Auswertung von Spontanmeldungen noch andere publizierte Daten auf nationaler und internationaler Ebene ergeben Anzeichen, dass die in der Schweiz eingesetzten Impfstoffe Todesfälle direkt verursacht hätten oder dass Covid-19 Impfungen zu einer Übersterblichkeit führen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: b0133abd804b
+    kindHashes:
+      teaser: 8c0191101261
+      summary: 905ed09ab40e
+      summaryEasy: eb3a7063edac
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6306
+      outputTokens: 1465
+      seconds: 18.0
+      calls: 3
+      chf: 0.008179
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«indépendante»: Der deutsche Satz sagt nicht, dass die Kommission unabhängig ist.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«indipendente»: Der deutsche Satz sagt ''unabhängige Kommission'', die Übersetzung lässt ''ausserparlamentarisch'' und ''Untersuchungs-'' weg, was eine wesentliche Einschränkung des Gegenstands ist'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:dc1ad0a2d37deaf8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223941
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: swissmedic
+    version: 0.2.0
+    kind: Institut
+    abbreviationAsName: true
+    de:
+      name: Schweizerisches Heilmittelinstitut
+      abbreviation: Swissmedic
+    fr:
+      name: Institut suisse des produits thérapeutiques
+      abbreviation: Swissmedic
+    it:
+      name: Istituto svizzero per gli agenti terapeutici
+      abbreviation: Swissmedic
+  usage:
+    inputTokens: 10673
+    outputTokens: 1664
+    seconds: 27.9
+    calls: 4
+    chf: 0.0028
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

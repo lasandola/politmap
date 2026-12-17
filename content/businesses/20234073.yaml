@@ -1,0 +1,244 @@
+# KI-Texte zu Geschäft 23.4073, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234073
+number: '23.4073'
+title:
+  de: Stopp der Erhöhung des Benzinpreises! Begrenzung der Abgaben und der Mehrwertsteuer ab einer bestimmten Preisgrenze
+  fr: Halte aux hausses du prix des carburants! Fixer un plafond au-delà duquel les taxes et la TVA seront limitées
+  it: Stop agli aumenti del costo della benzina! Si introduca una soglia massima di prezzo, oltre al quale le tasse e l'IVA prelevate vengono limitate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Preisanstiege bei Treibstoffen ab einer bestimmten Preisgrenze dämpft.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Gesetzesänderungen vorlegt, um Preisanstiege bei Treibstoffen ab einer bestimmten Preisgrenze zu dämpfen und zu kompensieren.
+      facts: [f1]
+    - text: Die Begründung schlägt vor, Steuern auf Treibstoffe vorübergehend zu senken oder die Mehrwertsteuer zu plafonieren.
+      facts: [f2, f3]
+    - text: Der Bundesrat hält fest, dass diese Massnahmen zu jährlichen Mindereinnahmen von mehreren Hundert Millionen Franken bei der Mehrwertsteuer oder bis zu mehreren Milliarden Franken bei der Mineralölsteuer führen könnten.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert den Bundesrat auf, hohe Preise für Treibstoffe zu bremsen.
+      facts: [f1]
+    - text: Laut Begründung sollen Steuern sinken, wenn die Preise eine Grenze überschreiten.
+      facts: [f2]
+    - text: Laut Begründung soll auch die Mehrwertsteuer begrenzt werden.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral atténue les hausses de prix des carburants dès un certain seuil.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente des modifications législatives afin d'atténuer et de compenser les hausses de prix des carburants dès un certain seuil.
+      facts: [f1]
+    - text: Selon le développement, il est proposé de réduire temporairement les taxes sur les carburants ou de plafonner la TVA.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral relève que ces mesures pourraient entraîner des pertes de recettes annuelles de plusieurs centaines de millions de francs pour la TVA ou jusqu'à plusieurs milliards de francs pour l'impôt sur les huiles minérales.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande au Conseil fédéral de freiner les prix élevés des carburants.
+      facts: [f1]
+    - text: Selon le développement, les taxes doivent baisser si les prix dépassent une limite.
+      facts: [f2]
+    - text: Selon le développement, la TVA doit aussi être limitée.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale attenui l'aumento dei prezzi dei carburanti oltre una certa soglia.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti modifiche legislative per attenuare e compensare l'aumento dei prezzi dei carburanti a partire da una determinata soglia di prezzo.
+      facts: [f1]
+    - text: Secondo la motivazione, si propone di ridurre temporaneamente le imposte sui carburanti o di plafonare l'imposta sul valore aggiunto.
+      facts: [f2, f3]
+    - text: Il Consiglio federale rileva che queste misure potrebbero portare a una diminuzione delle entrate annuali di diverse centinaia di milioni di franchi per l'imposta sul valore aggiunto o fino a diversi miliardi di franchi per l'imposta sugli oli minerali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede al Consiglio federale di frenare i prezzi alti dei carburanti.
+      facts: [f1]
+    - text: Secondo la motivazione, le tasse devono scendere se i prezzi superano un limite.
+      facts: [f2]
+    - text: Secondo la motivazione, deve essere limitata anche l'imposta sul valore aggiunto.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Gesetzesänderungen vorzulegen, um Preisanstiege bei Treibstoffen ab einer bestimmten Preisgrenze zu dämpfen und zu kompensieren.
+  quote: Der Bundesrat wird beauftragt, einen Entwurf zur Änderung der einschlägigen Gesetze vorzulegen, wonach Massnahmen zur Dämpfung und Kompensierung des Preisanstiegs einzuleiten sind, sobald der Treibstoffpreis an der Zapfsäule eine bestimmte Preisgrenze überschreitet.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, Steuern auf Treibstoffe vorübergehend zu senken, falls der Preis 1.80 Franken pro Liter Benzin oder 1.90 Franken pro Liter Diesel übersteigt.
+  quote: Es ist allenfalls auch eine Lösung denkbar, wonach die Steuern auf den Treibstoffen vorübergehend gesenkt werden, wenn der Preis an der Zapfsäule die Grenze von 1.80 Franken pro Liter Benzin und 1.90 Franken pro Liter Diesel überschreitet.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung regt an, die Mehrwertsteuer zu plafonieren oder bei Überschreiten einer Schwelle einen reduzierten Satz anzuwenden.
+  quote: Um die übermässige Preiserhöhung zu bekämpfen, sind Überlegungen zur Plafonierung des insgesamt über die MWST erhobenen Betrags erforderlich.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnten die vorgeschlagenen Massnahmen zu jährlichen Mindereinnahmen von mehreren Hundert Millionen Franken bei der Mehrwertsteuer oder bis zu mehreren Milliarden Franken bei der Mineralölsteuer führen.
+  quote: Je nach Konstellation wären jährliche Mindereinnahmen von mehreren Hundert Millionen (Mehrwertsteuer) beziehungsweise von bis zu mehreren Milliarden Franken (Mineralölsteuer) möglich.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 628 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 3510e46e5d53
+    kindHashes:
+      teaser: 5d543b2b7596
+      summary: de1396e65f49
+      summaryEasy: 2083e6682765
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12289
+      outputTokens: 2951
+      seconds: 17.6
+      calls: 6
+      chf: 0.016226
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«ridurre»: Der deutsche Satz sagt ''senken'', die Übersetzung sagt ''ridurre'' (reduzieren), aber der Befund ist ''plafonare'' vs. ''plafonieren'' – beides gleich. Kein Befund. Warte: ''ridurre temporaneamente'' = ''vorübergehend zu senken'' – das passt. Aber ''plafonare l''imposta sul valore aggiunto'' = ''die Mehrwertsteuer zu plafonieren''. Der deutsche Satz sagt ''die Mehrwertsteuer zu plafonieren'', nicht ''l''imposta sul valore aggiunto'' – aber das ist die amtliche Übersetzung. Kein Befund.'
+      kind: direction
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:55de0217163861e0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234073
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21465
+    outputTokens: 1888
+    seconds: 31.4
+    calls: 9
+    chf: 0.005048
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Bundesrat»: Das Zitat stammt aus der Stellungnahme des Bundesrats, nicht aus der Ausgangslage; die Zuschreibung ''Laut Bundesrat'' ist daher falsch, da das Zitat selbst diese Herkunft nicht trägt. Die Stellungnahme des Bundesrats ist ein eigenes Feld, nicht die Ausgangslage.'
+    previous:
+      de.summary.3: Laut Bundesrat könnten diese Massnahmen zu jährlichen Mindereinnahmen von mehreren Hundert Millionen Franken bei der Mehrwertsteuer oder bis zu mehreren Milliarden Franken bei der Mineralölsteuer führen.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
