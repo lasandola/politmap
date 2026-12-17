@@ -329,61 +329,81 @@ def test_production_check_counts_raw_and_kept_findings(record):
     assert not (rec.get("checks") or {}).get("ai")  # Original unverändert
 
 
-# --- Kandidat der Prüfung de (Fehleranalyse vom 16.12.2026, M2) ----------------------------
+# --- KI-Prüfung de seit 0.19.6 (Kandidat 2 übernommen) und Einstellung kandidat -------------
+
+# Hash der Nachrichten der KI-Prüfung fr und it (System und Nutzer) zur Attrappe, gerechnet vor
+# 0.19.6: Die Übernahme des Kandidaten in de ändert fr und it nicht.
+TRANSLATION_MESSAGES = {"fr": "1ff0a7f5ea05b499", "it": "b95ee0a08a933b65"}
 
 
-def test_candidate_de_has_field_labels_proposal_and_glossary(record):
+def _with_proposal(src, proposal="Ablehnung"):
     import dataclasses
+
+    fields = {la: dict(v) for la, v in src.fields.items()}
+    fields["de"]["responseProposal"] = proposal
+    return dataclasses.replace(src, fields=fields)
+
+
+def test_check_de_has_field_labels_proposal_and_glossary(record):
+    import hashlib
 
     from pipeline.texts.generate import check_messages
 
     src, rec = record
-    fields = {la: dict(v) for la, v in src.fields.items()}
-    fields["de"]["responseProposal"] = "Ablehnung"
-    src = dataclasses.replace(src, fields=fields)
-    assert "candidate" not in ev.load_prompts(SETTINGS)  # nur für die Einstellung kandidat
-    prompts = ev.load_prompts(SETTINGS, candidate=True)
-    assert "Antrag des Bundesrats" in prompts["candidate"]
-    assert "Name, Kürzel und «Name (Kürzel)»" in prompts["candidate"]
-    assert prompts["candidate"] != SETTINGS.prompts["check"]
-
     system, user = check_messages(src, rec, SETTINGS)
     assert system == SETTINGS.prompts["check"]
-    assert "Zitat (initialSituation)" in user and "Antrag des Bundesrats" not in user
-    assert "Begriffsliste" not in user
-
-    system, user = check_messages(src, rec, SETTINGS, candidate=prompts["candidate"])
-    assert system == prompts["candidate"]
+    assert "Name, Kürzel und «Name (Kürzel)»" in system
+    assert system.index('"reason"') < system.index('"verdict"')  # Beispiel im Auftrag
     assert "Zitat (Ausgangslage)" in user and "Zitat (initialSituation)" not in user
-    assert "Antrag des Bundesrats (amtlich): Ablehnung" in user
-    if src.glossary:
-        assert user.index("Begriffsliste") < user.index("Sätze:")
+    assert "Antrag des Bundesrats (amtlich)" not in user  # ohne Antrag in den Rohdaten
+    assert src.glossary and user.index("Begriffsliste") < user.index("Sätze:")
 
-    # fr und it: der Kandidat ändert nichts
-    for lang in ("fr", "it"):
-        assert check_messages(src, rec, SETTINGS, lang=lang) == check_messages(
-            src, rec, SETTINGS, lang=lang, candidate=prompts["candidate"]
-        )
+    with_proposal = _with_proposal(src)
+    system, user = check_messages(with_proposal, rec, SETTINGS)
+    assert user.startswith("Amtliche Angaben:\n")
+    assert "\nAntrag des Bundesrats (amtlich): Ablehnung\n" in user
+    assert user.index("Antrag des Bundesrats (amtlich)") < user.index("Begriffsliste")
+    # Nachfrage: dieselbe Form, nur mit den gefragten Sätzen
+    _, again = check_messages(with_proposal, rec, SETTINGS, only=["de.summary.1"])
+    assert "Antrag des Bundesrats (amtlich): Ablehnung" in again and "Begriffsliste" in again
+    assert again.count("\n[de.") == 1 and "Zitat (" in again
+
+    # fr und it: wie vor 0.19.6, auch mit Antrag und mit einem Kandidaten
+    for lang, expected in TRANSLATION_MESSAGES.items():
+        for s in (src, with_proposal):
+            messages = check_messages(s, rec, SETTINGS, lang=lang)
+            text = json.dumps(messages, ensure_ascii=False)
+            assert hashlib.sha256(text.encode()).hexdigest()[:16] == expected
+            assert messages == check_messages(s, rec, SETTINGS, lang=lang, candidate="anders")
 
 
-def test_check_schema_reason_first_only_on_request():
+def test_check_schema_reason_first_in_german_only():
     from pipeline.texts.generate import check_schema
 
-    def order(schema):
-        return list(schema["properties"]["sentences"]["items"]["properties"])
+    def items(schema):
+        return schema["properties"]["sentences"]["items"]
 
-    assert order(check_schema(["de.teaser.1"])) == ["id", "verdict", "words", "reason"]
-    assert order(check_schema(["fr.teaser.1"], kinds=True)) == [
-        "id",
-        "verdict",
-        "kind",
-        "words",
-        "reason",
-    ]
-    reason_first = check_schema(["de.teaser.1"], reason_first=True)
-    assert order(reason_first) == ["id", "reason", "verdict", "words"]
-    items = reason_first["properties"]["sentences"]["items"]
-    assert items["required"] == ["id", "reason", "verdict", "words"]
+    de = items(check_schema(["de.teaser.1"]))
+    assert list(de["properties"]) == de["required"] == ["id", "reason", "verdict", "words"]
+    fr = items(check_schema(["fr.teaser.1"], kinds=True))
+    assert list(fr["properties"]) == fr["required"] == ["id", "verdict", "kind", "words", "reason"]
+
+
+def test_candidate_falls_back_to_production_without_file(record, tmp_path):
+    from pipeline.texts.generate import check_messages
+
+    src, rec = record
+    assert "candidate" not in ev.load_prompts(SETTINGS)  # nur für die Einstellung kandidat
+    folder = tmp_path / "messung"
+    same = ev.load_prompts(SETTINGS, candidate=True, candidate_dir=folder)
+    assert same["candidate"] == SETTINGS.prompts["check"]
+    folder.mkdir()
+    (folder / "check.md").write_text("Kandidat 3", encoding="utf-8")
+    other = ev.load_prompts(SETTINGS, candidate=True, candidate_dir=folder)
+    assert other["candidate"] == "Kandidat 3"
+    # Der Kandidat ersetzt nur den Auftrag in de, die Nachricht bleibt die des Laufs
+    system, user = check_messages(src, rec, SETTINGS, candidate=other["candidate"])
+    assert (system, user) == ("Kandidat 3", check_messages(src, rec, SETTINGS)[1])
 
 
 def test_restrict_keeps_base_language_first():
@@ -410,42 +430,64 @@ def test_run_candidate_only_german_without_faults(record, tmp_path, monkeypatch)
     monkeypatch.setattr(ev, "make_client", client_for)
     configs = ev.parse_configs(SETTINGS, "eng:qwen-27b,kandidat:qwen-27b")
     assert [c.mode for c in configs] == ["eng", "kandidat"]
-    out = tmp_path / "out"
-    text = ev.run(
-        SETTINGS,
-        {src.id: src},
-        "Test",
-        content,
-        configs,
-        1.0,
-        per_language=0,
-        out_dir=out,
-        languages=["de"],
+    folder = tmp_path / "messung"
+    production = ev.prompt_label(SETTINGS.prompts["check"])
+    heads = (
+        f"Kandidat wie im Lauf {production} (check.md)",  # ohne messung/check.md
+        f"Kandidat {ev.prompt_label('Kandidat 3')} (config/prompts/messung/check.md)",
     )
-    assert "0 eingebaute Fehler, Sprachen de, Kandidat " in text
-    assert "| kandidat:qwen-27b |" in text and "| eng:qwen-27b |" in text
-    assert json.loads((out / "fehler.json").read_text(encoding="utf-8")) == []
-    assert len(log) == 2  # je ein Auftrag in de, keiner in fr und it
-    assert all("Deutscher Satz:" not in u for u in log)
-    assert sum("Zitat (Ausgangslage)" in u for u in log) == 1
-    assert sum("Zitat (initialSituation)" in u for u in log) == 1
+    for head in heads:
+        log.clear()
+        out = tmp_path / "out"
+        text = ev.run(
+            SETTINGS,
+            {src.id: src},
+            "Test",
+            content,
+            configs,
+            1.0,
+            per_language=0,
+            out_dir=out,
+            prompts=ev.load_prompts(SETTINGS, candidate=True, candidate_dir=folder),
+            languages=["de"],
+        )
+        assert f"0 eingebaute Fehler, Sprachen de, {head}" in text
+        assert "| kandidat:qwen-27b |" in text and "| eng:qwen-27b |" in text
+        assert json.loads((out / "fehler.json").read_text(encoding="utf-8")) == []
+        assert len(log) == 2  # je ein Auftrag in de, keiner in fr und it
+        assert all("Deutscher Satz:" not in u for u in log)
+        assert all("Zitat (Ausgangslage)" in u for u in log)
+        folder.mkdir(exist_ok=True)
+        (folder / "check.md").write_text("Kandidat 3", encoding="utf-8")
 
 
-def test_candidate_check_sends_reason_before_verdict(record):
+def test_ai_check_de_reason_first_stores_findings_unchanged(record):
+    """Lauf (generate.ai_check): de mit check.md und reason vor verdict, fr und it wie bisher;
+    die Antwort wird nach Namen gelesen, gespeichert wird wie vor 0.19.6 (checks.ai.findings,
+    detail ««Wörter»: Grund»). Ein Urteil ok mit Begründung ist kein Befund."""
+    from pipeline.texts.generate import ai_check
+
     src, rec = record
+    rec = json.loads(json.dumps(rec))
     checker = SETTINGS.model("qwen-27b")
-    schemas: list = []
+    calls: list = []
 
     def handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
-        schemas.append(body.get("response_format"))
-        user = body["messages"][1]["content"]
-        out = [
-            {"id": sid, "reason": "passt", "verdict": "ok", "words": ""}
-            for sid in re.findall(r"^\[([\w.]+)\]", user, flags=re.MULTILINE)
-        ]
-        if "Deutscher Satz:" in user:
-            out = [x | {"kind": "none"} for x in out]
+        system, user = (m["content"] for m in body["messages"][:2])
+        calls.append((system, user, body.get("response_format")))
+        out = []
+        for sid, text in re.findall(r"^\[([\w.]+)\] (.*)$", user, flags=re.MULTILINE):
+            if sid == "de.summary.2":
+                word = text.split()[0]
+                out.append(
+                    {"id": sid, "reason": "Die Zitate sagen etwas anderes."}
+                    | {"verdict": "contradiction", "words": word}
+                )
+            elif sid.startswith("de."):
+                out.append({"id": sid, "reason": "passt zum Zitat", "verdict": "ok", "words": ""})
+            else:
+                out.append({"id": sid, "verdict": "ok", "kind": "none", "words": "", "reason": ""})
         content = json.dumps({"sentences": out}, ensure_ascii=False)
         return httpx.Response(
             200,
@@ -456,16 +498,41 @@ def test_candidate_check_sends_reason_before_verdict(record):
         )
 
     client = ChatClient(checker.endpoint, transport=httpx.MockTransport(handler))
-    flags, usage, missing = ev.verify_check(
-        src,
-        rec,
-        SETTINGS,
-        ev.load_prompts(SETTINGS, candidate=True),
-        checker,
-        client,
-        candidate=True,
-    )
-    assert (flags, missing, usage.calls) == ({}, [], 3)
-    text = json.dumps(schemas[0])
-    assert text.index('"reason"') < text.index('"verdict"')
-    assert json.dumps(schemas[1]).index('"verdict"') < json.dumps(schemas[1]).index('"reason"')
+    ai_check(src, rec, SETTINGS, checker, client)
+    assert len(calls) == 3  # de, fr, it, keine Nachfrage
+    system, user, fmt = calls[0]
+    assert system == SETTINGS.prompts["check"] and "Zitat (Ausgangslage)" in user
+    schema = json.dumps(fmt)
+    assert schema.index('"reason"') < schema.index('"verdict"')
+    for system, user, fmt in calls[1:]:
+        assert "Deutscher Satz:" in user and system != SETTINGS.prompts["check"]
+        schema = json.dumps(fmt)
+        assert schema.index('"verdict"') < schema.index('"kind"') < schema.index('"reason"')
+    word = rec["texts"]["de"]["summary"][1]["text"].split()[0]
+    assert rec["checks"]["ai"]["findings"] == [
+        {
+            "check": "ai_contradiction",
+            "lang": "de",
+            "text": "summary",
+            "sentence": 2,
+            "detail": f"«{word}»: Die Zitate sagen etwas anderes.",
+        }
+    ]
+    assert rec["checks"]["ai"]["promptVersion"] == "12"
+
+
+def test_new_prompt_version_keeps_texts_and_ai_checks(record):
+    """K30: Eine neue prompt_version schreibt keinen Bestand neu (regenerate.on_prompt_change
+    false), und eine KI-Prüfung mit älterer Prompt-Version bleibt aktuell (kindHashes)."""
+    from pipeline.texts.checks import ai_current, kind_hashes
+    from pipeline.texts.generate import decide
+    from pipeline.texts.settings import TEXT_KINDS
+
+    src, rec = record
+    assert not SETTINGS.regenerate_on_prompt_change and SETTINGS.prompt_version == "12"
+    old = json.loads(json.dumps(rec))
+    old["generated"]["promptVersion"] = "11"
+    ai = {"promptVersion": "11", "kindHashes": kind_hashes(old, SETTINGS)}
+    old.setdefault("checks", {})["ai"] = ai
+    assert decide(old, src, SETTINGS.model("apertus-8b"), SETTINGS, force=False) == "skip"
+    assert all(ai_current(old, k, SETTINGS) for k in TEXT_KINDS)

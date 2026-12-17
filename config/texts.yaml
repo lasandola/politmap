@@ -114,7 +114,17 @@
 #        Stelle der Prüfung sperrt eine fällige Übersetzung ohne Freigabe von Hand
 #        (translation_stale). K18 hält solche Textarten nicht mehr wegen ai_check_outdated
 #        zurück. Ändert keinen Text und keine Prompts.
-version: "0.19.5"
+# 0.19.6 Kandidat 2 wird die KI-Prüfung de im Lauf (Entscheid der Redaktion vom 17.12.2026,
+#        Messung vom 17.12.2026, Kimi K2.6, nur de): Zitate mit deutschem Feldnamen
+#        (source.field_labels), Antrag des Bundesrats bei den amtlichen Angaben, Begriffsliste,
+#        Begründung vor dem Urteil (reason vor verdict). Prüfsatz: 60/60 eingebaute Fehler
+#        gefunden, 58/60 genau, 2/226 unveränderte Sätze gemeldet (bisher 58/60, 55/60, 5/226);
+#        Fehleranalyse (36 Geschäfte): von 31 falsch eingeteilten alten Befunden noch 1 (bisher
+#        9); etwa doppelt so viele Tokens (0.107 statt 0.060 CHF für 30 Geschäfte). Prompts 12,
+#        config/prompts/messung/ entfällt (Einstellung kandidat ohne Datei wie eng). fr und it
+#        unverändert. Bestand und bestehende KI-Prüfungen bleiben (regenerate.on_prompt_change
+#        false); den neuen Auftrag nutzen nur neue Prüfungen.
+version: "0.19.6"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -131,7 +141,9 @@ version: "0.19.5"
 # 10: Bezeichnungen ausgeschrieben und nach der Rechtschreibung der Zielsprache (translate),
 #     Einschränkungen, Forderungen und wer wem zahlt (write, correct).
 # 11: Antrag des Bundesrats als Verb in fr und it (translate).
-prompt_version: "11"
+# 12: KI-Prüfung de mit Feldnamen, Antrag des Bundesrats, Begriffsliste, Begründung vor dem
+#     Urteil (check).
+prompt_version: "12"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -160,8 +172,9 @@ source:
     statementOfReasons: texts.statementOfReasons         # Begründung der Urheberschaft
     responseProposal: response.proposal.name             # Antrag des Bundesrats, z. B. «Ablehnung»
     response: response.text                              # Stellungnahme des Bundesrats
-  # Deutsche Bezeichnung der Felder in den Aufträgen. Heute nur im Kandidaten der KI-Prüfung
-  # de (0.19.2): «Zitat (Antrag des Bundesrats)» statt «Zitat (responseProposal)».
+  # Deutsche Bezeichnung der Felder in den Aufträgen. Heute nur in der KI-Prüfung de (seit
+  # 0.19.6, vorher nur im Kandidaten ab 0.19.2): «Zitat (Antrag des Bundesrats)» statt
+  # «Zitat (responseProposal)», dazu die Zeile «Antrag des Bundesrats (amtlich)».
   field_labels:
     title: amtlicher Titel
     initialSituation: Ausgangslage
