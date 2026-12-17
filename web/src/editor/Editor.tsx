@@ -12,6 +12,7 @@ import strategy from '../content/seiten/strategy.json'
 import { navigate } from '../lib/route'
 import { type Doc, addItem, fieldOf, fromHtml, getAt, itemOf, moveItem, removeItem, setText, textFields, toHtml } from './model'
 import { type Session, publish } from './api'
+import { changedPages as changedOf, pagesDraft } from './draft'
 import type { View } from './view'
 import { ViewSwitch } from './ViewSwitch'
 
@@ -28,12 +29,6 @@ const docs: Record<string, Doc> = { home, nuggets, about, strategy, method, data
 const original = JSON.stringify(docs)
 const originalDocs = JSON.parse(original) as Record<string, Doc>
 
-// SHA-256 der Datei, wie sie in src/content/seiten/ liegt (2 Leerzeichen, Zeilenende)
-async function fileHash(doc: Doc): Promise<string> {
-  const bytes = new TextEncoder().encode(`${JSON.stringify(doc, null, 2)}\n`)
-  const digest = await crypto.subtle.digest('SHA-256', bytes)
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
-}
 const PAGE_IDS = Object.keys(schema.pages)
 const LANG_NAMES: Record<ContentLang, string> = { de: 'Deutsch', fr: 'Français', it: 'Italiano' }
 
@@ -150,7 +145,7 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
   }, [])
 
   const errors = useMemo(() => validateAll(schema, docs), [touched, page, lang]) // eslint-disable-line react-hooks/exhaustive-deps
-  const changedPages = PAGE_IDS.filter((p) => JSON.stringify(docs[p]) !== JSON.stringify(originalDocs[p]))
+  const changedPages = changedOf(docs, originalDocs, PAGE_IDS)
 
   const change = useCallback((p: string, path: string, l: ContentLang, text: string) => {
     setText(docs[p], path, l, text)
@@ -175,12 +170,10 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
     if (errors.length) return
     setStatus({ kind: 'busy', text: 'Wird veröffentlicht …' })
     try {
-      const files = Object.fromEntries(changedPages.map((p) => [p, docs[p]]))
-      // Stand, auf dem die Änderung beruht: Hat sich die Datei auf main inzwischen geändert (z. B.
-      // neuer Name), lehnt der Workflow ab, statt das Neuere zu überschreiben.
-      const base = Object.fromEntries(await Promise.all(changedPages.map(async (p) => [p, await fileHash(originalDocs[p])] as const)))
-      const res = await publish(session, files, base)
-      for (const p of changedPages) originalDocs[p] = JSON.parse(JSON.stringify(docs[p]))
+      // Geänderte Seiten mit dem Stand, auf dem die Änderung beruht (draft.ts)
+      const body = await pagesDraft(docs, originalDocs, PAGE_IDS)
+      const res = await publish(session, body)
+      for (const p of Object.keys(body.files)) originalDocs[p] = JSON.parse(JSON.stringify(docs[p]))
       setTouched({})
       setStatus({ kind: 'ok', text: res.message })
     } catch (e) {

@@ -5,7 +5,9 @@ name: CI
 # läuft nur, wenn sich Dateien seines Bereichs ändern; reine Doku-Änderungen lösen keine CI aus,
 # und ein neuer Push auf denselben PR bricht den älteren Lauf ab (7.12.2026, 11.12.2026).
 # Die Tests lesen aus web/ nur das Exportschema (web/src/data/), die CSP-Quellen (index.html,
-# .htaccess) und das Inhaltsschema der Redaktion: Nur diese Dateien aus web/ starten ci.yml.
+# .htaccess), das Inhaltsschema der Redaktion und für den Vertragstest «Inhalte»
+# (tests/test_inhalte_vertrag.py, Node 22) Editor, Seitentexte und die Skripte von inhalte.yml:
+# Nur diese Dateien aus web/ starten ci.yml.
 on:
   pull_request:
     paths:
@@ -18,7 +20,11 @@ on:
       - "web/src/data/**"
       - "web/index.html"
       - "web/public/.htaccess"
-      - "web/src/content/schema.json"
+      - "web/src/content/**"
+      - "web/src/editor/**"
+      - "web/scripts/apply-draft.mjs"
+      - "web/scripts/check-content.mjs"
+      - "web/package.json"
   push:
     branches: [main]
     paths:  # gleich wie oben
@@ -31,7 +37,11 @@ on:
       - "web/src/data/**"
       - "web/index.html"
       - "web/public/.htaccess"
-      - "web/src/content/schema.json"
+      - "web/src/content/**"
+      - "web/src/editor/**"
+      - "web/scripts/apply-draft.mjs"
+      - "web/scripts/check-content.mjs"
+      - "web/package.json"
 
 permissions:
   contents: read
@@ -48,6 +58,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      # Node 22 für den Vertragstest «Inhalte» (Editor-Code als TypeScript, check-content)
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .

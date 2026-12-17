@@ -1,5 +1,6 @@
 import { type ReactNode, type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { type RunsResponse, type Session, loadKiTexte, loadRuns, publishBusinesses, startRun } from './api'
+import { businessesDraft } from './draft'
 import {
   type ApproveOption,
   type BizDraft,
@@ -65,7 +66,6 @@ import {
   openKey,
   overrideText,
   overriddenIn,
-  payload,
   percent,
   reasonOptions,
   rejectWhole,
@@ -538,10 +538,10 @@ export function KiTexte(props: KiTexteProps) {
     setConfirmSave(false)
     setStatus({ kind: 'busy', text: 'Wird übermittelt …' })
     try {
-      const body = payload(draft)
+      const body = businessesDraft(draft)
       const res = await publishBusinesses(session, body)
       const at = new Date()
-      const ids = Object.keys(body)
+      const ids = Object.keys(body.businesses)
       setSubmitted((s) => ({ ...s, ...Object.fromEntries(ids.map((id) => [id, clock.format(at)])) }))
       setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => !ids.includes(String(x.id)))))
       setOverOpen(null)

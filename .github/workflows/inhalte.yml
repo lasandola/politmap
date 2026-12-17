@@ -21,6 +21,9 @@ name: Inhalte
 #   der Website erst mit dem nächsten Datenlauf (Export); der Website-Lauf frischt das
 #   Dashboard auf.
 # - Textänderungen gehen ohne Pull Request und ohne Review online (Entscheid 7.12.2026).
+# - Vertragstest (tests/test_inhalte_vertrag.py, CI): erzeugt Entwürfe mit dem Code des Editors,
+#   legt sie im Redaktionszugang (PHP) ab und führt die run-Skripte von «pruefen» aus dieser Datei
+#   aus (ohne Netz: Rohdaten laden, npm test und Build deckt CI Web). Neue Schritte dort eintragen.
 
 on:
   workflow_dispatch:
@@ -84,12 +87,9 @@ jobs:
         if: steps.apply.outputs.ids != ''
       # KI-Texte aus dem Dashboard: Rohdaten der Legislaturen der Geschäfte im Entwurf aus den
       # Releases (Legislatur aus source.snapshot ihrer Datei; das Dashboard zeigt alle Legislaturen
-      # ab der ersten mit KI-Texten), dann Freigaben und Bearbeitungen übernehmen und neu prüfen. Ein
-      # Exit-Code ungleich 0 bricht ab, main bleibt unverändert: z. B. Datei inzwischen geändert,
-      # oder eine Bearbeitung nennt vermutlich ein Ratsmitglied (mehr Befunde person_name als
-      # vorher; Namen dürfen nie ins öffentliche Repo). Andere neue harte Befunde sind erlaubt,
-      # sperren die Textart und stehen in der Zusammenfassung (docs/texte.md, Entwurf übernehmen).
-      - name: KI-Texte übernehmen und prüfen
+      # ab der ersten mit KI-Texten). Eigener Schritt, weil er als einziger das Netz braucht: Den
+      # nächsten spielt der Vertragstest mit Testdaten durch (tests/test_inhalte_vertrag.py).
+      - name: Rohdaten der KI-Texte laden
         if: steps.apply.outputs.ids != ''
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -117,6 +117,14 @@ jobs:
           for legislature in $legislatures; do
             uv run python -m pipeline.texts download --legislature "$legislature"
           done
+      # Freigaben und Bearbeitungen übernehmen und neu prüfen. Ein Exit-Code ungleich 0 bricht ab,
+      # main bleibt unverändert: z. B. Datei inzwischen geändert, oder eine Bearbeitung nennt
+      # vermutlich ein Ratsmitglied (mehr Befunde person_name als vorher; Namen dürfen nie ins
+      # öffentliche Repo). Andere neue harte Befunde sind erlaubt, sperren die Textart und stehen
+      # in der Zusammenfassung (docs/texte.md, Entwurf übernehmen).
+      - name: KI-Texte übernehmen und prüfen
+        if: steps.apply.outputs.ids != ''
+        run: |
           status=0
           uv run python -m pipeline.texts apply-draft "$RUNNER_TEMP/entwurf.json" \
             --summary "$RUNNER_TEMP/aenderungen-ki.md" || status=$?
