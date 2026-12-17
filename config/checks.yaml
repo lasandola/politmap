@@ -2,7 +2,7 @@
 # Ändern keine Kennzahl, nur wie streng die Nachrechnung vergleicht. Jede Änderung erhöht
 # die Version, und die Version steht im Prüfbericht.
 
-version: "1.0.0"
+version: "1.1.0"
 
 tolerances:
   # Anteile: Der Export rundet manche Anteile auf 4 Stellen, die Abweichung daraus ist
@@ -16,3 +16,20 @@ tolerances:
   # Abgleich mit dem amtlichen Resultat (Etappe 5): Abstimmungen mit höchstens so vielen
   # Stimmen Differenz zwischen Ja und Nein werden von Hand geprüft.
   close_vote_margin: 5
+
+# Textbefunde (1.1.0, Entscheid E1 vom 17.12.2026, docs/texte.md «Zurückgehalten von checks»):
+# Fehler mit diesen Codes sperren nur den KI-Text, wenn checks sie einem Geschäft (ID) und
+# einer Textart zuordnet (checks verify --text-findings). Jeder andere Fehler, auch einer
+# dieser Codes ohne Geschäft und Textart (etwa person_name ausserhalb der Sätze), sperrt den
+# Release wie bisher. Zahlen, Schema, Form und Wiedergabe der Datei sind nie Textbefunde.
+text_findings:
+  # Zitat eines Belegs nicht im amtlichen Feld, Feld unbekannt, Geschäft in der Sprache nicht
+  # in den Rohdaten (P1, texts.py check_fact)
+  - text_quote_not_found
+  - text_quote_field
+  - text_quote_no_source
+  # Voller Name eines Ratsmitglieds in einem Satz oder Beleg einer Textart (P4, invariants.py)
+  - person_name
+  # Erschienene Textart, die nach der Datei und der Freigaberegel gesperrt sein müsste, etwa
+  # mit vollem Namen (V(K)); nur dieser Fall trägt ein Ziel (texts.py _check_shown)
+  - text_withheld

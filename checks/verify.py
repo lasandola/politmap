@@ -30,6 +30,7 @@ from .config import (
     load_rules,
     load_tolerances,
     rules_from_export,
+    text_finding_codes,
     topic_fields,
 )
 from .drafts import check_drafts
@@ -63,6 +64,7 @@ from .search import check_search
 from .stories import check_stories
 from .texts import check_quotes, check_texts
 from .topics import check_topic_fields_export, check_topic_fields_raw
+from .withhold import check_withheld_list, collect_text_findings, read_withhold_list
 
 
 def load_exports(paths: list[Path], by_path: dict[Path, dict] | None = None) -> dict[str, dict]:
@@ -522,7 +524,11 @@ def run(
     tag: str | None = None,
     release_dir: Path | None = None,
     latest_session: bool = False,
+    withhold_texts: Path | None = None,
 ) -> tuple[Findings, dict]:
+    """withhold_texts: Liste, mit der der Export --withhold-texts lief (zweiter Lauf, docs/
+    texte.md, Zurückgehalten von checks): Keine genannte Textart darf Sätze haben. Die
+    Textbefunde des Laufs stehen in meta["text_findings"] (für --text-findings)."""
     findings = Findings()
     tol = load_tolerances()
     rules = None if rules_from_exports else (load_rules(rules_path) if rules_path else load_rules())
@@ -624,7 +630,22 @@ def run(
                     expected=repo.version,
                     actual=version,
                 )
+    if withhold_texts is not None:
+        items, problems = read_withhold_list(withhold_texts)
+        for problem in problems:
+            findings.error(
+                "P4",
+                "text_withhold_list",
+                str(withhold_texts),
+                f"Liste für --withhold-texts ungültig: {problem}",
+                expected="Liste von {business, kind, lang?, code} (docs/texte.md)",
+                actual=problem,
+            )
+        findings.guard("P4", str(withhold_texts), "Abgleich der zurückgehaltenen Texte",
+                       check_withheld_list, reports, items, findings,
+                       withhold_texts.name)  # fmt: skip
     check_cases(rules or load_rules(), findings, _raw_votes(verifier.snapshots.values()))
+    texts_only = collect_text_findings(findings, text_finding_codes())
     meta = {
         "checked_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "commit": _commit(),
@@ -635,6 +656,13 @@ def run(
         "latest_session": latest_session,
         "combined": combined_checked,
         "tag": tag,
+        # Textbefunde (config/checks.yaml text_findings): Liste für --withhold-texts und ob
+        # jeder Fehler des Laufs einer ist (Entscheid E1)
+        "text_findings": {
+            "onlyTexts": texts_only.only_texts,
+            "hardErrors": texts_only.hard,
+            "items": texts_only.items,
+        },
         "reports": verifier.summaries
         or [
             {"id": r, "rulesVersion": _source(all_reports[r]).get("rulesVersion")}

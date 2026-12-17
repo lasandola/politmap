@@ -70,6 +70,14 @@ amtlichen Text jedes Snapshots mit dem Geschäft, kein voller Name eines Ratsmit
 Textarten, die erscheinen). Rohdaten lokal mit `uv run monitor texts download --legislature 52`.
 Aufruf, Kennungen und Ausgabe: `checks/README.md`, Abschnitt «KI-Texte ohne Export».
 
+Textbefund sperrt nur den Text (Entscheid E1): `checks verify … --text-findings <liste.json>`
+schreibt die Fehler, die nur einen KI-Text betreffen (Codes unter `text_findings` in
+`config/checks.yaml`, mit Geschäft als ID und Textart), als Liste für `--withhold-texts` der
+Pipeline. Exit 0 grün, 1 hart rot (mindestens ein anderer Fehler), 3 rot nur mit Textbefunden:
+dann zweiter Export mit der Liste und erneut `checks verify … --withhold-texts <liste.json>`
+(keine genannte Textart darf Sätze haben). Format und Kennungen: `checks/README.md`, Abschnitt
+«Textbefunde und zurückgehaltene Texte».
+
 Der Hook prüft heruntergeladene Exporte, nicht die Ausgabe des Codes im Commit. Für Änderungen in
 `pipeline/` zeigt `tests/test_checks_pipeline.py` Abweichungen. Bei einer Regeländerung (Version in
 `config/rules.yaml` anders als in den Exporten) meldet der Hook das und prüft nur das Schema. Nachweis

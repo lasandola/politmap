@@ -15,9 +15,10 @@
     "der Schlüssel in Kleinbuchstaben ohne Zeichen ausser a-z und 0-9 (last_name, lastName, LAST-NAME gleich).",
     "Ausnahmen nur mit Pfad unter personKeys.allowed: Sie enthalten reine Anzahlen, keine Personen.",
     "updates.checks (config/schedule.yaml, Block checks): ganze Zahlen > 0 und «HH:MM» prüft checks/invariants.py (updates_checks).",
+    "TextsWithheldByChecks (texts.yaml 0.20.0, docs/texte.md «Zurückgehalten von checks»): Form der Codes, Folge, Teaser und Bezug zu checks.withheld prüft checks/texts.py (text_withheld_by_checks).",
     "Jede Änderung erhöht die Version, die Version steht im Prüfbericht."
   ],
-  "version": "1.11.0",
+  "version": "1.12.0",
   "files": {
     "session": "SessionReport",
     "legislature": "LegislatureReport",
@@ -405,6 +406,7 @@
         "status": "#LocalizedText",
         "officialSummaryHtml": "#LocalizedText",
         "texts": "#BusinessTexts",
+        "textsWithheldByChecks": "#TextsWithheldByChecks",
         "drafts": "[]#BusinessDraft"
       }
     },
@@ -461,7 +463,10 @@
     },
     "TextChecks": {
       "required": {"status": "string", "aiCheck": "boolean", "warnings": "[]string"},
-      "optional": {"withheld": "[]string"}
+      "optional": {"withheld": "[]string", "withheldByChecks": "#TextsWithheldByChecks"}
+    },
+    "TextsWithheldByChecks": {
+      "optional": {"teaser": "[]string", "summary": "[]string", "summaryEasy": "[]string"}
     },
     "TextGenerated": {
       "required": {
@@ -778,7 +783,7 @@
     },
     "ShardBusinessEntry": {
       "required": {"id": "number", "number": "string|null", "title": "#LocalizedText", "type": "object|null", "topicFields": "[]string"},
-      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts", "drafts": "[]#BusinessDraft"}
+      "optional": {"officialTopics": "[]string", "urls": "#BusinessUrls", "authority": "#LocalizedText", "committees": "[]#LocalizedText", "author": "#Author", "status": "#LocalizedText", "officialSummaryHtml": "#LocalizedText", "texts": "#BusinessTexts", "textsWithheldByChecks": "#TextsWithheldByChecks", "drafts": "[]#BusinessDraft"}
     },
     "ShardGroup": {
       "required": {"code": "string", "abbr": "#LocalizedText"}
