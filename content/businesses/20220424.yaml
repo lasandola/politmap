@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 22.424, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220424
+number: '22.424'
+title:
+  de: Flugtransporte bei Lebensmitteln deklarieren
+  fr: Etiquetage des denrées alimentaires. Indiquer si le transport a été effectué par avion
+  it: Dichiarare il trasporto aereo di generi alimentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, die Transportart bei importierten frischen Lebensmitteln zu deklarieren.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die Transportart bei in die Schweiz importierten frischen Lebensmitteln deklariert werden muss.
+      facts: [f1]
+    - text: Insbesondere Flugtransporte bei unverarbeiteten Lebensmitteln wie Fisch, Fleisch, Früchten oder Gemüse sollen deklariert werden.
+      facts: [f2]
+    - text: Laut Begründung ist es das Ziel, im Lebensmittelgesetz die rechtliche Grundlage für den Bundesrat zu schaffen, um diese Deklaration einzuführen.
+      facts: [f4]
+    - text: Die neue Deklarationspflicht würde zu Mehraufwänden und Mehrkosten für die Lebensmittelbranche führen.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Pflicht für Lebensmittel.
+      facts: [f1]
+    - text: Frische Lebensmittel aus dem Ausland sollen ihre Transportart angeben.
+      facts: [f1]
+    - text: Das gilt besonders für Flugtransporte von Fisch, Fleisch, Früchten oder Gemüse.
+      facts: [f2]
+    - text: Die neue Pflicht würde Mehrkosten für die Branche bedeuten.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande de déclarer le mode de transport pour les denrées alimentaires fraîches importées.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que le mode de transport doive être déclaré pour les denrées alimentaires fraîches importées en Suisse.
+      facts: [f1]
+    - text: Les transports aériens pour les denrées alimentaires non transformées, comme le poisson, la viande, les fruits ou les légumes, devraient notamment être déclarés.
+      facts: [f2]
+    - text: Selon le développement, l'objectif est de créer dans la loi sur les denrées alimentaires la base légale permettant au Conseil fédéral d'introduire cette déclaration.
+      facts: [f4]
+    - text: La nouvelle obligation de déclaration entraînerait des charges et des coûts supplémentaires pour le secteur alimentaire.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle obligation pour les denrées alimentaires.
+      facts: [f1]
+    - text: Les denrées alimentaires fraîches importées doivent indiquer leur mode de transport.
+      facts: [f1]
+    - text: Cela concerne surtout le transport aérien du poisson, de la viande, des fruits ou des légumes.
+      facts: [f2]
+    - text: Cette nouvelle obligation signifierait des coûts supplémentaires pour la branche.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di dichiarare il tipo di trasporto per i generi alimentari freschi importati.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che sia dichiarato il tipo di trasporto per i generi alimentari freschi importati in Svizzera.
+      facts: [f1]
+    - text: In particolare, dovrebbero essere dichiarati i trasporti aerei per i generi alimentari non trasformati come pesce, carne, frutta o verdura.
+      facts: [f2]
+    - text: Secondo la motivazione, l'obiettivo è creare nella legge sulle derrate alimentari la base giuridica affinché il Consiglio federale possa introdurre tale dichiarazione.
+      facts: [f4]
+    - text: Il nuovo obbligo di dichiarazione comporterebbe oneri e costi supplementari per il settore alimentare.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole un nuovo obbligo per i generi alimentari.
+      facts: [f1]
+    - text: I generi alimentari freschi dall'estero devono indicare il tipo di trasporto.
+      facts: [f1]
+    - text: Questo vale soprattutto per il trasporto aereo di pesce, carne, frutta o verdura.
+      facts: [f2]
+    - text: Il nuovo obbligo comporterebbe costi maggiori per il settore.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Gesetzesentwurf sieht eine Änderung des Lebensmittelgesetzes vor, um die Transportart bei importierten frischen Lebensmitteln zu deklarieren.
+  quote: Der Gesetzesentwurf sieht vor, Artikel 13 des Lebensmittelgesetzes (LMG) so zu ändern, dass die Transportart bei in die Schweiz importierten frischen Lebensmitteln deklariert werden muss.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Insbesondere Flugtransporte bei unverarbeiteten Lebensmitteln wie Fisch, Fleisch, Früchten oder Gemüse sollen deklariert werden.
+  quote: Neu sollen insbesondere Flugtransporte bei unverarbeiteten Lebensmittel wie Fisch, Fleisch, Früchte oder Gemüse deklariert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Deklaration die Transparenz über umweltbelastende Praktiken verbessern soll, um nachhaltigere Einkäufe zu ermöglichen.
+  quote: Im Sinne der neuen Politik für ein nachhaltigeres Ernährungssystem wie auch im Sinne der Schweizer Klimastrategie gilt es, die Transparenz über besonders umweltbelastende Praktiken zu verbessern, damit die Konsumentinnen und Konsumenten in der Lage sind, ihre Lebensmitteleinkäufe nachhaltiger zu gestalten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel ist es, im Lebensmittelgesetz die rechtliche Grundlage für den Bundesrat zu schaffen, um die Deklaration von Flugtransporten einzuführen.
+  quote: Deshalb soll im Lebensmittelgesetz die rechtliche Grundlage geschaffen werden, damit der Bundesrat die Deklaration von Flugtransporten einführen kann.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut der Kommission für Wissenschaft, Bildung und Kultur des Nationalrates würde die neue Deklarationspflicht zu Mehraufwänden und Mehrkosten für die Lebensmittelbranche führen.
+  quote: Ferner weist sie darauf hin, dass die Herkunftsangabe auf der Verpackung bereits Hinweise auf die Transportart gibt und dass die neue Deklarationspflicht Mehraufwände und Mehrkosten für die Lebensmittelbranche mit sich bringen würde.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 56cc098d8df6
+    kindHashes:
+      teaser: 9f5ba5fbcb8f
+      summary: 9a3158f9a4a3
+      summaryEasy: 48cbb7fa9a48
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12626
+      outputTokens: 3191
+      seconds: 42.1
+      calls: 6
+      chf: 0.017149
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«devono indicare»: Der deutsche Satz sagt ''sollen angeben'' (Aufforderung/Vorschlag), die Übersetzung sagt ''devono indicare'' (müssen angeben, bestehende Pflicht)'
+      kind: direction
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:44+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:79aa944576827b4c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220424
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19515
+    outputTokens: 1966
+    seconds: 26.9
+    calls: 8
+    chf: 0.004689
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Flugtransporte»: Das Zitat aus der Ausgangslage nennt ''Transportart'' allgemein, nicht spezifisch ''Flugtransporte''. Der Satz schränkt die Forderung auf Flugtransporte ein, was nicht im Zitat steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Laut der Kommission für Wissenschaft, Bildung und Kultur des Nationalrates (WBK-N)»: Das Zitat stammt aus der Ausgangslage, nicht aus einer Stellungnahme der WBK-N. Die Zuschreibung ''laut WBK-N'' ist falsch, da das Zitat nicht aus einem Feld mit dieser Herkunft stammt und die WBK-N im Zitat nicht als Quelle genannt wird. Das ''sie'' im Zitat bezieht sich auf die Kommission, aber die Ausgangslage beschreibt das Geschäft allgemein, nicht als direkte Aussage der Kommission.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat sieht darin»: Der Satz schreibt der WBK-N die Aussage direkt zu, aber das Zitat stammt aus der Ausgangslage, nicht aus einem Feld mit Herkunft WBK-N. Die Ausgangslage beschreibt das Geschäft und kann Aussagen verschiedener Akteure enthalten, aber die Zuschreibung ''sieht darin'' impliziert eine direkte Bewertung der Kommission, die so nicht aus dem Feld ''Ausgangslage'' als deren eigene Aussage belegt ist.'
+    previous:
+      de.teaser.1: Eine parlamentarische Initiative verlangt, Flugtransporte bei importierten frischen Lebensmitteln zu deklarieren.
+      de.summary.4: Laut der Kommission für Wissenschaft, Bildung und Kultur des Nationalrates (WBK-N) würde die Pflicht zu Mehraufwänden und Mehrkosten für die Lebensmittelbranche führen.
+      de.summaryEasy.4: Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat sieht darin Mehrkosten für die Branche.
+    changedSentences: 3
+    retranslated: [fr.teaser.1, fr.summary.4, fr.summaryEasy.4, it.teaser.1, it.summary.4, it.summaryEasy.4]

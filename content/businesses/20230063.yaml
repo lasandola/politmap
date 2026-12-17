@@ -1,0 +1,476 @@
+# KI-Texte zu Geschäft 23.063, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230063
+number: '23.063'
+title:
+  de: Bundesgesetz über die Schweizerischen Bundesbahnen (SBBG). Änderung
+  fr: Loi sur les Chemins de fer fédéraux (LCFF). Modification
+  it: Legge federale sulle Ferrovie federali svizzere (LFFS). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die finanzielle Situation und die Investitionsfähigkeit der SBB stärken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die finanzielle Situation und die Investitionsfähigkeit der SBB stärken sowie die Finanzierungsinstrumente des Bundes klären.
+      facts: [f1]
+    - text: Er schlägt einen Kapitalzuschuss von 1,15 Milliarden Franken vor, dessen Höhe sich an den Verlusten im Fernverkehr zwischen 2020 und 2022 bemisst.
+      facts: [f3]
+    - text: Laut Bundesrat soll das Risiko einer Umgehung der Schuldenbremse beseitigt werden, indem die SBB ab einem gewissen Verschuldungsniveau keine Tresoreriedarlehen mehr beanspruchen kann.
+      facts: [f2]
+    - text: Zudem schlägt der Bundesrat vor, dass der Maximalanteil des Bundes in den Bahninfrastrukturfonds einfliesst, sofern die Reserven nicht mindestens 300 Millionen Franken betragen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will die Finanzen der SBB verbessern.
+      facts: [f1]
+    - text: Er schlägt eine einmalige Zahlung von 1,15 Milliarden Franken vor.
+      facts: [f3]
+    - text: Die SBB soll ab einer gewissen Verschuldung keine Kredite mehr vom Bund erhalten.
+      facts: [f2]
+    - text: So soll das Risiko einer Umgehung der Schuldenbremse beseitigt werden.
+      facts: [f2]
+    - text: Der Bundesrat will zudem den Maximalanteil des Bundes in den Bahninfrastrukturfonds einzahlen.
+      facts: [f4]
+    - text: Dies gilt, wenn die Reserven unter 300 Millionen Franken liegen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut renforcer la situation financière et la capacité d’investissement des CFF.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut renforcer la situation financière et la capacité d’investissement des CFF ainsi que clarifier les instruments de financement de la Confédération.
+      facts: [f1]
+    - text: Il propose un apport en capital de 1,15 milliard de francs, dont le montant correspond aux pertes subies sur le trafic grandes lignes entre 2020 et 2022.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, le risque de contournement du frein à l’endettement doit être éliminé en empêchant les CFF de recourir aux prêts de trésorerie à partir d’un certain niveau d’endettement.
+      facts: [f2]
+    - text: En outre, le Conseil fédéral propose que la part maximale de la Confédération soit versée au fonds d’infrastructure ferroviaire si les réserves n’atteignent pas au moins 300 millions de francs.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer les finances des CFF.
+      facts: [f1]
+    - text: Il propose un versement unique de 1,15 milliard de francs.
+      facts: [f3]
+    - text: Les CFF ne doivent plus recevoir de crédits de la Confédération dès un certain endettement.
+      facts: [f2]
+    - text: Cela doit éliminer le risque de contournement du frein à l’endettement.
+      facts: [f2]
+    - text: Le Conseil fédéral veut aussi verser la part maximale de la Confédération au fonds d’infrastructure ferroviaire.
+      facts: [f4]
+    - text: Ceci s'applique si les réserves sont inférieures à 300 millions de francs.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole rafforzare la situazione finanziaria e la capacità d'investimento delle FFS.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole rafforzare la situazione finanziaria e la capacità d'investimento delle FFS e chiarire gli strumenti di finanziamento della Confederazione.
+      facts: [f1]
+    - text: Propone un apporto di capitale di 1,15 miliardi di franchi, il cui importo corrisponde alle perdite subite nel traffico a lunga distanza tra il 2020 e il 2022.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, il rischio di eludere le direttive del freno all'indebitamento deve essere eliminato, in modo che le FFS non possano più ricorrere ai mutui di tesoreria a partire da un determinato livello d'indebitamento.
+      facts: [f2]
+    - text: Inoltre, il Consiglio federale propone che la quota massima della Confederazione confluisca nel Fondo per l'infrastruttura ferroviaria, a condizione che le riserve non ammontino ad almeno 300 milioni di franchi.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare le finanze delle FFS.
+      facts: [f1]
+    - text: Propone un versamento unico di 1,15 miliardi di franchi.
+      facts: [f3]
+    - text: Le FFS non dovrebbero più ricevere crediti dalla Confederazione a partire da un certo livello di indebitamento.
+      facts: [f2]
+    - text: Così si vuole eliminare il rischio di eludere il freno all'indebitamento.
+      facts: [f2]
+    - text: Il Consiglio federale vuole inoltre versare la quota massima della Confederazione nel Fondo per l'infrastruttura ferroviaria.
+      facts: [f4]
+    - text: Ciò vale se le riserve sono inferiori a 300 milioni di franchi.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die geplanten Änderungen am SBBG und SVAG sollen die Investitionsfähigkeit und finanzielle Situation der SBB stärken sowie die Finanzierungsinstrumente des Bundes klären.
+  quote: Diese Änderungen sollen die finanzielle Situation und die Investitionsfähigkeit der SBB stärken sowie die Finanzierungsinstrumente des Bundes klären.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll das Risiko einer Umgehung der Schuldenbremse beseitigt werden, indem die SBB ab einem gewissen Verschuldungsniveau keine Tresoreriedarlehen mehr beanspruchen kann.
+  quote: Mit der Änderung des SBBG wird das Risiko einer Umgehung der Schuldenbremse beseitigt. Ab einem bestimmten Verschuldungsniveau kann die SBB keine Tresoreriedarlehen mehr beanspruchen
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt einen einmaligen Kapitalzuschuss von 1,15 Milliarden Franken vor, um die Schulden der SBB zu reduzieren.
+  quote: schlägt der Bundesrat einen Kapitalzuschuss von 1,15 Milliarden Franken vor, dessen Höhe sich an den zwischen 2020 und 2022 erlittenen Verlusten im Fernverkehr bemisst.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Zur Sicherstellung der Liquidität des Bahninfrastrukturfonds (BIF) schlägt der Bundesrat vor, den Maximalanteil von zwei Dritteln des Reinertrages der LSVA einzulegen, sofern die Reserven unter 300 Millionen Franken liegen.
+  quote: Der Entwurf sieht dementsprechend vor, dass der Maximalanteil des Bundes in den BIF einfliesst, wenn dessen Reserven nicht mindestens 300 Millionen Franken betragen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 653 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 714 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: too_long
+    level: warn
+    lang: it
+    text: summary
+    detail: 776 Zeichen, höchstens 750 (Ziel 600)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 80f70a1564f2
+    kindHashes:
+      teaser: 59875bd30182
+      summary: 17eb7db92786
+      summaryEasy: f62c1f46e0fa
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 14472
+      outputTokens: 4961
+      seconds: 42.5
+      calls: 6
+      chf: 0.023566
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«subies»: Der deutsche Satz sagt, die Höhe bemisst sich an den Verlusten, nicht dass die Verluste ''erlitten'' wurden.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«si les réserves n''atteignent pas au moins»: Der deutsche Satz sagt ''sofern die Reserven nicht mindestens 300 Millionen betragen'', was bedeutet: wenn sie unter 300 Mio. sind. Die französische Übersetzung sagt ''si les réserves n''atteignent pas au moins'', was ebenfalls ''nicht mindestens'' bedeutet, aber ''atteindre'' (erreichen) ist hier missverständlich – es müsste ''sont inférieures à'' heissen. ''N''atteignent pas au moins'' ist widersprüchlich formuliert.'
+      kind: direction
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«versement unique»: Der deutsche Satz sagt ''eine einmalige Zahlung'', was ein einmaliger Zahlungsvorgang ist. ''Versement unique'' ist jedoch im Schweizer Kontext ein feststehender Begriff für eine Einmalzahlung/Einmalvergütung, während ''Zahlung'' allgemeiner ist. Die Übersetzung ist akzeptabel.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«crédits de la Confédération»: Der deutsche Satz sagt ''Tresoreriedarlehen'' (Tresorerie-Darlehen/Kassenkredite), nicht allgemein ''Kredite'' oder ''crédits''. Die Übersetzung verallgemeinert zu sehr.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo il Consiglio federale»: Der deutsche Satz sagt ''Laut Bundesrat'', nicht dass der Bundesrat selbst diese Meinung vertritt als eigenständige Aussage; ''il rischio di eludere'' statt ''das Risiko einer Umgehung'' ist aber ok. Wichtiger: ''in modo che'' impliziert einen Zweck, der deutsche Satz sagt ''indem'' (Mittel). Aber der Hauptbefund ist ''Secondo il Consiglio federale'' statt ''Laut Bundesrat'' – das ist jedoch in der Begriffsliste nicht als Abweichung relevant. Nein, warte: Der kritische Punkt ist ''il rischio di eludere le direttive del freno all''indebitamento'' – der deutsche Satz sagt ''das Risiko einer Umgehung der Schuldenbremse'', nicht ''der Direktiven der Schuldenbremse''. Aber das ist Nuance. Der echte Befund: ''Secondo il Consiglio federale'' vs ''Laut Bundesrat'' ist per Begriffsliste gleich. Aber ''in modo che'' ist falsch: Der deutsche Satz sagt ''indem'' (Mittel), die Übersetzung sagt ''in modo che'' (Zweck/Soll-Zustand). Das ist ein ''proposal''-Fehler? Nein, eher ''wording''. Tatsächlich: ''in modo che le FFS non possano più ricorrere'' = damit die SBB nicht mehr beanspruchen kann. Der deutsche Satz: ''indem die SBB [...] nicht mehr beanspruchen kann''. Das ist ein Unterschied: ''indem'' = durch die Tatsache, dass; ''in modo che'' = damit. Das ist eine sachliche Abweichung in der Kausalbeziehung. Aber die zentrale Tatsache ist gleich. Ich entscheide: ok für die Haupttatsachen, aber ''in modo che'' ist problematisch. Nein, ich prüfe strenger: ''Secondo il Consiglio federale'' ist ''Laut Bundesrat'' = ok. ''il rischio di eludere le direttive del freno all''indebitamento'' – ''le direttive'' fehlt im Deutschen, das ist ''new_fact''/''addition''. Ja! Der deutsche Satz sagt ''Schuldenbremse'', die Übersetzung sagt ''direttive del freno all''indebitamento'' = Direktiven der Schuldenbremse. Das ist eine Hinzufügung.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«le direttive»: Der deutsche Satz sagt ''Schuldenbremse'', nicht ''Direktiven der Schuldenbremse'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«a condizione che le riserve non ammontino ad almeno»: Der deutsche Satz sagt ''sofern die Reserven nicht mindestens 300 Millionen betragen'', die Übersetzung sagt ''a condizione che... non ammontino ad almeno'' = unter der Bedingung, dass sie nicht mindestens betragen. Das Doppelnegation-Problem: ''non ammontino ad almeno'' ist unklar/anders. ''Non ammontino ad almeno 300 milioni'' bedeutet ''nicht mindestens 300 Millionen'' = weniger als 300. Aber ''a condizione che'' + ''non'' macht es kompliziert. Der deutsche Satz: ''sofern nicht mindestens 300'' = wenn unter 300. Die Übersetzung: ''a condizione che non ammontino ad almeno 300'' = unter der Bedingung, dass sie nicht mindestens 300 betragen. Sachlich gleich? ''Ammontino ad almeno'' = mindestens betragen. ''Non ammontino ad almeno'' = nicht mindestens betragen. Das ist korrekt. Aber warte: Der deutsche Satz sagt ''sofern die Reserven nicht mindestens 300 Millionen Franken betragen''. Die Übersetzung sagt ''a condizione che le riserve non ammontino ad almeno 300 milioni''. Das ist sachlich gleich. Aber ''confluisca'' statt ''einfliesst'' – ''confluire'' = zusammenfließen, ''einfliesst'' = einfliessen. Das ist ok. Ich ändere: ok.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:50+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ee191e90c779772e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230063
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121025'
+    business: 20250058
+    kind: Amt
+    de:
+      name: Bundesamt für Verkehr
+      abbreviation: BAV
+    fr:
+      name: Office fédéral des transports
+      abbreviation: OFT
+    it:
+      name: Ufficio federale dei trasporti
+      abbreviation: UFT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25271
+    outputTokens: 2868
+    seconds: 37.5
+    calls: 9
+    chf: 0.006201
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Deutsches Wort in der Übersetzung: Bund'
+      sentences: [it.summaryEasy.4]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«um die Schulden der SBB zu reduzieren»: Das Zitat sagt, der Kapitalzuschuss soll die Schulden reduzieren, aber der Satz behauptet dies als Zweck explizit, während das Zitat nur den Kapitalzuschuss selbst beschreibt. Die Schuldenreduktion ist zwar naheliegend, aber nicht im Zitat genannt.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«zwei Dritteln des Reinertrages der LSVA»: Das Zitat sagt ''der Maximalanteil des Bundes'', nicht ''zwei Drittel des Reinertrages der LSVA''. Die Zahl ''zwei Drittell'' und die Bezeichnung ''LSVA'' stehen nicht im Zitat.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Damit sollen die Schulden der SBB sinken»: Das Zitat nennt den Kapitalzuschuss, aber nicht dass die Schulden sinken sollen. Dies ist zwar logisch, aber nicht im Zitat oder in den amtlichen Angaben belegt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«So soll die Schuldenbremse des Bundes eingehalten werden»: Das Zitat sagt, das Risiko einer Umgehung der Schuldenbremse wird beseitigt, nicht dass die Schuldenbremse selbst eingehalten werden soll. Der Satz verschiebt die Aussage leicht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«mehr Geld»: Das Zitat sagt, der Maximalanteil des Bundes soll in den BIF einfliessen, nicht dass ''mehr Geld'' eingezahlt wird. ''Mehr Geld'' impliziert eine Erhöhung gegenüber dem Status quo, was nicht explizit im Zitat steht.'
+    previous:
+      de.summary.2: Er schlägt einen einmaligen Kapitalzuschuss von 1,15 Milliarden Franken vor, um die Schulden der SBB zu reduzieren.
+      de.summary.4: Zudem schlägt der Bundesrat vor, den Maximalanteil von zwei Dritteln des Reinertrages der LSVA in den Bahninfrastrukturfonds einzulegen, sofern die Reserven unter 300 Millionen Franken liegen.
+      de.summaryEasy.3: Damit sollen die Schulden der SBB sinken.
+      de.summaryEasy.5: So soll die Schuldenbremse des Bundes eingehalten werden.
+      de.summaryEasy.6: Der Bundesrat will zudem mehr Geld in den Bahninfrastrukturfonds einzahlen.
+    changedSentences: 5
+    retranslated: [fr.summary.2, fr.summary.4, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summary.4, it.summaryEasy.4, it.summaryEasy.5]

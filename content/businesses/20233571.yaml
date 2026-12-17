@@ -1,0 +1,236 @@
+# KI-Texte zu Geschäft 23.3571, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233571
+number: '23.3571'
+title:
+  de: Den Zugang zu Ergänzungsleistungen für alle gleichermassen gewährleisten
+  fr: Garantir un accès égalitaire aux prestations complémentaires à tous les retraités
+  it: Garantire a tutti lo stesso accesso alle prestazioni complementari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Kantone potenzielle Empfänger von Ergänzungsleistungen proaktiv kontaktieren.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine gesetzliche Regelung, welche die Kantone verpflichtet, potenzielle Bezüger von Ergänzungsleistungen proaktiv zu kontaktieren, um die Bezugsberechtigung abzuklären.
+      facts: [f1]
+    - text: Ziel ist es, den Zugang niederschwellig zu gestalten und Betroffene von der Holschuld zu befreien.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Regelung.
+      facts: [f1]
+    - text: Die Kantone sollen Personen proaktiv kontaktieren.
+      facts: [f1]
+    - text: Es geht um den Zugang zu Ergänzungsleistungen.
+      facts: [f1, f2]
+    - text: Die Betroffenen sollen die Leistungen nicht mehr selbst beantragen müssen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que les cantons contactent proactivement les bénéficiaires potentiels de prestations complémentaires.
+      facts: [f1]
+    summary:
+    - text: La motion demande une réglementation légale obligeant les cantons à contacter proactivement les bénéficiaires potentiels de prestations complémentaires afin de clarifier leur droit à ces prestations.
+      facts: [f1]
+    - text: L'objectif est de rendre l'accès facile et de libérer les personnes concernées de l'obligation de faire valoir elles-mêmes leur droit.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une nouvelle réglementation.
+      facts: [f1]
+    - text: Les cantons doivent contacter les personnes proactivement.
+      facts: [f1]
+    - text: Il s'agit de l'accès aux prestations complémentaires.
+      facts: [f1, f2]
+    - text: Les personnes ne doivent plus demander les prestations elles-mêmes.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che i Cantoni contattino proattivamente i potenziali beneficiari di prestazioni complementari.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una regolamentazione a livello di legge che obblighi i Cantoni a contattare proattivamente i potenziali beneficiari di prestazioni complementari, al fine di esaminare il diritto alle prestazioni.
+      facts: [f1]
+    - text: L'obiettivo è garantire un accesso a bassa soglia e liberare i diretti interessati dall'onere della richiesta.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede una nuova regola.
+      facts: [f1]
+    - text: I Cantoni devono contattare le persone proattivamente.
+      facts: [f1]
+    - text: Riguarda l'accesso alle prestazioni complementari.
+      facts: [f1, f2]
+    - text: Gli interessati non devono più richiedere le prestazioni da soli.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine gesetzliche Regelung, die die Kantone dazu verpflichtet, potenzielle Empfänger von Ergänzungsleistungen proaktiv zu kontaktieren.
+  quote: Der Bundesrat wird beauftragt, eine Regelung einzuführen, mit der die Kantone potenzielle Bezüger:innen von Ergänzungsleistungen proaktiv angehen müssen, um die Bezugsberechtigung abzuklären.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel der Vorlage ist es, den Zugang zu Ergänzungsleistungen niederschwellig zu gestalten und die Betroffenen von der Holschuld zu befreien.
+  quote: Mit einer entsprechenden Regelung auf Gesetzesebene soll der Zugang zu Ergänzungsleistungen niederschwellig und für alle Betroffenen gleich ausgestaltet werden. Zudem können die Betroffenen dadurch endlich von der Holschuld befreit werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein erheblicher Teil der Anspruchsberechtigten die Leistungen aus Scham, Unwissen oder Angst vor einem Landesverweis nicht beantragt.
+  quote: Hauptgründe dafür sind die Angst vor sozialen Konsequenzen wie Scham, aber auch die Angst vor einem Landesverweis bei Personen mit Migrationshintergrund oder aber auch schlicht und einfach das Unwissen darüber, dass überhaupt erst Anspruch auf Ergänzungsleistungen besteht.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Kantone bereits verpflichtet, Rentnerinnen und Rentner systematisch über ihr Recht auf Ergänzungsleistungen zu informieren.
+  quote: Demzufolge müssen die Kantone die Rentnerinnen und Rentner in angemessener und systematischer Weise über deren Rechte auf EL informieren.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine proaktive Identifikation potenziell Anspruchsberechtigter für kaum möglich und sehr aufwändig.
+  quote: Er ist jedoch der Ansicht, dass die proaktive Identifikation von potentiell EL-anspruchsberechtigten Personen nicht zuletzt aufgrund der komplexen persönlichen und wirtschaftlichen Voraussetzungen kaum möglich und sehr aufwändig wäre.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt Vorschriften zur Nutzung von Steuerdaten ab, da dies in der Zuständigkeit der Kantone liege.
+  quote: Die Nutzung und Bearbeitung von Steuerdaten liegt jedoch in der kantonalen Zuständigkeit, weshalb der Bundesrat den Kantonen für diesen Bereich keine Vorschriften auferlegen will.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: cd47fd59599c
+    kindHashes:
+      teaser: 424f46465f2f
+      summary: 95ca7cb1d396
+      summaryEasy: 8c2a5293ba5e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5764
+      outputTokens: 1370
+      seconds: 11.0
+      calls: 3
+      chf: 0.007568
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:142cfe5151310bda
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233571
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: efk
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Eidgenössische Finanzkontrolle
+      abbreviation: EFK
+    fr:
+      name: Contrôle fédéral des finances
+      abbreviation: CDF
+    it:
+      name: Controllo federale delle finanze
+      abbreviation: CDF
+  usage:
+    inputTokens: 10542
+    outputTokens: 1651
+    seconds: 22.2
+    calls: 4
+    chf: 0.002769
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

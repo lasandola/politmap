@@ -1,0 +1,350 @@
+# KI-Texte zu Geschäft 23.3566, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233566
+number: '23.3566'
+title:
+  de: Vollständigkeit des Transparenzregisters für den Einsatz von künstlicher Intelligenz durch die Bundesverwaltung sicherstellen
+  fr: Assurer l'exhaustivité du registre de transparence sur l'utilisation de l'intelligence artificielle par l'administration fédérale
+  it: Garantire la completezza del registro per la trasparenza dell'impiego dell'intelligenza artificiale nell'Amministrazione federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat die Prüfung eines vollständigen Transparenzregisters für KI-Einsätze der Bundesverwaltung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, wie ein öffentliches Transparenzregister sämtliche KI-Einsätze der Bundesverwaltung erfassen und als maschinenlesbare Datenbank bereitstellen kann.
+      facts: [f1, f2]
+    - text: Laut Bundesrat werden KI-Projekte derzeit freiwillig an das CNAI gemeldet, wobei eine Meldepflicht im Rahmen einer Evaluation geprüft wird.
+      facts: [f5, f6]
+    - text: Zudem wird die Liste der KI-Projekte laut Bundesrat in Kürze in maschinenlesbarer Form auf der SAIROP-Plattform verfügbar sein.
+      facts: [f7]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f4]
+    summaryEasy:
+    - text: Ein Postulat fordert ein öffentliches Register für alle KI-Einsätze der Bundesverwaltung.
+      facts: [f1]
+    - text: Die Informationen sollen als Datenbank für Computer lesbar sein.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass die Meldungen derzeit freiwillig erfolgen.
+      facts: [f5]
+    - text: Er prüft, ob eine Meldepflicht nötig ist.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner la création d'un registre de transparence complet pour l'IA.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner comment un registre public de transparence peut répertorier toutes les utilisations de l'intelligence artificielle par l'administration fédérale et les mettre à disposition sous la forme d'une banque de données lisible par une machine.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, les projets d'IA sont actuellement signalés volontairement au CNAI, tandis qu'une obligation d'informer est examinée dans le cadre d'une évaluation.
+      facts: [f5, f6]
+    - text: De plus, la liste des projets d'IA sera prochainement disponible sous forme lisible par machine sur la plateforme SAIROP, selon le Conseil fédéral.
+      facts: [f7]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulat demande un registre public pour toutes les utilisations de l'IA.
+      facts: [f1]
+    - text: Les informations doivent être lisibles par ordinateur dans une banque de données.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que les annonces sont actuellement volontaires.
+      facts: [f5]
+    - text: Il examine si une obligation d'informer est nécessaire.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare un registro di trasparenza completo per l'impiego dell'IA nell'Amministrazione federale.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare come un registro pubblico per la trasparenza possa includere tutti gli impieghi dell'IA nell'Amministrazione federale e renderli disponibili in una banca dati leggibile dalle macchine.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, i progetti di IA vengono attualmente notificati alla CNAI su base volontaria, mentre l'introduzione di un obbligo di notifica sarà esaminata nell'ambito di una valutazione.
+      facts: [f5, f6]
+    - text: Inoltre, secondo il Consiglio federale, l'elenco dei progetti di IA sarà presto disponibile in formato leggibile dalle macchine sulla piattaforma SAIROP.
+      facts: [f7]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulato chiede un registro pubblico per tutti gli impieghi dell'IA nell'Amministrazione federale.
+      facts: [f1]
+    - text: Le informazioni devono essere leggibili dai computer in una banca dati.
+      facts: [f2]
+    - text: Il Consiglio federale dice che le notifiche sono attualmente volontarie.
+      facts: [f5]
+    - text: Il Consiglio federale esamina se sia necessario un obbligo di notifica.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, wie ein öffentliches Transparenzregister sämtliche KI-Einsätze der Bundesverwaltung erfassen kann.
+  quote: wie er sicherstellen kann, dass ein öffentliches Transparenzregister über den Einsatz von Künstlicher Intelligenz (KI) in der Bundesverwaltung sämtliche Einsätze von KI in der Bundesverwaltung enthält
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, wie diese Informationen als maschinenlesbare Datenbank bereitgestellt werden können.
+  quote: wie diese Information in Form einer auch maschinenlesbaren Datenbank zur Verfügung gestellt werden kann
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es derzeit keine Pflicht gibt, alle KI-Einsätze der Verwaltung in der Liste des CNAI zu melden.
+  quote: Allerdings besteht keine Pflicht, dass sämtliche Einsätze von KI innerhalb der Verwaltung hier gemeldet werden müssen
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden KI-Projekte derzeit auf freiwilliger Basis an das CNAI gemeldet.
+  quote: Die KI-Projekte werden dem CNAI auf freiwilliger Basis gemeldet
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass im Rahmen einer Evaluation des CNAI bis Ende März 2024 die Vollständigkeit der Projekterfassung sowie eine mögliche Meldepflicht geprüft werden.
+  quote: Im Rahmen dieser Evaluation wird eine Bestandsaufnahme der Projekterfassung insbesondere hinsichtlich der Vollständigkeit durchgeführt und geprüft, ob eine Meldeplicht für KI-Projekte des Bundes angestrebt werden soll
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird die Liste der KI-Projekte in Kürze auch in maschinenlesbarer Form auf der SAIROP-Plattform verfügbar sein.
+  quote: In Kürze wird sie auch in maschinenlesbarer Form auf der SAIROP-Plattform verfügbar sein
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 657 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 655 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: caefcc12e634
+    kindHashes:
+      teaser: 706ab85f3b37
+      summary: ba7b0835c409
+      summaryEasy: 73af6804e299
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 12452
+      outputTokens: 3043
+      seconds: 18.2
+      calls: 6
+      chf: 0.0166
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«public»: Der deutsche Satz sagt nur ''Register'', nicht ''öffentliches Register'''
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«nécessaire»: Der deutsche Satz sagt nur ''ob eine Meldepflicht nötig ist'', nicht dass geprüft wird, ob sie ''nötig'' im Sinne von erforderlich/nécessaire ist – aber ''nötig'' und ''nécessaire'' sind gleichbedeutend, also ok'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2b67e936c323dfb1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233566
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 27179
+    outputTokens: 2450
+    seconds: 38.1
+    calls: 11
+    chf: 0.006416
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 2024'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 2024'
+    changedSentences: 0
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.2: unverändert, der Befund verlangt eine Änderung)'
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 2024'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl ohne Beleg: 2024'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summary
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 2024'
+      - check: number_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl ohne Beleg: 2024'
+      sentences: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]
+      changedSentences: 3
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«bis Ende März 2024»: Die Zitate sagen, dass KI-Projekte freiwillig gemeldet werden und im Rahmen einer Evaluation geprüft wird, ob eine Meldepflicht angestrebt werden soll; das Zitat nennt keine Frist ''bis Ende März 2024''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«bis Ende März 2024»: Das Zitat sagt, dass geprüft wird, ob eine Meldepflicht angestrebt werden soll, nennt aber keine Frist ''bis Ende März 2024''.'
+    previous:
+      de.summary.2: Laut Bundesrat werden KI-Projekte derzeit freiwillig an das CNAI gemeldet, wobei eine Meldepflicht im Rahmen einer Evaluation bis Ende März 2024 geprüft wird.
+      de.summaryEasy.4: Er prüft bis Ende März 2024, ob eine Meldepflicht nötig ist.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]

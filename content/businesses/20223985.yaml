@@ -1,0 +1,272 @@
+# KI-Texte zu Geschäft 22.3985, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223985
+number: '22.3985'
+title:
+  de: CO2-Abgabe. Aufteilung der Kosten zwischen Eigentümerschaft und Mieterschaft
+  fr: Taxe sur le CO2. L'équilibre entre propriétaires d'immeubles et locataires
+  it: Tassa sul CO2. Equilibrio tra i proprietari di immobili e gli inquilini
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Eigentümer von Mietobjekten mit Zentralheizung einen Teil der CO2-Abgabe tragen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert einen Mechanismus, bei dem Eigentümer von Mietobjekten mit Zentralheizung einen Teil der CO2-Abgabe tragen, ohne dass die Mieten steigen.
+      facts: [f1]
+    - text: Damit sollen energetische Optimierungen und Sanierungen attraktiver werden.
+      facts: [f2]
+    - text: Laut Bundesrat sind primär die Kantone für Massnahmen zum Energieverbrauch in Gebäuden zuständig.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will eine neue Regel für die CO2-Abgabe.
+      facts: [f1]
+    - text: Besitzer von Mietshäusern mit Zentralheizung sollen einen Teil der Kosten zahlen.
+      facts: [f1]
+    - text: Die Mieten dürfen dadurch nicht steigen.
+      facts: [f1]
+    - text: Das soll Sanierungen an Gebäuden attraktiver machen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que les propriétaires de biens locatifs avec chauffage centralisé portent une partie de la taxe CO2.
+      facts: [f1]
+    summary:
+    - text: La motion demande la mise en place d'un mécanisme selon lequel les propriétaires de biens locatifs avec chauffage centralisé portent une partie de la taxe CO2, sans répercussion sur les loyers.
+      facts: [f1]
+    - text: L'objectif est de rendre les optimisations et les rénovations énergétiques plus attractives.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les cantons sont principalement responsables des mesures concernant la consommation d'énergie dans les bâtiments.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut une nouvelle règle pour la taxe CO2.
+      facts: [f1]
+    - text: Les propriétaires d'immeubles locatifs avec chauffage centralisé doivent payer une partie des coûts.
+      facts: [f1]
+    - text: Les loyers ne doivent pas augmenter pour autant.
+      facts: [f1]
+    - text: Cela doit rendre les rénovations des bâtiments plus attractives.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che i proprietari di immobili in locazione con riscaldamento centralizzato paghino parte della tassa sul CO2.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un meccanismo per cui i proprietari di immobili in locazione con riscaldamento centralizzato sostengano una parte della tassa sul CO2, senza che ciò comporti un aumento dei canoni di affitto.
+      facts: [f1]
+    - text: L'obiettivo è rendere più interessanti l'ottimizzazione e il risanamento energetico.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, le misure relative al consumo di energia negli edifici competono primariamente ai Cantoni.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole una nuova regola per la tassa sul CO2.
+      facts: [f1]
+    - text: I proprietari di case in affitto con riscaldamento centralizzato devono pagare parte dei costi.
+      facts: [f1]
+    - text: Le pigioni non devono aumentare per questo motivo.
+      facts: [f1]
+    - text: Questo deve rendere più interessanti i risanamenti degli edifici.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einführung eines Mechanismus, bei dem Eigentümer von Mietobjekten mit Zentralheizung einen Teil der CO2-Abgabe tragen, ohne dass die Mieten steigen.
+  quote: Der Bundesrat wird beauftragt, einen Mechanismus einzuführen, wonach ein Teil der CO2-Abgabe von den Eigentümerinnen und Eigentümern von Mietobjekten mit Zentralheizung getragen wird, ohne dass dies Auswirkungen auf die Mieten zur Folge hätte.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel des Mechanismus ist es, energetische Optimierungen und Sanierungen attraktiver zu gestalten.
+  quote: Dadurch sollen Massnahmen der energetischen Optimierung und Sanierung attraktiver werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass die Eigentümerschaft die gesamte Abgabe trägt, sofern keine energetischen Massnahmen ergriffen werden.
+  quote: Wenn keine Massnahmen ergriffen werden, geht die gesamte Abgabe zulasten der Eigentümerin oder des Eigentümers.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Zu den möglichen energetischen Massnahmen gehören unter anderem der Einbau von Thermostatventilen, eine verbrauchsabhängige Abrechnung oder Energiesparverträge.
+  quote: 'Darunter können fallen: Der Einbau von Thermostatventilen, eine eigene Heizungsregulierung für jede Wohnung, eine verbrauchsabhängige Heiz- und/oder Warmwasserkostenabrechnung, eine Berechnung des Energieverbrauchs des gesamten Gebäudes (anhand z. B. des Wärmeverbrauchsindexes IDC) und der Abschluss von Energiesparverträgen.'
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind gemäss Bundesverfassung primär die Kantone für Massnahmen zum Energieverbrauch in Gebäuden zuständig.
+  quote: Nach Artikel 89 Absatz 4 der Bundesverfassung sind aber vor allem die Kantone für Massnahmen, die den Verbrauch von Energie in Gebäuden betreffen, zuständig.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht einen hohen Ressourcenaufwand für die Kontrolle des vorgeschlagenen Modells auf kantonaler Ebene.
+  quote: In der Schweiz könnten die Kontrollen auf kantonaler Ebene nur mit einem hohen Ressourcenaufwand durchgeführt werden.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 7c0a254b1fe2
+    kindHashes:
+      teaser: 46be9eaa3c8c
+      summary: e730dbf1dc46
+      summaryEasy: 67cf2ab458c5
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6064
+      outputTokens: 1657
+      seconds: 10.8
+      calls: 3
+      chf: 0.008609
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«des coûts»: Der deutsche Satz sagt ''einen Teil der Kosten'', nicht ''einen Teil der CO2-Abgabe'' wie im Original; allerdings steht im Kontext ''coûts'' statt explizit ''taxe CO2'', was eine unspezifische Hinzufügung darstellt. Genauer: Der deutsche Satz sagt ''einen Teil der Kosten'', die französische Übersetzung sagt ''une partie des coûts'' – das ist korrekt. Warte, ich prüfe erneut: Der deutsche Satz lautet ''Besitzer von Mietshäusern mit Zentralheizung sollen einen Teil der Kosten zahlen.'' Die französische Übersetzung sagt ''doivent payer une partie des coûts''. ''Doivent'' statt ''sollen'' ist Modus-Unterschied (ok). ''Des coûts'' = ''der Kosten''. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:412485e37acabdd2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223985
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11391
+    outputTokens: 1564
+    seconds: 21.8
+    calls: 4
+    chf: 0.002904
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

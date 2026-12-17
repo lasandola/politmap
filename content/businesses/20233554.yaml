@@ -1,0 +1,340 @@
+# KI-Texte zu Geschäft 23.3554, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233554
+number: '23.3554'
+title:
+  de: Die Gebühren von Inkassounternehmen regeln und deckeln
+  fr: Encadrer et plafonner les frais des sociétés de recouvrement
+  it: Stabilire un quadro e limiti per le spese delle agenzie d'incasso
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Kosten von Inkassounternehmen regelt und begrenzt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine gesetzliche Deckelung der Gebühren in Prozent, abgestuft nach der Höhe der Forderungen. Der Bundesrat beantragt die Ablehnung.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine Motion will die Kosten von Inkassounternehmen begrenzen.
+      facts: [f1]
+    - text: Laut Begründung sollen die Gebühren in Prozent festgelegt werden.
+      facts: [f3]
+    - text: Laut Begründung soll die Höhe von der Forderung abhängen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral encadre et plafonne les frais des sociétés de recouvrement.
+      facts: [f1]
+    summary:
+    - text: Selon le développement, la motion demande un plafonnement légal des frais en pourcentage, échelonné selon le montant des créances. Le Conseil fédéral propose le rejet.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une motion veut limiter les frais des sociétés de recouvrement.
+      facts: [f1]
+    - text: Selon le développement, les frais doivent être fixés en pourcentage.
+      facts: [f3]
+    - text: Selon le développement, le montant doit dépendre de la créance.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale regoli e limiti le spese delle agenzie d'incasso.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede un limite legale alle commissioni in percentuale, scaglionato in base all'importo dei crediti. Il Consiglio federale propone di respingere la mozione.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Una mozione vuole limitare le spese delle agenzie d'incasso.
+      facts: [f1]
+    - text: Secondo la motivazione, le commissioni devono essere fissate in percentuale.
+      facts: [f3]
+    - text: Secondo la motivazione, l'importo deve dipendere dal credito.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Entwurf vorlegen, um die Kosten von Inkassounternehmen zu regeln und zu begrenzen.
+  quote: Der Bundesrat wird beauftragt, einen Regelungsentwurf vorzulegen, um die Kosten von Inkassounternehmen zu regeln und zu begrenzen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Inkassounternehmen oft unangemessene Gebühren erheben, ohne die Grundlage der Forderung zu prüfen.
+  quote: Obwohl die Kundinnen und Kunden der betreffenden Unternehmen häufig vertraglich nicht an die Inkassounternehmen gebunden sind, blähen diese die Rechnungen Gläubigers automatisch auf und erheben häufig unangemessene oder sogar missbräuchliche Gebühren, ohne zuvor die Grundlage der Forderung zu überprüfen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Motion fordert eine gesetzliche Deckelung der Gebühren in Prozent, abgestuft nach der Höhe der Forderungen.
+  quote: Die vorliegende Motion fordert den Bundesrat auf, gesetzgeberisch tätig zu werden und die von Inkassounternehmen einforderbaren Gebühren (in Prozent) zu deckeln, und zwar in Abstufungen, die sich nach der Höhe der Forderungen richten
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat bietet das geltende Recht bereits Möglichkeiten, gegen aggressive Praktiken von Inkassounternehmen vorzugehen.
+  quote: Bereits das geltende Recht hält Möglichkeiten bereit, um gegen unangemessene bzw. aggressive Praktiken von Inkassounternehmen vorzugehen.
+- id: f6
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates würde eine gesetzliche Begrenzung Gebühren im Grundsatz legitimieren, die nach geltendem Recht nicht zugelassen sind.
+  quote: Denn mit der verlangten Regelung würden Gebühren, die nach geltendem Recht nicht als Schadensposten zugelassen und somit nicht geschuldet sind, zwar betragsmässig begrenzt, aber im Grundsatz legitimiert.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 4af2dbd2d95c
+    kindHashes:
+      teaser: 5a16d701ea4e
+      summary: 18238e17ece8
+      summaryEasy: 439b6ab17a6b
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 5273
+      outputTokens: 979
+      seconds: 11.1
+      calls: 3
+      chf: 0.006101
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le montant doit dépendre de la créance»: Der deutsche Satz sagt, die Höhe soll von der Forderung abhängen; die Übersetzung sagt, der Betrag soll von der Forderung abhängen. ''Le montant'' bezieht sich auf den Gebührenbetrag, während der deutsche Satz von der Höhe der Gebühren spricht. Zudem suggeriert ''dépendre'' eine andere Bedeutungsschwere als ''abhängen'' im Kontext der abgestuften Prozentberechnung.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt nicht ''laut Begründung'', sondern stellt die Forderungen als Inhalt der Motion selbst dar. ''Der Bundesrat beantragt die Ablehnung'' wird zu ''Il Consiglio federale propone di respingere'' – ''propone'' ist keine Tatsachenänderung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz hat keinen Hinweis auf ''laut Begründung'', sondern stellt die Festlegung direkt als Forderung der Motion dar.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz hat keinen Hinweis auf ''laut Begründung'', sondern stellt die Abhängigkeit direkt als Forderung der Motion dar.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:597e77219d784b87
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233554
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11586
+    outputTokens: 1187
+    seconds: 14.4
+    calls: 5
+    chf: 0.002792
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

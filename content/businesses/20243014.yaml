@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 24.3014, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243014
+number: '24.3014'
+title:
+  de: Teuerungsausgleich bei Leistungserbringenden der obligatorischen Krankenpflegeversicherung
+  fr: Compensation du renchérissement pour les fournisseurs de prestations dans l'assurance obligatoire des soins
+  it: Compensazione del rincaro per i fornitori di prestazioni che esercitano a carico dell'assicurazione obbligatoria delle cure medico-sanitarie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über den Einfluss der Teuerung auf die Tarife in der Krankenversicherung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie die Teuerung die Tarife in der Krankenversicherung beeinflusst und welche Instrumente zur Berücksichtigung dieser Entwicklung existieren.
+      facts: [f1]
+    - text: Insbesondere sollen die nichtärztlichen Leistungserbringenden betrachtet werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f3]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht darum, wie die Teuerung die Tarife in der Krankenversicherung beeinflusst.
+      facts: [f1]
+    - text: Es soll geprüft werden, wie man die Teuerung berücksichtigen kann.
+      facts: [f1]
+    - text: Besonders sollen nichtärztliche Leistungserbringende betrachtet werden.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur l'influence du renchérissement sur les tarifs de l'assurance-maladie.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière dont le renchérissement influe sur les tarifs dans l'assurance-maladie et sur les instruments existants pour tenir compte de cette évolution.
+      facts: [f1]
+    - text: Il convient en particulier de s'intéresser aux fournisseurs de prestations non médicales.
+      facts: [f2]
+    - text: Le Conseil fédéral propose d'accepter le postulat.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de l'influence du renchérissement sur les tarifs de l'assurance-maladie.
+      facts: [f1]
+    - text: Il s'agit d'examiner comment prendre en compte le renchérissement.
+      facts: [f1]
+    - text: Les fournisseurs de prestations non médicales doivent être examinés.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sull'influenza del rincaro sulle tariffe dell'assicurazione malattie.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come il rincaro influenzi le tariffe nell'assicurazione malattie e quali strumenti esistano per tenere conto di questa evoluzione.
+      facts: [f1]
+    - text: In particolare devono essere considerati i fornitori di prestazioni non medici.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda l'influenza del rincaro sulle tariffe dell'assicurazione malattie.
+      facts: [f1]
+    - text: Si deve esaminare come tenere conto del rincaro.
+      facts: [f1]
+    - text: Devono essere considerati soprattutto i fornitori di prestazioni non medici.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen und berichten, wie die Teuerung die Tarife in der Krankenversicherung beeinflusst und welche Instrumente zur Berücksichtigung dieser Entwicklung existieren.
+  quote: Der Bundesrat wird beauftragt, zu prüfen und Bericht zu erstatten, wie sich die Teuerung auf die Tarife in der Krankenversicherung auswirkt, und welche Instrumente zur Verfügung stehen, um die Teuerungsentwicklung zu berücksichtigen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Rahmen der Prüfung sollen insbesondere die nichtärztlichen Leistungserbringenden betrachtet werden.
+  quote: Insbesondere sind dabei die nichtärztlichen Leistungserbringenden zu beleuchten.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Annahme»: amtlich «Adoption»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Annahme (teilweise)»: amtlich «Adoption (partielle)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 8e9627d10e56
+    kindHashes:
+      teaser: 3446dfac4fd1
+      summary: 9905a4ce83da
+      summaryEasy: bdfe4aada72d
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11853
+      outputTokens: 2533
+      seconds: 11.5
+      calls: 6
+      chf: 0.014711
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:51+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:0988b3fa3a0d9894
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243014
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12570
+    outputTokens: 1131
+    seconds: 12.8
+    calls: 7
+    chf: 0.002966
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«gegen die Teuerung»: Das Zitat sagt ''welche Instrumente zur Verfügung stehen, um die Teuerungsentwicklung zu berücksichtigen''; der Satz sagt ''welche Instrumente es gegen die Teuerung gibt'', was eine andere Bedeutung ist – es geht nicht um Instrumente ''gegen'' die Teuerung, sondern um Instrumente zur Berücksichtigung der Teuerungsentwicklung.'
+    previous:
+      de.summaryEasy.3: Es soll geprüft werden, welche Instrumente es gegen die Teuerung gibt.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 23.3901, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233901
+number: '23.3901'
+title:
+  de: Schweizer Wein in Schweizer Gaststätten!
+  fr: Du vin suisse dans nos bistrots!
+  it: Vino svizzero nei nostri ritrovi pubblici!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass öffentliche Gaststätten mindestens 50 Prozent Schweizer Wein im Angebot führen müssen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert gesetzliche Grundlagen, um öffentliche Gaststätten zu verpflichten, mindestens 50 Prozent Schweizer Wein im Angebot zu führen.
+      facts: [f1]
+    - text: Die Begründung schlägt vor, dies als Bedingung für die Erteilung eines Wirtepatents festzulegen.
+      facts: [f2]
+    - text: Laut Bundesrat würde die Massnahme die Wirtschaftsfreiheit einschränken, gegen internationales Handelsrecht verstossen und zu hohem bürokratischem Aufwand sowie Kosten führen.
+      facts: [f4, f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion will eine neue Regel für Gaststätten.
+      facts: [f1]
+    - text: Öffentliche Gaststätten sollen mindestens 50 Prozent Schweizer Wein anbieten.
+      facts: [f1]
+    - text: Laut Begründung könnte dies eine Bedingung für das Wirtepatent sein.
+      facts: [f2]
+    - text: Der Bundesrat ist dagegen.
+      facts: [f3]
+    - text: Er sagt, die Regel würde die Wirtschaftsfreiheit einschränken.
+      facts: [f4]
+    - text: Sie könnte gegen internationales Handelsrecht verstossen.
+      facts: [f5]
+    - text: Zudem gäbe es zu viel Bürokratie und hohe Kosten.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les établissements publics proposent au moins 50 % de vins suisses.
+      facts: [f1]
+    summary:
+    - text: La motion demande les bases légales nécessaires pour obliger les établissements publics à proposer au moins 50 % de vins suisses.
+      facts: [f1]
+    - text: Selon le développement, il est proposé de fixer cela comme condition pour l'octroi des patentes d'exploitation.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la mesure restreindrait la liberté économique, contreviendrait au droit commercial international et entraînerait une lourde bureaucratie ainsi que des coûts élevés.
+      facts: [f4, f5, f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion veut une nouvelle règle pour les établissements publics.
+      facts: [f1]
+    - text: Ils devraient proposer au moins 50 % de vins suisses.
+      facts: [f1]
+    - text: Selon le développement, cela pourrait être une condition pour la patente d'exploitation.
+      facts: [f2]
+    - text: Le Conseil fédéral est contre.
+      facts: [f3]
+    - text: Il dit que la règle restreindrait la liberté économique.
+      facts: [f4]
+    - text: Elle pourrait contrevenir au droit commercial international.
+      facts: [f5]
+    - text: De plus, cela créerait trop de bureaucratie et des coûts élevés.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i ritrovi pubblici debbano offrire almeno il 50 per cento di vini svizzeri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede le basi legali per obbligare i ritrovi pubblici a offrire almeno il 50 per cento di vini svizzeri.
+      facts: [f1]
+    - text: Secondo la motivazione, si propone di stabilire ciò come condizione per il conseguimento del diploma di esercente.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la misura restringerebbe la libertà economica, violerebbe il diritto commerciale internazionale e porterebbe a un onere burocratico e a costi elevati.
+      facts: [f4, f5, f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione vuole una nuova regola per i ritrovi pubblici.
+      facts: [f1]
+    - text: I ritrovi pubblici dovrebbero offrire almeno il 50 per cento di vini svizzeri.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò potrebbe essere una condizione per il diploma di esercente.
+      facts: [f2]
+    - text: Il Consiglio federale è contrario.
+      facts: [f3]
+    - text: Dice che la regola restringerebbe la libertà economica.
+      facts: [f4]
+    - text: Potrebbe violare il diritto commerciale internazionale.
+      facts: [f5]
+    - text: Inoltre ci sarebbe troppa burocrazia e costi elevati.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert gesetzliche Grundlagen, um öffentliche Gaststätten zu verpflichten, mindestens 50 Prozent Schweizer Wein im Angebot zu führen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament die nötigen gesetzlichen Grundlagen vorzulegen, damit die öffentlichen Gaststätten in unserem Land verpflichtet werden, in ihrem Weinangebot mindestens 50 Prozent Schweizer Wein zu führen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, die Anforderung an das Weinangebot als Bedingung für die Erteilung eines Wirtepatents festzulegen.
+  quote: Um diese für unsere Wirtschaft wichtige Branche zu unterstützen, sollen die nötigen Massnahmen getroffen werden, beispielsweise indem für die Erteilung eines Wirtepatents die Anforderung aufgestellt wird, dass ein ausreichendes Angebot an Schweizer Weinen auf der Getränkekarte steht.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat stellt die vorgeschlagene Massnahme eine Einschränkung der verfassungsmässigen Wirtschaftsfreiheit dar.
+  quote: Die vom Motionär vorgeschlagene Massnahme stellt eine Einschränkung der durch die Verfassung garantierten Wirtschaftsfreiheit dar.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt an, dass die Massnahme mit dem internationalen Handelsrecht und den WTO-Verpflichtungen zur Inländerbehandlung unvereinbar sein könnte.
+  quote: Die vorgeschlagene Massnahme sollte auch mit dem internationalen Handelsrecht vereinbar sein. Insbesondere ist daran zu erinnern, dass die Schweiz nach dem Grundsatz der Inländerbehandlung im Rahmen der WTO-Verpflichtungen und der Freihandelsabkommen dazu angehalten ist, Erzeugnisse einer anderen Vertragspartei nicht weniger günstig zu behandeln als gleichartige Erzeugnisse nationalen Ursprungs.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Kontrolle von Vorgaben bei der Betriebsbewilligung zu hohem bürokratischem Aufwand und Kosten für Kantone und Betriebe führen.
+  quote: Die Einhaltung von Vorgaben bezüglich der Wahl von Weinen als Voraussetzung für die Erteilung einer Betriebsbewilligung ist nicht nur mit Bundes- und internationalem Recht unvereinbar, sondern müsste auch kontrolliert werden, was zu einem erheblichen bürokratischen Aufwand und hohen Kosten für Kantone und Betriebe führen würde.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: f66b902940a7
+    kindHashes:
+      teaser: 5bfd04e30377
+      summary: 3c9dd031cb0f
+      summaryEasy: 67d6d2a52087
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 6758
+      outputTokens: 1807
+      seconds: 13.0
+      calls: 3
+      chf: 0.009476
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«au moins 50 % de vins suisses»: Der deutsche Satz sagt nur ''Schweizer Wein anbieten'', nicht ''mindestens 50 Prozent'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«diploma di esercente»: Der deutsche Satz sagt ''Wirtepatent'', die Übersetzung sagt ''diploma di esercente'' (Lizenz des Betreibers). Das ist ein anderer Begriff mit anderer Bedeutung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«diploma di esercente»: Der deutsche Satz sagt ''Wirtepatent'', die Übersetzung sagt ''diploma di esercente'' (Lizenz des Betreibers). Das ist ein anderer Begriff mit anderer Bedeutung.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7768001ec5039e96
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233901
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11717
+    outputTokens: 1771
+    seconds: 25.1
+    calls: 5
+    chf: 0.003052
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

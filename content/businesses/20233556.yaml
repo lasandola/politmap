@@ -1,0 +1,225 @@
+# KI-Texte zu Geschäft 23.3556, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233556
+number: '23.3556'
+title:
+  de: Gesicherte Krankenversicherung für Auslandschweizerinnen und Auslandschweizer
+  fr: Garantir une couverture d'assurance-maladie pour les Suisses de l'étranger
+  it: Garantire l'assicurazione malattie agli svizzeri all'estero
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Fortführung der Grundversicherung für Auslandschweizerinnen und Auslandschweizer.
+      facts: [f2]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie Auslandschweizerinnen und Auslandschweizer die bisherige Grundversicherung auf freiwilliger Basis fortführen können, sofern sie über eine Anzahl Jahre Prämien einbezahlt haben.
+      facts: [f2]
+    - text: Laut Bundesrat endet die obligatorische Krankenversicherung grundsätzlich mit der Verlegung des Wohnsitzes ausserhalb der Schweiz, wobei Versicherer eine Fortdauer des Schutzes auf vertraglicher Basis anbieten können.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f3]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht.
+      facts: [f2]
+    - text: Es geht darum, wie Schweizer im Ausland ihre Grundversicherung freiwillig weiterführen können.
+      facts: [f2]
+    - text: Das gilt, wenn sie eine Anzahl Jahre Prämien bezahlt haben.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le maintien de l'assurance de base pour les Suisses de l'étranger.
+      facts: [f2]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière dont les Suisses de l'étranger peuvent prolonger leur assurance de base sur une base volontaire, pour autant qu'ils aient payé des primes pendant un certain nombre d'années.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'assurance obligatoire des soins prend en principe fin avec le transfert du domicile en dehors de la Suisse, bien que les assureurs puissent offrir le maintien de la couverture sur une base contractuelle.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f2]
+    - text: Il s'agit du maintien volontaire de l'assurance de base pour les Suisses à l'étranger.
+      facts: [f2]
+    - text: Cela concerne ceux qui ont payé des primes pendant plusieurs années.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter le postulat.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla continuazione dell'assicurazione di base per gli svizzeri all'estero.
+      facts: [f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come gli svizzeri all'estero possano continuare l'assicurazione di base su base volontaria, a condizione di aver versato i premi per un certo numero di anni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'assicurazione malattie obbligatoria cessa in linea di principio con il trasferimento del domicilio al di fuori della Svizzera, sebbene gli assicuratori possano offrire la continuazione della copertura su base contrattuale.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f3]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f2]
+    - text: Riguarda come gli svizzeri all'estero possano continuare l'assicurazione di base.
+      facts: [f2]
+    - text: Questo vale se hanno pagato i premi per alcuni anni.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft des Postulats weist darauf hin, dass ältere Menschen beim Wegzug in Länder ausserhalb der EU/EFTA oft Schwierigkeiten haben, eine private Krankenversicherung abzuschliessen.
+  quote: Der Beitritt für ältere Menschen ist für die Versicherungsgesellschaften aber aufgrund der möglichen höheren Gesundheitskosten nicht interessant und deshalb schwierig bis unmöglich, insbesondere bei bestehenden Vorerkrankungen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird gebeten, in einem Bericht aufzuzeigen, wie Auslandschweizerinnen und Auslandschweizer die bisherige Grundversicherung auf freiwilliger Basis fortführen können, sofern sie über eine Anzahl Jahre Prämien einbezahlt haben.
+  quote: Der Bundesrat wird gebeten in einem Bericht aufzuzeigen wie Auslandschweizerinnen und Auslandschweizer, die über eine Anzahl Jahre Prämien einbezahlt haben, auf freiwilliger Basis die bisherige Grundversicherung einer Schweizer Krankenkasse fortführen können.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat endet die obligatorische Krankenversicherung grundsätzlich mit der Verlegung des Wohnsitzes ausserhalb der Schweiz.
+  quote: Grundsätzlich endet mit Verlegung des Wohnsitzes ausserhalb der Schweiz, die obligatorische Krankenversicherung.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass Versicherer Personen, die der obligatorischen Krankenpflegeversicherung unterstellt waren, auf vertraglicher Basis eine Fortdauer des Versicherungsschutzes anbieten können.
+  quote: 'Zudem gibt es die Möglichkeit der «freiwilligen Krankenversicherung»: Versicherer können gemäss Artikel 7a KVV Personen, die der obligatorischen Krankenpflegeversicherung unterstellt waren, auf vertraglicher Basis eine Fortdauer des Versicherungsschutzes anbieten.'
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 8f207760dd80
+    kindHashes:
+      teaser: bb1f9a265ef6
+      summary: 0d4e32636f6f
+      summaryEasy: 643d6784d505
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5904
+      outputTokens: 1273
+      seconds: 11.1
+      calls: 3
+      chf: 0.007361
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:05+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:12ad14ed5364040c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233556
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10135
+    outputTokens: 1398
+    seconds: 18.7
+    calls: 4
+    chf: 0.002586
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

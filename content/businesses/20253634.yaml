@@ -134,6 +134,42 @@ checks:
     text: summaryEasy
     sentence: 2
     detail: 17 Wörter, Ziel 15
+  - check: office_form
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «EJPD» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «EJPD» ohne Vollname davor, Kürzel «EDA» ohne Vollname davor, alter Name «Eidgenössisches Volkswirtschaftsdepartement» ohne heutigen, Kürzel «EVD» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFJP» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFJP» ohne Vollname davor, Kürzel «DFAE» ohne Vollname davor, alter Name «Département fédéral de l''économie» ohne heutigen, Kürzel «DFE» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFGP» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFGP» ohne Vollname davor, Kürzel «DFAE» ohne Vollname davor, alter Name «Dipartimento federale dell''economia» ohne heutigen, Kürzel «DFE» ohne Vollname davor'
   ai:
     model:
       key: kimi-k2.6

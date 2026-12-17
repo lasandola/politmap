@@ -1,0 +1,298 @@
+# KI-Texte zu Geschäft 23.3726, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233726
+number: '23.3726'
+title:
+  de: Herstellung von Kunstfleisch verbieten
+  fr: Interdiction de production de viande artificielle
+  it: Vietare la produzione di carne coltivata
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein gesetzliches Verbot der Herstellung von Kunstfleisch aus Stammzellen in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert ein Verbot der Herstellung von Kunstfleisch aus Stammzellen in der Schweiz sowie strenge Sicherheitskontrollen für Importe.
+      facts: [f1, f2]
+    - text: Zudem soll der Bund Konsumenten über die gesundheitlichen Folgen informieren.
+      facts: [f3]
+    - text: Der Bundesrat hält ein vorsorgliches Verbot derzeit für nicht notwendig und nicht verhältnismässig und beantragt die Ablehnung der Motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Eine Motion will die Herstellung von Kunstfleisch aus Stammzellen in der Schweiz verbieten.
+      facts: [f1]
+    - text: Importe von Kunstfleisch sollen streng kontrolliert werden.
+      facts: [f2]
+    - text: Der Bund soll über die gesundheitlichen Folgen informieren.
+      facts: [f3]
+    - text: Der Bundesrat findet ein Verbot heute nicht notwendig.
+      facts: [f6]
+    - text: Er will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande l'interdiction législative de la production de viande artificielle à partir de cellules souches en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'interdiction de la production de viande artificielle à partir de cellules souches en Suisse ainsi que des contrôles de sécurité stricts pour les importations.
+      facts: [f1, f2]
+    - text: De plus, la Confédération doit informer les consommateurs sur les conséquences sanitaires.
+      facts: [f3]
+    - text: Le Conseil fédéral considère qu'une interdiction préventive n'est actuellement pas nécessaire ni proportionnée et propose le rejet de la motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Une motion veut interdire la production de viande artificielle en Suisse.
+      facts: [f1]
+    - text: Les importations de viande artificielle doivent être strictement contrôlées.
+      facts: [f2]
+    - text: La Confédération doit informer sur les conséquences pour la santé.
+      facts: [f3]
+    - text: Le Conseil fédéral juge une interdiction non nécessaire aujourd'hui.
+      facts: [f6]
+    - text: Il propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede il divieto legislativo della produzione di carne coltivata da cellule staminali in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede il divieto della produzione di carne coltivata da cellule staminali in Svizzera e severi controlli di sicurezza per le importazioni.
+      facts: [f1, f2]
+    - text: Inoltre, la Confederazione dovrebbe informare i consumatori sulle conseguenze per la salute.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che un divieto preventivo non sia attualmente necessario né proporzionato e propone di respingere la mozione.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Una mozione vuole vietare la produzione di carne coltivata in Svizzera.
+      facts: [f1]
+    - text: Le importazioni di carne coltivata devono essere controllate severamente.
+      facts: [f2]
+    - text: La Confederazione deve informare sulle conseguenze per la salute.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene un divieto oggi non necessario.
+      facts: [f6]
+    - text: Propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert ein gesetzliches Verbot der Herstellung von Kunstfleisch aus Stammzellen in der Schweiz.
+  quote: Der Bundesrat wird beauftragt, alle notwendigen gesetzlichen Massnahmen zu ergreifen, um die Herstellung von Kunstfleisch aus Stammzellen in der Schweiz zu verbieten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Import von Kunstfleisch soll strengen Sicherheitskontrollen unterliegen und die heimische Fleischproduktion nicht beeinträchtigen.
+  quote: Darüber hinaus soll jeglicher Import solcher Produkte strengen Kontrollen der Lebensmittelsicherheit unterliegen und darf unsere eigene Produktion von echtem Fleisch nicht beeinträchtigen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bund soll Konsumenten über die gesundheitlichen Folgen des Konsums von Kunstfleisch informieren.
+  quote: Schliesslich soll der Bund rasch dafür sorgen, dass Konsumentinnen und Konsumenten mit gründlichen und glaubwürdigen Studien über die gesundheitlichen Folgen des Konsums von Kunstfleisch informiert werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Verbot dem Gesundheitsschutz der Konsumenten sowie dem Schutz der Zuchtbetriebe dienen soll.
+  quote: Ziel dieses Verbots ist es, den Gesundheitsschutz der Konsumentinnen und Konsumenten zu gewährleisten, solange nicht alle gesundheitlichen Folgen eines solchen Konsums bekannt sind, sowie der Schutz unserer eigenen Zuchtbetriebe.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gelten Fleischalternativen aus kultivierten tierischen Stammzellen in der Schweiz und der EU als neuartiges Lebensmittel und sind bewilligungspflichtig.
+  quote: Fleischalternativen aus kultivierten tierischen Stammzellen gelten in der Schweiz wie in der Europäischen Union als neuartiges Lebensmittel (Novel Food). Da diese bis heute nicht Bestandteil der üblichen Ernährung sind und somit keine sichere Verwendungsgeschichte als Lebensmittel aufweisen, unterstehen sie zur Sicherheit der Konsumentinnen und Konsumenten einer Bewilligungspflicht
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält ein vorsorgliches Verbot der Technologie derzeit für nicht notwendig und nicht verhältnismässig.
+  quote: Ein vorsorgliches Verbot dieser Technologie ist heute mit Blick auf die Sicherheit der Konsumentinnen und Konsumenten sowie auf den Forschungsstandort Schweiz weder notwendig noch verhältnismässig.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: notwendig
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 6f71a3b88dc8
+    kindHashes:
+      teaser: 60bf379f62ba
+      summary: b0ca9b53501c
+      summaryEasy: e67493e431f2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5819
+      outputTokens: 1273
+      seconds: 7.9
+      calls: 3
+      chf: 0.00731
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«viande artificielle»: Der deutsche Satz sagt ausdrücklich ''Kunstfleisch aus Stammzellen'', die französische Übersetzung lässt ''aus Stammzellen'' weg und verallgemeinert den Gegenstand.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pour la santé»: Der deutsche Satz sagt ''über die gesundheitlichen Folgen informieren'', die französische Übersetzung fügt explizit ''pour la santé'' (für die Gesundheit) hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«coltivata»: Der deutsche Satz sagt ausdrücklich ''aus Stammzellen'', die italienische Übersetzung lässt diesen wichtigen Herstellungsaspekt weg.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6f9cab946cbfe1c9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233726
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9260
+    outputTokens: 1658
+    seconds: 17.4
+    calls: 4
+    chf: 0.002515
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

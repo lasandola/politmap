@@ -1,0 +1,281 @@
+# KI-Texte zu Geschäft 23.3509, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233509
+number: '23.3509'
+title:
+  de: Eidgenössische Zulassung zur Tätigkeit zulasten der OKP für in der Telemedizin tätige Ärztinnen und Ärzte
+  fr: Admission fédérale à pratiquer à la charge de l'AOS pour les télémédecins
+  it: Autorizzazione federale a esercitare la telemedicina a carico dell'AOMS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine schweizweit gültige Zulassung für telemedizinische Leistungen zulasten der OKP.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, um eine schweizweit gültige Zulassung für telemedizinische Leistungen zulasten der OKP einzuführen.
+      facts: [f1]
+    - text: Laut Begründung müssten telemedizinisch tätige Ärzte derzeit grundsätzlich in jedem Kanton zugelassen werden, in dem ihre Patienten wohnen.
+      facts: [f2]
+    - text: Eine eidgenössische Zulassung könnte laut Begründung die Digitalisierung im Gesundheitswesen fördern und ein ausreichendes Angebot sicherstellen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion will eine neue Regel für die Telemedizin.
+      facts: [f1]
+    - text: Ärzte sollen eine Zulassung für die ganze Schweiz bekommen.
+      facts: [f1]
+    - text: Diese Zulassung gilt für Leistungen zulasten der obligatorischen Krankenpflegeversicherung.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une admission valable dans toute la Suisse pour les prestations de télémédecine à charge de l'AOS.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi fédérale sur l'assurance-maladie afin d'introduire une autorisation de fournir des prestations de télémédecine à charge de l'assurance obligatoire des soins valable sur l'ensemble du territoire suisse.
+      facts: [f1]
+    - text: Selon le développement, les médecins pratiquant la télémédecine devraient actuellement, en principe, être admis à pratiquer à charge de l'assurance obligatoire des soins dans chaque canton où se situent les patients.
+      facts: [f2]
+    - text: Une admission fédérale pourrait, selon le développement, garantir le développement de la numérisation dans le domaine de la santé et assurer une offre suffisante.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion veut une nouvelle règle pour la télémédecine.
+      facts: [f1]
+    - text: Les médecins devraient recevoir une admission pour toute la Suisse.
+      facts: [f1]
+    - text: Cette admission s'applique aux prestations à charge de l'assurance obligatoire des soins.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un'autorizzazione valida in tutta la Svizzera per le prestazioni di telemedicina a carico dell'AOMS.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sull’assicurazione malattie per introdurre un’autorizzazione valida su tutto il territorio svizzero a fornire prestazioni di telemedicina a carico dell’AOMS.
+      facts: [f1]
+    - text: Secondo la motivazione, i medici che praticano la telemedicina dovrebbero attualmente essere autorizzati in linea di principio in ogni Cantone in cui risiedono i loro pazienti.
+      facts: [f2]
+    - text: Un’autorizzazione federale potrebbe, secondo la motivazione, favorire la digitalizzazione nel settore sanitario e garantire un’offerta sufficiente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione vuole una nuova regola per la telemedicina.
+      facts: [f1]
+    - text: I medici dovrebbero ricevere un'autorizzazione per tutta la Svizzera.
+      facts: [f1]
+    - text: Questa autorizzazione vale per le prestazioni a carico dell'AOMS.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Krankenversicherungsgesetzes zur Einführung einer schweizweit gültigen Zulassung für telemedizinische Leistungen zulasten der OKP.
+  quote: Der Bundesrat wird beauftragt, eine Änderung des Bundesgesetzes über die Krankenversicherung (KVG) vorzulegen, mit der eine Zulassung für die Erbringung von telemedizinischen Leistungen zulasten der obligatorischen Krankenpflegeversicherung (OKP) eingeführt wird, die in der ganzen Schweiz gilt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass telemedizinisch tätige Ärzte derzeit grundsätzlich in jedem Kanton zugelassen werden müssen, in dem ihre Patienten wohnen.
+  quote: Da sich die Dienstleistungen nicht an Versicherte eines bestimmten Kantons richten, sondern an alle Versicherten in der Schweiz, müssen die telemedizinisch tätigen Ärztinnen und Ärzte im Prinzip in jedem einzelnen Kanton, in dem ihre Patientinnen und Patienten wohnen, zur Tätigkeit zulasten der OKP zugelassen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung könnte eine eidgenössische Zulassung parallel zu den kantonalen Zulassungen die Digitalisierung im Gesundheitswesen fördern und ein ausreichendes Angebot sicherstellen.
+  quote: Mit einer spezifischen eidgenössischen Zulassung zur Tätigkeit zulasten der OKP für die Telemedizin, die parallel zu den 26 kantonalen Zulassungen bestünde, könnte der Bund ein ausreichendes Angebot an telemedizinischen Leistungen sicherstellen und die Digitalisierung im Gesundheitswesen voranbringen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat können Versicherte Ärzte in anderen Kantonen konsultieren, ohne dass diese im Wohnkanton der Patienten eine Zulassung benötigen.
+  quote: Die Versicherten können somit Ärztinnen und Ärzte in anderen Kantonen konsultieren, ohne dass diese in dem Kanton, in dem ihre Patientinnen und Patienten wohnen, eine Zulassung einholen müssen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die Berechnung der Höchstzahlen für Ärzte bereits die Inanspruchnahme ausserkantonaler Leistungen inklusive Telemedizin berücksichtigt.
+  quote: Die Methode zur Berechnung der Höchstzahlen für Ärztinnen und Ärzte berücksichtigt somit auch die Inanspruchnahme ausserkantonaler Leistungen, einschliesslich der Telemedizin.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 676 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ed6203f3891f
+    kindHashes:
+      teaser: 47edb6aebb58
+      summary: 3fd162264e17
+      summaryEasy: ac9ce1671d9b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 18482
+      outputTokens: 5041
+      seconds: 61.6
+      calls: 9
+      chf: 0.026212
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», nicht «secondo la motivazione» – aber laut Begriffsliste ist «motivazione» die amtliche italienische Bezeichnung für «Begründung». Daher ok.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:da4f784eae798bdb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233509
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25850
+    outputTokens: 2428
+    seconds: 33.6
+    calls: 10
+    chf: 0.006141
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«können sie Leistungen über die obligatorische Krankenpflegeversicherung abrechnen»: Das Zitat spricht von Zulassung für die Erbringung von Leistungen zulasten der OKP, der Satz leitet daraus ab, dass dann Leistungen über die OKP abgerechnet werden können; dies ist eine sinnvolle Schlussfolgerung aus dem Zulassungszweck, aber keine explizit im Zitat genannte Tatsache.'
+    previous:
+      de.summaryEasy.3: Dann können sie Leistungen über die obligatorische Krankenpflegeversicherung abrechnen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert eine Änderung des Krankenversicherungsgesetzes, um eine schweizweit gültige Zulassung für telemedizinische Leistungen zulasten der obligatorischen Krankenpflegeversicherung (OKP) einzuführen.
+      - Laut Begründung müssten telemedizinisch tätige Ärzte derzeit grundsätzlich in jedem Kanton zugelassen werden, in dem ihre Patienten wohnen.
+      - Der Bundesrat gibt an, dass Versicherte Ärzte in anderen Kantonen ohne Zulassung im Wohnkanton konsultieren können.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8066
+        outputTokens: 714
+        seconds: 8.9
+        calls: 3
+        chf: 0.001899
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6182
+        outputTokens: 1294
+        seconds: 22.7
+        calls: 3
+        chf: 0.007591
+        structuredOutput: json_schema

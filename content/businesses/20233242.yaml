@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 23.3242, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233242
+number: '23.3242'
+title:
+  de: Wie kann die Prävention von arbeitsbedingten Erkrankungen gestärkt werden?
+  fr: Quelles pistes pour renforcer la prévention des maladies liées au travail?
+  it: Quali strategie per rafforzare la prevenzione delle malattie correlate al lavoro?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht und eine Strategie zur Prävention von arbeitsbedingten Erkrankungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht zur Situation in der Schweiz im Vergleich zur EU sowie eine Strategie zur Prävention von Krankheiten aufgrund psychosozialer Risiken am Arbeitsplatz.
+      facts: [f1]
+    - text: Laut Begründung gibt es Formen von Muskel-Skelett-Erkrankungen, bei denen der beruflich bedingten Exposition nicht eindeutig eine Verursachung von mindestens 75 Prozent zugeschrieben werden kann.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über Krankheiten am Arbeitsplatz.
+      facts: [f1]
+    - text: Der Bericht soll die Schweiz mit der Europäischen Union vergleichen.
+      facts: [f1]
+    - text: Es wird eine Strategie gegen Krankheiten durch psychosoziale Risiken verlangt.
+      facts: [f1]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport et une stratégie sur la prévention des maladies liées au travail.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la situation en Suisse en comparaison avec l'UE ainsi qu'une stratégie de prévention des maladies dues aux risques psychosociaux au travail.
+      facts: [f1]
+    - text: Selon le développement, il existe des formes de troubles musculo-squelettiques pour lesquelles une causalité d'au moins 75 % liée à l'exposition professionnelle ne peut pas être démontrée clairement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les maladies au travail.
+      facts: [f1]
+    - text: Le rapport doit comparer la Suisse avec l'Union européenne.
+      facts: [f1]
+    - text: Une stratégie contre les maladies dues aux risques psychosociaux est demandée.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto e una strategia per la prevenzione delle malattie correlate al lavoro.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla situazione in Svizzera in confronto all'UE, nonché una strategia per la prevenzione delle malattie dovute ai rischi psicosociali sul lavoro.
+      facts: [f1]
+    - text: Secondo la motivazione, esistono forme di disturbi muscolo-scheletrici per i quali non è sempre possibile attribuire una causalità di almeno il 75 per cento all'esposizione professionale.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulle malattie sul posto di lavoro.
+      facts: [f1]
+    - text: Il rapporto deve confrontare la Svizzera con l'Unione europea.
+      facts: [f1]
+    - text: Viene chiesta una strategia contro le malattie da rischi psicosociali.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft des Postulats bittet den Bundesrat um einen Bericht zur Situation in der Schweiz im Vergleich zur EU sowie um eine Strategie zur Prävention von Krankheiten aufgrund psychosozialer Risiken am Arbeitsplatz.
+  quote: Daher bitte ich den Bundesrat, einen Bericht auszuarbeiten, der eine Bestandsaufnahme der Situation in der Schweiz im Vergleich zur Europäischen Union ermöglicht sowie eine spezifische Strategie zur Prävention von Krankheiten aufgrund psychosozialer Risiken am Arbeitsplatz präsentiert.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung werden viele Muskel-Skelett-Erkrankungen nicht anerkannt, wenn die berufliche Exposition nicht eindeutig einer Verursachung von mindestens 75 Prozent zugeschrieben werden kann.
+  quote: Dabei geht es um Formen von MSE, bei denen der beruflich bedingten Exposition nicht eindeutig eine Verursachung von mindestens 75 Prozent zugeschrieben werden kann, da die Ursachen der Beschwerden oft vielfältig sind (wie beispielsweise bei Rückenschmerzen).
+- id: f3
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass zwischen 2016 und 2020 durchschnittlich zwölf Fälle mit psychischen Problemen pro Jahr als Berufskrankheiten gemeldet und neun davon abgelehnt wurden.
+  quote: Über die Jahre 2016 bis 2020 wurden den Unfallversicherern durchschnittlich 12 Fälle pro Jahr mit psychischen Problemen als Berufskrankheiten gemeldet. Davon wurden durchschnittlich neun Fälle pro Jahr abgelehnt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Anerkennung von Erschöpfungszuständen im Katalog der Berufskrankheiten nicht zielführend, da diese meist ein multifaktorielles Krankheitsbild darstellen.
+  quote: Zu versuchen, den Katalog der Berufskrankheiten gemäss Anhang 1 UVV um "Erschöpfungszustände am Arbeitsplatz" zu ergänzen, wäre allerdings nicht zielführend, da solche Gesundheitsbeeinträchtigungen regelmässig ein multifaktorielles Krankheitsbild darstellen und dadurch das Kausalitätsprinzip des UVG durchbrochen werden würde.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c04c8d7fd01f
+    kindHashes:
+      teaser: 334445ac57c6
+      summary: 3d4a51c100da
+      summaryEasy: d33bc5ed9af1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13654
+      outputTokens: 6174
+      seconds: 62.5
+      calls: 7
+      chf: 0.026714
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«pour lesquelles une causalité d''au moins 75 % liée à l''exposition professionnelle ne peut pas être démontrée clairement»: Der deutsche Satz sagt, dass der beruflich bedingten Exposition nicht eindeutig eine Verursachung von mindestens 75 Prozent zugeschrieben werden kann. Die Übersetzung kehrt die Negation um: Sie sagt, dass eine Kausalität von mindestens 75 % nicht nachgewiesen werden kann, statt dass der Exposition keine 75%ige Verursachung zugeschrieben werden kann.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«non è sempre possibile»: Der deutsche Satz sagt, es ist nicht eindeutig möglich, die Kausalität zuzuschreiben; die Übersetzung sagt, es ist nicht immer möglich. «Nicht eindeutig» ≠ «nicht immer».'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:57+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:57e58183457bcbb3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233242
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23774
+    outputTokens: 1624
+    seconds: 27.3
+    calls: 7
+    chf: 0.005404
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«nicht anerkannt»: Das Zitat aus der Begründung sagt, dass bei bestimmten MSE-Formen der beruflichen Exposition nicht eindeutig eine Verursachung von mindestens 75 Prozent zugeschrieben werden kann; der Satz sagt, dass viele Muskel-Skelett-Erkrankungen nicht anerkannt werden, wenn diese 75-Prozent-Zuschreibung nicht gegeben ist – das ist eine andere Aussage als im Zitat, wo es um die fehlende eindeutige Zuschreibbarkeit der Ursache geht, nicht um eine Nichtanerkennung als Bedingung.'
+    previous:
+      de.summary.2: Laut Begründung werden viele Muskel-Skelett-Erkrankungen nicht anerkannt, wenn die berufliche Exposition nicht eindeutig einer Verursachung von mindestens 75 Prozent zugeschrieben werden kann.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

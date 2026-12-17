@@ -1,0 +1,226 @@
+# KI-Texte zu Geschäft 22.4062, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224062
+number: '22.4062'
+title:
+  de: Höhere Strompreise für die Gemeinden und die Unternehmen des Service public. Für eine Rückkehr in die Grundversorgung
+  fr: Hausse des prix de l'électricité pour les collectivités et le service publics. Pour un retour au marché régulé
+  it: Aumento dei prezzi dell'energia elettrica per i Comuni e le aziende di pubblica utilità. Per un ritorno al mercato tutelato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt Massnahmen, die Gemeinden und Unternehmen des Service public eine Rückkehr in die Grundversorgung ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen, damit Gemeinden und Unternehmen des Service public, die den freien Markt gewählt haben, für ihren eigenen Verbrauch in die Grundversorgung zurückkehren können.
+      facts: [f1]
+    - text: Die Rückkehr soll an die Bedingung geknüpft sein, dass Mehrkosten für andere Verbraucher in der Grundversorgung ausgeglichen werden.
+      facts: [f2]
+    - text: Laut Begründung könnten Gemeinden und Unternehmen des Service public sonst Leistungen abbauen oder teurer anbieten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Die Motion will eine Regelung für Gemeinden und Unternehmen des Service public.
+      facts: [f1]
+    - text: Diese sollen für ihren Strom wieder in die Grundversorgung zurückkehren können.
+      facts: [f1]
+    - text: Das gilt nur, wenn sie die Mehrkosten für andere Kunden ausgleichen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande des mesures permettant aux communes et aux services publics de revenir à l'approvisionnement de base.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures permettant aux communes et aux services publics ayant opté pour le marché libre de réintégrer l'approvisionnement de base pour leur propre consommation.
+      facts: [f1]
+    - text: Ce retour devrait être conditionné à la compensation des surcoûts pour les autres consommateurs de l'approvisionnement de base.
+      facts: [f2]
+    - text: Selon le développement, les communes et les services publics pourraient autrement réduire les prestations ou les proposer à des prix plus élevés.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: La motion veut une règle pour les communes et les services publics.
+      facts: [f1]
+    - text: Ils devraient pouvoir revenir à l'approvisionnement de base pour leur courant.
+      facts: [f1]
+    - text: Cela ne vaut que s'ils compensent les surcoûts pour les autres clients.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede misure che consentano ai Comuni e alle aziende di pubblica utilità di tornare al servizio universale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure affinché i Comuni e le aziende di pubblica utilità che hanno scelto il mercato libero possano tornare al servizio universale per il proprio consumo.
+      facts: [f1]
+    - text: Il ritorno deve essere vincolato alla condizione che i costi aggiuntivi per gli altri consumatori in regime di servizio universale siano compensati.
+      facts: [f2]
+    - text: Secondo la motivazione, i Comuni e le aziende di pubblica utilità potrebbero altrimenti ridurre le prestazioni o offrirle a prezzi più alti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: La mozione vuole una regola per i Comuni e le aziende di pubblica utilità.
+      facts: [f1]
+    - text: Questi dovrebbero poter tornare al servizio universale per la loro elettricità.
+      facts: [f1]
+    - text: Questo vale solo se compensano i costi aggiuntivi per altri clienti.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen, die es Gemeinden und Unternehmen des Service public, die den freien Markt gewählt haben, ermöglichen, für ihren eigenen Verbrauch in die Grundversorgung zurückzukehren.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu ergreifen oder vorzuschlagen, die es den Gemeinden und den Unternehmen des Service public, die sich bei der Stromlieferung für den freien Markt entschieden haben, ermöglichen, in Bezug auf ihren eigenen Verbrauch in die Grundversorgung zurückzukehren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Rückkehr in die Grundversorgung soll an die Bedingung geknüpft sein, dass die entstandenen Mehrkosten für andere Verbraucher in der Grundversorgung ausgeglichen werden.
+  quote: Diese Rückkehr sollte endgültig und an die Bedingung geknüpft sein, dass ein Beitrag geleistet wird, der die entstandenen Mehrkosten für die anderen Verbraucherinnen und Verbraucher in der Grundversorgung ausgleicht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Gemeinden und Unternehmen des Service public aufgrund massiver Preissteigerungen ihre Leistungen für die Bevölkerung abbauen oder teurer anbieten könnten.
+  quote: Sie sehen sich heute mit massiven Preissteigerungen konfrontiert. Um die zusätzlichen Kosten zu finanzieren, könnten diese ihre Leistungen für die Bevölkerung abbauen oder ihre Leistungen zu höheren Preisen anbieten.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die Rückkehr in die Grundversorgung aufgrund von potenziellen Vollzugsproblemen und unerwünschten Nebenwirkungen verworfen.
+  quote: Er hat diese - wie andere Massnahmen auch - aufgrund von potenziellen Vollzugsproblemen und unerwünschten Nebenwirkungen verworfen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die vorgeschlagene Kompensation von Strommehrkosten durch die Senkung kommunaler Steuern oder Gebühren als nicht realisierbar.
+  quote: Als nicht realisierbar erachtet der Bundesrat die vorgeschlagene Kompensation von Strommehrkosten bestehender Grundversorgungskundinnen und -kunden durch die Senkung kommunaler Steuern oder Gebühren.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 065bdd2688fa
+    kindHashes:
+      teaser: 98d28d02ed76
+      summary: 471c68f81a36
+      summaryEasy: 1f43574cb29a
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6097
+      outputTokens: 1416
+      seconds: 12.3
+      calls: 3
+      chf: 0.007906
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:89e865a9599b2b1d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224062
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: elcom
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Eidgenössische Elektrizitätskommission
+      abbreviation: ElCom
+    fr:
+      name: Commission fédérale de l'électricité
+      abbreviation: ElCom
+    it:
+      name: Commissione federale dell'energia elettrica
+      abbreviation: ElCom
+  usage:
+    inputTokens: 9783
+    outputTokens: 1474
+    seconds: 21.4
+    calls: 4
+    chf: 0.002546
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

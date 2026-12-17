@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 24.3233, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243233
+number: '24.3233'
+title:
+  de: Überprüfung der staatlichen Leistungen. Konzentration der Kräfte
+  fr: Faire le tri entre les prestations fournies par l'État afin de permettre à celui-ci de se concentrer sur l'essentiel
+  it: Verificare le prestazioni statali, in modo da poter concentrare le risorse
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung, ob Private staatliche Leistungen effizienter erbringen können.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, gemeinsam mit den Kantonen und externer Begleitung zu prüfen, ob Private staatliche Leistungen effizienter, kostengünstiger und qualitativ besser erbringen können.
+      facts: [f1]
+    - text: Hoheitliche Leistungen in Bereichen wie Recht, Bildung und Sicherheit sind von dieser Prüfung ausgenommen.
+      facts: [f2]
+    - text: Laut Begründung sollen beispielsweise IT-Dienstleistungen, Druck und der Strassenunterhalt geprüft werden, um die Staatsquote zu senken und dem Fachkräftemangel entgegenzuwirken.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung von staatlichen Leistungen.
+      facts: [f1]
+    - text: Der Bundesrat soll prüfen, ob Private diese Aufgaben besser und günstiger erledigen können.
+      facts: [f1]
+    - text: Aufgaben in den Bereichen Recht, Bildung und Sicherheit sind nicht Teil dieser Prüfung.
+      facts: [f2]
+    - text: Laut Begründung sind Beispiele der Strassenunterhalt oder IT-Dienstleistungen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner si des privés peuvent fournir des prestations étatiques plus efficacement.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner, en collaboration avec les cantons et un accompagnement externe, si des entreprises privées pourraient fournir des prestations étatiques de manière plus efficace, plus économique et avec une meilleure qualité.
+      facts: [f1]
+    - text: Les prestations relevant de la puissance publique dans des domaines tels que le droit, la formation et la sécurité sont exclues de cet examen.
+      facts: [f2]
+    - text: Selon le développement, des prestations telles que les services informatiques, l'impression et l'entretien des routes devraient être examinées afin de réduire la quote-part de l'État et de lutter contre la pénurie de personnel qualifié.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un examen des prestations de l'État.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner si des privés peuvent mieux et moins cher faire ces tâches.
+      facts: [f1]
+    - text: Le droit, la formation et la sécurité ne font pas partie de cet examen.
+      facts: [f2]
+    - text: Selon le développement, l'entretien des routes ou les services informatiques sont des exemples.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di verificare se i privati possano fornire prestazioni statali in modo più efficiente.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di verificare, insieme ai Cantoni e con un supporto esterno, se i privati possano fornire prestazioni statali in modo più efficiente, economico e con una qualità superiore.
+      facts: [f1]
+    - text: Le prestazioni sovrane in settori quali il diritto, la formazione e la sicurezza sono escluse da questa verifica.
+      facts: [f2]
+    - text: Secondo la motivazione, dovrebbero essere verificate, ad esempio, le prestazioni informatiche, le attività di stampa e la manutenzione delle strade, al fine di ridurre la quota di spesa pubblica e contrastare la carenza di personale qualificato.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede una verifica delle prestazioni statali.
+      facts: [f1]
+    - text: Il Consiglio federale deve verificare se i privati possono svolgere questi compiti meglio e a costi inferiori.
+      facts: [f1]
+    - text: I compiti in ambito giuridico, educativo e di sicurezza non fanno parte di questa verifica.
+      facts: [f2]
+    - text: Secondo la motivazione, esempi sono la manutenzione delle strade o i servizi informatici.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gemeinsam mit den Kantonen und externer Begleitung prüfen, ob staatliche Leistungen effizienter durch Private erbracht werden können.
+  quote: Der Bundesrat wird aufgefordert zusammen mit den Kantonen sowie einer unabhängigen externen Begleitung alle staatlichen Leistungen dahingehend zu prüfen, ob Private diese Leistungen nicht effizienter, kostengünstiger und qualitativ besser erbringen können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Hoheitliche Leistungen in Bereichen wie Recht, Bildung und Sicherheit sind von dieser Prüfung ausgenommen.
+  quote: Ausgenommen sind hoheitliche Leistungen etwa im Bereich Sicherheit, Bildung und Recht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung nennt als Beispiele für auszulagernde Leistungen IT-Dienstleistungen, Druck und den Strassenunterhalt.
+  quote: Es geht hierbei beispielsweise um Strassenunterhalt, IT-Dienstleistungen, Druck, etc.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der Massnahme ist die Senkung der Staatsquote und die Bekämpfung des Fachkräftemangels.
+  quote: Ziel sollte es sein, dass damit die Staatsquote gesenkt wird und dem Fachkräftemangel entgegengehalten werden kann.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat führt er im Jahr 2024 eine umfassende Überprüfung von Aufgaben und Subventionen durch, um strukturelle Defizite im Haushalt zu beheben.
+  quote: Der Bundesrat hat beschlossen, im 2024 eine grundlegende Aufgaben- und Subventionsüberprüfung durchzuführen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 688 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 632 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: a50c89dabf85
+    kindHashes:
+      teaser: aa3f3cf24465
+      summary: 735931fee782
+      summaryEasy: da2f87cdbba7
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6075
+      outputTokens: 1671
+      seconds: 8.9
+      calls: 3
+      chf: 0.008658
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«en collaboration avec les cantons et un accompagnement externe»: Der deutsche Satz nennt keine Kollaboration mit Kantonen und externer Begleitung als Teil des zu prüfenden Antrags, sondern als bereits im Postulat enthaltene Forderung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«devraient être examinées»: Der deutsche Satz sagt «sollen geprüft werden», was eine Verpflichtung/Pflicht ausdrückt, während «devraient» im Französischen eine Empfehlung oder einen weniger zwingenden Charakter hat – dies ist jedoch laut Anweisung bei Zeitform/Modus kein Befund. Doch «afin de réduire» und «lutter contre» stellen dar, dass die Prüfung selbst diese Ziele verfolgt, während der deutsche Satz die Ziele «Staatsquote senken» und «Fachkräftemangel entgegenwirken» als Folgen der Prüfung darstellt. Dies ist inhaltlich äquivalent. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«l''entretien des routes ou les services informatiques»: Der deutsche Satz nennt «der Strassenunterhalt oder IT-Dienstleistungen» als Beispiele, wobei «oder» im Deutschen hier als Aufzählung mit «oder» zu verstehen ist. Die französische Übersetzung mit «ou» entspricht diesem «oder». Kein Befund. Doch: Der deutsche Satz sagt «Beispiele der Strassenunterhalt oder IT-Dienstleistungen», was bedeutet, dass diese Beispiele sind. Die französische Übersetzung «sont des exemples» entspricht diesem. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la quota di spesa pubblica»: Der deutsche Satz sagt ''Staatsquote'', nicht ''öffentliche Ausgabenquote'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:55+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3da9e4bad27d6986
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243233
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10584
+    outputTokens: 1514
+    seconds: 16.5
+    calls: 5
+    chf: 0.002722
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,234 @@
+# KI-Texte zu Geschäft 24.3123, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243123
+number: '24.3123'
+title:
+  de: Anforderungen, Eignung, Ausbildung und Prüfung von Assistenzhunden
+  fr: Chiens d'assistance. Exigences, aptitude, formation et examen
+  it: Requisiti, capacità, addestramento ed esame dei cani d'accompagnamento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Anforderungen an Eignung, Ausbildung und Prüfung von Assistenzhunden.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie Anforderungen an Eignung, Ausbildung und Prüfung von Assistenzhunden geregelt sind und wo Verbesserungspotenzial besteht.
+      facts: [f1]
+    - text: Laut Begründung gibt es derzeit keine Regelungen über die Zulassung von Assistenzhunden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Assistenzhunde.
+      facts: [f1]
+    - text: Es geht um die Eignung, die Ausbildung und die Prüfung dieser Hunde.
+      facts: [f1]
+    - text: Laut Begründung gibt es heute keine Regeln für die Zulassung von Assistenzhunden.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les exigences d'aptitude, de formation et d'examen des chiens d'assistance.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière dont les exigences concernant l'aptitude, la formation et l'examen des chiens d'assistance sont réglementées et où se situe le potentiel d'amélioration.
+      facts: [f1]
+    - text: Selon le développement, il n'existe actuellement aucune réglementation concernant la certification des chiens d'assistance.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral sur les chiens d'assistance.
+      facts: [f1]
+    - text: Il s'agit de l'aptitude, de la formation et de l'examen de ces chiens.
+      facts: [f1]
+    - text: Selon le développement, il n'y a pas de règles pour la certification des chiens d'assistance.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sui requisiti di capacità, addestramento ed esame dei cani d'accompagnamento.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come sono disciplinati i requisiti quali la capacità, l'addestramento e l'esame dei cani d'accompagnamento e dove vi siano margini di miglioramento.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente non esiste alcuna regolamentazione relativa all'abilitazione dei cani d'accompagnamento.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sui cani d'accompagnamento.
+      facts: [f1]
+    - text: Riguarda la capacità, l'addestramento e l'esame di questi cani.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi non ci sono regole per l'abilitazione dei cani d'accompagnamento.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll aufzeigen, wie Anforderungen an Eignung, Ausbildung und Prüfung von Assistenzhunden geregelt sind und wo es Verbesserungspotenzial gibt.
+  quote: Der Bundesrat wird beauftragt, aufzuzeigen, wie die Anforderungen wie Eignung, Ausbildung und Prüfung von Assistenzhunden geregelt sind und wo Verbesserungspotenzial besteht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es derzeit keine Regelungen über die Zulassung von Assistenzhunden gibt.
+  quote: Heute gibt es keine Regelungen über die Zulassung von Assistenzhunden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung beträgt die Pauschalentschädigung der Invalidenversicherung für Anschaffungs-, Futter- und Tierarztkosten CHF 15'000.
+  quote: Der derzeitige Pauschalbetrag als Entschädigung für Anschaffungs- Futter- und Tierarztkosten beläuft sich auf CHF 15'000 und wird erst zum Zeitpunkt der Abgabe des Hundes oder dem Abschluss der Ausbildung erstattet.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird eine Zertifizierung der Abgabestelle durch Assistance Dogs International vorausgesetzt, wenn Assistenzhunde als Hilfsmittel anerkannt und von der Invalidenversicherung mitfinanziert sind.
+  quote: In den Fällen, in denen Assistenzhunde als Hilfsmittel anerkannt und von der Invalidenversicherung mitfinanziert sind, wird eine Zertifizierung der Abgabestelle durch die Organisation Assistance Dogs International (ADI) vorausgesetzt
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 1393befcc433
+    kindHashes:
+      teaser: 91c1c2aaf6ce
+      summary: 411c67d230db
+      summaryEasy: 7dc0be541d6b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5446
+      outputTokens: 1012
+      seconds: 5.5
+      calls: 3
+      chf: 0.006304
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5204/20261211T151537Z
+  downloadedAt: '2026-12-11T15:16:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d37234928063d151
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243123
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8325
+    outputTokens: 1296
+    seconds: 12.6
+    calls: 4
+    chf: 0.002183
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

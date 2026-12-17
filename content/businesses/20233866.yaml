@@ -1,0 +1,360 @@
+# KI-Texte zu Geschäft 23.3866, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233866
+number: '23.3866'
+title:
+  de: Eine schweizerische Halbleiterstrategie (Swiss Chip Strategy)
+  fr: Une stratégie suisse pour les semi-conducteurs (Swiss Chip Strategy)
+  it: Una strategia svizzera per i semiconduttori (Swiss Chip Strategy)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Analyse der Halbleiterindustrie und Vorschläge für eine Strategie.
+      facts: [f1, f2]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Situation der Halbleiterindustrie sowie die Risiken und Chancen aktueller Entwicklungen und des Decoupling der Produktionsketten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f4]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über die Halbleiterindustrie.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral une analyse de l'industrie des semi-conducteurs et des propositions pour une stratégie.
+      facts: [f1, f2]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la situation de l'industrie des semi-conducteurs ainsi que sur les risques et les chances des développements actuels et du « decoupling » des chaînes de production.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur l'industrie des semi-conducteurs.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un'analisi dell'industria dei semiconduttori e proposte per una strategia.
+      facts: [f1, f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla situazione dell'industria dei semiconduttori, nonché sui rischi e le opportunità degli sviluppi attuali e del decoupling delle filiere produttive.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sull'industria dei semiconduttori.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft ersucht den Bundesrat, die Situation der Halbleiterindustrie sowie die Risiken und Chancen aktueller Entwicklungen und des Decoupling der Produktionsketten zu analysieren.
+  quote: Ich ersuche den Bundesrat, die Situation zu analysieren, insbesondere die Risiken und Chancen der jüngsten Entwicklungen. Zudem soll er das Risiko analysieren, das mit dem «Decoupling» der Produktionsketten verbunden ist.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert einen Bericht an das Parlament mit Vorschlägen zur Förderung der Innovation und zur Verbesserung der Rahmenbedingungen für betroffene Unternehmen.
+  quote: Es soll dem Parlament einen Bericht vorgelegt werden, der Vorschläge enthält, insbesondere zur Verbesserung der Rahmenbedingungen für die betroffenen Unternehmen und zur Förderung der Innovation (Swiss Chip Strategy).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Subventionsprogramme der EU und der USA in zweistelliger Milliardenhöhe die Schweizer Akteure bedrohen und Wettbewerbsverzerrungen verursachen könnten.
+  quote: Die oben genannten internationalen Programme bedrohen jedoch die Schweizer Akteure; es besteht ein hohes Risiko für Wettbewerbsverzerrungen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine eigenständige Swiss Chips Strategie keinen Mehrwert bieten und zu Doppelspurigkeiten führen.
+  quote: Eine eigenständige Swiss Chips Strategie würde zu Doppelspurigkeiten führen und hätte keinen Mehrwert.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat plant, im nächsten Lagebericht zur Schweizer Volkswirtschaft eine Analyse der Auswirkungen aktueller industriepolitischer Programme der USA und der EU vorzunehmen.
+  quote: Der Bundesrat wird im nächsten Lagebericht zur Schweizer Volkswirtschaft eine übergeordnete Analyse der Wirkungskanäle und Auswirkungen der aktuellen industriepolitischen Programme der USA und der EU vornehmen.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat hat eine Übergangsmassnahme im Halbleitersektor mit einer maximalen Fördersumme von 26 Mio. CHF lanciert, die sich primär an Schweizer Hochschulforschungsstätten richtet.
+  quote: Die Übergangsmassnahme mit einer maximalen Fördersumme von 26 Mio. CHF wird auf die geplanten europäischen Aktivitäten abgestimmt und baut gleichzeitig auf den Stärken der Schweiz in der Halbleiterforschung auf.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 42.5, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c756bff41dfe
+    kindHashes:
+      teaser: c8933f322a00
+      summary: a94a00b4abaa
+      summaryEasy: aa1fa664349a
+    sentences: 12
+    findings: []
+    usage:
+      inputTokens: 5437
+      outputTokens: 564
+      seconds: 3.8
+      calls: 3
+      chf: 0.004954
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:26+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:12c2630d0ec10e58
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233866
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14602
+    outputTokens: 1151
+    seconds: 17.6
+    calls: 5
+    chf: 0.003381
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

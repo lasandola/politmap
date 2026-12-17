@@ -1,0 +1,268 @@
+# KI-Texte zu Geschäft 23.3820, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233820
+number: '23.3820'
+title:
+  de: Vorsorge für die ökologische berufliche Umorientierung
+  fr: Prévoyance de réorientation écologique professionnelle
+  it: Introdurre una previdenza professionale di riorientamento ecologico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Ausweitung der Erwerbsersatzordnung für eine nachhaltige berufliche Umorientierung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Erwerbsersatzordnung so auszuweiten, dass Personen, die beruflich von menschengemachten Umweltbeeinträchtigungen, namentlich dem Klimawandel, betroffen sind, eine nachhaltige berufliche Umorientierung vorgeschlagen wird. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Eine Motion will die Erwerbsersatzordnung ändern.
+      facts: [f1]
+    - text: Menschen sollen Hilfe bei einem Berufswechsel bekommen.
+      facts: [f1]
+    - text: Das gilt für Personen, die durch den Klimawandel oder Umweltprobleme betroffen sind.
+      facts: [f1]
+    - text: Auch Personen, die Sozialversicherungen beziehen, sollen einbezogen werden.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une motion demande d'élargir les APG pour une réorientation professionnelle durable.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'élargir les APG de sorte qu'une réorientation professionnelle durable soit proposée aux personnes touchées professionnellement par les atteintes à l'environnement dues aux activités humaines, notamment le changement climatique. Le Conseil fédéral propose le rejet.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Une motion veut modifier les APG.
+      facts: [f1]
+    - text: Des personnes devraient recevoir de l'aide pour changer de métier.
+      facts: [f1]
+    - text: Cela concerne les personnes touchées par le changement climatique ou des problèmes environnementaux.
+      facts: [f1]
+    - text: Les personnes recevant des assurances sociales devraient aussi être incluses.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Una mozione chiede di estendere le IPG per un riorientamento professionale sostenibile.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di estendere il diritto alle IPG in modo che alle persone colpite professionalmente da danni ambientali causati dalle attività umane, in particolare dai cambiamenti climatici, venga offerto un riorientamento professionale conforme ai principi della sostenibilità. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f4]
+    summaryEasy:
+    - text: Una mozione vuole cambiare le IPG.
+      facts: [f1]
+    - text: Le persone dovrebbero ricevere aiuto per cambiare lavoro.
+      facts: [f1]
+    - text: Questo vale per chi è colpito dal cambiamento climatico o da problemi ambientali.
+      facts: [f1]
+    - text: Devono essere incluse anche le persone che ricevono prestazioni delle assicurazioni sociali.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Ausweitung der Erwerbsersatzordnung, um Personen, die durch menschengemachte Umweltbeeinträchtigungen oder politische Massnahmen der ökologischen Wende betroffen sind, eine nachhaltige berufliche Umorientierung vorzuschlagen.
+  quote: 'Der Bundesrat wird beauftragt, die Erwerbsersatzordnung wie folgt auszuweiten: - Eine neue Versicherung schlägt jeder Person, die beruflich von menschengemachten Umweltbeeinträchtigungen, namentlich dem Klimawandel, betroffen ist, eine berufliche Umorientierung nach den Grundsätzen der Nachhaltigkeit vor.'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die vorgeschlagene Massnahme soll auch alle aktuellen und zukünftigen Bezugspersonen von Sozialversicherungen einschliessen.
+  quote: Sie umfasst alle gegenwärtigen und künftigen Leistungsbezügerinnen und -bezüger der Sozialversicherungen und schlägt ihnen eine berufliche Umorientierung nach den Grundsätzen der Nachhaltigkeit vor.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass insbesondere Arbeitsplätze in der Landwirtschaft, im Tourismus und in der Fischerei stark von der Klimaerwärmung betroffen sind.
+  quote: 'Die Liste der Arbeitsplätze, die von der Klimaerwärmung stark betroffen sind, wird von Jahr zu Jahr länger: Arbeitsplätze in der Landwirtschaft, im Tourismus, in der Fischerei usw.'
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Erwerbsersatzordnung als Ersatz für Erwerbsausfälle gedacht und nicht für Personen, die eine berufliche Eingliederungsmassnahme benötigen.
+  quote: Vielmehr dient die EO als Ersatz für einen Teil des Erwerbsausfalls von Personen, die nicht arbeiten können, und nicht von Personen, die eine berufliche Eingliederungsmassnahme benötigen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein Kausalzusammenhang zwischen Klimaerwärmung und betroffenen Berufsgruppen schwer zu beweisen wäre.
+  quote: In jedem Fall wäre der Kausalzusammenhang zwischen den Auswirkungen der Klimaerwärmung und den betroffenen Berufsgruppen sehr schwer zu beweisen, da zahlreiche andere Faktoren die Erwerbstätigkeit beeinflussen
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat bietet die Arbeitslosenversicherung bereits finanzielle Unterstützung und gezielte Ausbildungen für Personen an, die sich beruflich umorientieren müssen.
+  quote: Die Arbeitslosenversicherung übernimmt einen Grossteil dieser Fälle und sieht nicht nur finanzielle Unterstützung durch Taggelder vor, sondern bietet auch verschiedene gezielte Ausbildungen an
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 35.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 797fe2a59b99
+    kindHashes:
+      teaser: e872be6a9d53
+      summary: 0de1440ad039
+      summaryEasy: 3012cb418233
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 10820
+      outputTokens: 2215
+      seconds: 22.1
+      calls: 6
+      chf: 0.013137
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Les personnes recevant des assurances sociales»: Der deutsche Satz sagt ''Personen, die Sozialversicherungen beziehen'', was eine spezifischere Gruppe ist als ''recevant des assurances sociales'' (Sozialversicherungen beziehende Personen). Die Formulierung im Französischen entspricht dem deutschen Satz inhaltlich, aber ''assurances sociales'' ist die korrekte Übersetzung. Bei genauerer Prüfung: Der deutsche Satz sagt ''Sozialversicherungen beziehen'', das Französische ''recevant des assurances sociales'' – dies ist korrekt. Warte, nochmals prüfen: Der deutsche Satz sagt ''Auch Personen, die Sozialversicherungen beziehen, sollen einbezogen werden.'' Das ist eine neue Information gegenüber den vorherigen Sätzen, aber nicht gegenüber dem deutschen Satz selbst. Der deutsche Satz steht als richtig. Die Übersetzung entspricht dem deutschen Satz. Verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Devono essere incluse anche le persone che ricevono prestazioni delle assicurazioni sociali»: Der deutsche Satz sagt nur, dass Personen, die Sozialversicherungen beziehen, einbezogen werden sollen; die Übersetzung fügt mit ''anche'' (''auch'') eine zusätzliche Hervorhebung hinzu, die im Deutschen nicht steht und impliziert, dass dies eine Erweiterung gegenüber einer bisherigen Regelung ist, was im Deutschen nicht ausgedrückt wird.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b2baa68122855e95
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233820
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18653
+    outputTokens: 1690
+    seconds: 27.6
+    calls: 8
+    chf: 0.004407
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«politische Massnahmen der ökologischen Wende»: Der eingereichte Text nennt nur ''menschgemachte Umweltbeeinträchtigungen, namentlich dem Klimawandel'', nicht aber ''politische Massnahmen der ökologischen Wende''. Die Erweiterung um politische Massnahmen ist nicht im Zitat belegt.'
+    previous:
+      de.summary.1: Die Motion fordert, die Erwerbsersatzordnung so auszuweiten, dass Personen, die durch menschengemachte Umweltbeeinträchtigungen oder politische Massnahmen der ökologischen Wende betroffen sind, eine nachhaltige berufliche Umorientierung vorgeschlagen wird. Der Bundesrat beantragt die Ablehnung.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]

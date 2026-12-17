@@ -1,0 +1,320 @@
+# KI-Texte zu Geschäft 23.3768, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233768
+number: '23.3768'
+title:
+  de: Unsere Krankenversicherung muss auf dem neuesten Stand der Technologie und gleichzeitig erschwinglich bleiben
+  fr: Notre assurance-maladie doit rester à la pointe de la technologie tout en demeurant abordable
+  it: La nostra assicurazione malattie deve restare all'avanguardia della tecnologia rimanendo accessibile
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Kosten für neue Behandlungen durch die Begrenzung oder Streichung veralteter Leistungen ausgeglichen werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat das Krankenversicherungsgesetz so anpasst, dass Kosten für neue Behandlungen durch die Begrenzung oder Streichung wenig wirksamer oder veralteter Leistungen ausgeglichen werden.
+      facts: [f1]
+    - text: Zudem soll der Bundesrat das Parlament zweimal pro Legislatur über den Fortschritt informieren.
+      facts: [f2]
+    - text: Laut Bundesrat bieten die bestehenden gesetzlichen Grundlagen bereits ausreichende Möglichkeiten zur Steuerung des Leistungskatalogs.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung des Krankenversicherungsgesetzes.
+      facts: [f1]
+    - text: Kosten für neue Behandlungen sollen durch die Begrenzung oder Streichung wenig wirksamer oder veralteter Leistungen ausgeglichen werden.
+      facts: [f1]
+    - text: Der Bundesrat soll das Parlament zweimal pro Wahlperiode informieren.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que les coûts des nouveaux traitements soient compensés par la limitation ou la suppression de prestations obsolètes.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral adapte la LAMal de manière à ce que les coûts pour de nouveaux traitements soient compensés par une limitation ou une suppression des prestations peu efficaces ou obsolètes.
+      facts: [f1]
+    - text: De plus, le Conseil fédéral doit informer le Parlement du progrès deux fois par législature.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les bases légales existantes offrent déjà des possibilités suffisantes pour maîtriser le catalogue de prestations.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une modification de la LAMal.
+      facts: [f1]
+    - text: Les coûts des nouveaux traitements doivent être compensés. Pour cela, on limiterait ou supprimerait les prestations peu efficaces ou obsolètes.
+      facts: [f1]
+    - text: Le Conseil fédéral doit informer le Parlement deux fois par législature.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che i costi per nuovi trattamenti siano compensati limitando o eliminando prestazioni obsolete.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adegui la legge federale sull’assicurazione malattie (LAMal) in modo che le spese per nuovi trattamenti siano compensate dalla limitazione o dall’eliminazione di prestazioni poco efficaci o obsolete.
+      facts: [f1]
+    - text: Inoltre, il Consiglio federale dovrebbe informare il Parlamento due volte per legislatura sullo stato di avanzamento.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, le basi legali esistenti offrono già possibilità sufficienti per la gestione del catalogo delle prestazioni.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la legge sull'assicurazione malattie.
+      facts: [f1]
+    - text: Le spese per nuovi trattamenti devono essere compensate limitando o eliminando prestazioni poco efficaci o obsolete.
+      facts: [f1]
+    - text: Il Consiglio federale deve informare il Parlamento due volte per legislatura.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll das Krankenversicherungsgesetz so anpassen, dass Kosten für neue Behandlungen durch die Begrenzung oder Streichung unwirksamer oder veralteter Leistungen ausgeglichen werden.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Krankenversicherung (KVG) so anzupassen, dass die zusätzlichen Ausgaben für neue Behandlungen im Laufe der Jahre ausgeglichen werden durch eine strikte Begrenzung oder gar die Streichung von Behandlungen, die wenig wirksam oder veraltet sind oder die WZW-Kriterien nicht erfüllen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll das Parlament zweimal pro Legislatur über den Fortschritt des Programms informieren.
+  quote: Der Bundesrat erstattet dem Parlament zweimal pro Legislatur Bericht über den Fortschritt des Programms.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein ungenauer Leistungskatalog dazu führe, dass auch unwirksame oder veraltete Behandlungen durchgeführt werden.
+  quote: Die Ursache des Problems liegt bei einem alles in Allem zu ungenauen Leistungskatalog, der es den Leistungserbringern ermöglicht, fast alles zu tun, was sie wollen, auch wenn die gewählte Behandlung nichts nützt, nur in ganz seltenen Fällen geeignet ist oder auf veralteten Techniken beruht.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat bieten die Artikel 32 bis 34 des KVG bereits ausreichende Grundlagen für die Steuerung des Leistungskatalogs und die Überprüfung der WZW-Kriterien.
+  quote: Das Bundesgesetz über die Krankenversicherung (KVG; SR 832.10) beinhaltet mit den Artikeln 32 bis 34 genügende rechtliche Grundlagen für die Steuerung des Leistungskatalogs, insbesondere die Überprüfung der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit (WZW), sowie den Ausschluss von nicht WZW-konformen Leistungen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass eine direkte Kompensation von Kostenzunahmen durch die Regulierung neuer und die Streichung bestehender Leistungen nicht möglich ist.
+  quote: Eine direkte Kompensation von Kostenzunahmen, welche wie oben dargelegt, multifaktoriell bedingt sind, ist über eine Regulierung der Leistungspflicht neuer Leistungen und Streichung bestehender Leistungen nicht möglich.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.7, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 5686804fb9e9
+    kindHashes:
+      teaser: 18dc7bd4d4a7
+      summary: 7fe1784bb34d
+      summaryEasy: 999597b5a9e2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12186
+      outputTokens: 2894
+      seconds: 22.4
+      calls: 6
+      chf: 0.015994
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve informare»: Der deutsche Satz sagt «soll informieren», die Übersetzung sagt «deve informare» (muss informieren), was stärker ist als «soll».'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f297249148649cd8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233768
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19410
+    outputTokens: 1871
+    seconds: 28.0
+    calls: 7
+    chf: 0.00463
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«unwirksamer»: Der eingereichte Text nennt ''wenig wirksam oder veraltet'', der Satz sagt ''unwirksamer oder veralteter''. ''Wenig wirksam'' ist nicht dasselbe wie ''unwirksam'' – erstes bedeutet geringe Wirksamkeit, letzteres keine Wirksamkeit.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«das Streichen alter Leistungen»: Der eingereichte Text nennt ''eine strikte Begrenzung oder gar die Streichung'', der Satz sagt nur ''das Streichen''. Die Begrenzung als gleichwertige oder sogar bevorzugte Option fehlt, und ''alter Leistungen'' ist ungenau gegenüber ''wenig wirksam oder veraltet''.'
+    previous:
+      de.summary.1: Die Motion verlangt, dass der Bundesrat das Krankenversicherungsgesetz so anpasst, dass Kosten für neue Behandlungen durch die Begrenzung oder Streichung unwirksamer oder veralteter Leistungen ausgeglichen werden.
+      de.summaryEasy.2: Kosten für neue Behandlungen sollen durch das Streichen alter Leistungen ausgeglichen werden.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]

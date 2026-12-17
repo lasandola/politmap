@@ -1,0 +1,267 @@
+# KI-Texte zu Geschäft 24.3191, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243191
+number: '24.3191'
+title:
+  de: Der Bundesrat hat die Eignerstrategie bei seinen Staatsunternehmen so anzupassen, dass von Firmenübernahmen im Ausland abgesehen wird und das Parlament zwingend einbezogen werden muss
+  fr: Le Conseil fédéral doit adapter la stratégie du propriétaire concernant ses entreprises publiques de manière à ce que les reprises d'entreprises à l'étranger soient évitées et que le Parlement soit obligatoirement associé
+  it: Il Consiglio federale deve adeguare la strategia basata sul rapporto di proprietà delle sue imprese statali, in modo da evitare acquisizioni di imprese all'estero e coinvolgere imperativamente il Parlamento
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Staatsunternehmen keine ausländischen Firmen übernehmen dürfen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Eignerstrategien so anpasst, dass Staatsunternehmen keine ausländischen Firmen übernehmen dürfen.
+      facts: [f1]
+    - text: Bei beantragten Übernahmen im Ausland soll der Bundesrat die Genehmigung des Parlaments einholen und bei gescheiterten Übernahmen eine Verantwortungsklage gegen den Verwaltungsrat einleiten.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion verlangt eine Änderung der Strategie für Staatsunternehmen.
+      facts: [f1]
+    - text: Diese Firmen sollen keine Firmen im Ausland kaufen.
+      facts: [f1]
+    - text: Will eine Firma doch im Ausland kaufen, muss das Parlament zustimmen.
+      facts: [f2]
+    - text: Scheitert ein solcher Kauf, soll der Bundesrat eine Klage einleiten.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que les entreprises publiques ne puissent pas reprendre d'entreprises étrangères.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral adapte les stratégies du propriétaire de manière à ce que les entreprises publiques ne puissent pas reprendre d'entreprises étrangères.
+      facts: [f1]
+    - text: En cas de reprises demandées à l'étranger, le Conseil fédéral devrait obtenir l'approbation du Parlement et, en cas de reprises échouées, engager une action en responsabilité contre le conseil d'administration.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un changement de stratégie pour les entreprises publiques.
+      facts: [f1]
+    - text: Ces entreprises ne doivent pas acheter de firmes à l'étranger.
+      facts: [f1]
+    - text: Si une entreprise veut acheter à l'étranger, le Parlement doit accepter.
+      facts: [f2]
+    - text: Si un tel achat échoue, le Conseil fédéral doit lancer une action en justice.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che le imprese statali non possano acquisire imprese estere.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adegui le strategie basate sul rapporto di proprietà in modo che le imprese statali non possano acquisire imprese estere.
+      facts: [f1]
+    - text: In caso di acquisizioni richieste all'estero, il Consiglio federale dovrebbe ottenere l'approvazione del Parlamento e, in caso di acquisizioni fallite, avviare un'azione di responsabilità nei confronti del consiglio di amministrazione.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la strategia per le imprese statali.
+      facts: [f1]
+    - text: Queste imprese non devono comprare aziende all'estero.
+      facts: [f1]
+    - text: Se un'impresa vuole comprare all'estero, il Parlamento deve essere d'accordo.
+      facts: [f2]
+    - text: Se l'acquisto fallisce, il Consiglio federale deve avviare una causa.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Eignerstrategien so anzupassen, dass Staatsunternehmen keine ausländischen Firmen übernehmen dürfen.
+  quote: In dieser Funktion wird der Bundesrat beauftragt, die Eignerstrategien dahingehend anzupassen und seinen Staatsunternehmen darzulegen, dass sie keine ausländischen Unternehmen übernehmen dürfen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei beantragten Firmenübernahmen im Ausland entgegen der Eignerstrategie soll der Bundesrat die Genehmigung des Parlaments einholen.
+  quote: Wird entgegen der Eignerstrategie eine Firmenübernahme im Ausland beantragt, muss der Bundesrat diesen Entscheid vorgängig dem Parlament zur Genehmigung vorlegen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Verantwortungsklage gegen den Verwaltungsrat einleiten, wenn eine trotz Eignerstrategie durchgesetzte Auslandübernahme scheitert.
+  quote: Wenn der Verwaltungsrat der jeweiligen Staatsunternehmen die Übernahme trotzdem durchsetzt und diese schiefgeht, hat der Bundesrat eine Verantwortungsklage gegenüber dem Verwaltungsrat anzustrengen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bund und die Steuerzahler für alle Geschäftsrisiken, insbesondere bei Auslandgeschäften, haften.
+  quote: Der Bund und damit letztlich die Steuerzahler haften für alle Geschäftsrisiken, namentlich auch bei Auslandgeschäften.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Umsetzung der Motion die aktuelle Rollenverteilung zwischen Parlament und Regierung sowie die aktienrechtliche Kompetenzverteilung ändern.
+  quote: Die Motion zielt darauf ab, die derzeitige Rollenverteilung zwischen Parlament und Regierung gegenüber den Bundesunternehmen zu ändern und von der aktienrechtlichen Kompetenzverteilung abzuweichen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass ein parlamentarischer Genehmigungsprozess mit der Vertraulichkeit börsenrelevanter Informationen und den zeitlichen Vorgaben des Parlaments nicht vereinbar wäre.
+  quote: Ein parlamentarischer Genehmigungsprozess müsste diesen Vorgaben Rechnung tragen, insbesondere was die Vertraulichkeit von börsenrelevanten Informationen angeht. In einem Geschäftsumfeld, das sich rasch ändern kann, müsste ein solcher Genehmigungsprozess zudem zeitnah erfolgen können, was u.U. mit den zeitlichen Vorgaben des Parlaments nicht vereinbar ist.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: a9c64171a08d
+    kindHashes:
+      teaser: 0cdbf3dc295b
+      summary: e26c0831c5e1
+      summaryEasy: caf826bacca1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5851
+      outputTokens: 1944
+      seconds: 11.3
+      calls: 3
+      chf: 0.009343
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«en cas de reprises échouées, engager une action en responsabilité contre le conseil d''administration»: Der deutsche Satz sagt ''eine Verantwortungsklage gegen den Verwaltungsrat einleiten'', nicht ''eine action en responsabilité gegen den conseil d''administration''. Die französische Übersetzung fügt ''en cas de reprises échouées'' als Bedingung hinzu, die im deutschen Satz nicht explizit steht (dort nur ''bei gescheiterten Übernahmen''). Zudem ist ''action en responsabilité'' eine andere Klageart als ''Verantwortungsklage'' im schweizerischen Recht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le Parlement doit accepter»: Der deutsche Satz sagt, der Bundesrat soll die Genehmigung des Parlaments einholen (''der Bundesrat... einholen''), nicht dass das Parlament zustimmen muss. Die Übersetzung verschiebt die Handlung auf das Parlament und ändert den Akteur.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«le Conseil fédéral doit lancer une action en justice»: Der deutsche Satz sagt ''eine Klage einleiten'', was eine Verantwortungsklage ist. Die Übersetzung sagt ''une action en justice'', was allgemeiner ist und nicht die spezifische Verantwortungsklage gegen den Verwaltungsrat erwähnt. Zudem fehlt der Bezug zum Verwaltungsrat.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«avviare un''azione di responsabilità»: Der deutsche Satz sagt ''eine Verantwortungsklage'', die Übersetzung sagt allgemein ''azione di responsabilità'' (Haftungsklage), was nicht derselbe spezifische Rechtsbegriff ist; zudem fehlt die Präzision der deutschen Formulierung'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il Parlamento deve essere d''accordo»: Der deutsche Satz sagt, der Bundesrat muss die Genehmigung des Parlaments einholen, nicht dass das Parlament direkt zustimmen muss'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«il Consiglio federale deve avviare una causa»: Der deutsche Satz sagt ''eine Verantwortungsklage'', die Übersetzung sagt allgemein ''una causa'' (Klage), was den spezifischen Rechtsbegriff der Verantwortungsklage vermissen lässt'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b5692f52c4034fd0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243191
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10031
+    outputTokens: 1702
+    seconds: 19.7
+    calls: 4
+    chf: 0.002687
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

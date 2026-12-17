@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 24.3126, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243126
+number: '24.3126'
+title:
+  de: Wie wirken sich Mikroplastikpartikel in der Luft auf die Gesundheit aus?
+  fr: Évaluation de l'impact sur la santé des microparticules de plastique en suspension dans l'air
+  it: Valutare l'impatto sulla salute delle microparticelle di plastica presenti nell'aria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung zu den Auswirkungen von Mikroplastikpartikeln in der Luft auf die Gesundheit.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, ob ein Erlassentwurf, Massnahmen oder ein Bericht über die Auswirkungen von Mikroplastikpartikeln in der Luft auf die menschliche Gesundheit zweckmässiger sind.
+      facts: [f1]
+    - text: Ein Bericht soll die Herkunft der Partikel, ihre Auswirkungen sowie Möglichkeiten zur Verringerung der Konzentration aufzeigen.
+      facts: [f2]
+    - text: Der Bundesrat erachtet einen zusätzlichen Bericht derzeit als nicht notwendig und beantragt die Ablehnung des Postulates.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung zu Mikroplastikpartikeln in der Luft.
+      facts: [f1]
+    - text: Es geht um die Auswirkungen dieser Partikel auf die menschliche Gesundheit.
+      facts: [f1]
+    - text: Ein Bericht soll Herkunft, Auswirkungen und Verringerung zeigen.
+      facts: [f2]
+    - text: Der Bundesrat findet einen neuen Bericht zurzeit nicht notwendig.
+      facts: [f7]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner l'impact des microparticules de plastique dans l'air sur la santé.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner s'il est plus opportun de déposer un projet d'acte, de prendre des mesures ou de présenter un rapport sur l'impact des microparticules de plastique présentes en suspension dans l'air sur la santé humaine.
+      facts: [f1]
+    - text: Un rapport devrait mettre en lumière l'origine des particules, leurs impacts ainsi que les moyens d'action possibles pour réduire leurs concentrations.
+      facts: [f2]
+    - text: Le Conseil fédéral estime qu'un rapport supplémentaire n'est pas nécessaire pour l'instant et propose le rejet du postulat.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Un postulat demande un examen sur les microparticules de plastique dans l'air.
+      facts: [f1]
+    - text: Il s'agit des effets de ces particules sur la santé humaine.
+      facts: [f1]
+    - text: Un rapport doit montrer l'origine, les impacts et la réduction.
+      facts: [f2]
+    - text: Le Conseil fédéral juge un nouveau rapport inutile pour l'instant.
+      facts: [f7]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di valutare l'impatto delle microparticelle di plastica nell'aria sulla salute.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di valutare se sia più opportuno presentare un disegno di atto legislativo, adottare provvedimenti o presentare un rapporto sull'impatto delle microparticelle di plastica nell'aria sulla salute umana.
+      facts: [f1]
+    - text: Un rapporto dovrebbe evidenziare l'origine delle particelle, i loro effetti e le possibilità per ridurne le concentrazioni.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che un ulteriore rapporto non sia attualmente necessario e propone di respingere il postulato.
+      facts: [f7, f8]
+    summaryEasy:
+    - text: Un postulato chiede un esame sulle microparticelle di plastica nell'aria.
+      facts: [f1]
+    - text: Riguarda l'impatto di queste particelle sulla salute umana.
+      facts: [f1]
+    - text: Un rapporto deve mostrare origine, effetti e riduzione.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene necessario un nuovo rapporto al momento.
+      facts: [f7]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob ein Erlassentwurf oder Massnahmen inklusive eines Berichts über die Auswirkungen von Mikroplastikpartikeln in der Luft auf die menschliche Gesundheit zweckmässiger sind.
+  quote: Der Bundesrat wird beauftragt, zu prüfen, ob es in Bezug auf die Auswirkungen von Mikroplastikpartikeln in der Luft auf die menschliche Gesundheit zweckmässiger ist, dem Parlament einen Entwurf für einen Erlass vorzulegen oder aber Massnahmen zu ergreifen und einen Bericht über die Auswirkungen von vorzulegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ein allfälliger Bericht soll die Herkunft der Partikel, ihre Auswirkungen sowie Möglichkeiten zur Verringerung der Konzentration aufzeigen.
+  quote: Im Bericht soll dargestellt werden, woher diese Partikel stammen, wie sie sich auswirken und wie sich deren Konzentration verringern lässt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Auswirkungen von Mikro- und Nanopartikeln aus Kunststoff auf die menschliche Gesundheit bisher nur unzureichend quantifiziert wurden.
+  quote: Zum Feinstaub gehören Mikro- und Nanopartikel aus Kunststoff, deren Auswirkungen auf die menschliche Gesundheit bislang nur unzureichend quantifiziert sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das Wissen über die Auswirkungen von Mikroplastik auf die menschliche Gesundheit aktuell noch begrenzt.
+  quote: Dabei wurde festgehalten, dass das Wissen über die Auswirkungen von Mikroplastik auf die menschliche Gesundheit aktuell noch begrenzt ist.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass Mikroplastikpartikel toxische Effekte auslösen können, es aber nicht abschliessend geklärt ist, ob diese bei heutigen Umweltkonzentrationen auftreten.
+  quote: Es ist bekannt, dass Mikroplastikpartikel toxische Effekte auslösen und gesundheitsgefährdend sein können. Ob diese Effekte auch bei den heutigen Umweltkonzentrationen auftreten, ist nicht abschliessend geklärt.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet einen zusätzlichen Bericht derzeit als nicht notwendig und verweist auf bestehende nationale und internationale Forschungsarbeiten.
+  quote: Die Resultate der genannten nationalen und internationalen Forschungsarbeiten gilt es abzuwarten, bevor weitere Untersuchungen eingeleitet werden. Aus diesem Grund erachtet der Bundesrat die Erarbeitung eines zusätzlichen Berichts zurzeit als nicht notwendig.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c73f6bbb0bc4
+    kindHashes:
+      teaser: 9450d9b7fc59
+      summary: 7e222af4d446
+      summaryEasy: b4733b5fdd27
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12497
+      outputTokens: 2588
+      seconds: 11.5
+      calls: 6
+      chf: 0.015262
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Es wird gefordert, dass der Bundesrat eine neue Studie mit Fokus auf die Luftqualität, die Gesundheit sowie die damit verbundenen Kosten für das Gesundheitswesen durchführt.
+  quote: Angesichts dieser verschiedenen Entwicklungen ersuche ich den Bundesrat, eine neue Studie durchzuführen, die einen Überblick über Mikroplastik in der Umwelt verschafft, und dabei den Fokus auf die Erforschung der Frage der Luftqualität und deren Auswirkungen auf die Gesundheit zu legen. Besonderes Augenmerk ist auf die Herkunft der Mikropartikel und auf deren Auswirkungen auf die menschliche Gesundheit zu legen. Die damit verbundenen Kosten für das Gesundheitswesen sind offenzulegen.
+  reason: Zitat hat 488 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5204/20261211T151537Z
+  downloadedAt: '2026-12-11T15:16:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:af8421d6f0587666
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243126
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18991
+    outputTokens: 2199
+    seconds: 26.9
+    calls: 7
+    chf: 0.004678
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«laut Begründung»: Das Zitat aus dem eingereichten Text fordert im Bericht Herkunft, Auswirkungen und Verringerung der Konzentration; der Satz schreibt dies korrekt der Begründung zu, aber das Zitat stammt aus dem eingereichten Text, nicht aus der Begründung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«die Herkunft der Partikel und Wege zur Verringerung»: Das Zitat fordert Herkunft, Auswirkungen und Verringerung der Konzentration; der Satz lässt die Auswirkungen aus und beschränkt sich auf Herkunft und Verringerung.'
+    previous:
+      de.summary.2: Ein Bericht soll laut Begründung die Herkunft der Partikel, ihre Auswirkungen sowie Möglichkeiten zur Verringerung der Konzentration aufzeigen.
+      de.summaryEasy.3: Ein Bericht soll die Herkunft der Partikel und Wege zur Verringerung zeigen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

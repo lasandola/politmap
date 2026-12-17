@@ -137,6 +137,24 @@ checks:
     text: summaryEasy
     sentence: 1
     detail: 17 Wörter, Ziel 15
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «UVEK» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «DETEC» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «DATEC» ohne Vollname davor'
   ai:
     model:
       key: kimi-k2.6

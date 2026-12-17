@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 24.3204, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243204
+number: '24.3204'
+title:
+  de: Generationenvertrag stärken
+  fr: Renforcer le contrat intergénérationnel
+  it: Rafforzare il patto generazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht darüber, wie der Generationenvertrag zur Altersvorsorge gestärkt werden kann.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Stärkung des Generationenvertrags zur Altersvorsorge.
+      facts: [f1]
+    - text: Laut Begründung soll jedes neugeborene Kind in der Schweiz einen Betrag von 514 CHF in einen AHV Zusatzfonds erhalten, wobei die Finanzierung durch den Bund im Vordergrund steht.
+      facts: [f2, f4]
+    - text: Laut Bundesrat widerspricht ein solcher Zusatzfonds dem Grundgedanken der im Umlageverfahren finanzierten Altersvorsorge.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht.
+      facts: [f1]
+    - text: Es geht darum, wie man die Altersvorsorge für alle Generationen stärken kann.
+      facts: [f1]
+    - text: Vorgeschlagen wird ein Zusatzfonds für die AHV.
+      facts: [f2]
+    - text: Jedes neugeborene Kind in der Schweiz soll 514 CHF erhalten.
+      facts: [f2]
+    - text: Laut Begründung soll der Bund diesen Fonds vor allem finanzieren.
+      facts: [f4]
+    - text: Der Bundesrat lehnt diese Idee ab.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le renforcement du contrat intergénérationnel relatif à la prévoyance vieillesse.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur le renforcement du contrat intergénérationnel relatif à la prévoyance vieillesse.
+      facts: [f1]
+    - text: Selon le développement, chaque enfant né en Suisse devrait recevoir un montant de 514 francs dans un fonds complémentaire AVS, le financement par la Confédération étant privilégié.
+      facts: [f2, f4]
+    - text: Selon le Conseil fédéral, un tel fonds complémentaire serait en contradiction avec le principe même d'une prévoyance vieillesse financée par un système de répartition.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de renforcer la prévoyance vieillesse pour toutes les générations.
+      facts: [f1]
+    - text: Un fonds complémentaire pour l'AVS est proposé.
+      facts: [f2]
+    - text: Chaque enfant né en Suisse devrait recevoir 514 francs.
+      facts: [f2]
+    - text: Selon le développement, la Confédération devrait surtout financer ce fonds.
+      facts: [f4]
+    - text: Le Conseil fédéral rejette cette idée.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto su come rafforzare il patto generazionale per la previdenza per la vecchiaia.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sul rafforzamento del patto generazionale per la previdenza per la vecchiaia.
+      facts: [f1]
+    - text: Secondo la motivazione, ogni bambino nato in Svizzera dovrebbe ricevere un importo di 514 franchi in un fondo supplementare AVS, con un'attenzione particolare al finanziamento da parte della Confederazione.
+      facts: [f2, f4]
+    - text: Secondo il Consiglio federale, un tale fondo supplementare contraddice l'idea di base della previdenza per la vecchiaia finanziata secondo il sistema di ripartizione.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Si tratta di rafforzare la previdenza per la vecchiaia per tutte le generazioni.
+      facts: [f1]
+    - text: Viene proposto un fondo supplementare per l'AVS.
+      facts: [f2]
+    - text: Ogni bambino nato in Svizzera dovrebbe ricevere 514 franchi.
+      facts: [f2]
+    - text: Secondo la motivazione, la Confederazione dovrebbe finanziare soprattutto questo fondo.
+      facts: [f4]
+    - text: Il Consiglio federale respinge questa idea.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht darüber vorlegen, wie der Generationenvertrag zur Altersvorsorge gestärkt werden kann.
+  quote: Der Bundesrat wird beauftragt, einen Bericht vorzulegen, der aufzeigt, wie der Generationenvertrag zur Altersvorsorge gestärkt werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Vorgeschlagen wird, dass jedes neugeborene Kind in der Schweiz einen Betrag von 514 CHF in einen AHV Zusatzfonds erhält.
+  quote: Es soll jedes neugeborene Kind in der Schweiz bei der Geburt einen Betrag in Höhe des Mindestbeitrags für die AHV von 514 CHF erhalten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Einführung der 13. AHV-Rente die Sorge ausgelöst habe, der Generationenvertrag sei nicht mehr ausgewogen.
+  quote: Es wurde im Abstimmungskampf und im Nachgang die Sorge geäussert, dass der Generationenvertrag aufgrund dieser Entscheidung nicht mehr ausgewogen sei, da die jüngere Generation die Kosten überproportional tragen müsste.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Der Bundesrat soll Modelle zur Finanzierung des Fonds aufzeigen, wobei die Finanzierung durch den Bund im Vordergrund steht.
+  quote: Der Bundesrat soll im Bericht (kreative) Modelle zur Finanzierung dieses „AHV Zusatzfonds Generation 2024“ aufzeigen und die allenfalls zugehörigen Gesetzesanpassungen prüfen und dargelegen. Im Vordergrund steht die Finanzierung durch den Bund.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat widerspricht ein parallel geführter Zusatzfonds dem Grundgedanken der im Umlageverfahren finanzierten Altersvorsorge.
+  quote: Ein durch den Bund finanzierter und parallel zu führender «AHV Zusatzfonds Generation 2024» widerspricht dem Grundgedanken der im Umlageverfahren finanzierten Altersvorsorge.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 1ec7b21ceb9f
+    kindHashes:
+      teaser: b1562f491600
+      summary: 91b1a82d28ed
+      summaryEasy: bbc0856f9114
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6185
+      outputTokens: 1821
+      seconds: 23.2
+      calls: 3
+      chf: 0.009174
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«rejette»: Der deutsche Satz sagt ''lehnt ab'', was eine Beschreibung der Haltung ist. ''rejette'' als Präsens klingt wie ein bereits erfolgter formeller Beschluss, während der Bundesrat nur ''beantragt die Ablehnung'' (fr.summary.4).'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«con un''attenzione particolare al finanziamento da parte della Confederazione»: Der deutsche Satz sagt, die Finanzierung durch den Bund ''steht im Vordergrund'', nicht dass sie ''besondere Aufmerksamkeit'' erhält.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5204/20261211T151537Z
+  downloadedAt: '2026-12-11T15:16:37+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0024eca9e7788e6c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243204
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13016
+    outputTokens: 1775
+    seconds: 20.7
+    calls: 5
+    chf: 0.003313
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,361 @@
+# KI-Texte zu Geschäft 24.003, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240003
+number: '24.003'
+title:
+  de: Staatsrechnung 2023
+  fr: Compte d'Etat 2023
+  it: Consuntivo di Stato 2023
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Staatsrechnung 2023 gibt detailliert Auskunft über die finanzielle Lage des Bundeshaushaltes.
+      facts: [f3]
+    summary:
+    - text: Die Staatsrechnung 2023 liefert detaillierte Informationen über die finanzielle Situation des Bundeshaushaltes.
+      facts: [f3]
+    - text: Der Bundesrat hat am 27. März 2024 die Botschaft mit den definitiven Zahlen zuhanden des Parlaments verabschiedet.
+      facts: [f2]
+    - text: Die Rechnung wurde am 28. März 2024 elektronisch auf der Webseite der Eidgenössischen Finanzverwaltung (EFV) veröffentlicht.
+      facts: [f1]
+    summaryEasy:
+    - text: Die Staatsrechnung 2023 zeigt die finanzielle Lage des Bundeshaushaltes.
+      facts: [f3]
+    - text: Der Bundesrat verabschiedete die definitiven Zahlen am 27. März 2024 für das Parlament.
+      facts: [f2]
+    - text: Die Eidgenössische Finanzverwaltung hat die Rechnung am 28. März 2024 im Internet veröffentlicht.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le compte d'Etat 2023 donne des informations détaillées sur la situation financière du budget de la Confédération.
+      facts: [f3]
+    summary:
+    - text: Le compte d'Etat 2023 fournit des informations détaillées sur la situation financière du budget de la Confédération.
+      facts: [f3]
+    - text: Le Conseil fédéral a adopté, le 27 mars 2024, le message avec les chiffres définitifs à l'intention du Parlement.
+      facts: [f2]
+    - text: Le compte a été publié électroniquement le 28 mars 2024 sur le site Internet de l'Administration fédérale des finances (AFF).
+      facts: [f1]
+    summaryEasy:
+    - text: Le compte d'Etat 2023 montre la situation financière du budget de la Confédération.
+      facts: [f3]
+    - text: Le Conseil fédéral a adopté les chiffres définitifs le 27 mars 2024 pour le Parlement.
+      facts: [f2]
+    - text: L'Administration fédérale des finances a publié le compte sur Internet le 28 mars 2024.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consuntivo di Stato 2023 fornisce informazioni dettagliate sulla situazione finanziaria dei conti pubblici.
+      facts: [f3]
+    summary:
+    - text: Il Consuntivo di Stato 2023 fornisce informazioni dettagliate sulla situazione finanziaria dei conti pubblici.
+      facts: [f3]
+    - text: Il Consiglio federale ha adottato il 27 marzo 2024 il messaggio con le cifre definitive a favore del Parlamento.
+      facts: [f2]
+    - text: Il consuntivo è stato pubblicato elettronicamente il 28 marzo 2024 sul sito Internet dell'Amministrazione federale delle finanze (AFF).
+      facts: [f1]
+    summaryEasy:
+    - text: Il Consuntivo di Stato 2023 mostra la situazione finanziaria dei conti pubblici.
+      facts: [f3]
+    - text: Il Consiglio federale ha approvato le cifre definitive il 27 marzo 2024 per il Parlamento.
+      facts: [f2]
+    - text: L'Amministrazione federale delle finanze ha pubblicato il consuntivo su Internet il 28 marzo 2024.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Staatsrechnung 2023 wurde am 28. März 2024 elektronisch auf der Webseite der Eidgenössischen Finanzverwaltung veröffentlicht.
+  quote: Ab dem 28. März 2024 ist die Staatsrechnung 2023 in elektronischer Form auf der Webseite der Eidgenössischen Finanzverwaltung (EFV) aufgeschaltet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat am 27. März 2024 die Botschaft mit den definitiven Zahlen an das Parlament gesendet.
+  quote: Am 27. März 2024 hat er nun die Botschaft mit den unveränderten und definitiven Zahlen zuhanden des Parlaments verabschiedet.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Staatsrechnung 2023 liefert detaillierte Informationen über die finanzielle Situation des Bundeshaushaltes.
+  quote: Die Staatsrechnung 2023 gibt detailliert Auskunft über die finanzielle Lage des Bundeshaushaltes
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: f43788b1cb5a
+    kindHashes:
+      teaser: b8f0865f3722
+      summary: dc8d67d0f5b4
+      summaryEasy: d27b058f21c8
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 12971
+      outputTokens: 2169
+      seconds: 11.9
+      calls: 6
+      chf: 0.01429
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:42+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:836f31ec0a660d5d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240003
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    kind: Verwaltung
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15973
+    outputTokens: 1410
+    seconds: 15.5
+    calls: 7
+    chf: 0.003759
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«gesendet»: Der Satz sagt ''gesendet'', das Zitat sagt ''verabschiedet''. ''Verabschiedet'' bedeutet beschlossen/genehmigt, nicht gesendet. Zudem sagt das Zitat ''zuhanden des Parlaments'', was nicht dasselbe wie ''an das Parlament gesendet'' ist.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«gesendet»: Der Satz sagt ''gesendet'', das Zitat sagt ''verabschiedet''. ''Verabschiedet'' bedeutet beschlossen/genehmigt, nicht gesendet. Zudem sagt das Zitat ''zuhanden des Parlaments'', was nicht dasselbe wie ''an das Parlament gesendet'' ist.'
+    previous:
+      de.summary.2: Der Bundesrat hat am 27. März 2024 die Botschaft mit den definitiven Zahlen an das Parlament gesendet.
+      de.summaryEasy.2: Der Bundesrat hat die definitiven Zahlen am 27. März 2024 an das Parlament gesendet.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]

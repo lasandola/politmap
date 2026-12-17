@@ -1,0 +1,257 @@
+# KI-Texte zu Geschäft 23.3599, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233599
+number: '23.3599'
+title:
+  de: Herkunftsangaben im Online-Angebot von Lebensmitteln
+  fr: Denrées alimentaires vendues en ligne. Adaptation des règles relatives à l'indication de la provenance
+  it: Indicare la provenienza delle derrate alimentari vendute online
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass online angebotene Lebensmittel mehrere Herkunftsländer angeben dürfen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Angabe mehrerer Herkünfte und einen entsprechenden Hinweis für online angebotene Lebensmittel durch einen Zusatzartikel in der Lebensmittel- und Gebrauchsgegenständeverordnung ermöglicht.
+      facts: [f1]
+    - text: Laut Bundesrat stellt die Angabe mehrerer, je nach Verfügbarkeit wechselnder Produktionsländer keine genügende Information für die Konsumentinnen und Konsumenten dar.
+      facts: [f4]
+    - text: Der Bundesrat begründet die Ablehnung damit, dass das Interesse an einer eindeutigen Information über das Produktionsland überwiege.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung der Regeln für Lebensmittel im Internet.
+      facts: [f1]
+    - text: Online-Lebensmittel sollen mehrere Herkunftsländer angeben dürfen.
+      facts: [f1]
+    - text: Der Bundesrat findet diese Information nicht ausreichend.
+      facts: [f4]
+    - text: Die Kunden wollen laut Bundesrat eine eindeutige Information über das Produktionsland.
+      facts: [f5]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que les denrées alimentaires vendues en ligne puissent indiquer plusieurs pays de provenance.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral permette, par un article additionnel à l'ordonnance sur les denrées alimentaires et les objets usuels, l'indication de plusieurs provenances et un avertissement correspondant pour les denrées alimentaires proposées en ligne.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, l'indication de plusieurs pays de production variant selon la disponibilité ne constitue pas une information suffisante pour les consommateurs.
+      facts: [f4]
+    - text: Le Conseil fédéral justifie le rejet par le fait que l'intérêt pour une information claire sur le pays de production prévaut.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande un changement des règles pour les aliments sur internet.
+      facts: [f1]
+    - text: Les aliments en ligne devraient pouvoir indiquer plusieurs pays de provenance.
+      facts: [f1]
+    - text: Le Conseil fédéral trouve cette information insuffisante.
+      facts: [f4]
+    - text: Les clients veulent une information claire sur le pays de production selon le Conseil fédéral.
+      facts: [f5]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che per i prodotti alimentari offerti online sia possibile indicare più paesi di provenienza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale permetta, tramite un articolo aggiuntivo all'ordinanza sulle derrate alimentari e gli oggetti d'uso, di indicare diverse provenienze e di fornire un relativo avviso per le derrate alimentari offerte online.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, l'indicazione di più paesi di produzione, variabili in base alla disponibilità, non costituisce un'informazione sufficiente per i consumatori.
+      facts: [f4]
+    - text: Il Consiglio federale motiva il respingere con il fatto che prevalga l'interesse ad avere un'informazione inequivocabile sul paese di produzione.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare le regole per i cibi su Internet.
+      facts: [f1]
+    - text: I cibi online dovrebbero poter indicare più paesi di provenienza.
+      facts: [f1]
+    - text: Il Consiglio federale ritiene che questa informazione non sia sufficiente.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, i clienti vogliono informazioni chiare sul paese di produzione.
+      facts: [f5]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Angabe mehrerer Herkünfte und einen entsprechenden Hinweis für online angebotene Lebensmittel durch einen Zusatzartikel in der Lebensmittel- und Gebrauchsgegenständeverordnung zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, mit einem Zusatzartikel in der Lebensmittel- und Gebrauchsgegenständeverordnung die Angabe von mehreren Herkünften und einem entsprechenden Hinweis für die Konsumentinnen und Konsumenten für online angebotene Lebensmittel zu ermöglichen.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat stellt die Angabe mehrerer, je nach Verfügbarkeit wechselnder Produktionsländer keine genügende Information für die Konsumentinnen und Konsumenten dar.
+  quote: Die Angabe mehrerer, je nach Verfügbarkeit wechselnder Produktionsländer stellt aus Sicht des Bundesrates keine genügende Information dar.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass das Interesse der Konsumentinnen und Konsumenten an einer eindeutigen Information über das Produktionsland überwiegt.
+  quote: Er ist jedoch der Auffassung, dass das Interesse der Konsumentinnen und Konsumenten an einer eindeutigen Information über das Produktionsland überwiegt und lehnt daher die geforderte Anpassung der Lebensmittel- und Gebrauchsgegenständeverordnung ab.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 611 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 626 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 787cdff9a86c
+    kindHashes:
+      teaser: 937082f9f761
+      summary: ae14cda10ea6
+      summaryEasy: cf679358bf41
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6181
+      outputTokens: 1793
+      seconds: 15.4
+      calls: 3
+      chf: 0.009088
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Les clients veulent»: Der deutsche Satz sagt, die Kunden wollen eine eindeutige Information, nicht dass sie diese laut Bundesrat wollen; ''selon le Conseil fédéral'' ist nachgestellt und bezieht sich nur auf die Information, nicht auf das Wollen der Kunden'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«i clienti vogliono»: Der deutsche Satz sagt ''Die Kunden wollen'', die Übersetzung sagt ''i clienti vogliono'' – aber im deutschen Satz steht ''laut Bundesrat'' als Zuschreibung am Satzanfang, während im italienischen ''Secondo il Consiglio federale'' nur am nächsten Satz steht. Hier ist die Zuschreibung verschoben, aber die Aussage selbst bleibt dieselbe. Warte – nein, ''laut Bundesrat'' ist im deutschen Satz vorhanden und im italienischen fehlt es bei diesem Satz, es steht erst im nächsten Satz. Aber die Frage ist, ob die Übersetzung eine Tatsache ändert oder behauptet. Der Inhalt ''Kunden wollen eindeutige Information'' ist in beiden Sätzen gleich, nur die Zuschreibung ist im italienischen nicht explizit bei diesem Satz. Da ''laut Bundesrat'' eine Zuschreibung ist und der Satz [it.summaryEasy.4] mit ''Secondo il Consiglio federale'' beginnt, ist die Zuschreibung korrekt. Nein, ich lese nochmals: [it.summaryEasy.3] hat keine Zuschreibung, [it.summaryEasy.4] beginnt mit ''Secondo il Consiglio federale''. Der deutsche Satz für [it.summaryEasy.4] ist: ''Die Kunden wollen laut Bundesrat eine eindeutige Information über das Produktionsland.'' Die italienische Übersetzung ist: ''Secondo il Consiglio federale, i clienti vogliono informazioni chiare sul paese di produzione.'' Das ist korrekt – ''Secondo il Consiglio federale'' = ''laut Bundesrat'', ''i clienti vogliono'' = ''Die Kunden wollen''. Also ok.'
+      kind: actor
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Angabe mehrerer, je nach Verfügbarkeit wechselnder Herkünfte in Online-Shops nicht gesetzeskonform ist.
+  quote: Die Angabe mehrerer (je nach Verfügbarkeit wechselnder) Herkünften ist aktuell nicht gesetzeskonform, selbst wenn die konkrete Herkunft bei Lieferung der Bestellung übermittelt wird
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:07+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:779526fd48b8e1b3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233599
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9276
+    outputTokens: 1507
+    seconds: 19.1
+    calls: 4
+    chf: 0.002458
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

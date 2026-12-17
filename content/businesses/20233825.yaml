@@ -1,0 +1,263 @@
+# KI-Texte zu Geschäft 23.3825, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233825
+number: '23.3825'
+title:
+  de: Mängel im Chemikalienrecht beseitigen zur Förderung der Chemikaliensicherheit und Unversehrtheit aller
+  fr: Combler les lacunes de la législation sur les produits chimiques afin de promouvoir la sécurité de ces produits et l'intégrité de tous
+  it: Colmare le lacune del diritto in materia di prodotti chimici per promuovere la sicurezza dei prodotti chimici e l'incolumità di tutti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, Mängel im Chemikalienrecht zur Förderung der Chemikaliensicherheit zu beseitigen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, Mängel im Chemikalienrecht zu beseitigen, da die aktuelle Regelung laut Begründung Informationen über ungefährliche Substitutionsprodukte verhindere.
+      facts: [f2]
+    - text: Laut Bundesrat könnten bestimmte Kennzeichnungen zu einer unreflektierten und übermässigen Verwendung von Biozidprodukten führen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion will Fehler im Chemikalienrecht beheben.
+      facts: [f2]
+    - text: Laut Begründung verhindern aktuelle Regeln Informationen über ungefährliche Substitutionsprodukte.
+      facts: [f2]
+    - text: Der Bundesrat befürchtet eine zu starke Nutzung von Biozidprodukten durch bestimmte Angaben.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande de combler les lacunes du droit des produits chimiques pour promouvoir la sécurité de ces produits.
+      facts: [f2]
+    summary:
+    - text: La motion demande de combler les lacunes du droit des produits chimiques car la réglementation actuelle empêcherait, selon le développement, les informations sur des produits de substitution non dangereux.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, certaines mentions pourraient conduire à une utilisation déraisonnable et excessive des produits biocides.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion veut corriger des erreurs dans le droit des produits chimiques.
+      facts: [f2]
+    - text: Selon le développement, les règles actuelles empêchent l'information sur les produits de substitution non dangereux.
+      facts: [f2]
+    - text: Le Conseil fédéral craint une utilisation excessive des produits biocides à cause de certaines mentions.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede di colmare le lacune del diritto in materia di prodotti chimici per promuovere la sicurezza dei prodotti chimici.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede di colmare le lacune del diritto in materia di prodotti chimici, poiché la regolamentazione attuale, secondo la motivazione, impedirebbe le informazioni su prodotti sostitutivi innocui.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, determinate diciture potrebbero portare a un utilizzo irriflessivo ed eccessivo di prodotti biocidi.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione vuole correggere errori nel diritto in materia di prodotti chimici.
+      facts: [f2]
+    - text: Secondo la motivazione, le regole attuali impediscono le informazioni su prodotti sostitutivi innocui.
+      facts: [f2]
+    - text: Il Consiglio federale teme un uso eccessivo di prodotti biocidi a causa di certe indicazioni.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f3]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Regelung die Information über ungefährliche Substitutionsprodukte verhindert und somit im Widerspruch zum Chemikaliengesetz stehe.
+  quote: Wenn diese Bezeichnungen nicht verwendet werden dürfen, damit der professionelle und private Anwender über ungefährliche Substitutionsprodukte informiert werden kann, wird die Etikette (und Werbung) irreführend. Dies ist somit im Widerspruch zum ersten Satz des Artikel 38 Ziffer 1.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnten die vorgeschlagenen Kennzeichnungen zu einer unreflektierten und übermässigen Verwendung von Biozidprodukten führen.
+  quote: Angaben wie «Biozidprodukt mit niedrigem Risikopotenzial», «ungiftig», «unschädlich», «natürlich», «umweltfreundlich», «tierfreundlich» oder ähnliche Hinweise könnten zu unreflektierter und übermässiger Verwendung der so bezeichneten Biozidprodukte führen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 25.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 0c9605a1f978
+    kindHashes:
+      teaser: 5056ffe98743
+      summary: f06ff906b9d5
+      summaryEasy: 882afd11b375
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11646
+      outputTokens: 2912
+      seconds: 20.9
+      calls: 6
+      chf: 0.015724
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der Biozidprodukteverordnung, um bestimmte Begriffe wie ungiftig oder umweltfreundlich auf Etiketten unter Bedingungen zu erlauben.
+  quote: 'Der Bundesrat wird beauftragt, die Biozidprodukteverordnung (VBP) wie folgt zu ändern: Artikel 38 Ziffer 1: Die Etikette darf hinsichtlich der Risiken des Biozidprodukts für die Gesundheit von Mensch oder Tier oder für die Umwelt oder hinsichtlich seiner Wirksamkeit nicht irreführend sein. Sie darf nur Angaben wie "Biozidprodukt mit niedrigem Risikopotenzial", "ungiftig", "unschädlich", "natürlich", "umweltfreundlich", "tierfreundlich" oder ähnliche Hinweise enthalten, wenn der Wirkstoff gemäss CLP/GHS (Globally Harmonized System of Classification and Labelling of Chemicals) nicht als Gefahrgut eingestuft ist und der Wirkstoff auch in biologischen Systemen natürlich vorkommt.'
+  reason: Zitat hat 684 Zeichen
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die vorgeschlagene Änderung die technische Äquivalenz der Schweizer Bestimmungen zu denen der EU und damit das MRA-Abkommen gefährden würde.
+  quote: Die vorgeschlagene Änderung der Kennzeichnungsvorschriften in der Schweiz würde sich auf die Verkehrsfähigkeit der Biozidprodukte im Europäischen Wirtschaftsraum sowie auf die gegenseitige Anerkennung von zugelassenen Produkten auswirken. Letztendlich würde sie die bestehende technische Äquivalenz der Schweizer Bestimmungen zu Biozidprodukten mit denen der EU und somit das gute Funktionieren des Kapitels Biozidprodukte im MRA in Frage stellen.
+  reason: Zitat hat 447 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:29ea066992f07d74
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233825
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19580
+    outputTokens: 1719
+    seconds: 25.0
+    calls: 7
+    chf: 0.004604
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«fehlen heute Informationen über ungefährliche Ersatzprodukte»: Das Zitat sagt, dass bestimmte Bezeichnungen nicht verwendet werden dürfen, wodurch Anwender nicht über ungefährliche Substitutionsprodukte informiert werden können. Der Satz behauptet, es ''fehlen heute Informationen über ungefährliche Ersatzprodukte''. Das Zitat sagt jedoch nicht, dass Informationen fehlen, sondern dass bestimmte Bezeichnungen auf Etiketten nicht verwendet werden dürfen, was die Etikette irreführend macht. Die fehlende Erlaubnis für bestimmte Bezeichnungen ist nicht gleich ''fehlende Informationen über Ersatzprodukte'' im allgemeinen Sinne.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«neue Kennzeichnungen»: Das Zitat sagt, dass bestimmte Angaben zu unreflektierter und übermässiger Verwendung führen könnten. Der Satz behauptet, der Bundesrat befürchte ''eine zu starke Nutzung von Biozidprodukten durch neue Kennzeichnungen''. Das Zitat spricht jedoch nicht von ''neuen Kennzeichnungen'', sondern von bestimmten Angaben, die bereits jetzt nicht verwendet werden dürfen (''Wenn diese Bezeichnungen nicht verwendet werden dürfen''). Es handelt sich um bestehende, nicht um neue Kennzeichnungen.'
+    previous:
+      de.summaryEasy.2: Laut Begründung fehlen heute Informationen über ungefährliche Ersatzprodukte.
+      de.summaryEasy.3: Der Bundesrat befürchtet eine zu starke Nutzung von Biozidprodukten durch neue Kennzeichnungen.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.2, fr.summaryEasy.3, it.summaryEasy.2, it.summaryEasy.3]

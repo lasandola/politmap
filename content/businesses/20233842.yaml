@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 23.3842, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233842
+number: '23.3842'
+title:
+  de: Covid-19-Härtefälle. Ein Liquidationsgewinn darf nicht gleichgesetzt werden mit einem Liquiditätsabfluss, der im System der Härtefallhilfen verboten ist
+  fr: Cas de rigueur COVID-19. Un bénéfice de liquidation n'a pas à être assimilé à une sortie de liquidités interdite par le système d'aides pour les cas de rigueur
+  it: Casi di rigore COVID-19. Un utile di liquidazione non deve essere equiparato a un'uscita di liquidità vietata dal sistema di aiuti per i casi di rigore
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass ein Liquidationsgewinn bei Tätigkeitsaufgabe nicht als verbotener Liquiditätsabfluss gilt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass die Bundesverwaltung einen Liquidationsgewinn bei Tätigkeitsaufgabe nicht mehr als verbotenen Liquiditätsabfluss wertet.
+      facts: [f1]
+    - text: Laut Begründung dürfen Unternehmen mit Härtefallhilfen keine Dividenden ausschütten, Kapitaleinlagen zurückerstatten oder Darlehen an Eigentümer vergeben.
+      facts: [f2]
+    - text: Der Bundesrat sieht in einem steuerbaren Liquidationsgewinn vor Ablauf der Frist eine Zweckentfremdung der Hilfe und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung bei den Covid-19-Härtefallhilfen.
+      facts: [f1]
+    - text: Laut Begründung dürfen diese Firmen kein Geld an Eigentümer auszahlen.
+      facts: [f2]
+    - text: Ein Gewinn beim Ende der Firma soll nicht als solche Auszahlung gelten.
+      facts: [f1]
+    - text: Der Bundesrat sieht darin eine falsche Verwendung der Hilfe.
+      facts: [f6]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande qu'un bénéfice de liquidation lors d'une cessation d'activité ne soit pas considéré comme une sortie de liquidité interdite.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'administration fédérale cesse de considérer un bénéfice de liquidation résultant d'une cessation d'activité comme une sortie de liquidité interdite.
+      facts: [f1]
+    - text: Selon le développement, les entreprises ayant bénéficié d'aides pour les cas de rigueur ne doivent pas distribuer de dividendes, rembourser des apports de capital ou octroyer des prêts à leurs propriétaires.
+      facts: [f2]
+    - text: Le Conseil fédéral voit dans un bénéfice de liquidation imposable réalisé avant l'expiration du délai une utilisation non conforme à l'objectif de l'aide et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande un changement pour les aides COVID-19 cas de rigueur.
+      facts: [f1]
+    - text: Selon le développement, ces entreprises ne doivent pas verser d'argent aux propriétaires.
+      facts: [f2]
+    - text: Un gain à la fin de l'entreprise ne doit pas être considéré comme un tel versement.
+      facts: [f1]
+    - text: Le Conseil fédéral y voit une utilisation incorrecte de l'aide.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che un utile di liquidazione in caso di cessazione di attività non sia considerato un'uscita di liquidità vietata.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'Amministrazione federale non consideri più un utile di liquidazione derivante dalla cessazione di attività come un'uscita di liquidità vietata.
+      facts: [f1]
+    - text: Secondo la motivazione, le imprese che hanno beneficiato di aiuti per i casi di rigore non possono distribuire dividendi, restituire apporti di capitale o concedere mutui ai loro proprietari.
+      facts: [f2]
+    - text: Il Consiglio federale vede in un utile di liquidazione imponibile prima della scadenza del termine una sottrazione allo scopo dell'aiuto e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede un cambiamento per gli aiuti per i casi di rigore COVID-19.
+      facts: [f1]
+    - text: Secondo la motivazione, queste ditte non possono versare denaro ai proprietari.
+      facts: [f2]
+    - text: Un utile alla fine della ditta non deve essere considerato tale versamento.
+      facts: [f1]
+    - text: Il Consiglio federale vede in ciò un uso errato dell'aiuto.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen ergreifen, damit die Bundesverwaltung einen Liquidationsgewinn bei Tätigkeitsaufgabe nicht mehr als verbotenen Liquiditätsabfluss wertet.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu ergreifen, damit die Bundesverwaltung einen Liquidationsgewinn aufgrund der Aufgabe der Tätigkeit nicht mehr mit einem Liquiditätsabfluss gleichsetzt, der nach der Covid-19-Härtefallverordnung verboten ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist es Unternehmen, die Härtefallhilfen erhalten haben, untersagt, Dividenden oder Tantiemen auszuschütten, Kapitaleinlagen zurückzuerstatten oder Darlehen an Eigentümer zu vergeben.
+  quote: ist es Unternehmen, die Härtefallhilfen erhalten haben, verboten, Dividenden oder Tantiemen auszuschütten, Kapitaleinlagen zurückzuerstatten und Darlehen an ihre Eigentümer zu vergeben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Liquidationsgewinn einen einmaligen Wertzuwachs beim Verkauf von Teilen bezeichnet und nicht mit einem Betriebsgewinn verwechselt werden darf.
+  quote: Der Liquidationsgewinn hingegen bezeichnet im Wesentlichen den Wertzuwachs, der zwischen dem Verkaufspreis und dem Buchwert der veräusserten Teile erzielt wird. Dieser Wertzuwachs ist ausserordentlich und einmalig.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das Erzielen eines Liquidationsgewinns oder einer Liquidationsdividende durch die Unternehmensaufgabe nicht zulässig, da dies einer Gewinnausschüttung gleichkommt.
+  quote: Nicht zulässig ist hingegen durch die Aufgabe einen Liquidationsgewinn bzw. eine Liquidationsdividende zu erzielen, da diese mit einer Gewinnausschüttung gleichzusetzen ist, was eine Rückerstattung bis zur Höhe der erhaltenen Hilfe zur Folge hat.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Rückforderung damit, dass ein steuerbarer Liquidationsgewinn vor Ablauf der Frist eine Zweckentfremdung der Hilfe darstellt.
+  quote: Entsteht vor Verstreichen der Frist ein steuerbarer Liquidationsgewinn bzw. eine Liquidationsdividende, wird die Hilfe entgegen ihrem Zweck verwendet.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 9d7a20985ba5
+    kindHashes:
+      teaser: 7b0526713727
+      summary: 7dae98d18fa2
+      summaryEasy: 76149b471c26
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6479
+      outputTokens: 1522
+      seconds: 15.1
+      calls: 3
+      chf: 0.008453
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«l''Amministrazione federale»: Der deutsche Satz sagt ''Bundesverwaltung'', die Übersetzung sagt ''föderale Verwaltung'' statt ''Bundesverwaltung''. Gemäss Begriffsliste ist ''Bundesrat'' = ''Consiglio federale'', nicht ''Amministrazione federale''. Die Übersetzung ändert den Akteur.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:26+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ee7caac491c33572
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233842
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12826
+    outputTokens: 1698
+    seconds: 24.9
+    calls: 5
+    chf: 0.003244
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

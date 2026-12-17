@@ -122,6 +122,60 @@ checks:
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 40.6, Richtwert 60
+  - check: office_form
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

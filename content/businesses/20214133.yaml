@@ -1,0 +1,323 @@
+# KI-Texte zu Geschäft 21.4133, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20214133
+number: '21.4133'
+title:
+  de: Förderung regionaler Schlachtkapazitäten zur Vermeidung langer Tiertransporte
+  fr: Promotion des capacités d'abattage régionales pour éviter les longs transports d'animaux
+  it: Favorire le capacità di macellazione regionali per evitare lunghi trasporti di animali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine gesetzliche Grundlage und Massnahmen zur Förderung dezentraler Schlachtkapazitäten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine gesetzliche Grundlage und Massnahmen zur Förderung dezentraler Schlachtkapazitäten schafft.
+      facts: [f1]
+    - text: Laut Begründung können kurze Transportwege zum Tierwohl beitragen.
+      facts: [f2]
+    - text: Der Bundesrat sieht eine gesetzliche Regelung weder als angezeigt noch als notwendig und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine gesetzliche Grundlage für regionale Schlachtbetriebe.
+      facts: [f1]
+    - text: Kurze Transportwege können laut Begründung gut für die Tiere sein.
+      facts: [f2]
+    - text: Der Bundesrat findet eine gesetzliche Regelung nicht notwendig.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une base légale et des mesures pour promouvoir des capacités d'abattage décentralisées.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral crée une base légale et prenne des mesures pour promouvoir des capacités d'abattage décentralisées.
+      facts: [f1]
+    - text: Selon le développement, des itinéraires de transport courts peuvent contribuer au bien-être des animaux.
+      facts: [f2]
+    - text: Le Conseil fédéral considère qu'une réglementation légale n'est ni indiquée ni nécessaire et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande une base légale pour des abattoirs régionaux.
+      facts: [f1]
+    - text: Selon le développement, des transports courts sont bons pour les animaux.
+      facts: [f2]
+    - text: Le Conseil fédéral ne juge pas une règle légale nécessaire.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una base legale e misure per favorire capacità di macellazione decentralizzate.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale crei una base legale e adotti misure per favorire capacità di macellazione decentralizzate.
+      facts: [f1]
+    - text: Secondo la motivazione, brevi distanze di trasporto possono contribuire al benessere degli animali.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene una regolamentazione legale né appropriata né necessaria e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede una base legale per i macelli regionali.
+      facts: [f1]
+    - text: Secondo la motivazione, i trasporti brevi sono buoni per gli animali.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene necessaria una regola legale.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine gesetzliche Grundlage und Massnahmen zur Förderung dezentraler Schlachtkapazitäten schaffen.
+  quote: Der Bundesrat wird beauftragt, für die Förderung dezentraler Schlachtkapazitäten eine gesetzliche Grundlage zu schaffen und entsprechende Massnahmen zu treffen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass kurze Transportwege zum Tierwohl beitragen können, es aber derzeit keine gesetzliche Grundlage für die Förderung dezentraler Strukturen gibt.
+  quote: Kurze Transportwege können einen Beitrag zum Tierwohl leisten. Doch gemäss Bundesratsantwort auf die Interpellation 19.4089 besteht für die Förderung dezentraler Strukturen oder für den Betrieb von regionalen Schlachtbetrieben keine gesetzliche Grundlage.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sind dezentrale Schlachtkapazitäten notwendig, da Tiere bei Hof- oder Weideschlachtungen in nahe gelegene Betriebe transportiert werden müssen.
+  quote: Weil bei diesen Tötungsmethoden die Tiere nach dem Betäuben und Entbluten auf dem Heimbetrieb in einen nahe gelegenen Schlachtbetrieb transportiert werden müssen, sind dezentrale Schlachtkapazitäten notwendig.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine gesetzliche Regelung weder angezeigt noch notwendig, da die Schweiz über viele dezentrale Schlachtbetriebe verfügt.
+  quote: Eine gesetzliche Regelung ist aber weder angezeigt noch notwendig. Die Schweiz verfügte gemäss Tierverkehrsdatenbank im Jahr 2020 über mehr als 650 bewilligte Schlachtbetriebe, auch wenn deren Anzahl in den letzten Jahren rückläufig ist. Dabei handelt es sich um viele dezentrale Schlachtbetriebe.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht es primär in der Verantwortung von Produzenten und abnehmenden Betrieben, die regionale Schlachtung zu favorisieren.
+  quote: Es ist primär an den Produzentinnen und Produzenten sowie den abnehmenden Betrieben zu bestimmen, wo ein Tier geschlachtet bzw. welches Fleisch gekauft wird, und so die regionale Schlachtung zu favorisieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 9eade73ea17f
+    kindHashes:
+      teaser: 9bd767206cd9
+      summary: a5fdce9e90a3
+      summaryEasy: a0f51a5f545c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5997
+      outputTokens: 1355
+      seconds: 16.2
+      calls: 3
+      chf: 0.007663
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ne juge pas une règle légale nécessaire»: Der deutsche Satz sagt «nicht notwendig», die Übersetzung lässt «nicht als angezeigt» weg und reduziert damit die doppelte Verneinung des Bundesrats auf eine einzelne'
+      kind: omission
+source:
+  snapshot: parl_ws/sr/session_5205/20261211T151643Z
+  downloadedAt: '2026-12-11T15:17:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0f3f2735e2f97360
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20214133
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9582
+    outputTokens: 1339
+    seconds: 18.5
+    calls: 4
+    chf: 0.002452
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

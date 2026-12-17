@@ -1,0 +1,323 @@
+# KI-Texte zu Geschäft 23.060, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230060
+number: '23.060'
+title:
+  de: Geoinformationsgesetz. Änderung
+  fr: Loi sur la géoinformation. Modification
+  it: Geoinformazione. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will dem Bund und den Kantonen Daten über den Untergrund zugänglich machen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will Dateninhaber verpflichten, Informationen zur geologischen Landesaufnahme bereitzustellen.
+      facts: [f3]
+    - text: Diese dienen als Grundlage für die nachhaltige Nutzung von Georessourcen oder des unterirdischen Raums.
+      facts: [f2]
+    - text: Das Bundesamt für Landestopografie (swisstopo) soll für geologische Modelle und Basisinformationen auf Daten der öffentlichen Hand sowie von Privaten zugreifen können.
+      facts: [f4]
+    - text: Die Rechte zur wirtschaftlichen Nutzung der Daten verbleiben bei den Inhabern.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will Daten über den Untergrund zugänglich machen.
+      facts: [f1]
+    - text: Dateninhaber sollen Informationen für die geologische Landesaufnahme geben.
+      facts: [f3]
+    - text: Das Bundesamt für Landestopografie soll diese Daten nutzen können.
+      facts: [f4]
+    - text: Die Daten helfen bei der nachhaltigen Nutzung des Untergrunds.
+      facts: [f2]
+    - text: Die Inhaber behalten die Rechte zur wirtschaftlichen Nutzung.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut rendre accessibles les données sur le sous-sol à la Confédération et aux cantons.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut obliger les détenteurs de données à fournir des informations pour les relevés géologiques nationaux.
+      facts: [f3]
+    - text: Celles-ci servent de base à l'utilisation durable des géoressources ou de l'espace souterrain.
+      facts: [f2]
+    - text: L'Office fédéral de topographie (swisstopo) doit pouvoir accéder aux données des pouvoirs publics ainsi que de sources privées pour des modèles géologiques et des informations de base.
+      facts: [f4]
+    - text: Les droits d'exploitation économique des données restent la propriété de leurs détenteurs.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut rendre accessibles les données sur le sous-sol.
+      facts: [f1]
+    - text: Les détenteurs de données doivent donner des informations pour les relevés géologiques nationaux.
+      facts: [f3]
+    - text: L'Office fédéral de topographie doit pouvoir utiliser ces données.
+      facts: [f4]
+    - text: Les données aident à l'utilisation durable du sous-sol.
+      facts: [f2]
+    - text: Les détenteurs gardent les droits d'exploitation économique.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende rendere accessibili i dati sul sottosuolo a Confederazione e Cantoni.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende obbligare i titolari di dati a mettere a disposizione informazioni per il rilevamento geologico nazionale.
+      facts: [f3]
+    - text: Queste fungono da base per lo sfruttamento sostenibile delle georisorse o dello spazio sotterraneo.
+      facts: [f2]
+    - text: L'Ufficio federale di topografia (swisstopo) deve poter attingere a dati di enti pubblici e di privati per modelli geologici e informazioni di base.
+      facts: [f4]
+    - text: I diritti per l'utilizzo economico dei dati restano dei loro titolari.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole rendere accessibili i dati sul sottosuolo.
+      facts: [f1]
+    - text: I titolari dei dati devono dare informazioni per il rilevamento geologico nazionale.
+      facts: [f3]
+    - text: L'Ufficio federale di topografia deve poter usare questi dati.
+      facts: [f4]
+    - text: I dati aiutano a usare il sottosuolo in modo sostenibile.
+      facts: [f2]
+    - text: I titolari mantengono i diritti per l'utilizzo economico.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, dem Bund und den Kantonen Daten über den Untergrund zugänglich zu machen.
+  quote: Der Bundesrat will dem Bund und den Kantonen bestehende Daten über den Untergrund zugänglich machen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Daten dienen als Basis für die nachhaltige Nutzung des unterirdischen Raums oder von Georessourcen.
+  quote: Diese dienen als wichtige Grundlage, um Georessourcen oder den unterirdischen Raum nachhaltig nutzen zu können.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Mit der Gesetzesänderung sollen Dateninhaber verpflichtet werden, Informationen zur geologischen Landesaufnahme bereitzustellen.
+  quote: Mit der Änderung des Bundesgesetzes über die Geoinformation will der Bundesrat die Inhaber von Daten über den Untergrund verpflichten, diese dem Bund und den Kantonen zu Zwecken der geologischen Landesaufnahme zur Verfügung zu stellen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Bundesamt für Landestopografie swisstopo soll für geologische Modelle und Basisinformationen auf Daten der Privaten sowie der öffentlichen Hand zugreifen können.
+  quote: Deshalb muss das Bundesamt für Landestopografie swisstopo für die Bereitstellung geologischer Basisinformationen und Modelle auch auf bestehende Daten der öffentlichen Hand sowie von Privaten zurückgreifen können.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Rechte zur wirtschaftlichen Nutzung der Daten verbleiben bei den Inhabern.
+  quote: Dabei bleiben die Rechte zur wirtschaftlichen Nutzung der Daten bei deren Inhabern.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 9db85d372dc2
+    kindHashes:
+      teaser: d5d3920e1b79
+      summary: 0e7a38462484
+      summaryEasy: 183b05f72e02
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 15770
+      outputTokens: 3452
+      seconds: 38.7
+      calls: 8
+      chf: 0.019818
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«usare questi dati»: Der deutsche Satz sagt ''nutzen können'', die Übersetzung sagt ''usare'' ohne ''können''; wichtiger aber: Der deutsche Satz nennt den Zweck ''für geologische Modelle und Basisinformationen'', der in der Übersetzung fehlt'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«il sottosuolo»: Der deutsche Satz sagt ''der nachhaltigen Nutzung des Untergrunds'', die Übersetzung sagt ''usare il sottosuolo'' statt ''bei der Nutzung''; die Daten helfen bei der Nutzung, nicht bei der Verwendung des Untergrunds selbst'
+      kind: subject
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:50+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f2fc1aa2e925648e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230060
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121012'
+    business: 20230060
+    kind: Amt
+    abbreviationAsName: true
+    de:
+      name: Bundesamt für Landestopografie
+      abbreviation: swisstopo
+    fr:
+      name: Office fédéral de topographie
+      abbreviation: swisstopo
+    it:
+      name: Ufficio federale di topografia
+      abbreviation: swisstopo
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14473
+    outputTokens: 1494
+    seconds: 36.7
+    calls: 7
+    chf: 0.003492
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«sammeln»: Das Zitat sagt, der Bundesrat will «bestehende Daten über den Untergrund zugänglich machen», nicht «sammeln»; «sammeln» impliziert eine aktive Beschaffung/Erhebung, während es um Zugänglichmachung bestehender Daten geht.'
+    previous:
+      de.summaryEasy.1: Der Bundesrat will Daten über den Untergrund sammeln.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

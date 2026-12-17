@@ -1,0 +1,341 @@
+# KI-Texte zu Geschäft 23.301, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230301
+number: '23.301'
+title:
+  de: Für einen verstärkten Schutz unbegleiteter minderjähriger Flüchtlinge bis zum Alter von 25 Jahren
+  fr: Pour une protection renforcée des réfugiés mineurs non accompagnés jusqu'à l'âge de 25 ans
+  it: Per una maggiore protezione dei rifugiati minorenni non accompagnati fino all'età di 25 anni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Genf verlangt einen verstärkten Schutz für unbegleitete minderjährige Asylsuchende bis zum Alter von 25 Jahren.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Genf verlangt, dass unbegleitete minderjährige Asylsuchende bis zum Alter von 25 Jahren geschützt werden.
+      facts: [f1]
+    - text: Die Urheberschaft fordert eine Betreuung und einen Schutz im Sinne der Kinderrechtskonvention bis zu diesem Alter.
+      facts: [f5]
+    - text: Gemäss Begründung sollen für die SODK Leistungen der Kinder- und Jugendpolitik Kindern und Jugendlichen bis 25 Jahren zugutekommen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Genf will mehr Schutz für junge Flüchtlinge ohne Eltern.
+      facts: [f1]
+    - text: Dieser Schutz soll bis zum Alter von 25 Jahren gelten.
+      facts: [f1]
+    - text: Laut Begründung sollen die Jugendlichen bis zu diesem Alter betreut werden.
+      facts: [f5]
+    - text: Laut Begründung soll dies im Sinne der Kinderrechtskonvention geschehen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le canton de Genève demande une protection renforcée des réfugiés mineurs non accompagnés jusqu'à 25 ans.
+      facts: [f1]
+    summary:
+    - text: Le canton de Genève demande que les réfugiés mineurs non accompagnés soient protégés jusqu'à l'âge de 25 ans.
+      facts: [f1]
+    - text: Selon le développement, l'auteur demande une prise en charge et une protection selon la Convention relative aux droits de l'enfant jusqu'à cet âge.
+      facts: [f5]
+    - text: Selon le développement, les prestations prévues par les politiques de l'enfance et de la jeunesse doivent bénéficier aux enfants et aux jeunes jusqu'à 25 ans pour la CDAS.
+      facts: [f4]
+    summaryEasy:
+    - text: Le canton de Genève veut plus de protection pour les jeunes réfugiés sans parents.
+      facts: [f1]
+    - text: Cette protection doit durer jusqu'à l'âge de 25 ans.
+      facts: [f1]
+    - text: Selon le développement, les jeunes doivent être accompagnés jusqu'à cet âge.
+      facts: [f5]
+    - text: Selon le développement, cela doit se faire selon la Convention relative aux droits de l'enfant.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Canton Ginevra chiede una maggiore protezione per i rifugiati minorenni non accompagnati fino ai 25 anni.
+      facts: [f1]
+    summary:
+    - text: Il Canton Ginevra chiede che i rifugiati minorenni non accompagnati siano protetti fino all'età di 25 anni.
+      facts: [f1]
+    - text: Secondo la motivazione, l'autore chiede una presa a carico e una protezione nel senso della Convenzione sui diritti del fanciullo fino a tale età.
+      facts: [f5]
+    - text: Secondo la motivazione, le prestazioni della politica dell'infanzia e della gioventù dovrebbero beneficiare i bambini e i giovani fino a 25 anni per la CDOS.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Canton Ginevra vuole più protezione per i giovani rifugiati senza genitori.
+      facts: [f1]
+    - text: Questa protezione deve valere fino ai 25 anni.
+      facts: [f1]
+    - text: Secondo la motivazione, i giovani devono essere assistiti fino a quell'età.
+      facts: [f5]
+    - text: Secondo la motivazione, ciò deve avvenire secondo la Convenzione sui diritti del fanciullo.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Grosse Rat des Kantons Genf fordert die Bundesversammlung auf, den Bundesrat zu beauftragen, unbegleitete minderjährige Asylsuchende bis zum Alter von 25 Jahren zu schützen.
+  quote: fordert der Grosse Rat des Kantons Genf die Bundesversammlung auf, den Bundesrat zu beauftragen, UMA bis zum Alter von 25 Jahren zu schützen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Konferenz der kantonalen Sozialdirektorinnen und Sozialdirektoren empfiehlt, dass Leistungen der Kinder- und Jugendpolitik Jugendlichen bis 25 Jahren zugutekommen sollen.
+  quote: Für die SODK sollen "Leistungen der Kinder- und Jugendpolitik Kindern und Jugendlichen bis 25 Jahren zugutekommen".
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft fordert, dass unbegleitete minderjährige Asylsuchende bis zum Alter von 25 Jahren betreut und im Sinne der Kinderrechtskonvention geschützt werden.
+  quote: Sie fordern, dass UMA bis zum Alter von 25 Jahren betreut und weiterhin im Sinne der KRK geschützt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 993d5ee88f27
+    kindHashes:
+      teaser: 76ebe88b56f6
+      summary: ab19ec158e5f
+      summaryEasy: 9f444bb6c14c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12120
+      outputTokens: 3005
+      seconds: 28.5
+      calls: 6
+      chf: 0.016287
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«CDAS»: Der deutsche Satz nennt die SODK (Sozialdemokratische Partei der Schweiz ist falsch, es ist die Staatspolitische Kommission oder eine andere Abkürzung?), tatsächlich steht im Deutschen ''SODK'' – die Übersetzung hat ''CDAS'', was nicht die korrekte französische Entsprechung ist. Warte: Die Begriffsliste nennt keine SODK/CDAS. Der deutsche Satz sagt ''SODK'', die Übersetzung ''CDAS''. Dies ist ein anderer Akteur/eine andere Abkürzung.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Die Urheberschaft'', nicht ''laut Begründung'' – die Übersetzung fügt eine Quellenangabe hinzu, die nicht im deutschen Satz steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«CDOS»: Der deutsche Satz nennt ''SODK'' (Schweizerische Konferenz der kantonalen Sozialdirektorinnen und Sozialdirektoren), nicht ''CDOS'' – die Übersetzung hat ein falsches Kürzel'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Secondo la motivazione'' – die Übersetzung fügt eine Quellenangabe hinzu, die nicht im deutschen Satz steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', nicht ''Secondo la motivazione'' – die Übersetzung fügt eine Quellenangabe hinzu, die nicht im deutschen Satz steht'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Initiative begründet sich unter anderem mit der psychischen Fragilität von unbegleiteten minderjährigen Asylsuchenden und dem abrupten Statuswechsel mit 18 Jahren.
+  quote: 'In Anbetracht: - des Suizids eines afghanischen Flüchtlings, der als unbegleiteter minderjähriger Asylsuchender (UMA) in die Schweiz gekommen war; - der Kinderrechtskonvention (KRK); - des abrupten Statuswechsels ab dem Alter von 18 Jahren; - der Tatsache, dass es aufgrund dieses Statuswechsels schwierig ist, die Integration zu planen und eine Ausbildung zu absolvieren; - der psychischen Fragilität von UMA;'
+  reason: Zitat hat 410 Zeichen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:52+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:6ca56b57b695a962
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230301
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20972
+    outputTokens: 1746
+    seconds: 28.2
+    calls: 8
+    chf: 0.004893
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Konferenz der kantonalen Sozialdirektorinnen und Sozialdirektoren»: Das Zitat nennt die SODK (Sozialdirektorinnen- und Sozialdirektorenkonferenz), nicht die ''Konferenz der kantonalen Sozialdirektorinnen und Sozialdirektoren''. Die Begriffsliste enthält ''SODK'' nicht als amtliche Bezeichnung, aber das Zitat verwendet die Abkürzung ''SODK'', während der Satz die ausgeschriebene Form verwendet. Dies ist eine andere Bezeichnung als im Zitat.'
+    previous:
+      de.summary.3: Laut der Konferenz der kantonalen Sozialdirektorinnen und Sozialdirektoren sollen Leistungen der Kinder- und Jugendpolitik Jugendlichen bis 25 Jahren zugutekommen.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

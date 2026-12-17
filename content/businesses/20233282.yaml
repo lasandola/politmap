@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 23.3282, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233282
+number: '23.3282'
+title:
+  de: Versicherte haben das Recht auf eine korrekte Abklärung ihrer Fälle
+  fr: Les assurées et les assurés ont le droit à une instruction correcte de leur dossier
+  it: Gli assicurati hanno diritto a un trattamento corretto del loro incarto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen für eine unparteiische Abklärung bei Leistungsanträgen in Versicherungen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen für eine faire Abklärung bei Leistungsanträgen in den Sozialversicherungen und bei privaten Versicherungen für Erwerbsersatz.
+      facts: [f1]
+    - text: Vorgeschlagen werden die Zufallsvergabe von monodisziplinären Gutachten, Audits durch das Bundesamt für Sozialversicherungen (BSV) bei angefochtenen Entscheiden sowie ein Meldeverfahren für Organisationen.
+      facts: [f2, f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f8]
+    summaryEasy:
+    - text: Eine Motion fordert eine faire Prüfung bei Anträgen an Versicherungen.
+      facts: [f1]
+    - text: Gutachten sollen zufällig vergeben werden.
+      facts: [f2]
+    - text: Das Bundesamt für Sozialversicherungen soll angefochtene Entscheide prüfen.
+      facts: [f3]
+    - text: Organisationen sollen Probleme mit Gutachtern melden können.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures pour une instruction impartiale des demandes de prestations d'assurances.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures pour une instruction équitable des demandes de prestations auprès des assurances sociales et des assurances privées pour les indemnités journalières.
+      facts: [f1]
+    - text: Sont proposées l'attribution aléatoire d'expertises monodisciplinaires, des audits réalisés par l'Office fédéral des assurances sociales (OFAS) en cas de décisions contestées ainsi qu'une procédure de signalement pour les organisations.
+      facts: [f2, f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f8]
+    summaryEasy:
+    - text: Une motion demande un examen équitable des demandes d'assurances.
+      facts: [f1]
+    - text: Les expertises doivent être attribuées au hasard.
+      facts: [f2]
+    - text: L'Office fédéral des assurances sociales (OFAS) doit examiner les décisions contestées.
+      facts: [f3]
+    - text: Des organisations doivent pouvoir signaler des problèmes avec des experts.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Una mozione chiede misure per un'istruttoria imparziale nelle richieste di prestazioni assicurative.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure per un'istruttoria equa nelle richieste di prestazioni delle assicurazioni sociali e delle assicurazioni private per l'indennità giornaliera.
+      facts: [f1]
+    - text: Vengono proposte l'attribuzione con metodo aleatorio delle perizie monodisciplinari, audit dell'Ufficio federale delle assicurazioni sociali (UFAS) in caso di decisioni impugnate e una procedura di segnalazione per le organizzazioni.
+      facts: [f2, f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f8]
+    summaryEasy:
+    - text: Una mozione chiede un esame equo per le richieste alle assicurazioni.
+      facts: [f1]
+    - text: Le perizie dovrebbero essere assegnate casualmente.
+      facts: [f2]
+    - text: L'Ufficio federale delle assicurazioni sociali (UFAS) dovrebbe esaminare le decisioni impugnate.
+      facts: [f3]
+    - text: Le organizzazioni dovrebbero poter segnalare problemi con i periti.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen zur Gewährleistung einer unparteiischen und fairen Abklärung bei Leistungsanträgen in den Sozialversicherungen sowie bei privaten Versicherungen für Erwerbsersatz.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu ergreifen oder vorzuschlagen, um bei Leistungsanträgen, die bei den Sozialversicherungen (Unfall-, Invaliden- oder Krankenversicherung) oder bei privaten Versicherungen (Erwerbsersatz nach dem Versicherungsvertragsgesetz) eingereicht werden, eine unparteiische und faire Abklärung zu gewährleisten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ein Vorschlag der Motion sieht vor, dass Aufträge für monodisziplinäre Gutachten nach dem Zufallsprinzip über die Plattform Swissmed@p vergeben werden.
+  quote: Die Vergabe von Aufträgen für die Erstellung monodisziplinärer Gutachten erfolgt nach dem Zufallsprinzip über die Plattform Swissmed@p.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion schlägt vor, dass erfolgreich angefochtene Leistungsentscheide einem Audit durch das Bundesamt für Sozialversicherungen unterzogen werden, um die Eignung der medizinischen Sachverständigen zu prüfen.
+  quote: Werden Leistungsentscheide oder -verweigerungen vor Gericht oder im Rahmen einer Revision erfolgreich angefochten, müssen sie einem Audit oder einer Prüfung durch das Bundesamt für Sozialversicherungen unterzogen werden.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Es wird die Einrichtung eines Beschwerde- oder Meldeverfahrens vorgeschlagen, über das Organisationen Fälle melden können, in denen eine Prüfung der Gutachterstellen erforderlich ist.
+  quote: Es wird ein Beschwerde- oder Meldeverfahren eingerichtet, über das Organisationen, die sich auf lokaler, regionaler oder nationaler Ebene für Versicherte, Patientinnen und Patienten und Gesundheitsfachpersonen einsetzen, Fälle melden können, in denen ein Audit oder eine Prüfung der medizinischen Sachverständigen oder der Gutachterstellen erforderlich ist.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurden per 1. Januar 2022 Massnahmen eingeführt, die den Versicherten ein Partizipationsrecht einräumen sowie für Transparenz und Qualität bei der medizinischen Begutachtung sorgen sollen.
+  quote: Mit der Weiterentwicklung der IV (WEIV) wurden per 1. Januar 2022 Massnahmen eingeführt, die den Versicherten ein Partizipationsrecht einräumen sowie für Transparenz und Qualität bei der medizinischen Begutachtung sorgen sollen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung einer Zufallsvergabe bei monodisziplinären Gutachten mit den Auswirkungen auf die Verfahrensdauer sowie der Festlegung von Terminen und Orten.
+  quote: Wegen der Auswirkungen auf die Verfahrensdauer sowie im Hinblick auf die Festlegung der Termine und Orte der Begutachtung (fehlende Fachexpertinnen und -experten in seltenen Disziplinen oder geografische Entfernung) wurde auf eine Ausweitung auf monodisziplinäre Gutachten hingegen verzichtet.
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Einführung eines Audit- oder Prüfverfahrens von Amtes wegen die Rechtssicherheit und den Grundsatz der Gewaltenteilung erheblich in Frage stellen.
+  quote: Darüber hinaus würden die Rechtssicherheit und der Grundsatz der Gewaltenteilung erheblich in Frage gestellt.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 29.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «OFAS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «UFAS» statt Vollname'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 6a414d0ee3d0
+    kindHashes:
+      teaser: a892ec2e9e3f
+      summary: 6086f3f06316
+      summaryEasy: d33899fcad4e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12154
+      outputTokens: 5913
+      seconds: 58.8
+      calls: 6
+      chf: 0.025031
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«indemnités journalières»: Der deutsche Satz sagt ''Erwerbsersatz'', nicht ''indemnités journalières'' (Taggelder).'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«en cas de décisions contestées»: Der deutsche Satz sagt ''bei angefochtenen Entscheiden'', was temporal/lokal ist; die Übersetzung fügt mit ''en cas de'' eine Konditionalität hinzu, die dem deutschen Satz nicht entspricht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doit examiner»: Der deutsche Satz sagt ''soll ... prüfen'' (Auftrag/Zuständigkeit), die Übersetzung sagt ''doit examiner'' (muss prüfen/ist verpflichtet zu prüfen), was eine andere Bedeutung ist.'
+      kind: proposal
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«con i periti»: Der deutsche Satz sagt nur ''Probleme melden können'', nicht spezifisch ''Probleme mit Gutachtern'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:58+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:ac13a2951efc21f9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233282
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    kind: Amt
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17979
+    outputTokens: 1920
+    seconds: 24.9
+    calls: 7
+    chf: 0.004364
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«falsche Entscheide»: Das Zitat sagt, bei erfolgreich angefochtenen Entscheiden müssen sie einem Audit oder einer Prüfung durch das BSV unterzogen werden – nicht ''falsche Entscheide'' allgemein, sondern spezifisch erfolgreich angefochtene Entscheide.'
+    previous:
+      de.summaryEasy.3: Das Bundesamt für Sozialversicherungen soll falsche Entscheide prüfen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

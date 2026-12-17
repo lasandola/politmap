@@ -111,6 +111,42 @@ checks:
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 56.5, Richtwert 60
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «UVEK» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «UVEK» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «DETEC» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «DETEC» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «DATEC» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «DATEC» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

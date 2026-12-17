@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 23.3811, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233811
+number: '23.3811'
+title:
+  de: Bekämpfung der grenzüberschreitenden Kriminalität in Grenzgebieten
+  fr: Lutter contre la criminalité transfrontalière dans la zone frontière
+  it: Combattere la criminalità transfrontaliera nelle zone di confine
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Sicherheit in den Grenzregionen und die grenzüberschreitende Kriminalität.
+      facts: [f2]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Analyse der Sicherheit in den Grenzregionen sowie der grenzüberschreitenden Kriminalität der letzten 10 Jahre und einen Bericht dazu.
+      facts: [f2]
+    - text: Zudem soll bewertet werden, inwiefern das Schengen-Abkommen für besonders betroffene Gebiete eingeschränkt werden könnte.
+      facts: [f4]
+    - text: Der Bundesrat hält eine regionale Beschränkung der Schengen-Zusammenarbeit für rechtlich und praktisch nicht möglich und beantragt die Ablehnung des Postulats.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Sicherheit an den Grenzen.
+      facts: [f2]
+    - text: Der Bundesrat soll die Kriminalität der letzten 10 Jahre analysieren.
+      facts: [f2]
+    - text: Es soll geprüft werden, ob das Schengen-Abkommen in manchen Gebieten eingeschränkt werden kann.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la sécurité dans les zones frontalières et la criminalité transfrontalière.
+      facts: [f2]
+    summary:
+    - text: Le postulat demande au Conseil fédéral une analyse de la sécurité dans les zones frontalières ainsi que de la criminalité transfrontalière des 10 dernières années et un rapport à ce sujet.
+      facts: [f2]
+    - text: Il s'agit également d'évaluer dans quelle mesure l'accord de Schengen pourrait être limité pour les zones particulièrement touchées.
+      facts: [f4]
+    - text: Le Conseil fédéral considère qu'une limitation régionale de la coopération Schengen n'est ni possible juridiquement ni pratiquement et propose le rejet du postulat.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur la sécurité aux frontières.
+      facts: [f2]
+    - text: Le Conseil fédéral doit analyser la criminalité des 10 dernières années.
+      facts: [f2]
+    - text: Il faut examiner si l'accord de Schengen peut être limité dans certaines zones.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla sicurezza nelle zone di confine e sulla criminalità transfrontaliera.
+      facts: [f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un'analisi della sicurezza nelle zone di confine e della criminalità transfrontaliera degli ultimi 10 anni e un rapporto al riguardo.
+      facts: [f2]
+    - text: Inoltre deve essere valutato in che misura l'accordo di Schengen potrebbe essere limitato per le zone più colpite.
+      facts: [f4]
+    - text: Il Consiglio federale ritiene che una limitazione regionale della cooperazione Schengen non sia possibile né giuridicamente né praticamente e propone di respingere il postulato.
+      facts: [f7, f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla sicurezza ai confini.
+      facts: [f2]
+    - text: Il Consiglio federale deve analizzare la criminalità degli ultimi 10 anni.
+      facts: [f2]
+    - text: Deve essere verificato se l'accordo di Schengen può essere limitato in alcune zone.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft des Postulats führt an, dass unbesetzte Grenzübergänge die grenzüberschreitende Kriminalität fördern.
+  quote: Gefördert wird die grenzüberschreitende Kriminalität durch die unbesetzten Grenzübergänge.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird beauftragt, die Sicherheit in den Grenzregionen und die grenzüberschreitende Kriminalität der letzten 10 Jahre zu analysieren und einen Bericht vorzulegen.
+  quote: Der Bundesrat wird deshalb beauftragt, die Situation der letzten 10 Jahre bezüglich des Phänomens der grenzüberschreitenden Kriminalität und ganz allgemein der Sicherheit in den Grenzregionen gründlich zu analysieren und einen entsprechenden Bericht vorzulegen
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Es wird eine Bewertung gefordert, inwiefern das Schengen-Abkommen für besonders betroffene Gebiete eingeschränkt werden könnte.
+  quote: Bewertung, in welchem Mass das Schengen-Abkommen für die heikelsten Gebiete, die im Laufe der Jahre am stärksten von grenzüberschreitender Kriminalität betroffen waren, eingeschränkt werden könnte.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Einführung systematischer Grenzkontrollen an den Schweizer Landesgrenzen jährlich rund 1.5 Mrd. Franken kosten.
+  quote: Eine Einführung von systematischen Grenzkontrollen an den Schweizer Landesgrenzen dürfte gar rund 1.5 Mrd. Franken pro Jahr kosten
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine regionale Beschränkung der Schengen-Zusammenarbeit für rechtlich und praktisch nicht möglich.
+  quote: Eine regionale Beschränkung der Schengen-Zusammenarbeit ist weder rechtlich und praktisch möglich noch angemessen für die Bekämpfung der Kriminalität.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 5974e9185488
+    kindHashes:
+      teaser: d2cf05709cbf
+      summary: ca8eee7b50ae
+      summaryEasy: 7cf4bc5a1750
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6103
+      outputTokens: 1326
+      seconds: 10.5
+      calls: 3
+      chf: 0.00764
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Un postulat demande»: Der deutsche Satz sagt ''vom Bundesrat'', in der Übersetzung fehlt der Akteur'
+      kind: omission
+rejectedFacts:
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll unter anderem die Auswirkungen des Schengen-Abkommens auf die Sicherheit und die Kriminalität sowie die Kosten für die Kantone berücksichtigen.
+  quote: |-
+    wobei mindestens folgende Elemente zu berücksichtigen sind:
+    1. negative und positive Auswirkungen des Schengen-Abkommens auf die Sicherheit, mit klaren und nach Region differenzierten Daten dazu;
+    2. negative und positive Auswirkungen des Schengen-Abkommens auf die grenzüberschreitende Kriminalität, mit klaren und nach Region differenzierten Daten dazu;
+    3. die Kosten, die den Kantonen zur Bekämpfung der grenzüberschreitenden Kriminalität entstehen, und die Entwicklung dieser Kosten im Laufe der Zeit
+  reason: Zitat hat 503 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:15+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:b5d5ae95498c582b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233811
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bazg
+    version: 0.2.0
+    kind: Amt
+    de:
+      name: Bundesamt für Zoll und Grenzsicherheit
+      abbreviation: BAZG
+    fr:
+      name: Office fédéral de la douane et de la sécurité des frontières
+      abbreviation: OFDF
+    it:
+      name: Ufficio federale della dogana e della sicurezza dei confini
+      abbreviation: UDSC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11964
+    outputTokens: 1581
+    seconds: 22.3
+    calls: 4
+    chf: 0.003025
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

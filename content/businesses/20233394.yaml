@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 23.3394, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233394
+number: '23.3394'
+title:
+  de: Aktionsplan "Mehr Qualität als Quantität" in der Pflege
+  fr: Plan d'action "La qualité plutôt que la quantité" dans les soins médicaux
+  it: Piano d'azione "Qualità piuttosto che quantità" nelle cure mediche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Massnahmenprogramm zur Qualität der Pflege mit Fokus auf ärztliche Verschreibungen.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat gegebenenfalls mit Partnern wie Kantonen, Versicherern und Leistungserbringern ein Massnahmenprogramm zur Qualität der Pflege ausarbeitet und umsetzt.
+      facts: [f1]
+    - text: Das Programm soll sich primär auf die Qualität ärztlicher Verschreibungen konzentrieren, um Fehler und unnötige Eingriffe zu vermeiden, und der Bundesrat soll dem Parlament mindestens alle zwei Jahre über die Fortschritte berichten.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert ein Programm für mehr Qualität in der Pflege.
+      facts: [f1]
+    - text: Der Bundesrat soll prüfen, wie ärztliche Verschreibungen besser werden.
+      facts: [f2]
+    - text: Das Ziel ist es, Fehler und unnötige Eingriffe zu vermeiden.
+      facts: [f2]
+    - text: Der Bundesrat soll dem Parlament mindestens alle zwei Jahre Bericht geben.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande un programme de mesures pour la qualité des soins, axé sur les prescriptions médicales.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore et mette en œuvre, éventuellement avec des partenaires tels que les cantons, les assureurs et les fournisseurs de prestations, un programme de mesures en matière de qualité des soins.
+      facts: [f1]
+    - text: Le programme doit se concentrer principalement sur la qualité des prescriptions médicales afin d'éviter les erreurs et les interventions inutiles, et le Conseil fédéral doit rendre compte des progrès au Parlement au moins tous les deux ans.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un programme pour plus de qualité dans les soins.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner comment améliorer les prescriptions médicales.
+      facts: [f2]
+    - text: Le but est d'éviter les erreurs et les interventions inutiles.
+      facts: [f2]
+    - text: Le Conseil fédéral doit informer le Parlement au moins tous les deux ans.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede un programma di misure sulla qualità delle cure focalizzato sulle prescrizioni mediche.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori e attui, eventualmente insieme a partner quali Cantoni, assicuratori e fornitori di prestazioni, un programma di misure in materia di qualità delle cure.
+      facts: [f1]
+    - text: Il programma deve concentrarsi primariamente sulla qualità delle prescrizioni mediche per evitare errori e interventi superflui, e il Consiglio federale deve riferire al Parlamento sui progressi almeno ogni due anni.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede un programma per più qualità nelle cure.
+      facts: [f1]
+    - text: Il Consiglio federale deve verificare come migliorare le prescrizioni mediche.
+      facts: [f2]
+    - text: L'obiettivo è evitare errori e interventi inutili.
+      facts: [f2]
+    - text: Il Consiglio federale deve riferire al Parlamento almeno ogni due anni.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll ein Massnahmenprogramm zur Qualität der Pflege ausarbeiten und umsetzen, gegebenenfalls gemeinsam mit Partnern wie Kantonen, Versicherern und Leistungserbringern.
+  quote: Der Bundesrat wird beauftragt, im Rahmen seiner Zuständigkeiten und allenfalls gemeinsam mit weiteren Akteuren und Partnern (Kantone, Leistungserbringern, Versicherern usw.) die Ausarbeitung und die Umsetzung eines Massnahmenprogramms zur Qualität der Pflege in Angriff zu nehmen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Programm soll sich primär auf die Qualität ärztlicher Verschreibungen konzentrieren, um Fehler und unnötige Eingriffe zu vermeiden.
+  quote: Der Schwerpunkt des Programms ist auf die Sicherstellung der Qualität der ärztlichen Verschreibungen zu legen, mit dem Ziel, überflüssige oder qualitativ unzureichende Eingriffe und Fehler zu vermeiden.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird gefordert, dass der Bundesrat dem Parlament mindestens alle zwei Jahre über die Fortschritte berichtet.
+  quote: Zudem soll er dem Parlament mindestens alle zwei Jahre Bericht über den Fortschritt erstatten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen mit einer Zusatzversicherung häufiger Operationen über sich ergehen lassen müssen als Personen ohne eine solche Versicherung.
+  quote: Frühere und aktuelle Studien machen deutlich, dass Personen mit einer Zusatzversicherung mehr Operationen über sich ergehen lassen müssen als Personen ohne Zusatzversicherung.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde zur Förderung der Qualitätsentwicklung eine Eidgenössische Qualitätskommission (EQK) eingesetzt.
+  quote: Zur Realisierung seiner Ziele hat der Bundesrat eine Eidgenössische Qualitätskommission (EQK) eingesetzt (Art. 58b KVG).
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass das Bundesamt für Gesundheit (BAG) ein Projekt zur Förderung der angemessenen Versorgung plant, welches im zweiten Halbjahr 2023 starten soll.
+  quote: Sie sind wieder aufgenommen worden und es ist vorgesehen, im zweiten Halbjahr 2023 das Projekt mit Einbezug der betroffenen Kreise zu starten.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 4d75f220e962
+    kindHashes:
+      teaser: 4915f5587277
+      summary: 44948890416e
+      summaryEasy: 4ef44647f1b9
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 7894
+      outputTokens: 1314
+      seconds: 10.2
+      calls: 4
+      chf: 0.008678
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«verificare come migliorare»: Der deutsche Satz sagt ''prüfen, wie ärztliche Verschreibungen besser werden'', die Übersetzung fügt implizit hinzu, dass der Bundesrat aktiv ''verificare come migliorare'' (prüfen, wie man verbessert) muss, was stärker auf aktive Verbesserung statt nur Prüfung hinausläuft. Nein, warte: ''prüfen, wie... besser werden'' und ''verificare come migliorare'' sind inhaltlich gleich. Kein Befund.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a6536d930dfc22ee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233394
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: eqk
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Eidgenössische Qualitätskommission
+      abbreviation: EQK
+    fr:
+      name: Commission fédérale pour la qualité
+      abbreviation: CFQ
+    it:
+      name: Commissione federale per la qualità
+      abbreviation: CFQ
+  usage:
+    inputTokens: 11830
+    outputTokens: 1449
+    seconds: 18.3
+    calls: 4
+    chf: 0.002946
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,284 @@
+# KI-Texte zu Geschäft 23.3390, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233390
+number: '23.3390'
+title:
+  de: Einführung eines Patientenfonds
+  fr: Création d'un fonds pour les patients
+  it: Introdurre un fondo per i pazienti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die gesetzlichen Grundlagen für einen Patientenfonds zur Entschädigung von Personen bei Behandlungs- oder Spitalschäden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Schaffung gesetzlicher Grundlagen für einen Patientenfonds zur Entschädigung von Personen, die durch eine ärztliche Behandlung oder einen Spitalaufenthalt einen Schaden erlitten haben.
+      facts: [f1]
+    - text: Laut Begründung sollen Entschädigungen subsidiär zur Haftung gewährt werden, wenn kein Fehler nachweisbar ist oder der Kausalzusammenhang nicht belegt werden kann.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert einen Patientenfonds.
+      facts: [f1]
+    - text: Dieser soll Personen entschädigen, die durch eine ärztliche Behandlung oder einen Spitalaufenthalt einen Schaden erlitten haben.
+      facts: [f1]
+    - text: Laut Begründung soll Geld fliessen, wenn kein Fehler nachweisbar ist.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande les bases légales pour un fonds pour les patients afin d'indemniser les dommages médicaux.
+      facts: [f1]
+    summary:
+    - text: La motion demande la création de bases légales pour un fonds pour les patients afin d'indemniser les personnes ayant subi un dommage résultant d'un traitement médical ou d'une hospitalisation.
+      facts: [f1]
+    - text: Selon le développement, des indemnisations devraient être accordées à titre subsidiaire à la responsabilité lorsque faute ou lien de causalité ne peuvent être prouvés.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande un fonds pour les patients.
+      facts: [f1]
+    - text: Il doit indemniser les personnes blessées lors d'un traitement ou d'un séjour à l'hôpital.
+      facts: [f1]
+    - text: Selon le développement, l'argent doit être versé si aucune faute n'est prouvée.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede le basi legali per un fondo per i pazienti per risarcire i danni da trattamento o ospedalieri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede la creazione di basi legali per un fondo per i pazienti per risarcire le persone che hanno subito un danno a seguito di un trattamento medico o di un ricovero in ospedale.
+      facts: [f1]
+    - text: Secondo la motivazione, i risarcimenti dovrebbero essere concessi a titolo sussidiario rispetto alla responsabilità civile, qualora nessun errore sia dimostrabile o il nesso di causalità non possa essere provato.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede un fondo per i pazienti.
+      facts: [f1]
+    - text: Questo deve risarcire chi ha subito un danno per un trattamento medico o un ricovero.
+      facts: [f1]
+    - text: Secondo la motivazione, il denaro deve essere versato se nessun errore è dimostrabile.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Schaffung gesetzlicher Grundlagen für einen Patientenfonds zur Entschädigung von Personen, die durch eine ärztliche Behandlung oder einen Spitalaufenthalt einen Schaden erlitten haben.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen für die Einführung eines Patientenfonds zu schaffen, damit Patientinnen und Patienten eine Entschädigung erhalten, wenn sie durch eine ärztliche Behandlung oder aufgrund eines Spitalaufenthaltes einen Schaden erlitten haben.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, dass Entschädigungen subsidiär zur Haftung gewährt werden, wenn kein Fehler nachweisbar ist oder der Kausalzusammenhang nicht belegt werden kann.
+  quote: Entsprechend den Vorschlägen des Bundesrates in dem oben genannten Bericht wird eine Entschädigung subsidiär zur Haftung für den entstandenen Schaden gewährt, wenn ein Schaden nicht auf einen Fehler zurückzuführen ist oder sich der Nachweis eines Fehlers bzw. des Kausalzusammenhangs als unmöglich erweist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Der Bundesrat soll laut Begründung ein Modell für die Finanzierung, die Organisationsform sowie die Beteiligung der Akteure vorschlagen.
+  quote: Der Bundesrat soll ein geeignetes Modell für die Finanzierung und die Organisationsform vorschlagen, wobei er auch die Form der Beteiligung der Akteure festlegt.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat widerspricht ein No-fault-Entschädigungssystem den Grundsätzen des geltenden Haftungsrechts, da Schadensverursacher nicht zur Verantwortung gezogen würden.
+  quote: Ein solches System entspricht nicht den Grundsätzen des geltenden Haftungsrechts, nicht zuletzt, weil die Schadensverursacher im Rahmen eines solchen Systems nicht zur Verantwortung gezogen werden.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine Fondslösung für personell und organisatorisch zu ressourcenaufwändig und den Bedarf für nicht vorhersehbar.
+  quote: Generell ist mit Bezug auf eine Regelung mittels einer speziellen Fondslösung darauf hinzuweisen, dass eine solche nicht nur personell und organisatorisch sehr ressourcenaufwändig wäre, sondern dass es praktisch unmöglich wäre, den realen Bedarf vorauszusehen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 23116c97a5b9
+    kindHashes:
+      teaser: 4ba7a91b4c37
+      summary: 3f8ba324cc8b
+      summaryEasy: 2b2365dcae5d
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5906
+      outputTokens: 1414
+      seconds: 9.7
+      calls: 3
+      chf: 0.007786
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«lorsque faute ou lien de causalité ne peuvent être prouvés»: Der deutsche Satz sagt zwei separate Bedingungen: ''kein Fehler nachweisbar ist'' ODER ''der Kausalzusammenhang nicht belegt werden kann''. Die Übersetzung suggeriert mit ''faute ou lien de causalité'' eine einheitliche Prüfung, bei der beides nicht bewiesen werden kann, anstatt zwei unabhängige Hürden.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«si aucune faute n''est prouvée»: Der deutsche Satz sagt ''wenn kein Fehler nachweisbar ist'', die Übersetzung sagt ''wenn keine faute bewiesen ist''. ''Nachweisbar'' bedeutet, dass ein Fehler nicht nachgewiesen werden kann; ''prouvée'' suggeriert, dass die Abwesenheit von Schuld bewiesen sein muss. Zudem fehlt die zweite Bedingung des deutschen Satzes (Kausalzusammenhang nicht belegbar).'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«il denaro deve essere versato»: Der deutsche Satz sagt ''soll Geld fliessen'', nicht ''muss Geld gezahlt werden''. Die Übersetzung behauptet zudem implizit, dass Geld tatsächlich fliessen muss, während der deutsche Satz nur sagt, dass Geld fliessen soll (bei bestimmten Bedingungen). Zudem fehlt der wichtige Zusammenhang ''subsidiär zur Haftung'' und der alternative Fall ''oder der Kausalzusammenhang nicht belegt werden kann''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:350a511b164769ae
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233390
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: eqk
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Eidgenössische Qualitätskommission
+      abbreviation: EQK
+    fr:
+      name: Commission fédérale pour la qualité
+      abbreviation: CFQ
+    it:
+      name: Commissione federale per la qualità
+      abbreviation: CFQ
+  usage:
+    inputTokens: 13224
+    outputTokens: 1523
+    seconds: 20.6
+    calls: 5
+    chf: 0.003254
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

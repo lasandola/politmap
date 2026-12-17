@@ -194,6 +194,30 @@ checks:
     text: summaryEasy
     sentence: 2
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «UFE»'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «OFEN» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «OFEN» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «UFE» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «UFE» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

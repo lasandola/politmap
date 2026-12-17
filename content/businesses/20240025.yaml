@@ -110,7 +110,25 @@ facts:
   quote: Mit dem Immobilienprogramm VBS 2024 unterbreitet der Bundesrat dem Parlament Verpflichtungskredite von 886 Millionen Franken, dies unter anderem für den Bau des neuen Rechenzentrums «Kastro II».
 checks:
   status: warn
-  rules: []
+  rules:
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «VBS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» ohne Vollname davor'
   ai:
     model:
       key: kimi-k2.6

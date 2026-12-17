@@ -1,0 +1,289 @@
+# KI-Texte zu Geschäft 23.3857, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233857
+number: '23.3857'
+title:
+  de: KVG. Ein erschwingliches Versicherungsmodell
+  fr: LAMal. Un modèle d'assurance "budget"
+  it: Introdurre nella LAMal un modello assicurativo "budget"
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Einführung von Krankenversicherungsmodellen mit sehr niedrigen Prämien.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung zur Einführung von Krankenversicherungsmodellen mit sehr niedrigen Prämien.
+      facts: [f1]
+    - text: Laut Begründung sollen diese Modelle die Wahlfreiheit stärken und Personen entgegenkommen, die wenige Leistungen beanspruchen, aber hohe Kosten mittragen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    - text: Laut Bundesrat würden Mehrjahresverträge zu einem Rückgang der Prämieneinnahmen führen, die von anderen Versicherten ausgeglichen werden müssten.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert neue Modelle für die Krankenversicherung.
+      facts: [f1]
+    - text: Diese Modelle sollen sehr niedrige Prämien haben.
+      facts: [f1]
+    - text: Laut Begründung soll das Menschen helfen, die wenig Leistungen nutzen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande l'introduction de modèles d'assurance-maladie avec des primes très basses.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification des bases légales pour la mise en place de modèles d'assurance-maladie offrant des primes très basses.
+      facts: [f1]
+    - text: Selon le développement, ces modèles doivent renforcer la liberté de choix et venir en aide aux personnes qui bénéficient de peu de prestations mais supportent des coûts élevés.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, des contrats pluriannuels entraîneraient une baisse des recettes de primes qui devrait être compensée par les autres assurés.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de nouveaux modèles pour l'assurance-maladie.
+      facts: [f1]
+    - text: Ces modèles doivent avoir des primes très basses.
+      facts: [f1]
+    - text: Selon le développement, cela doit aider les personnes qui utilisent peu de prestations.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di modelli di assicurazione malattie con premi molto bassi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica delle basi legali per introdurre modelli di assicurazione malattie con premi molto bassi.
+      facts: [f1]
+    - text: Secondo la motivazione, questi modelli dovrebbero rafforzare la libertà di scelta e venire incontro alle persone che fruiscono di poche prestazioni, ma sostengono costi elevati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, i contratti pluriennali porterebbero a una diminuzione dei premi incassati, che dovrebbe essere compensata dagli altri assicurati.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede nuovi modelli per l'assicurazione malattie.
+      facts: [f1]
+    - text: Questi modelli devono avere premi molto bassi.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve aiutare chi usa poche prestazioni.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung zur Einführung von Krankenversicherungsmodellen mit sehr niedrigen Prämien.
+  quote: Der Bundesrat wird beauftragt, eine Änderung der Rechtsgrundlagen vorzulegen, die für die Einführung von Krankenversicherungsmodellen mit sehr niedrigen Prämien erforderlich ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen die Modelle die Wahlfreiheit stärken und Personen entgegenkommen, die wenige Leistungen beanspruchen, aber hohe Kosten mittragen.
+  quote: Die vorliegende Motion zielt darauf ab, die Wahlfreiheit zu stärken und eine Alternative anzubieten, die den Bedürfnissen derjenigen entspricht, die im Durchschnitt nur sehr wenige Leistungen in Anspruch nehmen, aber ein sehr teures Gesundheitssystem mittragen müssen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnten Mehrjahresverträge zu einem Rückgang der Prämieneinnahmen führen, die von anderen Versicherten ausgeglichen werden müssten.
+  quote: Die Mehrjahresverträge würden zu einem Rückgang der Prämieneinnahmen führen, der von den anderen Versicherten des Versicherers ausgeglichen werden müsste.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e2737a2826f2
+    kindHashes:
+      teaser: 23c2a849df52
+      summary: 000c1ceac457
+      summaryEasy: de1e34ec46db
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11809
+      outputTokens: 2685
+      seconds: 27.8
+      calls: 6
+      chf: 0.01514
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«ma sostengono costi elevati»: Der deutsche Satz sagt ''hohe Kosten mittragen'', die Übersetzung fügt ''aber'' hinzu, was eine zusätzliche einschränkende Nuance einführt, die im Deutschen nicht steht'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die gewünschten Modelle sollen unter anderem mehrjährige Verträge, fallbezogene oder höhere Franchisen sowie eine Reduktion des Leistungskatalogs ermöglichen.
+  quote: Diese Modelle sollen sich selbst finanzieren und unter anderem ermöglichen, dass mehrjährige Versicherungsverträge, fallbezogene Franchisen, höhere Franchisen, die Einführung der Vertragsfreiheit im stationären und im ambulanten Bereich in der ganzen Schweiz, eine Reduktion des Leistungskatalogs für bestimmte Teile ( z. B. Komplementärmedizin, obligatorischer Bezug von Generika) oder der breitere Einsatz von digitalen Hilfsmitteln vorgesehen werden können.
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht bei fallbezogenen Franchisen ein hohes Risiko für Rechtsstreitigkeiten aufgrund der Definition des Begriffs Fall.
+  quote: 'Bei Fallfranchisen besteht die Schwierigkeit, den Begriff «Fall» zu definieren: Wenn Zweifel aufkommen, müsste die Frage, ob verschiedene Behandlungen mit derselben Krankheitsgeschichte zusammenhängen, vom behandelnden Arzt oder von der behandelnden Ärztin der versicherten Person und bei Uneinigkeit mit dem Versicherer von dessen Vertrauensarzt oder Vertrauensärztin entschieden werden. Das Risiko von Rechtsstreitigkeiten wäre daher hoch.'
+  reason: Zitat hat 441 Zeichen
+- id: f7
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ac821094e88a1c63
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233857
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20244507
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20783
+    outputTokens: 1834
+    seconds: 29.8
+    calls: 8
+    chf: 0.00489
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«könnten»: Das Zitat aus der Stellungnahme des Bundesrats sagt ''würden zu einem Rückgang führen'' (irrealis/Konjunktiv), der Satz behauptet aber ''könnten ... führen'' (Möglichkeit). Das Zitat drückt eine notwendige Folge aus, nicht eine Möglichkeit.'
+    previous:
+      de.summary.4: Laut Bundesrat könnten Mehrjahresverträge zu einem Rückgang der Prämieneinnahmen führen, die von anderen Versicherten ausgeglichen werden müssten.
+    changedSentences: 1
+    retranslated: [fr.summary.4, it.summary.4]

@@ -1,0 +1,264 @@
+# KI-Texte zu Geschäft 23.3863, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233863
+number: '23.3863'
+title:
+  de: Für einen wahren nationalen Plan zur Vorbeugung von medizinischen Fehlern in der Schweiz
+  fr: Pour un véritable plan national de prévention contre les erreurs médicales en Suisse
+  it: Per un vero piano nazionale di prevenzione degli errori medici in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über medizinische Fehler in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Ursachen, Fehlerarten und finanzielle Mittel zur Vorbeugung medizinischer Fehler sowie eine Untersuchung zum Einfluss der ärztlichen Ausbildung.
+      facts: [f1, f2]
+    - text: Zudem wird gefragt, ob ein System zur Meldung und Erfassung solcher Fehler in Erwägung gezogen wird.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über medizinische Fehler in der Schweiz.
+      facts: [f1]
+    - text: Der Bericht soll die Ursachen und die finanziellen Mittel zur Vorbeugung zeigen.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob eine schlechte Ausbildung von Ärzten eine Rolle spielt.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les erreurs médicales en Suisse.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les causes, la nature et les moyens financiers pour prévenir les erreurs médicales, ainsi qu'une étude sur l'influence de la formation médicale.
+      facts: [f1, f2]
+    - text: Il est également demandé si la mise en place d'un système de déclaration et de recensement de telles erreurs est envisagée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Le postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Le rapport doit montrer les causes et les moyens financiers pour la prévention.
+      facts: [f1]
+    - text: Il faut examiner le rôle d'une mauvaise formation des médecins.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale un rapporto sugli errori medici in Svizzera.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle cause, le tipologie di errore e i mezzi finanziari per la prevenzione degli errori medici, nonché un'indagine sull'influenza della formazione medica.
+      facts: [f1, f2]
+    - text: Viene inoltre chiesto se sia preso in considerazione un sistema per la segnalazione e la registrazione di tali errori.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Il postulato chiede al Consiglio federale un rapporto sugli errori medici in Svizzera.
+      facts: [f1]
+    - text: Il rapporto deve mostrare le cause e i mezzi finanziari per la prevenzione.
+      facts: [f1]
+    - text: Deve essere verificato se una cattiva formazione dei medici abbia un ruolo.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über medizinische Fehler in der Schweiz vorlegen, der Ursachen, Fehlerarten und die bereitgestellten finanziellen Mittel zur Vorbeugung darlegt.
+  quote: Der Bundesrat wird beauftragt, einen Bericht über medizinische Fehler in der Schweiz vorzulegen. Die Ursachen und die Art der Fehler sowie die finanziellen Mittel, die die Regierung zu deren Vorbeugung und Bekämpfung bereitzustellen gedenkt, sollen dargelegt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll unter anderem untersuchen, ob ein Teil der medizinischen Fehler auf eine mangelnde Ausbildung von Ärztinnen und Ärzten zurückzuführen ist.
+  quote: Ist es möglich, einen Teil der medizinischen Fehler auf die mangelnde Ausbildung von Ärztinnen und Ärzten zurückzuführen? Und wenn ja, in welchem Umfang und besonders in welchen Fachgebieten?
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird gefragt, ob die Einführung eines Systems zur Meldung und Erfassung von medizinischen Fehlern in der Schweiz in Erwägung gezogen wird.
+  quote: Wird die Einführung eines Systems zur Meldung und Erfassung von medizinischen Fehlern – wie es von der Stiftung Patientensicherheit empfohlen und gefordert wird – in der Schweiz in Erwägung gezogen?
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Medikations- und Behandlungsfehler Kosten von bis zu 41 Milliarden Franken verursachen können.
+  quote: In Bezug auf Medikationsfehler, die zu rund 7 Prozent der Spitaleinweisungen führen (1), wies die Stiftung Patientensicherheit Schweiz noch im Jahr 2022 darauf hin, dass Medikations- und Behandlungsfehler Kosten von bis zu 41 Milliarden Franken verursachen können
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat die Eidgenössische Qualitätskommission (EQK) den Auftrag, eine Machbarkeitsstudie zu unerwünschten Ereignissen im Schweizer Gesundheitssystem durchzuführen.
+  quote: Mit den Jahreszielen der EQK hat der Bundesrat festgelegt, dass die EQK eine Machbarkeitsstudie zu unerwünschten Ereignissen im Schweizer Gesundheitssystem durchzuführen hat.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die sogenannte Just Culture, etwa eine nicht bestrafende Reaktion auf Fehler, in der Schweiz zu fördern.
+  quote: Zudem beabsichtigt der Bundesrat mit seinen Zielen die Just Culture (z.B. nicht bestrafende Reaktion auf Fehler, Analyse von Zwischenfällen und unerwünschten Ereignissen, Unterstützung der an einem Zwischenfall beteiligten Fachpersonen und Information des Patienten oder der Patientin über ein unerwünschtes Ereignis) in der Schweiz zu fördern.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e3eabdb3122e
+    kindHashes:
+      teaser: 66af2f1ff610
+      summary: 287ab35fa766
+      summaryEasy: 16d9a1ff832c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11466
+      outputTokens: 3323
+      seconds: 39.9
+      calls: 6
+      chf: 0.016849
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Le postulat demande un rapport au Conseil fédéral»: Der deutsche Satz enthält ''über medizinische Fehler in der Schweiz'', was in der Übersetzung fehlt'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Le rapport doit montrer les causes et les moyens financiers pour la prévention»: Der deutsche Satz enthält ''die Fehlerarten'', was in der Übersetzung fehlt'
+      kind: omission
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«mauvaise formation des médecins»: Der deutsche Satz sagt ''eine schlechte Ausbildung von Ärzten eine Rolle spielt'', die Übersetzung macht daraus ''le rôle d''une mauvaise formation'' als Prüfgegenstand statt Bedingung'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«le cause e i mezzi finanziari»: Der deutsche Satz nennt auch die Fehlerarten, die in der Übersetzung fehlen'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«cattiva formazione»: Der deutsche Satz spricht von der ärztlichen Ausbildung allgemein, nicht von einer schlechten Ausbildung'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:761d41a7c09294e0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233863
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: eqk
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Eidgenössische Qualitätskommission
+      abbreviation: EQK
+    fr:
+      name: Commission fédérale pour la qualité
+      abbreviation: CFQ
+    it:
+      name: Commissione federale per la qualità
+      abbreviation: CFQ
+  usage:
+    inputTokens: 19001
+    outputTokens: 1771
+    seconds: 40.3
+    calls: 7
+    chf: 0.004509
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«die Kosten für die Vorbeugung»: Der eingereichte Text fordert die Darlegung der Ursachen, der Art der Fehler und der finanziellen Mittel zur Vorbeugung, nicht der Kosten für die Vorbeugung.'
+    previous:
+      de.summaryEasy.2: Der Bericht soll die Ursachen und die Kosten für die Vorbeugung zeigen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

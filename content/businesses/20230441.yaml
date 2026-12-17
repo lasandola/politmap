@@ -1,0 +1,381 @@
+# KI-Texte zu Geschäft 23.441, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230441
+number: '23.441'
+title:
+  de: Ausweisung von Kriminellen. Entsprechend dem Geist des Gesetzes und dem Volkswillen soll sich nur das Gericht auf einen Härtefall berufen können
+  fr: Expulsion des criminels. Seul le juge doit pouvoir invoquer le cas de rigueur, conformément à l'esprit de la loi et à la volonté populaire
+  it: Espulsione delle persone che commettono reati. Nel rispetto dello spirito della legge e della volontà del Popolo il giudice deve essere il solo a poter invocare un caso di rigore
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass die Härtefallklausel bei Ausweisungen nicht mehr per Strafbefehl gilt.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Gesetzesänderung, damit die Härtefallklausel in Artikel 66a Absatz 2 StGB nicht mehr mittels Strafbefehl angewendet werden kann.
+      facts: [f1]
+    - text: Laut Begründung sieht dieser Artikel vor, dass ein Gericht ausnahmsweise von einer Ausweisung absehen kann.
+      facts: [f2]
+    - text: Die Initiative will sicherstellen, dass weiterhin Gerichte auf eine Ausweisung verzichten können.
+      facts: [f5]
+    - text: In der Schweiz profitieren laut Begründung 40 Prozent der Urheber von Straftaten, die mit einer Ausweisung belegt sind, von dieser Regelung.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein Gesetz ändern.
+      facts: [f1]
+    - text: Laut Begründung geht es um die Ausweisung von Personen.
+      facts: [f2]
+    - text: Laut Begründung kann ein Gericht ausnahmsweise auf eine Ausweisung verzichten.
+      facts: [f2]
+    - text: Laut Begründung nennt man das Härtefallklausel.
+      facts: [f1, f2]
+    - text: Diese Regelung darf nicht mehr per Strafbefehl angewendet werden.
+      facts: [f1]
+    - text: Laut Begründung sollen Gerichte weiterhin auf eine Ausweisung verzichten können.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une Iv.pa. demande que la clause de rigueur en cas d'expulsion ne s'applique plus par voie d'ordonnance pénale.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande une modification de la loi afin que la clause de rigueur de l'art. 66a al. 2 CP ne puisse plus être appliquée mittels ordonnance pénale.
+      facts: [f1]
+    - text: Selon le développement, cet article prévoit que le juge peut exceptionnellement renoncer à une expulsion.
+      facts: [f2]
+    - text: L'initiative veut garantir que les tribunaux puissent continuer à renoncer à une expulsion.
+      facts: [f5]
+    - text: En Suisse, 40 % des auteurs d'infractions sanctionnées d'une expulsion bénéficient de cette disposition, selon le développement.
+      facts: [f3]
+    summaryEasy:
+    - text: Une Iv.pa. veut modifier une loi.
+      facts: [f1]
+    - text: Selon le développement, il s'agit de l'expulsion de personnes.
+      facts: [f2]
+    - text: Selon le développement, un tribunal peut exceptionnellement renoncer à une expulsion.
+      facts: [f2]
+    - text: Selon le développement, on appelle cela la clause de rigueur.
+      facts: [f1, f2]
+    - text: Cette règle ne doit plus être appliquée par ordonnance pénale.
+      facts: [f1]
+    - text: Selon le développement, les tribunaux doivent pouvoir continuer à renoncer à une expulsion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che la clausola dei casi di rigore per le espulsioni non sia più applicabile tramite decreto d'accusa.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede una modifica legislativa affinché la clausola dei casi di rigore nell'articolo 66a capoverso 2 CP non possa più essere applicata mediante decreto d'accusa.
+      facts: [f1]
+    - text: Secondo la motivazione, questo articolo prevede che un tribunale possa rinunciare eccezionalmente a un'espulsione.
+      facts: [f2]
+    - text: L'iniziativa vuole garantire che i tribunali possano continuare a rinunciare a un'espulsione.
+      facts: [f5]
+    - text: In Svizzera, secondo la motivazione, il 40 per cento degli autori di reati per i quali è prevista l'espulsione beneficia di questa regolamentazione.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una legge.
+      facts: [f1]
+    - text: Secondo la motivazione, l'iniziativa riguarda l'espulsione di persone.
+      facts: [f2]
+    - text: Secondo la motivazione, un tribunale può rinunciare eccezionalmente a un'espulsione.
+      facts: [f2]
+    - text: Secondo la motivazione, questa si chiama clausola dei casi di rigore.
+      facts: [f1, f2]
+    - text: Questa regola non deve più essere applicata tramite decreto d'accusa.
+      facts: [f1]
+    - text: Secondo la motivazione, i tribunali devono poter rinunciare all'espulsione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Gesetzesänderung, damit die Härtefallklausel in Artikel 66a Absatz 2 StGB nicht mehr mittels Strafbefehl angewendet werden kann.
+  quote: Die Gesetzgebung soll dahingehend geändert werden, dass Artikel 66a Absatz 2 StGB (Härtefallklausel) nicht per Strafbefehl angewendet werden kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sieht Artikel 66a Absatz 2 StGB vor, dass ein Gericht ausnahmsweise von einer Ausweisung absehen kann.
+  quote: 'Artikel 66a Absatz 2 StGB, der die berühmte Härtefallklausel vorsieht, beginnt mit den folgenden Worten: "Das Gericht kann ausnahmsweise von einer Ausweisung absehen".'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass in der Schweiz 40 Prozent der Personen, die eine Ausweisung erhalten haben, von der Härtefallregelung profitieren.
+  quote: in der Schweiz profitieren 40 Prozent der Urheberinnen und Urheber von Straftaten, die mit einer Ausweisung belegt sind, von der Härtefallregelung.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung kritisiert, dass die Staatsanwaltschaft die Härtefallklausel bei der Verkündung von Strafbefehlen anwendet.
+  quote: Eine gewichtige Rolle spielt die Anwendung von Artikel 66a Absatz 2 StGB durch die Staatsanwaltschaft bei der Verkündung von Strafbefehlen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative will sicherstellen, dass weiterhin Gerichte gestützt auf Artikel 66a Absatz 2 StGB auf eine Ausweisung verzichten können.
+  quote: Das Gericht kann gestützt auf Artikel 66a Absatz 2 StGB weiterhin auf eine Ausweisung verzichten, so wie es den verfassungsrechtlichen Anforderungen hinsichtlich der Menschenrechte entspricht.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: dd78dc75b23e
+    kindHashes:
+      teaser: f21417bdfd53
+      summary: ffb93db84926
+      summaryEasy: 4f18cffd8572
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«sollen»: Das Zitat sagt, das Gericht kann gestützt auf Artikel 66a Absatz 2 StGB weiterhin auf eine Ausweisung verzichten; der Satz sagt, Gerichte sollen weiterhin auf eine Ausweisung verzichten können. Das Zitat beschreibt aber den Ist-Zustand («kann»), während der Satz einen Soll-Zustand («sollen können») unterstellt, der im Zitat nicht steht. Die Initiative will die Strafbefehlsanwendung abschaffen, nicht sicherstellen, dass Gerichte weiterhin verzichten können – das «weiterhin» im Zitat bezieht sich auf den verbleibenden Anwendungsbereich nach der Änderung, nicht auf ein Soll der Initiative.'
+    usage:
+      inputTokens: 13581
+      outputTokens: 3690
+      seconds: 30.8
+      calls: 6
+      chf: 0.019219
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:54+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:c80445531e21a9f0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230441
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 21488
+    outputTokens: 2610
+    seconds: 38.6
+    calls: 9
+    chf: 0.005342
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Personen, die eine Ausweisung erhalten haben»: Das Zitat sagt, dass 40 Prozent der Urheberinnen und Urheber von Straftaten, die mit einer Ausweisung belegt sind, von der Härtefallregelung profitieren; der Satz behauptet, 40 Prozent der Personen, die eine Ausweisung erhalten haben, profitieren davon. Das ist ein Unterschied: Die Zitate sprechen von Urhebern von Straftaten, die mit einer Ausweisung belegt sind, nicht von Personen, die bereits eine Ausweisung erhalten haben.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«kriminellen Personen»: Die Zitate erwähnen Artikel 66a Absatz 2 StGB und die Härtefallklausel, wonach das Gericht ausnahmsweise von einer Ausweisung absehen kann; daraus folgt, dass es um Ausweisung geht. Der Satz sagt, es gehe um die Ausweisung von kriminellen Personen. Die Zitate nennen aber nicht ''kriminelle Personen'', sondern sprechen von Straftaten und Ausweisung. Die Bezeichnung ''kriminell'' ist nicht in den Zitaten belegt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«nur Gerichte»: Das Zitat sagt, dass das Gericht gestützt auf Artikel 66a Absatz 2 StGB weiterhin auf eine Ausweisung verzichten kann; der Satz sagt, nur Gerichte sollen weiterhin auf eine Ausweisung verzichten können. Das Zitat sagt aber nicht, dass nur Gerichte dies können sollen – es sagt nur, dass das Gericht es weiterhin kann. Die Einschränkung ''nur Gerichte'' ist eine zusätzliche Behauptung, die im Zitat nicht steht.'
+    previous:
+      de.summary.4: In der Schweiz profitieren laut Begründung 40 Prozent der Personen, die eine Ausweisung erhalten haben, von dieser Regelung.
+      de.summaryEasy.2: Laut Begründung geht es um die Ausweisung von kriminellen Personen.
+      de.summaryEasy.6: Laut Begründung sollen nur Gerichte weiterhin auf eine Ausweisung verzichten können.
+    changedSentences: 3
+    retranslated: [fr.summary.4, fr.summaryEasy.2, fr.summaryEasy.6, it.summary.4, it.summaryEasy.2, it.summaryEasy.6]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    previous:
+      summaryEasy:
+      - Eine parlamentarische Initiative will ein Gesetz ändern.
+      - Laut Begründung geht es um die Ausweisung von Personen.
+      - Laut Begründung kann ein Gericht ausnahmsweise auf eine Ausweisung verzichten.
+      - Laut Begründung nennt man das Härtefallklausel.
+      - Diese Regelung darf nicht mehr per Strafbefehl angewendet werden.
+      - Laut Begründung sollen Gerichte weiterhin auf eine Ausweisung verzichten können.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 2252
+        outputTokens: 377
+        seconds: 5.0
+        calls: 1
+        chf: 0.000601
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

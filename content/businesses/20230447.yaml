@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 23.447, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230447
+number: '23.447'
+title:
+  de: Der Umgang mit dem blauen Gold in der Schweiz und der Wassermangel. Mit einer Verfassungsänderung vorausschauend handeln, statt zu reagieren
+  fr: Gestion de l'or bleu en Suisse et pénuries. Modifier la Constitution pour anticiper plutôt que réagir
+  it: Gestione dell'oro blu in Svizzera e situazioni di penuria. Modificare la Costituzione per agire d'anticipo anziché limitarsi a reagire
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung der Bundesverfassung zum Umgang mit Wassermangel.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung von Artikel 76 der Bundesverfassung.
+      facts: [f1]
+    - text: Der Bund soll gemäss dem Entwurf für die landesweit faire Verteilung der Wasservorkommen bei Wassermangel oder in Trockenzeiten sorgen und Vorschriften über vorbeugende Massnahmen erlassen.
+      facts: [f2, f3]
+    - text: Laut Begründung machen steigende Temperaturen und häufigere Trockenzeiten das Wasserressourcenmanagement anspruchsvoller, weshalb Instrumente für die Ressourcenplanung und Mindestanforderungen zur Bekämpfung von Wassermangel nötig seien.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Bundesverfassung ändern.
+      facts: [f1]
+    - text: Der Bund soll bei Wassermangel für eine faire Verteilung des Wassers sorgen.
+      facts: [f2]
+    - text: Er soll Regeln für Massnahmen gegen Wassermangel machen.
+      facts: [f3]
+    - text: Laut Begründung gibt es wegen steigender Temperaturen öfter Trockenzeiten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'adaptation de la Constitution fédérale pour la gestion du manque d'eau.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande l'adaptation de l'article 76 de la Constitution fédérale.
+      facts: [f1]
+    - text: Selon le projet, la Confédération doit veiller à une répartition équitable des ressources en eau à l'échelle nationale en cas de pénuries ou de sécheresses et édicter des prescriptions sur les mesures de prévention.
+      facts: [f2, f3]
+    - text: Selon le développement, l'augmentation des températures et des périodes de sécheresses plus fréquentes rendent la gestion des ressources en eau plus complexe, d'où la nécessité d'instruments de planification des ressources et d'exigences minimales pour lutter contre les pénuries d'eau.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la Constitution fédérale.
+      facts: [f1]
+    - text: La Confédération doit assurer une répartition juste de l'eau en cas de pénurie.
+      facts: [f2]
+    - text: Elle doit créer des règles pour les mesures contre le manque d'eau.
+      facts: [f3]
+    - text: Selon le développement, les températures augmentent et les sécheresses sont plus fréquentes.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un adeguamento della Costituzione federale per la gestione della penuria d'acqua.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede un adeguamento dell'articolo 76 della Costituzione federale.
+      facts: [f1]
+    - text: Secondo la bozza, la Confederazione deve provvedere a una ripartizione equa delle risorse idriche su tutto il territorio in caso di penuria o siccità ed emanare prescrizioni su misure preventive.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, l'aumento delle temperature e i periodi di siccità più frequenti rendono più esigente la gestione delle risorse idriche, motivo per cui sarebbero necessari strumenti per la pianificazione delle risorse e standard minimi per combattere la penuria d'acqua.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la Costituzione federale.
+      facts: [f1]
+    - text: La Confederazione deve garantire una ripartizione equa dell'acqua in caso di penuria.
+      facts: [f2]
+    - text: Deve stabilire regole per le misure contro la penuria d'acqua.
+      facts: [f3]
+    - text: Secondo la motivazione, le temperature aumentano e ci sono più periodi di siccità.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative beantragt eine Anpassung von Artikel 76 der Bundesverfassung.
+  quote: Wir beantragen mit der vorliegenden Initiative, Artikel 76 der Bundesverfassung wie folgt anzupassen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bund soll gemäss dem Entwurf für die landesweit faire Verteilung der Wasservorkommen bei Wassermangel oder in Trockenzeiten sorgen.
+  quote: Der Bund sorgt im Rahmen seiner Zuständigkeiten für die haushälterische Nutzung und den Schutz der Wasservorkommen sowie für die landesweit faire Verteilung derselben bei Wassermangel oder in Trockenzeiten
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bund soll Vorschriften über vorbeugende Massnahmen bei Wassermangel oder in Trockenzeiten erlassen.
+  quote: Er erlässt Vorschriften über den Gewässerschutz, vorbeugende Massnahmen bei Wassermangel oder in Trockenzeiten, die Sicherung angemessener Restwassermengen, den Wasserbau, die Sicherheit der Stauanlagen und die Beeinflussung der Niederschläge.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass steigende Temperaturen und häufigere Trockenzeiten das landesweite Wasserressourcenmanagement anspruchsvoller machen.
+  quote: Aufgrund steigender Temperaturen und immer häufiger auftretender Trockenzeiten wird das landesweite Wasserressourcenmanagement jedoch immer anspruchsvoller.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sind im Bundesrecht Instrumente für die nationale Ressourcenplanung sowie Mindestanforderungen zur Bekämpfung von Wassermangel nötig, was eine Verfassungsänderung erfordert.
+  quote: Dennoch müssen im Bundesrecht Instrumente für die regionale oder nationale Ressourcenplanung sowie Instrumente und Mindestanforderungen für die Vorbeugung und Bekämpfung von Wassermangel vorgesehen werden. Dies erfordert eine Verfassungsänderung.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Der Bundesrat wies bereits darauf hin, dass er seinem Verfassungsauftrag zur Sicherstellung der haushälterischen Wassernutzung aufgrund ungenügender Informationen aus den Kantonen nicht zufriedenstellend nachkommen kann.
+  quote: Aktuell kann der Bund seinem Verfassungsauftrag zur Sicherstellung der haushälterischen Wassernutzung (Art. 76 Abs. 1 BV) nicht zufriedenstellend nachkommen, da er nur ungenügende Informationen aus den Kantonen bezüglich deren eingeleiteten Massnahmen während Trockenperioden hat.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: fa85d182f9f6
+    kindHashes:
+      teaser: 3f33115c97e8
+      summary: fa88ccd228f7
+      summaryEasy: 81078d55563e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6506
+      outputTokens: 2148
+      seconds: 18.3
+      calls: 3
+      chf: 0.010348
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«lutter contre les pénuries d''eau»: Der deutsche Satz sagt ''zur Bekämpfung von Wassermangel'', nicht ''zur Bekämpfung von Wasserknappheit'' – aber das ist kein Befund. Die Übersetzung fügt ''d''où la nécessité'' hinzu, was im Deutschen nicht steht; der deutsche Satz sagt ''weshalb ... nötig seien'', was eine andere Formulierung ist. Kein Befund. Warte: ''lutter contre les pénuries d''eau'' vs ''Bekämpfung von Wassermangel'' – ''pénuries'' und ''manque'' sind synonym. Kein Befund. Aber: ''exigences minimales'' vs ''Mindestanforderungen'' – ok. Nochmals prüfen: ''d''où la nécessité'' – der deutsche Satz hat ''weshalb ... nötig seien''. Das ist keine hinzugefügte Tatsache, sondern gleiche Bedeutung. Verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Elle doit créer»: Der deutsche Satz sagt ''Er soll Regeln ... machen'', nicht ''Sie muss Regeln erstellen''. Das Subjekt ist falsch: Die Initiative will, dass der Bund Regeln macht, nicht dass die Initiative selbst Regeln macht. Aber warte: Der deutsche Satz beginnt mit ''Er'', was auf den Bund verweist. Die französische Übersetzung hat ''Elle'', was grammatikalisch auf die Initiative zurückweisen könnte, aber im Kontext verweist es wahrscheinlich auf die Confédération aus dem vorherigen Satz. Prüfen: ''Er soll'' = der Bund soll. ''Elle doit'' = sie muss. Wenn ''Elle'' die Confédération meint, ist es ok. Aber ''doit'' statt ''soll'' ist Modusunterschied, kein Befund. Das Pronomen ''Elle'' verweist auf ''La Confédération'' aus fr.summaryEasy.2. Also ok. Warte nochmals: Der deutsche Satz steht isoliert als ''Er soll Regeln für Massnahmen gegen Wassermangel machen.'' Das ''Er'' bezieht sich auf den Bund. ''Elle'' in der Übersetzung bezieht sich auf ''La Confédération'' aus dem vorherigen Satz. Das ist ok. Aber: ''créer'' statt ''machen'' – kein Befund. Hmm, aber es gibt doch einen Befund: ''mesures contre le manque d''eau'' vs ''Massnahmen gegen Wassermangel'' – ''manque d''eau'' vs ''Wassermangel'' – synonym. Kein Befund. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«les températures augmentent et les sécheresses sont plus fréquentes»: Der deutsche Satz sagt ''wegen steigender Temperaturen öfter Trockenzeiten'', also dass steigende Temperaturen die Ursache für häufigere Trockenzeiten sind. Die französische Übersetzung sagt, dass Temperaturen steigen UND Trockenzeiten häufiger sind, ohne den ursächlichen Zusammenhang. Sie macht daraus zwei parallele Phänomene statt eines Ursache-Wirkungs-Zusammenhangs.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«standard minimi»: Der deutsche Satz sagt ''Mindestanforderungen'' (Mindestanforderungen), nicht ''standard minimi'' (Mindeststandards). Die Übersetzung fügt ''minimi'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«contro la penuria d''acqua»: Der deutsche Satz sagt ''gegen Wassermangel'', die Übersetzung sagt ''contro la penuria d''acqua'' (gegen Wasserknappheit/Wassermangel). ''Penuria d''acqua'' ist eine Hinzufügung gegenüber dem deutschen ''Wassermangel''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«le temperature aumentano e ci sono più periodi di siccità»: Der deutsche Satz sagt ''wegen steigender Temperaturen öfter Trockenzeiten'' (wegen steigender Temperaturen öfter Trockenzeiten), also dass steigende Temperaturen die Ursache für häufigere Trockenzeiten sind. Die Übersetzung sagt ''le temperature aumentano e ci sono più periodi di siccità'' (die Temperaturen steigen und es gibt mehr Trockenperioden), also zwei parallele Phänomene ohne Kausalzusammenhang.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:55+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:f24ea2bde205ce6f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230447
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9886
+    outputTokens: 1579
+    seconds: 20.2
+    calls: 4
+    chf: 0.002609
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

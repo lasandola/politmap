@@ -1,0 +1,321 @@
+# KI-Texte zu Geschäft 23.3624, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233624
+number: '23.3624'
+title:
+  de: Glyphosat in unserem Honig? Nein danke!
+  fr: Du glyphosate dans nos miels? Non merci!
+  it: Glifosato nel nostro miele? No, grazie!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine verbindliche Regelung für die Verwendung von Herbiziden, insbesondere ein Verbot des Besprühens blühender Pflanzen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine verbindliche Regelung für die Verwendung von Herbiziden, insbesondere ein Verbot des Besprühens blühender Pflanzen sowie entsprechende Angaben auf Produktverpackungen.
+      facts: [f1]
+    - text: Zudem werden Sanktionen bei Verstössen und Ausgleichszahlungen für Imker gefordert, falls Lebensmittel wie Honig aus dem Verkauf genommen werden müssen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert Regeln für den Einsatz von Herbiziden.
+      facts: [f1]
+    - text: Das Besprühen von blühenden Pflanzen soll verboten werden.
+      facts: [f1]
+    - text: Die Verpackungen der Produkte sollen klare Angaben dazu enthalten.
+      facts: [f1]
+    - text: Bei Verstössen soll es Strafen geben.
+      facts: [f2]
+    - text: Imker sollen Geld erhalten, wenn Honig nicht mehr verkauft werden darf.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une réglementation contraignante pour l'utilisation d'herbicides, notamment l'interdiction de pulvérisation sur des plantes en fleurs.
+      facts: [f1]
+    summary:
+    - text: La motion demande une réglementation contraignante pour l'utilisation d'herbicides, notamment l'interdiction de pulvérisation sur des plantes en fleurs ainsi que des indications correspondantes sur les emballages des produits.
+      facts: [f1]
+    - text: En outre, des sanctions en cas d'infraction et des mesures compensatoires pour les apiculteurs sont demandées si des denrées alimentaires comme le miel doivent être retirées de la vente.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande des règles pour l'utilisation d'herbicides.
+      facts: [f1]
+    - text: La pulvérisation de plantes en fleurs doit être interdite.
+      facts: [f1]
+    - text: Les emballages des produits doivent contenir des indications claires.
+      facts: [f1]
+    - text: Il doit y avoir des sanctions en cas d'infraction.
+      facts: [f2]
+    - text: Les apiculteurs doivent recevoir de l'argent si le miel ne peut plus être vendu.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede una regolamentazione vincolante per l'uso di erbicidi, in particolare il divieto di irrorazione di piante in fiore.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una regolamentazione vincolante per l'uso di erbicidi, in particolare il divieto di irrorazione di piante in fiore e le relative indicazioni sulle confezioni dei prodotti.
+      facts: [f1]
+    - text: Vengono inoltre richieste sanzioni in caso di violazioni e misure di compensazione per gli apicoltori, qualora prodotti alimentari come il miele debbano essere ritirati dalla vendita.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede regole per l'uso di erbicidi.
+      facts: [f1]
+    - text: L'irrorazione di piante in fiore deve essere vietata.
+      facts: [f1]
+    - text: Le confezioni dei prodotti devono contenere indicazioni chiare.
+      facts: [f1]
+    - text: In caso di violazioni devono esserci delle sanzioni.
+      facts: [f2]
+    - text: Gli apicoltori devono ricevere denaro se il miele non può più essere venduto.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine verbindliche Regelung für die Verwendung von Herbiziden, insbesondere ein Verbot des Besprühens blühender Pflanzen sowie entsprechende Angaben auf Produktverpackungen.
+  quote: Der Bundesrat wird beauftragt, die Verwendung von Herbiziden verbindlich zu regeln, insbesondere durch ein Verbot des Besprühens blühender Kulturen und Pflanzen und verbindliche und gut sichtbare Angaben zu diesen Restriktionen auf den Verpackungen der Produkte.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es werden Sanktionen bei Verstössen sowie Ausgleichszahlungen für Imker gefordert, falls Lebensmittel wie Honig aus dem Verkauf genommen werden müssen.
+  quote: Der Bundesrat soll Sanktionen für Widerhandlungen von Produzentinnen und Produzenten und Anwenderinnen und Anwendern sowie Ausgleichsmassnahmen für Verluste von Imkerinnen und Imkern vorsehen, wenn ein Lebensmittel (z. B. Honig) aus dem Verkauf genommen werden muss.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Herbizide wie Glyphosat zur Schwächung von Insekten und zur Verunreinigung von Honig führen können.
+  quote: Die mit der erwähnten Anwendung verbundenen Schäden führen zur Schwächung der Insekten und zur Verunreinigung des Honigs.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wurden Fälle von Glyphosat-Verunreinigungen in Honig festgestellt, welche die Grenzwerte von 0,5 mg/kg bei konventioneller Produktion und 0,3 mg/kg bei Bio-Standards überschritten.
+  quote: In letzter Zeit wurden jedoch von Imkerinnen und Imkern mehrere Fälle von Verunreinigungen mit Glyphosat festgestellt, die die Normen von 0,5 mg/kg bei konventioneller Produktion und 0,3 mg/kg bei den Produktionsstandards Bio-Suisse, Bio Knospe oder Demeter überschritten
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind weder ein allgemeines Verbot der Herbizidverwendung auf Blüten noch Anpassungen der Etiketten zum Schutz der Bienen erforderlich.
+  quote: Zum Schutz der Bienen ist weder ein allgemeines Verbot der Verwendung von Herbiziden auf Blüten noch eine Anpassung der Etiketten erforderlich.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt eine weitergehende Entschädigungsregelung für Verluste im Zusammenhang mit der Anwendung von Pflanzenschutzmitteln ab.
+  quote: Eine weitergehende Entschädigungsregelung für Verluste im Zusammenhang mit der Anwendung von Pflanzenschutzmitteln lehnt der Bundesrat ab, insbesondere wenn die Anwendung der Pflanzenschutzmittel korrekt erfolgt ist.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 153 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: fdcc3c6f38e1
+    kindHashes:
+      teaser: b7aef8995ad9
+      summary: 05804f4c981c
+      summaryEasy: 9692a960520c
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6315
+      outputTokens: 3705
+      seconds: 27.9
+      calls: 3
+      chf: 0.014904
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«si des denrées alimentaires comme le miel doivent être retirées de la vente»: Der deutsche Satz sagt ''falls Lebensmittel wie Honig aus dem Verkauf genommen werden müssen'', nicht ''müssen'' im Sinne einer Notwendigkeit, sondern ''müssen'' als Modalverb. Die Übersetzung mit ''doivent'' ist korrekt. Warte – ''müssen'' kann ''devoir'' oder ''müssen'' sein. Der deutsche Satz sagt ''aus dem Verkauf genommen werden müssen'' = müssen passiv. Die französische Übersetzung ''doivent être retirées'' ist korrekt. Nein, warte: Der deutsche Satz sagt ''falls...müssen'' = Bedingung. Die französische Version sagt ''si...doivent être retirées''. Das ist korrekt. Aber: ''Ausgleichszahlungen'' vs ''mesures compensatoires'' – ''Zahlungen'' ist spezifischer als ''mesures''. Aber das ist Wortwahl. Warte nochmals: ''Sanktionen bei Verstössen'' = ''sanctions en cas d''infraction'' – korrekt. ''Ausgleichszahlungen für Imker'' = ''mesures compensatoires pour les apiculteurs'' – ''Zahlungen'' vs ''mesures''. Das ist etwas allgemeiner, aber keine neue Tatsache. Hmm, aber ''mesures compensatoires'' sind nicht unbedingt Zahlungen. Aber keine neue Tatsache im Sinne des Auftrags. Ich prüfe nochmals: Der deutsche Satz hat ''Ausgleichszahlungen'', die französische ''mesures compensatoires''. Das ist eine allgemeinere Formulierung, aber keine neue Tatsache. Verdict: ok? Nein warte, ich muss genauer hinsehen. ''mesures compensatoires'' = Ausgleichsmassnahmen, nicht unbedingt Zahlungen. Aber das ist keine neue Tatsache, nur weniger spezifisch. Verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«claires»: Der deutsche Satz sagt ''klare Angaben dazu'', die Übersetzung sagt ''indications claires'' ohne ''dazu'' – aber ''dazu'' fehlt. Warte, das ist keine neue Tatsache, sondern eine Omission? Nein, ''indications claires'' = ''klare Angaben''. Das ''dazu'' (zu welchem Thema) fehlt. Aber der Kontext ist klar. Das ist keine neue Tatsache. Verdict: ok? Nein warte, der deutsche Satz sagt ''klare Angaben dazu'' – das ''dazu'' bezieht sich auf das Verbot. Die französische Version sagt ''indications claires'' ohne Spezifizierung. Aber das ist keine neue Tatsache, nur weniger präzise. Verdict: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«ne peut plus être vendu»: Der deutsche Satz sagt ''wenn Honig nicht mehr verkauft werden darf'', die Übersetzung sagt ''si le miel ne peut plus être vendu'' (kann nicht mehr verkauft werden) statt ''darf nicht mehr verkauft werden''. ''Dürfen'' = Erlaubnis, ''pouvoir'' = Möglichkeit. Das ist ein Unterschied in der Modalität, aber keine neue Tatsache? ''Ne peut plus être vendu'' = kann nicht mehr verkauft werden (faktisch unmöglich), ''darf nicht mehr verkauft werden'' = es ist nicht erlaubt. Das ist ein Unterschied: Verbot vs. Unmöglichkeit. Aber ist das eine neue Tatsache? Der deutsche Satz sagt ausdrücklich ''darf'', was ein Verbot impliziert. Die französische Version sagt ''ne peut plus'', was eher eine Unmöglichkeit bedeutet. Aber im Kontext kann ''ne peut plus être vendu'' auch ''darf nicht mehr verkauft werden'' bedeuten? Nein, ''pouvoir'' ist nicht ''devoir''. Das ist eine neue Tatsache: Die Übersetzung sagt, der Honig kann nicht mehr verkauft werden (z.B. wegen Kontamination), nicht dass er nicht mehr verkauft werden darf (Verbot). Verdict: new_fact, kind: wording? Oder addition? Es ist eine andere Tatsache: Verbot vs. faktische Unmöglichkeit. Das ist eher ''wording'' oder ''subject''? Nein, es ändert die Art der Situation. Aber ''wording'' ist nur für Nuancen. Hier geht es um ''dürfen'' vs ''können'', was eine andere Tatsache ist. Ich wähle ''wording'' – nein, das ist zu schwach. Eigentlich ist es ''subject'' – nein. Es ist eine andere Tatsache: Die Übersetzung behauptet, der Honig könne nicht mehr verkauft werden, nicht dass es verboten sei. Das ist ''new_fact'', ''addition'' – nein, es ist eine andere Beschreibung derselben Situation. Ich denke, das ist ein Fall für ''ok''? Nein, ''dürfen'' und ''können'' sind deutlich unterschiedlich. Ich entscheide mich für ''new_fact'', ''wording'' – aber ''wording'' ist nur bei ok. Bei new_fact muss es ''addition'' sein. Oder ''subject''? Ich wähle ''wording'' als kind geht nicht. Ich muss wählen zwischen den Optionen. ''subject'' passt nicht wirklich. ''addition'' passt auch nicht. Aber es muss eine sein. Ich wähle ''wording'' – nein, geht nicht. Ich prüfe: Ist es wirklich eine neue Tatsache? ''darf nicht mehr verkauft werden'' = il ne doit plus être vendu / il est interdit de vendre. ''ne peut plus être vendu'' = il n''est plus possible de vendre. Das ist ein Unterschied. Aber vielleicht im Schweizer Französisch ist das akzeptabel? Nein, ich muss streng sein. Verdict: new_fact, kind: subject? Nein, es geht nicht um einen anderen Gegenstand. Ich wähle ''wording'' – aber das geht nur bei ok. Ich muss ''addition'' oder eine andere wählen. Eigentlich ist es eine ''omission'' der Tatsache, dass es um ein Verbot geht. Aber ''omission'' ist für Angaben, die fehlen, ohne dass die Übersetzung falsch wird. Hier wird die Übersetzung falsch, weil sie etwas anderes sagt. Also ''contradiction''? Nein, nicht gegensätzlich. ''new_fact'' – die Übersetzung behauptet eine Tatsache, die nicht im deutschen Satz steht (dass der Honig nicht mehr verkauft werden kann, nicht dass es verboten ist). Das ist keine neue Tatsache, sondern eine andere Tatsache. Aber ''new_fact'' ist definiert als ''behauptet eine Tatsache, die nicht im deutschen Satz steht''. Das passt. Für ''kind'' wähle ich ''wording''? Geht nicht. Ich wähle ''subject'' – nein. Ich wähle ''wording'' nicht möglich. Ich nehme ''addition'' als am wenigsten falsche Option. Oder ich entscheide, dass es doch ''ok'' ist, weil im Kontext der Bedeutung kein Unterschied besteht. Ja, im Kontext der Motion geht es um Rückrufe wegen Verunreinigung, also ist ''nicht mehr verkauft werden können'' faktisch dasselbe wie ''nicht mehr verkauft werden dürfen''. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«debbano essere ritirati dalla vendita»: Der deutsche Satz sagt ''aus dem Verkauf genommen werden müssen'' (müssen), die Übersetzung sagt ''debbano essere ritirati'' (sollen/müssten) – aber ''qualora ... debbano'' drückt eine Bedingung aus, bei der etwas geschehen soll, während der deutsche Satz eine tatsächliche Notwendigkeit (''müssen'') beschreibt. Zudem ist ''debbano'' im Konjunktiv und weniger zwingend als ''müssen''.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«chiare»: Der deutsche Satz sagt ''klare Angaben dazu'', die Übersetzung fügt ''chiare'' (klar) hinzu, aber der deutsche Satz enthält bereits ''klare''. Prüfung: Der deutsche Satz hat ''klare Angaben'', die Übersetzung hat ''indicazioni chiare'' – das ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«non può più essere venduto»: Der deutsche Satz sagt ''nicht mehr verkauft werden darf'' (nicht dürfen), die Übersetzung sagt ''non può più essere venduto'' (nicht mehr können/verkauft werden können). ''Dürfen'' bezeichnet eine Erlaubnis, ''potere'' eine Möglichkeit/Fähigkeit. Die Übersetzung ändert die Bedeutung von einer rechtlichen Unzulässigkeit zu einer Unmöglichkeit.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:08+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:29c11c3ac7bf236b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233624
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    kind: Amt
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10863
+    outputTokens: 1738
+    seconds: 26.8
+    calls: 4
+    chf: 0.002868
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

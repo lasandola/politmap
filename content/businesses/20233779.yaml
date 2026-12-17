@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 23.3779, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233779
+number: '23.3779'
+title:
+  de: Bekämpfung des Fachkräftemangels und Förderung der Integration
+  fr: Pallier la pénurie de personnel qualifié et favoriser l'intégration
+  it: Contrastare la carenza di personale qualificato e favorire l'integrazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Ausbildung von Personen mit den Ausweisen N, F oder S.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, inwiefern die gezielte Ausbildung von Personen mit einem Ausweis N, F oder S den Fachkräftemangel entschärfen könnte. Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um die Ausbildung von Personen mit den Ausweisen N, F oder S.
+      facts: [f1]
+    - text: Diese Ausbildung soll den Fachkräftemangel lindern.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la formation des personnes titulaires d'un livret N, F ou S.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport examinant dans quelle mesure la formation ciblée de personnes titulaires d'un livret N, F ou S pourrait atténuer la pénurie de personnel qualifié. Le Conseil fédéral propose le rejet du postulat.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit de la formation des personnes titulaires d'un livret N, F ou S.
+      facts: [f1]
+    - text: Cette formation doit atténuer la pénurie de personnel qualifié.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulla formazione di persone con permesso N, F o S.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su in che misura la formazione mirata di persone con permesso N, F o S potrebbe mitigare la carenza di personale specializzato. Il Consiglio federale propone di respingere il postulato.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda la formazione di persone con permesso N, F o S.
+      facts: [f1]
+    - text: Questa formazione deve ridurre la carenza di personale specializzato.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob die gezielte Ausbildung von Personen mit den Ausweisen N, F oder S den Fachkräftemangel lindern kann.
+  quote: Der Bundesrat wird beauftragt, einen Bericht darüber vorzulegen, inwiefern der Fachkräftemangel durch die gezielte Ausbildung von Personen mit einem Ausweis N, F oder S entschärft werden könnte.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die gezielte Ausbildung von Personen mit Ausweis N, F oder S den Einstieg in vom Fachkräftemangel betroffene Sektoren ermöglichen könnte.
+  quote: Eine Antwort auf das Problem liegt in der gezielten Ausbildung von Personen mit einem Ausweis N, F oder S, um ihnen den Einstieg in die Arbeitswelt gerade in diese vom Fachkräftemangel betroffenen Sektoren zu ermöglichen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat gehören vorläufig aufgenommene Personen, Schutzbedürftige und anerkannte Flüchtlinge zum inländischen Arbeitskräftepotenzial.
+  quote: Anerkannte Flüchtlinge (Ausweis B), vorläufig aufgenommene Personen (Ausweis F) und Schutzbedürftige (Ausweis S) gehören nach Artikel 21 des Bundesgesetzes über die Ausländerinnen und Ausländer und über die Integration (AIG; SR 142.20) zum inländischen Arbeitskräftepotenzial.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf bestehende Pilotprogramme zur beruflichen Integration in Branchen mit Arbeitskräftemangel.
+  quote: Die Pilotprogramme «Integrationsvorlehre» und «Finanzielle Zuschüsse» werden gerade in Branchen mit Arbeitskräftemangel bzw. Branchen mit unbesetzten Lehrstellen rege genutzt, wie zum Beispiel in der Gastronomie, Uhrenindustrie, im Baunebengewerbe oder in der Logistik.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 7db70e539a67
+    kindHashes:
+      teaser: fd69fe92513e
+      summary: 7dd299da2ac8
+      summaryEasy: e812304c8887
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 5390
+      outputTokens: 808
+      seconds: 8.7
+      calls: 3
+      chf: 0.005658
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«deve ridurre»: Der deutsche Satz sagt «soll den Fachkräftemangel lindern» (Ziel/Wunsch), die Übersetzung sagt «deve ridurre» (Muss/Pflicht), was stärker ist als das deutsche «soll».'
+      kind: direction
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Das EJPD erarbeitet bis Ende März 2024 eine Gesamtschau zu den Massnahmen zur Förderung des inländischen Arbeitskräftepotenzials.
+  quote: Das EJPD ist zudem gestützt auf Artikel 21a Absatz 8 AIG und die Motion 16.4151 der Mitte Fraktion vom 16. Dezember 2016 «Monitoring über die Wirkung der Umsetzung der Masseneinwanderungs-Initiative» daran, in Zusammenarbeit mit dem WBF und unter Einbezug der Kantone und Sozialpartner bis Ende März 2024 eine Gesamtschau zu den bereits ergriffenen Massnahmen zur Förderung des inländischen Arbeitskräftepotenzials zu erarbeiten.
+  reason: Zitat hat 429 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:770b01a8f449fc93
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233779
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12592
+    outputTokens: 1333
+    seconds: 19.1
+    calls: 5
+    chf: 0.003052
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

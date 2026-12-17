@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 24.3376, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243376
+number: '24.3376'
+title:
+  de: Finanzierung der AHV durch eine Bundeserbschaftssteuer. Eine Auslegeordnung
+  fr: Financement de l'AVS par un impôt fédéral sur les successions. Procéder à un état des lieux des scénarios possibles
+  it: Finanziamento dell'AVS tramite un'imposta federale sulle successioni. Un'analisi sul tema
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die Finanzierung der AHV durch eine Bundeserbschaftssteuer.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie eine Bundeserbschaftssteuer gestaltet sein müsste, um der AHV zusätzliche finanzielle Mittel zuzuführen.
+      facts: [f1]
+    - text: Laut Begründung soll der Bericht Szenarien zu Steuerfreibeträgen, Erträgen, Steuersätzen, Besteuerungsformen, Regelungen für Familienunternehmen sowie Lösungen für eine geteilte Kompetenz von Bund und Kantonen aufzeigen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f4]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht.
+      facts: [f1]
+    - text: Es geht um eine neue Steuer auf Erbschaften für die AHV.
+      facts: [f1]
+    - text: Laut Begründung soll der Bericht zeigen, wie diese Steuer funktionieren könnte.
+      facts: [f1, f2]
+    - text: Laut Begründung soll auch die Zusammenarbeit zwischen Bund und Kantonen geprüft werden.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le financement de l'AVS par un impôt fédéral sur les successions.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la forme que devrait prendre un impôt fédéral sur les successions pour alimenter l'AVS en ressources financières supplémentaires.
+      facts: [f1]
+    - text: Selon le développement, le rapport doit présenter des scénarios concernant les franchises fiscales, les recettes, les taux d'imposition, les formes d'imposition, les règles pour les entreprises familiales ainsi que des solutions pour un partage des compétences entre la Confédération et les cantons.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'un nouvel impôt sur les successions pour l'AVS.
+      facts: [f1]
+    - text: Selon le développement, le rapport doit montrer comment cet impôt pourrait fonctionner.
+      facts: [f1, f2]
+    - text: Selon le développement, la collaboration entre la Confédération et les cantons doit être examinée.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul finanziamento dell'AVS tramite un'imposta federale sulle successioni.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come dovrebbe essere concepita un'imposta federale sulle successioni per apportare ulteriori mezzi finanziari all'AVS.
+      facts: [f1]
+    - text: Secondo la motivazione, il rapporto dovrebbe mostrare scenari relativi a importi esenti, gettiti, aliquote d'imposta, forme d'imposizione, regolamentazioni per le aziende familiari e soluzioni per una competenza ripartita tra Confederazione e Cantoni.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda una nuova tassa sulle successioni per l'AVS.
+      facts: [f1]
+    - text: Secondo la motivazione, il rapporto deve mostrare come funzionerebbe questa tassa.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, va esaminata anche la collaborazione tra Confederazione e Cantoni.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht aufzeigen, wie eine Bundeserbschaftssteuer gestaltet sein müsste, um der AHV zusätzliche finanzielle Mittel zuzuführen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht aufzuzeigen, wie eine Bundeserbschaftssteuer ausgestaltet werden müsste, um der AHV mittel- und langfristig zusätzliche finanzielle Mittel zuzuführen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass der Bericht Szenarien zu Steuerfreibeträgen, Erträgen, Steuersätzen nach Verwandtschaftsgrad, Besteuerungsformen und Regelungen für Familienunternehmen aufzeigen soll.
+  quote: Der Bericht des Bundesrates soll Szenarien zur Höhe des Steuerfreibetrags einer Bundeserbschaftssteuer, des erwarteten Steuerertrags sowie allfällig unterschiedlicher Steuersätze nach Verwandtschaftsgrad, verschiedener Besteuerungsformen (Nachlass- und Erbschaftsbesteuerung) sowie für Familienunternehmen im Erbfall aufzeigen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen im Bericht zudem Lösungen für eine geteilte Kompetenz von Bund und Kantonen bei der Erhebung von Erbschafts- und Schenkungssteuern aufgezeigt werden.
+  quote: Zudem sind mögliche Lösungen für eine geteilte Kompetenz von Bund und Kantonen zur Erhebung von Erbschafts- und Schenkungssteuern aufzuzeigen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c4d0080d2108
+    kindHashes:
+      teaser: dfbc8e7e4f56
+      summary: 22514b2490ab
+      summaryEasy: a250ea6794bd
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6364
+      outputTokens: 2152
+      seconds: 11.9
+      calls: 3
+      chf: 0.010274
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Selon le développement''. Die Begriffsliste nennt ''développement'' als amtliche französische Bezeichnung für Begründung eines Vorstosses, daher ist dies korrekt. Warte – ''laut Begründung'' vs ''selon le développement'' ist laut Begriffsliste korrekt. Prüfe weiter: ''geteilte Kompetenz'' vs ''partage des compétences'' – ''partage'' bedeutet Teilung/Aufteilung, ''geteilt'' bedeutet ebenfalls geteilt. Aber ''geteilte Kompetenz'' im Deutschen bedeutet eine Kompetenz, die geteilt ist, während ''partage des compétences'' das Teilen der Kompetenzen betont. Beides bedeutet dasselbe. Warte, prüfe nochmals: ''Lösungen für eine geteilte Kompetenz von Bund und Kantonen'' vs ''solutions pour un partage des compétences entre la Confédération et les cantons''. ''Geteilte Kompetenz'' = geteilte Zuständigkeit, ''partage des compétences'' = Kompetenzteilung. Beides gleich. Aber: ''un partage'' vs ''eine geteilte Kompetenz'' – ''Kompetenz'' ist Singular im Deutschen, ''compétences'' ist Plural im Französischen. Das ist aber nur Grammatik des jeweiligen Sprachsystems. Verdict: ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«nouvel»: Der deutsche Satz sagt nur ''eine Steuer auf Erbschaften'', nicht ''eine neue Steuer''. Das Wort ''nouvel'' (neu) ist eine Hinzufügung, die im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«la collaboration entre la Confédération et les cantons»: Der deutsche Satz sagt ''die Zusammenarbeit zwischen Bund und Kantonen'', aber im Kontext von ''geteilter Kompetenz'' und ''Lösungen für eine geteilte Kompetenz'' aus dem Original. Die Übersetzung sagt ''collaboration'' (Zusammenarbeit), aber der deutsche Satz im Originaltext lautet ''Laut Begründung soll auch die Zusammenarbeit zwischen Bund und Kantonen geprüft werden''. Warte, der deutsche Satz hier ist: ''Laut Begründung soll auch die Zusammenarbeit zwischen Bund und Kantonen geprüft werden.'' Das ist korrekt übersetzt als ''la collaboration entre la Confédération et les cantons doit être examinée''. Aber im Original-Postulat ging es um ''geteilte Kompetenz'', nicht um ''Zusammenarbeit''. Der deutsche Satz selbst sagt aber ''Zusammenarbeit''. Da der deutsche Satz als richtig gilt, muss ich nur prüfen, ob die Übersetzung davon abweicht. ''Zusammenarbeit'' = ''collaboration'', ''Bund'' = ''Confédération'', ''Kantonen'' = ''cantons''. Das stimmt überein. Verdict: ok.'
+      kind: subject
+source:
+  snapshot: parl_ws/sr/session_5204/20261211T151537Z
+  downloadedAt: '2026-12-11T15:16:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3ffdd09bf0e5f446
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243376
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    kind: Verwaltung
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11699
+    outputTokens: 1476
+    seconds: 18.0
+    calls: 5
+    chf: 0.00293
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

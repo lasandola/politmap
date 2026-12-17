@@ -1,0 +1,330 @@
+# KI-Texte zu Geschäft 24.3392, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243392
+number: '24.3392'
+title:
+  de: Alpentransitabgabe als Verlagerungsinstrument prüfen
+  fr: Examiner l'opportunité d'utiliser une taxe sur le transit alpin comme instrument de transfert modal
+  it: Esaminare la tassa sui transiti alpini come strumento di trasferimento del traffico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung, ob eine Alpentransitabgabe mehr Verlagerung im Güterverkehr bewirken könnte.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, ob und wie eine Alpentransitabgabe für schwere Nutzfahrzeuge auf der Strasse mehr Verlagerung im alpenquerenden Güterverkehr bewirken könnte und welche rechtlichen Anpassungen nötig wären.
+      facts: [f1]
+    - text: Laut Bundesrat müssten bei einer Einführung die LSVA-Sätze gesenkt werden, sofern der maximale Spielraum gemäss Landverkehrsabkommen ausgenutzt werden soll.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung.
+      facts: [f1]
+    - text: Es geht um eine neue Abgabe für schwere Lastwagen in den Alpen.
+      facts: [f1]
+    - text: Diese Abgabe soll mehr Güter vom Strassenverkehr auf die Schiene bringen.
+      facts: [f1]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner si une taxe sur le transit alpin pourrait favoriser le transfert modal.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la question de savoir si et comment l'introduction d'une taxe sur le transit alpin pour les véhicules utilitaires lourds sur la route pourrait entraîner un plus grand transfert du trafic marchandises à travers les Alpes et quelles modifications des bases légales seraient nécessaires.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, en cas d'introduction, les taux de la RPLP devraient être abaissés si l'on veut exploiter la marge de manœuvre maximale prévue par l'accord sur les transports terrestres.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un examen au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'une nouvelle taxe pour les camions lourds dans les Alpes.
+      facts: [f1]
+    - text: Cette taxe doit transférer plus de marchandises de la route vers le rail.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare se una tassa sui transiti alpini possa favorire un maggiore trasferimento modale nel traffico merci.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su se e in che modo l’introduzione di una tassa sui transiti alpini per i trasporti pesanti di merci su strada possa favorire un maggiore trasferimento modale nel traffico merci attraverso le Alpi e quali adeguamenti giuridici siano necessari.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, in caso di introduzione, le aliquote della TTPCP dovrebbero essere ridotte, a condizione che si voglia sfruttare il massimo margine di manovra previsto dall'Accordo sui trasporti terrestri.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un esame al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda una nuova tassa per i camion pesanti nelle Alpi.
+      facts: [f1]
+    - text: Questa tassa deve spostare più merci dalla strada alla ferrovia.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob eine Alpentransitabgabe für schwere Nutzfahrzeuge auf der Strasse mehr Verlagerung im alpenquerenden Güterverkehr bewirken könnte.
+  quote: Der Bundesrat wird beauftragt, zu prüfen und Bericht zu erstatten, ob und wie die Einführung einer Alpentransitabgabe (ATA) mehr Verlagerung im alpenquerenden Güterverkehr bewirken könnte und welche rechtlichen Anpassungen vorgenommen werden müssten, um diese für schwere Nutzfahrzeuge auf der Strasse einzuführen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Verlagerungsziel von 650'000 alpenquerenden Fahrten mit 927'000 Fahrten im Jahr 2022 nicht erreicht wurde.
+  quote: 'Dies, obwohl die LSVA das wichtigste Instrument zur Verlagerung ist und das Verlagerungsziel von 650''000 alpenquerenden Fahrten klar nicht erreicht wird (2022: 927''000 Fahrten).'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung darf die Höhe einer Alpentransitabgabe gemäss Landverkehrsabkommen maximal 15 Prozent des gewichteten Durchschnitts und somit maximal 48.75 Franken betragen.
+  quote: Nach Art. 40 Abs. 5 des LVA darf die Höhe einer Alpentransitabgabe zudem maximal 15 Prozent dieses gewichteten Durchschnitts und somit maximal Fr. 48.75 betragen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssten bei einer Einführung der Alpentransitabgabe die LSVA-Sätze gesenkt werden, sofern der maximale Spielraum gemäss LVA ausgenutzt werden soll.
+  quote: Daher müssten bei einer Einführung einer Alpentransitabgabe die LSVA-Sätze gesenkt werden, falls der maximale Spielraum gemäss LVA ausgenützt werden soll.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass aus Gründen der Nichtdiskriminierung voraussichtlich auch innerschweizerische Transporte eine Alpentransitabgabe entrichten müssten.
+  quote: Aus Gründen der Nichtdiskriminierung müssten somit voraussichtlich alle alpenquerenden Fahrten mit einer Alpentransitabgabe belastet werden. Dies bedeutet, dass neben Transit-, Import- und Exportverkehren auch die innerschweizerischen Transporte eine Alpentransitabgabe entrichten müssten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 155 Zeichen, höchstens 150 (Ziel 120)
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 0a606f5ab242
+    kindHashes:
+      teaser: 463ee4b4fcad
+      summary: f9b385fb5159
+      summaryEasy: 8fedc0ea52a1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6546
+      outputTokens: 1334
+      seconds: 10.6
+      calls: 3
+      chf: 0.00793
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«RPLP»: Der deutsche Satz sagt ''LSVA-Sätze'', nicht ''RPLP'' (RPLP ist eine andere Abgabe); die Übersetzung führt eine falsche amtliche Bezeichnung ein, die nicht im deutschen Satz steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«nouvelle»: Der deutsche Satz sagt nicht ''neu'', sondern nur ''eine Abgabe'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dovrebbero essere ridotte»: Der deutsche Satz sagt ''müssten gesenkt werden'' (notwendige Konsequenz), die Übersetzung sagt ''dovrebbero essere ridotte'' (sollten gesenkt werden, weniger zwingend).'
+      kind: proposal
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4ef61c68a259762d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243392
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14294
+    outputTokens: 1793
+    seconds: 20.8
+    calls: 5
+    chf: 0.003576
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: teaser
+        sentence: 1
+        detail: 'Deutsches Wort in der Übersetzung: Verlagerung'
+      sentences: [it.teaser.1]
+      changedSentences: 1

@@ -1,0 +1,253 @@
+# KI-Texte zu Geschäft 23.3319, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233319
+number: '23.3319'
+title:
+  de: Auswirkung hochverarbeiteter Lebensmittel auf Gesundheit, Natur und Landwirtschaft
+  fr: Impact des aliments ultratransformés sur la santé, la nature et l'agriculture
+  it: Valutare l'impatto degli alimenti ultra-trasformati sulla salute, la natura e l'agricoltura
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über den Konsum hochverarbeiteter Lebensmittel und deren Auswirkungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über den Konsum hochverarbeiteter Lebensmittel in der Schweiz sowie deren Auswirkungen auf Gesundheit, Umwelt und die landwirtschaftliche Produktion inklusive Empfehlungen.
+      facts: [f1, f2]
+    - text: Laut Bundesrat ist es schwierig, einen Zusammenhang zwischen der Gesundheit und dem Konsum dieser Lebensmittel herzustellen, weshalb ein Bericht derzeit keinen zusätzlichen Nutzen bringen würde.
+      facts: [f5, f7]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f8]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht über hochverarbeitete Lebensmittel in der Schweiz.
+      facts: [f1]
+    - text: Der Bericht soll die Folgen für die Gesundheit, die Umwelt und die Landwirtschaft zeigen.
+      facts: [f1]
+    - text: Er soll auch Empfehlungen enthalten.
+      facts: [f2]
+    - text: Der Bundesrat sieht derzeit keinen Nutzen in einem solchen Bericht.
+      facts: [f7]
+    - text: Er beantragt die Ablehnung des Postulates.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur la consommation d'aliments ultra-transformés et leurs effets.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la consommation d'aliments ultra-transformés en Suisse ainsi que leurs conséquences sur la santé, l'environnement et la production agricole, y compris des recommandations.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, il est difficile d'établir un lien entre la santé et la consommation de ces aliments, c'est pourquoi un rapport n'apporterait actuellement aucune valeur ajoutée.
+      facts: [f5, f7]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f8]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les aliments ultra-transformés en Suisse.
+      facts: [f1]
+    - text: Le rapport doit montrer les conséquences pour la santé, l'environnement et l'agriculture.
+      facts: [f1]
+    - text: Il doit aussi contenir des recommandations.
+      facts: [f2]
+    - text: Le Conseil fédéral ne voit pas d'utilité à un tel rapport actuellement.
+      facts: [f7]
+    - text: Il propose le rejet du postulat.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul consumo di alimenti ultra-trasformati e sulle loro conseguenze.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sul consumo di alimenti ultra-trasformati in Svizzera e sulle loro conseguenze sulla salute, l'ambiente e la produzione agricola, incluse delle raccomandazioni.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale è difficile stabilire un legame tra la salute e il consumo di questi alimenti, motivo per cui un rapporto non porterebbe attualmente alcun valore aggiunto.
+      facts: [f5, f7]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f8]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sugli alimenti ultra-trasformati in Svizzera.
+      facts: [f1]
+    - text: Il rapporto deve mostrare le conseguenze per la salute, l'ambiente e l'agricoltura.
+      facts: [f1]
+    - text: Deve contenere anche delle raccomandazioni.
+      facts: [f2]
+    - text: Il Consiglio federale non vede attualmente alcun beneficio in un tale rapporto.
+      facts: [f7]
+    - text: Propone di respingere il postulato.
+      facts: [f8]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über den Konsum hochverarbeiteter Lebensmittel in der Schweiz sowie deren Auswirkungen auf Gesundheit, Umwelt und die landwirtschaftliche Produktion erstellen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht über den Konsum hochverarbeiteter Lebensmittel (UPF) in der Schweiz und dessen Auswirkungen auf die Gesundheit (insbesondere im Zusammenhang mit den nichtübertragbaren Krankheiten [NCD]), auf die Umwelt und auf die schweizerische landwirtschaftliche Produktion zu erarbeiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll zudem Empfehlungen enthalten.
+  quote: Der Bericht soll zudem Empfehlungen enthalten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass hochverarbeitete Produkte kosmetische Inhaltsstoffe zur Veränderung von Geschmack, Farbe, Aroma und Textur enthalten.
+  quote: Sie enthalten als Charakteristikum kosmetische (gereinigte und/oder synthetische) Inhaltsstoffe zur Veränderung von Geschmack, Farbe, Aroma und Textur.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ersetzen hochverarbeitete Lebensmittel aufgrund geringer Kosten zunehmend lokal produzierte Lebensmittel.
+  quote: Aufgrund ihrer geringen Kosten ersetzen UPF nämlich zunehmend lokal produzierte Lebensmittel.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es schwierig, einen Zusammenhang zwischen der Gesundheit und dem Konsum hochverarbeiteter Lebensmittel herzustellen.
+  quote: Einen Zusammenhang zwischen der Gesundheit und dem Konsum hochverarbeiteter Lebensmittel ("ultra-processed food", UPF) herzustellen, ist schwierig und setzt aufwändige Studien voraus.
+- id: f6
+  field: response
+  lang: de
+  statement: Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen untersucht derzeit den Zusammenhang zwischen dem Konsum von UPF und den Essgewohnheiten.
+  quote: Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen (BLV) hat hierzu Anfang 2023 ein Projekt in Auftrag gegeben, das den Zusammenhang zwischen dem Konsum von UPF und den Essgewohnheiten untersucht.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass ein Bericht derzeit keinen zusätzlichen Nutzen bringen würde.
+  quote: Vor diesem Hintergrund würde ein Bericht derzeit keinen zusätzlichen Nutzen bringen.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: fea99bbd931b
+    kindHashes:
+      teaser: 692b39cabb58
+      summary: 7528d90c6137
+      summaryEasy: 76b26ad99a44
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6117
+      outputTokens: 1258
+      seconds: 10.7
+      calls: 3
+      chf: 0.007444
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8251d0246ff7ea44
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233319
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    kind: Amt
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9969
+    outputTokens: 1713
+    seconds: 25.5
+    calls: 4
+    chf: 0.002679
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

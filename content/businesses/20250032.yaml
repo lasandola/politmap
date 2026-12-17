@@ -133,6 +133,24 @@ checks:
     lang: it
     text: summary
     detail: 1 Sätze, erlaubt 2 bis 4
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 7
+    detail: 'Form einer Bundesstelle: Kürzel «EDA» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 7
+    detail: 'Form einer Bundesstelle: Kürzel «DFAE» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 7
+    detail: 'Form einer Bundesstelle: Kürzel «DFAE» statt Vollname'
   ai:
     model:
       key: kimi-k2.6
