@@ -10,6 +10,11 @@ dürfen (K18). Texte mit Status fail sind kein technischer Fehler: Auf der Websi
 höchstens ihre Textarten ohne Befund fail (Freigabe pro Textart, docs/texte.md). Der
 Kostendeckel (budget.max_chf_per_run, mit Reserve für das nächste Geschäft) und, mit Frist
 (--deadline), der Zeitdeckel beenden den Lauf ohne Fehler.
+
+Neuprüfung (--recheck, seit texts.yaml 0.20.4, docs/texte.md «Neuprüfung»): nur die KI-Prüfung
+der Geschäfte, die in de durch einen KI-Befund gesperrt sind, ohne Eingriff von Hand und mit
+einer KI-Prüfung aus einer älteren prompt_version (recheck_due); nie Texte schreiben,
+übersetzen oder korrigieren.
 """
 
 import copy
@@ -23,6 +28,7 @@ from . import store
 from .budget import Budget
 from .checks import (
     AI_OUTDATED,
+    HAND_KEY,
     ai_current,
     ai_waived,
     apply_rule_checks,
@@ -52,6 +58,7 @@ from .generate import (
     translation_resumable,
 )
 from .llm import AnswerPending, EndpointError, ModelError, log_detail, make_client, redact
+from .reasons import DISMISSED_BY
 from .settings import TEXT_KINDS, Model, SetupError, TextSettings, load_text_settings
 from .source import (
     BusinessSource,
@@ -128,6 +135,80 @@ def select(
         sources = dict(sorted(sources.items())[:limit])
         label += f", höchstens {limit}"
     return Selection(snapshots, sources, label)
+
+
+def hand_intervened(record: dict) -> bool:
+    """Eingriff von Hand im Sinn der Neuprüfung (docs/texte.md «Neuprüfung»): review.status ist
+    nicht unreviewed, review.kinds hat einen Eintrag (Freigabe, Ablehnung oder Übersteuerung
+    von Hand), ein Satz trägt hand: true (Text von Hand), oder review.history hat nach dem
+    letzten Eintrag regenerated (ohne: von Anfang an) einen Eintrag einer anderen Art
+    (edited, approved, rejected, reset, hand_text, translated)."""
+    review = record.get("review") or {}
+    if review.get("status", "unreviewed") != "unreviewed" or review.get("kinds"):
+        return True
+    since: list = []
+    for x in review.get("history") or []:
+        since = [] if isinstance(x, dict) and x.get("action") == "regenerated" else since + [x]
+    if since:
+        return True
+    for kinds in (record.get("texts") or {}).values():
+        for sentences in (kinds or {}).values() if isinstance(kinds, dict) else ():
+            for x in sentences if isinstance(sentences, list) else ():
+                if isinstance(x, dict) and x.get(HAND_KEY) is True:
+                    return True
+    return False
+
+
+def _prompt_number(value) -> int | None:
+    text = str(value if value is not None else "").strip()
+    return int(text) if text.isdigit() else None
+
+
+def recheck_due(record: dict | None, settings: TextSettings) -> bool:
+    """Fällig für die Neuprüfung (--recheck): Datei mit Texten und KI-Prüfung, unter
+    checks.ai.findings mindestens ein Befund in der Ausgangssprache (de) bei Stufe ai_finding
+    fail, kein Eingriff von Hand (hand_intervened) und checks.ai.promptVersion als ganze Zahl
+    kleiner als prompt_version (fehlt sie oder ist sie keine ganze Zahl: fällig). Nach der
+    Neuprüfung trägt die Prüfung die heutige prompt_version: Ein Geschäft in mehreren
+    Sessionen wird nur einmal neu geprüft."""
+    current = _prompt_number(settings.prompt_version)
+    if current is None:
+        raise SystemExit(f"--recheck: prompt_version «{settings.prompt_version}» keine Zahl")
+    if not record or not record.get("texts"):
+        return False
+    ai = (record.get("checks") or {}).get("ai")
+    if not isinstance(ai, dict) or not ai or settings.level("ai_finding") != "fail":
+        return False
+    base = settings.base_language
+    if not any(isinstance(x, dict) and x.get("lang") == base for x in ai.get("findings") or []):
+        return False
+    if hand_intervened(record):
+        return False
+    stored = _prompt_number(ai.get("promptVersion"))
+    return stored is None or stored < current
+
+
+def select_recheck(
+    selection: Selection,
+    settings: TextSettings,
+    content: Path | None = None,
+    limit: int | None = None,
+) -> Selection:
+    """Auswahl der Neuprüfung: nur die Geschäfte der Auswahl mit recheck_due, nach ID; limit:
+    höchstens so viele davon."""
+    content = content or store.CONTENT
+    due = {
+        bid: src
+        for bid, src in sorted(selection.sources.items())
+        if recheck_due(store.load(bid, content), settings)
+    }
+    if limit:
+        due = dict(list(due.items())[:limit])
+    label = (
+        f"{selection.label}, Neuprüfung: {len(due)} von {len(selection.sources)} Geschäften "
+        "(in de durch einen KI-Befund gesperrt, ohne Eingriff von Hand, ältere Prompt-Version)"
+    )
+    return Selection(selection.snapshots, due, label)
 
 
 def names_for(snapshots: list[Path], settings: TextSettings):
@@ -311,7 +392,11 @@ def _check_one(
     if writer is not None:
         budget.add(writer, _usage_delta(record["generated"].get("usage"), written))
     ai = record["checks"]["ai"]
-    note = f", {len(ai['dismissed'])} verworfen (zweite Meinung)" if ai.get("dismissed") else ""
+    dismissed = ai.get("dismissed") or []
+    second = [x for x in dismissed if x.get("dismissedBy") != DISMISSED_BY]
+    note = f", {len(second)} verworfen (zweite Meinung)" if second else ""
+    if len(dismissed) > len(second):
+        note += f", {len(dismissed) - len(second)} verworfen (Urteil ok in der Begründung)"
     if over := (ai.get("confirm") or {}).get("overLimit"):
         note += f", {over} ohne zweite Meinung (ai_check.max_confirm)"
     if corr := record["generated"].get("aiCorrection"):
@@ -588,6 +673,10 @@ class RunResult:
     # <Ergebnis>»); nie Satztext. Nicht leer: Exit ungleich 0 (cli)
     translate_lines: dict[int, list[str]] = field(default_factory=dict)
     translate_failed: list[str] = field(default_factory=list)
+    # Neuprüfung (--recheck): pro neu geprüftem Geschäft released (danach ohne Befund der
+    # KI-Prüfung in de) oder blocked (weiter mindestens einer)
+    recheck: bool = False
+    rechecked: dict[int, str] = field(default_factory=dict)
     error: str | None = None
 
 
@@ -611,7 +700,12 @@ CHECKED_LABELS = {
     "no_text": "ohne Text",
     "untranslated": "nicht übersetzt (deutsche Fassung gesperrt)",
     "other_writer": "Text eines anderen Modells",
+    "not_due": "nicht fällig für die Neuprüfung",
     "budget": "offen (Kostendeckel)",
+}
+RECHECK_LABELS = {
+    "released": "neu geprüft, danach ohne KI-Befund in de",
+    "blocked": "neu geprüft, weiter durch einen KI-Befund in de gesperrt",
 }
 REWRITE_LABELS = {
     "accepted": "übernommen",
@@ -702,7 +796,9 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         if result.checked.get(bid) == "checked":
             follow_ups += bool(ai.get("followUp"))
             confirmed += (ai.get("confirm") or {}).get("confirmed", 0)
-            dismissed += len(ai.get("dismissed") or [])
+            dismissed += sum(
+                1 for x in ai.get("dismissed") or [] if x.get("dismissedBy") != DISMISSED_BY
+            )
             if record["generated"].get("aiCorrection"):
                 ai_corrected += 1
                 ai_fixed += not ai.get("findings")
@@ -713,6 +809,10 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             {x["check"] for x in record["checks"].get("rules") or [] if x.get("level") == "warn"}
         )
         run_note = generated_labels.get(result.generated.get(bid, ""), "")
+        if result.recheck:
+            run_note = RECHECK_LABELS.get(result.rechecked.get(bid, "")) or CHECKED_LABELS.get(
+                result.checked.get(bid, ""), ""
+            )
         direct = "ja" if bid in direct_ids else "nein"
         rows.append(
             f"| [{src.number or bid}]({src.url}) | {st} | {record['review']['status']} | "
@@ -730,10 +830,21 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
         + (f", davon mit Nachfrage für fehlende Urteile {follow_ups}" if follow_ups else ""),
         *(
             [
+                "- Neuprüfung (nur KI-Prüfung, keine Texte): Neu geprüft: "
+                f"{len(result.rechecked)}, danach freigegeben: "
+                f"{sum(v == 'released' for v in result.rechecked.values())}, weiter gesperrt: "
+                f"{sum(v == 'blocked' for v in result.rechecked.values())} "
+                "(durch einen KI-Befund in de)"
+            ]
+            if result.recheck
+            else []
+        ),
+        *(
+            [
                 f"- Korrekturrunde (Regelbefunde fail): {corrected} Geschäfte korrigiert, danach "
                 f"ohne Regelbefund fail {fixed}"
             ]
-            if settings.correction_rounds
+            if settings.correction_rounds and not result.recheck
             else []
         ),
         *(
@@ -749,7 +860,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
                 f"- KI-Korrektur (KI-Befunde): {ai_corrected} Geschäfte korrigiert, "
                 f"danach ohne KI-Befund {ai_fixed}"
             ]
-            if settings.ai_correction_rounds
+            if settings.ai_correction_rounds and not result.recheck
             else []
         ),
         *(
@@ -761,7 +872,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
                     else "keines"
                 )
             ]
-            if settings.rewrite_rounds or result.rewritten
+            if (settings.rewrite_rounds or result.rewritten) and not result.recheck
             else []
         ),
         *(
@@ -807,7 +918,15 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             f"- {b.estimated_calls} Aufrufe ohne Tokens vom Server, Kosten konservativ "
             "geschätzt (Zeichen der Anfrage, max_tokens)"
         )
-    if b.reached:
+    if b.reached and result.recheck:
+        open_n = sum(1 for v in result.checked.values() if v == "budget")
+        lines += [
+            "",
+            f"**{b.stop_label} erreicht.** {open_n} Geschäfte offen. Der nächste Lauf mit "
+            "--recheck und derselben Auswahl prüft nur sie: Die neu geprüften tragen die "
+            "heutige Prompt-Version und sind nicht mehr fällig.",
+        ]
+    elif b.reached:
         outcomes = (result.generated, result.checked, result.rewritten, result.translated)
         open_n = len({k for d in outcomes for k, v in d.items() if v == "budget"})
         lines += [
@@ -874,9 +993,15 @@ def run(
     rewrite: tuple[str, ...] | None = None,
     deadline: float | None = None,
     translate: tuple[str, ...] | None = None,
+    recheck: bool = False,
 ) -> RunResult:
     """Schreiben und KI-Prüfung pro Geschäft, dann Regelprüfung. Technische Fehler stehen
     in result.error.
+
+    recheck (--recheck, docs/texte.md «Neuprüfung»): nur die KI-Prüfung der fälligen Geschäfte
+    (recheck_due), neu für alle Sprachen und Textarten mit dem heutigen Auftrag, dann die
+    Regelprüfungen (_recheck_each); nie schreiben, übersetzen oder korrigieren. Nicht mit
+    regenerate, rewrite, translate, force oder replace_other_writer.
 
     Erzwungene Läufe (Klick im Dashboard, docs/texte.md «Erzwungene Läufe»): regenerate
     schreibt jedes gewählte Geschäft von Grund auf neu (löscht review.kinds, review.status
@@ -917,15 +1042,21 @@ def run(
         raise SystemExit("--regenerate nicht zusammen mit --rewrite")
     if translate is not None and (regenerate or rewrite is not None):
         raise SystemExit("--translate nicht zusammen mit --rewrite oder --regenerate")
+    if recheck and (
+        regenerate or rewrite is not None or translate is not None or force or replace_other_writer
+    ):
+        raise SystemExit(RECHECK_EXCLUSIVE)
     both_lms = _uses_lms(writer, no_lms) and _uses_lms(checker, no_lms)
     if both_lms and rewrite is not None:
         raise SystemExit("--rewrite braucht den Ablauf Geschäft für Geschäft (--no-lms)")
     if both_lms and translate is not None:
         raise SystemExit("--translate braucht den Ablauf Geschäft für Geschäft (--no-lms)")
-    result = RunResult(selection, writer, checker, settings.new_budget(deadline))
+    result = RunResult(selection, writer, checker, settings.new_budget(deadline), recheck=recheck)
     names = names_for(selection.snapshots, settings)
     try:
-        if translate is not None:
+        if recheck:
+            _recheck_each(result, settings, no_lms, names, content)
+        elif translate is not None:
             _translate_each(result, settings, no_lms, names, content, translate)
         elif both_lms:
             result.generated = generate_many(
@@ -966,6 +1097,77 @@ def run(
     except Exception as e:  # noqa: BLE001 – wird in der Zusammenfassung gemeldet, Exit ≠ 0
         result.error = error_message(e, [writer.endpoint, checker.endpoint])
     return result
+
+
+RECHECK_EXCLUSIVE = (
+    "--recheck nicht zusammen mit --set, --rewrite, --regenerate, --translate, --force oder "
+    "--replace-writer"
+)
+
+
+def _recheck_each(
+    result: RunResult,
+    settings: TextSettings,
+    no_lms: bool,
+    names,
+    content: Path | None,
+) -> None:
+    """Lauf mit --recheck (docs/texte.md «Neuprüfung»): pro fälligem Geschäft (recheck_due) die
+    KI-Prüfung neu für alle Sprachen und Textarten mit dem heutigen Prüfmodell und Auftrag
+    (_check_one ohne Schreiber, also ohne KI-Korrektur), danach wie immer die Regeln. Nicht
+    geprüft wird wie im normalen Lauf ohne Text, mit geänderter Quelle, gleicher Modellfamilie
+    oder nicht übersetzter deutscher Fassung (_check_state). Kosten- und Zeitdeckel vor jedem
+    Geschäft. Nie schreiben, übersetzen, korrigieren oder neu schreiben."""
+    content = content or store.CONTENT
+    checker, budget = result.checker, result.budget
+    base = settings.base_language
+    sources = sorted(result.selection.sources.items())
+    client = None
+    info: dict = {}
+    try:
+        for i, (bid, src) in enumerate(sources, start=1):
+            label = f"[{i}/{len(sources)}]"
+            record = store.load(bid, content)
+            if not recheck_due(record, settings):
+                result.checked[bid] = "not_due"
+                continue
+            state = _check_state(record, src, checker, force=True, settings=settings)
+            if state:
+                result.checked[bid] = state
+                continue
+            if budget.exhausted():
+                result.checked[bid] = "budget"
+                continue
+            if client is None:
+                if _uses_lms(checker, no_lms):
+                    lms_load(checker)
+                client, info = make_client(checker.endpoint), model_info(checker)
+            start = budget.start()
+            outcome = _check_one(
+                src,
+                record,
+                settings,
+                checker,
+                client,
+                info,
+                budget,
+                names,
+                content,
+                label,
+                force=True,
+            )
+            budget.finish(start)
+            result.checked[bid] = outcome
+            if outcome == "checked":
+                ai = ((store.load(bid, content) or {}).get("checks") or {}).get("ai") or {}
+                held = any(x.get("lang") == base for x in ai.get("findings") or [])
+                result.rechecked[bid] = "blocked" if held else "released"
+    finally:
+        if client is not None:
+            client.close()
+    n_open = sum(1 for v in result.checked.values() if v == "budget")
+    if n_open:
+        _stop_note(budget, n_open)
 
 
 def error_message(e: Exception, endpoints) -> str:

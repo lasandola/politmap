@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from ..paths import RAW
-from . import compare, store
+from . import compare, reasons, store
 from . import run as runner
 from .budget import Budget
 from .checks import apply_rule_checks
@@ -63,6 +63,15 @@ def register(sub: argparse._SubParsersAction) -> None:
     chk = actions.add_parser("check", help="Regelbasierte Prüfungen erneut ausführen")
     selection(chk)
 
+    tidy = actions.add_parser(
+        "ai-tidy",
+        help="Gespeicherte Befunde der KI-Prüfung nach ihrer Begründung neu einteilen "
+        "(ohne Sprachmodell, docs/texte.md «Begründung der KI-Prüfung»)",
+    )
+    tidy.add_argument("--content", type=Path, default=store.CONTENT, help="Ordner mit den Texten")
+    tidy.add_argument("--dry-run", action="store_true", help="nur zählen, nichts schreiben")
+    tidy.add_argument("--json", type=Path, help="Ergebnis zusätzlich als JSON-Datei")
+
     run = actions.add_parser(
         "run", help="Lauf für einen Pull Request: erzeugen, KI-Prüfung, Prüfungen, Zusammenfassung"
     )
@@ -88,6 +97,13 @@ def register(sub: argparse._SubParsersAction) -> None:
         metavar="UNIX_SEKUNDEN",
         help="Zeitdeckel: kein neues Geschäft, wenn die Zeit bis zu dieser Frist nicht mehr "
         "für eines reicht (Workflow: jetzt + budget.max_minutes_per_run). Ohne: kein Zeitdeckel",
+    )
+    run.add_argument(
+        "--recheck",
+        action="store_true",
+        help="nur KI-Prüfung neu für Geschäfte, die in de durch einen KI-Befund gesperrt sind, "
+        "ohne Eingriff von Hand und mit älterer Prompt-Version (keine Texte, keine Korrektur; "
+        "nicht mit --set, --rewrite, --regenerate, --translate, --force, --replace-writer)",
     )
     forced = run.add_mutually_exclusive_group()
     forced.add_argument(
@@ -258,6 +274,28 @@ def _check(args, settings) -> None:
     print(dict(counts) or "Keine Dateien in content/businesses/")
 
 
+def _ai_tidy(args, settings) -> None:
+    """Befunde und Hinweise der KI-Prüfung in den gespeicherten Dateien nach ihrer Begründung
+    einteilen (reasons.tidy_folder), Status neu, Hashes der Prüfung unverändert."""
+    result = reasons.tidy_folder(args.content, settings, write=not args.dry_run)
+    t = result["totals"]
+    verb = "würde ändern" if args.dry_run else "geändert"
+    print(
+        f"ai-tidy ({verb}): {result['businesses']} Geschäfte; Befunde: {t['findingsOk']} "
+        f"verworfen (Urteil ok im letzten Satz der Begründung, nach checks.ai.dismissed), "
+        f"{t['findingsUnclear']} ai_unclear (sperren weiter); Hinweise: {t['notesOk']} "
+        f"verworfen, {t['notesUnclear']} ai_unclear"
+    )
+    for x in result["released"]:
+        before = ", ".join(x["before"]) or "nichts"
+        print(f"- {x['number']}: erscheint {', '.join(x['after'])} (vorher {before})")
+    if result["clearedBase"]:
+        base = settings.base_language
+        print(f"ohne Befund der KI-Prüfung in {base}: {', '.join(result['clearedBase'])}")
+    if args.json:
+        args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def _kinds_option(value: str | None, flag: str) -> tuple[str, ...] | None:
     """Textarten mit Komma, je einmal, in der Folge von TEXT_KINDS; None ohne Angabe."""
     if value is None:
@@ -278,8 +316,22 @@ def _forced_kinds(args) -> tuple[tuple[str, ...] | None, tuple[str, ...] | None]
 
 
 def _run(args, settings) -> None:
+    if args.recheck and (
+        args.set
+        or args.rewrite is not None
+        or args.regenerate
+        or args.translate is not None
+        or args.force
+        or args.replace_writer
+    ):
+        raise SystemExit(runner.RECHECK_EXCLUSIVE)
     rewrite, translate = _forced_kinds(args)
-    sel = _selection(args, settings)
+    if args.recheck:
+        # Neuprüfung: erst die fälligen Geschäfte der Auswahl, dann --limit (docs/texte.md)
+        full = runner.select(settings, snapshots=args.snapshot, session=args.session, ids=args.ids)
+        sel = runner.select_recheck(full, settings, limit=args.limit)
+    else:
+        sel = _selection(args, settings)
     writer = settings.model(args.writer or settings.default("writer"))
     checker = settings.model(args.checker or settings.default("checker"))
     result = runner.run(
@@ -294,6 +346,7 @@ def _run(args, settings) -> None:
         rewrite=rewrite,
         deadline=args.deadline,
         translate=translate,
+        recheck=args.recheck,
     )
     summary = runner.summary_markdown(result, settings)
     if args.summary:
@@ -507,6 +560,8 @@ def run(args: argparse.Namespace) -> None:
         _check_ai(args, settings)
     elif command == "check":
         _check(args, settings)
+    elif command == "ai-tidy":
+        _ai_tidy(args, settings)
     elif command == "run":
         _run(args, settings)
     elif command == "dashboard":

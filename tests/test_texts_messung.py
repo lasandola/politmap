@@ -333,8 +333,9 @@ def test_production_check_counts_raw_and_kept_findings(record):
 
 # Hash der Nachrichten der KI-Prüfung fr und it (System und Nutzer) zur Attrappe: Die Übernahme
 # des Kandidaten in de (0.19.6) änderte fr und it nicht. Neu gerechnet mit Prompts 13 (0.20.3):
-# check_translation.md mit Bundesstellen und Hinweis auf den heutigen Namen (K40, K41).
-TRANSLATION_MESSAGES = {"fr": "8a5e913bbc5f0238", "it": "e82975be7df694b9"}
+# check_translation.md mit Bundesstellen und Hinweis auf den heutigen Namen (K40, K41). Neu mit
+# Prompts 14 (0.20.4): reason kurz, ohne Selbstkorrektur, Schreibweise einer Zahl kein Befund.
+TRANSLATION_MESSAGES = {"fr": "85111e72df7e8482", "it": "252277dd45465fb8"}
 
 
 def _with_proposal(src, proposal="Ablehnung"):
@@ -519,7 +520,7 @@ def test_ai_check_de_reason_first_stores_findings_unchanged(record):
             "detail": f"«{word}»: Die Zitate sagen etwas anderes.",
         }
     ]
-    assert rec["checks"]["ai"]["promptVersion"] == "13"
+    assert rec["checks"]["ai"]["promptVersion"] == "14"
 
 
 def test_new_prompt_version_keeps_texts_and_ai_checks(record):
@@ -530,7 +531,7 @@ def test_new_prompt_version_keeps_texts_and_ai_checks(record):
     from pipeline.texts.settings import TEXT_KINDS
 
     src, rec = record
-    assert not SETTINGS.regenerate_on_prompt_change and SETTINGS.prompt_version == "13"
+    assert not SETTINGS.regenerate_on_prompt_change and SETTINGS.prompt_version == "14"
     old = json.loads(json.dumps(rec))
     old["generated"]["promptVersion"] = "11"
     ai = {"promptVersion": "11", "kindHashes": kind_hashes(old, SETTINGS)}

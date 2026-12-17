@@ -166,7 +166,20 @@
 #        translation.resumeFailed und wiederholt sich erst mit anderem promptHash. Ein Geschäft
 #        mit error «nur N geprüfte Fakten» bekommt keinen Auftrag mehr, bis sich seine Quelle
 #        ändert (K44). Prompts 13. Bestand bleibt (regenerate.on_prompt_change false).
-version: "0.20.3"
+# 0.20.4 Begründung der KI-Prüfung auswerten (Meldung der Redaktion vom 17.12.2026: Kimi schrieb
+#        sein Hin und Her in reason und meldete trotzdem einen Befund, etwa 25.063 «Warte: Das ist
+#        nur Schreibweise … Verdict: ok.» bei verdict contradiction). Besteht der letzte Satz von
+#        reason nur aus einem Urteil ok (ai_check.reason: ok_phrases, ok_prefixes), gilt das
+#        Urteil ok; der Befund steht unverändert mit Grund unter checks.ai.dismissed. Zeigt
+#        reason eine klare Selbstkorrektur (unclear_markers: Warte, Wait, Actually, Hmm, Moment,
+#        Attends, Aspetta), wird der Befund ai_unclear: in de weiter ein Befund (sperrt, K37),
+#        in fr und it ein Hinweis; detail bleibt, der kurze Text steht unter shortDetail. Keine
+#        Nachfrage, Korrektur, zweite Meinung oder Neuschreiben wegen ai_unclear (Review vom
+#        17.12.2026). Prompts 14: reason höchstens zwei kurze Sätze, nur das Ergebnis, das Urteil
+#        nur in verdict; die Schreibweise einer Zahl ist nie ein Befund (check,
+#        check_translation). Bestand ohne Sprachmodell mit monitor texts ai-tidy (Hashes bleiben).
+#        Neuprüfung gesperrter Geschäfte mit run --recheck (nur KI-Prüfung, keine Texte).
+version: "0.20.4"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -188,7 +201,10 @@ version: "0.20.3"
 # 13: Form der Bundesstellen und Hinweis auf den heutigen Namen (write, correct, translate),
 #     Hinweis «heute …» kein Befund (check, check_translation), Begriffsliste mit Merkmalen der
 #     Bundesstellen (glossary.prompt_block).
-prompt_version: "13"
+# 14: reason der KI-Prüfung höchstens zwei kurze Sätze, nur das Ergebnis, ohne Überlegungen und
+#     Selbstkorrekturen, das Urteil nur in verdict; Schreibweise einer Zahl nie ein Befund
+#     (check, check_translation).
+prompt_version: "14"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -553,6 +569,7 @@ review:
     ai_translation: "KI: Übersetzung weicht ab"
     ai_other: "KI: anderer Befund"
     ai_note: KI-Hinweis
+    ai_unclear: "KI: Begründung widersprüchlich"
   # Weitere Gründe einer Sperre im Dashboard (kein Befund in der Datei)
   reasons:
     teaser_blocked: weil der Kurztext gesperrt ist
@@ -585,6 +602,49 @@ ai_check:
   max_confirm: 6
   # Verwerfen nur mit einer Stelle aus der Grundlage, mindestens so viele Wörter (0.11.0)
   min_evidence_words: 3
+  # Begründung (reason) eines Urteils contradiction oder new_fact auswerten (0.20.4, docs/texte.md
+  # «Begründung der KI-Prüfung», nach dem Review vom 17.12.2026). Meldung der Redaktion vom
+  # 17.12.2026: Kimi schrieb sein Hin und Her in reason und meldete trotzdem einen Befund
+  # (25.063: «Warte: Das ist nur Schreibweise. … Nein, beides gleich. Verdict: ok.» bei verdict
+  # contradiction). R ist reason ohne Leerraum am Rand.
+  # 1. Urteil ok: Am Ende von R fallen Leerraum und die Zeichen aus ignore_at_end weg (in jeder
+  #    Folge). Der Rest muss mit einem Wort enden (word, Python re; also nicht mit «?»). Der
+  #    letzte Satz S beginnt nach dem letzten Treffer von sentence_break, ohne Treffer ist S der
+  #    ganze Rest. Stehen vor S für ein Paar aus quotes mehr öffnende als schliessende Zeichen,
+  #    steht S in einem Zitat und ist kein Urteil. Sonst: Sind die Wörter von S (Treffer von word
+  #    in S nach str.casefold) genau eine Wendung aus ok_phrases, wahlweise mit genau einer
+  #    Wendung aus ok_prefixes davor, gilt das Urteil ok. Der Befund steht dann unverändert unter
+  #    checks.ai.dismissed, dazu dismissedBy reason_ok und reason «<dismissed_detail>: «S»».
+  #    Kein Urteil ok: «Der Rest ist ok.», «Nicht ganz ok.», «Ce n'est pas ok.», «Non è ok.»,
+  #    «Der Satz sagt «ok».», «Also ok?».
+  # 2. Selbstkorrektur: Sonst, wenn einer der Ausdrücke aus unclear_markers (Python re.search,
+  #    irgendwo in R, ohne Gross-/Kleinschreibung) passt, wird der Befund ai_unclear mit
+  #    originalCheck (bisheriger check) und shortDetail (unclear_detail statt R); detail bleibt.
+  #    Er sperrt wie jeder Befund seiner Sprache (de ja, K37; fr und it Hinweis unter notes),
+  #    ohne Nachfrage, KI-Korrektur, zweite Meinung oder Neuschreiben.
+  # Nur klare Zeichen einer Selbstkorrektur, mit Wortgrenzen; «Moment», «Attends» und «Aspetta»
+  # nur als Einwurf (Satzzeichen oder «mal» danach), nie «im Moment,», «au moment,», «du moment,»,
+  # «moment-là» oder «il aspetta la». «warte» trifft auch den Konjunktiv I (sichere Richtung:
+  # in de sperrt der Befund ohnehin, in fr und it nur ein kürzerer Text).
+  # Keine Marker: «Neubewertung», «erneute Prüfung», «Korrektur:», «korrigiere», «Prüfung:»,
+  # «Nein:», «tatsächlich» (normale Begründungen). Messung am Bestand: docs/texte.md.
+  reason:
+    word: '[^\W_]+'
+    ignore_at_end: '.!''"«»‹›“”„‘’)]*`'
+    sentence_break: '[.!?](?=\s)|\n'
+    quotes: ['«»', '‹›', '„“', '“”', '""']
+    ok_phrases: [ok, okay, kein befund]
+    ok_prefixes: [verdict, urteil, also, daher, somit, folglich, fazit, ergebnis, final, endgültig]
+    dismissed_detail: Letzter Satz der Begründung ist ein Urteil ok
+    unclear_markers:
+      - '\bwarte\b'
+      - '\bwait\b'
+      - '\bactually\b'
+      - '\bhm{2,}\b'
+      - '(?<!\bim\s)(?<!\bau\s)(?<!\bdu\s)\bmoment\s*(?:[,:;!–—]|-(?!l)|mal\b)'
+      - '\battends\s*[,:;!–—-]'
+      - '\baspetta\s*[,:;!–—-]'
+    unclear_detail: KI-Begründung widersprüchlich, bitte von Hand prüfen
 
 # Belegmarken im Text (docs/texte.md, Belegmarken): Ein Punkt nach diesen Abkürzungen ist
 # nie ein Satzende, auch wenn eine Marke folgt («5 Mio. [f1] Franken»). Ohne Gross-/
