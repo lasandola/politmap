@@ -629,7 +629,6 @@ const pages: PageMessages = {
       nextCheck: (t) => `prochain ${t}`,
       notAccepted: 'non lancé',
       nextFull: (when) => `prochaine ${when}`,
-      published: 'en ligne seulement avec un rapport de contrôle au vert',
       today: 'aujourd’hui',
       tomorrow: 'demain',
       yesterday: 'hier',
