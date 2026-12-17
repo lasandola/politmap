@@ -8,8 +8,11 @@ import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { ScopePills } from '../layout/ScopePills'
 import { councilCrumbs } from '../lib/crumbs'
+import { withStand } from '../lib/dataStatus'
+import { deckLead } from '../lib/deckText'
 import { useSwitchAnnounce } from '../lib/glide'
 import { groupColor, orderedGroups } from '../lib/groups'
+import { usePageHead } from '../lib/pageHead'
 import { patternsOf, usePatternParam } from '../lib/patterns'
 import { type CouncilSlug, groupPath, navigate, reportPath, sectionPath, splitSessionId, workshopPath } from '../lib/route'
 import { sessionTitle } from '../lib/sessions'
@@ -31,7 +34,8 @@ const MOVED = ['by-type', 'calculator', 'axis', 'axis-experts', 'cohesion', 'flo
 // Fraktionen, Weiter. Ablauf, geführter Einstieg und alle
 // Detailgrafiken stehen in der Werkstatt. Häppchen nie im Kopf, höchstens eines je Abschnitt:
 // «Mehrheit» bei den Mustern, «Reise» bei den Geschäften.
-export function ReportPage({ report, sessions }: { report: SessionReport; sessions: IndexedSession[] }) {
+// title: Titel der Seite aus App.tsx (wie document.title)
+export function ReportPage({ report, sessions, title: pageTitle }: { report: SessionReport; sessions: IndexedSession[]; title: string }) {
   const { lang, m } = useI18n()
   const patterns = patternsOf(report)
   const groups = orderedGroups(report)
@@ -70,6 +74,15 @@ export function ReportPage({ report, sessions }: { report: SessionReport; sessio
   const otherSession = otherIndex?.legislatures.flatMap((l) => l.sessions).find((s) => s.id === `${other}-${scope}`)
   const ownSessions = (index?.legislatures.flatMap((l) => l.sessions) ?? []).filter((s) => s.start < report.start)
   const prev = ownSessions.length ? ownSessions.reduce((a, b) => (b.start > a.start ? b : a)) : null
+  // Kopf zur Laufzeit (nur die neuste Session pro Rat ist vorgerendert; deren Kopf bleibt, lib/pageHead.ts).
+  // Beschreibung: Satz der ersten Folie wie beim Vorrendern, ohne Folien der Titel der Karte; mit Stand
+  // bei vorläufigen Zahlen. ?muster= und ?thema= heben nur hervor: Canonical auf die Adresse ohne Query.
+  usePageHead({
+    lang,
+    path: `${councilSlug}/${scope}/`,
+    title: pageTitle,
+    description: withStand(deckLead({ ...report, groups }, patterns, lang, m) ?? m.bilanz.kicker(council, title), [report], m),
+  })
   // Ohne Folien sagt die Live-Region nach einem Wechsel den Satz der leeren Karte (sonst die Folien)
   useSwitchAnnounce(counted > 0 ? null : m.motion.switched(council, title, m.bilanz.headlineNone))
 

@@ -1,13 +1,14 @@
 import { PageHero } from '../components/PageHero'
 import { PageSection } from '../components/PageSection'
 import { useMemo } from 'react'
-import type { ScopeIndex, SessionReport } from '../data/types'
-import { dec2, formatDayLong, listJoin, pct, pick, useI18n, voteSubline } from '../i18n'
+import type { Lang, ScopeIndex, SessionReport } from '../data/types'
+import { type Messages, dec2, formatDayLong, listJoin, pct, pick, useI18n, voteSubline } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Arrow, TopicChips } from '../layout/RdParts'
 import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
+import { usePageHead } from '../lib/pageHead'
 import { type CouncilSlug, businessPath, reportPath, sectionPath, votePath } from '../lib/route'
 import { coalitionSentence } from '../lib/sentences'
 import { sessionTitle } from '../lib/sessions'
@@ -50,6 +51,19 @@ interface Props {
   council: CouncilSlug
   scope: string
   voteId: string
+  title: string // Titel der Seite aus App.tsx (wie document.title)
+}
+
+// Ergebnissatz im Kopf der Abstimmung: Ergebnis, Stimmen und, wenn bestimmbar, wer mit wem stimmte
+function voteHeadline(vote: SessionReport['votes'][number], report: SessionReport, lang: Lang, m: Messages): string {
+  const sides = sidesOf(vote)
+  const sentence = coalitionSentence(report.groups, { majority: sides.majority, minority: sides.minority, other: sides.other }, lang, m)
+  const o = vote.result.outcome
+  return o === 'undetermined'
+    ? m.detail.headlineTie(vote.result.yes, vote.result.no)
+    : sentence
+      ? m.detail.headline(m.detail.outcome[o], vote.result.yes, vote.result.no, sentence)
+      : m.detail.headlineBare(m.detail.outcome[o], vote.result.yes, vote.result.no)
 }
 
 // Abstimmung im Detail (A57, Tafeln StandAbstimmung und StandAbstimmungMobil): schlanker Kopf mit
@@ -57,7 +71,7 @@ interface Props {
 // «Wer mit wem?» (Begründung, Vergleich mit den Mustern, Häppchen
 // «Mehrheit»), dann die Tabelle mit dem Datenstand, Abstimmungen zum selben Geschäft und die
 // amtlichen Angaben mit dem Link zur Geschäftsseite. Nie zwei Häppchen direkt untereinander.
-export function VotePage({ report, council, scope, voteId }: Props) {
+export function VotePage({ report, council, scope, voteId, title: pageTitle }: Props) {
   const { lang, m } = useI18n()
   const index = useCouncilIndex(council)
   const groups = useMemo(() => orderedGroups(report), [report])
@@ -72,7 +86,12 @@ export function VotePage({ report, council, scope, voteId }: Props) {
   const otherIndex = useCouncilIndex(council === 'nr' ? 'sr' : 'nr')
   const otherHead = useReportHead(hasCommittee ? sessionAtSameTime(otherIndex, report) : null)
 
-  if (!vote) {
+  // Kopf zur Laufzeit (Abstimmungen werden nicht vorgerendert): Beschreibung ist der Ergebnissatz im
+  // Kopf. Unbekannte Abstimmung ohne Index wie andere fehlende Seiten.
+  const headline = vote ? voteHeadline(vote, report, lang, m) : null
+  usePageHead({ lang, path: `${council}/${scope}/votes/${voteId}/`, title: pageTitle, description: headline ?? m.detail.notFound, noindex: !vote })
+
+  if (!vote || headline == null) {
     return (
       <main className="page wrap" id="main">
         <p className="state">
@@ -86,14 +105,7 @@ export function VotePage({ report, council, scope, voteId }: Props) {
   const next = list[i + 1]
   const business = vote.businessId != null ? report.businesses?.[String(vote.businessId)] : undefined
   const sides = sidesOf(vote)
-  const sentence = coalitionSentence(report.groups, { majority: sides.majority, minority: sides.minority, other: sides.other }, lang, m)
   const o = vote.result.outcome
-  const headline =
-    o === 'undetermined'
-      ? m.detail.headlineTie(vote.result.yes, vote.result.no)
-      : sentence
-        ? m.detail.headline(m.detail.outcome[o], vote.result.yes, vote.result.no, sentence)
-        : m.detail.headlineBare(m.detail.outcome[o], vote.result.yes, vote.result.no)
   const day = report.sittingDays[vote.sittingDay - 1] ?? vote.start.slice(0, 10)
   const subject = voteSubline(vote.draft, localSubject(shownSubject(pick(vote.subject, lang), vote.voteType, report.source.rules, m.voteType[vote.voteType]), lang), lang, m)
   const kind = voteKind(vote)

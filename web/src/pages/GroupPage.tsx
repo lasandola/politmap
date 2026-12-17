@@ -5,7 +5,9 @@ import { PageSection } from '../components/PageSection'
 import { StandCapsule } from '../layout/StandCapsule'
 import { Link } from '../layout/Link'
 import { councilCrumbs } from '../lib/crumbs'
+import { withStand } from '../lib/dataStatus'
 import { abbrs, groupColor, orderedGroups } from '../lib/groups'
+import { usePageHead } from '../lib/pageHead'
 import { patternsOf } from '../lib/patterns'
 import { type CouncilSlug, groupPath, reportPath, sectionPath } from '../lib/route'
 import { filterSearch } from '../lib/voteFilter'
@@ -25,6 +27,7 @@ interface Props {
   scope: string
   code: string // Fraktionscode klein, z. B. m-e
   sessions: IndexedSession[] // für den Titel der jüngsten Session (Stand der Sitze)
+  title: string // Titel der Seite aus App.tsx (wie document.title)
 }
 
 // Fraktionsansicht (Vision PR 4, Regel 12): roter Kopf mit
@@ -33,7 +36,7 @@ interface Props {
 // Sortierung, keine Erfolgsquote, nie einzelne Ratsmitglieder. Übereinstimmung mit jeder anderen
 // Fraktion (Balken Legislatur, Punkt Session), Geschlossenheit und die Muster der Legislatur mit
 // der Stelle der Fraktion. Alle Werte aus agreementMatrix, unity und patterns der Exporte.
-export function GroupPage({ report, session, council, scope, code, sessions }: Props) {
+export function GroupPage({ report, session, council, scope, code, sessions, title }: Props) {
   const { lang, m } = useI18n()
   const groups = orderedGroups(report)
   const g = groups.find((x) => x.code.toLowerCase() === code)
@@ -41,6 +44,17 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
   const sessionName = session ? sessionTitle(session, lang, m) : null
   // Datenstand: gewählte Session, sonst die Legislatur (Sitzungstage aus ihrer jüngsten Session)
   const legStand = useStandHeads(session ? {} : { [council]: { status: report.status, downloadedAt: report.source.downloadedAt, end: report.end, session: report.sessions?.at(-1) ?? null } })
+  // Kopf zur Laufzeit (Fraktionsseiten werden nicht vorgerendert). Beschreibung aus dem Kopf der Seite:
+  // Rat und Zeitraum, die Frage des ersten Abschnitts (nennt die Fraktion); mit Stand. Unbekannte
+  // Fraktion ohne Index wie andere fehlende Seiten.
+  const kicker = m.group.kicker(m.council[report.council], sessionName ? m.group.periodBoth(legLabel, sessionName) : legLabel)
+  usePageHead({
+    lang,
+    path: `${council}/${scope}/group/${code}/`,
+    title,
+    description: g ? withStand(`${kicker}. ${m.group.agreeTitleWith(pick(g.abbr, lang))}`, session ? [session] : legStand, m) : m.group.notFound,
+    noindex: !g,
+  })
   if (!g) {
     return (
       <main className="page wrap" id="main">
@@ -71,7 +85,7 @@ export function GroupPage({ report, session, council, scope, code, sessions }: P
         crumbs={[...councilCrumbs(lang, m, session ?? { council: report.council, title: report.title, start: report.start }, council, scope), { label: m.crumbs.group(abbr) }]}
         tags={
           <>
-            <span className="tag tag-outline">{m.group.kicker(m.council[report.council], sessionName ? m.group.periodBoth(legLabel, sessionName) : legLabel)}</span>
+            <span className="tag tag-outline">{kicker}</span>
             <StandCapsule heads={session ? [session] : legStand} />
           </>
         }

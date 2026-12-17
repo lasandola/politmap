@@ -6,6 +6,7 @@ import { listJoin, pick, useI18n } from '../i18n'
 import { StandCapsule } from '../layout/StandCapsule'
 import { BoldCount } from '../layout/RdParts'
 import { councilCrumbs } from '../lib/crumbs'
+import { withStand } from '../lib/dataStatus'
 import { abbrs } from '../lib/groups'
 import { usePageHead } from '../lib/pageHead'
 import { patternOfVoteIndex, patternsOf } from '../lib/patterns'
@@ -32,7 +33,8 @@ const COUNCIL = { nr: 'NR', sr: 'SR' } as const
 // die Tage als Aufklapper. Filter in der Adresse (?q=, ?thema=, ?muster=, ?order=), damit sie beim
 // Sprachwechsel bleiben; gefilterte Ansichten ohne Index. Dazu die Filter, mit denen eine Zahl auf
 // ihre Abstimmungen führt (?mehrheit=, ?geschaeft=, ?gezaehlt=, ?geschlossen=, lib/voteFilter.ts).
-export function VotesPage({ report, council, scope, sessions }: { report: SessionReport; council: CouncilSlug; scope: string; sessions: IndexedSession[] }) {
+// title: Titel der Seite aus App.tsx (wie document.title)
+export function VotesPage({ report, council, scope, sessions, title }: { report: SessionReport; council: CouncilSlug; scope: string; sessions: IndexedSession[]; title: string }) {
   const { lang, m } = useI18n()
   const [query, setQuery] = useSearchParam('q')
   const [order, setOrder] = useSearchParam('order')
@@ -51,11 +53,18 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
     /^[1-9]$/.test(patternParam) && Number(patternParam) <= patterns.length ? Number(patternParam) - 1 : patternParam === 'rest' ? 'rest' : patternParam === 'alle' && patterns.length ? 'alle' : null
 
   const q = query.trim()
-  usePageHead(
-    q || !newestFirst || patternSel != null || hasVoteFilter(vf)
-      ? { lang, path: `${council}/${scope}/votes/`, title: document.title, description: m.votes.title(report.votes.length), noindex: true }
-      : null,
-  )
+  const done = report.status === 'final'
+  const days = new Set(all.map((v) => v.sittingDay)).size
+  // Kopf zur Laufzeit (die Listen werden nicht vorgerendert): Beschreibung ist der Satz unter dem
+  // Titel der ungefilterten Liste, mit Stand. Gefilterte oder anders sortierte Ansichten ohne Index,
+  // Canonical auf die Liste ohne Query.
+  usePageHead({
+    lang,
+    path: `${council}/${scope}/votes/`,
+    title,
+    description: withStand(m.rd.votes.lead(all.length, days, done, true), [report], m),
+    noindex: !!q || !newestFirst || patternSel != null || hasVoteFilter(vf) || topic !== null,
+  })
   const shown = all.filter((v) => {
     if (!matchesVoteFilter(v, vf)) return false
     if (topic && !voteInTopic(report, v, topic)) return false
@@ -73,8 +82,6 @@ export function VotesPage({ report, council, scope, sessions }: { report: Sessio
   })
 
   const name = m.council[report.council]
-  const done = report.status === 'final'
-  const days = new Set(all.map((v) => v.sittingDay)).size
   const ownSessions = sessions.filter((s) => splitSessionId(s.id).council === council).slice().reverse()
   const otherCouncil: CouncilSlug = council === 'nr' ? 'sr' : 'nr'
   const otherHas = sessions.some((s) => s.id === `${otherCouncil}-${scope}`)

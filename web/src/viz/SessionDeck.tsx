@@ -3,7 +3,8 @@ import { scaleLinear } from 'd3'
 import type { Group, GroupCode, Patterns, PatternSessionPoint, Scale, SessionHead } from '../data/types'
 import { listJoin, listParts, pct, useI18n } from '../i18n'
 import type { Messages } from '../i18n'
-import { type DeckSlide, axisFromLegislature, barValues, boxBlocks, boxColumns, campSides, deckSlides } from '../lib/deck'
+import { type DeckSlide, axisFromLegislature, barValues, boxBlocks, boxColumns, campSides } from '../lib/deck'
+import { deckPlan, patternTemplate, slideText } from '../lib/deckText'
 import { abbrs } from '../lib/groups'
 import { useSwipe } from '../lib/useSwipe'
 import { CompareBars } from './CompareBars'
@@ -138,13 +139,9 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
   const k = patterns?.items.length ?? 0
 
   const crossItem = report.coalitionTypes.find((c) => c.type === 'cross_camp')
-  const plan: DeckSlide<Patterns['items'][number]>[] = deckSlides({
-    counted,
-    headline: report.headline,
-    items: patterns?.items ?? [],
-    otherMaxCount: patterns?.other.maxCount,
-    hasCross: !!crossItem,
-  })
+  const plan: DeckSlide<Patterns['items'][number]>[] = deckPlan(report, patterns)
+  // Sätze als Text (Ansage) wie in der Beschreibung der Seite (lib/deckText.ts)
+  const textReport = { totals: report.totals, headline: report.headline, coalitionTypes: report.coalitionTypes, groups }
 
   const codesText = (codes: GroupCode[]) => listJoin(abbrs(groups, codes, lang), m)
   const codesNode = (codes: GroupCode[]) => nameList(abbrs(groups, codes, lang), m)
@@ -158,7 +155,7 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
 
   const slides: Slide[] = plan.map((s, i) => {
     if (s.kind === 'cross') {
-      const text = m.deck.cross(crossItem?.count ?? 0, counted)
+      const text = slideText(s, textReport, k, lang, m)
       const scale = report.crossCampScale ?? null
       return {
         key: 'cross',
@@ -176,18 +173,13 @@ export function SessionDeck({ report, patterns, groups, perSession, indexItems, 
     }
     const it = s.item
     const role = s.role
-    const tpl =
-      role === 'among'
-        ? (g: string, n: number, c: number) => m.bilanz.headlineAmong(k, g, n, c)
-        : role === 'tiedFirst'
-          ? (g: string, n: number, c: number) => m.deck.tiedFirst(g, n, c, s.tied ?? 1)
-          : m.deck[role]
+    const tpl = patternTemplate(s, k, m)
     const scale = it.scale ?? null
     return {
       key: `p${it.index}`,
       short: role === 'tie' ? m.deck.shortTie : (ord[i] ?? ord[ord.length - 1]),
       sentence: linkedSentence(tpl(TOKEN[0], it.count, counted), it.count, codesNode(it.majority), countHref?.(it.majority) ?? null, m.rd.filter.toList(it.count)),
-      text: tpl(codesText(it.majority), it.count, counted),
+      text: slideText(s, textReport, k, lang, m),
       count: it.count,
       share: below ? null : it.share,
       scale,
