@@ -1,5 +1,5 @@
 /* Seite «Status» der Redaktion (nur editor.html, Status.tsx). Präfix sd-, damit nichts mit der Website
-   kollidiert. Nach der Tafel DSStatus (17.12.2026, freigegeben): roter Verlauf nur im Kopf mit Glas-Pille
+   kollidiert. Nach der Tafel DSStatus (17.12.2026, freigegeben): roter Verlauf nur im Kopf mit Glas-Pille (RedNav, editor.css)
    und Glas-Leiste, darunter Abschnitte abwechselnd Weiss und Grau 20 mit weissen Karten. Zustände
    Grün, Orange, Rot wie die Prüfung auf der Seite Daten (--st-*, docs/ui.md), immer mit Wort.
    Zeitleiste: ab 900 px das SVG als Bild, darunter in jeder Breite die Liste der Läufe (bedienbar).
@@ -26,32 +26,11 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
 /* --- Kopf: Verlauf, Glas-Pille --------------------------------------------------------------------- */
 .sd-brand { background: var(--brand-from) var(--brand); color: var(--on-brand); }
 .sd-header { padding: 16px var(--sd-pad) 0; }
-.sd-pill {
-  max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 60px;
-  padding: 0 10px 0 22px; border-radius: var(--r-pill);
-  background: rgb(255 255 255 / 10%); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgb(255 255 255 / 22%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 8px 24px rgb(40 0 6 / 16%);
-}
-.sd-pill-l { display: flex; align-items: center; gap: 36px; min-width: 0; }
-.sd-pill-r { display: flex; align-items: center; gap: 12px; }
-.sd-logo, .sd-logo:hover { --mark-accent: var(--logo-accent); color: var(--on-brand); font-size: 28px; }
-.sd-nav { display: flex; gap: 6px; align-items: center; }
-.sd-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: var(--r-pill); font: 700 16px/1.2 var(--font); color: var(--on-brand); text-decoration: none; white-space: nowrap; }
-.sd-nav a:hover { background: rgb(255 255 255 / 14%); color: var(--on-brand); }
-.sd-nav a[aria-current='page'] { background: #ffffff; color: var(--cornflower); }
-.sd-who { font-size: 14px; font-weight: 600; opacity: 0.9; }
-.sd-konto {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: var(--r-pill); font: 700 16px/1.2 var(--font);
-  color: var(--on-brand); text-decoration: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%);
-}
-.sd-konto:hover { background: rgb(255 255 255 / 14%); color: var(--on-brand); }
+.sd-header .rn-pill { max-width: 1120px; margin: 0 auto; }
 .sd-brand :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
 .sd-hero { padding: 32px var(--sd-pad) 48px; }
 .sd-hero-in { display: flex; flex-direction: column; gap: 18px; }
-.sd-crumb { display: flex; gap: 8px; align-items: center; font-size: 14px; opacity: 0.9; }
-.sd-crumb a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.sd-crumb-i { width: 16px; height: 16px; flex: none; }
 .sd-kaps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sd-kap { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--r-pill); border: 1.5px solid rgb(255 255 255 / 85%); font: 700 14px/1.2 var(--font); }
 .sd-upd { font-size: 14px; opacity: 0.85; }
@@ -77,7 +56,7 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
 .sd-gmark.is-running { background: transparent; box-shadow: inset 0 0 0 2.5px #ffffff; }
 .sd-gmark.is-alert { width: 22px; height: 22px; display: inline-grid; place-items: center; background: #ffffff; color: var(--cardinal); font: 900 16px/1 var(--font); }
 @media (prefers-reduced-transparency: reduce) {
-  .sd-pill, .sd-bar, .sd-glassbtn { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(60 0 8 / 55%); }
+  .sd-bar, .sd-glassbtn { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(60 0 8 / 55%); }
 }
 
 /* --- Knöpfe --------------------------------------------------------------------------------------- */
@@ -113,7 +92,7 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
 .sd-sub { font-size: 14px; color: var(--sec); }
 .sd-bt { font-weight: 700; }
 .sd-card { background: var(--sd-card); border: 1px solid var(--sd-line); border-radius: 12px; box-shadow: 0 1px 2px rgb(8 8 8 / 4%); min-width: 0; }
-.sd-page a:not(.sd-btn, .sd-konto, .brand, .sd-nav a, .sd-run, .sd-skip) { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sd-page a:not(.sd-btn, .rn-btn, .rn-nav a, .sd-run, .sd-skip) { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .sd-problem { color: var(--note); font-weight: 600; }
 .sd-problem-card, .sd-none-card { padding: 18px 26px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .sd-problem-card { color: var(--note); }
@@ -249,8 +228,6 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
 /* --- Responsiv ------------------------------------------------------------------------------------- */
 @media (max-width: 1100px) {
   .sd-page { --sd-pad: 40px; }
-  .sd-pill-l { gap: 20px; }
-  .sd-nav a { padding: 10px 14px; }
   .sd-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
@@ -262,16 +239,10 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
   .sd-grid2 { grid-template-columns: minmax(0, 1fr); }
   .sd-tl-svg { display: none; }
   .sd-tl { padding: 20px 20px 16px; }
-  .sd-who { display: none; }
 }
 @media (max-width: 719px) {
   .sd-page { --sd-pad: 16px; }
   .sd-header { padding-top: 12px; }
-  .sd-pill { flex-wrap: wrap; gap: 4px 12px; min-height: 56px; padding: 6px 6px 6px 18px; border-radius: 28px; }
-  .sd-pill-l { display: contents; }
-  .sd-logo, .sd-logo:hover { font-size: 24px; }
-  .sd-nav { order: 3; flex: 1 1 100%; justify-content: space-between; gap: 4px; margin: 0 0 4px -12px; overflow-x: auto; }
-  .sd-nav a { padding: 10px 12px; font-size: 15px; }
   .sd-hero { padding: 24px var(--sd-pad) 32px; }
   .sd-h1 { font-size: 34px; }
   .sd-leadline { font-size: 18px; }

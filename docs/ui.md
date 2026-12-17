@@ -443,6 +443,24 @@ Tokens:
 - Frage und Text stehen immer im HTML (Vorrendern), das Bild entsteht erst beim Öffnen. Escape
   schliesst. Texte in `web/src/content/seiten/nuggets.json` (Editor), Baustein `viz/Nugget.tsx`.
 
+## Redaktion: Navigation
+
+Eine Navigation für alle Ansichten des Editors (`web/src/editor/RedNav.tsx`, Stil `rn-` in
+`editor.css`, 17.12.2026). Ohne Logo, damit der Kopf klein bleibt.
+
+- Folge immer gleich: links die Bereiche «Seitentexte | KI-Texte | Status», rechts die Werkzeuge des
+  Bereichs (KI-Texte: «Letzte Läufe», «Jetzt veröffentlichen», «Kürzel»), dann Konto (lokal «lokal»)
+  und Hell/Dunkel als Symbol wie auf der Website (`layout/ThemeToggle.tsx`, gleiche gespeicherte
+  Wahl).
+- KI-Texte und Status: Glas-Pille im roten Kopf. Seitentexte: dieselbe Folge oben in der
+  Seitenleiste, weil links die Website selbst zu sehen ist.
+- Unter 720 px (KI-Texte unter 1024 px): oben Bereiche und Hell/Dunkel, darunter rechtsbündig
+  Werkzeuge und Konto. Unter 720 px ohne «Jetzt veröffentlichen» (nach dem Speichern in der Leiste)
+  und ohne «lokal». Tippflächen 44 px.
+- Weitere Navigation im Kopf gibt es nicht (keine Brotkrume, kein Logo-Link).
+- Vorschau der Seitentexte: Der Website-Kopf nimmt die Stufen seiner Breite um die Seitenleiste
+  (380 px) verschoben (`editor.css`), damit sich die Suche nicht über das Menü schiebt.
+
 ## Redaktion: Dashboard KI-Texte
 
 Nur im Editor (`web/src/editor/kiTexte.css`, Bedienung in [inhalte.md](inhalte.md), «Dashboard
@@ -462,18 +480,18 @@ KI-Texte»). Tokens der Website, Präfix `ki-`, hell und dunkel.
   mit 4 px Weg in `--motion-feedback`, ohne Bewegung bei `prefers-reduced-motion`.
 - Fortschritt nach dem Speichern als Schritte: erledigt gefüllt mit Haken, laufend gestrichelt,
   fehlgeschlagen in Sienna mit Kreuz; am Handy nur der aktuelle Schritt («Schritt 2 von 4»).
-- Unter 720 px: Kopf ohne Umschalter und ohne «Jetzt veröffentlichen» (nach dem Speichern in der
-  Leiste), Filter als seitwärts scrollbare Zeile, «Ganzes Geschäft ablehnen» unter dem Titel, Leiste
-  mit Kurzform. Tippflächen 44 px, kleine Knöpfe 36 px (mit `pointer: coarse` 44 px).
+- Unter 720 px: Navigation wie unter «Redaktion: Navigation», Filter als seitwärts scrollbare Zeile,
+  «Ganzes Geschäft ablehnen» unter dem Titel, Leiste mit Kurzform. Tippflächen 44 px, kleine Knöpfe
+  36 px (mit `pointer: coarse` 44 px).
 
 ## Redaktion: Status
 
 Nur im Editor (`web/src/editor/status.css`, Bedienung in [inhalte.md](inhalte.md), «Seite Status»).
 Nach der Tafel DSStatus (17.12.2026). Tokens der Website, Präfix `sd-`, hell und dunkel.
 
-- Roter Verlauf nur im Kopf: Glas-Pille (Logo, Umschalter «Seitentexte | KI-Texte | Status»,
-  «Redaktion», Konto), Satz zur Lage, Knöpfe, darunter die Glas-Leiste mit Gesamt, beiden Räten und
-  Hosting. Danach Abschnitte abwechselnd Weiss und Grau 20 mit weissen Karten, 1120 px breit.
+- Roter Verlauf nur im Kopf: Navigation (siehe «Redaktion: Navigation»), Satz zur Lage, Knöpfe,
+  darunter die Glas-Leiste mit Gesamt, beiden Räten und Hosting. Danach Abschnitte abwechselnd Weiss
+  und Grau 20 mit weissen Karten, 1120 px breit.
 - Zustände Grün (gut), Orange (Klasse B, im Rückstand), Rot (Cardinal), Grau (ohne Wert), Cornflower
   (läuft), immer mit Wort. Punkte der Zeitleiste zusätzlich mit Form: rot gefüllt mit weissem ×,
   abgelöst oder abgebrochen als Ring, laufend als dicker Ring, geplant gestrichelt.

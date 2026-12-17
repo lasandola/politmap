@@ -133,7 +133,7 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
 ## Dashboard KI-Texte
 
 Zweite Ansicht des Editors für die KI-Texte pro Geschäft (`content/businesses/<id>.yaml`, Methode in
-[texte.md](texte.md)): oben im Editor der Umschalter «Seitentexte | KI-Texte», Adresse
+[texte.md](texte.md)): oben die Navigation der Redaktion ([ui.md](ui.md), «Redaktion: Navigation»), Adresse
 `/redaktion/de/ki-texte/` (lokal `/de/ki-texte/`). Code: `web/src/editor/KiTexte.tsx`, Datenmodell und
 Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 
@@ -145,7 +145,7 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   steht.
 - **Aufbau** (Bedienung nach dem Entwurf vom 16.12.2026): Die Seite ist die Scrollfläche für die
   Arbeit; für sich scrollen nur die Leiste am Desktop (klebend, so hoch wie das Fenster über der
-  Entwurfsleiste), die Liste «Im Entwurf» und die Warnung beim Speichern. Kopf kompakt: Umschalter,
+  Entwurfsleiste), die Liste «Im Entwurf» und die Warnung beim Speichern. Kopf kompakt: Navigation mit
   «Letzte Läufe» und «Jetzt veröffentlichen» als Fenster am Knopf (Fokus beim Öffnen auf seinem
   Titel; Esc oder Klick daneben schliesst, Esc gibt den Fokus an den Knopf zurück), «Kürzel», Session-Wahl («Alle», vorgewählt: alle Geschäfte der
   Datei, auch über mehrere Legislaturen, mit Auswahl der Session; «Aktuelle Session»: die neuste
@@ -524,8 +524,8 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 
 ## Seite Status
 
-Dritte Ansicht des Editors (M18, Tafel DSStatus vom 17.12.2026): Umschalter «Seitentexte | KI-Texte |
-Status», Adresse `/redaktion/de/status/` (lokal `/de/status/` mit Testdaten aus
+Dritte Ansicht des Editors (M18, Tafel DSStatus vom 17.12.2026), in der Navigation der Redaktion unter «Status»,
+Adresse `/redaktion/de/status/` (lokal `/de/status/` mit Testdaten aus
 `web/scripts/fixtures/status.json`, Aktionen nur als Trockenlauf). Code: `web/src/editor/Status.tsx`,
 Aufbereitung in `statusModel.ts` (Probe `web/scripts/status-model.test.mjs`), Gestaltung in
 [ui.md](ui.md), «Redaktion: Status». Nur Deutsch, Wortlaut nach der Tafel; nichts davon steht in

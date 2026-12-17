@@ -1,10 +1,11 @@
 import { type View, viewPath } from './view'
 
-// Umschalter «Seitentexte | KI-Texte | Status» oben in allen Ansichten des Editors, immer in dieser
+// Umschalter «Seitentexte | KI-Texte | Status» in allen Ansichten der Redaktion, immer in dieser
 // Folge (WCAG 3.2.3). Echte Links (neuer Tab geht), ein normaler Klick wechselt ohne Neuladen,
-// damit kein Entwurf verloren geht. glass: Navigation in der Glas-Pille der Seite Status.
+// damit kein Entwurf verloren geht. panel: in der Seitenleiste der Seitentexte (Fläche der Seitenleiste),
+// sonst in der Glas-Pille von RedNav.
 
-export function ViewSwitch({ view, onSwitch, onBrand, glass }: { view: View; onSwitch: (v: View) => void; onBrand?: boolean; glass?: boolean }) {
+export function ViewSwitch({ view, onSwitch, panel }: { view: View; onSwitch: (v: View) => void; panel?: boolean }) {
   const item = (v: View, label: string) => (
     <a
       href={viewPath(v)}
@@ -19,7 +20,7 @@ export function ViewSwitch({ view, onSwitch, onBrand, glass }: { view: View; onS
     </a>
   )
   return (
-    <nav className={glass ? 'sd-nav' : `ed-switch${onBrand ? ' is-on-brand' : ''}`} aria-label="Bereich der Redaktion">
+    <nav className={panel ? 'ed-switch' : 'rn-nav'} aria-label="Bereich der Redaktion">
       {item('seiten', 'Seitentexte')}
       {item('ki', 'KI-Texte')}
       {item('status', 'Status')}

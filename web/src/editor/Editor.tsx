@@ -14,7 +14,7 @@ import { type Doc, addItem, fieldOf, fromHtml, getAt, itemOf, moveItem, removeIt
 import { type Session, publish } from './api'
 import { changedPages as changedOf, pagesDraft } from './draft'
 import type { View } from './view'
-import { ViewSwitch } from './ViewSwitch'
+import { PanelNav } from './RedNav'
 
 // Editor für die redaktionellen Texte (7.12.2026). Er zeigt die echte Website mit denselben
 // Komponenten. Ein Klick auf einen Text öffnet ihn an Ort und Stelle; Karten und Aufzählungen
@@ -69,7 +69,6 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
   const [editing, setEditing] = useState<{ el: HTMLElement; page: string; path: string } | null>(null)
   const [hover, setHover] = useState<{ el: HTMLElement; page: string; path: string } | null>(null)
   const [status, setStatus] = useState<{ kind: 'ok' | 'error' | 'busy'; text: string } | null>(null)
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   const [touched, setTouched] = useState<Record<string, Set<ContentLang>>>({})
   const preview = useRef<HTMLDivElement>(null)
 
@@ -78,12 +77,6 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
     const target = routeOf(lang, page)
     if (location.pathname !== target) navigate(target)
   }, [page, lang])
-
-  useEffect(() => {
-    const root = document.documentElement
-    root.dataset.theme = theme
-    root.dataset.themeChosen = '1'
-  }, [theme])
 
   // Marken nach jedem Zeichnen neu zuordnen, auch wenn Daten nachgeladen werden
   useLayoutEffect(() => {
@@ -213,18 +206,7 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
         )}
       </div>
       <aside className="ed-panel" aria-label="Redaktion">
-        <header className="ed-head">
-          <strong>Politmap · Redaktion</strong>
-          <ViewSwitch view="seiten" onSwitch={onSwitch} />
-          {session?.mode === 'server' ? (
-            // Konto: Stand der Veröffentlichungen, Notfallcodes, Token, Abmelden (deploy/redaktion/index.php)
-            <a className="ed-user" href={`${import.meta.env.BASE_URL}konto`}>
-              Konto
-            </a>
-          ) : (
-            session?.user && <span className="ed-user">{session.user}</span>
-          )}
-        </header>
+        <PanelNav onSwitch={onSwitch} session={session} />
         <div className="ed-row">
           <label>
             Seite
@@ -243,9 +225,6 @@ export function Editor({ session, onSwitch }: { session: Session | null; onSwitc
               </button>
             ))}
           </div>
-          <button type="button" className="ed-ghost" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-            {theme === 'dark' ? 'Hell' : 'Dunkel'}
-          </button>
         </div>
         <p className="ed-hint">Text auf der Seite anklicken, um ihn zu ändern. Karten und Aufzählungen zeigen beim Darüberfahren Knöpfe.</p>
 

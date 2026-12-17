@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
 import { type Theme, applyTheme, currentTheme, themeIsFixed } from '../lib/theme'
 
@@ -6,6 +6,12 @@ import { type Theme, applyTheme, currentTheme, themeIsFixed } from '../lib/theme
 export function ThemeToggle() {
   const { m } = useI18n()
   const [theme, setTheme] = useState<Theme>(currentTheme)
+  // Gleich halten, wenn ein zweiter Schalter das Thema ändert (Redaktion: Seitenleiste und Vorschau)
+  useEffect(() => {
+    const mo = new MutationObserver(() => setTheme(currentTheme()))
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => mo.disconnect()
+  }, [])
   if (themeIsFixed()) return null
   const next: Theme = theme === 'dark' ? 'light' : 'dark'
   const label = next === 'dark' ? m.theme.toDark : m.theme.toLight

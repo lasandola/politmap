@@ -125,7 +125,7 @@ import {
   wholeInDraft,
 } from './kiModel'
 import type { View } from './view'
-import { ViewSwitch } from './ViewSwitch'
+import { RedNav } from './RedNav'
 
 // Ansicht «KI-Texte» im Editor (/redaktion/de/ki-texte/, docs/inhalte.md). Bedienung nach dem
 // Entwurf vom 16.12.2026: eine Scrollfläche für die Arbeit, links die Liste als schmale Leiste,
@@ -305,7 +305,6 @@ export function KiTexte(props: KiTexteProps) {
   const [status, setStatus] = useState<Status>(null)
   const [runs, setRuns] = useState<RunsResponse | null>(null)
   const [runsBusy, setRunsBusy] = useState(true)
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
   const [showDraft, setShowDraft] = useState(false)
   // «Speichern» mit offenen Bearbeitungen: zuerst warnen
   const [confirmSave, setConfirmSave] = useState(false)
@@ -371,12 +370,6 @@ export function KiTexte(props: KiTexteProps) {
     setRunsBusy(true)
     fetchRuns()
   }, [fetchRuns])
-
-  useEffect(() => {
-    const root = document.documentElement
-    root.dataset.theme = theme
-    root.dataset.themeChosen = '1'
-  }, [theme])
 
   // Meldung: 6 s, solange weder Zeiger noch Fokus darauf liegen
   const say = useCallback((text: string, withUndo = true) => setToast((t) => ({ text, undo: withUndo, n: (t?.n ?? 0) + 1 })), [])
@@ -881,43 +874,31 @@ export function KiTexte(props: KiTexteProps) {
       <header className="ki-band on-brand">
         <div className="ki-wrap">
           <div className="ki-top">
-            <span className="ki-kicker">Politmap · Redaktion</span>
-            <div className="ki-top-tools">
-              <ViewSwitch view="ki" onSwitch={onSwitch} onBrand />
+            <RedNav view="ki" onSwitch={onSwitch} session={session}>
               <button
                 type="button"
                 id="ki-pop-btn-runs"
-                className="ki-top-btn ki-pop-btn"
+                className="rn-btn ki-pop-btn"
                 aria-expanded={pop === 'runs'}
                 aria-controls="ki-pop-runs"
                 onClick={() => openPop('runs')}
               >
-                <span className="ki-lg">Letzte </span>Läufe
+                <span className="ki-lg">Letzte&nbsp;</span>Läufe
               </button>
               <button
                 type="button"
                 id="ki-pop-btn-publish"
-                className="ki-top-btn ki-pop-btn ki-hide-s"
+                className="rn-btn ki-pop-btn ki-hide-s"
                 aria-expanded={pop === 'publish'}
                 aria-controls="ki-pop-publish"
                 onClick={() => openPop('publish')}
               >
                 Jetzt veröffentlichen
               </button>
-              <button type="button" className="ki-top-btn" onClick={() => setHelp(true)}>
+              <button type="button" className="rn-btn" onClick={() => setHelp(true)}>
                 Kürzel
               </button>
-              {server ? (
-                <a className="ki-top-link" href={`${import.meta.env.BASE_URL}konto`}>
-                  Konto
-                </a>
-              ) : (
-                session?.user && <span className="ki-top-user">{session.user}</span>
-              )}
-              <button type="button" className="ki-top-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-                {theme === 'dark' ? 'Hell' : 'Dunkel'}
-              </button>
-            </div>
+            </RedNav>
             <div className="ki-pop" id="ki-pop-runs" hidden={pop !== 'runs'}>
               <Runs runs={runs} busy={runsBusy} onRefresh={refreshRuns} />
             </div>
