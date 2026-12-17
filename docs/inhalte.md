@@ -132,52 +132,55 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   übersteuert markiert), Verlauf und dem Hash der Datei auf main. Das Dashboard zeigt also den Stand von main beim letzten
   Website-Lauf, nicht den der Website; der Vermerk «auf der Website» im Geschäft sagt, was im Export
   steht.
-- **Lesen:** Kopf mit Session-Wahl («Alle», vorgewählt: alle Geschäfte der Datei, auch über mehrere
-  Legislaturen, mit Auswahl der Session; «Aktuelle Session»: die neuste Session der Datei; nicht in
-  der Adresse, `scopeOptions` in `kiModel.ts`), Kacheln als Filter (ganz, teilweise, nichts
-  freigegeben, Quelle geändert, abgelehnt, zu wenig amtlicher Text, noch ohne Text), Balken «Stand
-  der Freigabe» mit Anzahl und Prozent, Suche nach Nummer oder Titel, Filter «Grund», Tabelle mit
-  dem Status jeder Textart. Ein Klick auf die Nummer öffnet das Geschäft (am Desktop daneben, am
-  Handy über der Liste, Esc schliesst): Textart und Sprache wählen, Sätze mit ihren Befunden und
-  Belegen, Befunde ohne Satz, Verlauf, Wortlaut vor dem Neuschreiben. Wortlaut: «freigegeben», «von
-  Hand freigegeben», «gesperrt», «fehlt», «abgelehnt», «zu wenig amtlicher Text», «noch ohne Text»
-  (nie «frei»).
-- **Freigeben:** pro Textart, die Sprachen einzeln abhaken. Eine Freigabe von Hand lässt die Textart in
-  dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt, sobald sich ihr Text
-  ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg unbekannt, Belegmarke,
-  Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter, ausser die Freigabe
-  übersteuert sie ausdrücklich, pro Sprache und Regel (seit `config/texts.yaml` 0.19.0, Entscheid
-  der Redaktion vom 16.12.2026, `override` im Entwurf, docs/texte.md «Freigabe von Hand»). Nie
-  übersteuerbar sind «Text fehlt» und «Zitat steht nicht im amtlichen Text»
+- **Aufbau** (Bedienung nach dem Entwurf vom 16.12.2026): eine Scrollfläche, nichts scrollt für
+  sich. Kopf kompakt: Umschalter, «Letzte Läufe» und «Jetzt veröffentlichen» als Fenster am Knopf
+  (Esc oder Klick daneben schliesst), «Kürzel», Session-Wahl («Alle», vorgewählt: alle Geschäfte der
+  Datei, auch über mehrere Legislaturen, mit Auswahl der Session; «Aktuelle Session»: die neuste
+  Session der Datei; nicht in der Adresse, `scopeOptions` in `kiModel.ts`), darunter eine Karte mit
+  dem Balken «Stand der Freigabe» (Anzahl und Prozent als Text für Screenreader), den Filtern nach
+  Stand (ganz, teilweise, nichts freigegeben, Quelle geändert, abgelehnt, zu wenig amtlicher Text,
+  noch ohne Text, «Im Entwurf») und den Auswahlfeldern Session und «Grund». Am Desktop (ab 1100 px)
+  steht links die Liste als schmale, klebende Leiste (Nummer, Titel, Sessionen, Marken K, Z, E für
+  Kurztext, Zusammenfassung, Einfache Sprache mit Zeichen und Zustand als Text; im Entwurf
+  gestrichelt; Suche nach Nummer oder Titel; ↑/↓), rechts das Geschäft; ohne Wahl ist das erste der
+  Liste offen. Darunter sind Liste und Geschäft zwei Ansichten («Liste» oder Esc führt zurück). Das
+  Geschäft: klebender Kopf (Nummer, Titel, voriges und nächstes, «Ganzes Geschäft ablehnen»), Titel,
+  Links, Hinweisbänder, Sprungmarken 1 bis 3, dann je eine Karte für Kurztext, Zusammenfassung und
+  Einfache Sprache mit de, fr und it nebeneinander (unter 900 px untereinander, pro Satz de, fr, it).
+  Der Kopf jeder Karte klebt unter dem Geschäftskopf: Zustand der Datei → Zustand im Entwurf, Knöpfe.
+  Pro Sprache ein Kopf mit Zustand, Schalter und Befunden ohne Satz, dann eine Zeile pro Satz mit
+  Befunden und Belegen («Belege mit Zitat zeigen»). Unten «Weiter zu …» und «Läufe und Verlauf»
+  (Laufknöpfe, Verlauf). Wortlaut: «freigegeben», «von Hand freigegeben», «gesperrt», «fehlt»,
+  «abgelehnt», «zu wenig amtlicher Text», «noch ohne Text» (nie «frei»).
+- **Freigeben:** pro Sprache ein Schalter «freigeben» (bzw. «von Hand freigeben», wo die Sprache schon
+  automatisch freigegeben ist: schützt vor späteren Befunden). Er wirkt sofort im Entwurf, ohne
+  weiteren Knopf (`setLang`). «Alle freigeben» im Kopf der Karte (bzw. «Freigeben: de, it») nimmt
+  nur Sprachen, die noch nicht freigegeben sind und sich ohne Übersteuern freigeben lassen;
+  automatisch freigegebene bleiben unberührt (`approveAllLangs`, `approveAll`). Eine Freigabe von
+  Hand lässt die Textart in dieser Sprache trotz KI-Befund oder weicher Regel erscheinen und verfällt,
+  sobald sich ihr Text ändert. Harte Regeln (Name eines Ratsmitglieds, Satz ohne Beleg, Beleg
+  unbekannt, Belegmarke, Zitat nicht im amtlichen Text, Text fehlt, falsche Sprache) sperren weiter,
+  ausser die Freigabe übersteuert sie ausdrücklich, pro Sprache und Regel (seit `config/texts.yaml`
+  0.19.0, Entscheid der Redaktion vom 16.12.2026, `override` im Entwurf, docs/texte.md «Freigabe von
+  Hand»). Nie übersteuerbar sind «Text fehlt» und «Zitat steht nicht im amtlichen Text»
   (`review.not_overridable`; die Website zeigt das Zitat als amtlichen Wortlaut, und die
   Nachrechnung sperrt jedes Zitat, das nicht im amtlichen Text steht).
-  - Im Feld «… freigeben» steht bei einer Sprache mit hartem Befund «harte Regel: … · lässt sich
-    erst mit «harte Regel übersteuern» freigeben» und darunter das Häkchen «harte Regel
-    übersteuern» mit den Regeln, für die es gilt: nur Regeln mit aktuellem hartem Befund in dieser
-    Textart und Sprache (auch Befunde ohne Textart, etwa an einem Beleg; ein solcher Befund ist
-    erst übersteuert, wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder
-    übersteuert). Ist das Häkchen gesetzt, zeigt die Sprache den neuen Zustand, etwa «übersteuert:
-    Satz ohne Beleg» (`langNote`). Die beiden Häkchen hängen zusammen: Übersteuern an setzt die
-    Sprache, Sprache aus oder Übersteuern aus nimmt beides weg (`toggleLang`, `toggleOverride`).
-    Das Häkchen der Sprache bleibt bis dahin per Tastatur erreichbar (`aria-disabled`), damit der
-    Fokus beim Abwählen nicht verloren geht. Über «Freigeben» steht, was in den Entwurf kommt
-    (Sprachen ohne Bearbeitung und ihr Übersteuern, `choiceText`, als Statuszeile).
-  - Diese Häkchen kommen erst mit «Freigeben» in den Entwurf. Bis dahin bleiben sie pro Geschäft
-    und Textart stehen, auch beim Wechsel der Textart oder des Geschäfts (`Picks` in `kiModel.ts`).
-    Sind sie geändert, aber nicht übernommen (`unapplied`), sagt die Statuszeile «Noch nicht
-    übernommen.»; «Speichern» zeigt dann zuerst die Warnung «Nicht übernommen» mit den Geschäften
-    und Textarten (ein Klick öffnet sie) und speichert erst mit «Trotzdem speichern» (Esc oder
-    «Abbrechen» führt zurück zu «Speichern»), und das Verlassen der Seite warnt. Häkchen einer
-    bearbeiteten Sprache stehen dagegen sofort im Entwurf (siehe «Bearbeiten»); wird eine Sprache
-    mit gesetztem, nicht übernommenem «harte Regel übersteuern» bearbeitet, kommt das Übersteuern
-    mit der Bearbeitung in den Entwurf (`setEditKeeping`).
-  - Hat eine Sprache einen Befund, der sich nie übersteuern lässt, steht «nicht freizugeben, nie
-    übersteuerbar: …» da, und es gibt kein Übersteuern (auch nicht für andere Regeln dieser
-    Sprache, sie bliebe gesperrt); lässt sich keine Sprache neu freigeben, sagt es die Statuszeile.
-    Bei «Zitat steht nicht im amtlichen Text» sagt das Feld, was hilft (`blockedHint`): Der Befund
-    hängt an einem Beleg der Belegliste, nicht an einem Satz; Bearbeiten und «Neu schreiben
-    lassen» ändern sie nicht, eine neue Belegliste schreibt nur «Von Grund auf neu schreiben
-    lassen» (nach dem Ablehnen einer Textart). Eine Sprache ohne Text lässt sich nie freigeben.
+  - Bei einer Sprache mit hartem Befund ist der Schalter sichtbar inaktiv, aber per Tastatur
+    erreichbar (`aria-disabled`); darunter stehen «hart: …» und «Übersteuern …». Das öffnet in der
+    Spalte eine kurze Rückfrage («Regel irrt hier? …», sonst den Satz bearbeiten oder neu schreiben
+    lassen; Esc bricht ab) mit «Übersteuern und freigeben»: Sprache und Übersteuern kommen zusammen in
+    den Entwurf, der Befund heisst dann «übersteuert · Entwurf». «zurücknehmen» bzw. der Schalter
+    nimmt beides weg. Übersteuert werden nur Regeln mit aktuellem hartem Befund in dieser Textart und
+    Sprache (auch Befunde ohne Textart, etwa an einem Beleg; ein solcher Befund ist erst übersteuert,
+    wenn die Textart in allen Sprachen von Hand freigegeben ist und ihn in jeder übersteuert; die
+    Rückfrage sagt es).
+  - Hat eine Sprache einen Befund, der sich nie übersteuern lässt, gibt es keinen Schalter, sondern
+    «nicht freizugeben, nie übersteuerbar: …» (auch nicht für andere Regeln dieser Sprache, sie
+    bliebe gesperrt). Bei «Zitat steht nicht im amtlichen Text» sagt ein Band oben im Geschäft, was
+    hilft (`blockedHint`): Der Befund hängt an einem Beleg der Belegliste, nicht an einem Satz;
+    Bearbeiten und «Neu schreiben lassen» ändern sie nicht, eine neue Belegliste schreibt nur «Von
+    Grund auf neu schreiben lassen» (nach dem Ablehnen einer Textart). Eine Sprache ohne Text lässt
+    sich nie freigeben.
   - Übersteuern nur, wenn die Regel irrt; sonst den Satz bearbeiten oder neu schreiben lassen. Das
     Beispiel mit dem gleichlautenden Wort steht nur da, wo die Namensregel greift. Das Übersteuern
     verfällt wie die Freigabe mit jeder Änderung des Texts, eine andere harte Regel sperrt wieder.
@@ -188,12 +191,12 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
     Sprachen mit vollem Namen stehen in den Daten unter `kinds[K].fullName` (seit
     `config/texts.yaml` 0.19.0, nur mit Rohdaten gebaut, wie auf dem Hosting; nie der Name). Dort
     ist die Textart gesperrt, ein gespeichertes Übersteuern von `person_name` steht als «ohne
-    Wirkung (voller Name)», und das Feld bietet ohne Bearbeitung weder Freigeben noch Übersteuern
+    Wirkung (voller Name)», und die Spalte bietet ohne Bearbeitung weder Freigeben noch Übersteuern
     an (auch nicht für andere Regeln, die Sprache bliebe gesperrt), mit dem Grund «Satz oder Beleg
     nennt ein Ratsmitglied mit vollem Namen: nur Bearbeiten ohne Namen hilft» und einem Hinweis,
     was hilft (`fullNameHint`): den Satz ohne den Namen bearbeiten und nur Belege ohne Namen
     wählen. Auch eine bearbeitete Sprache hat dort kein «Namensregel übersteuern», und der
-    Entwurf nennt `person_name` für sie nie im `override` (`setEditOverride`, `approveChoice`);
+    Entwurf nennt `person_name` für sie nie im `override` (`setEditOverride`, `setLang`);
     andere harte Regeln lassen sich dort weiter übersteuern. Der Befund ist in dieser Sprache nie
     «übersteuert» (`overriddenIn`), auch wenn die Datei es so speichert.
   - Anzeige: Ob ein harter Befund «übersteuert» oder «hart» ist, rechnet das Dashboard pro Textart
@@ -201,18 +204,29 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
     nicht aus `findings[].overridden`: Ein Befund ohne Textart kann in einer Textart übersteuert sein
     und in einer anderen nicht. Die übersteuerten Regeln einer gültigen Freigabe stehen neben dem
     Zustand.
-  - Vorgewählt sind nur Sprachen ohne gültige Freigabe und ohne harten Befund; das Übersteuern ist
-    nie vorgewählt. Gültig freigegebene Sprachen stehen abgehakt und aus da, mit ihrem Übersteuern
-    (eine neue Freigabe fügt Sprachen hinzu, aufheben geht nur mit «Eingriff aufheben»). «Von Hand
-    freigegeben» zeigt das Dashboard nur, wo die Freigabe gilt (`langs` = `hand`, Hash passt); eine
-    verfallene Sprache steht als «ohne Wirkung» daneben und braucht bei hartem Befund ein neues
-    Übersteuern. Logik in `approveOptions`, `approveChoice`, `approveSelection` und `unapplied`
-    (`kiModel.ts`).
-- **Ablehnen** (die Textart erscheint nie, kein Modell schreibt sie neu; beim Kurztext erscheint dann
-  nichts vom Geschäft, das Dashboard sagt es) und **Eingriff aufheben** (zurück zur automatischen
-  Prüfung).
-- **Bearbeiten:** Jeder Satz wird zum Textfeld, die Belege sind eine Auswahl aus der Belegliste des
-  Geschäfts; «Satz löschen» entfernt ihn. Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in
+  - Gültig von Hand freigegebene Sprachen (`langs` = `hand`, Hash passt) zeigen statt des Schalters
+    «gilt schon (von Hand)» mit ihrem Übersteuern; eine neue Freigabe fügt Sprachen hinzu, aufheben
+    geht nur mit «Eingriff aufheben». Eine verfallene Sprache steht als «ohne Wirkung» im Kopf der
+    Karte und braucht bei hartem Befund ein neues Übersteuern. Logik in `approveOptions`, `setLang`
+    und `approveAllLangs` (`kiModel.ts`).
+- **Ablehnen** im Kopf der Karte, ohne Rückfrage (die Meldung und der Knopf «Rückgängig» der Karte
+  nehmen es zurück): Die Textart erscheint nie, kein Modell schreibt sie neu; beim Kurztext erscheint
+  dann nichts vom Geschäft, das Band in der Karte sagt es. Bearbeitungen derselben Textart fallen weg.
+  **Eingriff aufheben:** zurück zur automatischen Prüfung. Ein Grund wird nicht erfasst.
+- **Ganzes Geschäft ablehnen** (Kopf des Geschäfts, am Handy unter dem Titel): Ein Dialog nennt die
+  Folgen (alle drei Textarten in de, fr und it abgelehnt, nichts erscheint, kein Modell schreibt neu,
+  was im Entwurf oder von Hand wegfällt); Abbrechen hat den Fokus. Danach steht das Band «Im Entwurf:
+  ganzes Geschäft abgelehnt» mit «Rückgängig» (stellt den Entwurf des Geschäfts von vorher wieder
+  her), die Karten sind zugeklappt. Im Entwurf sind das drei `reject` (`rejectWhole`), keine neue
+  Aktion im Zugang. Nach dem Speichern zählt ein Geschäft mit drei abgelehnten Textarten als
+  «abgelehnt» (docs/texte.md, Dashboard-Daten `state`; `kindsRejected`), bleibt aber bedienbar:
+  «Ablehnung aufheben» legt drei `reset` in den Entwurf (`resetWhole`), «Von Grund auf neu schreiben
+  lassen» schreibt alles neu.
+- **Bearbeiten** direkt im Satz: Ein Klick (oder Enter) auf den Satz öffnet an seiner Stelle das
+  Textfeld, die Belege sind eine Auswahl aus der Belegliste des Geschäfts; «Übernehmen» (⌘↵ bzw.
+  Ctrl+Enter) legt die Änderung in den Entwurf, Esc bricht ab, «Satz löschen» entfernt ihn. Ein
+  bearbeiteter Satz steht mit «bearbeitet», dem Wortlaut von vorher und «zurücknehmen» da; Befunde
+  des alten Satzes stehen durchgestrichen. Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in
   dieser Sprache als von Hand freigegeben, ohne zweite KI-Prüfung; die Regeln laufen nach dem Speichern
   neu, und ein bisheriges Übersteuern dieser Sprache fällt weg. Nennt eine Bearbeitung ein
   Ratsmitglied (mehr Befunde `person_name` als vorher), übernimmt der Workflow den ganzen Entwurf
@@ -221,28 +235,45 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   der Nachnamen (ein Nachname, der auch ein gewöhnliches Wort ist); die Regel findet seit
   `config/texts.yaml` 0.19.0 auch volle Namen, und einen vollen Namen lässt die Pipeline nie
   übersteuern (oben, Voller Name). Darum
-  hat eine bearbeitete Sprache im Feld «… freigeben» ein eigenes Häkchen «Namensregel übersteuern»
+  hat eine bearbeitete Sprache in ihrer Spalte ein eigenes Häkchen «Namensregel übersteuern»
   («Nur bei Fehlalarm, etwa wenn ein Nachname auch ein gewöhnliches Wort ist. Ein voller Name lässt
   sich nie übersteuern.»), sofern die Namensregel hart ist und die Sprache nicht unter
   `kinds[K].fullName` steht; es schickt `person_name` im `override`. Steht sie dort, sagt das
   Bearbeitungsfeld stattdessen: den Namen aus jedem Satz entfernen und nur Belege ohne Namen
   wählen, übersteuern lässt er sich nie.
   Das Häkchen «harte Regel übersteuern» nennt auch hier nur Regeln mit aktuellem hartem Befund, ohne
-  die Namensregel. Bei einer bearbeiteten Sprache schreiben beide Häkchen sofort in den Entwurf,
-  ohne «Freigeben» («steht sofort im Entwurf»; `setEditOverride`), weil die Bearbeitung die Sprache
-  ohnehin freigibt und ein gesetztes Häkchen sonst beim Speichern still wegfiele. Mit der ersten
+  die Namensregel. Bei einer bearbeiteten Sprache schreiben beide Häkchen sofort in den Entwurf
+  («steht sofort im Entwurf»; `setEditOverride`), weil die Bearbeitung die Sprache ohnehin freigibt. Mit der ersten
   Regel kommt die Sprache in die Freigabe (`override` gilt nur dort), mit der letzten geht sie
   wieder hinaus, ausser sie stand schon vorher darin. Fällt die letzte Bearbeitung
   der Sprache weg («Bearbeitung verwerfen», «Entfernen»), gilt ihre Freigabe im Entwurf wieder wie
   vor dem ersten Häkchen (`held`, nur im Editor, nicht im Teil `businesses`); so gibt kein
-  verworfener Satz eine Sprache still frei. «Rückgängig» bei der Freigabe nimmt auch dieses
-  Übersteuern weg. Einen harten Befund, den erst die Bearbeitung erzeugt, bietet das Feld noch
+  verworfener Satz eine Sprache still frei. «Rückgängig» der Karte nimmt auch dieses Übersteuern
+  weg. Einen harten Befund, den erst die Bearbeitung erzeugt, bietet das Feld noch
   nicht an: Er erscheint nach dem nächsten Website-Lauf und lässt sich dann mit «harte Regel
-  übersteuern» freigeben (ausser der Namensregel, die hat das eigene Häkchen). Das
-  Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
-- **Entwurf und Speichern:** Alle Aktionen sammeln sich als Entwurf, auch über mehrere Geschäfte (Leiste
-  unten, mit Liste und «Entfernen»). Ablehnen oder Aufheben und Bearbeiten derselben Textart schliessen
-  sich aus. «Speichern» schickt den Entwurf an `POST api/publish` als Teil `businesses` (pro Geschäft
+  übersteuern» bzw. «Übersteuern …» freigeben (ausser der Namensregel, die hat das eigene Häkchen).
+  Das Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
+- **Rückmeldung und Rückgängig:** Jede Aktion meldet sich unten rechts mit ihrem Wortlaut und
+  «Rückgängig» (`role="status"`, 6 s, bleibt unter Zeiger oder Fokus). Ein Rückgängig-Stapel hält
+  jeden Schritt des Entwurfs (Knopf in der Leiste, ⌘Z bzw. Ctrl+Z ausserhalb von Textfeldern), bis
+  zum Speichern oder zum Laden eines neuen Stands. Was im Entwurf steht, ist gestrichelt und immer
+  mit Wort: Karte mit gestricheltem Rand und Akzentleiste links (freigeben Cornflower, ablehnen
+  Sienna, aufheben grau gestrichelt), im Kopf «gesperrt → Entwurf: freigegeben de, fr · übersteuert
+  fr … · 1 Satz bearbeitet» (`kindDraftText`), in der Sprachspalte «→ von Hand freigegeben» bzw. «→
+  abgelehnt», in der Leiste die Marken K, Z, E. «Rückgängig» im Kopf der Karte nimmt die Textart ganz
+  aus dem Entwurf (`clearKind`).
+- **Tastenkürzel** («?» oder «Kürzel» im Kopf): j und k nächstes bzw. voriges Geschäft, 1 bis 3 zur
+  Karte, ⌘Z bzw. Ctrl+Z Rückgängig, ↑ und ↓ in der Liste, ⌘↵ bzw. Ctrl+Enter übernimmt eine
+  Bearbeitung, Esc bricht ab oder schliesst. Die Kürzel mit einer Taste lassen sich in der Hilfe
+  ausschalten (WCAG 2.1.4); die Wahl gilt bis zum Neuladen, im Browser wird nichts abgelegt. Für
+  «Speichern» gibt es bewusst kein Kürzel.
+- **Entwurf und Speichern:** Alle Aktionen sammeln sich als Entwurf, auch über mehrere Geschäfte. Die
+  Leiste unten ist immer sichtbar: Anzahl Änderungen, «Zuletzt: …», «Rückgängig», «Ansehen» (Liste
+  mit «Entfernen»), «Verwerfen», «Speichern». Ablehnen oder Aufheben und Bearbeiten derselben
+  Textart schliessen sich aus. Ein offenes Bearbeitungsfeld mit geändertem Text oder eine offene
+  Rückfrage «Übersteuern» steht noch nicht im Entwurf (`looseEdits`): «Speichern» zeigt dann zuerst
+  die Warnung «Nicht übernommen» (ein Klick führt hin) und speichert erst mit «Trotzdem speichern»
+  (Esc oder «Abbrechen» führt zurück zu «Speichern»); das Verlassen der Seite warnt. «Speichern» schickt den Entwurf an `POST api/publish` als Teil `businesses` (pro Geschäft
   `base` = Hash der Datei, `actions` mit `approve`, Sprachen und bei Bedarf `override` =
   `{Sprache: [Regeln]}`, `reject` oder `reset`, `edits` mit Satz, Text und Belegen oder `delete`). Der
   Zugang prüft Form und Grösse (Ids, Hash, Textarten, Sprachen, Satznummer, Textlänge, Belege;
@@ -262,6 +293,17 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   online, KI-Texte erst mit dem Datenlauf. Bis zum nächsten Website-Lauf zeigt das Dashboard den
   alten Stand; ein übermitteltes Geschäft lässt sich bis dahin nicht weiter ändern (der Workflow
   lehnte ab, weil sich die Datei inzwischen geändert hat).
+- **Nach dem Speichern** zeigt die Leiste vier Schritte, nur so weit die Daten es hergeben:
+  «Übermittelt» (Zeit, Anzahl Geschäfte); «Übernommen» aus `GET api/laeufe` (der erste Lauf
+  «Inhalte» seit dem Speichern, `adoptRun`; alle 20 s nachgesehen, höchstens 30 Minuten;
+  fehlgeschlagen mit Link auf GitHub); «Neuer Stand»: den Website-Lauf nach «Inhalte» nennt
+  `api/laeufe` nicht, darum setzt ihn erst «Neuen Stand laden» (lädt `api/ki-texte` neu und meldet,
+  wenn `generatedAt` und Commit noch gleich sind; der Entwurf bleibt für Geschäfte, deren Datei
+  gleich blieb); «Auf der Website» ist nie von selbst erledigt: «mit dem nächsten Datenlauf
+  (Zeitplan) oder «Jetzt veröffentlichen»», nach einem Start aus dem Dashboard «Datenlauf gestartet
+  um …». Lokal entfällt «Übernommen» (Trockenlauf). «Speichern» ist gesperrt, solange die Übernahme
+  wartet oder noch nicht in der Liste steht (höchstens 3 Minuten), weil ein neuer Start sie
+  verdrängte; ein Datenlauf startet mit «Speichern» nie.
 - **Im Workflow «Inhalte»:** Mit `businesses` lädt der Job «pruefen» die Rohdaten der Legislaturen der Geschäfte im Entwurf (aus `source.snapshot` ihrer Datei) und
   führt `python -m pipeline.texts apply-draft` aus: Der Hash muss zur Datei auf main passen (sonst
   Abbruch, Dashboard neu laden), geändert werden nur `review.kinds`, `review.history` und die Sätze,
@@ -286,7 +328,8 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   brauchen keine Namen). Danach baut der Website-Lauf neu (frische
   Daten im Dashboard), die KI-Texte der Website ändern sich dabei nicht.
 - **Auf der Website** erscheinen Freigaben und Bearbeitungen erst mit dem nächsten Datenlauf (Zeitplan)
-  oder mit «Jetzt veröffentlichen». Das sagt auch der Hinweis oben im Dashboard.
+  oder mit «Jetzt veröffentlichen». Das sagen das Fenster «Jetzt veröffentlichen» im Kopf und der
+  letzte Schritt nach dem Speichern.
 - **Laufknöpfe:** «Text schreiben lassen» (Geschäft noch ohne Text, etwa 2 Rappen), «Neu schreiben
   lassen» (gesperrte oder fehlende Textart ohne Eingriff, mit den Befunden als Hinweis, etwa 1 Rappen;
   nur wo der Lauf es tut, also mit den Bedingungen aus [texte.md](texte.md), «Erzwungene Läufe», soweit
