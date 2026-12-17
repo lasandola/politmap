@@ -67,3 +67,14 @@ export async function loadRuns(): Promise<RunsResponse> {
   const res = await call<RunsResponse>('laeufe', null)
   return { runs: Array.isArray(res.runs) ? res.runs : [], errors: res.errors ?? [], local: res.local }
 }
+
+// Seite Status (M18): alles in einer Antwort, höchstens eine Minute alt (deploy/redaktion/index.php)
+export async function loadStatus(): Promise<unknown> {
+  return call<unknown>('status', null)
+}
+
+// Aktionen der Seite Status: Eingaben fest, Rerun und Rollback mit der Run-ID aus api/status
+export async function startAction(session: Session | null, body: { type: 'veroeffentlichen' | 'upload' } | { type: 'rerun' | 'rollback'; run: number }): Promise<{ message: string }> {
+  const res = await call<{ message?: string }>('aktion', session, body)
+  return { message: res.message ?? 'Gestartet.' }
+}

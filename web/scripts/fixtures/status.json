@@ -1,0 +1,876 @@
+{
+  "version": 2,
+  "fetchedAt": "2026-12-17T08:10:00Z",
+  "repo": "lasandola/politmap",
+  "site": {
+    "status": {
+      "deployedAt": "2026-12-17T07:14:00Z",
+      "checkedAt": "2026-12-17T06:00:05Z",
+      "trigger": "workflow_run",
+      "releases": [
+        "daten-nr-leg52-20261217T062800Z",
+        "daten-sr-leg52-20261216T193100Z"
+      ]
+    },
+    "abruf": {
+      "sessionTimes": [
+        "07:00",
+        "13:30",
+        "20:30"
+      ],
+      "weekly": {
+        "isoWeekday": 1,
+        "time": "07:00"
+      },
+      "sessions": [
+        {
+          "council": "nr",
+          "id": "5216",
+          "start": "2026-11-30",
+          "end": "2026-12-18"
+        },
+        {
+          "council": "sr",
+          "id": "5216",
+          "start": "2026-11-30",
+          "end": "2026-12-18"
+        }
+      ]
+    },
+    "pruefung": {
+      "runAt": "2026-12-17T08:00:02Z",
+      "lastCheckAt": "2026-12-17T08:00:02Z",
+      "lastCheckOk": true,
+      "lastFullAt": "2026-12-17T06:00:01Z"
+    }
+  },
+  "runs": [
+    {
+      "id": 1001,
+      "workflow": "zeitplan.yml",
+      "name": "Zeitplan",
+      "title": "Zeitplan 07:00",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "failure",
+      "created": "2026-12-17T06:00:05Z",
+      "started": "2026-12-17T06:00:05Z",
+      "updated": "2026-12-17T06:00:05Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/1001",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 1002,
+      "workflow": "zeitplan.yml",
+      "name": "Zeitplan",
+      "title": "Zeitplan (Prüfen)",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "failure",
+      "created": "2026-12-17T07:00:40Z",
+      "started": "2026-12-17T07:00:40Z",
+      "updated": "2026-12-17T07:00:40Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/1002",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 1100,
+      "workflow": "pruefen.yml",
+      "name": "Prüfen",
+      "title": "Prüfen",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T07:00:10Z",
+      "started": "2026-12-17T07:00:10Z",
+      "updated": "2026-12-17T07:01:10Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/1100",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 1101,
+      "workflow": "pruefen.yml",
+      "name": "Prüfen",
+      "title": "Prüfen",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T07:15:10Z",
+      "started": "2026-12-17T07:15:10Z",
+      "updated": "2026-12-17T07:16:10Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/1101",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 1102,
+      "workflow": "pruefen.yml",
+      "name": "Prüfen",
+      "title": "Prüfen",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T07:30:10Z",
+      "started": "2026-12-17T07:30:10Z",
+      "updated": "2026-12-17T07:31:10Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/1102",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 1103,
+      "workflow": "pruefen.yml",
+      "name": "Prüfen",
+      "title": "Prüfen",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T07:45:10Z",
+      "started": "2026-12-17T07:45:10Z",
+      "updated": "2026-12-17T07:46:10Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/1103",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 1104,
+      "workflow": "pruefen.yml",
+      "name": "Prüfen",
+      "title": "Prüfen",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T08:00:10Z",
+      "started": "2026-12-17T08:00:10Z",
+      "updated": "2026-12-17T08:01:10Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/1104",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 2001,
+      "workflow": "deploy.yml",
+      "name": "Website",
+      "title": "Website",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T00:56:00Z",
+      "started": "2026-12-17T00:56:00Z",
+      "updated": "2026-12-17T00:56:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/2001",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 2005,
+      "workflow": "deploy.yml",
+      "name": "Website",
+      "title": "Website",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "failure",
+      "created": "2026-12-17T03:41:00Z",
+      "started": "2026-12-17T03:41:00Z",
+      "updated": "2026-12-17T03:41:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/2005",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 2007,
+      "workflow": "deploy.yml",
+      "name": "Website",
+      "title": "Website",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T06:12:00Z",
+      "started": "2026-12-17T06:12:00Z",
+      "updated": "2026-12-17T06:12:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/2007",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 2008,
+      "workflow": "deploy.yml",
+      "name": "Website",
+      "title": "Website",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "created": "2026-12-17T06:20:00Z",
+      "started": "2026-12-17T06:20:00Z",
+      "updated": "2026-12-17T06:20:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/2008",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 2009,
+      "workflow": "deploy.yml",
+      "name": "Website",
+      "title": "Website",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T07:09:00Z",
+      "started": "2026-12-17T07:09:00Z",
+      "updated": "2026-12-17T07:09:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/2009",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 2010,
+      "workflow": "deploy.yml",
+      "name": "Website",
+      "title": "Website",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "failure",
+      "created": "2026-12-17T07:16:00Z",
+      "started": "2026-12-17T07:16:00Z",
+      "updated": "2026-12-17T07:16:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/2010",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 2011,
+      "workflow": "deploy.yml",
+      "name": "Website",
+      "title": "Website",
+      "event": "workflow_run",
+      "branch": "main",
+      "status": "in_progress",
+      "conclusion": null,
+      "created": "2026-12-17T08:06:00Z",
+      "started": "2026-12-17T08:06:00Z",
+      "updated": "2026-12-17T08:06:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/2011",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 3001,
+      "workflow": "texte.yml",
+      "name": "KI-Texte",
+      "title": "KI-Texte",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T06:08:00Z",
+      "started": "2026-12-17T06:08:00Z",
+      "updated": "2026-12-17T06:08:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/3001",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 3002,
+      "workflow": "texte.yml",
+      "name": "KI-Texte",
+      "title": "KI-Texte",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "in_progress",
+      "conclusion": null,
+      "created": "2026-12-17T07:56:00Z",
+      "started": "2026-12-17T07:56:00Z",
+      "updated": "2026-12-17T07:56:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/3002",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 4001,
+      "workflow": "inhalte.yml",
+      "name": "Inhalte",
+      "title": "Inhalte",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T06:58:00Z",
+      "started": "2026-12-17T06:58:00Z",
+      "updated": "2026-12-17T06:58:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/4001",
+      "repo": "lasandola/politmap"
+    },
+    {
+      "id": 5001,
+      "workflow": "ci.yml",
+      "name": "CI",
+      "title": "CI",
+      "event": "push",
+      "branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-17T07:30:00Z",
+      "started": "2026-12-17T07:30:00Z",
+      "updated": "2026-12-17T07:30:00Z",
+      "attempt": 1,
+      "url": "https://github.com/lasandola/politmap/actions/runs/5001",
+      "repo": "lasandola/politmap"
+    }
+  ],
+  "recent": {
+    "zeitplan.yml": [
+      {
+        "id": 1002,
+        "workflow": "zeitplan.yml",
+        "name": "Zeitplan",
+        "title": "Zeitplan (Prüfen)",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "failure",
+        "created": "2026-12-17T07:00:40Z",
+        "started": "2026-12-17T07:00:40Z",
+        "updated": "2026-12-17T07:00:40Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/1002",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 1001,
+        "workflow": "zeitplan.yml",
+        "name": "Zeitplan",
+        "title": "Zeitplan 07:00",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "failure",
+        "created": "2026-12-17T06:00:05Z",
+        "started": "2026-12-17T06:00:05Z",
+        "updated": "2026-12-17T06:00:05Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/1001",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 999,
+        "workflow": "zeitplan.yml",
+        "name": "Zeitplan",
+        "title": "Zeitplan 20:30",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-16T19:30:05Z",
+        "started": "2026-12-16T19:30:05Z",
+        "updated": "2026-12-16T19:30:05Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/999",
+        "repo": "lasandola/politmap"
+      }
+    ],
+    "deploy.yml": [
+      {
+        "id": 2011,
+        "workflow": "deploy.yml",
+        "name": "Website",
+        "title": "Website",
+        "event": "workflow_run",
+        "branch": "main",
+        "status": "in_progress",
+        "conclusion": null,
+        "created": "2026-12-17T08:06:00Z",
+        "started": "2026-12-17T08:06:00Z",
+        "updated": "2026-12-17T08:06:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/2011",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 2010,
+        "workflow": "deploy.yml",
+        "name": "Website",
+        "title": "Website",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "failure",
+        "created": "2026-12-17T07:16:00Z",
+        "started": "2026-12-17T07:16:00Z",
+        "updated": "2026-12-17T07:16:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/2010",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 2009,
+        "workflow": "deploy.yml",
+        "name": "Website",
+        "title": "Website",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-17T07:09:00Z",
+        "started": "2026-12-17T07:09:00Z",
+        "updated": "2026-12-17T07:09:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/2009",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 2008,
+        "workflow": "deploy.yml",
+        "name": "Website",
+        "title": "Website",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created": "2026-12-17T06:20:00Z",
+        "started": "2026-12-17T06:20:00Z",
+        "updated": "2026-12-17T06:20:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/2008",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 2007,
+        "workflow": "deploy.yml",
+        "name": "Website",
+        "title": "Website",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-17T06:12:00Z",
+        "started": "2026-12-17T06:12:00Z",
+        "updated": "2026-12-17T06:12:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/2007",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 2005,
+        "workflow": "deploy.yml",
+        "name": "Website",
+        "title": "Website",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "failure",
+        "created": "2026-12-17T03:41:00Z",
+        "started": "2026-12-17T03:41:00Z",
+        "updated": "2026-12-17T03:41:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/2005",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 2001,
+        "workflow": "deploy.yml",
+        "name": "Website",
+        "title": "Website",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-17T00:56:00Z",
+        "started": "2026-12-17T00:56:00Z",
+        "updated": "2026-12-17T00:56:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/2001",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 1990,
+        "workflow": "deploy.yml",
+        "name": "Website",
+        "title": "Website",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-16T19:40:00Z",
+        "started": "2026-12-16T19:40:00Z",
+        "updated": "2026-12-16T19:40:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/1990",
+        "repo": "lasandola/politmap"
+      }
+    ],
+    "pruefen.yml": [
+      {
+        "id": 1104,
+        "workflow": "pruefen.yml",
+        "name": "Prüfen",
+        "title": "Prüfen",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-17T08:00:10Z",
+        "started": "2026-12-17T08:00:10Z",
+        "updated": "2026-12-17T08:01:10Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/1104",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 1103,
+        "workflow": "pruefen.yml",
+        "name": "Prüfen",
+        "title": "Prüfen",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-17T07:45:10Z",
+        "started": "2026-12-17T07:45:10Z",
+        "updated": "2026-12-17T07:46:10Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/1103",
+        "repo": "lasandola/politmap"
+      }
+    ],
+    "texte.yml": [
+      {
+        "id": 3002,
+        "workflow": "texte.yml",
+        "name": "KI-Texte",
+        "title": "KI-Texte",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "in_progress",
+        "conclusion": null,
+        "created": "2026-12-17T07:56:00Z",
+        "started": "2026-12-17T07:56:00Z",
+        "updated": "2026-12-17T07:56:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/3002",
+        "repo": "lasandola/politmap"
+      },
+      {
+        "id": 3001,
+        "workflow": "texte.yml",
+        "name": "KI-Texte",
+        "title": "KI-Texte",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-17T06:08:00Z",
+        "started": "2026-12-17T06:08:00Z",
+        "updated": "2026-12-17T06:08:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/3001",
+        "repo": "lasandola/politmap"
+      }
+    ],
+    "inhalte.yml": [
+      {
+        "id": 4001,
+        "workflow": "inhalte.yml",
+        "name": "Inhalte",
+        "title": "Inhalte",
+        "event": "workflow_dispatch",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-17T06:58:00Z",
+        "started": "2026-12-17T06:58:00Z",
+        "updated": "2026-12-17T06:58:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/4001",
+        "repo": "lasandola/politmap"
+      }
+    ],
+    "nachkontrolle.yml": [],
+    "audit.yml": [
+      {
+        "id": 6001,
+        "workflow": "audit.yml",
+        "name": "Sicherheit",
+        "title": "Sicherheit",
+        "event": "pull_request",
+        "branch": "main",
+        "status": "completed",
+        "conclusion": "success",
+        "created": "2026-12-17T07:27:00Z",
+        "started": "2026-12-17T07:27:00Z",
+        "updated": "2026-12-17T07:27:00Z",
+        "attempt": 1,
+        "url": "https://github.com/lasandola/politmap/actions/runs/6001",
+        "repo": "lasandola/politmap"
+      }
+    ]
+  },
+  "jobs": {
+    "1002": [
+      {
+        "name": "plan",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:30:00Z"
+      },
+      {
+        "name": "nr Legislatur 52 / run",
+        "status": "completed",
+        "conclusion": "skipped",
+        "completed": "2026-12-17T06:30:00Z"
+      },
+      {
+        "name": "sr Legislatur 52 / run",
+        "status": "completed",
+        "conclusion": "failure",
+        "completed": "2026-12-17T07:20:00Z"
+      },
+      {
+        "name": "Störungen",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:30:00Z"
+      }
+    ],
+    "1001": [
+      {
+        "name": "plan",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:30:00Z"
+      },
+      {
+        "name": "nr Legislatur 52 / run",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:25:00Z"
+      },
+      {
+        "name": "nr Legislatur 52 / release",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:30:00Z"
+      },
+      {
+        "name": "sr Legislatur 52 / run",
+        "status": "completed",
+        "conclusion": "failure",
+        "completed": "2026-12-17T06:24:00Z"
+      },
+      {
+        "name": "ueberwachung / site",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:40:00Z"
+      }
+    ],
+    "2010": [
+      {
+        "name": "decide",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:30:00Z"
+      },
+      {
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:30:00Z"
+      },
+      {
+        "name": "upload",
+        "status": "completed",
+        "conclusion": "failure",
+        "completed": "2026-12-17T07:30:00Z",
+        "steps": [
+          {
+            "name": "Hochladen",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Rauchtest",
+            "conclusion": "skipped"
+          }
+        ]
+      }
+    ],
+    "2009": [
+      {
+        "name": "decide",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:30:00Z"
+      },
+      {
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T06:30:00Z"
+      },
+      {
+        "name": "upload",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T07:22:00Z",
+        "steps": [
+          {
+            "name": "Hochladen",
+            "conclusion": "success"
+          },
+          {
+            "name": "Rauchtest",
+            "conclusion": "success"
+          },
+          {
+            "name": "Rauchtest einordnen",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "name": "check / site",
+        "status": "completed",
+        "conclusion": "success",
+        "completed": "2026-12-17T07:35:00Z"
+      }
+    ]
+  },
+  "stoerungen": {
+    "version": "1.1.0",
+    "retryMinutes": 30,
+    "scopes": {
+      "zeitplan-plan": {
+        "title": "Zeitplan, Planung",
+        "retry": null
+      },
+      "zeitplan-nr": {
+        "title": "Zeitplan, Nationalrat",
+        "retry": null
+      },
+      "zeitplan-sr": {
+        "title": "Zeitplan, Ständerat",
+        "retry": null
+      },
+      "texte-zurueckgehalten-nr": {
+        "title": "KI-Text zurückgehalten, Nationalrat",
+        "retry": null
+      },
+      "texte-zurueckgehalten-sr": {
+        "title": "KI-Text zurückgehalten, Ständerat",
+        "retry": null
+      },
+      "website-bau": {
+        "title": "Website, Bau und Prüfung",
+        "retry": null
+      },
+      "website-upload": {
+        "title": "Website, Upload",
+        "retry": "deploy.yml"
+      },
+      "ueberwachung": {
+        "title": "Überwachung der Website",
+        "retry": "ueberwachung.yml"
+      },
+      "ki-texte": {
+        "title": "KI-Texte",
+        "retry": "texte.yml"
+      },
+      "inhalte": {
+        "title": "Inhalte aus der Redaktion",
+        "retry": null
+      },
+      "nachkontrolle-nr": {
+        "title": "Nachkontrolle Nationalrat",
+        "retry": "nachkontrolle.yml"
+      },
+      "nachkontrolle-sr": {
+        "title": "Nachkontrolle Ständerat",
+        "retry": "nachkontrolle.yml"
+      }
+    }
+  },
+  "issues": [
+    {
+      "number": 81,
+      "title": "Störung: Website, Upload (Hosting nicht erreichbar)",
+      "url": "https://github.com/lasandola/politmap/issues/81",
+      "created": "2026-12-17T04:12:00Z",
+      "updated": "2026-12-17T07:31:00Z",
+      "comments": 3,
+      "scope": "website-upload",
+      "klass": "B",
+      "since": "2026-12-17T03:41:00Z",
+      "count": 5,
+      "lastRun": 2010,
+      "what": "Hosting nicht erreichbar (keine Verbindung zum Hosting). Klasse B (Betrieb).",
+      "action": "Status des Hostings und in Plesk Sperren für fremde Adressen (Fail2Ban, Firewall) prüfen, danach den Lauf neu starten (docs/betrieb.md, Notfall).",
+      "fix": null
+    },
+    {
+      "number": 80,
+      "title": "Störung: Zeitplan, Ständerat (Prüfbericht rot, nichts veröffentlicht)",
+      "url": "https://github.com/lasandola/politmap/issues/80",
+      "created": "2026-12-17T06:25:00Z",
+      "updated": "2026-12-17T07:21:00Z",
+      "comments": 1,
+      "scope": "zeitplan-sr",
+      "klass": "A",
+      "since": "2026-12-17T06:24:00Z",
+      "count": 2,
+      "lastRun": 1002,
+      "what": "Prüfbericht rot, nichts veröffentlicht. Klasse A (Datenfehler oder unbekannt).",
+      "action": "Prüfbericht in der Zusammenfassung lesen (Zeitplan: Artefakt diagnose-<rat>). Online bleibt der letzte gute Stand.",
+      "fix": null
+    }
+  ],
+  "reference": {
+    "total": 11,
+    "confirmed": 0
+  },
+  "online": 2009,
+  "rollback": [
+    {
+      "id": 2007,
+      "created": "2026-12-17T06:12:00Z",
+      "url": "https://github.com/lasandola/politmap/actions/runs/2007"
+    },
+    {
+      "id": 2001,
+      "created": "2026-12-17T00:56:00Z",
+      "url": "https://github.com/lasandola/politmap/actions/runs/2001"
+    }
+  ],
+  "rerun": {
+    "id": 1002,
+    "workflow": "zeitplan.yml",
+    "name": "Zeitplan",
+    "title": "Zeitplan (Prüfen)",
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "status": "completed",
+    "conclusion": "failure",
+    "created": "2026-12-17T07:00:40Z",
+    "started": "2026-12-17T07:00:40Z",
+    "updated": "2026-12-17T07:00:40Z",
+    "attempt": 1,
+    "url": "https://github.com/lasandola/politmap/actions/runs/1002",
+    "repo": "lasandola/politmap"
+  },
+  "errors": {}
+}
