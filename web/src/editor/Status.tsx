@@ -1,5 +1,4 @@
 import { type ReactNode, type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { BrandMark, BrandName } from '../layout/BrandMark'
 import { type Session, loadStatus, startAction } from './api'
 import {
   type ActionType,
@@ -24,7 +23,7 @@ import {
   timeline,
   when,
 } from './statusModel'
-import { ViewSwitch } from './ViewSwitch'
+import { RedNav } from './RedNav'
 import { type View, viewPath } from './view'
 
 // Seite «Status» der Redaktion (M18, Tafel DSStatus vom 17.12.2026): auf einen Blick, ob alles
@@ -139,33 +138,10 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
       </a>
       <div className="sd-brand on-brand">
         <header className="sd-header">
-          <div className="sd-pill">
-            <div className="sd-pill-l">
-              <a className="brand sd-logo" href="/" aria-label="Politmap, zur Website">
-                <BrandMark className="brand-mark" />
-                <BrandName name="Politmap" />
-              </a>
-              <ViewSwitch view="status" onSwitch={onSwitch} glass />
-            </div>
-            <div className="sd-pill-r">
-              <span className="sd-who">{session?.mode === 'local' ? 'Lokal' : 'Redaktion'}</span>
-              {session?.mode === 'server' && (
-                <a className="sd-konto" href={`${import.meta.env.BASE_URL}konto`}>
-                  Konto
-                </a>
-              )}
-            </div>
-          </div>
+          <RedNav view="status" onSwitch={onSwitch} session={session} />
         </header>
         <section className="sd-hero" aria-labelledby="sd-h1">
           <div className="sd-wrap sd-hero-in">
-            <nav aria-label="Brotkrume" className="sd-crumb">
-              <a href={viewPath('seiten')}>Redaktion</a>
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="sd-crumb-i">
-                <path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span aria-current="page">Status</span>
-            </nav>
             <div className="sd-kaps">
               <span className="sd-kap">Status</span>
               <span className="sd-upd">{data ? `${fetchedText(data, now)} · jede Minute neu` : 'wird geladen'}</span>

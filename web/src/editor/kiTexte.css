@@ -1,4 +1,4 @@
-/* Editor: Umschalter Seitentexte | KI-Texte und Ansicht «KI-Texte» (nur editor.html).
+/* Editor: Umschalter in der Seitenleiste und Ansicht «KI-Texte» (nur editor.html).
    Präfix ed- bzw. ki-, damit nichts mit der Website kollidiert. Farben, Schrift und Ecken aus den
    Variablen der Website (styles.css, docs/ui.md): roter Kopf nur oben, Daten auf weissen Karten,
    Bedienung Cornflower, Status mit Wort und nie nur mit Farbe, kein Grün und kein Orange.
@@ -13,11 +13,6 @@
 }
 .ed-switch a:hover { background: var(--surface); color: var(--ink); }
 .ed-switch a[aria-current='page'] { background: var(--primary); color: var(--on-primary); }
-.ed-switch.is-on-brand { background: rgb(255 255 255 / 12%); border-color: var(--on-brand-faint); }
-.ed-switch.is-on-brand a { color: var(--on-brand); min-height: 36px; }
-.ed-switch.is-on-brand a:hover { background: rgb(255 255 255 / 16%); color: var(--on-brand); }
-.ed-switch.is-on-brand a[aria-current='page'] { background: #ffffff; color: var(--cornflower); }
-.ed-head { gap: 8px; flex-wrap: wrap; }
 
 /* --- Seite ---------------------------------------------------------------------------------------- */
 .ki-page {
@@ -47,16 +42,8 @@ html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bott
 
 /* --- Roter Kopf (kompakt) --------------------------------------------------------------------------- */
 .ki-band { padding: 12px 0 16px; }
-.ki-top { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
-.ki-kicker { font: 700 15px var(--font); color: var(--on-brand); }
-.ki-top-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ki-top-link, .ki-top-user { font: 600 14px var(--font); color: var(--on-brand-sec); }
-.ki-top-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; }
-.ki-top-btn {
-  min-height: 44px; padding: 6px 14px; border-radius: var(--r-pill); border: 1px solid var(--on-brand-line);
-  background: transparent; color: var(--on-brand); font: 600 14px var(--font); cursor: pointer; white-space: nowrap;
-}
-.ki-top-btn:hover, .ki-top-btn[aria-expanded='true'] { background: rgb(255 255 255 / 16%); }
+/* Navigation: RedNav (editor.css); die Popover hängen an .ki-top */
+.ki-top { position: relative; }
 .ki-titlerow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin: 10px 0 12px; }
 .ki-h1 { font: 800 clamp(28px, 3vw, 38px)/1.05 var(--font); letter-spacing: -0.01em; margin: 0; }
 .ki-sub { margin: 4px 0 0; font-size: 14px; color: var(--on-brand-sec); }
@@ -541,10 +528,6 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
   /* Lange Knopftexte («Von Grund auf neu schreiben lassen») brechen um statt seitlich zu überlaufen */
   .ki-btn { white-space: normal; }
   .ki-band { padding: 8px 0 10px; }
-  .ki-kicker { font-size: 14px; white-space: nowrap; }
-  /* Kopf schmal wie im Entwurf: ohne Umschalter (die Seitentexte haben keine Handy-Ansicht) und ohne
-     «Jetzt veröffentlichen» (nach dem Speichern in der Leiste unten) */
-  .ki-top-tools .ed-switch { display: none; }
   .ki-titlerow { margin: 6px 0 8px; }
   .ki-h1 { font-size: 26px; }
   .ki-sub { font-size: 13px; }
@@ -568,6 +551,7 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
   .ki-kcard-h { padding-inline: 14px 12px; }
   .ki-draft-row { flex-wrap: nowrap; gap: 8px; padding-block: 8px; }
   .ki-draft-what { flex: 1 1 auto; }
+  /* ohne «Jetzt veröffentlichen» in der Navigation (nach dem Speichern in der Leiste unten) */
   .ki-draft-last, .ki-lg, .ki-hide-s, .ki-lbl { display: none; }
   .ki-btn.ki-only-s { display: inline-flex; }
   .ki-sm { display: inline; }
@@ -584,11 +568,11 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
   .ki-prog-act > .ki-btn.ki-primary, .ki-prog-act > .ki-run { flex: 1 1 auto; }
   .ki-prog-act > .ki-run .ki-btn { width: 100%; }
   .ki-prog-msg { display: none; }
-  .ki-pop { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+  .ki-pop { left: 0; right: 0; width: auto; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ki-btn, .ki-seg button, .ki-filters button, .ki-ri, .ki-lsw, button.ki-stext, .ki-navbtn, .ki-top-btn {
+  .ki-btn, .ki-seg button, .ki-filters button, .ki-ri, .ki-lsw, button.ki-stext, .ki-navbtn {
     transition: background-color var(--motion-feedback), box-shadow var(--motion-feedback), border-color var(--motion-feedback);
   }
   .ki-pen { transition: opacity var(--motion-feedback); }
