@@ -42,13 +42,21 @@ TRANSLATION_KINDS = (
 @dataclass(frozen=True)
 class ReasonRules:
     """Auswertung der Begründung der KI-Prüfung (ai_check.reason, seit 0.20.4, docs/texte.md
-    «Begründung der KI-Prüfung»). ok_endings: Wendungen als Folge ganzer Wörter in
-    Kleinbuchstaben; markers: reguläre Ausdrücke ohne Gross-/Kleinschreibung."""
+    «Begründung der KI-Prüfung»). word: Wort (regulärer Ausdruck); ignore_at_end: Zeichen, die
+    am Ende nicht zählen; sentence_break: Satzgrenze (regulärer Ausdruck); quotes: Paare aus
+    öffnendem und schliessendem Zitatzeichen; ok_phrases und ok_prefixes: Wendungen als Folge
+    ganzer Wörter in Kleinbuchstaben; markers: reguläre Ausdrücke ohne Gross-/Kleinschreibung.
+    Ohne word oder ohne ok_phrases gilt Regel 1 nicht, ohne markers Regel 2 nicht."""
 
-    ok_endings: tuple[tuple[str, ...], ...] = ()
-    negations: frozenset[str] = frozenset()
+    word: re.Pattern | None = None
+    ignore_at_end: str = ""
+    sentence_break: re.Pattern | None = None
+    quotes: tuple[tuple[str, str], ...] = ()
+    ok_phrases: tuple[tuple[str, ...], ...] = ()
+    ok_prefixes: tuple[tuple[str, ...], ...] = ()
+    dismissed_detail: str = ""
     markers: tuple[re.Pattern, ...] = ()
-    unclear_detail: str = "KI-Begründung widersprüchlich"
+    unclear_detail: str = ""
 
 
 @dataclass(frozen=True)
@@ -453,28 +461,65 @@ class TextSettings:
 
     @cached_property
     def check_reason(self) -> ReasonRules:
-        """ai_check.reason (seit 0.20.4): Wendungen für ein Urteil ok am Ende der Begründung,
-        Wörter der Verneinung davor, Zeichen einer Selbstkorrektur und der kurze Text eines
-        Hinweises ai_unclear. Ohne Eintrag wirkt nichts davon (wie vor 0.20.4)."""
+        """ai_check.reason (seit 0.20.4): Wort, Zeichen am Ende, Satzgrenze, Zitatzeichen und
+        Wendungen für ein Urteil ok im letzten Satz der Begründung, Zeichen einer
+        Selbstkorrektur, die Texte für einen verworfenen Befund und für ai_unclear. Ohne
+        Eintrag wirkt nichts davon (wie vor 0.20.4). Ungültige Werte beenden den Lauf."""
         raw = (self.raw.get("ai_check") or {}).get("reason") or {}
-        endings = []
-        for phrase in raw.get("ok_endings") or []:
-            words = tuple(re.findall(r"[^\W_]+", str(phrase).casefold()))
-            if not words or " ".join(words) != " ".join(str(phrase).casefold().split()):
-                raise SystemExit(f"ai_check.reason.ok_endings: «{phrase}» nur Wörter")
-            endings.append(words)
-        markers = []
-        for pattern in raw.get("unclear_markers") or []:
+        if not raw:
+            return ReasonRules()
+
+        def pattern(key: str, flags: int = 0) -> re.Pattern | None:
+            value = raw.get(key)
+            if value is None:
+                return None
             try:
-                markers.append(re.compile(str(pattern), re.IGNORECASE))
+                return re.compile(str(value), flags)
             except re.error as e:
-                raise SystemExit(f"ai_check.reason.unclear_markers: «{pattern}»: {e}") from e
-        detail = str(raw.get("unclear_detail") or ReasonRules.unclear_detail).strip()
+                raise SystemExit(f"ai_check.reason.{key}: «{value}»: {e}") from e
+
+        word = pattern("word")
+        phrases_raw = raw.get("ok_phrases") or []
+        if phrases_raw and word is None:
+            raise SystemExit("ai_check.reason.word fehlt (nötig für ok_phrases)")
+
+        def phrases(key: str) -> tuple[tuple[str, ...], ...]:
+            out = []
+            for phrase in raw.get(key) or []:
+                text = str(phrase).casefold()
+                words = tuple(word.findall(text)) if word else ()
+                if not words or " ".join(words) != " ".join(text.split()):
+                    raise SystemExit(f"ai_check.reason.{key}: «{phrase}» nur Wörter")
+                out.append(words)
+            return tuple(out)
+
+        quotes = []
+        for pair in raw.get("quotes") or []:
+            if not isinstance(pair, str) or len(pair) != 2:
+                raise SystemExit(f"ai_check.reason.quotes: «{pair}» braucht genau zwei Zeichen")
+            quotes.append((pair[0], pair[1]))
+        markers = []
+        for value in raw.get("unclear_markers") or []:
+            try:
+                markers.append(re.compile(str(value), re.IGNORECASE))
+            except re.error as e:
+                raise SystemExit(f"ai_check.reason.unclear_markers: «{value}»: {e}") from e
+        unclear = str(raw.get("unclear_detail") or "").strip()
+        dismissed = str(raw.get("dismissed_detail") or "").strip()
+        if markers and not unclear:
+            raise SystemExit("ai_check.reason.unclear_detail fehlt (nötig für unclear_markers)")
+        if phrases_raw and not dismissed:
+            raise SystemExit("ai_check.reason.dismissed_detail fehlt (nötig für ok_phrases)")
         return ReasonRules(
-            ok_endings=tuple(endings),
-            negations=frozenset(str(x).casefold() for x in raw.get("negations") or []),
+            word=word,
+            ignore_at_end=str(raw.get("ignore_at_end") or ""),
+            sentence_break=pattern("sentence_break"),
+            quotes=tuple(quotes),
+            ok_phrases=phrases("ok_phrases"),
+            ok_prefixes=phrases("ok_prefixes"),
+            dismissed_detail=dismissed,
             markers=tuple(markers),
-            unclear_detail=detail,
+            unclear_detail=unclear,
         )
 
     @property

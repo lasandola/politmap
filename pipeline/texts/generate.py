@@ -47,7 +47,15 @@ from .checks import (
 )
 from .llm import AnswerPending, EndpointError, LlmClient, ModelError, Usage
 from .markers import clean_sentences, marker_pattern
-from .reasons import OK, UNCLEAR, UNCLEAR_CHECK, UNCLEAR_ISSUE, UNQUOTED, reason_outcome
+from .reasons import (
+    UNCLEAR,
+    UNCLEAR_CHECK,
+    UNQUOTED,
+    as_dismissed,
+    as_unclear,
+    ok_sentence,
+    reason_outcome,
+)
 from .settings import TEXT_KINDS, TRANSLATION_KINDS, Model, TextSettings, render
 from .source import BusinessSource, normalize
 from .store import new_review
@@ -101,8 +109,6 @@ VERDICTS = ("ok", "contradiction", "new_fact")
 ISSUES = (
     "contradiction",
     "new_fact",
-    # Begründung widersprüchlich (seit 0.20.4, reasons.py): immer Hinweis ai_unclear, sperrt nie
-    UNCLEAR_ISSUE,
     "unsupported",
     "number",
     "unattributed",
@@ -205,22 +211,26 @@ def _check_validator(ids: list[str], kinds: bool = False):
 
 def _as_findings(x: dict, settings: TextSettings) -> dict:
     """Urteil der engen Prüfung in der inneren Form (verdict ok/problem, findings). Seit
-    texts.yaml 0.20.4 mit der Begründung ausgewertet (reasons.reason_outcome): Nennt reason
-    am Ende selbst ein Urteil ok, gilt ok; zeigt reason eine Selbstkorrektur, wird der Befund
-    ein Hinweis ai_unclear mit kurzem Text (ai_check.reason.unclear_detail) statt reason."""
+    texts.yaml 0.20.4 mit der Begründung ausgewertet (reasons.py): Ist der letzte Satz von
+    reason nur ein Urteil ok (ok_sentence), gilt ok, und der Befund steht unter dismissed (mit
+    dem Satz unter okSentence); zeigt reason eine Selbstkorrektur (reason_outcome), trägt der
+    Befund unclear (später ai_unclear, ohne Nachfrage). reason bleibt unverändert."""
     if x["verdict"] == "ok":
         return {"id": x["id"], "verdict": "ok", "findings": []}
     reason = (x.get("reason") or "").strip()
-    outcome = reason_outcome(reason, settings)
-    if outcome == OK:
-        return {"id": x["id"], "verdict": "ok", "findings": []}
-    finding = {
-        "issue": UNCLEAR_ISSUE if outcome == UNCLEAR else x["verdict"],
-        "words": x.get("words") or "",
-        "explanation": settings.check_reason.unclear_detail if outcome == UNCLEAR else reason,
-    }
+    finding = {"issue": x["verdict"], "words": x.get("words") or "", "explanation": reason}
     if x.get("kind") in TRANSLATION_KINDS:
         finding["kind"] = x["kind"]
+    sentence = ok_sentence(reason, settings)
+    if sentence is not None:
+        return {
+            "id": x["id"],
+            "verdict": "ok",
+            "findings": [],
+            "dismissed": [{**finding, "okSentence": sentence}],
+        }
+    if reason_outcome(reason, settings) == UNCLEAR:
+        finding["unclear"] = True
     return {"id": x["id"], "verdict": "problem", "findings": [finding]}
 
 
@@ -1550,6 +1560,11 @@ def _confirm(
     stats = {"asked": 0, "confirmed": 0, "dismissed": 0, "failed": 0}
     limit = settings.check_max_confirm
     for f in findings:
+        if f.get("check") == UNCLEAR_CHECK:
+            # Begründung widersprüchlich (reasons.py): keine Folgeabfrage, bleibt für die Redaktion
+            stats["notAsked"] = stats.get("notAsked", 0) + 1
+            kept.append({**f, "confirmation": f"nicht gestellt ({UNCLEAR_NOT_ASKED})"})
+            continue
         if f.get("unconfirmable"):
             stats["notAsked"] = stats.get("notAsked", 0) + 1
             kept.append({**f, "confirmation": f"nicht gestellt ({f['unconfirmable']})"})
@@ -1586,6 +1601,8 @@ def _confirm(
 # Befunde ohne Prüfgegenstand: keine zweite Meinung, sie sperren direkt (P8)
 # UNQUOTED kommt aus reasons.py (derselbe Text vor der Erklärung, ai-tidy erkennt ihn)
 NO_FINDING = "Urteil «problem» ohne Angabe eines Befunds"
+# Befund ai_unclear: keine zweite Meinung (reasons.py, Review vom 17.12.2026)
+UNCLEAR_NOT_ASKED = "KI-Begründung widersprüchlich"
 
 
 def _take_verdict(x: dict, text: str, found: dict, problem: set) -> None:
@@ -1619,8 +1636,10 @@ def ai_check(
     danach noch Urteile, gilt das Geschäft als nicht geprüft (ModelError, der Verbrauch aller
     Aufrufe zählt). Gespeichert werden die Urteile contradiction und new_fact als Befunde
     (ai_contradiction, ai_new_fact); ein Urteil ok ist kein Befund, auch mit Wörtern oder Grund.
-    Seit 0.20.4 zählt die Begründung (reasons.py): Nennt sie am Ende selbst ein Urteil ok, ist es
-    keiner; zeigt sie eine Selbstkorrektur, ist es ein Hinweis ai_unclear unter notes. Mit
+    Seit 0.20.4 zählt die Begründung (reasons.py): Ist ihr letzter Satz nur ein Urteil ok, ist
+    es keiner, der Befund steht unverändert unter dismissed (dismissedBy reason_ok); zeigt sie
+    eine Selbstkorrektur, heisst er ai_unclear (shortDetail, originalCheck) und sperrt wie jeder
+    Befund seiner Sprache, ohne Nachfrage und ohne zweite Meinung. Mit
     ai_check.confirm folgt zu jedem Befund eine zweite Meinung desselben Modells, höchstens
     ai_check.max_confirm Aufrufe. Verwerfen darf sie nur mit einer wörtlichen Stelle aus Quelle oder
     Belegen, die der Code nachprüft (_confirm_validator); verworfene Befunde stehen unter
@@ -1677,6 +1696,8 @@ def judge_sentences(
         if (only is None or i in only) and not (where[i][0] == base and where[i][1] in hand_base)
     ]
     found: dict[str, list[dict]] = {i: [] for i in ids}
+    # Urteil ok im letzten Satz der Begründung (reasons.ok_sentence): Befund nach dismissed
+    reason_ok: dict[str, list[dict]] = {i: [] for i in ids}
     problem: set[str] = set()
     usage = Usage()
     follow_up = {"rounds": 0, "sentences": 0}
@@ -1723,8 +1744,12 @@ def judge_sentences(
             for x in (_as_findings(y, settings) for y in data["sentences"]):
                 la, kind, n = where[x["id"]]
                 text = record["texts"][la][kind][n - 1]["text"]
+                # Ein Befund mit widersprüchlicher Begründung (unclear) bekommt keine Nachfrage
+                # (reasons.py): Er bleibt, wie er ist, für die Redaktion stehen.
                 unquoted = [
-                    y for y in x["findings"] if not quoted_in_sentence(y.get("words"), text)
+                    y
+                    for y in x["findings"]
+                    if not y.get("unclear") and not quoted_in_sentence(y.get("words"), text)
                 ]
                 if unquoted and not last:
                     # Befund mit Wörtern, die nicht im Satz stehen: Urteil verwerfen und
@@ -1734,6 +1759,7 @@ def judge_sentences(
                     unquoted_total += len(unquoted)
                     continue
                 _take_verdict(x, text, found, problem)
+                reason_ok[x["id"]] += x.get("dismissed") or []
                 held.pop(x["id"], None)
             judged = {x["id"] for x in data["sentences"]} - retry
             asked = [i for i in asked if i not in judged]
@@ -1747,7 +1773,25 @@ def judge_sentences(
             # Ohne vollständiges Urteil gilt das Geschäft als nicht geprüft: weitere
             # Sprachen nicht mehr prüfen (Kosten)
             raise ModelError(f"{checker.key}: ohne Urteil: {', '.join(asked)}", usage)
+
+    def item_for(x: dict, lang: str, kind: str, n: int) -> dict:
+        words = (x.get("words") or "").strip()
+        detail = x["explanation"].strip()
+        item = {
+            "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
+            "lang": lang,
+            "text": kind,
+            "sentence": n,
+            "detail": f"«{words}»: {detail}" if words else detail,
+        }
+        if x.get("kind"):
+            item["kind"] = x["kind"]
+        if x.get("unconfirmable"):
+            item["unconfirmable"] = x["unconfirmable"]
+        return as_unclear(item, settings) if x.get("unclear") else item
+
     findings = []
+    dismissed_by_reason = []
     for sid in ids:
         lang, kind, n = where[sid]
         items = found[sid] or (
@@ -1755,21 +1799,11 @@ def judge_sentences(
             if sid in problem
             else []
         )
-        for x in items:
-            words = (x.get("words") or "").strip()
-            detail = x["explanation"].strip()
-            item = {
-                "check": f"ai_{x['issue']}" if x.get("issue") in ISSUES else "ai_other",
-                "lang": lang,
-                "text": kind,
-                "sentence": n,
-                "detail": f"«{words}»: {detail}" if words else detail,
-            }
-            if x.get("kind"):
-                item["kind"] = x["kind"]
-            if x.get("unconfirmable"):
-                item["unconfirmable"] = x["unconfirmable"]
-            findings.append(item)
+        findings += [item_for(x, lang, kind, n) for x in items]
+        dismissed_by_reason += [
+            as_dismissed(item_for(x, lang, kind, n), x["okSentence"], settings)
+            for x in reason_ok[sid]
+        ]
     # Sprachen ausserhalb von ai_check.blocking_languages: jeder Befund ist ein Hinweis (seit
     # 0.14.0 fr und it, Messlauf 4 vom 12.12.2026). Sperrt fr oder it, dann nur Sachfehler
     # (ai_check.blocking_kinds); Wortwahl und Auslassungen sind Hinweise. Dort immer sperren:
@@ -1779,12 +1813,12 @@ def judge_sentences(
     base = settings.base_language
 
     def is_note(x: dict) -> bool:
-        # Widersprüchliche Begründung (seit 0.20.4): Hinweis in jeder Sprache, auch in de
-        if x["check"] == UNCLEAR_CHECK or x["lang"] not in blocking_langs:
+        # ai_unclear (seit 0.20.4) wie der Befund, der er war (originalCheck): in de sperrend
+        if x["lang"] not in blocking_langs:
             return True
         return (
             x["lang"] != base
-            and x["check"] == "ai_contradiction"
+            and x.get("originalCheck", x["check"]) == "ai_contradiction"
             and bool(x.get("kind"))
             and x["kind"] not in blocking
             and not x.get("unconfirmable")
@@ -1806,7 +1840,8 @@ def judge_sentences(
         "sentences": len(ids),
         "findings": findings,
         "notes": notes,
-        "dismissed": dismissed,
+        # Verworfen nach der Begründung (dismissedBy reason_ok) und von der zweiten Meinung
+        "dismissed": sorted(dismissed_by_reason + dismissed, key=_finding_order(settings)),
         "confirm": confirm,
         "followUp": follow_up if follow_up["rounds"] else None,
         "usage": usage,
@@ -1914,7 +1949,8 @@ def review_record(
     der Befunde (correction.ai_rounds). Ohne schreibendes Modell (writer) nur die Prüfung.
     Korrigiert und neu übersetzt wird nur bei review.status unreviewed: Einen von Menschen
     geprüften oder abgelehnten Text ändert kein Modell (wie decide). Befunde in Textarten mit
-    Eingriff von Hand (review.kinds) gehen nicht an die Korrektur.
+    Eingriff von Hand (review.kinds) und Befunde ai_unclear (widersprüchliche Begründung,
+    reasons.py) gehen nicht an die Korrektur.
 
     Nach der Korrektur laufen Regeln und die ganze KI-Prüfung noch einmal (nicht, wenn die
     Korrektur nichts geändert hat); was dann an Befunden bleibt, sperrt. Scheitert der
@@ -1928,7 +1964,12 @@ def review_record(
     first = record["checks"]["ai"]
     gen = record.get("generated") or {}
     held = intervened_kinds(record)
-    fixable = [x for x in first["findings"] if x.get("text") not in held]
+    # ai_unclear geht nie an die Korrektur (reasons.py): Er bleibt für die Redaktion stehen
+    fixable = [
+        x
+        for x in first["findings"]
+        if x.get("text") not in held and x.get("check") != UNCLEAR_CHECK
+    ]
     if (
         not fixable
         or (record.get("review") or {}).get("status", "unreviewed") != "unreviewed"
@@ -2003,7 +2044,9 @@ def rewrite_kinds(
     und nur, wenn jeder Befund fail an einer Textart hängt (wie bei der Freigabe pro Textart).
     Ein Befund ohne Textart, etwa ein Zitat, das nicht in der Quelle steht, lässt sich durch
     neues Schreiben nicht beheben. Nie eine Textart mit Eingriff von Hand (review.kinds); die
-    KI-Prüfung muss für alle Textarten ohne Eingriff aktuell sein (ai_current).
+    KI-Prüfung muss für alle Textarten ohne Eingriff aktuell sein (ai_current). Ein Befund
+    ai_unclear (widersprüchliche Begründung, reasons.py) ist kein Grund zum Neuschreiben: Er
+    bleibt für die Redaktion stehen.
 
     Nicht übersetzt (untranslated_reason, die deutsche Fassung war gesperrt): Es gibt weder
     Übersetzung noch KI-Prüfung. Neu geschrieben werden die Textarten mit Regelbefund fail in
@@ -2040,9 +2083,9 @@ def rewrite_kinds(
     if not all(ai_current(record, k, settings) for k in free):
         return ()
     failing = fail_findings(record, settings)
-    blocked = {x.get("text") for x in failing}
-    if not failing or not blocked <= set(TEXT_KINDS):
+    if not failing or not {x.get("text") for x in failing} <= set(TEXT_KINDS):
         return ()
+    blocked = {x.get("text") for x in failing if x.get("check") != UNCLEAR_CHECK}
     if forced is None:
         wanted = blocked
     else:
@@ -2135,7 +2178,9 @@ def rewrite_record(
     stage = "write"
     try:
         system, user = write_messages(src, record["facts"], base, settings)
-        user += "\n\n" + rewrite_hint(record, settings, kinds, findings)
+        # Hinweis ohne ai_unclear: Die Begründung ist nicht belastbar (reasons.py)
+        hint = [x for x in findings if x.get("check") != UNCLEAR_CHECK]
+        user += "\n\n" + rewrite_hint(record, settings, kinds, hint)
         data, u = writer_client.complete_json(
             writer, system, user, TEXTS_SCHEMA, "texts", _validate_texts
         )

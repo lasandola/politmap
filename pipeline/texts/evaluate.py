@@ -56,7 +56,7 @@ from .generate import (
     sentence_ids,
 )
 from .llm import LlmClient, ModelError, Usage, make_client
-from .reasons import reason_outcome
+from .reasons import DISMISSED_BY, OK, reason_outcome
 from .settings import TEXT_KINDS, Model, TextSettings
 
 MESSUNG = DATA / "texts" / "messung"
@@ -422,10 +422,10 @@ def verify_check(
                     or x.get("kind") in settings.check_blocking_kinds
                     or not quoted_in_sentence(x.get("words"), text)
                 )
-                # Begründung wie im Lauf (seit 0.20.4, reasons.py): ok am Ende oder
-                # Selbstkorrektur sperren nicht
+                # Begründung wie im Lauf (seit 0.20.4, reasons.py): Ist der letzte Satz nur ein
+                # Urteil ok, sperrt der Befund nicht; ai_unclear sperrt in de weiter
                 if blocks and x["verdict"] != "ok":
-                    blocks = reason_outcome(x.get("reason"), settings) is None
+                    blocks = reason_outcome(x.get("reason"), settings) != OK
                 if x["verdict"] != "ok" and blocks:
                     flags.setdefault(x["id"], []).append(
                         {
@@ -469,8 +469,10 @@ def production_check(
     for x in ai.get("findings", []):
         kept.setdefault(sid(x), []).append(item(x))
         raw.setdefault(sid(x), []).append(item(x))
+    # Roh heisst vor der zweiten Meinung: ohne Befunde, die schon die Begründung verwarf
     for x in ai.get("dismissed", []):
-        raw.setdefault(sid(x), []).append(item(x))
+        if x.get("dismissedBy") != DISMISSED_BY:
+            raw.setdefault(sid(x), []).append(item(x))
     return raw, kept, Usage.from_dict(ai.get("usage")), []
 
 

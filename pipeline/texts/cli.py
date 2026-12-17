@@ -98,6 +98,13 @@ def register(sub: argparse._SubParsersAction) -> None:
         help="Zeitdeckel: kein neues Geschäft, wenn die Zeit bis zu dieser Frist nicht mehr "
         "für eines reicht (Workflow: jetzt + budget.max_minutes_per_run). Ohne: kein Zeitdeckel",
     )
+    run.add_argument(
+        "--recheck",
+        action="store_true",
+        help="nur KI-Prüfung neu für Geschäfte, die in de durch einen KI-Befund gesperrt sind, "
+        "ohne Eingriff von Hand und mit älterer Prompt-Version (keine Texte, keine Korrektur; "
+        "nicht mit --set, --rewrite, --regenerate, --translate, --force, --replace-writer)",
+    )
     forced = run.add_mutually_exclusive_group()
     forced.add_argument(
         "--rewrite",
@@ -275,8 +282,9 @@ def _ai_tidy(args, settings) -> None:
     verb = "würde ändern" if args.dry_run else "geändert"
     print(
         f"ai-tidy ({verb}): {result['businesses']} Geschäfte; Befunde: {t['findingsOk']} "
-        f"entfernt (Urteil ok in der Begründung), {t['findingsUnclear']} zu Hinweisen "
-        f"ai_unclear; Hinweise: {t['notesOk']} entfernt, {t['notesUnclear']} gekürzt (ai_unclear)"
+        f"verworfen (Urteil ok im letzten Satz der Begründung, nach checks.ai.dismissed), "
+        f"{t['findingsUnclear']} ai_unclear (sperren weiter); Hinweise: {t['notesOk']} "
+        f"verworfen, {t['notesUnclear']} ai_unclear"
     )
     for x in result["released"]:
         before = ", ".join(x["before"]) or "nichts"
@@ -308,8 +316,22 @@ def _forced_kinds(args) -> tuple[tuple[str, ...] | None, tuple[str, ...] | None]
 
 
 def _run(args, settings) -> None:
+    if args.recheck and (
+        args.set
+        or args.rewrite is not None
+        or args.regenerate
+        or args.translate is not None
+        or args.force
+        or args.replace_writer
+    ):
+        raise SystemExit(runner.RECHECK_EXCLUSIVE)
     rewrite, translate = _forced_kinds(args)
-    sel = _selection(args, settings)
+    if args.recheck:
+        # Neuprüfung: erst die fälligen Geschäfte der Auswahl, dann --limit (docs/texte.md)
+        full = runner.select(settings, snapshots=args.snapshot, session=args.session, ids=args.ids)
+        sel = runner.select_recheck(full, settings, limit=args.limit)
+    else:
+        sel = _selection(args, settings)
     writer = settings.model(args.writer or settings.default("writer"))
     checker = settings.model(args.checker or settings.default("checker"))
     result = runner.run(
@@ -324,6 +346,7 @@ def _run(args, settings) -> None:
         rewrite=rewrite,
         deadline=args.deadline,
         translate=translate,
+        recheck=args.recheck,
     )
     summary = runner.summary_markdown(result, settings)
     if args.summary:

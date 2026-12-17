@@ -247,7 +247,8 @@ def _why(record: dict, kind: str, kr: KindRelease, settings: TextSettings) -> li
 def _findings(record: dict, settings: TextSettings, names=None) -> list[dict]:
     """Befunde fail und warn aus Regeln und KI-Prüfung, mit Bezeichnung, «hard» und
     «overridden» (harter Befund überall, wo er gilt, von Hand übersteuert). Das Detail nennt
-    keine Namen (person_name speichert nur «nennt ein Ratsmitglied»)."""
+    keine Namen (person_name speichert nur «nennt ein Ratsmitglied»); mit shortDetail (ai_unclear,
+    seit 0.20.4) steht dieser kurze Text statt der Begründung."""
     checks = record.get("checks") or {}
     out = []
     for source, items in (
@@ -270,7 +271,8 @@ def _findings(record: dict, settings: TextSettings, names=None) -> list[dict]:
                     "lang": x.get("lang"),
                     "kind": x.get("text"),
                     "sentence": x.get("sentence"),
-                    "detail": x.get("detail") or "",
+                    # ai_unclear: kurzer Anzeigetext, die Begründung bleibt in der Datei
+                    "detail": x.get("shortDetail") or x.get("detail") or "",
                 }
             )
     return out
