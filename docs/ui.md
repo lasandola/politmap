@@ -433,3 +433,26 @@ Tokens:
   `scripts/nuggets.test.mjs`; Keyframes statisch in `styles.css`, Werte nur als CSS-Variablen (CSP).
 - Frage und Text stehen immer im HTML (Vorrendern), das Bild entsteht erst beim Öffnen. Escape
   schliesst. Texte in `web/src/content/seiten/nuggets.json` (Editor), Baustein `viz/Nugget.tsx`.
+
+## Redaktion: Dashboard KI-Texte
+
+Nur im Editor (`web/src/editor/kiTexte.css`, Bedienung in [inhalte.md](inhalte.md), «Dashboard
+KI-Texte»). Tokens der Website, Präfix `ki-`, hell und dunkel.
+
+- Eine Scrollfläche: am Desktop (ab 1100 px) Liste als klebende Leiste links (300 px), rechts das
+  Geschäft; darunter zwei Ansichten. Geschäftskopf klebt oben, die Köpfe der Karten darunter (ab
+  720 px); die Höhen messen `--ki-bh` und `--ki-draft-h`, `scroll-padding` hält den Fokus frei
+  (WCAG 2.4.11).
+- Sprachen nebeneinander (de, fr, it je eine Spalte, eine Zeile pro Satz); unter 900 px untereinander
+  mit Sprachmarke vor jedem Satz.
+- Im Entwurf heisst unterwegs: gestrichelt (Statusfeld «Entwurf: …», Schalter, Kartenrand, Marken in
+  der Liste) und immer mit Wort, nie nur Farbe. Akzentleiste links an der Karte: Cornflower für
+  freigeben, Sienna für ablehnen, grau gestrichelt für aufheben. Befund mit Linie statt Fläche, wenn
+  er im Entwurf übersteuert ist.
+- Meldung nach jeder Aktion unten rechts über der Leiste, dunkle Fläche mit «Rückgängig»; erscheint
+  mit 4 px Weg in `--motion-feedback`, ohne Bewegung bei `prefers-reduced-motion`.
+- Fortschritt nach dem Speichern als Schritte: erledigt gefüllt mit Haken, laufend gestrichelt,
+  fehlgeschlagen in Sienna mit Kreuz; am Handy nur der aktuelle Schritt («Schritt 2 von 4»).
+- Unter 720 px: Kopf ohne Umschalter und ohne «Jetzt veröffentlichen» (nach dem Speichern in der
+  Leiste), Filter als seitwärts scrollbare Zeile, «Ganzes Geschäft ablehnen» unter dem Titel, Leiste
+  mit Kurzform. Tippflächen 44 px, kleine Knöpfe 36 px (mit `pointer: coarse` 44 px).

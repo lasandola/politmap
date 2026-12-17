@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { type Session, loadSession } from './api'
 import { Editor } from './Editor'
-import { KiTexte } from './KiTexte'
-import type { Draft } from './kiModel'
+import { KiTexte, type Sent } from './KiTexte'
+import type { Draft, UndoStep } from './kiModel'
 import { type View, viewOf, viewPath } from './view'
 
 // Zwei Ansichten in einem Editor: Seitentexte (die echte Website zum Anklicken) und KI-Texte
@@ -15,6 +15,9 @@ export function EditorRoot() {
   const [submitted, setSubmitted] = useState<Record<string, string>>({})
   // Gestartete Läufe (Schlüssel runKey, Zeit ISO): Knopf gesperrt bis fertig oder neu geladen
   const [started, setStarted] = useState<Record<string, string>>({})
+  // Rückgängig-Stapel des Entwurfs und der zuletzt gesendete Entwurf (Fortschritt nach dem Speichern)
+  const [undo, setUndo] = useState<UndoStep[]>([])
+  const [sent, setSent] = useState<Sent | null>(null)
 
   useEffect(() => {
     loadSession().then(setSession, () => setSession(null))
@@ -45,6 +48,10 @@ export function EditorRoot() {
       setSubmitted={setSubmitted}
       started={started}
       setStarted={setStarted}
+      undo={undo}
+      setUndo={setUndo}
+      sent={sent}
+      setSent={setSent}
       onSwitch={onSwitch}
     />
   ) : (

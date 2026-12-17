@@ -219,6 +219,31 @@ def test_dashboard_states_for_error_source_and_rejection(stored, export):  # noq
     assert {k["state"] for k in rejected["kinds"].values()} == {"abgelehnt"}
 
 
+def test_dashboard_all_kinds_rejected_counts_as_rejected(stored, export):  # noqa: F811
+    """«Ganzes Geschäft ablehnen» im Dashboard: drei Aktionen reject, review.status bleibt.
+    Das Geschäft zählt als «abgelehnt», nicht als «nichts»; zwei abgelehnte Textarten nicht."""
+    content = stored["content"]
+    record = store.load(20260001, content)
+    record["review"]["kinds"] = {
+        kind: {"status": "rejected", "date": "2026-12-16", "languages": []}
+        for kind in ("teaser", "summary")
+    }
+    store.write(record, content)
+    two = _entry(_build(stored, export), 20260001)
+    assert two["state"] == "nichts"
+    record["review"]["kinds"]["summaryEasy"] = {"status": "rejected", "date": "2026-12-16"}
+    store.write(record, content)
+    entry = _entry(_build(stored, export), 20260001)
+    assert entry["state"] == "abgelehnt"
+    assert entry["review"]["status"] != "rejected"
+    assert {k["state"] for k in entry["kinds"].values()} == {"abgelehnt"}
+    assert all(set(k["langs"].values()) == {"abgelehnt"} for k in entry["kinds"].values())
+    # Quelle geändert geht vor
+    record["source"]["hash"] = "sha256:alt"
+    store.write(record, content)
+    assert _entry(_build(stored, export), 20260001)["state"] == "quelle"
+
+
 def test_dashboard_is_deterministic(stored, export):  # noqa: F811
     assert _build(stored, export) == _build(stored, export)
     assert _build(stored, export, legislature=51)["businesses"][0]["id"] == 20110001
