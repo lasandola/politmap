@@ -254,7 +254,71 @@ def test_monitoring_workflow_checks_freshness_after_every_fixed_slot():
     assert "DEPLOY_PAUSED" in str(step["env"])
     zeitplan = load("zeitplan.yml")["jobs"]["ueberwachung"]
     assert zeitplan["permissions"] == {"contents": "read", "actions": "read"}
-    cond = zeitplan["if"]
-    assert "inputs.slot == '07:00'" in cond and "needs.plan.outputs.jobs != '[]'" in cond
+    # Im Zeitplan nur 07:00 (R4); jeden festen Termin prüft check in deploy.yml nach dem Upload
+    assert zeitplan["if"] == "always() && inputs.slot == '07:00'"
     check_job = load("deploy.yml")["jobs"]["check"]
     assert check_job["permissions"] == {"contents": "read", "actions": "read"}
+    assert "run_started_at" in check_job["with"]["schedule_start"]
+
+
+def test_after_upload_the_uploaded_slot_counts():
+    """R4: Nach dem Upload des Zeitplans von 13:30 (check in deploy.yml, 13:50) zählt 13:30, nicht
+    07:00: Ein Rat, dessen Abruf um 13:30 scheiterte, ist sofort gemeldet."""
+    days = session_days(SESSIONS, "sr")
+    now, start = utc("2026-12-17T12:50"), utc("2026-12-17T12:30:04")
+    assert last_slot(days, SETTINGS, now) == utc("2026-12-17T06:00")  # mit Toleranz
+    assert last_slot(days, SETTINGS, now, start) == utc("2026-12-17T12:30")
+    # Lauf aus «Prüfen» um 15:45: letzter Termin davor (13:30); nachts der Abend davor
+    later = utc("2026-12-17T15:00")
+    assert last_slot(days, SETTINGS, later, utc("2026-12-17T14:45")) == utc("2026-12-17T12:30")
+    assert last_slot(days, SETTINGS, utc("2026-12-17T23:20"), utc("2026-12-17T23:05")) == utc(
+        "2026-12-17T19:30"
+    )
+    # Start in der Zukunft (Uhr des Runners): höchstens jetzt
+    assert last_slot(days, SETTINGS, now, utc("2026-12-17T19:40")) == utc("2026-12-17T12:30")
+    # Erster Sessionstag, Lauf von 07:00: 07:00 zählt sofort
+    first = session_days(SESSIONS, "nr")
+    assert last_slot(first, SETTINGS, utc("2026-12-01T06:20"), utc("2026-12-01T06:00:03")) == (
+        utc("2026-12-01T06:00")
+    )
+
+    status = {"releases": [tag("nr", "2026-12-17T12:30:10"), tag("sr", "2026-12-17T06:00:09")]}
+    runs = [run(7, "2026-12-17T06:00:03"), run(8, "2026-12-17T12:30:04")]
+    jobs = {
+        7: {"nr Legislatur 52 / run": "success", "sr Legislatur 52 / run": "success"},
+        8: {"nr Legislatur 52 / run": "success", "nr Legislatur 52 / release": "success",
+            "sr Legislatur 52 / run": "failure"},
+    }  # fmt: skip
+    rels = [release(status["releases"][0], "2026-12-17T12:45")]
+    after = check(status, ABRUF, SETTINGS, now, FakeApi(runs, jobs, rels), start)
+    (error,) = after.errors
+    assert error.startswith("Rat sr, Termin 17.12. 13:30 nicht online")
+    assert after.lines == ["Rat nr, Termin 17.12. 13:30: online (Release vom 17.12. 13:30 online)"]
+    # Ohne Start (Toleranz): erst 07:00 geprüft, der Ausfall fiele erst um 20:30 auf
+    assert check(status, ABRUF, SETTINGS, now, FakeApi(runs, jobs, rels)).errors == []
+    # Ohne neue Abstimmungen (grüner Job, kein Release): auch nach dem Upload online
+    jobs[8]["sr Legislatur 52 / run"] = "success"
+    fine = check(status, ABRUF, SETTINGS, now, FakeApi(runs, jobs, rels), start)
+    assert fine.errors == []
+
+
+def test_cli_schedule_start(tmp_path):
+    status, abruf = tmp_path / "status.json", tmp_path / "abruf.json"
+    status.write_text(json.dumps({"releases": [tag("nr", "2026-12-17T06:00:09")]}), "utf-8")
+    abruf.write_text(json.dumps({"sessions": [SESSIONS[0]]}), "utf-8")
+    env = {"PATH": "/usr/bin:/bin", "GITHUB_API_URL": "http://127.0.0.1:9", "GH_TOKEN": "x",
+           "GITHUB_REPOSITORY": "o/r"}  # fmt: skip
+    cmd = [sys.executable, "-m", "deploy", "freshness", "--status", str(status), "--abruf",
+           str(abruf), "--now", "2026-12-17T12:50:00+00:00"]  # fmt: skip
+
+    def call(*extra):
+        return subprocess.run([*cmd, *extra], cwd=ROOT, env=env, capture_output=True, text=True)
+
+    assert call().returncode == 0  # 07:00 mit Toleranz: Release online
+    late = call("--schedule-start", "2026-12-17T12:30:04Z")
+    assert late.returncode == 1 and "Termin 17.12. 13:30 nicht online" in late.stdout
+    assert "Nach dem Upload des Zeitplan-Laufs von 2026-12-17T12:30Z" in late.stdout
+    empty = call("--schedule-start", "")  # Push, von Hand: wie ohne
+    assert empty.returncode == 0 and "Nach dem Upload" not in empty.stdout
+    bad = call("--schedule-start", "gestern")
+    assert bad.returncode == 0 and "::warning title=Frische::Start des Zeitplan-Laufs" in bad.stdout

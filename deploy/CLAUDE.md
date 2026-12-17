@@ -8,8 +8,10 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   Vor jedem Upload prüft `checks verify` genau diese Dateien mit den Rohdaten. Ohne grünen
   Prüfbericht kein Upload, online bleibt der letzte gute Stand (DECISIONS P12).
 - Den Zeitplan startet nur der Auslöser auf dem Hosting (`workflow_dispatch` mit `slot`), keine
-  GitHub-Crons. Die Überwachung läuft im Zeitplan jeden Tag nach 07:00, an Sessionstagen auch
-  nach 13:30 und 20:30 (nur wenn der Termin fällige Abrufe hat), und nach jedem Upload.
+  GitHub-Crons. Die Überwachung läuft im Zeitplan jeden Tag nach 07:00 und nach jedem Upload
+  (Job check in deploy.yml). Dort prüft sie nach einem Zeitplan-Lauf die Frische pro Rat für
+  dessen Termin (`schedule_start`); im Zeitplan selbst nur um 07:00, sonst hielte sie die Daten
+  auf («Website» startet erst nach dem ganzen Zeitplan).
 - An Sessionstagen startet der Auslöser alle 15 Minuten «Prüfen» (`pruefen.yml`, Vorabfrage);
   nur bei neuen Abstimmungen startet es den Zeitplan mit `trigger: pruefen`. Grundlage ist
   `data/abruf.json` der Website (`deploy abruf`). Fehler dort enden grün; Notfall: `PRUEFEN_PAUSED`.
@@ -20,6 +22,8 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
 - Fehlerklassen (M6): `deploy klasse` ordnet Fehler nach `config/stoerungen.yaml` ein. A rot sofort;
   B (Hosting, Anbieter, GitHub) zuerst grün mit `::warning::` und genau ein Nachversuch nach etwa
   30 Minuten über `nachversuch.yml`, erst der zweite Fehler ist rot; C (abgebrochen) nie rot.
+  Jeder Job mit `deploy klasse` lädt `stoerung-befunde/` als Artefakt `stoerung-<Bereich>` hoch
+  (Name eindeutig pro Job und Matrix-Eintrag), sonst sieht der Job «Störungen» nur grüne Jobs.
 - Störungen (M7): jeder Betriebs-Workflow endet mit dem Job «stoerung» (`stoerung.yml`, nur auf
   main, färbt nie rot). Ein Issue «Störung: …» pro Ursache (Markierung `<!-- stoerung … -->`),
   Kommentare höchstens alle `comment_min_hours`, der erste grüne Lauf schliesst. `issues: write`

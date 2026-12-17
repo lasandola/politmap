@@ -29,11 +29,12 @@ checks:
 releases:
   keep_hours: 48
 # Überwachung pro Rat (M8, 17.12.2026): An Sessionstagen muss pro Rat der letzte feste Termin
-# (session_times) online sein. Ein Termin zählt erst online_delay_minutes nach seiner Uhrzeit
-# (Abruf, Prüfung und Upload brauchen Zeit; die Überwachung im Zeitplan läuft vor dem Upload
-# ihres eigenen Termins und prüft so den vorherigen). Ebenso lange darf ein veröffentlichter
-# Release fehlen, bevor die Überwachung ihn meldet. Betrieb, nicht im Export; deploy/ liest den
-# Wert ohne YAML-Bibliothek (deploy/freshness.py): Blockschreibweise beibehalten.
+# (session_times) online sein. Nach dem Upload eines Zeitplan-Laufs (Job check in deploy.yml)
+# zählt der Termin dieses Laufs sofort. Sonst (Überwachung im Zeitplan um 07:00 vor dem Upload,
+# Push, von Hand) zählt ein Termin erst online_delay_minutes nach seiner Uhrzeit (Abruf, Prüfung
+# und Upload brauchen Zeit). Ebenso lange darf ein veröffentlichter Release fehlen, bevor die
+# Überwachung ihn meldet. Betrieb, nicht im Export; deploy/ liest den Wert ohne YAML-Bibliothek
+# (deploy/freshness.py): Blockschreibweise beibehalten.
 monitoring:
   online_delay_minutes: 90
 # Nachkontrolle abgeschlossener Sessionen (M10, 17.12.2026): `monitor recheck` ruft die

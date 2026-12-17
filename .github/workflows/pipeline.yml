@@ -8,7 +8,9 @@ name: Pipeline
 # nichts neu geladen) und prüft ihn ein zweites Mal ohne --text-findings (keine Schleife); nur
 # grün geht weiter. Exit 1 (Zahlen, Schema, Rohdaten) bleibt hart rot. Zurückgehaltene Texte
 # stehen in der Zusammenfassung (Nummer, Textart, Code) und als Befund stoerung-texte-
-# zurueckgehalten-<rat> für die Störung im Zeitplan (stoerung.yml).
+# zurueckgehalten-<rat>-leg<n> für die Störung im Zeitplan (stoerung.yml; Legislatur im Namen,
+# weil beim Legislaturwechsel zwei Einträge desselben Rats laufen). Der erste Prüfbericht mit
+# den Textbefunden bleibt auch bei grünem Lauf als Artefakt pruefbericht-textbefunde-<rat>-leg<n>.
 #
 # Von Hand mit refresh (Session-IDs) übernimmt build eine Korrektur, die die Nachkontrolle
 # gemeldet hat (docs/betrieb.md, «Nachkontrolle und Übernahme einer Korrektur»): mit gate (nur
@@ -201,20 +203,35 @@ jobs:
           fi
       # Zurückgehaltene KI-Texte (M2): Hinweis mit Nummer, Textart und Code, nie Satztext; Befund
       # für die Störung «KI-Text zurückgehalten» (ok ohne Texte, schliesst eine offene Störung).
+      # Legislatur im Namen von Befund und Artefakt (Review R10): Beim Legislaturwechsel laufen im
+      # Zeitplan zwei Einträge desselben Rats; der Bereich der Störung bleibt pro Rat.
       - name: Zurückgehaltene Texte melden
         if: steps.checks.outcome == 'success'
         env:
           COUNCIL: ${{ inputs.council }}
+          LEGISLATURE: ${{ inputs.legislature }}
         run: >
           python3 -m deploy textbefunde zurueckgehalten texte-zurueckhalten.json
           --scope "texte-zurueckgehalten-$COUNCIL" --befund stoerung-befunde
+          --legislature "$LEGISLATURE"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
         with:
-          name: stoerung-texte-zurueckgehalten-${{ inputs.council }}
+          name: stoerung-texte-zurueckgehalten-${{ inputs.council }}-leg${{ inputs.legislature || 'x' }}
           path: stoerung-befunde/
           retention-days: 1
           overwrite: true
+      # Erster Prüfbericht mit den Textbefunden (Exit 3) und die Liste, auch wenn der Lauf danach
+      # grün ist und darum keine Diagnose entsteht (Review R9): pruefbericht.json und .md wie im
+      # Artefakt diagnose-<rat>, ohne Export und Rohdaten.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles('pruefbericht-textbefunde/**') != '' }}
+        with:
+          name: pruefbericht-textbefunde-${{ inputs.council }}-leg${{ inputs.legislature || 'x' }}
+          path: |
+            pruefbericht-textbefunde/
+            texte-zurueckhalten.json
+          retention-days: 7
       - name: Release-Angaben bestimmen
         id: meta
         if: (inputs.command == 'run' || inputs.command == 'build') && hashFiles('data/last_run.json') != ''

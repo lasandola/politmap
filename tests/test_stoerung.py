@@ -138,6 +138,15 @@ def test_retry_inputs_exist_in_target_workflows():
          "hosting"),
         ("ueberwachung-browser", "::error title=Anzeige::/de/: keine Kennzahlen sichtbar", None,
          "anzeige"),
+        # R5: Anzeigefehler neben einem Ausfall bleibt A; Folgen eines Ausfalls bleiben B
+        ("ueberwachung-browser", "::error title=Anzeige::https://x/de/: CSP blockiert script-src "
+         "https://y/a.js\n::error title=Anzeige::/fr/: Status 503", None, "anzeige"),
+        ("ueberwachung-browser", "::error title=Anzeige::https://x/fr/: Programmfehler: x is not "
+         "defined\npage.goto: Timeout 60000ms exceeded.", None, "anzeige"),
+        ("ueberwachung-browser", "::error title=Anzeige::/de/: Status 503\n::error title=Anzeige::"
+         "/de/: App nicht gestartet, nur vorgerenderter Inhalt", None, "hosting"),
+        ("ueberwachung-browser", "::error title=Anzeige::/de/: Status 502", None, "hosting"),
+        ("rollback", "", None, "rollback"),
         ("ki-texte", "**Abbruch wegen eines technischen Fehlers:** EndpointError: 503", None,
          "anbieter"),
         ("ki-texte", "**Abbruch …:** SetupError: Modell fehlt", None, "vorabprobe"),
@@ -468,3 +477,135 @@ def test_stoerung_cli_off_main_does_nothing(tmp_path):
         cwd=ROOT, env=env, capture_output=True, text=True,
     )  # fmt: skip
     assert result.returncode == 0 and "nur auf main" in result.stdout
+
+
+# --- Befunde des Reviews (R3, R5, R7, R8, R10, R12) ----------------------------------------------
+
+
+def test_rollback_artifact_is_class_a_without_retry():
+    """R7: Stand eines Rollback-Laufs nicht ladbar (abgelaufen): sofort rot, kein Nachversuch."""
+    for attempt in (1, 2):
+        befund, lines, code = st.klasse(CFG, "website-upload", "rollback", attempt, "", None, [],
+                                        {})  # fmt: skip
+        assert (befund["state"], befund["reason"], code) == ("fail", "rollback", 1)
+        assert "Klasse A" in lines[0]
+
+
+def test_no_retry_issue_names_reason_instead_of_second_attempt():
+    """R7: Ohne Nachversuch (ziel_leeren) behauptet das Issue keinen gescheiterten zweiten
+    Versuch; nach einem echten zweiten Versuch sagt es das."""
+    api = FakeGitHub()
+    obs = [st.Observation("website-upload", "retry", "hosting")]
+    lines = st.schedule_retries(CFG, api, obs, run(), {"ziel_leeren": True})
+    assert obs[0].state == "fail" and obs[0].no_retry == "Lauf mit ziel_leeren"
+    assert "kein Nachversuch (Lauf mit ziel_leeren)" in lines[0]
+    st.report(CFG, api, obs, run())
+    (issue,) = api.issues.values()
+    assert "**Nachversuch:** keiner (Lauf mit ziel_leeren)." in issue["body"]
+    assert "zweite Versuch" not in issue["body"] and "ebenfalls" not in issue["body"]
+    # Echter zweiter Versuch (attempt 2): Befund fail aus deploy klasse
+    api = FakeGitHub()
+    st.report(CFG, api, [fail_obs()], run(attempt=2))
+    (issue,) = api.issues.values()
+    assert "Auch der zweite Versuch nach rund 30 Minuten scheiterte" in issue["body"]
+    # Klasse A nennt keinen Nachversuch
+    api = FakeGitHub()
+    st.report(CFG, api, [fail_obs(reason="zugang")], run(attempt=2))
+    assert "Nachversuch" not in next(iter(api.issues.values()))["body"]
+    # Start gescheitert: Grund im Issue
+    api = FakeGitHub(fail_dispatch=True)
+    obs = [st.Observation("website-upload", "retry", "hosting")]
+    st.schedule_retries(CFG, api, obs, run(), {})
+    assert obs[0].no_retry.startswith("Start gescheitert")
+
+
+def test_retry_of_both_councils_merges_to_beide():
+    """R3: Nachkontrolle NR und SR mit Klasse B: ein Nachversuch mit rat beide, beide Bereiche
+    bleiben retry (vorher nur rat=nr, SR ohne Nachversuch und ohne Issue)."""
+    api = FakeGitHub()
+    obs = [
+        st.Observation("nachkontrolle-nr", "retry", "abruf", retry_inputs={"rat": "nr"}),
+        st.Observation("nachkontrolle-sr", "retry", "abruf", retry_inputs={"rat": "sr"}),
+    ]
+    caller = {"rat": "beide", "sessions": "5214", "attempt": "1"}  # fmt: skip
+    lines = st.schedule_retries(CFG, api, obs, run("nachkontrolle.yml"), caller)
+    (dispatch,) = api.dispatches
+    assert dispatch[2]["workflow"] == "nachkontrolle.yml"
+    assert json.loads(dispatch[2]["eingaben"]) == {"rat": "beide", "sessions": "5214"}
+    assert [o.state for o in obs] == ["retry", "retry"]
+    assert all("rat=beide" in line for line in lines) and len(lines) == 2
+    # Nur ein Rat: nur dieser
+    api = FakeGitHub()
+    one = [st.Observation("nachkontrolle-sr", "retry", "abruf", retry_inputs={"rat": "sr"})]
+    st.schedule_retries(CFG, api, one, run("nachkontrolle.yml"), caller)
+    assert json.loads(api.dispatches[0][2]["eingaben"])["rat"] == "sr"
+
+
+def test_merge_retries_without_merge_rule_starts_one_per_input_set():
+    a, b = st.Observation("x", "retry"), st.Observation("y", "retry")
+    same = st.merge_retries(CFG, "deploy.yml", [(a, {"releases": "t1"}), (b, {"releases": "t1"})])
+    assert same == [({"releases": "t1"}, [a, b])]
+    split = st.merge_retries(CFG, "deploy.yml", [(a, {"releases": "t1"}), (b, {"releases": "t2"})])
+    assert split == [({"releases": "t1"}, [a]), ({"releases": "t2"}, [b])]
+
+
+def test_merge_only_for_kept_inputs(tmp_path):
+    path = tmp_path / "stoerungen.yaml"
+    cfg = json.loads(json.dumps(CFG))
+    cfg["workflows"]["nachkontrolle.yml"]["retry"]["merge"] = {"council": "beide"}
+    path.write_text(json.dumps(cfg), "utf-8")
+    with pytest.raises(ValueError, match="merge"):
+        st.load_config(path)
+    cfg = json.loads(json.dumps(CFG))
+    cfg["workflows"]["texte.yml"]["steps"] = {"x": "gibt-es-nicht"}
+    path.write_text(json.dumps(cfg), "utf-8")
+    with pytest.raises(ValueError, match="steps"):
+        st.load_config(path)
+
+
+def test_red_checks_step_means_unreadable_in_texte_but_new_finding_in_inhalte():
+    """R8: «KI-Texte mit checks prüfen» scheitert in texte.yml nur ohne Rohdaten (Exit 2)."""
+    red = [job("erzeugen", "failure", "KI-Texte mit checks prüfen")]
+    (texte,) = st.observe(CFG, "texte.yml", red, [])
+    assert (texte.state, texte.reason) == ("fail", "texte_nicht_pruefbar")
+    assert st.reason_class(CFG, texte.reason) == "A"
+    red = [job("pruefen", "failure", "KI-Texte mit checks prüfen")]
+    (inhalte,) = st.observe(CFG, "inhalte.yml", red, [])
+    assert inhalte.reason == "texte_befund"
+
+
+def test_texte_retry_drops_force_and_kinds():
+    """R12: Ein Nachversuch schreibt erzwungene Texte nicht noch einmal (doppelte Kosten)."""
+    api = FakeGitHub()
+    obs = [st.Observation("ki-texte", "retry", "anbieter")]
+    caller = {"session": "5216", "ids": "20264413", "mode": "run", "force": "regenerate",
+              "kinds": "summary", "publish": "direct"}  # fmt: skip
+    st.schedule_retries(CFG, api, obs, run("texte.yml"), caller)
+    sent = json.loads(api.dispatches[0][2]["eingaben"])
+    assert sent == {"session": "5216", "ids": "20264413", "mode": "run", "publish": "direct"}
+    for key in ("force", "kinds"):
+        with pytest.raises(ValueError, match="nicht erlaubt"):
+            st.validate_inputs(CFG, "texte.yml", json.dumps({key: "x"}))
+
+
+def test_withheld_texts_of_two_legislatures_do_not_overwrite(tmp_path):
+    """R10: Zwei Einträge desselben Rats (Legislaturwechsel): zwei Befunde, ein Bereich; ein
+    Befund in einer Legislatur bleibt fail, auch wenn die andere grün ist."""
+    befunde = tmp_path / "befunde"
+    for leg, entries in (("52", [{"business": 9, "kind": "summary", "lang": "de",
+                                  "code": "text_quote_not_found"}]), ("53", [])):  # fmt: skip
+        liste = tmp_path / f"liste-{leg}.json"
+        liste.write_text(json.dumps(entries), "utf-8")
+        result = subprocess.run(
+            [sys.executable, "-m", "deploy", "textbefunde", "zurueckgehalten", str(liste),
+             "--content", str(tmp_path), "--scope", "texte-zurueckgehalten-nr", "--befund",
+             str(befunde), "--legislature", leg],
+            cwd=ROOT, env={**os.environ, "GITHUB_STEP_SUMMARY": str(tmp_path / "s.md")},
+            capture_output=True, text=True,
+        )  # fmt: skip
+        assert result.returncode == 0, result.stderr
+    names = sorted(x.name for x in befunde.glob("*.json"))
+    assert names == ["texte-zurueckgehalten-nr-leg52.json", "texte-zurueckgehalten-nr-leg53.json"]
+    (obs,) = st.observe(CFG, "pipeline.yml", [], st.read_befunde(befunde, CFG))
+    assert (obs.scope, obs.state) == ("texte-zurueckgehalten-nr", "fail")
+    assert obs.details == ["- 9 summary (de): text_quote_not_found"]

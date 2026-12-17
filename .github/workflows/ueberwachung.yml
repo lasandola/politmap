@@ -4,10 +4,13 @@ name: Überwachung
 # mindestens 14 Tage gültig, Datenstand höchstens 8 Tage alt (ausserhalb der Sessionen läuft
 # der Zeitplan wöchentlich), an Sessionstagen pro Rat der letzte feste Termin online (M8,
 # deploy/freshness.py, Toleranz in config/schedule.yaml), Kennzahlen im Browser sichtbar
-# (Supervision AP3). Nach jedem festen Termin aus zeitplan.yml (07:00 jeden Tag, an
-# Sessionstagen auch 13:30 und 20:30; Auslöser auf dem Hosting) und nach jedem Upload (aus
-# deploy.yml). GitHub lässt eigene Startzeiten oft aus; darum hier keine eigene Startzeit. Ein
-# roter Lauf kommt per E-Mail.
+# (Supervision AP3). Jeden Tag nach 07:00 aus zeitplan.yml (Auslöser auf dem Hosting) und nach
+# jedem Upload (Job check in deploy.yml). GitHub lässt eigene Startzeiten oft aus; darum hier
+# keine eigene Startzeit. Ein roter Lauf kommt per E-Mail.
+# Frische pro Rat nach jedem festen Termin (Review R4): Lädt «Website» den Stand eines
+# Zeitplan-Laufs hoch, gibt der Job check dessen Start mit (schedule_start). Massgebend ist dann
+# der letzte Termin bis zu diesem Start, also der eben hochgeladene, statt des vorherigen. Der
+# Zeitplan wartet so nicht auf die Überwachung (an Sessionstagen 13:30 und 20:30).
 # Ohne Variable SITE_URL tut er nichts. Braucht keine Secrets; actions: read nur für die Läufe
 # des Zeitplans (Frische pro Rat).
 #
@@ -25,6 +28,10 @@ on:
         description: "Versuch (1; 2 = Nachversuch, Klasse B wird rot)"
         type: string
         default: "1"
+      schedule_start:
+        description: "Start (UTC, ISO) des Zeitplan-Laufs, dessen Stand eben hochgeladen wurde; leer = Termin mit Toleranz"
+        type: string
+        default: ""
   workflow_dispatch:
     inputs:
       attempt:
@@ -142,7 +149,8 @@ jobs:
           python3 -m deploy klasse --scope ueberwachung --area ueberwachung-browser
           --attempt "$ATTEMPT" --log "$RUNNER_TEMP/browser.log"
       # Pro Rat: letzter fester Termin einer laufenden Session online (deploy/freshness.py).
-      # Sessionstage aus data/abruf.json der Website, Läufe und Releases über die API.
+      # Sessionstage aus data/abruf.json der Website, Läufe und Releases über die API. Nach dem
+      # Upload eines Zeitplan-Laufs (SCHEDULE_START) der Termin dieses Laufs.
       # DEPLOY_PAUSED (Rollback): Die Website bleibt absichtlich stehen, darum keine Prüfung.
       # Zuletzt und auch nach einem roten Schritt davor, damit jeder Befund im Lauf steht.
       - name: Frische pro Rat
@@ -150,6 +158,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DEPLOY_PAUSED: ${{ vars.DEPLOY_PAUSED }}
+          SCHEDULE_START: ${{ inputs.schedule_start }}
         run: |
           if [ ! -f "$RUNNER_TEMP/status.json" ]; then
             echo "status.json nicht gelesen: Frische pro Rat nicht geprüft." | tee -a "$GITHUB_STEP_SUMMARY"
@@ -164,7 +173,7 @@ jobs:
             || rm -f "$RUNNER_TEMP/abruf.json"  # fehlt: Befund im Skript
           rc=0
           python3 -m deploy freshness --status "$RUNNER_TEMP/status.json" \
-            --abruf "$RUNNER_TEMP/abruf.json" > frische.txt || rc=$?
+            --abruf "$RUNNER_TEMP/abruf.json" --schedule-start "$SCHEDULE_START" > frische.txt || rc=$?
           cat frische.txt  # Befunde als ::error/::warning im Log
           sed -E 's/^::(error|warning) title=Frische::/**\1:** /' frische.txt >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"

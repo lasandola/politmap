@@ -13,7 +13,7 @@ python3 -m deploy prune-releases --releases <Datei> --tags <Datei> --live <statu
                                                     Releases und Tags zum Löschen (zeitplan.yml)
 python3 -m deploy assets <Liste> <Verzeichnis> <assets> --out <Datei>
                                                     alte Dateien in assets/ (upload.sh)
-python3 -m deploy freshness --status <status.json> --abruf <abruf.json>
+python3 -m deploy freshness --status <status.json> --abruf <abruf.json> [--schedule-start <ISO>]
                                                     Frische pro Rat (ueberwachung.yml)
 python3 -m deploy klasse --scope <Bereich> --area <Prüfstelle> --attempt <n> [--log <Datei>]
                                                     Fehlerklasse eines Schritts (M6)
@@ -101,6 +101,12 @@ def main() -> int:
     w.add_argument("--abruf", type=Path, required=True, help="data/abruf.json der Website")
     w.add_argument("--schedule", type=Path, default=SCHEDULE, help="config/schedule.yaml")
     w.add_argument("--now", default=None, help="UTC-Zeit ISO (Standard: jetzt), für Tests")
+    w.add_argument(
+        "--schedule-start",
+        default="",
+        help="Start des Zeitplan-Laufs, dessen Stand eben hochgeladen wurde (ISO, UTC): "
+        "massgebend ist der letzte Termin bis dahin (Job check in deploy.yml)",
+    )
     k = sub.add_parser("klasse", help="Fehlerklasse eines gescheiterten Schritts (M6)")
     k.add_argument("--scope", required=True, help="Bereich aus config/stoerungen.yaml")
     k.add_argument("--area", required=True, help="Prüfstelle (areas) aus config/stoerungen.yaml")
@@ -132,6 +138,11 @@ def main() -> int:
     tz.add_argument("liste", type=Path, help="checks verify --text-findings")
     tz.add_argument("--content", type=Path, default=Path("content/businesses"))
     tz.add_argument("--scope", default=None, help="Bereich für den Befund der Störung")
+    tz.add_argument(
+        "--legislature",
+        default="",
+        help="Legislatur im Dateinamen des Befunds (zwei Einträge desselben Rats im Zeitplan)",
+    )
     tz.add_argument("--befund", type=Path, default=None, help="Ordner der Befunde")
     args = parser.parse_args()
 
@@ -426,7 +437,10 @@ def _textbefunde(args) -> int:
             "label": "",
             "details": found,
         }
-        write_befund(args.befund, args.scope, befund)
+        name = args.scope
+        if args.legislature.isdigit():
+            name += f"-leg{args.legislature}"
+        write_befund(args.befund, name, befund)
     if entries:
         text = (
             f"{len(entries)} Texte von checks zurückgehalten (E1), Daten trotzdem veröffentlicht:"
@@ -465,7 +479,18 @@ def _freshness(args, parser) -> int:
         os.environ.get("GH_TOKEN", ""),
         os.environ.get("GITHUB_API_URL", "https://api.github.com"),
     )
-    result = check(status, abruf, settings, now, api)
+    start = None
+    if args.schedule_start:
+        try:
+            start = datetime.fromisoformat(args.schedule_start.replace("Z", "+00:00"))
+        except ValueError:
+            start = None
+        if start is None or start.tzinfo is None:
+            print("::warning title=Frische::Start des Zeitplan-Laufs unlesbar, Termin mit Toleranz")
+            start = None
+        else:
+            print(f"Nach dem Upload des Zeitplan-Laufs von {start.astimezone(UTC):%Y-%m-%dT%H:%MZ}")
+    result = check(status, abruf, settings, now, api, start)
     for line in result.lines:
         print(line)
     for warning in result.warnings:

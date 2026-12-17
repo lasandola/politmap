@@ -13,8 +13,11 @@ docs/betrieb.md, «Fehlerklassen und Störungen». Drei Teile:
   «Störung: …» des Schlüssels <Bereich>:<Klasse> oder ergänzt es (höchstens ein Kommentar pro
   Lauf, und nur nach comment_min_hours oder bei neuer Ursache; der Text oben im Issue wird immer
   nachgeführt). ok schliesst die offenen Issues des Bereichs mit Kommentar. retry startet den
-  Workflow «Nachversuch» (nachversuch.yml), höchstens einmal pro Ziel; ein zweiter Versuch
-  (attempt 2) plant nie einen weiteren. Gelingt der Start nicht, gilt der Bereich als fail.
+  Workflow «Nachversuch» (nachversuch.yml): ein Lauf pro Ziel und Eingabesatz; verschiedene
+  Werte derselben Eingabe führt retry.merge zusammen (Nachkontrolle: rat beide). Ein zweiter
+  Versuch (attempt 2) plant nie einen weiteren. Gibt es keinen Nachversuch (Start gescheitert,
+  ziel_leeren, mode compare), gilt der Bereich als fail, und das Issue nennt den Grund statt
+  eines gescheiterten zweiten Versuchs.
 - `nachversuch` (nachversuch.yml): wartet retry_minutes und startet den Ziel-Workflow mit
   attempt=2 und den übernommenen Eingaben (nur die aus config, nichts anderes).
 
@@ -81,6 +84,13 @@ def load_config(path: Path = CONFIG) -> dict:
                 raise ValueError(f"{path.name}: areas.{area}: unbekannte Ursache")
             for p in rule.get("patterns") or []:
                 re.compile(p)
+    for name, spec in cfg["workflows"].items():
+        for reason in (spec.get("steps") or {}).values():
+            if reason not in cfg["reasons"]:
+                raise ValueError(f"{path.name}: workflows.{name}.steps: unbekannte Ursache")
+        retry = spec.get("retry") or {}
+        if not set(retry.get("merge") or {}) <= set(retry.get("keep") or []):
+            raise ValueError(f"{path.name}: workflows.{name}.retry.merge nur für keep")
     return cfg
 
 
@@ -244,6 +254,8 @@ class Observation:
     label: str = ""
     details: list[str] = field(default_factory=list)
     retry_inputs: dict[str, str] = field(default_factory=dict)
+    # Klasse B ohne Nachversuch (schedule_retries): Grund für das Issue
+    no_retry: str = ""
 
     def klass(self, cfg: dict) -> str:
         return "B" if self.state == "retry" else reason_class(cfg, self.reason)
@@ -268,6 +280,10 @@ def observe(cfg: dict, workflow: str, jobs: list[dict], befunde: list[dict]) -> 
     Befund ok ergibt ok. Übersprungen oder abgebrochen (Klasse C): skip, keine Meldung.
     """
     scopes: dict[str, dict] = {}
+    steps = {
+        **(cfg.get("steps") or {}),
+        **((cfg["workflows"].get(workflow) or {}).get("steps") or {}),
+    }
 
     def slot(scope: str) -> dict:
         return scopes.setdefault(scope, {"jobs": [], "befunde": []})
@@ -297,7 +313,7 @@ def observe(cfg: dict, workflow: str, jobs: list[dict], befunde: list[dict]) -> 
                 for step in job.get("steps") or []:
                     if step.get("conclusion") == "failure":
                         name = str(step.get("name") or "")
-                        reason = cfg.get("steps", {}).get(name, "fehler")
+                        reason = steps.get(name, "fehler")
                         label = f"Schritt «{name[:80]}»"
                         break
                 if label:
@@ -320,24 +336,53 @@ def observe(cfg: dict, workflow: str, jobs: list[dict], befunde: list[dict]) -> 
 
 def retry_inputs(
     cfg: dict, workflow: str, target: str, caller_inputs: dict | None, extra: dict[str, str]
-) -> dict[str, str] | None:
-    """Eingaben für den Nachversuch von target; None: kein Nachversuch möglich."""
+) -> tuple[dict[str, str] | None, str]:
+    """Eingaben für den Nachversuch von target, sonst (None, Grund für das Issue)."""
     spec = (cfg["workflows"].get(target) or {}).get("retry")
     if spec is None:
-        return None
+        return None, f"{target} hat keinen Nachversuch"
     allowed = set(spec.get("keep") or []) | set(spec.get("set") or {})
     out: dict[str, str] = {}
     if target == workflow:
         given = caller_inputs if isinstance(caller_inputs, dict) else {}
         for key, value in (spec.get("never_if") or {}).items():
             if _text(given.get(key)) == value:
-                return None
+                return None, f"Lauf mit {key}" + ("" if value == "true" else f" {value}")
         for key in spec.get("keep") or []:
             if key in given and given[key] is not None:
                 out[key] = _text(given[key])
     out.update({k: str(v) for k, v in (spec.get("set") or {}).items()})
     out.update({k: v for k, v in extra.items() if k in allowed})
-    return out
+    return out, ""
+
+
+def merge_retries(
+    cfg: dict, target: str, items: list[tuple[Observation, dict[str, str]]]
+) -> list[tuple[dict[str, str], list[Observation]]]:
+    """Nachversuche eines Ziels: gleiche Eingaben ein Lauf; verschiedene Werte nur in Eingaben
+    mit retry.merge ergeben einen Lauf mit dem Wert aus merge (rat nr und sr: beide). Sonst
+    ein Lauf pro Eingabesatz (heute in keinem Ziel nötig)."""
+    sets: list[tuple[dict[str, str], list[Observation]]] = []
+    for obs, inputs in items:
+        for known, members in sets:
+            if known == inputs:
+                members.append(obs)
+                break
+        else:
+            sets.append((dict(inputs), [obs]))
+    if len(sets) <= 1:
+        return sets
+    merge = ((cfg["workflows"].get(target) or {}).get("retry") or {}).get("merge") or {}
+    merged: dict[str, str] = {}
+    for key in sorted({k for inputs, _ in sets for k in inputs}):
+        values = {inputs.get(key) for inputs, _ in sets}
+        if len(values) == 1:
+            merged[key] = str(values.pop())
+        elif key in merge:
+            merged[key] = str(merge[key])
+        else:
+            return sets
+    return [(merged, [obs for _, members in sets for obs in members])]
 
 
 def _text(value) -> str:
@@ -391,8 +436,16 @@ def render_body(cfg: dict, state: dict, obs: Observation, run: Run) -> str:
     cls = obs.klass(cfg)
     since = _time(state["since"]) or run.now
     what = reason["text"] + (f" ({obs.label})" if obs.label else "")
-    lines = [
-        f"**Was:** {what}. Klasse {cls} ({CLASS_TEXT[cls]}).",
+    lines = [f"**Was:** {what}. Klasse {cls} ({CLASS_TEXT[cls]})."]
+    if cls == "B" and obs.state == "fail":
+        if obs.no_retry:
+            lines.append(f"**Nachversuch:** keiner ({obs.no_retry}).")
+        elif run.attempt >= 2:
+            lines.append(
+                f"**Nachversuch:** Auch der zweite Versuch nach rund {cfg['retry_minutes']} "
+                "Minuten scheiterte."
+            )
+    lines += [
         f"**Seit:** {_zurich(since)} (Zürcher Zeit)",
         f"**Zuletzt:** {_zurich(run.now)}, [Lauf {run.run_id}]({run.url}); "
         f"Fehlläufe bisher: {state['count']}",
@@ -522,24 +575,36 @@ def report(cfg: dict, api, observations: list[Observation], run: Run) -> list[st
 def schedule_retries(
     cfg: dict, api, observations: list[Observation], run: Run, caller_inputs: dict | None
 ) -> list[str]:
-    """Nachversuche starten (höchstens einer pro Ziel); was nicht geht, wird fail."""
+    """Nachversuche starten: ein Lauf pro Ziel und Eingabesatz (merge_retries). Ohne
+    Nachversuch wird der Bereich fail, mit Grund (no_retry) für das Issue."""
     lines: list[str] = []
-    started: dict[str, bool] = {}
+    groups: dict[str, list[tuple[Observation, dict[str, str]]]] = {}
+
+    def title(obs: Observation) -> str:
+        return cfg["scopes"].get(obs.scope, {}).get("title", obs.scope)
+
+    def give_up(obs: Observation, why: str) -> None:
+        obs.state, obs.no_retry = "fail", why
+        lines.append(f"{title(obs)}: kein Nachversuch ({why}), als Störung gemeldet.")
+
     for obs in observations:
         if obs.state != "retry":
             continue
-        title = cfg["scopes"].get(obs.scope, {}).get("title", obs.scope)
         target = cfg["scopes"].get(obs.scope, {}).get("retry")
-        inputs = (
-            retry_inputs(cfg, run.workflow, target, caller_inputs, obs.retry_inputs)
-            if target and run.attempt < 2
-            else None
-        )
-        if inputs is None:
-            obs.state = "fail"
-            lines.append(f"{title}: kein Nachversuch möglich, als Störung gemeldet.")
+        if not target:
+            give_up(obs, "Bereich ohne Nachversuch")
             continue
-        if target not in started:
+        if run.attempt >= 2:
+            give_up(obs, "schon der zweite Versuch")
+            continue
+        inputs, why = retry_inputs(cfg, run.workflow, target, caller_inputs, obs.retry_inputs)
+        if inputs is None:
+            give_up(obs, why)
+            continue
+        groups.setdefault(target, []).append((obs, inputs))
+
+    for target, items in groups.items():
+        for inputs, members in merge_retries(cfg, target, items):
             try:
                 api.dispatch(
                     "nachversuch.yml",
@@ -550,16 +615,18 @@ def schedule_retries(
                         "failed_run": str(run.run_id),
                     },
                 )
-                started[target] = True
-                lines.append(
-                    f"{title}: Nachversuch von {target} in rund {cfg['retry_minutes']} Minuten "
-                    "geplant (Workflow «Nachversuch»)."
-                )
             except ApiError as error:
-                started[target] = False
-                lines.append(f"{title}: Nachversuch nicht gestartet ({error}).")
-        if not started[target]:
-            obs.state = "fail"
+                for obs in members:
+                    give_up(obs, f"Start gescheitert, {error}")
+                continue
+            shown = ", ".join(f"{k}={v}" for k, v in sorted(inputs.items()) if v)
+            for obs in members:
+                lines.append(
+                    f"{title(obs)}: Nachversuch von {target} in rund {cfg['retry_minutes']} "
+                    "Minuten geplant (Workflow «Nachversuch»"
+                    + (f", {shown}" if shown else "")
+                    + ")."
+                )
     return lines
 
 
