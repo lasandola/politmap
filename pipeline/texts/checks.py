@@ -274,9 +274,70 @@ def readability(text: str, lang: str, sentences: int) -> float | None:
     return None
 
 
+# Herkunft eines Satzes in content/businesses/<id>.yaml (seit config/texts.yaml 0.20.2): Den
+# Text hat die Redaktion geschrieben (apply-draft, docs/texte.md «Herkunft eines Satzes»). Zählt
+# in keinem Hash: Er ändert weder Text noch Beleg.
+HAND_KEY = "hand"
+
+
+def _without_hand(texts: dict) -> dict:
+    """texts ohne die Herkunft der Sätze (HAND_KEY), sonst unverändert: Dateien ohne Herkunft
+    ergeben dasselbe JSON wie bisher."""
+    out: dict = {}
+    for lang, kinds in texts.items():
+        if not isinstance(kinds, dict):
+            out[lang] = kinds
+            continue
+        out[lang] = {
+            kind: [
+                {k: v for k, v in s.items() if k != HAND_KEY} if isinstance(s, dict) else s
+                for s in sentences
+            ]
+            if isinstance(sentences, list)
+            else sentences
+            for kind, sentences in kinds.items()
+        }
+    return out
+
+
 def texts_hash(record: dict) -> str:
-    raw = json.dumps(record.get("texts") or {}, ensure_ascii=False, sort_keys=True)
+    """Hash aller Texte (checks.ai.textsHash), ohne die Herkunft der Sätze (hand)."""
+    texts = _without_hand(record.get("texts") or {})
+    raw = json.dumps(texts, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()[:12]
+
+
+def machine_sentence(sentence: dict) -> dict:
+    """Kopie eines Satzes ohne Herkunft von Hand: für Sätze, die ein Modell schreibt oder
+    übersetzt (Übersetzung, Korrektur, Neuschreiben)."""
+    return {k: v for k, v in sentence.items() if k != HAND_KEY}
+
+
+def written_languages(record: dict, kind: str, hand: list[str]) -> list[str]:
+    """Sprachen aus hand (H(K), gültig von Hand freigegeben, in dieser Folge), in denen die
+    Textart Sätze hat und jeder Satz hand: true trägt («von Menschen geschrieben», Export
+    review.kinds[K].written, docs/texte.md «Für den Export»)."""
+    out = []
+    for lang in hand:
+        sentences = _sentences(record, lang, kind)
+        if sentences and all(isinstance(s, dict) and s.get(HAND_KEY) is True for s in sentences):
+            out.append(lang)
+    return out
+
+
+def last_translation(record: dict, kind: str) -> dict | None:
+    """Letzter Eintrag translated der Textart in review.history (Folge der Liste), nach dem kein
+    Eintrag regenerated mehr folgt; None ohne solchen. Grundlage von review.kinds[K].translator
+    im Export (docs/texte.md «Für den Export»)."""
+    found = None
+    for x in (record.get("review") or {}).get("history") or []:
+        if not isinstance(x, dict):
+            continue
+        if x.get("action") == "regenerated":
+            found = None
+        elif x.get("kind") == kind and x.get("action") == "translated":
+            found = x
+    return found
 
 
 def _plain_sentences(sentences: list[dict] | None) -> list[dict]:

@@ -34,6 +34,7 @@ from .checks import (
     intervened_kinds,
     kind_hash,
     kind_hashes,
+    machine_sentence,
     quote_numbers,
     released_kinds,
     sentence_numbers,
@@ -731,7 +732,8 @@ def translate_record(
             pending.extend(e.paths)
             continue
         record["texts"][lang] = {
-            kind: [dict(s) for s in record["texts"][base].get(kind) or []] for kind in TEXT_KINDS
+            kind: [machine_sentence(s) for s in record["texts"][base].get(kind) or []]
+            for kind in TEXT_KINDS
         }
         for sid, text in texts.items():
             _set_translation(record, settings, sid, text)
@@ -1103,12 +1105,14 @@ def _replace(
             items, stats = clean_sentences(replace[sid], fields, settings.abbreviations(lang))
             for key in markers:
                 markers[key] += stats[key]
-            if items != [s]:
+            if items != [machine_sentence(s)]:
                 changed += 1
                 origin += [None] * len(items)
+                new.extend(items)
             else:
+                # Unverändert: Der Satz bleibt mit seiner Herkunft (hand)
                 origin.append(n)
-            new.extend(items)
+                new.append(s)
         record["texts"][lang][kind] = new
         origins[kind] = origin
     return changed, markers, origins
@@ -2031,7 +2035,7 @@ def rewrite_record(
             ids = []
             for kind in TEXT_KINDS if untranslated else kinds:
                 new = record["texts"][base][kind]
-                record["texts"].setdefault(lang, {})[kind] = [dict(s) for s in new]
+                record["texts"].setdefault(lang, {})[kind] = [machine_sentence(s) for s in new]
                 ids += [f"{lang}.{kind}.{n}" for n in range(1, len(new) + 1)]
             texts = _translate(src, record, settings, writer, writer_client, written, lang, ids)
             for sid, text in texts.items():
@@ -2259,8 +2263,9 @@ def translate_after_edit(
     Befunde der neu übersetzten Paare (Sprache, Textart) fallen weg, die neuen Urteile kommen
     dazu, die übrigen bleiben; Modell, Datum und Prompt-Version der bisherigen Prüfung bleiben,
     der Verbrauch kommt dazu. Verlauf: pro Textart ein Eintrag translated mit den übernommenen
-    (übersetzten) Sprachen. Der Verbrauch zählt immer (generated.usage, checks.ai.usage,
-    Protokoll)."""
+    (übersetzten) Sprachen und seit 0.20.2 dem Modell, das übersetzt hat (writer = Schlüssel,
+    model = Kennung). Die neuen Sätze tragen kein hand. Der Verbrauch zählt immer
+    (generated.usage, checks.ai.usage, Protokoll)."""
     record = copy.deepcopy(record)
     base = settings.base_language
     today = today or date.today().isoformat()
@@ -2305,7 +2310,7 @@ def translate_after_edit(
             break
         current = record["texts"].setdefault(lang, {})
         for k in lang_kinds:
-            current[k] = [dict(s) for s in german[k]]
+            current[k] = [machine_sentence(s) for s in german[k]]
         for sid, text in texts.items():
             _set_translation(record, settings, sid, text)
         done[lang] = ids
@@ -2316,7 +2321,17 @@ def translate_after_edit(
     taken = {k: v for k, v in taken.items() if v}
     history = record.setdefault("review", new_review()).setdefault("history", [])
     for k, langs in taken.items():
-        history.append({"date": today, "kind": k, "action": "translated", "languages": langs})
+        # Seit 0.20.2 mit dem Modell, das übersetzt hat (Export review.kinds[K].translator)
+        history.append(
+            {
+                "date": today,
+                "kind": k,
+                "action": "translated",
+                "languages": langs,
+                "writer": writer.key,
+                "model": writer.model,
+            }
+        )
     apply_rule_checks(record, settings, src, names)
     parts: dict[str, dict] = {}
     checked_pairs: set[tuple[str, str]] = set()

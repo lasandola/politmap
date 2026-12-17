@@ -23,16 +23,23 @@ Entscheid E1 vom 17.12.2026): Meldet die unabhängige Prüfung Befunde nur in Te
 zweiter Export genau diese Textarten dieser Geschäfte weg (load_withhold liest die Liste als
 reines JSON, ohne checks/ zu importieren). Vermerk: texts.checks.withheldByChecks, beim Teaser
 businesses[<id>].textsWithheldByChecks. Sonst ändert sich nichts.
+
+review.kinds[K] nennt seit config/texts.yaml 0.20.2 auch, wo die Redaktion den Text selbst
+geschrieben hat (written: jeder Satz mit hand: true, nur Sprachen aus H(K)) und, wenn die
+deutsche Fassung von Hand ist, welches Modell wann übersetzt hat (translator, aus dem letzten
+Verlaufseintrag translated der Textart). Die Website sagt damit «von Menschen geschrieben»
+statt «mit KI zusammengefasst».
 """
 
 import json
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from ..texts import store
-from ..texts.checks import names_for, release_state
+from ..texts.checks import last_translation, names_for, release_state, written_languages
 from ..texts.settings import TextSettings, load_text_settings
 from ..texts.source import BusinessSource, load_sources
 
@@ -95,6 +102,8 @@ def held_by_checks(exported: dict, wanted: dict[str, list[str]]) -> dict[str, li
     fehlt: Sie steht wie bisher nur unter checks.withheld."""
     own = set((exported.get("checks") or {}).get("withheld") or [])
     return {k: list(wanted[k]) for k in KINDS if k in wanted and k not in own}
+# Datum eines Verlaufseintrags (review.kinds[K].translator.date)
+_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
 def _sentences(record: dict, lang: str, kind: str, facts: dict[str, dict]) -> list[dict]:
@@ -106,6 +115,34 @@ def _sentences(record: dict, lang: str, kind: str, facts: dict[str, dict]) -> li
         }
         for sentence in record["texts"][lang].get(kind) or []
     ]
+
+
+def _date_text(value) -> str | None:
+    """Datum aus YAML (date oder Text) als ISO-Text."""
+    return value.isoformat() if isinstance(value, date) else value
+
+
+def _hand_kind(
+    record: dict, kind: str, hand: list[str], base: str, labels: dict[str, str] | None
+) -> dict:
+    """review.kinds[K] im Export: date, languages = H(K), dazu (seit config/texts.yaml 0.20.2)
+    written = die Sprachen aus H(K), in denen jeder Satz von Hand geschrieben ist (hand: true),
+    und translator = Modell und Datum der letzten Übersetzung von K (Verlauf translated mit
+    model), nur wenn die Ausgangssprache in written steht und eine Sprache des Exports nicht.
+    Beide nur, wenn es sie gibt (docs/texte.md «Für den Export»)."""
+    entry = ((record.get("review") or {}).get("kinds") or {}).get(kind) or {}
+    out: dict = {"date": entry.get("date"), "languages": hand}
+    written = written_languages(record, kind, hand)
+    if written:
+        out["written"] = written
+    if base in written and any(lang not in written for lang in LANGS):
+        last = last_translation(record, kind) or {}
+        model, day = last.get("model"), _date_text(last.get("date"))
+        if isinstance(model, str) and model and isinstance(day, str) and _DAY.fullmatch(day):
+            writer = last.get("writer")
+            label = (labels or {}).get(writer) if isinstance(writer, str) else None
+            out["translator"] = {"model": model, "label": label or model, "date": day}
+    return out
 
 
 def export_record(
@@ -131,7 +168,8 @@ def export_record(
     checks = record.get("checks") or {}
     review = record.get("review") or {}
     held = held or {}
-    state = release_state(record, settings or load_text_settings(), names=names, held=held)
+    settings = settings or load_text_settings()
+    state = release_state(record, settings, names=names, held=held)
     released, reason = state.released, state.reason
     if not released:
         return None, reason
@@ -164,12 +202,10 @@ def export_record(
         for kind in KINDS
     }
     # Gültig von Hand freigegebene Textarten (review.kinds), nur erschienene: Die Website
-    # zeigt «von Menschen geprüft» pro Textart und Sprache.
+    # zeigt «von Menschen geprüft» pro Textart und Sprache, seit 0.20.2 «von Menschen
+    # geschrieben» (written) und für Übersetzungen daraus das Modell (translator).
     hand = {
-        kind: {
-            "date": ((review.get("kinds") or {}).get(kind) or {}).get("date"),
-            "languages": langs,
-        }
+        kind: _hand_kind(record, kind, langs, settings.base_language, labels)
         for kind in released
         if (langs := state.kinds[kind].hand)
     }

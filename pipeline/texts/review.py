@@ -37,6 +37,12 @@ override. Neue Sätze hängen hinten an (Satznummer bis Anzahl + neue, lückenlo
 Hat die Datei error und danach eine Textart mit Satz in der Ausgangssprache und gültiger
 Freigabe von Hand, fällt error weg (Verlauf hand_text). Die Zusammenfassung nennt nur die
 Anzahl neuer Belege und «Text von Hand statt Fehler», nie Zitat oder Satztext.
+
+Herkunft eines Satzes (seit 0.20.2, Entscheid der Redaktion vom 17.12.2026): Ein angehängter
+Satz und ein ersetzter Satz mit anderem Text (ohne Leerraum am Rand verglichen) bekommen
+hand: true; ändert eine Bearbeitung nur die Belege, bleibt die bisherige Herkunft. Kein Hash
+zählt hand (lang_hash, kind_hash, texts_hash). Daraus rechnet der Export
+review.kinds[K].written.
 """
 
 import copy
@@ -49,6 +55,7 @@ from pathlib import Path
 
 from . import store
 from .checks import (
+    HAND_KEY,
     PERSON_NAME,
     apply_rule_checks,
     fail_findings,
@@ -620,10 +627,20 @@ def apply_business(
                         f"Geschäft {number}: {kind} {lang} Satz {n}: Beleg "
                         f"{', '.join(unknown)} steht nicht in der Belegliste"
                     )
-                sentence = {"text": e["text"].strip(), "facts": ids}
+                text = e["text"].strip()
+                sentence = {"text": text, "facts": ids}
+                # Herkunft (seit 0.20.2): Einen angehängten Satz und einen Satz mit anderem Text
+                # hat die Redaktion geschrieben; ändert sie nur die Belege, bleibt die bisherige
                 if n > len(old):
+                    sentence[HAND_KEY] = True
                     added.append(sentence)
                 else:
+                    previous = old[n - 1]
+                    if (
+                        previous.get(HAND_KEY) is True
+                        or text != str(previous.get("text") or "").strip()
+                    ):
+                        sentence[HAND_KEY] = True
                     new[n - 1] = sentence
             for n in sorted(deleted, reverse=True):
                 del new[n - 1]
