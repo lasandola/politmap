@@ -337,6 +337,95 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7  # Text steht auch in der Zusammenfassung des Laufs
 
+  # Upload ohne FTP, Etappe 1 (Konzept 17.12.2026, docs/betrieb.md): Nach grünem Prüfbericht
+  # dieselbe Website zusätzlich als signiertes Paket, Release website-<UTC> mit website.tar.gz,
+  # manifest.json (Herkunft, Prüfsummen) und manifest.sig (deploy/paket.py). Später holt das
+  # Hosting es selbst ab; bis dahin lädt «upload» weiter per FTP. Ohne Secret WEBSITE_SIGN_KEY
+  # (Environment «paket») nur Hinweis, kein Release. Hält nie etwas auf (continue-on-error) und
+  # zählt nicht für «Störungen». Es bleiben die neusten KEEP_PACKAGES Pakete; daten-… fasst der
+  # Job nie an. Die Dateien der Redaktion, die nur angemeldet ausgeliefert werden
+  # (redaktion/ki-texte.json, redaktion/quellen/), kommen nicht ins öffentliche Paket.
+  paket:
+    needs: [decide, build]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && vars.SITE_URL != ''
+      && needs.decide.outputs.mode == 'full' && needs.build.result == 'success'
+      && (github.event_name != 'workflow_dispatch' || inputs.upload)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    # Eigenes Environment «paket» (nur main, nur WEBSITE_SIGN_KEY): Der Hosting-Zugang bleibt
+    # allein im Job «upload» (Environment «hosting»).
+    environment: paket
+    permissions:
+      contents: write  # Release website-… anlegen und alte löschen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: deploy
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: website
+          path: site
+      - name: Paket bauen
+        id: bauen
+        env:
+          FP: ${{ needs.decide.outputs.fingerprint }}
+        run: |
+          set -o pipefail
+          tag="website-$(date -u +%Y%m%dT%H%M%SZ)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          python3 -m deploy paket bauen site --out "$RUNNER_TEMP/paket" --tag "$tag" \
+            --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --fingerprint "$FP" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      # Signatur mit openssl; der Schlüssel liegt nur kurz in einer Datei mit Rechten 0600. Das
+      # Log zeigt nur den öffentlichen Schlüssel, zum Vergleich mit dem Hosting.
+      - name: Signieren
+        id: signieren
+        env:
+          WEBSITE_SIGN_KEY: ${{ secrets.WEBSITE_SIGN_KEY }}
+        run: |
+          set -o pipefail
+          if [ -z "$WEBSITE_SIGN_KEY" ]; then
+            echo "::warning::Secret WEBSITE_SIGN_KEY fehlt (Environment paket): kein Paket veröffentlicht."
+            exit 0
+          fi
+          python3 -m deploy paket signieren "$RUNNER_TEMP/paket" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+      - name: Release anlegen
+        if: steps.signieren.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.bauen.outputs.tag }}
+        run: |
+          cd "$RUNNER_TEMP/paket"
+          gh release create "$TAG" website.tar.gz manifest.json manifest.sig \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --latest=false \
+            --notes "Website aus Lauf $GITHUB_RUN_ID für die Abholung durch das Hosting (Upload ohne FTP). Installiert wird sie nur mit gültiger Signatur."
+          echo "Release $TAG angelegt." >> "$GITHUB_STEP_SUMMARY"
+      - name: Alte Pakete löschen
+        if: steps.signieren.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : > releases.txt
+          for page in 1 2 3 4 5 6 7 8 9 10; do
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
+              --jq '.[] | "\(.id) \(.tag_name)"' > page.txt
+            [ -s page.txt ] || break
+            cat page.txt >> releases.txt
+          done
+          python3 -m deploy paket aufraeumen --releases releases.txt > delete.txt
+          # shellcheck disable=SC2034  # id nur zum Lesen der Zeile
+          while read -r id tag; do
+            if gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes; then
+              echo "Gelöscht: $tag"
+            else
+              echo "::warning::Altes Paket $tag nicht (ganz) gelöscht: Release oder Tag von Hand löschen."
+            fi
+          done < delete.txt
+
   # Einziger Job mit dem Hosting-Zugang: nur Dateien hochladen und das Ergebnis prüfen.
   upload:
     needs: [decide, build]

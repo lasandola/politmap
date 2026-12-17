@@ -244,6 +244,28 @@ Wunsch vom 17.12.2026, Entscheid E6 der Projektleitung vom 17.12.2026: verschieb
 
 **Grenzen:** Die Statusseite kennt nur, was Metanet meldet. Eine Sperre von Verbindungen aus GitHub (17.12.2026) steht nicht dort: Dann bleibt es bei Klasse B «Hosting nicht erreichbar».
 
+## Upload ohne FTP (im Aufbau)
+
+Das Hosting sperrt immer wieder Verbindungen einzelner GitHub-Rechner auf den FTP-Port (17.12.2026, Klasse B «Hosting nicht erreichbar»). Darum holt das Hosting die Website künftig selbst bei GitHub ab, über HTTPS wie der Auslöser. Drei Etappen: 1. Paket als Release, FTP läuft weiter; 2. Abholskript auf dem Hosting im Probemodus; 3. Umschalten auf Versionsordner (der Dokumentstamm ist eine Verknüpfung auf den aktiven Ordner, Umschalten und Zurück in einem Schritt), FTP nach zwei Wochen ohne Störung entfernen.
+
+**Etappe 1, Job «paket» in `deploy.yml`:** Nach grünem Prüfbericht und nur auf `main` packt er das Artefakt `website` (`python3 -m deploy paket bauen`, `deploy/paket.py`) und legt den Release `website-<UTC>` an, nie als «Latest»:
+
+| Datei | Inhalt |
+| --- | --- |
+| `website.tar.gz` | Die gebaute Website, reproduzierbar (sortiert, ohne Besitzer, alle Dateien mit der Zeit des Tags) |
+| `manifest.json` | `format`, `tag`, `created`, `commit`, `run`, `fingerprint`, `checks` (`passed`), Grösse und SHA-256 des Archivs, pro Datei Grösse und SHA-256 |
+| `manifest.sig` | Ed25519-Signatur über genau die Bytes von `manifest.json`, Base64 |
+
+- Im Paket dürfen keine Verknüpfungen und keine Pfade mit `..` stehen, und nichts, was dem Hosting gehört (`pruefung.json*`, `.well-known/`, `cgi-bin/`, `.politmap-*`); sonst bricht der Bau ab.
+- Die Dateien der Redaktion, die online nur `index.php` nach der Anmeldung ausliefert (`redaktion/ki-texte.json`, `redaktion/quellen/`), kommen nie ins öffentliche Paket; `manifest.json` nennt sie unter `omitted`. Wie sie ohne FTP aufs Hosting kommen, ist für Etappe 2 offen.
+- Signiert wird mit openssl und dem Secret `WEBSITE_SIGN_KEY` (32 Bytes Seed, Base64) aus dem eigenen Environment «paket» (nur `main`), damit der Hosting-Zugang allein im Job «upload» bleibt. Der Schlüssel liegt nur kurz in einer Datei mit Rechten 0600; das Log zeigt den öffentlichen Schlüssel zum Vergleich mit dem Hosting. Fehlt das Secret, endet der Job mit Hinweis ohne Release.
+- Es bleiben die neusten `KEEP_PACKAGES` (5) Releases `website-…`, ältere löscht der Job samt Tag (`gh release delete --cleanup-tag`). Releases `daten-…` fasst er nie an; alle anderen Workflows wählen nur `daten-…` und lesen alle Seiten der Release-Liste.
+- Der Job hält nichts auf (`continue-on-error`) und zählt nicht für «Störungen».
+
+**Schlüssel einrichten (einmalig, Projektleitung):** Auf GitHub unter Settings → Environments das Environment «paket» anlegen, Deployment branches nur `main`. `deploy/website-schluessel.php` in den Ordner `zeitplan/` auf dem Hosting kopieren und als geplante Aufgabe «PHP-Skript ausführen» mit Benachrichtigung «Nicht benachrichtigen» einmal mit «Jetzt ausführen» starten (über den Webserver gibt das Skript nichts aus). Es legt den öffentlichen Schlüssel in `zeitplan/.website-public-key` ab und zeigt den geheimen Teil einmal an. Diesen im Environment «paket» als Secret `WEBSITE_SIGN_KEY` eintragen, dann die Aufgabe löschen. Gibt es den Schlüssel schon, bricht das Skript ab; ein neuer Schlüssel (`--neu`) macht alle bisherigen Pakete ungültig.
+
+**Für Etappe 2 und 3 festgehalten:** Das Abholskript prüft jeden Eintrag des Archivs gegen `manifest.json` (nur dort genannte Dateien und ihre Elternordner, kein `..`, kein absoluter Pfad), bevor es entpackt. Es nimmt nicht blind das neuste Paket: nach einem Rollback oder einem Lauf nur mit `status` muss der Stand zu `data/status.json` und `fingerprint` passen. Beim Umschalten auf einen neuen Versionsordner übernimmt es `pruefung.json`, `.well-known/`, die Dateien unter `omitted` und die Dateien in `assets/` der letzten `ASSET_KEEP_DAYS` Tage (offene Tabs).
+
 ## Auslöser des Datenabrufs auf dem Hosting
 
 GitHub verwirft geplante Läufe unter Last ohne Meldung (7.12.2026: 12:30 und 13:30 fielen aus). Darum startet eine geplante Aufgabe in Plesk den Workflow «Zeitplan» über die API (Entscheid 7.12.2026). Das Skript `deploy/zeitplan-ausloeser.php` läuft alle 15 Minuten und startet in den ersten 15 Minuten nach 07:00, 13:30 oder 20:30 Zürcher Zeit den Zeitplan, immer mit `publish: true` und der Uhrzeit als `slot`. Was abgerufen wird, entscheidet `monitor due` auf GitHub, die Prüfsperre gilt wie bei geplanten Läufen. Mehr im Abschnitt Zeitplan von [architektur.md](architektur.md).

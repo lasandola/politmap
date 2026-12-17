@@ -25,15 +25,20 @@ python3 -m deploy metanet abfragen --out <Datei> [--gate <Bereich> --attempt <n>
                                                     Statusseite von Metanet (M17)
 python3 -m deploy metanet termine --metanet <Datei> --abruf <abruf.json>
                                                     Wartung in einem festen Termin (Hinweis)
+python3 -m deploy paket bauen <dist> --out <Ordner> --tag … --commit … --run … --fingerprint …
+python3 -m deploy paket signieren <Ordner>          (Secret in WEBSITE_SIGN_KEY)
+python3 -m deploy paket aufraeumen --releases <Datei>  Releases website-… zum Löschen
+                                                    Upload ohne FTP (deploy/paket.py)
 
 Die Unterbefehle assets (Job «upload»), freshness (Überwachung), klasse, stoerung, nachversuch,
-textbefunde und metanet laufen nur mit deploy/ (dazu config/) und python3 ohne uv: deploy/ braucht
-darum nur die Standardbibliothek.
+textbefunde, metanet und paket laufen nur mit deploy/ (dazu config/) und python3 ohne uv:
+deploy/ braucht darum nur die Standardbibliothek.
 """
 
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 from datetime import UTC, datetime
@@ -154,6 +159,19 @@ def main() -> int:
     mt.add_argument("--metanet", type=Path, required=True, help="Datei von «metanet abfragen»")
     mt.add_argument("--abruf", type=Path, required=True, help="data/abruf.json der Website")
     mt.add_argument("--befunde", type=Path, default=Path("stoerung-befunde"))
+    pk = sub.add_parser("paket", help="Website als signiertes Paket (Upload ohne FTP)")
+    pksub = pk.add_subparsers(dest="paket_command", required=True)
+    pb = pksub.add_parser("bauen", help="website.tar.gz und manifest.json schreiben")
+    pb.add_argument("dist", type=Path)
+    pb.add_argument("--out", type=Path, required=True)
+    pb.add_argument("--tag", required=True, help="website-<JJJJMMTT>T<hhmmss>Z (UTC)")
+    pb.add_argument("--commit", required=True)
+    pb.add_argument("--run", required=True)
+    pb.add_argument("--fingerprint", required=True)
+    ps = pksub.add_parser("signieren", help="manifest.sig schreiben (Secret in WEBSITE_SIGN_KEY)")
+    ps.add_argument("folder", type=Path)
+    pa = pksub.add_parser("aufraeumen", help="Releases website-… zum Löschen («ID Tag»)")
+    pa.add_argument("--releases", type=Path, required=True, help="Zeilen «<ID> <Tag>»")
     t = sub.add_parser("textbefunde", help="Textbefunde von checks (M1, M2)")
     tsub = t.add_subparsers(dest="mode", required=True)
     tn = tsub.add_parser("neu", help="Neue Befunde gegenüber main: Geschäfte zurückhalten")
@@ -260,6 +278,8 @@ def main() -> int:
         return _stoerung(args)
     elif args.command == "nachversuch":
         return _nachversuch(args)
+    elif args.command == "paket":
+        return _paket(args)
     elif args.command == "textbefunde":
         return _textbefunde(args)
     elif args.command == "metanet":
@@ -657,6 +677,52 @@ def _freshness(args, parser) -> int:
     for error in result.errors:
         print(f"::error title=Frische::{error}")
     return 1 if result.errors else 0
+
+
+def _paket(args: argparse.Namespace) -> int:
+    from . import paket
+
+    if args.paket_command == "bauen":
+        match = paket.WEBSITE_TAG.match(args.tag)
+        if not match:
+            print(f"::error::Tag ungültig: {args.tag}")
+            return 1
+        created = datetime.strptime(match.group(1), "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
+        try:
+            manifest = paket.build(
+                args.dist,
+                args.out,
+                tag=args.tag,
+                commit=args.commit,
+                run=args.run,
+                fingerprint=args.fingerprint,
+                created=created,
+            )
+        except ValueError as err:
+            print(f"::error::Paket nicht gebaut: {err}")
+            return 1
+        mb = manifest["archive"]["size"] / 1_048_576
+        print(f"Paket {args.tag}: {manifest['count']} Dateien, {mb:.1f} MB gepackt")
+        if manifest["omitted"]:
+            print(f"Nicht im Paket (nur angemeldet): {len(manifest['omitted'])} Datei(en)")
+        return 0
+    if args.paket_command == "signieren":
+        try:
+            public = paket.sign(args.folder, os.environ.get("WEBSITE_SIGN_KEY", ""))
+        except (ValueError, OSError, subprocess.CalledProcessError) as err:
+            # Meldung ohne den Wert des Secrets (seed_from_secret nennt ihn nie); openssl schreibt
+            # nur Fehlertexte, nie den Schlüssel.
+            detail = ""
+            if isinstance(err, subprocess.CalledProcessError) and err.stderr:
+                detail = " (" + err.stderr.decode(errors="replace").strip()[:300] + ")"
+            print(f"::error::Paket nicht signiert: {type(err).__name__}: {err}{detail}")
+            return 1
+        print(f"Signiert. Öffentlicher Schlüssel (muss zum Hosting passen): {public}")
+        return 0
+    lines = args.releases.read_text("utf-8").splitlines()
+    for line in paket.prune(lines):
+        print(line)
+    return 0
 
 
 if __name__ == "__main__":
