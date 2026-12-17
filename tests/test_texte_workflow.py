@@ -681,3 +681,15 @@ def test_recheck_noted_in_commit_and_pull_request(tmp_path):
     result, body = open_pr(origin, tmp_path, force="recheck")
     assert result.returncode == 0, result.stdout + result.stderr
     assert "Neuprüfung (`force: recheck`)" in body
+
+
+def test_recheck_never_retried():
+    """Ohne force liefe ein Nachversuch der Neuprüfung als normaler Lauf und schriebe Texte."""
+    from deploy import stoerung as st
+
+    cfg = st.load_config()
+    inputs = {"session": "5215 5216", "mode": "run", "publish": "direct", "force": "recheck"}
+    out, reason = st.retry_inputs(cfg, "texte.yml", "texte.yml", inputs, {})
+    assert out is None and "recheck" in reason
+    out, _ = st.retry_inputs(cfg, "texte.yml", "texte.yml", {**inputs, "force": ""}, {})
+    assert out is not None and "force" not in out
