@@ -32,7 +32,7 @@
    Höhen misst KiTexte.tsx */
 html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bottom: calc(var(--ki-draft-h, 72px) + var(--ki-toast-h, 0px) + 8px); }
 @media (max-width: 719px) { html { scroll-padding-top: calc(var(--ki-bh, 56px) + 8px); } }
-.ki-wrap { max-width: 1360px; margin: 0 auto; padding-inline: max(3vw, 16px); }
+.ki-wrap { max-width: calc(var(--rs-page) + 2 * var(--rs-gutter)); margin: 0 auto; padding-inline: var(--rs-gutter); }
 .ki-wrap > * { min-width: 0; }
 .ki-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .ki-skip { position: absolute; left: 8px; top: -80px; z-index: 100; padding: 10px 16px; border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-weight: 600; }
@@ -40,13 +40,10 @@ html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bott
 .ki-i { width: 18px; height: 18px; flex: none; vertical-align: -3px; }
 .ki-biz:focus { outline: none; }
 
-/* --- Roter Kopf (kompakt) --------------------------------------------------------------------------- */
-.ki-band { padding: 12px 0 16px; }
+/* --- Roter Kopf (Raster in editor.css) ------------------------------------------------------------- */
 /* Navigation: RedNav (editor.css); die Popover hängen an .ki-top */
-.ki-top { position: relative; }
-.ki-titlerow { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; margin: 10px 0 12px; }
-.ki-h1 { font: 800 clamp(28px, 3vw, 38px)/1.05 var(--font); letter-spacing: -0.01em; margin: 0; }
-.ki-sub { margin: 4px 0 0; font-size: 14px; color: var(--on-brand-sec); }
+.ki-top { position: relative; max-width: var(--rs-page); margin: 0 auto; }
+/* Kopf, Hero und Seitenraster: gemeinsam mit Status (editor.css, «Seitenraster der Redaktion») */
 .ki-seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .ki-seg button {
   min-height: 44px; padding: 6px 14px; border-radius: var(--r-pill); cursor: pointer;
@@ -169,7 +166,7 @@ html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bott
 .ki-arrow { color: var(--sec); font-size: 14px; }
 
 /* --- Arbeitsfläche: Leiste links, Geschäft rechts (eine Scrollfläche) ------------------------------ */
-.ki-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; padding-top: 16px; }
+.ki-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; padding-top: var(--rs-sec); }
 .ki-work > * { min-width: 0; }
 @media (min-width: 1100px) { .ki-work { grid-template-columns: 300px minmax(0, 1fr); } }
 /* Unter 1100 px: Liste und Geschäft als zwei Ansichten */
@@ -433,7 +430,7 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
 .ki-keys kbd { font: 700 13px var(--font); border: 1px solid var(--muted-line); border-radius: 4px; padding: 1px 6px; }
 
 /* --- Meldung mit «Rückgängig» (über der Entwurfsleiste) --------------------------------------------- */
-.ki-toast-live { position: fixed; right: max(3vw, 16px); bottom: calc(var(--ki-draft-h, 72px) + 12px); z-index: 65; max-width: min(520px, calc(100vw - 32px)); }
+.ki-toast-live { position: fixed; right: var(--rs-gutter); bottom: calc(var(--ki-draft-h, 72px) + 12px); z-index: 65; max-width: min(520px, calc(100vw - 32px)); }
 .ki-toast { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: var(--r-m); background: var(--ink); color: var(--bg); box-shadow: var(--shadow); font-size: 15px; }
 .ki-toast > span { flex: 1 1 auto; min-width: 0; }
 .ki-toast .ki-btn { flex: none; background: transparent; color: var(--bg); box-shadow: inset 0 0 0 1px currentColor; }
@@ -527,11 +524,7 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
 @media (max-width: 719px) {
   /* Lange Knopftexte («Von Grund auf neu schreiben lassen») brechen um statt seitlich zu überlaufen */
   .ki-btn { white-space: normal; }
-  .ki-band { padding: 8px 0 10px; }
-  .ki-titlerow { margin: 6px 0 8px; }
-  .ki-h1 { font-size: 26px; }
-  .ki-sub { font-size: 13px; }
-  .ki-titlerow .ki-seg { width: 100%; }
+  .rs-hero .ki-seg { width: 100%; }
   .ki-seg-sub { display: none; }
   .ki-seg, .ki-pills { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
   .ki-pills { flex: 1 1 100%; min-width: 0; }

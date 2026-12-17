@@ -871,8 +871,8 @@ export function KiTexte(props: KiTexteProps) {
       <a className="ki-skip" href="#ki-biz">
         Zum Geschäft
       </a>
-      <header className="ki-band on-brand">
-        <div className="ki-wrap">
+      <div className="ki-band on-brand">
+        <header className="rs-head">
           <div className="ki-top">
             <RedNav view="ki" onSwitch={onSwitch} session={session}>
               <button
@@ -928,14 +928,22 @@ export function KiTexte(props: KiTexteProps) {
               )}
             </div>
           </div>
-          <div className="ki-titlerow">
-            <div>
-              <h1 className="ki-h1">KI-Texte</h1>
-              <p className="ki-sub">
+        </header>
+        <section className="rs-hero" aria-labelledby="ki-h1">
+          <div className="rs-hero-in">
+            <div className="rs-kaps">
+              <span className="rs-kap">KI-Texte</span>
+              <span className="rs-upd">
                 {data
-                  ? `Texte auf main${data.commit ? ` (${data.commit})` : ''}, Stand ${when(data.generatedAt)}${data.configVersion ? ` · Texte-Regeln ${data.configVersion}` : ''}`
-                  : 'Kurztext, Zusammenfassung und Einfache Sprache pro Geschäft'}
-              </p>
+                  ? `Stand ${when(data.generatedAt)} · Texte auf main${data.commit ? ` (${data.commit})` : ''}${data.configVersion ? ` · Texte-Regeln ${data.configVersion}` : ''}`
+                  : 'wird geladen'}
+              </span>
+            </div>
+            <div className="rs-title">
+              <h1 id="ki-h1" className="rs-h1">
+                Texte prüfen und freigeben
+              </h1>
+              <p className="rs-lead">Kurztext, Zusammenfassung und Einfache Sprache pro Geschäft, in Deutsch, Französisch und Italienisch.</p>
             </div>
             {data && (
               <div className="ki-seg" role="group" aria-label="Session">
@@ -947,57 +955,57 @@ export function KiTexte(props: KiTexteProps) {
                 ))}
               </div>
             )}
-          </div>
-          {data && (
-            <div className="ki-overview">
-              <Bar counts={c} total={inScope.length} />
-              <div className="ki-filters" role="group" aria-label="Filter">
-                <div className="ki-pills">
-                  <button type="button" aria-pressed={!f.group} onClick={() => update({ group: '' })}>
-                    <b>{inScope.length}</b> Alle<span className="ki-sr"> Geschäfte mit Abstimmung{session0 !== 'alle' && data.sessions[session0] ? ` in der ${data.sessions[session0]}` : ''}</span>
-                  </button>
-                  {GROUPS.filter((g) => g.always || c[g.key]).map((g) => (
-                    <button key={g.key} type="button" aria-pressed={f.group === g.key} onClick={() => update({ group: f.group === g.key ? '' : g.key })}>
-                      <i className={`ki-sw ki-c-${g.key}`} aria-hidden="true" />
-                      <b>{c[g.key]}</b> {g.label}
+            {data && (
+              <div className="ki-overview">
+                <Bar counts={c} total={inScope.length} />
+                <div className="ki-filters" role="group" aria-label="Filter">
+                  <div className="ki-pills">
+                    <button type="button" aria-pressed={!f.group} onClick={() => update({ group: '' })}>
+                      <b>{inScope.length}</b> Alle<span className="ki-sr"> Geschäfte mit Abstimmung{session0 !== 'alle' && data.sessions[session0] ? ` in der ${data.sessions[session0]}` : ''}</span>
                     </button>
-                  ))}
-                  <button type="button" aria-pressed={f.group === 'entwurf'} onClick={() => update({ group: f.group === 'entwurf' ? '' : 'entwurf' })}>
-                    <i className="ki-sw ki-c-entwurf" aria-hidden="true" />
-                    <b>{inDraftCount}</b> Im Entwurf
-                  </button>
-                </div>
-                <div className="ki-ov-sel">
-                  {session0 === 'alle' && (
+                    {GROUPS.filter((g) => g.always || c[g.key]).map((g) => (
+                      <button key={g.key} type="button" aria-pressed={f.group === g.key} onClick={() => update({ group: f.group === g.key ? '' : g.key })}>
+                        <i className={`ki-sw ki-c-${g.key}`} aria-hidden="true" />
+                        <b>{c[g.key]}</b> {g.label}
+                      </button>
+                    ))}
+                    <button type="button" aria-pressed={f.group === 'entwurf'} onClick={() => update({ group: f.group === 'entwurf' ? '' : 'entwurf' })}>
+                      <i className="ki-sw ki-c-entwurf" aria-hidden="true" />
+                      <b>{inDraftCount}</b> Im Entwurf
+                    </button>
+                  </div>
+                  <div className="ki-ov-sel">
+                    {session0 === 'alle' && (
+                      <label className="ki-field">
+                        <span className="ki-sr">Session</span>
+                        <select value={filter.sub} onChange={(e) => update({ sub: e.target.value })}>
+                          <option value="">Alle Sessionen</option>
+                          {sessions.map((s) => (
+                            <option key={s} value={s}>
+                              {data.sessions[s]}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
                     <label className="ki-field">
-                      <span className="ki-sr">Session</span>
-                      <select value={filter.sub} onChange={(e) => update({ sub: e.target.value })}>
-                        <option value="">Alle Sessionen</option>
-                        {sessions.map((s) => (
-                          <option key={s} value={s}>
-                            {data.sessions[s]}
+                      <span className="ki-sr">Grund</span>
+                      <select value={f.why} onChange={(e) => update({ why: e.target.value })}>
+                        <option value="">Jeder Grund</option>
+                        {why.map(([w, n]) => (
+                          <option key={w} value={w}>
+                            {w} ({n})
                           </option>
                         ))}
                       </select>
                     </label>
-                  )}
-                  <label className="ki-field">
-                    <span className="ki-sr">Grund</span>
-                    <select value={f.why} onChange={(e) => update({ why: e.target.value })}>
-                      <option value="">Jeder Grund</option>
-                      {why.map(([w, n]) => (
-                        <option key={w} value={w}>
-                          {w} ({n})
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
-        </div>
-      </header>
+            )}
+          </div>
+        </section>
+      </div>
 
       <div className={`ki-wrap ki-work${cur ? ' is-detail' : ' is-list'}`} ref={workRef}>
         {data && (

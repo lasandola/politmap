@@ -8,14 +8,14 @@
 .sd-page {
   --sd-page: #ffffff; --sd-grey: var(--grey-20); --sd-card: #ffffff; --sd-line: var(--grey-30); --sd-soft: var(--grey-20);
   --sd-ok: var(--st-active); --sd-fail: var(--cardinal); --sd-warn: var(--st-grace-line); --sd-none: var(--grey-60); --sd-run: var(--primary);
-  --sd-pad: 80px;
+  --sd-pad: var(--rs-gutter);
   min-height: 100vh; background: var(--sd-page); color: var(--ink); font: 16px/1.35 var(--font);
 }
 :root[data-theme='dark'] .sd-page { --sd-page: var(--bg); --sd-grey: #181818; --sd-card: var(--surface); --sd-line: var(--rule); --sd-soft: #2a2a2a; }
 .sd-page * { box-sizing: border-box; }
 :where(.sd-page) :is(h1, h2, h3, p, dl, dd, ul) { margin: 0; }
 :where(.sd-page) ul { padding: 0; list-style: none; }
-.sd-wrap { max-width: 1120px; margin: 0 auto; }
+.sd-wrap { max-width: var(--rs-page); margin: 0 auto; }
 .sd-wrap > * { min-width: 0; }
 .sd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sd-skip { position: absolute; left: 8px; top: -80px; z-index: 100; padding: 10px 16px; border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-weight: 700; }
@@ -25,20 +25,11 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
 
 /* --- Kopf: Verlauf, Glas-Pille --------------------------------------------------------------------- */
 .sd-brand { background: var(--brand-from) var(--brand); color: var(--on-brand); }
-.sd-header { padding: 16px var(--sd-pad) 0; }
-.sd-header .rn-pill { max-width: 1120px; margin: 0 auto; }
 .sd-brand :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
-.sd-hero { padding: 32px var(--sd-pad) 48px; }
-.sd-hero-in { display: flex; flex-direction: column; gap: 18px; }
-.sd-kaps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.sd-kap { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--r-pill); border: 1.5px solid rgb(255 255 255 / 85%); font: 700 14px/1.2 var(--font); }
-.sd-upd { font-size: 14px; opacity: 0.85; }
-.sd-title { display: flex; flex-direction: column; gap: 14px; max-width: 820px; }
-.sd-h1 { font: 800 48px/1.1 var(--font); letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.sd-leadline { font-size: 20px; line-height: 1.4; }
+/* Kopf, Hero und Seitenraster: gemeinsam mit KI-Texte (editor.css, «Seitenraster der Redaktion») */
 .sd-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.sd-hero .sd-msg { color: var(--on-brand); }
+.rs-hero .sd-msg { color: var(--on-brand); }
 
 /* Glas-Leiste: Gesamt, Räte, Hosting */
 .sd-bar {
@@ -79,10 +70,10 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
 .sd-msg:empty { display: none; }
 .sd-msg { font-size: 15px; font-weight: 600; }
 .sd-msg.is-error { color: var(--note); }
-.sd-hero .sd-msg.is-error { color: #ffffff; text-decoration: underline wavy rgb(255 255 255 / 60%); text-underline-offset: 4px; }
+.rs-hero .sd-msg.is-error { color: #ffffff; text-decoration: underline wavy rgb(255 255 255 / 60%); text-underline-offset: 4px; }
 
 /* --- Abschnitte und Karten -------------------------------------------------------------------------- */
-.sd-sec { padding: 64px var(--sd-pad); }
+.sd-sec { padding: var(--rs-sec) var(--sd-pad); }
 .sd-sec.is-grey { background: var(--sd-grey); }
 .sd-sec-in { display: flex; flex-direction: column; gap: 24px; }
 .sd-sec-head { display: flex; flex-direction: column; gap: 8px; }
@@ -227,7 +218,6 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
 
 /* --- Responsiv ------------------------------------------------------------------------------------- */
 @media (max-width: 1100px) {
-  .sd-page { --sd-pad: 40px; }
   .sd-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
@@ -241,17 +231,11 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
   .sd-tl { padding: 20px 20px 16px; }
 }
 @media (max-width: 719px) {
-  .sd-page { --sd-pad: 16px; }
-  .sd-header { padding-top: 12px; }
-  .sd-hero { padding: 24px var(--sd-pad) 32px; }
-  .sd-h1 { font-size: 34px; }
-  .sd-leadline { font-size: 18px; }
   .sd-hero-btns .sd-btn { flex: 1 1 auto; }
   .sd-bar { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; row-gap: 14px; }
   .sd-cell:nth-child(even) { border-left: 0; padding-left: 0; }
   .sd-cell + .sd-cell { border-top: 1px solid rgb(255 255 255 / 25%); padding-top: 14px; }
   .sd-cell-v { font-size: 20px; }
-  .sd-sec { padding: 40px var(--sd-pad); }
   .sd-h2 { font-size: 26px; }
   .sd-h3 { font-size: 21px; }
   .sd-incident { grid-template-columns: 5px minmax(0, 1fr); gap: 14px 16px; padding: 18px 18px 18px 14px; }
