@@ -529,11 +529,26 @@ def long_pause(cfg: dict, obs: Observation, now: datetime) -> bool:
     )
 
 
+def issue_title(cfg: dict, obs: Observation, title: str) -> str:
+    """Titel eines Issues: «Störung: <Bereich> (<Ursache>)». Ein Hinweis mit label (bei Metanet
+    das Zeitfenster der Wartung) heisst «Hinweis: <Bereich> <label>»."""
+    if obs.state == "hint":
+        if obs.label:
+            return f"Hinweis: {title} {obs.label}"
+        return f"Hinweis: {title} ({cfg['reasons'][obs.reason]['text']})"
+    return f"Störung: {title} ({cfg['reasons'][obs.reason]['text']})"
+
+
 def render_body(cfg: dict, state: dict, obs: Observation, run: Run) -> str:
     reason = cfg["reasons"][obs.reason]
     cls = obs.klass(cfg)
     since = _time(state["since"]) or run.now
-    what = reason["text"] + (f" ({obs.label})" if obs.label else "")
+    hint_details = obs.state == "hint" and bool(obs.details)
+    if hint_details:
+        # Hinweis: die Einzelheiten (betroffene Termine) gehören in «Was», das Dashboard zeigt es
+        what = f"{reason['text']}: {'; '.join(obs.details)}"
+    else:
+        what = reason["text"] + (f" ({obs.label})" if obs.label else "")
     lines = [f"**Was:** {what}. Klasse {cls} ({CLASS_TEXT[cls]})."]
     if obs.state == "pause" and obs.since and _time(obs.since):
         cap = (cfg.get("metanet") or {}).get("max_pause_hours", 0)
@@ -563,7 +578,7 @@ def render_body(cfg: dict, state: dict, obs: Observation, run: Run) -> str:
             f"Fehlläufe bisher: {state['count']}",
             f"**Nächste Aktion:** {reason['action']}",
         ]
-    if obs.details:
+    if obs.details and not hint_details:
         lines += ["", "Einzelheiten:", *[f"- {d}" for d in obs.details]]
     lines += [
         "",
@@ -659,7 +674,7 @@ def report(cfg: dict, api, observations: list[Observation], run: Run) -> list[st
             reason_text = cfg["reasons"][obs.reason]["text"]
             head = "Hinweis" if obs.state == "hint" else "Störung"
             number = api.create_issue(
-                f"{head}: {title} ({reason_text})", render_body(cfg, state, obs, run), [label]
+                issue_title(cfg, obs, title), render_body(cfg, state, obs, run), [label]
             )
             lines.append(f"{title}: {head} #{number} geöffnet ({reason_text}).")
             # Zwei Läufe gleichzeitig: das ältere Issue gilt, das neuere wird geschlossen.
@@ -681,7 +696,11 @@ def report(cfg: dict, api, observations: list[Observation], run: Run) -> list[st
             # Hinweis: einmal, ohne Kommentare (keine Mails); Text nur bei neuen Terminen
             if data.get("digest") != _digest(obs):
                 state = {**data, "last_run": run.run_id, "digest": _digest(obs)}
-                api.update_issue(issue["number"], body=render_body(cfg, state, obs, run))
+                api.update_issue(
+                    issue["number"],
+                    title=issue_title(cfg, obs, title),
+                    body=render_body(cfg, state, obs, run),
+                )
                 issues = [x if x[0] is not issue else (issue, state) for x in issues]
                 lines.append(f"{title}: Hinweis #{issue['number']} nachgeführt (ohne Kommentar).")
             else:
