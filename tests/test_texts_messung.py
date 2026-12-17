@@ -327,3 +327,145 @@ def test_production_check_counts_raw_and_kept_findings(record):
         assert list(raw) == ["fr.summary.2"] and raw["fr.summary.2"][0]["words"] == "recevraient"
         assert len(kept.get("fr.summary.2", [])) == kept_expected
     assert not (rec.get("checks") or {}).get("ai")  # Original unverändert
+
+
+# --- Kandidat der Prüfung de (Fehleranalyse vom 16.12.2026, M2) ----------------------------
+
+
+def test_candidate_de_has_field_labels_proposal_and_glossary(record):
+    import dataclasses
+
+    from pipeline.texts.generate import check_messages
+
+    src, rec = record
+    fields = {la: dict(v) for la, v in src.fields.items()}
+    fields["de"]["responseProposal"] = "Ablehnung"
+    src = dataclasses.replace(src, fields=fields)
+    assert "candidate" not in ev.load_prompts(SETTINGS)  # nur für die Einstellung kandidat
+    prompts = ev.load_prompts(SETTINGS, candidate=True)
+    assert "Antrag des Bundesrats" in prompts["candidate"]
+    assert "Name, Kürzel und «Name (Kürzel)»" in prompts["candidate"]
+    assert prompts["candidate"] != SETTINGS.prompts["check"]
+
+    system, user = check_messages(src, rec, SETTINGS)
+    assert system == SETTINGS.prompts["check"]
+    assert "Zitat (initialSituation)" in user and "Antrag des Bundesrats" not in user
+    assert "Begriffsliste" not in user
+
+    system, user = check_messages(src, rec, SETTINGS, candidate=prompts["candidate"])
+    assert system == prompts["candidate"]
+    assert "Zitat (Ausgangslage)" in user and "Zitat (initialSituation)" not in user
+    assert "Antrag des Bundesrats (amtlich): Ablehnung" in user
+    if src.glossary:
+        assert user.index("Begriffsliste") < user.index("Sätze:")
+
+    # fr und it: der Kandidat ändert nichts
+    for lang in ("fr", "it"):
+        assert check_messages(src, rec, SETTINGS, lang=lang) == check_messages(
+            src, rec, SETTINGS, lang=lang, candidate=prompts["candidate"]
+        )
+
+
+def test_check_schema_reason_first_only_on_request():
+    from pipeline.texts.generate import check_schema
+
+    def order(schema):
+        return list(schema["properties"]["sentences"]["items"]["properties"])
+
+    assert order(check_schema(["de.teaser.1"])) == ["id", "verdict", "words", "reason"]
+    assert order(check_schema(["fr.teaser.1"], kinds=True)) == [
+        "id",
+        "verdict",
+        "kind",
+        "words",
+        "reason",
+    ]
+    reason_first = check_schema(["de.teaser.1"], reason_first=True)
+    assert order(reason_first) == ["id", "reason", "verdict", "words"]
+    items = reason_first["properties"]["sentences"]["items"]
+    assert items["required"] == ["id", "reason", "verdict", "words"]
+
+
+def test_restrict_keeps_base_language_first():
+    only_de = ev.restrict(SETTINGS, ["de"])
+    assert only_de.languages == ["de"] and only_de.base_language == "de"
+    assert SETTINGS.languages == ["de", "fr", "it"]  # Original unverändert
+    assert ev.restrict(SETTINGS, ["it", "de"]).languages == ["de", "it"]
+    assert ev.restrict(SETTINGS, None) is SETTINGS
+    with pytest.raises(SystemExit, match="Ausgangssprache"):
+        ev.restrict(SETTINGS, ["fr"])
+    with pytest.raises(SystemExit, match="Unbekannte"):
+        ev.restrict(SETTINGS, ["de", "rm"])
+
+
+def test_run_candidate_only_german_without_faults(record, tmp_path, monkeypatch):
+    src, rec = record
+    content = tmp_path / "content"
+    store.write(rec, content)
+    log: list = []
+
+    def client_for(endpoint):
+        return ChatClient(endpoint, transport=verify_server(log))
+
+    monkeypatch.setattr(ev, "make_client", client_for)
+    configs = ev.parse_configs(SETTINGS, "eng:qwen-27b,kandidat:qwen-27b")
+    assert [c.mode for c in configs] == ["eng", "kandidat"]
+    out = tmp_path / "out"
+    text = ev.run(
+        SETTINGS,
+        {src.id: src},
+        "Test",
+        content,
+        configs,
+        1.0,
+        per_language=0,
+        out_dir=out,
+        languages=["de"],
+    )
+    assert "0 eingebaute Fehler, Sprachen de, Kandidat " in text
+    assert "| kandidat:qwen-27b |" in text and "| eng:qwen-27b |" in text
+    assert json.loads((out / "fehler.json").read_text(encoding="utf-8")) == []
+    assert len(log) == 2  # je ein Auftrag in de, keiner in fr und it
+    assert all("Deutscher Satz:" not in u for u in log)
+    assert sum("Zitat (Ausgangslage)" in u for u in log) == 1
+    assert sum("Zitat (initialSituation)" in u for u in log) == 1
+
+
+def test_candidate_check_sends_reason_before_verdict(record):
+    src, rec = record
+    checker = SETTINGS.model("qwen-27b")
+    schemas: list = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        schemas.append(body.get("response_format"))
+        user = body["messages"][1]["content"]
+        out = [
+            {"id": sid, "reason": "passt", "verdict": "ok", "words": ""}
+            for sid in re.findall(r"^\[([\w.]+)\]", user, flags=re.MULTILINE)
+        ]
+        if "Deutscher Satz:" in user:
+            out = [x | {"kind": "none"} for x in out]
+        content = json.dumps({"sentences": out}, ensure_ascii=False)
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"role": "assistant", "content": content}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            },
+        )
+
+    client = ChatClient(checker.endpoint, transport=httpx.MockTransport(handler))
+    flags, usage, missing = ev.verify_check(
+        src,
+        rec,
+        SETTINGS,
+        ev.load_prompts(SETTINGS, candidate=True),
+        checker,
+        client,
+        candidate=True,
+    )
+    assert (flags, missing, usage.calls) == ({}, [], 3)
+    text = json.dumps(schemas[0])
+    assert text.index('"reason"') < text.index('"verdict"')
+    assert json.dumps(schemas[1]).index('"verdict"') < json.dumps(schemas[1]).index('"reason"')

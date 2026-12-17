@@ -158,10 +158,16 @@ def register(sub: argparse._SubParsersAction) -> None:
     mess.add_argument(
         "--configs",
         default="produktion:kimi-k2.6",
-        help="Einstellungen <produktion|eng>:<Modell> mit Komma",
+        help="Einstellungen <produktion|eng|kandidat>:<Modell> mit Komma",
     )
     mess.add_argument("--max-chf", type=float, default=3.0, help="Kostendeckel über alle")
-    mess.add_argument("--per-language", type=int, default=2, help="Fehler pro Sprache")
+    mess.add_argument(
+        "--per-language", type=int, default=2, help="Fehler pro Sprache (0: nur nachprüfen)"
+    )
+    mess.add_argument(
+        "--languages",
+        help="nur diese Sprachen mit Komma, z. B. de (die Ausgangssprache muss dabei sein)",
+    )
     mess.add_argument("--out", type=Path, help="Ordner für Bericht und Einzelheiten")
     mess.add_argument("--summary", type=Path, help="Bericht zusätzlich in diese Datei")
     mess.add_argument("--dry-run", action="store_true", help="nur die eingebauten Fehler zeigen")
@@ -408,6 +414,9 @@ def _messung(args, settings) -> None:
         per_language=args.per_language,
         out_dir=args.out,
         dry_run=args.dry_run,
+        languages=[x.strip() for x in args.languages.split(",") if x.strip()]
+        if args.languages
+        else None,
     )
     if args.summary:
         args.summary.parent.mkdir(parents=True, exist_ok=True)

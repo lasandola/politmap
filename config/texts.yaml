@@ -88,7 +88,11 @@
 #        Leerzeichen nur als Tausender («2030 200» sind zwei Zahlen), Datum mit Monatsname als
 #        T.M.JJJJ, Zahlwörter belegen Ziffern, Namen mit Ziffern («COVID-19») sind keine Zahl
 #        (numbers). Ändert Befunde der Zahlenregeln, keinen Text und keine Prompts.
-version: "0.19.1"
+# 0.19.2 Kandidat der KI-Prüfung de (Fehleranalyse vom 16.12.2026, M2), nur in der Messung:
+#        deutsche Feldnamen (source.field_labels), Antrag des Bundesrats, Begriffsliste und
+#        Begründung vor dem Urteil (config/prompts/messung/check.md, Einstellung kandidat).
+#        Prüfsatz fehleranalyse. Ändert im Lauf nichts, prompt_version bleibt.
+version: "0.19.2"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -134,6 +138,15 @@ source:
     statementOfReasons: texts.statementOfReasons         # Begründung der Urheberschaft
     responseProposal: response.proposal.name             # Antrag des Bundesrats, z. B. «Ablehnung»
     response: response.text                              # Stellungnahme des Bundesrats
+  # Deutsche Bezeichnung der Felder in den Aufträgen. Heute nur im Kandidaten der KI-Prüfung
+  # de (0.19.2): «Zitat (Antrag des Bundesrats)» statt «Zitat (responseProposal)».
+  field_labels:
+    title: amtlicher Titel
+    initialSituation: Ausgangslage
+    submittedText: eingereichter Text
+    statementOfReasons: Begründung der Urheberschaft
+    responseProposal: Antrag des Bundesrats
+    response: Stellungnahme des Bundesrats
   # Schutz vor sehr langen Feldern (Zeichen pro Feld an das Modell). Die Zitate werden
   # immer gegen das ganze Feld geprüft.
   max_chars_per_field: 8000
@@ -893,3 +906,48 @@ evaluation_sets:
       - {number: "24.4119", session: 5214}
       - {number: "24.447", session: 5214}
       - {number: "24.304", session: 5214}
+  fehleranalyse:
+    # Regel (17.12.2026): alle Geschäfte mit einem von Hand eingeteilten Befund der KI-Prüfung
+    # de aus der Fehleranalyse vom 16.12.2026 (Stichprobe von ai_new_fact und
+    # ai_contradiction, Suchmuster P1 bis P5): 42 Befunde in 36 Geschäften, 3 berechtigt,
+    # 8 Grenzfälle, 31 falsch. Session: die Session des Snapshots der Texte. Für die Messung
+    # mit den Texten, an denen die Befunde eingeteilt wurden (content_ref
+    # c7956b31ead8c8a2ffb0a3f52158a8961ad0042a), ohne eingebaute Fehler (per_language 0),
+    # nur in de.
+    businesses:
+      - {number: "16.484", session: 5216}
+      - {number: "24.3201", session: 5216}
+      - {number: "24.3406", session: 5213}
+      - {number: "24.3460", session: 5213}
+      - {number: "24.3484", session: 5213}
+      - {number: "24.3807", session: 5213}
+      - {number: "24.4090", session: 5213}
+      - {number: "24.4355", session: 5213}
+      - {number: "24.4559", session: 5214}
+      - {number: "25.086", session: 5214}
+      - {number: "25.459", session: 5215}
+      - {number: "25.3130", session: 5214}
+      - {number: "25.3446", session: 5214}
+      - {number: "25.3469", session: 5214}
+      - {number: "25.3665", session: 5212}
+      - {number: "25.3887", session: 5212}
+      - {number: "25.3894", session: 5214}
+      - {number: "25.3956", session: 5212}
+      - {number: "25.4470", session: 5214}
+      - {number: "25.4558", session: 5212}
+      - {number: "25.4588", session: 5212}
+      - {number: "25.4813", session: 5212}
+      - {number: "26.022", session: 5215}
+      - {number: "26.023", session: 5216}
+      - {number: "26.045", session: 5216}
+      - {number: "26.047", session: 5216}
+      - {number: "26.059", session: 5216}
+      - {number: "26.3002", session: 5216}
+      - {number: "26.3515", session: 5214}
+      - {number: "26.3518", session: 5214}
+      - {number: "26.3520", session: 5214}
+      - {number: "26.3525", session: 5214}
+      - {number: "26.3912", session: 5216}
+      - {number: "26.4049", session: 5216}
+      - {number: "26.4061", session: 5215}
+      - {number: "26.4063", session: 5215}
