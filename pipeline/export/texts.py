@@ -102,6 +102,8 @@ def held_by_checks(exported: dict, wanted: dict[str, list[str]]) -> dict[str, li
     fehlt: Sie steht wie bisher nur unter checks.withheld."""
     own = set((exported.get("checks") or {}).get("withheld") or [])
     return {k: list(wanted[k]) for k in KINDS if k in wanted and k not in own}
+
+
 # Datum eines Verlaufseintrags (review.kinds[K].translator.date)
 _DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 

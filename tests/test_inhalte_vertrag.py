@@ -475,5 +475,11 @@ def test_ai_texts_from_dashboard_pass_inhalte(tools, site, checkout, stored, exp
     assert len(after[B1]["texts"]["it"]["summaryEasy"]) == (
         len(before[B1]["texts"]["it"]["summaryEasy"]) - 1
     )
-    assert after[B2]["texts"]["fr"]["summaryEasy"][0] == {"text": NEW_FR, "facts": ["f1"]}
+    # Von Hand geänderter Text trägt die Herkunft hand (docs/texte.md «Herkunft eines Satzes»)
+    assert after[B2]["texts"]["fr"]["summaryEasy"][0] == {
+        "text": NEW_FR,
+        "facts": ["f1"],
+        "hand": True,
+    }
+    assert after[B1]["texts"]["de"]["summary"][0].get("hand") is True
     assert after[B2]["review"]["kinds"]["summary"]["languages"] == ["fr"]
