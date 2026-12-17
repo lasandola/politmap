@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { type Session, loadSession } from './api'
 import { Editor } from './Editor'
-import { KiTexte, type Sent, type UndoStep } from './KiTexte'
-import type { Draft } from './kiModel'
+import { KiTexte, type Sent } from './KiTexte'
+import type { Draft, UndoStep } from './kiModel'
 import { type View, viewOf, viewPath } from './view'
 
 // Zwei Ansichten in einem Editor: Seitentexte (die echte Website zum Anklicken) und KI-Texte

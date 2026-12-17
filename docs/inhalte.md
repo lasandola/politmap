@@ -132,9 +132,11 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   übersteuert markiert), Verlauf und dem Hash der Datei auf main. Das Dashboard zeigt also den Stand von main beim letzten
   Website-Lauf, nicht den der Website; der Vermerk «auf der Website» im Geschäft sagt, was im Export
   steht.
-- **Aufbau** (Bedienung nach dem Entwurf vom 16.12.2026): eine Scrollfläche, nichts scrollt für
-  sich. Kopf kompakt: Umschalter, «Letzte Läufe» und «Jetzt veröffentlichen» als Fenster am Knopf
-  (Esc oder Klick daneben schliesst), «Kürzel», Session-Wahl («Alle», vorgewählt: alle Geschäfte der
+- **Aufbau** (Bedienung nach dem Entwurf vom 16.12.2026): Die Seite ist die Scrollfläche für die
+  Arbeit; für sich scrollen nur die Leiste am Desktop (klebend, so hoch wie das Fenster über der
+  Entwurfsleiste), die Liste «Im Entwurf» und die Warnung beim Speichern. Kopf kompakt: Umschalter,
+  «Letzte Läufe» und «Jetzt veröffentlichen» als Fenster am Knopf (Fokus beim Öffnen auf seinem
+  Titel; Esc oder Klick daneben schliesst, Esc gibt den Fokus an den Knopf zurück), «Kürzel», Session-Wahl («Alle», vorgewählt: alle Geschäfte der
   Datei, auch über mehrere Legislaturen, mit Auswahl der Session; «Aktuelle Session»: die neuste
   Session der Datei; nicht in der Adresse, `scopeOptions` in `kiModel.ts`), darunter eine Karte mit
   dem Balken «Stand der Freigabe» (Anzahl und Prozent als Text für Screenreader), den Filtern nach
@@ -211,20 +213,32 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
     und `approveAllLangs` (`kiModel.ts`).
 - **Ablehnen** im Kopf der Karte, ohne Rückfrage (die Meldung und der Knopf «Rückgängig» der Karte
   nehmen es zurück): Die Textart erscheint nie, kein Modell schreibt sie neu; beim Kurztext erscheint
-  dann nichts vom Geschäft, das Band in der Karte sagt es. Bearbeitungen derselben Textart fallen weg.
-  **Eingriff aufheben:** zurück zur automatischen Prüfung. Ein Grund wird nicht erfasst.
+  dann nichts vom Geschäft, das Band in der Karte sagt es. Bearbeitungen derselben Textart fallen weg,
+  offene Bearbeitungsfelder dieser Textart schliessen; die Meldung zählt beides («· 1 Bearbeitung fällt
+  weg · 1 offenes Feld geschlossen»), «Rückgängig» holt beides zurück. **Eingriff aufheben:** zurück
+  zur automatischen Prüfung, mit denselben Folgen für Bearbeitungen. Ein Grund wird nicht erfasst.
 - **Ganzes Geschäft ablehnen** (Kopf des Geschäfts, am Handy unter dem Titel): Ein Dialog nennt die
   Folgen (alle drei Textarten in de, fr und it abgelehnt, nichts erscheint, kein Modell schreibt neu,
-  was im Entwurf oder von Hand wegfällt); Abbrechen hat den Fokus. Danach steht das Band «Im Entwurf:
-  ganzes Geschäft abgelehnt» mit «Rückgängig» (stellt den Entwurf des Geschäfts von vorher wieder
-  her), die Karten sind zugeklappt. Im Entwurf sind das drei `reject` (`rejectWhole`), keine neue
+  was im Entwurf oder von Hand wegfällt, auch offene Felder mit nicht übernommener Bearbeitung);
+  Abbrechen hat den Fokus. Danach steht das Band «Im Entwurf: ganzes Geschäft abgelehnt» mit
+  «Rückgängig» (stellt den Entwurf des Geschäfts von vorher wieder her), die Karten sind zugeklappt.
+  Diesen Stand vergisst das Dashboard mit jeder anderen Änderung am Geschäft (auch «Rückgängig» am
+  Band oder «Entfernen»); danach nimmt das Band nur die Ablehnungen zurück, so kommt keine
+  inzwischen entfernte Freigabe still zurück. Der Rückgängig-Stapel hält ihn pro Schritt mit. Im Entwurf sind das drei `reject` (`rejectWhole`), keine neue
   Aktion im Zugang. Nach dem Speichern zählt ein Geschäft mit drei abgelehnten Textarten als
   «abgelehnt» (docs/texte.md, Dashboard-Daten `state`; `kindsRejected`), bleibt aber bedienbar:
-  «Ablehnung aufheben» legt drei `reset` in den Entwurf (`resetWhole`), «Von Grund auf neu schreiben
-  lassen» schreibt alles neu.
+  «Ablehnung aufheben» legt drei `reset` in den Entwurf (`resetWhole`); statt des Knopfs steht dann
+  das Band «Im Entwurf: Ablehnung aufgehoben» mit «Rückgängig» (`resetWholeInDraft`,
+  `undoResetWhole`). «Von Grund auf neu schreiben lassen» schreibt alles neu.
 - **Bearbeiten** direkt im Satz: Ein Klick (oder Enter) auf den Satz öffnet an seiner Stelle das
   Textfeld, die Belege sind eine Auswahl aus der Belegliste des Geschäfts; «Übernehmen» (⌘↵ bzw.
-  Ctrl+Enter) legt die Änderung in den Entwurf, Esc bricht ab, «Satz löschen» entfernt ihn. Ein
+  Ctrl+Enter) legt die Änderung in den Entwurf, Esc bricht ab, «Satz löschen» entfernt ihn. Sind alle
+  Sätze einer Sprache gelöscht, erscheint die Textart in keiner Sprache (Regel «Text fehlt»; beim
+  Kurztext nichts vom Geschäft): Das Feld sagt es beim letzten Satz, die Spalte zeigt «→ fehlt (ohne
+  Satz)» und «alle Sätze gelöscht», und die Sprache fällt samt Übersteuern aus der Freigabe im Entwurf (`keepText` in
+  `withBiz`; die Pipeline lehnte sonst den ganzen Entwurf ab, «keine Sätze zum Freigeben»). Kommt ein
+  Satz zurück, gilt die Sprache über die Bearbeitung; kommen alle zurück, gilt die Freigabe wie vorher
+  (`held`). Ein
   bearbeiteter Satz steht mit «bearbeitet», dem Wortlaut von vorher und «zurücknehmen» da; Befunde
   des alten Satzes stehen durchgestrichen. Die Bearbeitung zählt als Prüfung: Die Textart gilt danach in
   dieser Sprache als von Hand freigegeben, ohne zweite KI-Prüfung; die Regeln laufen nach dem Speichern
@@ -254,9 +268,16 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   übersteuern» bzw. «Übersteuern …» freigeben (ausser der Namensregel, die hat das eigene Häkchen).
   Das Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
 - **Rückmeldung und Rückgängig:** Jede Aktion meldet sich unten rechts mit ihrem Wortlaut und
-  «Rückgängig» (`role="status"`, 6 s, bleibt unter Zeiger oder Fokus). Ein Rückgängig-Stapel hält
-  jeden Schritt des Entwurfs (Knopf in der Leiste, ⌘Z bzw. Ctrl+Z ausserhalb von Textfeldern), bis
-  zum Speichern oder zum Laden eines neuen Stands. Was im Entwurf steht, ist gestrichelt und immer
+  «Rückgängig» (`role="status"`, 6 s, bleibt unter Zeiger oder Fokus; Esc schliesst sie, und solange
+  sie steht, rechnet `scroll-padding-bottom` ihre Höhe mit, damit sie kein Element mit Fokus
+  verdeckt, WCAG 2.4.11). Ein Rückgängig-Stapel hält jeden Schritt des Entwurfs (Knopf in der Leiste,
+  zugänglicher Name «Rückgängig: …» mit dem Schritt, auch wenn am Handy nur das Zeichen steht; ⌘Z bzw.
+  Ctrl+Z ausserhalb von Textfeldern), bis zum Speichern oder zum Laden eines neuen Stands. Startet ein
+  KI-Lauf für ein Geschäft, fällt es aus jedem Schritt des Stapels (`dropFromUndo`), seine offenen
+  Felder schliessen: Sonst holte «Rückgängig» einen Entwurf auf dem alten Stand der Datei zurück, und
+  ändert der Lauf die Datei, lehnte der Workflow den ganzen Entwurf ab. Steht trotzdem ein solches
+  Geschäft im Entwurf, speichert «Speichern» nicht, nennt es und öffnet die Liste mit «Geschäft aus
+  dem Entwurf nehmen». Was im Entwurf steht, ist gestrichelt und immer
   mit Wort: Karte mit gestricheltem Rand und Akzentleiste links (freigeben Cornflower, ablehnen
   Sienna, aufheben grau gestrichelt), im Kopf «gesperrt → Entwurf: freigegeben de, fr · übersteuert
   fr … · 1 Satz bearbeitet» (`kindDraftText`), in der Sprachspalte «→ von Hand freigegeben» bzw. «→
@@ -269,7 +290,8 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   «Speichern» gibt es bewusst kein Kürzel.
 - **Entwurf und Speichern:** Alle Aktionen sammeln sich als Entwurf, auch über mehrere Geschäfte. Die
   Leiste unten ist immer sichtbar: Anzahl Änderungen, «Zuletzt: …», «Rückgängig», «Ansehen» (Liste
-  mit «Entfernen»), «Verwerfen», «Speichern». Ablehnen oder Aufheben und Bearbeiten derselben
+  mit «Entfernen»), «Verwerfen», «Speichern». Unter 720 px öffnet die Anzeige der Änderungen die
+  Liste, «Verwerfen» steht dort als «Alles verwerfen». Ablehnen oder Aufheben und Bearbeiten derselben
   Textart schliessen sich aus. Ein offenes Bearbeitungsfeld mit geändertem Text oder eine offene
   Rückfrage «Übersteuern» steht noch nicht im Entwurf (`looseEdits`): «Speichern» zeigt dann zuerst
   die Warnung «Nicht übernommen» (ein Klick führt hin) und speichert erst mit «Trotzdem speichern»
@@ -341,8 +363,9 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   2 Rappen) und «Jetzt veröffentlichen» (Datenlauf, ohne KI-Kosten, 10 bis 20 Minuten auf GitHub).
   Jeder Knopf zeigt zuerst, was passiert und was es kostet; erst «Lauf starten» startet. Danach ist der
   Knopf gesperrt, bis alle Läufe dieser Art seit dem Start unter «Letzte Läufe» fertig sind oder die
-  Seite neu geladen ist; nach einem KI-Lauf lassen sich im Geschäft bis zum Neuladen auch keine
-  Freigaben oder Bearbeitungen mehr sammeln (der Lauf ändert die Datei). Liegt für das Geschäft etwas im
+  Seite neu geladen ist; nach einem KI-Lauf lassen sich im Geschäft bis zum Neuladen der Seite auch
+  keine Freigaben oder Bearbeitungen mehr sammeln (der Lauf ändert die Datei; den neuen Stand zeigt
+  das Dashboard erst nach dem Website-Lauf danach). Liegt für das Geschäft etwas im
   Entwurf, gibt es keinen Laufknopf, bis er gespeichert oder verworfen ist. `POST api/lauf` startet
   `texte.yml` (`mode` run, `publish` direct, `session` = neuste Session des Geschäfts, `ids` = Nummer,
   `kinds` und `force` nur wenn gesetzt) bzw. den Datenlauf (Ziel als Konstante `PUBLISH_RUN` in

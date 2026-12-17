@@ -431,7 +431,7 @@ function withBiz(draft: Draft, b: Business, fn: (d: BizDraft) => BizDraft): Draf
   if (!b.fileHash) return draft
   const key = String(b.id)
   const cur = draft[key] ?? { base: b.fileHash, actions: [], edits: [] }
-  const next = fn({ base: cur.base, actions: [...cur.actions], edits: [...cur.edits], ...(cur.held ? { held: { ...cur.held } } : {}) })
+  const next = keepText(fn({ base: cur.base, actions: [...cur.actions], edits: [...cur.edits], ...(cur.held ? { held: { ...cur.held } } : {}) }), b)
   const out = { ...draft }
   if (next.held && !Object.keys(next.held).length) delete next.held
   if (next.actions.length || next.edits.length) out[key] = next
@@ -441,6 +441,36 @@ function withBiz(draft: Draft, b: Business, fn: (d: BizDraft) => BizDraft): Draf
 
 const heldKey = (kind: Kind, lang: Lang) => `${kind}:${lang}`
 const editedIn = (d: BizDraft, kind: Kind, lang: Lang) => d.edits.some((e) => e.kind === kind && e.lang === lang)
+// Alle Sätze der Textart in dieser Sprache im Entwurf gelöscht
+const emptiedIn = (d: BizDraft | undefined, b: Business, kind: Kind, lang: Lang) => {
+  const n = sentencesOf(b, kind, lang).length
+  return n > 0 && (d?.edits ?? []).filter((e) => e.kind === kind && e.lang === lang && 'delete' in e).length >= n
+}
+export function allDeleted(draft: Draft, b: Business, kind: Kind, lang: Lang): boolean {
+  return emptiedIn(draft[String(b.id)], b, kind, lang)
+}
+
+// Ohne Satz nichts freizugeben: Sind alle Sätze einer Sprache gelöscht, fällt sie aus der Freigabe
+// der Textart, samt Übersteuern (sonst lehnte die Pipeline den ganzen Entwurf ab, «keine Sätze zum
+// Freigeben», pipeline/texts/review.py). Ihr Teil der Freigabe bleibt in held und gilt wieder,
+// sobald keine Bearbeitung der Sprache mehr bleibt (settle).
+function keepText(d: BizDraft, b: Business): BizDraft {
+  let out = d
+  for (const a of d.actions) {
+    if (a.action !== 'approve') continue
+    const gone = a.languages.filter((l) => emptiedIn(out, b, a.kind, l))
+    if (!gone.length) continue
+    const held = { ...out.held }
+    const override: Overrides = { ...a.override }
+    for (const l of gone) {
+      const key = heldKey(a.kind, l)
+      if (!(key in held)) held[key] = [...(a.override?.[l] ?? [])]
+      delete override[l]
+    }
+    out = putApprove({ ...out, held }, a.kind, a.languages.filter((l) => !gone.includes(l)), override)
+  }
+  return out
+}
 
 // Freigabe einer Textart setzen: Sprachen in fester Folge, Übersteuern nur für Sprachen dieser
 // Freigabe, je Regel einmal, ohne leere Listen; ohne Sprache fällt die Freigabe weg
@@ -532,7 +562,7 @@ export function clearEdit(draft: Draft, b: Business, slot: { kind: Kind; lang: L
 export function setEditOverride(draft: Draft, b: Business, kind: Kind, lang: Lang, wanted: readonly string[], on: boolean, hardList: readonly string[] = []): Draft {
   const named = fullNameIn(b, kind, lang)
   const checks = named ? wanted.filter((c) => c !== NAME_CHECK) : wanted
-  if ((wanted.length && !checks.length) || !draftEdits(draft, b, kind, lang).length) return draft
+  if ((wanted.length && !checks.length) || !draftEdits(draft, b, kind, lang).length || allDeleted(draft, b, kind, lang)) return draft
   return withBiz(draft, b, (d) => {
     const cur = d.actions.find((x) => x.kind === kind)
     if (cur && cur.action !== 'approve') return d
@@ -644,6 +674,7 @@ export interface ApproveOption {
   nameOverride: boolean // bearbeitete Sprache: eigenes Häkchen «Namensregel übersteuern»
   fullName: boolean // Satz oder Beleg nennt ein Ratsmitglied mit vollem Namen (kinds[K].fullName)
   viaEdit: boolean
+  emptied: boolean // alle Sätze im Entwurf gelöscht: nichts freizugeben, nichts zu übersteuern
   approved: boolean
 }
 
@@ -660,6 +691,7 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
   for (const l of LANGS) {
     const hard = hardFindings(b, kind, l)
     const viaEdit = draftEdits(draft, b, kind, l).length > 0
+    const emptied = allDeleted(draft, b, kind, l)
     const approved = b.kinds[kind].langs[l] === 'hand'
     const hasText = sentencesOf(b, kind, l).length > 0
     const all = hardOrder(hard.map((f) => f.check), hardList)
@@ -672,7 +704,7 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
     // Ohne Bearbeitung sperrt ein voller Name wie eine nie übersteuerbare Regel
     const stuck = hasText && !viaEdit && !approved && (blocked.length > 0 || named)
     // Bei einer bearbeiteten Sprache hat die Namensregel ihr eigenes Häkchen
-    const checks = open && !stuck && !blocked.length ? rules.filter((c) => !(viaEdit && c === NAME_CHECK)) : []
+    const checks = open && !stuck && !emptied && !blocked.length ? rules.filter((c) => !(viaEdit && c === NAME_CHECK)) : []
     const needsOverride = open && !viaEdit && checks.length > 0
     const why = [blocked.length ? `nicht freizugeben, nie übersteuerbar: ${ruleNames(hard, blocked, labels)}` : '', named ? FULL_NAME_HINT : ''].filter(Boolean).join(' · ')
     const o: ApproveOption = {
@@ -685,9 +717,10 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
       rules,
       checks,
       needsOverride,
-      nameOverride: hasText && viaEdit && nameRule && !named,
+      nameOverride: hasText && viaEdit && !emptied && nameRule && !named,
       fullName: named,
       viaEdit,
+      emptied,
       approved,
     }
     out[l] = { ...o, note: langNote(o, [], labels) }
@@ -817,11 +850,20 @@ export function undoWhole(draft: Draft, b: Business, before?: BizDraft | null): 
 export function resetWhole(draft: Draft, b: Business): Draft {
   return KINDS.reduce((d, k) => (intervention(b, k) ? setAction(d, b, { kind: k, action: 'reset' }) : d), draft)
 }
+// Ablehnung im Entwurf ganz aufgehoben: jede Textart mit Eingriff mit «Eingriff aufheben»
+export function resetWholeInDraft(draft: Draft, b: Business): boolean {
+  return kindsRejected(b) && KINDS.every((k) => !intervention(b, k) || draftAction(draft, b, k)?.action === 'reset')
+}
+// «Rückgängig» am Band «Ablehnung aufgehoben»: die «Eingriff aufheben» weg, sonst nichts
+export function undoResetWhole(draft: Draft, b: Business): Draft {
+  return KINDS.reduce((d, k) => (draftAction(d, b, k)?.action === 'reset' ? clearAction(d, b, k) : d), draft)
+}
 
 // Zustand einer Sprache im Entwurf, für «vorher → Entwurf»: abgelehnt bzw. aufgehoben mit der
-// Textart, sonst von Hand freigegeben (Schalter, Übersteuern oder Bearbeitung); null: unverändert
+// Textart, fehlt (alle Sätze gelöscht), sonst von Hand freigegeben (Schalter, Übersteuern oder
+// Bearbeitung); null: unverändert
 export interface LangDraft {
-  state: 'hand' | 'abgelehnt' | 'reset'
+  state: 'hand' | 'abgelehnt' | 'reset' | 'fehlt'
   over: string[]
   edited: boolean
 }
@@ -830,6 +872,7 @@ export function langDraft(draft: Draft, b: Business, kind: Kind, lang: Lang): La
   if (a?.action === 'reject') return { state: 'abgelehnt', over: [], edited: false }
   if (a?.action === 'reset') return { state: 'reset', over: [], edited: false }
   const edited = draftEdits(draft, b, kind, lang).length > 0
+  if (allDeleted(draft, b, kind, lang)) return { state: 'fehlt', over: [], edited }
   if (!langOn(draft, b, kind, lang) && !edited) return null
   return { state: 'hand', over: draftOverride(draft, b, kind, lang), edited }
 }
@@ -886,6 +929,46 @@ export function looseEdits(data: KiData, draft: Draft, open: readonly OpenEdit[]
     if (!s) return false
     return e.text.replace(/\s+/g, ' ').trim() !== s.text || !sameList(sorted(e.facts), sorted(s.facts))
   })
+}
+
+// --- Rückgängig-Stapel ----------------------------------------------------------------------------
+
+// Ein Schritt: der Entwurf davor mit seinem Wortlaut; whole: Stand für «Rückgängig» am Band
+// «ganzes Geschäft abgelehnt» davor (Entwurf des Geschäfts vor dem Ablehnen, null = leer);
+// closed: offene Bearbeitungsfelder, die der Schritt schloss (Rückgängig öffnet sie wieder)
+export interface UndoStep {
+  draft: Draft
+  text: string
+  whole?: Record<string, BizDraft | null>
+  closed?: OpenEdit[]
+}
+
+// Gleicher Entwurf, unabhängig von der Folge der Geschäfte
+export function sameDraft(a: Draft, b: Draft): boolean {
+  const norm = (d: Draft) => JSON.stringify(Object.keys(d).sort().map((k) => [k, d[k]]))
+  return norm(a) === norm(b)
+}
+
+function withoutKey<T>(x: Record<string, T>, key: string): Record<string, T> {
+  const out = { ...x }
+  delete out[key]
+  return out
+}
+
+// Nach dem Start eines KI-Laufs für ein Geschäft: Es fällt aus jedem Schritt des Stapels, samt
+// Stand am Band und geschlossenen Feldern; Schritte, die danach nichts mehr ändern, fallen weg.
+// Sonst holte «Rückgängig» einen Entwurf auf dem alten Stand der Datei zurück, und ändert der Lauf
+// die Datei, lehnte der Workflow den ganzen Entwurf ab.
+export function dropFromUndo(steps: readonly UndoStep[], current: Draft, id: string): UndoStep[] {
+  const strip = (s: UndoStep): UndoStep => ({
+    ...s,
+    draft: withoutKey(s.draft, id),
+    ...(s.whole ? { whole: withoutKey(s.whole, id) } : {}),
+    ...(s.closed ? { closed: s.closed.filter((e) => String(e.id) !== id) } : {}),
+  })
+  const out = steps.map(strip)
+  const after = (i: number) => (i + 1 < out.length ? out[i + 1].draft : withoutKey(current, id))
+  return out.filter((s, i) => !sameDraft(s.draft, after(i)))
 }
 
 // Was bei einem Befund hilft, der sich nie übersteuern lässt (nur «Zitat steht nicht im amtlichen

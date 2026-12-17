@@ -16,6 +16,7 @@ import {
   type RunKind,
   type RunRequest,
   type ShownSentence,
+  type UndoStep,
   ACTION_LABEL,
   FULL_NAME,
   GROUPS,
@@ -27,6 +28,7 @@ import {
   RUN_COST,
   STATE_LABEL,
   adoptRun,
+  allDeleted,
   approveAll,
   approveAllLangs,
   approveOptions,
@@ -43,6 +45,7 @@ import {
   draftEdits,
   draftOverride,
   draftSize,
+  dropFromUndo,
   filterList,
   findingLabel,
   fullNameHint,
@@ -67,11 +70,13 @@ import {
   reasonOptions,
   rejectWhole,
   resetWhole,
+  resetWholeInDraft,
   rewriteOption,
   runFinished,
   runKey,
   runLabel,
   runRequest,
+  sameDraft,
   scopeOf,
   scopeOptions,
   sentenceFindings,
@@ -81,6 +86,7 @@ import {
   setEditOverride,
   setLang,
   shownSentences,
+  undoResetWhole,
   undoWhole,
   wholeInDraft,
 } from './kiModel'
@@ -89,7 +95,7 @@ import { ViewSwitch } from './ViewSwitch'
 
 // Ansicht «KI-Texte» im Editor (/redaktion/de/ki-texte/, docs/inhalte.md). Bedienung nach dem
 // Entwurf vom 16.12.2026: eine Scrollfläche für die Arbeit, links die Liste als schmale Leiste,
-// rechts das Geschäft mit drei Karten (Kurztext, Zusammenfassung, einfache Sprache), darin de, fr
+// rechts das Geschäft mit drei Karten (Kurztext, Zusammenfassung, Einfache Sprache), darin de, fr
 // und it nebeneinander. Schalter pro Sprache, «Alle freigeben» und «Ablehnen» wirken sofort im
 // Entwurf; jede Aktion meldet sich mit «Rückgängig», die Leiste unten zeigt den Entwurf und nach
 // dem Speichern den Fortschritt. Laufknöpfe zeigen vor dem Start, was passiert und was es kostet.
@@ -115,7 +121,7 @@ const quoteLang = (f: { lang?: string | null } | undefined) => (f?.lang && (LANG
 const KIND_SHORT: Record<Kind, string> = { teaser: 'K', summary: 'Z', summaryEasy: 'E' }
 const KIND_GEN: Record<Kind, string> = { teaser: 'des Kurztexts', summary: 'der Zusammenfassung', summaryEasy: 'der Einfachen Sprache' }
 const ALL_KINDS = 'Kurztext, Zusammenfassung, Einfache Sprache'
-const TEASER_REJECT = 'Ohne Kurztext erscheint nichts von diesem Geschäft auf der Website, auch nicht Zusammenfassung und einfache Sprache.'
+const TEASER_REJECT = 'Ohne Kurztext erscheint nichts von diesem Geschäft auf der Website, auch nicht Zusammenfassung und Einfache Sprache.'
 
 function useMedia(query: string): boolean {
   const [hit, setHit] = useState(() => matchMedia(query).matches)
@@ -153,11 +159,6 @@ let shortcutsOn = true
 
 type Status = { kind: 'ok' | 'error' | 'busy'; text: string } | null
 
-// Rückgängig-Stapel: der Entwurf vor jedem Schritt, mit seinem Wortlaut
-export interface UndoStep {
-  draft: Draft
-  text: string
-}
 // Gespeicherter Entwurf: Zeit (ISO), Geschäfte, Anzahl Änderungen, Meldung des Zugangs; loaded:
 // Stand der Daten, der danach geladen wurde
 export interface Sent {
@@ -260,7 +261,8 @@ export function KiTexte(props: KiTexteProps) {
   // Offene Rückfrage «Übersteuern und freigeben» («Id:Textart:Sprache»)
   const [overOpen, setOverOpen] = useState<string | null>(null)
   const [showFacts, setShowFacts] = useState<Record<string, boolean>>({})
-  // Entwurf eines Geschäfts vor «Ganzes Geschäft ablehnen», für «Rückgängig» am Band
+  // Entwurf eines Geschäfts vor «Ganzes Geschäft ablehnen», für «Rückgängig» am Band; fällt mit
+  // jeder anderen Änderung am Geschäft weg (dann nimmt das Band nur die Ablehnungen zurück)
   const [wholeBefore, setWholeBefore] = useState<Record<string, BizDraft | null>>({})
   const [askWhole, setAskWhole] = useState(false)
   const [help, setHelp] = useState(false)
@@ -273,7 +275,13 @@ export function KiTexte(props: KiTexteProps) {
   const narrow = useMedia('(max-width: 1099px)')
   const titleRef = useRef<HTMLHeadingElement>(null)
   const workRef = useRef<HTMLDivElement>(null)
+  const toastRef = useRef<HTMLDivElement>(null)
   const afterOpen = useRef<'scroll' | 'focus' | null>(null)
+  // Entwurf für Rückmeldungen nach await (Start eines Laufs)
+  const draftRef = useRef(draft)
+  useEffect(() => {
+    draftRef.current = draft
+  })
   const setShortcuts = (on: boolean) => {
     shortcutsOn = on
     setShortcutsState(on)
@@ -324,6 +332,27 @@ export function KiTexte(props: KiTexteProps) {
     const id = setTimeout(() => setToast(null), 6000)
     return () => clearTimeout(id)
   }, [toast, toastHeld])
+  // Höhe der Meldung als --ki-toast-h, solange sie steht: scroll-padding rechnet sie mit, damit sie
+  // kein Element mit Fokus verdeckt (WCAG 2.4.11); Esc schliesst sie
+  useEffect(() => {
+    const el = toastRef.current
+    const root = document.documentElement
+    if (!toast || !el) return
+    const set = () => root.style.setProperty('--ki-toast-h', `${Math.ceil(el.getBoundingClientRect().height) + 12}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--ki-toast-h')
+    }
+  }, [toast])
+  const closeToast = () => {
+    const inside = !!document.activeElement?.closest('.ki-toast')
+    setToast(null)
+    setToastHeld(false)
+    if (inside) focusLater('ki-undo', 'ki-draft-what')
+  }
 
   const size = draftSize(draft)
   const openEdits = Object.values(editing)
@@ -415,12 +444,29 @@ export function KiTexte(props: KiTexteProps) {
     document.getElementById(`ki-card-h-${k}`)?.focus({ preventScroll: true })
   }
 
-  // Jeder Schritt im Entwurf: auf den Stapel für «Rückgängig», mit Meldung
-  const change = (text: string, fn: (d: Draft) => Draft): boolean => {
+  // Jeder Schritt im Entwurf: auf den Stapel für «Rückgängig», mit Meldung. whole: «Ganzes Geschäft
+  // ablehnen» (merkt sich den Entwurf des Geschäfts davor); jede andere Änderung an einem Geschäft
+  // vergisst diesen Stand. close: offene Bearbeitungsfelder, die der Schritt schliesst; Rückgängig
+  // öffnet sie wieder.
+  const change = (text: string, fn: (d: Draft) => Draft, opt: { whole?: string; close?: (e: OpenEdit) => boolean } = {}): boolean => {
     const nextDraft = fn(draft)
-    if (JSON.stringify(nextDraft) === JSON.stringify(draft)) return false
-    setUndo((u) => [...u.slice(-99), { draft, text }])
+    if (sameDraft(nextDraft, draft)) return false
+    const closed = opt.close ? openEdits.filter(opt.close) : []
+    setUndo((u) => [...u.slice(-99), { draft, text, whole: wholeBefore, ...(closed.length ? { closed } : {}) }])
     setDraft(() => nextDraft)
+    if (closed.length) {
+      const keys = new Set(closed.map(openKey))
+      setEditing((x) => Object.fromEntries(Object.entries(x).filter(([k]) => !keys.has(k))))
+    }
+    setWholeBefore((w) => {
+      const out = { ...w }
+      for (const id of new Set([...Object.keys(draft), ...Object.keys(nextDraft)])) {
+        if (JSON.stringify(draft[id]) === JSON.stringify(nextDraft[id])) continue
+        if (id === opt.whole) out[id] = draft[id] ?? null
+        else delete out[id]
+      }
+      return out
+    })
     setConfirmSave(false)
     setStatus((s) => (s?.kind === 'busy' ? s : null))
     say(text, true)
@@ -429,12 +475,30 @@ export function KiTexte(props: KiTexteProps) {
   const undoLast = () => {
     const last = undo.at(-1)
     if (!last) return
+    const fromToast = !!document.activeElement?.closest('.ki-toast')
     setUndo((u) => u.slice(0, -1))
     setDraft(() => last.draft)
+    setWholeBefore(last.whole ?? {})
+    if (last.closed?.length) {
+      const back = last.closed
+      setEditing((x) => ({ ...Object.fromEntries(back.map((e) => [openKey(e), e])), ...x }))
+    }
     setOverOpen(null)
     setConfirmSave(false)
     say(`Rückgängig: ${last.text}`, false)
+    // Der Knopf in der Meldung fällt weg: Fokus auf «Rückgängig» in der Leiste
+    if (fromToast) {
+      setToastHeld(false)
+      focusLater('ki-undo', 'ki-draft-what')
+    }
   }
+  // Nicht übernommene Bearbeitungen (offene Felder mit Änderung), die ein Schritt schliesst
+  const looseIn = (test: (e: OpenEdit) => boolean) => looseList.filter(test).length
+  const lostText = (dropped: number, open: number) =>
+    [dropped ? `${plural(dropped, 'Bearbeitung fällt', 'Bearbeitungen fallen')} weg` : '', open ? `${plural(open, 'offenes Feld', 'offene Felder')} geschlossen` : '']
+      .filter(Boolean)
+      .map((x) => ` · ${x}`)
+      .join('')
 
   // Laufende Übernahme «Inhalte» nach dem Speichern: alle 20 s nachsehen, höchstens 30 Minuten
   const adopt = sent && !sent.local ? adoptRun(runs?.runs ?? [], sent.at) : null
@@ -451,6 +515,22 @@ export function KiTexte(props: KiTexteProps) {
   // Offene Bearbeitungen: zuerst warnen, speichern erst mit «Trotzdem speichern» (force)
   const onSave = async (force = false) => {
     if (!size.changes || saveWait) return
+    // KI-Lauf für ein Geschäft im Entwurf gestartet: Ändert er die Datei, lehnte der Workflow den
+    // ganzen Entwurf ab (Hash). Nicht speichern, die Geschäfte nennen
+    const running = Object.keys(draft).filter((id) => {
+      const b = byId(id)
+      return !!b && !!started[runKey(runRequest(b, 'write'))]
+    })
+    if (running.length) {
+      const names = running.map((id) => byId(id)?.number ?? id).join(', ')
+      setConfirmSave(false)
+      setShowDraft(true)
+      setStatus({
+        kind: 'error',
+        text: `Nicht gespeichert: Für ${names} ist ein KI-Lauf gestartet. Ändert er die Datei, lehnte der Workflow den ganzen Entwurf ab. ${running.length === 1 ? 'Dieses Geschäft' : 'Diese Geschäfte'} zuerst aus dem Entwurf nehmen (Liste «Im Entwurf»).`,
+      })
+      return
+    }
     if (loose.length && !force) {
       setConfirmSave(true)
       return
@@ -467,6 +547,7 @@ export function KiTexte(props: KiTexteProps) {
       setOverOpen(null)
       setDraft(() => ({}))
       setUndo(() => [])
+      setWholeBefore({})
       setShowDraft(false)
       setSent(() => ({ at: at.toISOString(), ids, changes: size.changes, local: session?.mode !== 'server', message: res.message, loaded: null }))
       setStatus(null)
@@ -495,6 +576,7 @@ export function KiTexte(props: KiTexteProps) {
       cache = fresh
       setData(fresh)
       setDraft((d) => Object.fromEntries(Object.entries(d).filter(([id, x]) => hash(id) === x.base)))
+      setWholeBefore((w) => Object.fromEntries(Object.entries(w).filter(([id]) => id in draft && hash(id) === draft[id].base)))
       setUndo(() => [])
       setSubmitted((s) => Object.fromEntries(Object.entries(s).filter(([id]) => hash(id) === (byId(id)?.fileHash ?? null))))
       setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => hash(String(x.id)) === (byId(x.id)?.fileHash ?? null))))
@@ -514,6 +596,8 @@ export function KiTexte(props: KiTexteProps) {
       const t = e.target instanceof Element ? e.target : null
       const inField = !!t?.closest('input, textarea, select, [contenteditable="true"]')
       if (e.key === 'Escape') {
+        // Fenster und Liste zuerst, dann die Meldung (sie kann ein Element mit Fokus verdecken,
+        // WCAG 2.4.11), erst dann am Handy zurück zur Liste
         if (pop) {
           e.preventDefault()
           setPop(null)
@@ -521,7 +605,8 @@ export function KiTexte(props: KiTexteProps) {
         } else if (showDraft) {
           setShowDraft(false)
           focusLater('ki-draft-what')
-        } else if (narrow && curId != null && !inField) open(null)
+        } else if (toast) closeToast()
+        else if (narrow && curId != null && !inField) open(null)
         return
       }
       if (inField) return
@@ -540,7 +625,15 @@ export function KiTexte(props: KiTexteProps) {
     return () => removeEventListener('keydown', onKey)
   })
 
-  // Popover im Kopf: Klick daneben schliesst
+  // Fenster im Kopf: beim Öffnen Fokus auf seinen Titel; Klick daneben schliesst
+  const openPop = (which: 'runs' | 'publish') => {
+    if (pop === which) {
+      setPop(null)
+      return
+    }
+    setPop(which)
+    focusLater(which === 'runs' ? 'ki-runs-h' : 'ki-pub-h')
+  }
   useEffect(() => {
     if (!pop) return
     const off = (e: PointerEvent) => {
@@ -550,7 +643,21 @@ export function KiTexte(props: KiTexteProps) {
     return () => removeEventListener('pointerdown', off)
   }, [pop])
 
-  const lock: RunLock = { started, runs: runs?.runs ?? [], onStarted: (key, at) => setStarted((s) => ({ ...s, [key]: at })) }
+  // Nach dem Start eines KI-Laufs: Das Geschäft fällt aus dem Rückgängig-Stapel (dropFromUndo),
+  // seine offenen Felder und Rückfragen schliessen (es ist bis zum Neuladen gesperrt)
+  const onStarted = (key: string, at: string) => {
+    setStarted((s) => ({ ...s, [key]: at }))
+    if (!key.startsWith('texte:') || !data) return
+    const nums = key.slice('texte:'.length).split(',')
+    for (const b of data.businesses.filter((x) => nums.includes(x.number ?? String(x.id)))) {
+      const id = String(b.id)
+      setUndo((u) => dropFromUndo(u, draftRef.current, id))
+      setWholeBefore((w) => without(w, id))
+      setEditing((x) => Object.fromEntries(Object.entries(x).filter(([, e]) => e.id !== b.id)))
+      setOverOpen((o) => (o?.startsWith(`${id}:`) ? null : o))
+    }
+  }
+  const lock: RunLock = { started, runs: runs?.runs ?? [], onStarted }
   const server = session?.mode === 'server'
 
   // --- Aktionen im Geschäft (alle über change, also mit Meldung und Rückgängig) ---
@@ -589,14 +696,15 @@ export function KiTexte(props: KiTexteProps) {
       focusLater(`ki-ck-${k}`)
     },
     reject: (b, k) => {
-      const dropped = draftEdits(draft, b, k).length
-      closeEdits((e) => e.id === b.id && e.kind === k)
-      change(`${KIND_LABEL[k]} abgelehnt (im Entwurf)${dropped ? ` · ${plural(dropped, 'Bearbeitung fällt', 'Bearbeitungen fallen')} weg` : ''}`, (d) => setAction(d, b, { kind: k, action: 'reject' }))
+      const mine = (e: OpenEdit) => e.id === b.id && e.kind === k
+      const lost = lostText(draftEdits(draft, b, k).length, looseIn(mine))
+      if (change(`${KIND_LABEL[k]} abgelehnt (im Entwurf)${lost}`, (d) => setAction(d, b, { kind: k, action: 'reject' }), { close: mine })) setOverOpen((o) => (o?.startsWith(`${b.id}:${k}:`) ? null : o))
       focusLater(`ki-ck-${k}`)
     },
     reset: (b, k) => {
-      closeEdits((e) => e.id === b.id && e.kind === k)
-      change(`${KIND_LABEL[k]}: Eingriff aufgehoben (im Entwurf)`, (d) => setAction(d, b, { kind: k, action: 'reset' }))
+      const mine = (e: OpenEdit) => e.id === b.id && e.kind === k
+      const lost = lostText(draftEdits(draft, b, k).length, looseIn(mine))
+      if (change(`${KIND_LABEL[k]}: Eingriff aufgehoben (im Entwurf)${lost}`, (d) => setAction(d, b, { kind: k, action: 'reset' }), { close: mine })) setOverOpen((o) => (o?.startsWith(`${b.id}:${k}:`) ? null : o))
       focusLater(`ki-ck-${k}`)
     },
     clearKind: (b, k) => {
@@ -622,7 +730,14 @@ export function KiTexte(props: KiTexteProps) {
     },
     deleteSentence: (b, e) => {
       setEditing((x) => without(x, openKey(e)))
-      change(`Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} wird gelöscht (im Entwurf)`, (d) => setEdit(d, b, { kind: e.kind, lang: e.lang, sentence: e.n, delete: true }))
+      const next = setEdit(draft, b, { kind: e.kind, lang: e.lang, sentence: e.n, delete: true })
+      // Letzter Satz: Ohne Satz erscheint die Textart in keiner Sprache; die Sprache fällt aus der Freigabe
+      const empty = allDeleted(next, b, e.kind, e.lang)
+      const out = empty && langOn(draft, b, e.kind, e.lang) ? ', aus der Freigabe genommen' : ''
+      change(
+        `Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} wird gelöscht (im Entwurf)${empty ? ` · ${e.lang} ohne Satz${out}: «${KIND_LABEL[e.kind]}» erscheint in keiner Sprache` : ''}`,
+        () => next,
+      )
       focusLater(`ki-s-${openKey(e)}`)
     },
     clearEdit: (b, k, l, n) => {
@@ -638,22 +753,23 @@ export function KiTexte(props: KiTexteProps) {
     },
     resetWhole: (b) => {
       change(`${b.number ?? b.id}: Ablehnung aufgehoben, alle Textarten (im Entwurf)`, (d) => resetWhole(d, b))
-      focusLater('ki-biz-h')
+      focusLater('ki-reset-undo', 'ki-biz-h')
+    },
+    undoResetWhole: (b) => {
+      change(`${b.number ?? b.id}: Aufheben der Ablehnung zurückgenommen`, (d) => undoResetWhole(d, b))
+      focusLater('ki-whole-btn', 'ki-whole-btn-m', 'ki-biz-h')
     },
     jump,
     go,
     open,
     back: () => open(null),
   }
-  function closeEdits(test: (e: OpenEdit) => boolean) {
-    setEditing((x) => Object.fromEntries(Object.entries(x).filter(([, e]) => !test(e))))
-  }
   const confirmWhole = (b: Business) => {
+    const mine = (e: OpenEdit) => e.id === b.id
+    const n = looseIn(mine)
     setAskWhole(false)
-    setWholeBefore((w) => ({ ...w, [String(b.id)]: draft[String(b.id)] ?? null }))
-    closeEdits((e) => e.id === b.id)
     setOverOpen(null)
-    change(`${b.number ?? b.id} ganz abgelehnt: ${ALL_KINDS} (im Entwurf)`, (d) => rejectWhole(d, b))
+    change(`${b.number ?? b.id} ganz abgelehnt: ${ALL_KINDS} (im Entwurf)${lostText(0, n)}`, (d) => rejectWhole(d, b), { whole: String(b.id), close: mine })
     focusLater('ki-whole-undo')
   }
 
@@ -674,7 +790,7 @@ export function KiTexte(props: KiTexteProps) {
                 className="ki-top-btn ki-pop-btn"
                 aria-expanded={pop === 'runs'}
                 aria-controls="ki-pop-runs"
-                onClick={() => setPop(pop === 'runs' ? null : 'runs')}
+                onClick={() => openPop('runs')}
               >
                 <span className="ki-lg">Letzte </span>Läufe
               </button>
@@ -684,7 +800,7 @@ export function KiTexte(props: KiTexteProps) {
                 className="ki-top-btn ki-pop-btn ki-hide-s"
                 aria-expanded={pop === 'publish'}
                 aria-controls="ki-pop-publish"
-                onClick={() => setPop(pop === 'publish' ? null : 'publish')}
+                onClick={() => openPop('publish')}
               >
                 Jetzt veröffentlichen
               </button>
@@ -706,7 +822,7 @@ export function KiTexte(props: KiTexteProps) {
               <Runs runs={runs} busy={runsBusy} onRefresh={refreshRuns} />
             </div>
             <div className="ki-pop" id="ki-pop-publish" hidden={pop !== 'publish'} aria-labelledby="ki-pub-h">
-              <h2 id="ki-pub-h" className="ki-pop-h">
+              <h2 id="ki-pub-h" className="ki-pop-h" tabIndex={-1}>
                 Auf der Website
               </h2>
               <p className="ki-text">
@@ -737,7 +853,7 @@ export function KiTexte(props: KiTexteProps) {
               <p className="ki-sub">
                 {data
                   ? `Texte auf main${data.commit ? ` (${data.commit})` : ''}, Stand ${when(data.generatedAt)}${data.configVersion ? ` · Texte-Regeln ${data.configVersion}` : ''}`
-                  : 'Kurztexte, Zusammenfassungen und einfache Sprache pro Geschäft'}
+                  : 'Kurztext, Zusammenfassung und Einfache Sprache pro Geschäft'}
               </p>
             </div>
             {data && (
@@ -842,6 +958,7 @@ export function KiTexte(props: KiTexteProps) {
           <div
             className="ki-toast"
             key={toast.n}
+            ref={toastRef}
             onPointerEnter={() => setToastHeld(true)}
             onPointerLeave={() => setToastHeld(false)}
             onFocus={() => setToastHeld(true)}
@@ -870,10 +987,13 @@ export function KiTexte(props: KiTexteProps) {
         undo={undo}
         onUndo={undoLast}
         onDiscard={() => {
-          if (change('Entwurf verworfen', () => ({}))) setShowDraft(false)
+          if (!change('Entwurf verworfen', () => ({}))) return
+          setShowDraft(false)
+          focusLater('ki-draft-what')
         }}
         onRemove={(b, what) => {
-          if (what.type === 'whole') change(`${b.number ?? b.id}: ganze Ablehnung zurückgenommen`, (d) => undoWhole(d, b, String(b.id) in wholeBefore ? wholeBefore[String(b.id)] : undefined))
+          if (what.type === 'biz') change(`${b.number ?? b.id}: ganz aus dem Entwurf genommen`, (d) => without(d, String(b.id)))
+          else if (what.type === 'whole') change(`${b.number ?? b.id}: ganze Ablehnung zurückgenommen`, (d) => undoWhole(d, b, String(b.id) in wholeBefore ? wholeBefore[String(b.id)] : undefined))
           else if (what.type === 'action') change(`${b.number ?? b.id} · ${KIND_LABEL[what.kind]} aus dem Entwurf genommen`, (d) => clearAction(d, b, what.kind))
           else change(`${b.number ?? b.id} · ${KIND_LABEL[what.kind]} ${what.lang}, Satz ${what.sentence}: Bearbeitung entfernt`, (d) => clearEdit(d, b, what))
         }}
@@ -886,6 +1006,7 @@ export function KiTexte(props: KiTexteProps) {
         saveWait={saveWait}
         loose={confirmSave ? loose : []}
         onKeep={() => setConfirmSave(false)}
+        running={(b) => !!started[runKey(runRequest(b, 'write'))]}
         progress={
           sent ? (
             <Progress
@@ -919,6 +1040,7 @@ export function KiTexte(props: KiTexteProps) {
           b={cur}
           open={askWhole}
           draft={draft}
+          loose={looseIn((e) => e.id === cur.id)}
           onClose={() => {
             setAskWhole(false)
             focusLater('ki-whole-btn', 'ki-whole-btn-m')
@@ -976,6 +1098,7 @@ interface Ctl {
   askWhole: () => void
   undoWhole: (b: Business) => void
   resetWhole: (b: Business) => void
+  undoResetWhole: (b: Business) => void
   jump: (k: Kind) => void
   go: (d: number) => void
   open: (b: Business | null, focus?: boolean) => void
@@ -1189,7 +1312,7 @@ function RunButton({
         <p className="ki-small" id={`${id}-lock`}>
           {locked
             ? `Gestartet um ${stamp.format(new Date(since))}. Gesperrt, bis der Lauf unter «Letzte Läufe» fertig ist (dort «Aktualisieren») oder die Seite neu geladen wird, damit kein zweiter ${kind === 'publish' ? '' : 'bezahlter '}Lauf entsteht.`
-            : `Der Lauf vom ${stamp.format(new Date(since))} ist fertig (Ergebnis unter «Letzte Läufe»). Den neuen Stand zeigt das Dashboard nach dem Website-Lauf; dann «Neuen Stand laden» oder die Seite neu laden.`}
+            : `Der Lauf vom ${stamp.format(new Date(since))} ist fertig (Ergebnis unter «Letzte Läufe»).${kind === 'publish' ? '' : ' Den neuen Stand zeigt das Dashboard erst nach dem Website-Lauf, der danach folgt (einige Minuten); dann die Seite neu laden, vorher den Entwurf speichern oder verwerfen.'}`}
         </p>
       )}
       <div id={id} className="ki-confirm" hidden={!shown}>
@@ -1224,7 +1347,7 @@ function Runs({ runs, busy, onRefresh }: { runs: RunsResponse | null; busy: bool
   return (
     <section aria-labelledby="ki-runs-h" aria-busy={busy || undefined}>
       <div className="ki-card-top">
-        <h2 id="ki-runs-h" className="ki-pop-h">
+        <h2 id="ki-runs-h" className="ki-pop-h" tabIndex={-1}>
           Letzte Läufe
         </h2>
         <button type="button" className="ki-btn ki-small" onClick={onRefresh} disabled={busy}>
@@ -1288,6 +1411,8 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
   const inDraft = String(b.id) in draft
   const whole = wholeInDraft(draft, b)
   const fileRejected = kindsRejected(b)
+  // «Ablehnung aufheben» steht im Entwurf: Band mit «Rückgängig» statt des Knopfs
+  const unrejected = fileRejected && resetWholeInDraft(draft, b)
   const collapsed = whole || (fileRejected && !inDraft)
   const bizFindings = b.findings.filter((f) => f.kind == null && f.level === 'fail')
   const opts0 = approveOptions(draft, b, 'teaser', data.labels, data.hard)
@@ -1305,7 +1430,7 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
     return () => ro.disconnect()
   }, [])
   const wholeBtn = (id: string) =>
-    acting && !whole ? (
+    acting && !whole && !unrejected ? (
       fileRejected ? (
         <button type="button" id={id} className="ki-btn ki-whole" onClick={() => ctl.resetWhole(b)}>
           <Icon name="undo" />
@@ -1397,7 +1522,20 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
             </button>
           </div>
         )}
-        {fileRejected && !whole && (
+        {unrejected && (
+          <div className="ki-strip is-info">
+            <p>
+              <Icon name="undo" /> <b>Im Entwurf: Ablehnung aufgehoben.</b> {ALL_KINDS} gehen nach dem Speichern wieder an die automatische Prüfung.
+            </p>
+            {acting && (
+              <button type="button" id="ki-reset-undo" className="ki-btn" onClick={() => ctl.undoResetWhole(b)}>
+                <Icon name="undo" />
+                Rückgängig<span className="ki-sr"> (Ablehnung bleibt)</span>
+              </button>
+            )}
+          </div>
+        )}
+        {fileRejected && !whole && !unrejected && (
           <div className="ki-strip is-block">
             <p>
               <Icon name="cross" /> <b>Ganzes Geschäft abgelehnt</b> (alle drei Textarten von Hand). Es erscheint nichts. «Ablehnung aufheben» gibt die Texte wieder der automatischen Prüfung;
@@ -1737,7 +1875,11 @@ function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: 
   else if (mode === 'reset') ctl0 = <p className="ki-hint">zurück zur automatischen Prüfung</p>
   else if (o.viaEdit) {
     const note = langNote(o, rules, labels)
-    ctl0 = (
+    ctl0 = o.emptied ? (
+      <p className="ki-hint is-hard">
+        alle Sätze gelöscht: ohne Text in {lang} erscheint «{KIND_LABEL[kind]}» in keiner Sprache{kind === 'teaser' ? ', und vom Geschäft erscheint nichts' : ''}; nichts freizugeben
+      </p>
+    ) : (
       <>
         <p className="ki-hint">freigegeben durch die Bearbeitung</p>
         {canOverride(o) && (
@@ -1824,7 +1966,7 @@ function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: 
       </>
     )
   }
-  const draftLabel = dr ? (dr.state === 'reset' ? 'automatisch' : dr.state === 'abgelehnt' ? 'abgelehnt' : 'von Hand freigegeben') : null
+  const draftLabel = dr ? (dr.state === 'reset' ? 'automatisch' : dr.state === 'abgelehnt' ? 'abgelehnt' : dr.state === 'fehlt' ? 'fehlt (ohne Satz)' : 'von Hand freigegeben') : null
   return (
     <div className={`ki-lhead${dr?.state === 'hand' ? ' is-draft' : ''}`} lang="de">
       <div className="ki-lname">
@@ -1836,7 +1978,7 @@ function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: 
               →
             </span>
             <span className="ki-sr">im Entwurf: </span>
-            <DraftPill reject={dr?.state === 'abgelehnt'}>{draftLabel}</DraftPill>
+            <DraftPill reject={dr?.state === 'abgelehnt' || dr?.state === 'fehlt'}>{draftLabel}</DraftPill>
           </>
         )}
       </div>
@@ -1871,6 +2013,7 @@ function SentCell({ b, kind, lang, s, ctl, editable, factsOpen }: { b: Business;
         <EditForm
           b={b}
           e={open}
+          last={shownSentences(draft, b, kind, lang).every((x) => x.deleted || x.n === s.n)}
           nameRule={!data.hard.length || data.hard.includes(NAME_CHECK)}
           fullName={fullNameIn(b, kind, lang)}
           onChange={ctl.changeEdit}
@@ -1953,6 +2096,7 @@ function SentCell({ b, kind, lang, s, ctl, editable, factsOpen }: { b: Business;
 function EditForm({
   b,
   e,
+  last,
   nameRule,
   fullName,
   onChange,
@@ -1962,6 +2106,7 @@ function EditForm({
 }: {
   b: Business
   e: OpenEdit
+  last: boolean // einziger Satz, der in dieser Sprache bleibt
   nameRule: boolean
   fullName: boolean
   onChange: (e: OpenEdit) => void
@@ -2049,10 +2194,15 @@ function EditForm({
         <button type="button" className="ki-btn ki-small" onClick={onCancel}>
           Abbrechen
         </button>
-        <button type="button" className="ki-btn ki-danger ki-small" onClick={onDelete}>
+        <button type="button" className="ki-btn ki-danger ki-small" onClick={onDelete} aria-describedby={last ? `${id}-last` : undefined}>
           Satz löschen
         </button>
       </div>
+      {last && (
+        <p className="ki-hint" id={`${id}-last`}>
+          Letzter Satz in {e.lang}: Ohne Satz erscheint «{KIND_LABEL[e.kind]}» in keiner Sprache{e.kind === 'teaser' ? ', und vom Geschäft erscheint nichts' : ''} (Regel «Text fehlt»). Eine Freigabe von {e.lang} im Entwurf fällt dann weg.
+        </p>
+      )}
       <p className="ki-hint" id={`${id}-keys`}>
         ⌘↵ bzw. Ctrl+Enter übernimmt, Esc bricht ab
       </p>
@@ -2082,7 +2232,7 @@ function Modal({ open, onClose, labelledBy, children, className }: { open: boole
   )
 }
 
-function WholeDialog({ b, open, draft, onClose, onConfirm }: { b: Business; open: boolean; draft: Draft; onClose: () => void; onConfirm: () => void }) {
+function WholeDialog({ b, open, draft, loose, onClose, onConfirm }: { b: Business; open: boolean; draft: Draft; loose: number; onClose: () => void; onConfirm: () => void }) {
   const lost: string[] = []
   for (const k of KINDS) {
     const a = draftAction(draft, b, k)
@@ -2093,6 +2243,7 @@ function WholeDialog({ b, open, draft, onClose, onConfirm }: { b: Business; open
   }
   const eds = draftEdits(draft, b).length
   if (eds) lost.push(`${plural(eds, 'Bearbeitung', 'Bearbeitungen')} im Entwurf`)
+  if (loose) lost.push(`${plural(loose, 'offenes Feld', 'offene Felder')} mit nicht übernommener Bearbeitung (Rückgängig öffnet ${loose === 1 ? 'es' : 'sie'} wieder)`)
   const already = KINDS.filter((k) => intervention(b, k)?.status === 'rejected')
   return (
     <Modal open={open} onClose={onClose} labelledBy="ki-dw-h">
@@ -2275,7 +2426,7 @@ function Progress({
   )
 }
 
-type DraftItem = { type: 'action'; kind: Kind } | { type: 'edit'; kind: Kind; lang: Lang; sentence: number } | { type: 'whole' }
+type DraftItem = { type: 'action'; kind: Kind } | { type: 'edit'; kind: Kind; lang: Lang; sentence: number } | { type: 'whole' } | { type: 'biz' }
 
 function DraftBar({
   size,
@@ -2295,6 +2446,7 @@ function DraftBar({
   saveWait,
   loose,
   onKeep,
+  running,
   progress,
 }: {
   size: { businesses: number; changes: number }
@@ -2314,6 +2466,7 @@ function DraftBar({
   saveWait: boolean
   loose: LooseItem[] // nach «Speichern»: offene Bearbeitungen und Rückfragen
   onKeep: () => void
+  running: (b: Business) => boolean // KI-Lauf für das Geschäft gestartet: nicht zu speichern
   progress: ReactNode
 }) {
   // Höhe der Leiste als --ki-draft-h: scroll-padding (Fokus nie verdeckt, WCAG 2.4.11) und Abstand
@@ -2349,7 +2502,13 @@ function DraftBar({
         {progress}
         {open && has && (
           <div className="ki-sheet" id="ki-draft-list">
-            <h2 className="ki-sheet-h">Im Entwurf</h2>
+            <div className="ki-sheet-top">
+              <h2 className="ki-sheet-h">Im Entwurf</h2>
+              {/* Unter 720 px steht «Verwerfen» nicht in der Zeile unten */}
+              <button type="button" className="ki-btn ki-small ki-only-s" onClick={onDiscard}>
+                Alles verwerfen
+              </button>
+            </div>
             <ul className="ki-draft-list">
               {Object.entries(draft).map(([id, d]) => {
                 const b = byId(id)
@@ -2361,6 +2520,14 @@ function DraftBar({
                       {b.number ?? id}
                     </button>{' '}
                     <span className="ki-small">{b.title}</span>
+                    {running(b) && (
+                      <p className="ki-small ki-warn">
+                        KI-Lauf gestartet: Ändert er die Datei, lehnte der Workflow den ganzen Entwurf ab.{' '}
+                        <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'biz' })}>
+                          Geschäft aus dem Entwurf nehmen<span className="ki-sr"> ({b.number ?? id})</span>
+                        </button>
+                      </p>
+                    )}
                     <ul>
                       {whole ? (
                         <li>
@@ -2473,10 +2640,9 @@ function DraftBar({
             </span>
           </button>
           <div className="ki-draft-act">
-            <button type="button" className="ki-btn" disabled={!last} onClick={onUndo} title="⌘Z bzw. Ctrl+Z">
+            <button type="button" id="ki-undo" className="ki-btn" disabled={!last} onClick={onUndo} title="⌘Z bzw. Ctrl+Z" aria-label={last ? `Rückgängig: ${last.text}` : 'Rückgängig'}>
               <Icon name="undo" />
               <span className="ki-lbl">Rückgängig</span>
-              <span className="ki-sr">{last ? `: ${last.text}` : ''}</span>
             </button>
             <button type="button" className="ki-btn ki-hide-s" disabled={!has} aria-expanded={has ? open : undefined} aria-controls={has ? 'ki-draft-list' : undefined} onClick={() => setOpen(!open)}>
               {open && has ? 'Liste schliessen' : 'Ansehen'}

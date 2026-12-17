@@ -11,6 +11,7 @@ import {
   LANGS,
   NAME_CHECK,
   NO_OVERRIDE,
+  allDeleted,
   approveAll,
   approveAllLangs,
   approveOptions,
@@ -25,6 +26,7 @@ import {
   clearKind,
   counts,
   draftSize,
+  dropFromUndo,
   filterList,
   fullNameHint,
   fullNameIn,
@@ -47,10 +49,12 @@ import {
   reasonOptions,
   rejectWhole,
   resetWhole,
+  resetWholeInDraft,
   rewriteOption,
   runFinished,
   runKey,
   runRequest,
+  sameDraft,
   scopeOf,
   scopeOptions,
   selectable,
@@ -60,6 +64,7 @@ import {
   setEditOverride,
   setLang,
   shownSentences,
+  undoResetWhole,
   undoWhole,
   wholeInDraft,
 } from '../src/editor/kiModel.ts'
@@ -696,4 +701,98 @@ test('Läufe nach Spec 7: eine Session, Nummer, Textarten nur mit rewrite', () =
   assert.deepEqual(runRequest(b, 'write'), { type: 'texte', session: 5215, ids: ['25.4908'] })
   assert.deepEqual(runRequest(b, 'rewrite', ['summaryEasy', 'teaser']), { type: 'texte', session: 5215, ids: ['25.4908'], kinds: ['teaser', 'summaryEasy'], force: 'rewrite' })
   assert.deepEqual(runRequest(biz('25.4906'), 'regenerate'), { type: 'texte', session: 5215, ids: ['25.4906'], force: 'regenerate' })
+})
+
+test('Alle Sätze einer Sprache gelöscht: Sprache fällt aus der Freigabe, sonst lehnte die Pipeline ab', () => {
+  const b = biz('26.4901')
+  const del = (d, kind, lang, n) => setEdit(d, b, { kind, lang, sentence: n, delete: true })
+  const approved = approveAll({}, b, 'summary', data.hard)
+  let d = del(del(approved, 'summary', 'de', 1), 'summary', 'de', 2)
+  assert.equal(allDeleted(d, b, 'summary', 'de'), false)
+  assert.deepEqual(actionsOf(d, b), [{ kind: 'summary', action: 'approve', languages: ['de', 'fr', 'it'] }])
+  // Letzter Satz gelöscht: kein approve mit de («keine Sätze zum Freigeben», pipeline/texts/review.py)
+  d = del(d, 'summary', 'de', 3)
+  assert.equal(allDeleted(d, b, 'summary', 'de'), true)
+  assert.deepEqual(actionsOf(d, b), [{ kind: 'summary', action: 'approve', languages: ['fr', 'it'] }])
+  assert.equal(payload(d)[b.id].edits.length, 3)
+  assert.equal(langDraft(d, b, 'summary', 'de').state, 'fehlt')
+  assert.equal(kindDraftText(d, b, 'summary', data.labels), 'freigegeben fr, it · 3 Sätze gelöscht')
+  // Die Spalte bietet nichts mehr an, und kein Weg legt de wieder in die Freigabe
+  const o = approveOptions(d, b, 'summary', data.labels, data.hard).de
+  assert.ok(o.emptied && o.viaEdit && !canOverride(o) && !o.nameOverride && !o.checks.length)
+  assert.deepEqual(setEditOverride(d, b, 'summary', 'de', [NAME_CHECK], true, data.hard), d)
+  assert.deepEqual(setLang(d, b, 'summary', 'de', true, false, data.hard), d)
+  assert.deepEqual(approveAll(d, b, 'summary', data.hard), d)
+  assert.deepEqual(actionsOf(setAction(d, b, { kind: 'summary', action: 'approve', languages: ['de', 'fr'] }), b), [{ kind: 'summary', action: 'approve', languages: ['fr'] }])
+  // Ein Satz zurück: de gilt über die Bearbeitung; alle zurück: die Freigabe wie vorher
+  d = clearEdit(d, b, { kind: 'summary', lang: 'de', sentence: 3 })
+  assert.equal(allDeleted(d, b, 'summary', 'de'), false)
+  d = clearEdit(clearEdit(d, b, { kind: 'summary', lang: 'de', sentence: 1 }), b, { kind: 'summary', lang: 'de', sentence: 2 })
+  assert.deepEqual(d, approved)
+  // Mit Übersteuern: es fällt mit der Sprache weg und kommt mit ihr zurück; die Freigabe ohne
+  // Sprache fällt ganz weg, die Bearbeitungen bleiben
+  const over = setLang({}, b, 'summaryEasy', 'fr', true, true, data.hard)
+  assert.deepEqual(actionsOf(over, b), [{ kind: 'summaryEasy', action: 'approve', languages: ['fr'], override: { fr: ['sentence_without_fact'] } }])
+  let e = [1, 2, 3].reduce((x, n) => del(x, 'summaryEasy', 'fr', n), over)
+  assert.deepEqual(actionsOf(e, b), [])
+  assert.equal(payload(e)[b.id].edits.length, 3)
+  e = [1, 2, 3].reduce((x, n) => clearEdit(x, b, { kind: 'summaryEasy', lang: 'fr', sentence: n }), e)
+  assert.deepEqual(e, over)
+  // Ablehnen danach: nichts bleibt in held
+  const r = setAction([1, 2, 3].reduce((x, n) => del(x, 'summaryEasy', 'fr', n), over), b, { kind: 'summaryEasy', action: 'reject' })
+  assert.deepEqual(payload(r)[b.id].actions, [{ kind: 'summaryEasy', action: 'reject' }])
+  assert.equal('held' in r[b.id], false)
+})
+
+test('Rückgängig nach dem Start eines Laufs: das Geschäft fällt aus jedem Schritt des Stapels', () => {
+  const b = biz('26.4901')
+  const o = biz('26.4903')
+  const id = String(b.id)
+  // Freigeben, «Rückgängig» der Karte, dann eine Änderung an einem anderen Geschäft
+  const s1 = approveAll({}, b, 'summary', data.hard)
+  const s2 = clearKind(s1, b, 'summary')
+  const s3 = setAction(s2, o, { kind: 'teaser', action: 'reject' })
+  const open = (x) => ({ id: x.id, kind: 'teaser', lang: 'de', n: 1, text: 'Offen.', facts: [] })
+  const steps = [
+    { draft: {}, text: 'b freigegeben' },
+    { draft: s1, text: 'b aus dem Entwurf' },
+    { draft: s2, text: 'o abgelehnt', whole: { [id]: null, [o.id]: null }, closed: [open(b), open(o)] },
+  ]
+  const out = dropFromUndo(steps, s3, id)
+  // Die zwei Schritte zu b ändern nichts mehr und fallen weg; der zu o bleibt, ohne b
+  assert.deepEqual(
+    out.map((x) => x.text),
+    ['o abgelehnt'],
+  )
+  assert.deepEqual(out[0].whole, { [o.id]: null })
+  assert.deepEqual(
+    out[0].closed.map((x) => x.id),
+    [o.id],
+  )
+  assert.ok(out.every((x) => !(id in x.draft)))
+  // Ein Schritt, der b und o ändert, bleibt für o
+  const both = setAction(approveAll({}, b, 'summary', data.hard), o, { kind: 'teaser', action: 'reject' })
+  const kept = dropFromUndo([{ draft: {}, text: 'beide' }], both, id)
+  assert.deepEqual(
+    kept.map((x) => x.text),
+    ['beide'],
+  )
+  // Ohne das Geschäft im Stapel: unverändert
+  assert.deepEqual(dropFromUndo(steps, s3, '1'), steps)
+  // Gleicher Entwurf unabhängig von der Folge der Geschäfte
+  assert.ok(sameDraft({ [o.id]: s3[o.id], [id]: s1[id] }, { [id]: s1[id], [o.id]: s3[o.id] }))
+  assert.equal(sameDraft(s1, s3), false)
+})
+
+test('Ablehnung aufheben im Entwurf: Band statt Knopf, Rückgängig nimmt nur die Aufheben weg', () => {
+  const all3 = biz('25.4914')
+  const r = resetWhole({}, all3)
+  assert.ok(resetWholeInDraft(r, all3))
+  assert.equal(resetWholeInDraft({}, all3), false)
+  // Eine Textart wieder aus dem Entwurf: nicht mehr ganz aufgehoben, der Knopf kommt zurück
+  assert.equal(resetWholeInDraft(clearAction(r, all3, 'teaser'), all3), false)
+  assert.deepEqual(undoResetWhole(r, all3), {})
+  // Nur bei einem Geschäft mit drei abgelehnten Textarten
+  const b = biz('26.4901')
+  assert.equal(resetWholeInDraft(setAction({}, b, { kind: 'teaser', action: 'reset' }), b), false)
 })

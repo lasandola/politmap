@@ -33,8 +33,9 @@
   --ki-quelle-a: #ff8c96; --ki-quelle-b: #3a1418; --ki-acc-approve: #a9c9dd; --ki-acc-reject: #f2b8be;
 }
 /* Fokus nie verdeckt (WCAG 2.4.11): oben der klebende Geschäftskopf (--ki-bh) und der Kopf der Karte,
-   unten die Entwurfsleiste (--ki-draft-h); beide Höhen misst KiTexte.tsx */
-html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bottom: calc(var(--ki-draft-h, 72px) + 8px); }
+   unten die Entwurfsleiste (--ki-draft-h) und, solange sie steht, die Meldung (--ki-toast-h); alle
+   Höhen misst KiTexte.tsx */
+html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bottom: calc(var(--ki-draft-h, 72px) + var(--ki-toast-h, 0px) + 8px); }
 @media (max-width: 719px) { html { scroll-padding-top: calc(var(--ki-bh, 56px) + 8px); } }
 .ki-wrap { max-width: 1360px; margin: 0 auto; padding-inline: max(3vw, 16px); }
 .ki-wrap > * { min-width: 0; }
@@ -435,7 +436,10 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
 .ki-draft-act { display: flex; flex-wrap: wrap; gap: 8px; }
 .ki-save-why { margin: -4px 0 8px; font-size: 13px; }
 .ki-sheet { max-height: 45vh; overflow: auto; overscroll-behavior: contain; padding: 4px 0 8px; border-bottom: var(--hairline); }
+.ki-sheet-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .ki-sheet-h { margin: 8px 0 6px; font: 700 17px var(--font); }
+.ki-only-s { display: none; }
+.ki-draft-list .ki-warn { margin: 4px 0 0; }
 .ki-draft-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
 .ki-draft-list > li { padding: 8px 0; border-top: var(--hairline); }
 .ki-draft-list .ki-small { margin: 0; }
@@ -525,6 +529,7 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
   .ki-draft-row { flex-wrap: nowrap; gap: 8px; padding-block: 8px; }
   .ki-draft-what { flex: 1 1 auto; }
   .ki-draft-last, .ki-lg, .ki-hide-s, .ki-lbl { display: none; }
+  .ki-btn.ki-only-s { display: inline-flex; }
   .ki-sm { display: inline; }
   .ki-draft-text b { font-size: 14px; }
   .ki-draft-act { flex-wrap: nowrap; }
