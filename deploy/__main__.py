@@ -21,9 +21,13 @@ python3 -m deploy stoerung --workflow <Datei> --attempt <n> --befunde <Ordner>
                                                     Störungen als Issues, Nachversuch (M7)
 python3 -m deploy nachversuch --workflow <Datei> --inputs <JSON>  warten, Versuch 2 starten
 python3 -m deploy textbefunde neu|zurueckgehalten …  Textbefunde von checks (M1, M2)
+python3 -m deploy metanet abfragen --out <Datei> [--gate <Bereich> --attempt <n>]
+                                                    Statusseite von Metanet (M17)
+python3 -m deploy metanet termine --metanet <Datei> --abruf <abruf.json>
+                                                    Wartung in einem festen Termin (Hinweis)
 
-Die Unterbefehle assets (Job «upload»), freshness (Überwachung), klasse, stoerung, nachversuch
-und textbefunde laufen nur mit deploy/ (dazu config/) und python3 ohne uv: deploy/ braucht
+Die Unterbefehle assets (Job «upload»), freshness (Überwachung), klasse, stoerung, nachversuch,
+textbefunde und metanet laufen nur mit deploy/ (dazu config/) und python3 ohne uv: deploy/ braucht
 darum nur die Standardbibliothek.
 """
 
@@ -116,6 +120,13 @@ def main() -> int:
     k.add_argument("--out", type=Path, default=Path("stoerung-befunde"), help="Ordner der Befunde")
     k.add_argument("--recheck-report", type=Path, help="Bericht von monitor recheck (Einzelheiten)")
     k.add_argument("--retry-input", action="append", default=[], help="Eingabe k=v für Versuch 2")
+    k.add_argument(
+        "--metanet",
+        type=Path,
+        default=None,
+        help="Datei von «metanet abfragen»; mit METANET_STATUS_URL und METANET_SERVER in der "
+        "Umgebung vorher neu abgefragt (Störung bei Metanet zur selben Zeit: Klasse B)",
+    )
     m = sub.add_parser("stoerung", help="Störungen dieses Laufs als Issues melden (M7)")
     m.add_argument("--workflow", required=True, help="Datei des Workflows, z. B. deploy.yml")
     m.add_argument("--attempt", default="1")
@@ -126,6 +137,23 @@ def main() -> int:
     n = sub.add_parser("nachversuch", help="Warten, dann den Workflow mit attempt=2 starten")
     n.add_argument("--workflow", required=True)
     n.add_argument("--inputs", default="{}", help="Eingaben als JSON")
+    n.add_argument("--until", default="", help="Nicht vor diesem Zeitpunkt (ISO, UTC; Metanet)")
+    mn = sub.add_parser("metanet", help="Statusseite von Metanet (M17)")
+    msub = mn.add_subparsers(dest="mode", required=True)
+    ma = msub.add_parser("abfragen", help="Stand lesen und bereinigt schreiben")
+    ma.add_argument("--out", type=Path, required=True, help="Bereinigte Datei (Artefakt)")
+    ma.add_argument("--gate", default="", help="Bereich: bei Störung oder Wartung verschieben")
+    ma.add_argument("--attempt", default="1")
+    ma.add_argument(
+        "--manual",
+        default="false",
+        help="true: von Hand gestartet (Rollback, Upload wiederholen): nur anzeigen",
+    )
+    ma.add_argument("--befunde", type=Path, default=Path("stoerung-befunde"))
+    mt = msub.add_parser("termine", help="Angekündigte Wartung in einem festen Termin?")
+    mt.add_argument("--metanet", type=Path, required=True, help="Datei von «metanet abfragen»")
+    mt.add_argument("--abruf", type=Path, required=True, help="data/abruf.json der Website")
+    mt.add_argument("--befunde", type=Path, default=Path("stoerung-befunde"))
     t = sub.add_parser("textbefunde", help="Textbefunde von checks (M1, M2)")
     tsub = t.add_subparsers(dest="mode", required=True)
     tn = tsub.add_parser("neu", help="Neue Befunde gegenüber main: Geschäfte zurückhalten")
@@ -234,6 +262,8 @@ def main() -> int:
         return _nachversuch(args)
     elif args.command == "textbefunde":
         return _textbefunde(args)
+    elif args.command == "metanet":
+        return _metanet(args)
     return 0
 
 
@@ -275,9 +305,18 @@ def _klasse(args) -> int:
         key, _, value = item.partition("=")
         if INPUT_KEY.match(key):
             extra[key] = value[:200]
+    active = _metanet_active(cfg, args.metanet) if args.metanet else None
     try:
         befund, lines, code = klasse(
-            cfg, args.scope, args.area, _attempt(args.attempt), text, args.exit_code, details, extra
+            cfg,
+            args.scope,
+            args.area,
+            _attempt(args.attempt),
+            text,
+            args.exit_code,
+            details,
+            extra,
+            metanet=active,
         )
     except ValueError as error:
         print(f"::error::{error}")
@@ -363,10 +402,130 @@ def _nachversuch(args) -> int:
         args.workflow,
         args.inputs,
         os.environ.get("DEPLOY_PAUSED") == "true",
+        until=args.until.strip(),
     )
     print(message)
     _append("GITHUB_STEP_SUMMARY", message.split("::")[-1])
     return code
+
+
+def _metanet_active(cfg: dict, path: Path) -> dict | None:
+    """Laufende Störung oder Wartung bei Metanet für `klasse`: mit den Secrets in der Umgebung
+    frisch abgefragt (höchstens timeout_seconds), sonst aus der Datei (höchstens 60 Minuten alt).
+    Jeder Fehler, auch ein unerwarteter: None, also Einordnung wie ohne Statusseite."""
+    from . import metanet as mn
+
+    if "metanet" not in cfg:
+        return None
+    url, server = mn.secrets_from_env()
+    for line in mn.mask_lines(url, server):
+        print(line, flush=True)
+    try:
+        return _metanet_fresh(cfg, path, url, server)
+    except Exception:  # noqa: BLE001 - die Statusseite hält nie etwas auf (Review R2)
+        print("Statusseite von Metanet: nicht lesbar, Einordnung wie ohne sie.")
+        return None
+
+
+def _metanet_fresh(cfg: dict, path: Path, url: str, server: str) -> dict | None:
+    from . import metanet as mn
+
+    s = mn.settings(cfg)
+    now = datetime.now(UTC)
+    status = None
+    if url and server:
+        status = mn.read(url, server, s, now)
+        if status["readable"]:
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", "utf-8")
+            except OSError:
+                pass
+        else:
+            status = None
+    return mn.active_now(status or mn.load(path), s, now)
+
+
+def _metanet(args) -> int:
+    """Statusseite von Metanet (deploy/metanet.py). Immer Exit 0: Sie darf nie etwas aufhalten,
+    auch nicht mit einem unerwarteten Fehler (dann läuft alles wie ohne sie)."""
+    from . import metanet as mn
+
+    url, server = mn.secrets_from_env()
+    for line in mn.mask_lines(url, server):
+        print(line, flush=True)
+    try:
+        return _metanet_run(args, url, server)
+    except Exception as error:  # noqa: BLE001
+        print(
+            f"::warning title=Metanet::Statusseite nicht ausgewertet ({type(error).__name__}); "
+            "alles läuft wie ohne sie."
+        )
+        return 0
+
+
+def _metanet_run(args, url: str, server: str) -> int:
+    from dataclasses import replace
+
+    from . import metanet as mn
+    from .stoerung import SCOPE, load_config, write_befund
+
+    cfg = load_config()
+    s = mn.settings(cfg)
+    now = datetime.now(UTC)
+    if args.mode == "termine":
+        befund = mn.termine(mn.load(args.metanet), _read_json(args.abruf), s, now)
+        if befund is None:
+            print("Wartung in festen Terminen: kein lesbarer Stand von Metanet oder abruf.json.")
+            return 0
+        write_befund(args.befunde, "metanet-termin", befund)
+        text = (
+            "Wartung in festen Terminen: " + "; ".join(befund["details"])
+            if befund["state"] == "hint"
+            else "Keine angekündigte Wartung in einem festen Termin."
+        )
+        print(text)
+        _append("GITHUB_STEP_SUMMARY", f"\n{text}\n")
+        _append("GITHUB_OUTPUT", f"termin={befund['state']}")
+        return 0
+    mode, notes = mn.mode_override()
+    for x in notes:
+        print(x)
+    if mode:
+        s = replace(s, mode=mode)
+    status = mn.read(url, server, s, now)
+    configured = status["problem"] != "nicht_eingerichtet"
+    if configured:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    line = mn.describe(status)
+    print(line)
+    _append("GITHUB_STEP_SUMMARY", f"\n{line}\n")
+    _append("GITHUB_OUTPUT", f"configured={'true' if configured else 'false'}")
+    if args.gate:
+        if not SCOPE.match(args.gate):
+            print(f"::warning title=Metanet::Bereich ungültig: {args.gate[:60]!r}")
+            return 0
+        manual = str(args.manual).strip().lower() == "true"
+        befund, lines = mn.gate(status, s, args.gate, _attempt(args.attempt), now, manual=manual)
+        for x in lines:
+            print(x)
+        if lines and not befund:
+            _append("GITHUB_STEP_SUMMARY", "\n" + lines[0].split("::")[-1] + "\n")
+        if befund:
+            write_befund(args.befunde, f"{args.gate}--metanet", befund)
+            _append("GITHUB_STEP_SUMMARY", "\n**Verschoben:** " + lines[0].split("::")[-1])
+            # Wie Klasse B im ersten Versuch: die folgenden Schritte lassen den Rest aus
+            _append("GITHUB_OUTPUT", "retry=true")
+    return 0
+
+
+def _read_json(path: Path) -> dict | None:
+    try:
+        data = json.loads(path.read_text("utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
 
 
 def _textbefunde(args) -> int:

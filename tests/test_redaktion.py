@@ -107,6 +107,9 @@ class FakeGitHub(BaseHTTPRequestHandler):
     broken: set[str] = set()  # Teile, die mit 500 antworten («issues», «artifacts» …)
     reruns: list[int] = []
     gets: list[str] = []  # alle GET-Pfade (Zwischenspeicher)
+    # Artefakte als Zip (Seite Status, Metanet): Kennung -> Bytes; die API leitet auf /blob/ um
+    zips: dict[int, bytes] = {}
+    blob_auth: list[str | None] = []  # Authorization beim Speicher (soll fehlen)
     token = "gut"
 
     def log_message(self, *args):
@@ -127,6 +130,14 @@ class FakeGitHub(BaseHTTPRequestHandler):
 
     def do_GET(self):
         FakeGitHub.gets.append(self.path)
+        if m := re.fullmatch(r"/blob/(\d+)", self.path):
+            FakeGitHub.blob_auth.append(self.headers.get("Authorization"))
+            data = FakeGitHub.zips.get(int(m.group(1)))
+            self.send_response(200 if data else 404)
+            self.send_header("Content-Type", "application/zip")
+            self.end_headers()
+            self.wfile.write(data or b"")
+            return
         if not self._ok_token():
             self.send_response(401)
             self.end_headers()
@@ -162,6 +173,12 @@ class FakeGitHub(BaseHTTPRequestHandler):
             body = json.dumps(FakeGitHub.timelines.get(int(m.group(1)), [])).encode()
         elif path.endswith("/actions/artifacts"):
             body = json.dumps({"artifacts": FakeGitHub.artifacts}).encode()
+        elif m := re.search(r"/actions/artifacts/(\d+)/zip$", path):
+            self.send_response(302)
+            port = self.server.server_address[1]
+            self.send_header("Location", f"http://127.0.0.1:{port}/blob/{m.group(1)}")
+            self.end_headers()
+            return
         elif path.endswith(
             ("/contents/checks/reference/cases.yaml", "/contents/config/stoerungen.yaml")
         ):
@@ -209,6 +226,7 @@ def site(tmp_path):
     FakeGitHub.all_runs, FakeGitHub.jobs, FakeGitHub.issues, FakeGitHub.artifacts = [], {}, [], []
     FakeGitHub.cases, FakeGitHub.broken, FakeGitHub.reruns, FakeGitHub.gets = "", set(), [], []
     FakeGitHub.stoerungen, FakeGitHub.timelines = "", {}
+    FakeGitHub.zips, FakeGitHub.blob_auth = {}, []
     web = tmp_path / "httpdocs"
     shutil.copytree(ROOT / "deploy" / "redaktion", web / "redaktion")
     (web / "redaktion" / "editor.html").write_text("<!doctype html><title>Editor</title>", "utf-8")
@@ -1499,3 +1517,63 @@ def test_passkey_browser(local):
     assert result.returncode == 0, result.stdout + result.stderr
     [passkey] = state_of(data)["passkeys"]
     assert passkey["name"] == "Virtuell" and passkey["last_used"] is not None
+
+
+def test_status_page_metanet_from_artifact(site):
+    """M17: Stand der Statusseite von Metanet aus dem neusten Artefakt metanet-status von main.
+    Die API leitet auf den Speicher um; dorthin geht kein Token. Ohne Artefakt kein Fehler."""
+    import io
+    import zipfile
+
+    base, data = site
+    web = data.parent / "httpdocs"
+    c, _, _ = set_up(base, data)
+    session = json.loads(c.request("/redaktion/api/session")[2])
+    status_fixture(web)
+    status, body = api(c, session, "/redaktion/api/status")
+    assert status == 200 and body["metanet"] is None and body["metanetPage"] is None
+    assert "metanet" not in body["errors"]
+
+    state = {
+        "schema": 1, "fetchedAt": "2026-12-17T08:05:00Z", "readable": True, "problem": None,
+        "mode": "verschieben", "server": "ok", "network": "ok", "dns": "ok", "pause": None,
+        "maintenance": [{"kind": "wartung", "title": "Kurzfristige Wartungsarbeiten",
+                         "start": "2026-12-18T19:00:00Z", "end": "2026-12-19T05:00:00Z",
+                         "phase": "angekuendigt", "affects": ["server"]}],
+        "messages": [], "komponente": "geheim",
+    }  # fmt: skip
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as z:
+        z.writestr("metanet.json", json.dumps(state))
+    FakeGitHub.zips = {902: buffer.getvalue()}
+    meta = [
+        {
+            "id": run_id,
+            "name": "metanet-status",
+            "expired": False,
+            "created_at": created,
+            "workflow_run": {"id": run_id - 900, "head_branch": branch},
+        }
+        for run_id, created, branch in (
+            (901, "2026-12-17T07:00:00Z", "main"),
+            (902, "2026-12-17T08:05:10Z", "main"),
+            (903, "2026-12-17T08:30:00Z", "feature"),
+        )
+    ]
+    FakeGitHub.artifacts = [*FakeGitHub.artifacts, *meta]
+    (data / "metanet-statusseite.txt").write_text("https://status.example.org/\n", "utf-8")
+    (data / "status-cache.json").unlink()
+    status, body = api(c, session, "/redaktion/api/status")
+    assert status == 200 and "metanet" not in body["errors"], body["errors"]
+    assert body["metanet"]["maintenance"][0]["title"] == "Kurzfristige Wartungsarbeiten"
+    assert body["metanet"]["artifactAt"] == "2026-12-17T08:05:10Z"
+    assert "komponente" not in body["metanet"] and "geheim" not in json.dumps(body)
+    assert body["metanetPage"] == "https://status.example.org/"
+    assert FakeGitHub.blob_auth == [None]  # kein Token an den Speicher
+    assert body["online"] == 2009  # Artefakte website unverändert
+
+    # Zip kaputt: nur dieser Teil «nicht lesbar»
+    FakeGitHub.zips = {902: b"kein zip"}
+    (data / "status-cache.json").unlink()
+    status, body = api(c, session, "/redaktion/api/status")
+    assert body["metanet"] is None and set(body["errors"]) == {"metanet"}

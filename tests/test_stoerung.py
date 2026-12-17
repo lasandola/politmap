@@ -609,3 +609,16 @@ def test_withheld_texts_of_two_legislatures_do_not_overwrite(tmp_path):
     (obs,) = st.observe(CFG, "pipeline.yml", [], st.read_befunde(befunde, CFG))
     assert (obs.scope, obs.state) == ("texte-zurueckgehalten-nr", "fail")
     assert obs.details == ["- 9 summary (de): text_quote_not_found"]
+
+
+def test_wait_seconds_rejects_impossible_date():
+    """Review M17 R3: gültiges Muster, unmögliches Datum: ValueError statt TypeError, und der
+    Nachversuch endet mit einer klaren Meldung (Exit 1), ohne zu warten oder zu starten."""
+    for until in ("2026-02-30T10:00:00Z", "2026-12-17T25:00:00Z", "0000-01-01T00:00:00Z"):
+        with pytest.raises(ValueError, match="warten_bis: kein Zeitpunkt"):
+            st.wait_seconds(CFG, until, NOW)
+    api, slept = FakeGitHub(), []
+    code, message = st.nachversuch(
+        CFG, api, "deploy.yml", "{}", False, sleep=slept.append, until="2026-02-30T10:00:00Z"
+    )
+    assert code == 1 and "warten_bis" in message and slept == [] and api.dispatches == []

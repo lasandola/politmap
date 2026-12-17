@@ -20,6 +20,20 @@ name: Überwachung
 # dieser wird rot. Alle anderen Befunde (Datenstand, Zertifikat, Kennzahlen, Frische) sind
 # Klasse A und sofort rot. Die Störung als Issue meldet der Aufrufer (Job «Störungen»), dieser
 # Workflow braucht darum kein Recht auf Issues. Befunde als Artefakt stoerung-ueberwachung.
+#
+# Statusseite von Metanet (M17, deploy/metanet.py, config/stoerungen.yaml metanet): Zuerst liest
+# ein Schritt den Stand (höchstens 10 s, continue-on-error) und legt ihn bereinigt als Artefakt
+# metanet-status ab (Dashboard der Redaktion). Meldet Metanet eine Störung oder Wartung an
+# unserem Server oder am Netzwerk (mode verschieben, Variable METANET_MODE übersteuert), prüft
+# dieser Lauf die Website nicht, endet grün mit Hinweis, und der Aufrufer plant den Nachversuch
+# nach dem gemeldeten Ende. Die Frische pro Rat prüft er trotzdem, wenn status.json in kurzer
+# Zeit lesbar ist: Hält eine Pause die Daten zu lange auf, wird der Lauf rot (Klasse A). Scheitert
+# eine Prüfung, während Metanet eine Störung meldet, ist sie Klasse B «Störung bei Metanet». Zuletzt
+# prüft ein Schritt, ob eine angekündigte Wartung in einen festen Termin einer laufenden Session
+# fällt (Hinweis-Issue über den Aufrufer, Klasse C). Ohne die Secrets METANET_STATUS_URL und
+# METANET_SERVER oder bei unlesbarer Statusseite läuft alles wie vorher. Beide Secrets kommen
+# nur über env in die Schritte, die das Skript aufrufen; es maskiert sie und Teile davon
+# (::add-mask::) und schreibt sie nie in Log, Datei oder Befund.
 
 on:
   workflow_call:
@@ -32,6 +46,13 @@ on:
         description: "Start (UTC, ISO) des Zeitplan-Laufs, dessen Stand eben hochgeladen wurde; leer = Termin mit Toleranz"
         type: string
         default: ""
+    secrets:
+      METANET_STATUS_URL:
+        description: "Adresse der Statusseite von Metanet (optional, M17)"
+        required: false
+      METANET_SERVER:
+        description: "Name unserer Komponente auf der Statusseite (optional, M17)"
+        required: false
   workflow_dispatch:
     inputs:
       attempt:
@@ -57,7 +78,7 @@ jobs:
       SITE_URL: ${{ vars.SITE_URL }}
       ATTEMPT: ${{ inputs.attempt || '1' }}
     outputs:
-      retry: ${{ steps.k_erreichbar.outputs.retry || steps.k_zertifikat.outputs.retry || steps.k_browser.outputs.retry }}
+      retry: ${{ steps.metanet.outputs.retry || steps.k_erreichbar.outputs.retry || steps.k_zertifikat.outputs.retry || steps.k_browser.outputs.retry }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -65,11 +86,36 @@ jobs:
           sparse-checkout: |
             deploy
             config
+      # Statusseite von Metanet (M17): nie länger als 10 s, nie rot. Bei Störung oder Wartung
+      # an unserem Server oder am Netzwerk retry=true: die Prüfungen unten lassen aus.
+      - name: Metanet abfragen
+        id: metanet
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
+          METANET_SERVER: ${{ secrets.METANET_SERVER }}
+          METANET_MODE: ${{ vars.METANET_MODE }}
+        run: >
+          timeout 20 python3 -m deploy metanet abfragen --out "$RUNNER_TEMP/metanet/metanet.json"
+          --gate ueberwachung --attempt "$ATTEMPT"
+      # Kurze Aufbewahrung; Artefakte des öffentlichen Repos sind öffentlich: die Datei enthält
+      # nur Zustände, Zeiten und bereinigte Titel (deploy/metanet.py).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && steps.metanet.outputs.configured == 'true' }}
+        continue-on-error: true
+        with:
+          name: metanet-status
+          path: ${{ runner.temp }}/metanet/metanet.json
+          if-no-files-found: ignore
+          retention-days: 2
+          overwrite: true
       # Einordnung (M6, deploy klasse): Die Prüfschritte haben continue-on-error und schreiben
       # ihre Befunde in eine Datei; der Schritt danach entscheidet über rot (Klasse A, oder B im
       # zweiten Versuch) oder Hinweis mit Nachversuch (Klasse B im ersten Versuch).
       - name: Erreichbar und Datenstand
         id: erreichbar
+        if: steps.metanet.outputs.retry != 'true'
         continue-on-error: true
         run: |
           # Befund auch in die Datei für die Einordnung (nächster Schritt)
@@ -91,11 +137,17 @@ jobs:
       - name: Erreichbar einordnen
         id: k_erreichbar
         if: steps.erreichbar.outcome == 'failure'
+        timeout-minutes: 2  # fragt Metanet neu ab (höchstens 12 s)
+        env:
+          METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
+          METANET_SERVER: ${{ secrets.METANET_SERVER }}
         run: >
           python3 -m deploy klasse --scope ueberwachung --area ueberwachung-erreichbar
           --attempt "$ATTEMPT" --log "$RUNNER_TEMP/erreichbar.log"
+          --metanet "$RUNNER_TEMP/metanet/metanet.json"
       - name: Zertifikat
         id: zertifikat
+        if: steps.metanet.outputs.retry != 'true'
         continue-on-error: true
         run: |
           fail() { echo "::error title=Überwachung::$1"; echo "$1" >> "$RUNNER_TEMP/zertifikat.log"; exit 1; }
@@ -117,14 +169,21 @@ jobs:
       - name: Zertifikat einordnen
         id: k_zertifikat
         if: steps.zertifikat.outcome == 'failure'
+        timeout-minutes: 2  # fragt Metanet neu ab (höchstens 12 s)
+        env:
+          METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
+          METANET_SERVER: ${{ secrets.METANET_SERVER }}
         run: >
           python3 -m deploy klasse --scope ueberwachung --area ueberwachung-zertifikat
           --attempt "$ATTEMPT" --log "$RUNNER_TEMP/zertifikat.log"
+          --metanet "$RUNNER_TEMP/metanet/metanet.json"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.metanet.outputs.retry != 'true'
         with:
           node-version: 22
       - name: Kennzahlen im Browser
         id: browser
+        if: steps.metanet.outputs.retry != 'true'
         continue-on-error: true
         run: |
           set -o pipefail  # sonst verschluckt tee einen roten render-check
@@ -145,14 +204,30 @@ jobs:
       - name: Browser einordnen
         id: k_browser
         if: steps.browser.outcome == 'failure'
+        timeout-minutes: 2  # fragt Metanet neu ab (höchstens 12 s)
+        env:
+          METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
+          METANET_SERVER: ${{ secrets.METANET_SERVER }}
         run: >
           python3 -m deploy klasse --scope ueberwachung --area ueberwachung-browser
           --attempt "$ATTEMPT" --log "$RUNNER_TEMP/browser.log"
+          --metanet "$RUNNER_TEMP/metanet/metanet.json"
+      # Während einer Pause wegen Metanet (Review R1): status.json einmal kurz lesen, ohne die
+      # Wiederholungen von «Erreichbar und Datenstand». Nicht lesbar: keine Frische, kein Befund
+      # (die Website ist dann wohl wirklich in Wartung).
+      - name: Datenstand während Metanet-Meldung
+        if: ${{ !cancelled() && steps.metanet.outputs.retry == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          curl -fsS --connect-timeout 10 --max-time 20 "${SITE_URL%/}/data/status.json" \
+            -o "$RUNNER_TEMP/status.json" || rm -f "$RUNNER_TEMP/status.json"
       # Pro Rat: letzter fester Termin einer laufenden Session online (deploy/freshness.py).
       # Sessionstage aus data/abruf.json der Website, Läufe und Releases über die API. Nach dem
       # Upload eines Zeitplan-Laufs (SCHEDULE_START) der Termin dieses Laufs.
       # DEPLOY_PAUSED (Rollback): Die Website bleibt absichtlich stehen, darum keine Prüfung.
-      # Zuletzt und auch nach einem roten Schritt davor, damit jeder Befund im Lauf steht.
+      # Zuletzt und auch nach einem roten Schritt davor, damit jeder Befund im Lauf steht. Auch
+      # während einer Pause wegen Metanet: eine Pause darf die Daten nicht unbemerkt aufhalten.
       - name: Frische pro Rat
         if: ${{ !cancelled() }}
         env:
@@ -177,6 +252,19 @@ jobs:
           cat frische.txt  # Befunde als ::error/::warning im Log
           sed -E 's/^::(error|warning) title=Frische::/**\1:** /' frische.txt >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
+      # Angekündigte Wartung in einem festen Termin einer laufenden Session (M17): Befund für das
+      # Hinweis-Issue (Klasse C), das der Aufrufer im Job «Störungen» einmal öffnet. Nie rot.
+      - name: Wartung in festen Terminen
+        if: ${{ !cancelled() && steps.metanet.outputs.configured == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          if [ ! -f "$RUNNER_TEMP/abruf.json" ]; then
+            curl -fsS --connect-timeout 10 --max-time 20 "${SITE_URL%/}/data/abruf.json" \
+              -o "$RUNNER_TEMP/abruf.json" || rm -f "$RUNNER_TEMP/abruf.json"
+          fi
+          python3 -m deploy metanet termine --metanet "$RUNNER_TEMP/metanet/metanet.json" \
+            --abruf "$RUNNER_TEMP/abruf.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
         with:

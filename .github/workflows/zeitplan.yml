@@ -359,6 +359,10 @@ jobs:
       contents: read
       actions: read  # Läufe des Zeitplans lesen (Frische pro Rat)
     uses: ./.github/workflows/ueberwachung.yml
+    # Statusseite von Metanet (M17), optional; nur an die Schritte von deploy/metanet.py
+    secrets:
+      METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
+      METANET_SERVER: ${{ secrets.METANET_SERVER }}
 
   # Störungen pro Ursache (M7), nur auf main; ein abgebrochener Lauf meldet nichts (Klasse C).
   # Liest die Jobs dieses Laufs (Namen «<rat> Legislatur <n> / run» und «… / release») und die

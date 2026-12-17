@@ -28,12 +28,40 @@
 #   Klasse B mit verschiedenen Werten einer Eingabe, startet ein Nachversuch mit diesem Wert
 #   (z. B. rat nr und sr: beide); ohne merge startet je einer pro Eingabesatz.
 #
+# - metanet (M17, deploy/metanet.py): Statusseite des Hostings. mode: verschieben (Entscheid E6
+#   vom 17.12.2026: warten bis zum gemeldeten Ende) oder anzeigen (nur Dashboard und Einordnung,
+#   nichts wird verschoben). Die Variable METANET_MODE übersteuert mode (Notschalter, leer = hier);
+#   ein Start der Website von Hand verschiebt nie.
+#   Meldet die Statusseite eine laufende Störung oder Wartung an unserem Server oder am Netzwerk,
+#   versuchen Upload und Überwachung nichts, enden grün und planen den Nachversuch auf das
+#   gemeldete Ende plus after_end_minutes, wenn es höchstens max_wait_hours entfernt ist (sonst
+#   holt es der nächste feste Termin nach; ohne Ende nach retry_minutes). Eine Meldung zählt nur
+#   bis max_pause_hours nach ihrem Beginn, auch eine Wartung mit späterem Ende; danach läuft alles
+#   wie ohne Statusseite. Ohne bekannten Beginn (Meldung ohne Zeit, Zustand aus pause_states)
+#   verschiebt sie nur den ersten Versuch. Ist eine Pause länger als pause_issue_hours, meldet der
+#   Job «Störungen» sie als Issue (Klasse B, Ursache metanet). Meldungen unter recent, past und
+#   resolved sind immer vorbei. pause_states: Zustände einer Komponente, die ohne Meldung genauso
+#   wirken. network, dns:
+#   reguläre Ausdrücke gegen Namen von Komponenten oder Gruppen (keine Hostnamen: der Name
+#   unseres Servers kommt nur als Secret METANET_SERVER). areas, override: Scheitert ein Schritt
+#   dieser Prüfstellen mit einer dieser Ursachen, während Metanet eine Störung meldet, gilt die
+#   Ursache metanet (Klasse B). horizon_days: angekündigte Wartungen so weit voraus; slot_minutes:
+#   so lange nach einem festen Termin gilt eine Wartung als «im Termin» (Hinweis, Klasse C).
+#   messages: letzte Meldungen im Dashboard; title_max: Zeichen pro Titel.
+# - Klasse C mit Ursache (metanet_termin): Hinweis-Issue «Hinweis: …», einmal geöffnet, ohne
+#   Kommentare, geschlossen, sobald keine Wartung mehr in einen festen Termin fällt.
+#
 # 1.1.0 (17.12.2026, Review R3, R5, R7, R8, R12): Browserprüfung erkennt Anzeigefehler (CSP,
 # Programmfehler) vor den Mustern des Hostings; Rollback-Artefakt nicht ladbar ist Klasse A;
 # «KI-Texte mit checks prüfen» in texte.yml heisst «nicht prüfbar»; Nachversuch der KI-Texte
 # ohne force und kinds; Nachkontrolle beider Räte in einem Nachversuch.
+# 1.2.0 (17.12.2026, M17): Statusseite von Metanet (metanet, Ursachen metanet und
+# metanet_termin, Bereich metanet-termin).
+# 1.3.0 (17.12.2026, Review M17 R1, R9): max_incident_hours ersetzt durch max_pause_hours (gilt für
+# Störung und Wartung ab Beginn), neu pause_issue_hours; Prüfen meldet den Hinweis auf eine
+# Wartung in einem festen Termin (workflows pruefen.yml).
 {
-  "version": "1.1.0",
+  "version": "1.3.0",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -127,6 +155,16 @@
       "text": "Nachkontrolle: Unterschiede zum veröffentlichten Stand",
       "action": "Bericht (Artefakt nachkontrolle-<rat>) prüfen; eine Korrektur über «Pipeline» mit refresh übernehmen (docs/betrieb.md, Nachkontrolle)."
     },
+    "metanet": {
+      "class": "B",
+      "text": "Störung oder Wartung bei Metanet gemeldet",
+      "action": "Statusseite von Metanet ansehen. Der nächste Versuch folgt nach dem gemeldeten Ende von selbst, bei langen Wartungen mit dem nächsten festen Termin; nach der Höchstdauer ab Beginn (metanet.max_pause_hours) laufen Upload und Überwachung wie ohne Statusseite. Dringend: Website von Hand starten (Actions oder Redaktion, «Upload wiederholen») oder Variable METANET_MODE=anzeigen (docs/betrieb.md, Statusseite von Metanet)."
+    },
+    "metanet_termin": {
+      "class": "C",
+      "text": "Metanet kündigt eine Wartung in einem festen Termin an",
+      "action": "Meist nichts: Upload und Überwachung warten bis nach der Wartung, bei langen Wartungen bis zum nächsten festen Termin. Soll der Stand früher online sein, den Termin nach der Wartung von Hand nachholen (Actions → Website). Die Meldung schliesst sich nach der Wartung."
+    },
     "fehler": {
       "class": "A",
       "text": "Lauf fehlgeschlagen",
@@ -205,7 +243,25 @@
     "ki-texte": {"title": "KI-Texte", "retry": "texte.yml"},
     "inhalte": {"title": "Inhalte aus der Redaktion"},
     "nachkontrolle-nr": {"title": "Nachkontrolle Nationalrat", "retry": "nachkontrolle.yml"},
-    "nachkontrolle-sr": {"title": "Nachkontrolle Ständerat", "retry": "nachkontrolle.yml"}
+    "nachkontrolle-sr": {"title": "Nachkontrolle Ständerat", "retry": "nachkontrolle.yml"},
+    "metanet-termin": {"title": "Wartung bei Metanet in einem festen Termin"}
+  },
+  "metanet": {
+    "mode": "verschieben",
+    "timeout_seconds": 10,
+    "max_wait_hours": 3,
+    "after_end_minutes": 15,
+    "max_pause_hours": 12,
+    "pause_issue_hours": 6,
+    "horizon_days": 14,
+    "slot_minutes": 60,
+    "messages": 3,
+    "title_max": 120,
+    "pause_states": ["ausfall", "wartung"],
+    "network": ["^Netzwerk", "^Network"],
+    "dns": ["DNS"],
+    "areas": ["upload", "rauchtest", "ueberwachung-erreichbar", "ueberwachung-zertifikat", "ueberwachung-browser"],
+    "override": ["hosting", "fehler"]
   },
   "workflows": {
     "zeitplan.yml": {
@@ -229,6 +285,9 @@
     },
     "nachversuch.yml": {
       "jobs": [{"match": "^ueberwachung / site$", "scope": "ueberwachung"}]
+    },
+    "pruefen.yml": {
+      "jobs": []
     },
     "texte.yml": {
       "jobs": [{"match": "^(vorabprobe|erzeugen|uebernehmen|pull-request)$", "scope": "ki-texte"}],

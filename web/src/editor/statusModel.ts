@@ -16,6 +16,11 @@
 //   Bereich einen Nachversuch hat (retry in config/stoerungen.yaml): Ein Datenfehler (A) wird
 //   durch einen Neustart nicht besser.
 // - Status nie nur über Farbe: jeder Wert trägt ein Wort, Punkte der Zeitleiste dazu Grösse und Form.
+// - Hosting (M17): Stand der Statusseite von Metanet aus dem Artefakt metanet-status (bereinigt von
+//   deploy/metanet.py: Zustände, Zeiten, Titel ohne Servernamen). Fehlt es, bleibt der Platzhalter;
+//   ist die Statusseite nicht lesbar, steht das so da (die Läufe laufen dann wie ohne sie). Älter
+//   als STALE_HOURS gilt der Stand als veraltet (ohne Farbe). Hinweise (Klasse C, Wartung in einem
+//   festen Termin) zählen nicht als Störung.
 import { zurichParts } from '../lib/checkState.ts'
 
 export type Council = 'nr' | 'sr'
@@ -79,7 +84,34 @@ export interface StSite {
   pruefung: { runAt: string | null; lastCheckAt: string | null; lastCheckOk: boolean | null; lastFullAt: string | null } | null
 }
 
-export type Part = 'runs' | 'recent' | 'jobs' | 'issues' | 'fixes' | 'stoerungen' | 'reference' | 'rollback'
+export type MetanetState = 'ok' | 'eingeschraenkt' | 'ausfall' | 'wartung' | 'unbekannt'
+export type MetanetRole = 'server' | 'network' | 'dns'
+
+export interface StMetanetEntry {
+  kind: 'wartung' | 'stoerung'
+  title: string
+  start: string | null
+  end: string | null
+  phase: 'laufend' | 'angekuendigt' | 'vorbei'
+  affects: MetanetRole[]
+}
+
+// Artefakt metanet-status (deploy/metanet.py, zugeschnitten in lib.php metanet_status)
+export interface StMetanet {
+  fetchedAt: string
+  readable: boolean
+  problem: 'nicht_eingerichtet' | 'nicht_erreichbar' | 'nicht_lesbar' | 'komponente_fehlt' | null
+  mode: 'verschieben' | 'anzeigen' | null
+  server: MetanetState | null
+  network: MetanetState | null
+  dns: MetanetState | null
+  maintenance: StMetanetEntry[]
+  messages: StMetanetEntry[]
+  pause: { kind: 'wartung' | 'stoerung'; until: string | null; affects: MetanetRole[] } | null
+  artifactAt?: string
+}
+
+export type Part = 'runs' | 'recent' | 'jobs' | 'issues' | 'fixes' | 'stoerungen' | 'reference' | 'rollback' | 'metanet'
 
 export interface StatusData {
   version: number
@@ -95,6 +127,8 @@ export interface StatusData {
   online: number | null // Run-ID des Builds online (deployedAt aus status.json), null: unbekannt
   rollback: { id: number; created: string | null; url: string | null }[] | null
   rerun: StRun | null
+  metanet: StMetanet | null // null: kein Artefakt (noch nicht eingerichtet) oder nicht abrufbar
+  metanetPage: string | null // Link zur Statusseite (redaktion-daten, nicht im Repo)
   errors: Partial<Record<Part, string>>
 }
 
@@ -117,6 +151,10 @@ export function asStatus(raw: unknown): StatusData | null {
     online: typeof d.online === 'number' ? d.online : null,
     rollback: Array.isArray(d.rollback) ? d.rollback : null,
     rerun: d.rerun ?? null,
+    metanet: d.metanet && typeof d.metanet === 'object' && typeof d.metanet.fetchedAt === 'string' && typeof d.metanet.readable === 'boolean'
+      ? { ...d.metanet, maintenance: Array.isArray(d.metanet.maintenance) ? d.metanet.maintenance : [], messages: Array.isArray(d.metanet.messages) ? d.metanet.messages : [] }
+      : null,
+    metanetPage: typeof d.metanetPage === 'string' && /^https:\/\//.test(d.metanetPage) ? d.metanetPage : null,
     errors: d.errors && typeof d.errors === 'object' && !Array.isArray(d.errors) ? d.errors : {},
   }
 }
@@ -214,7 +252,7 @@ export function openIssues(data: StatusData): StIssue[] | null {
   return [...data.issues].sort((a, b) => rank(a) - rank(b) || String(b.since ?? b.created ?? '').localeCompare(String(a.since ?? a.created ?? '')))
 }
 
-export const issueTitle = (i: StIssue) => i.title.replace(/^Störung:\s*/, '')
+export const issueTitle = (i: StIssue) => i.title.replace(/^(Störung|Hinweis):\s*/, '')
 
 // Workflow des Nachversuchs eines Bereichs (retry in config/stoerungen.yaml, über api/status);
 // null: Bereich ohne Nachversuch, unbekannt oder Konfiguration nicht abrufbar
@@ -231,7 +269,7 @@ export interface IncidentLink {
 
 export interface IncidentView {
   number: number
-  klass: 'A' | 'B' | null
+  klass: 'A' | 'B' | 'C' | null
   chip: string
   fixed: string | null // «Behoben, Bestätigung offen» (gemergter Pull Request nach dem letzten Fehlversuch)
   title: string
@@ -280,7 +318,7 @@ export function incidents(data: StatusData, now: Date): IncidentView[] | null {
   const list = openIssues(data)
   if (!list) return null
   return list.map((i) => {
-    const klass = i.klass === 'A' || i.klass === 'B' ? i.klass : null
+    const klass = i.klass === 'A' || i.klass === 'B' || i.klass === 'C' ? i.klass : null
     const retry = klass === 'B' ? scopeRetry(data, i.scope) : null
     const actions: ActionType[] = []
     if (retry === 'deploy.yml' && i.scope === 'website-upload') actions.push('upload')
@@ -297,7 +335,8 @@ export function incidents(data: StatusData, now: Date): IncidentView[] | null {
     const lastFail = findRun(data, i.lastRun)?.created ?? i.updated
     const fixed = i.fix && lastFail && i.fix.merged > lastFail ? `Behoben mit Pull Request ${i.fix.number}; der nächste Lauf bestätigt es.` : null
     const next = nextAttempt(data, i, now)
-    const facts = [
+    // Hinweis (Klasse C): kein Fehlversuch, nur seit wann
+    const facts = klass === 'C' ? [] : [
       { label: 'Fehlversuche', value: i.count === null ? 'unbekannt' : String(i.count) },
       { label: 'Zuletzt', value: shortWhen(lastFail, now) },
     ]
@@ -306,7 +345,7 @@ export function incidents(data: StatusData, now: Date): IncidentView[] | null {
     return {
       number: i.number,
       klass,
-      chip: klass === 'A' ? 'Klasse A · Daten' : klass === 'B' ? 'Klasse B · Betrieb' : 'Störung',
+      chip: klass === 'A' ? 'Klasse A · Daten' : klass === 'B' ? 'Klasse B · Betrieb' : klass === 'C' ? 'Hinweis' : 'Störung',
       fixed,
       title: issueTitle(i),
       since: `seit ${shortWhen(i.since ?? i.created, now)}`,
@@ -461,7 +500,9 @@ export interface HeadView {
 
 export function headView(data: StatusData, now: Date): HeadView {
   const councils = COUNCILS.map((c) => councilView(data, c, now))
-  const issues = openIssues(data)
+  const all = openIssues(data)
+  const hints = (all ?? []).filter((i) => i.klass === 'C')
+  const issues = all && all.filter((i) => i.klass !== 'C')
   const behind = councils.filter((c) => c.state === 'behind')
   const n = issues?.length ?? 0
   let title: string
@@ -475,6 +516,7 @@ export function headView(data: StatusData, now: Date): HeadView {
   if (issues && n > 0) parts.push(`Offen: ${issues.map(issueTitle).join('; ')}.`)
   if (behind.length > 0 || n > 0) parts.push('Online bleibt der letzte gute Stand.')
   else if (councils.every((c) => c.state === 'ok')) parts.push(`Beide Räte sind auf dem Stand ihres letzten Laufs. Nächster fester Termin: ${councils[0].next}.`)
+  if (hints.length > 0) parts.push(`Hinweis: ${hints.map(issueTitle).join('; ')}.`)
   if (Object.keys(data.errors).length > 0) parts.push('Ein Teil der Angaben ist gerade nicht abrufbar.')
   const counts = { A: 0, B: 0, other: 0 }
   for (const i of issues ?? []) counts[i.klass === 'A' ? 'A' : i.klass === 'B' ? 'B' : 'other'] += 1
@@ -662,6 +704,8 @@ export function smokeMetric(data: StatusData, now: Date): Metric {
     const time = shortWhen(job.completed ?? run.created, now)
     const smoke = step('Rauchtest')
     const sorted = step('Rauchtest einordnen')
+    if (job.conclusion === 'success' && step('Verschoben wegen Metanet') === 'success')
+      return { ...base, value: 'Verschoben', tone: 'warn', sub: `${time} · Störung oder Wartung bei Metanet, Nachversuch nach dem Ende`, href: run.url }
     if (job.conclusion === 'success' && smoke === 'success' && (sorted === null || sorted === 'skipped'))
       return { ...base, value: 'Grün', tone: 'ok', sub: `${time} · alle Daten Byte für Byte`, href: run.url }
     if (job.conclusion === 'success' && (smoke === 'skipped' || (sorted !== null && sorted !== 'skipped')))
@@ -672,9 +716,50 @@ export function smokeMetric(data: StatusData, now: Date): Metric {
   return { ...base, value: runs === null ? 'Nicht abrufbar' : 'Kein Upload', tone: 'none', sub: 'in den letzten Website-Läufen' }
 }
 
-// Hosting (M17 noch nicht eingerichtet): Platzhalter für die Statusseite von Metanet, dazu die
-// letzte Überwachung (erreichbar, Zertifikat) aus den gelesenen Jobs
-export function hostingRows(data: StatusData, now: Date): { label: string; line: Line }[] {
+// --- Hosting: Statusseite von Metanet (M17) ---------------------------------------------------------
+
+export const STALE_HOURS = 26 // Überwachung täglich: älter heisst, sie ist ausgefallen
+
+const METANET_WORD: Record<MetanetState, string> = { ok: 'Funktionsbereit', eingeschraenkt: 'Eingeschränkt', ausfall: 'Ausfall', wartung: 'Wartung', unbekannt: 'Unbekannt' }
+const METANET_TONE: Record<MetanetState, Tone> = { ok: 'ok', eingeschraenkt: 'warn', ausfall: 'fail', wartung: 'warn', unbekannt: 'none' }
+const PROBLEM_WORD: Record<NonNullable<StMetanet['problem']>, string> = {
+  nicht_eingerichtet: 'nicht eingerichtet',
+  nicht_erreichbar: 'nicht erreichbar',
+  nicht_lesbar: 'Antwort in unbekannter Form',
+  komponente_fehlt: 'unser Server steht nicht darauf',
+}
+
+// «18.12., 20:00 bis 19.12., 06:00»; am selben Tag «heute, 20:00 bis 22:00»; ohne Ende «seit …»
+export function rangeText(start: string | null, end: string | null, now: Date): string {
+  // Wie die Statusseite: Datum statt «gestern», nur heute als Wort
+  const at = (iso: string | null) => {
+    const d = parse(iso)
+    if (!d) return 'unbekannt'
+    return `${zurichDay(d) === zurichDay(now) ? 'heute' : dayMonth(zurichDay(d), now)}, ${hhmm(iso)}`
+  }
+  if (!start && !end) return 'ohne Zeitangabe'
+  if (!end) return `ab ${at(start)}`
+  if (!start) return `bis ${at(end)}`
+  const s = parse(start)
+  const e = parse(end)
+  const same = s && e && zurichDay(s) === zurichDay(e)
+  return `${at(start)} bis ${same ? hhmm(end) : at(end)}`
+}
+
+export interface HostingView {
+  connected: boolean // Artefakt metanet-status gelesen
+  stale: boolean
+  bar: { value: string; sub: string; tone: Tone }
+  lead: string
+  rows: { label: string; line: Line }[]
+  messages: { key: string; chip: string; when: string; title: string }[] | null // null: kein lesbarer Stand
+  empty: string // Text ohne Meldungen bzw. ohne Stand
+  policy: string // «So handelt das System»
+  page: string | null
+}
+
+// Letzte Überwachung (erreichbar, Zertifikat) aus den gelesenen Jobs
+function monitorRow(data: StatusData, now: Date): { label: string; line: Line } {
   let best: { job: StJob; run: StRun } | null = null
   for (const wf of ['deploy.yml', 'zeitplan.yml']) {
     for (const run of recentRuns(data, wf) ?? []) {
@@ -682,15 +767,108 @@ export function hostingRows(data: StatusData, now: Date): { label: string; line:
       if (job && (!best || String(job.completed ?? '') > String(best.job.completed ?? ''))) best = { job, run }
     }
   }
-  return [
-    { label: 'Statusseite von Metanet', line: { text: 'noch nicht verbunden', tone: 'none' } },
-    {
-      label: 'Website erreichbar, Zertifikat',
-      line: best
-        ? { text: `${runTone(best.job) === 'ok' ? 'grün' : runTone(best.job) === 'fail' ? 'rot' : 'abgebrochen'}, Überwachung ${shortWhen(best.job.completed ?? best.run.created, now)}`, tone: toneOf(best.job), href: best.run.url }
-        : { text: 'keine Überwachung gelesen', tone: 'none' },
-    },
+  return {
+    label: 'Website erreichbar, Zertifikat',
+    line: best
+      ? { text: `${runTone(best.job) === 'ok' ? 'grün' : runTone(best.job) === 'fail' ? 'rot' : 'abgebrochen'}, Überwachung ${shortWhen(best.job.completed ?? best.run.created, now)}`, tone: toneOf(best.job), href: best.run.url }
+      : { text: 'keine Überwachung gelesen', tone: 'none' },
+  }
+}
+
+export function hostingView(data: StatusData, now: Date): HostingView {
+  const m = data.metanet
+  const monitor = monitorRow(data, now)
+  const page = data.metanetPage
+  if (!m) {
+    const problem = data.errors.metanet
+    return {
+      connected: false,
+      stale: false,
+      bar: problem ? { value: 'Nicht abrufbar', sub: 'Stand von Metanet', tone: 'none' } : { value: 'Nicht verbunden', sub: 'Statusseite folgt', tone: 'none' },
+      lead: problem
+        ? 'Der Stand der Statusseite von Metanet ist gerade nicht abrufbar. Die Überwachung zeigt, ob die Website erreichbar ist.'
+        : 'Die Statusseite von Metanet ist noch nicht verbunden. Bis dahin zeigt die Überwachung, ob die Website erreichbar ist.',
+      rows: [{ label: 'Statusseite von Metanet', line: problem ? { text: `nicht abrufbar: ${problem}`, tone: 'none' } : { text: 'noch nicht verbunden', tone: 'none' } }, monitor],
+      messages: null,
+      empty: 'Statusseite von Metanet: noch nicht verbunden. Sobald sie verbunden ist, stehen hier Zustand des Servers, Netzwerk, DNS und angekündigte Wartungen.',
+      policy: 'Ist das Hosting beim Upload nicht erreichbar, versucht es das System nach einer Wartezeit ein zweites Mal. Erst wenn auch das scheitert, öffnet sich eine Störung.',
+      page,
+    }
+  }
+  const fetched = parse(m.fetchedAt)
+  const stale = !fetched || now.getTime() - fetched.getTime() > STALE_HOURS * 3600000
+  const read = `gelesen ${shortWhen(m.fetchedAt, now)}`
+  const lead = `Aus der Statusseite von Metanet, gelesen bei jeder Überwachung und an Sessionstagen alle 15 Minuten. ${stale ? `Der letzte Stand ist veraltet (${when(m.fetchedAt, now)}).` : `Zuletzt ${when(m.fetchedAt, now)}.`}`
+  const policy =
+    m.mode === 'anzeigen'
+      ? 'Metanet wird nur angezeigt: Upload und Überwachung laufen auch während einer gemeldeten Wartung. Scheitert ein Lauf, während Metanet eine Störung meldet, versucht es das System nach einer Wartezeit ein zweites Mal.'
+      : 'Meldet Metanet eine Störung oder Wartung an unserem Server oder am Netzwerk, versucht das System nichts und wartet bis zum gemeldeten Ende, bei langen Wartungen bis zum nächsten festen Termin. Fällt eine Wartung in einen Sessionstermin, kommt vorher ein Hinweis. Ist die Statusseite nicht lesbar, läuft alles wie ohne sie.'
+  if (!m.readable) {
+    const why = m.problem ? PROBLEM_WORD[m.problem] : 'nicht lesbar'
+    return {
+      connected: true,
+      stale,
+      bar: { value: 'Nicht lesbar', sub: `Statusseite ${why}`, tone: 'none' },
+      lead,
+      rows: [{ label: 'Statusseite von Metanet', line: { text: `${why}, ${read}; Läufe wie ohne sie`, tone: 'none' } }, monitor],
+      messages: null,
+      empty: `Statusseite von Metanet ${why}. Upload und Überwachung laufen wie ohne sie.`,
+      policy,
+      page,
+    }
+  }
+  const state = (s: MetanetState | null): Line =>
+    s ? { text: METANET_WORD[s], tone: stale ? 'none' : METANET_TONE[s] } : { text: 'nicht gefunden', tone: 'none' }
+  const next = m.maintenance[0] ?? null
+  const more = m.maintenance.length - 1
+  const nextText = next
+    ? `${next.phase === 'laufend' ? 'läuft, ' : ''}${rangeText(next.start, next.end, now)}${more > 0 ? ` (und ${more} weitere)` : ''}`
+    : 'keine angekündigt'
+  const pause = m.pause
+  const pauseWord = pause ? (pause.kind === 'wartung' ? 'Wartung' : 'Störung') : ''
+  const bar = stale
+    ? { value: 'Veraltet', sub: `Stand ${when(m.fetchedAt, now)}`, tone: 'none' as Tone }
+    : pause
+      ? { value: pauseWord, sub: `${pause.until ? `bis ${shortWhen(pause.until, now)}` : 'ohne gemeldetes Ende'}${m.mode === 'verschieben' ? ', Läufe warten' : ''}`, tone: 'warn' as Tone }
+      : {
+          value: m.server ? METANET_WORD[m.server] : 'Nicht gefunden',
+          sub: next ? (next.phase === 'laufend' ? `Wartung läuft, ${rangeText(null, next.end, now)}` : `Wartung ${rangeText(next.start, null, now)}`) : 'keine Wartung angekündigt',
+          tone: m.server ? METANET_TONE[m.server] : ('none' as Tone),
+        }
+  const rows: { label: string; line: Line }[] = [
+    { label: 'Unser Server', line: state(m.server) },
+    { label: 'Netzwerk', line: state(m.network) },
+    { label: 'DNS', line: state(m.dns) },
+    { label: 'Nächste Wartung', line: { text: nextText, tone: null } },
   ]
+  if (pause)
+    rows.push({
+      label: 'Läufe',
+      line: { text: m.mode === 'verschieben' ? `warten bis ${pause.until ? when(pause.until, now) : 'zum nächsten Versuch'}` : 'laufen weiter (nur anzeigen)', tone: 'warn' },
+    })
+  rows.push(monitor)
+  rows.push({ label: 'Statusseite', line: { text: read, tone: stale ? 'none' : 'ok' } })
+  return {
+    connected: true,
+    stale,
+    bar,
+    lead,
+    rows,
+    messages: m.messages.map((x, k) => ({
+      key: `${k}-${x.start ?? ''}`,
+      chip: x.kind === 'wartung' ? 'Wartung' : 'Störung',
+      when: `${x.phase === 'laufend' ? 'läuft · ' : ''}${rangeText(x.start, x.end, now)}`,
+      title: x.title,
+    })),
+    empty: 'Keine Meldungen zu unserem Server, zum Netzwerk oder zum DNS.',
+    policy,
+    page,
+  }
+}
+
+// Zeilen des Abschnitts Hosting (Karte «Zustand»)
+export function hostingRows(data: StatusData, now: Date): { label: string; line: Line }[] {
+  return hostingView(data, now).rows
 }
 
 export function securityMetrics(data: StatusData, now: Date): Metric[] {

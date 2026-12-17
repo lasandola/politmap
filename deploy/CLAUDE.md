@@ -30,6 +30,12 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   nur in diesem Job. Sein Name endet nicht auf «/ run» und zählt darum nicht für deploy.
 - Nachkontrolle (M10, `nachkontrolle.yml`): monatlich pro Rat neu abrufen und vergleichen;
   Unterschied Klasse A, Abruffehler Klasse B.
+- Statusseite von Metanet (M17, `deploy/metanet.py`): vor Upload und Überwachung höchstens 10 s,
+  nie rot; bei gemeldeter Störung oder Wartung verschieben (E6, `metanet.mode` in stoerungen.yaml,
+  Notschalter Variable `METANET_MODE`), höchstens `max_pause_hours` ab Beginn, ohne Beginn nur
+  den ersten Versuch, Starts der Website von Hand nie. Artefakt `metanet-status` für das Dashboard. Secrets `METANET_STATUS_URL`, `METANET_SERVER` nur
+  als env der Schritte mit `deploy metanet` bzw. `deploy klasse --metanet`; Servername nie in Log,
+  Artefakt, Issue (Artefakte des öffentlichen Repos sind öffentlich).
 - Die Domain steckt nur in der Variable `SITE_URL`; der Code kennt keine Domain. Ausnahme: der
   Auslöser auf dem Hosting sieht keine Variablen und liest `ABRUF_URL` (öffentliche Adresse).
 

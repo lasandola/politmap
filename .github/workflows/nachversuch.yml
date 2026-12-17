@@ -11,6 +11,11 @@ name: Nachversuch
 #   selbst die Störung. So braucht ueberwachung.yml kein Recht auf Issues.
 # - Ein zweiter Versuch plant nie einen weiteren: höchstens ein Nachversuch pro Fehler.
 # - Eigene Warteschlange pro Ziel: Der wartende Lauf blockiert weder Zeitplan noch Website.
+# - Statusseite von Metanet (M17): Wurde der erste Lauf wegen einer gemeldeten Störung oder
+#   Wartung verschoben (oder scheiterte er während einer), gibt «Störungen» warten_bis mit
+#   (gemeldetes Ende plus metanet.after_end_minutes). Dann wartet der Lauf bis dahin, höchstens
+#   metanet.max_wait_hours (3 Stunden, dazu passt timeout-minutes); längere Wartungen holt der
+#   nächste feste Termin nach und kommen gar nicht hierher.
 
 run-name: Nachversuch ${{ inputs.workflow }}
 
@@ -28,6 +33,10 @@ on:
       failed_run:
         description: "Run-ID des ersten Fehlversuchs"
         required: false
+      warten_bis:
+        description: "Nicht vor diesem Zeitpunkt starten (UTC, YYYY-MM-DDTHH:MM:SSZ; Statusseite von Metanet)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -40,7 +49,8 @@ jobs:
   warten:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Warten bis zum gemeldeten Ende einer Wartung: höchstens metanet.max_wait_hours (3 h)
+    timeout-minutes: 200
     permissions:
       contents: read
       actions: write  # Ziel-Workflow starten
@@ -57,12 +67,13 @@ jobs:
           WORKFLOW: ${{ inputs.workflow }}
           EINGABEN: ${{ inputs.eingaben }}
           FAILED_RUN: ${{ inputs.failed_run }}
+          WARTEN_BIS: ${{ inputs.warten_bis }}
           DEPLOY_PAUSED: ${{ vars.DEPLOY_PAUSED }}
         run: |
           [[ "$FAILED_RUN" =~ ^[0-9]*$ ]] || { echo "::error::failed_run ist keine Zahl"; exit 1; }
           echo "Erster Fehlversuch: ${FAILED_RUN:+$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$FAILED_RUN}" \
             | tee -a "$GITHUB_STEP_SUMMARY"
-          python3 -m deploy nachversuch --workflow "$WORKFLOW" --inputs "$EINGABEN"
+          python3 -m deploy nachversuch --workflow "$WORKFLOW" --inputs "$EINGABEN" --until "$WARTEN_BIS"
 
   ueberwachung:
     needs: warten
@@ -71,6 +82,9 @@ jobs:
       contents: read
       actions: read  # Läufe des Zeitplans lesen (Frische pro Rat)
     uses: ./.github/workflows/ueberwachung.yml
+    secrets:
+      METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
+      METANET_SERVER: ${{ secrets.METANET_SERVER }}
     with:
       attempt: "2"
 

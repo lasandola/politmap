@@ -2,12 +2,18 @@ name: Störungen
 
 # Baustein für das Ende jedes Betriebs-Workflows (M6, M7; Entscheid E3 vom 17.12.2026):
 # Zeitplan, Website, KI-Texte, Inhalte, Nachkontrolle und Nachversuch rufen ihn als letzten Job
-# auf (`if: !cancelled()`, nur auf main). Er liest die Jobs dieses Laufs über die API und die
+# auf (`if: !cancelled()`, nur auf main); Prüfen nur bei einem Hinweis auf eine Wartung von
+# Metanet in einem festen Termin. Er liest die Jobs dieses Laufs über die API und die
 # Befunde der Schritte (Artefakte stoerung-*, geschrieben von `python3 -m deploy klasse` und
 # `deploy textbefunde zurueckgehalten`) und führt pro Ursache ein Issue «Störung: …»:
 # erster Fehler öffnet, weitere ergänzen, der erste grüne Lauf schliesst (deploy/stoerung.py,
 # Regeln und Texte in config/stoerungen.yaml). Klasse B im ersten Versuch startet den Workflow
 # «Nachversuch» (nachversuch.yml), der nach rund 30 Minuten den zweiten Versuch startet.
+#
+# Statusseite von Metanet (M17): Befunde «pause» (wegen Metanet verschoben) ändern kein Issue,
+# ausser die Pause dauert länger als metanet.pause_issue_hours, und planen höchstens einen
+# Nachversuch mit warten_bis; Befunde «hint» (Wartung in einem festen
+# Termin, Klasse C) öffnen einmal ein Issue «Hinweis: …» ohne Kommentare.
 #
 # Einziger Job mit issues: write. continue-on-error: Eine Störung bei GitHub beim Melden färbt
 # keinen Lauf rot (die Redaktion liest «Inhalte» am Ergebnis des Laufs). Scheitert der Start

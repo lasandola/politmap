@@ -295,3 +295,12 @@ html:has(.sd-page) { scroll-padding-top: 16px; }
   .sd-row, .is-wide .sd-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .sd-row dt { font-size: 14px; }
 }
+
+/* Hosting: Meldungen der Statusseite von Metanet (M17) */
+.sd-hmsgs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sd-hmsg { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid var(--sd-soft); }
+.sd-hmsg-h { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sd-hmsg-t { font-weight: 600; overflow-wrap: anywhere; }
+.sd-hlink { padding: 12px 0 6px; font-weight: 600; }
+.sd-incident.is-C .sd-acc, .sd-klass.is-C .sd-dot { background: var(--sd-run); }
+.sd-klass.is-C { box-shadow: inset 0 0 0 1.5px var(--sd-run); }
