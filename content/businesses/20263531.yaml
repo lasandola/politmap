@@ -145,16 +145,6 @@ checks:
     lang: it
     text: summaryEasy
     detail: Lesbarkeit 59.6, Richtwert 60
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: fr
-    text: summary
-    detail: 'nur de: [''6''], nur fr: []'
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: fr
-    text: summaryEasy
-    detail: 'nur de: [''6''], nur fr: []'
   ai:
     model:
       key: kimi-k2.6

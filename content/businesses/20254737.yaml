@@ -122,7 +122,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -134,28 +134,6 @@ checks:
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 56.7, Richtwert 60
-  - check: number_not_in_quotes
-    level: fail
-    lang: it
-    text: summary
-    sentence: 2
-    detail: 'Zahl ohne Beleg: 19'
-  - check: number_not_in_quotes
-    level: fail
-    lang: it
-    text: summaryEasy
-    sentence: 3
-    detail: 'Zahl ohne Beleg: 19'
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: it
-    text: summary
-    detail: 'nur de: [], nur it: [''19'']'
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: it
-    text: summaryEasy
-    detail: 'nur de: [], nur it: [''19'']'
   - check: glossary_form
     level: warn
     lang: fr

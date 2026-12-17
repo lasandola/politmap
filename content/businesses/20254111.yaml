@@ -113,54 +113,18 @@ facts:
 checks:
   status: fail
   rules:
-  - check: number_not_in_quotes
-    level: fail
-    lang: fr
-    text: summary
-    sentence: 2
-    detail: 'Zahl ohne Beleg: 200, 2030'
-  - check: number_not_in_quotes
-    level: fail
-    lang: fr
-    text: summaryEasy
-    sentence: 3
-    detail: 'Zahl ohne Beleg: 200, 2030'
   - check: sentence_over_target
     level: warn
     lang: fr
     text: summaryEasy
     sentence: 3
     detail: 16 Wörter, Ziel 15
-  - check: number_not_in_quotes
-    level: fail
-    lang: fr
-    text: summaryEasy
-    sentence: 4
-    detail: 'Zahl ohne Beleg: 200, 2030'
-  - check: number_not_in_quotes
-    level: fail
-    lang: it
-    text: summary
-    sentence: 2
-    detail: 'Zahl ohne Beleg: 200, 2030'
-  - check: number_not_in_quotes
-    level: fail
-    lang: it
-    text: summaryEasy
-    sentence: 3
-    detail: 'Zahl ohne Beleg: 200, 2030'
   - check: sentence_over_target
     level: warn
     lang: it
     text: summaryEasy
     sentence: 3
     detail: 16 Wörter, Ziel 15
-  - check: number_not_in_quotes
-    level: fail
-    lang: it
-    text: summaryEasy
-    sentence: 4
-    detail: 'Zahl ohne Beleg: 200, 2030'
   - check: readability
     level: warn
     lang: it
