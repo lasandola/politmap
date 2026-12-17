@@ -31,10 +31,13 @@ WEBSITE_TAG = re.compile(r"^website-(\d{8}T\d{6}Z)$")
 KEEP_PACKAGES = 5
 # Ein Pfadteil: kein Steuerzeichen, kein Schrägstrich oder Backslash, nicht «.» oder «..».
 _SEGMENT = re.compile(r"^[^\x00-\x1f\x7f/\\]+$")
-# Gehört dem Hosting oder dem FTP-Upload, nie dem Paket (wie keep in deploy/upload.sh).
-RESERVED = re.compile(r"^(\.well-known(/|$)|cgi-bin(/|$)|\.?pruefung\.json|\.politmap-)")
+# Gehört dem Hosting oder dem FTP-Upload, nie dem Paket (wie keep in deploy/upload.sh und
+# RESERVED_PATTERN in deploy/website-abholen.php; abholung.json schreibt das Abholskript).
+RESERVED = re.compile(
+    r"^(\.well-known(/|$)|cgi-bin(/|$)|\.?pruefung\.json|\.politmap-|abholung\.json)"
+)
 # Liefert online nur index.php nach der Anmeldung aus (docs/betrieb.md, Redaktion): nie in das
-# öffentliche Paket. Wie diese Dateien künftig aufs Hosting kommen, klärt Etappe 2.
+# öffentliche Paket. Das Abholskript holt sie aus dem Artefakt «website» (Entscheid 17.12.2026).
 PRIVATE = re.compile(r"^redaktion/(ki-texte\.json$|quellen/)")
 # PharData (PHP) liest GNU-Tar mit langen Namen; PAX-Köpfe kennt es nicht sicher.
 TAR_FORMAT = tarfile.GNU_FORMAT

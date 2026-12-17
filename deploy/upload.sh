@@ -104,6 +104,8 @@ assets_index=.politmap-assets
 # pruefung.json samt Temporärdatei (schreibt der Auslöser auf dem Hosting, nicht der Upload).
 keep="--exclude ^\.well-known/ --exclude ^cgi-bin/ --exclude ^\.politmap-deploy\$"
 keep="$keep --exclude ^\.?pruefung\.json"
+# Stand der Abholung (deploy/website-abholen.php, Upload ohne FTP) schreibt das Hosting selbst.
+keep="$keep --exclude ^abholung\.json"
 # Beim Upload zusätzlich nie: assets/ (räumt prune_assets auf) und dessen Verzeichnis.
 # guard_target vergleicht ohne diese Ausnahmen, damit der erste Upload alles Fremde zeigt.
 keep_upload="$keep --exclude ^assets/ --exclude ^\.politmap-assets\$"
