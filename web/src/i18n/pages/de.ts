@@ -648,7 +648,6 @@ const pages = {
       nextCheck: (t: string) => `nächste ${t}`,
       notAccepted: 'nicht gestartet',
       nextFull: (when: string) => `nächster ${when}`,
-      published: 'online nur mit grünem Prüfbericht',
       today: 'heute',
       tomorrow: 'morgen',
       yesterday: 'gestern',

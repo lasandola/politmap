@@ -214,7 +214,7 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
         <span className="gp-label">{b.live.lastFull}</span>
         <span className={`gp-value${live && !live.lastFullAt ? ' is-none' : ''}`}>{live ? (timeOf(live.lastFullAt, live.today) ?? b.live.none) : '–'}</span>
         <span className="gp-sub">
-          {[u.onlyWithPassedChecks ? b.live.published : null, live?.nextFull ? b.live.nextFull(whenText(live.nextFull, live.today) as string) : null].filter(Boolean).join(' · ')}
+          {live?.nextFull ? b.live.nextFull(whenText(live.nextFull, live.today) as string) : null}
         </span>
       </div>
     </div>
@@ -373,7 +373,6 @@ export function DataPage({ sessions, failed }: { sessions: IndexedSession[] | nu
           </span>
           <span className="note">
             {b.evaluated.rules(rulesVersions)}
-            {u?.onlyWithPassedChecks ? ` · ${b.live.published}` : ''}
             {' · '}
             <a href="#downloads" onClick={jump('downloads')}>
               {b.evaluated.downloads}
