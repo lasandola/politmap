@@ -17,8 +17,16 @@ Alles andere bleibt draussen und steht im Log. Die Texte ändern keine Kennzahl.
 texts.fileHash nennt die Datei, aus der exportiert wurde (die ersten 12 Hex-Zeichen ihres
 SHA-256): So erkennt die Nachrechnung einen Export, der älter ist als die Datei (etwa nach
 einer Freigabe im Dashboard, wenn die Website aus den alten Releases gebaut wird).
+
+Zurückgehalten von checks (--withhold-texts, docs/texte.md «Zurückgehalten von checks»,
+Entscheid E1 vom 17.12.2026): Meldet die unabhängige Prüfung Befunde nur in Texten, lässt ein
+zweiter Export genau diese Textarten dieser Geschäfte weg (load_withhold liest die Liste als
+reines JSON, ohne checks/ zu importieren). Vermerk: texts.checks.withheldByChecks, beim Teaser
+businesses[<id>].textsWithheldByChecks. Sonst ändert sich nichts.
 """
 
+import json
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -33,6 +41,60 @@ KINDS = ("teaser", "summary", "summaryEasy")
 EXPORTED_REVIEW = ("unreviewed", "reviewed")
 # Länge von texts.fileHash (Hex-Zeichen), wie die übrigen Hashes der KI-Texte
 FILE_HASH_CHARS = 12
+# Eingabe von --withhold-texts: Schlüssel eines Eintrags und Form eines Befundcodes. Codes
+# stehen im Export, darum nur Kleinbuchstaben, Ziffern und «_» (nie ein Name oder Satz).
+WITHHOLD_KEYS = {"business", "kind", "lang", "code"}
+WITHHOLD_CODE = re.compile(r"[a-z][a-z0-9_]{0,63}")
+
+
+class WithholdError(ValueError):
+    """Ungültige Liste für --withhold-texts: Der Export bricht ab, ohne Dateien zu schreiben."""
+
+
+def load_withhold(path: Path) -> dict[int, dict[str, list[str]]]:
+    """Liste der Textbefunde von checks (--withhold-texts) lesen und prüfen.
+
+    Datei: JSON-Liste von Objekten {"business": <ID>, "kind": <Textart>, "lang": <Sprache>,
+    "code": <Befundcode>}; lang ist freiwillig (auch null) und nur Auskunft, denn eine
+    gesperrte Textart ist in allen Sprachen leer. Ergebnis: Geschäft -> Textart -> Codes
+    (sortiert, ohne Wiederholung), Textarten in der Folge teaser, summary, summaryEasy.
+    Jede Abweichung vom Format ist ein Fehler (WithholdError), nie ein stilles Weglassen.
+    """
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise WithholdError(f"{path}: nicht lesbar ({type(e).__name__})") from None
+    if not isinstance(data, list):
+        raise WithholdError(f"{path}: erwartet eine JSON-Liste")
+    found: dict[int, dict[str, set[str]]] = {}
+    for i, item in enumerate(data):
+        where = f"{path}[{i}]"
+        if not isinstance(item, dict):
+            raise WithholdError(f"{where}: erwartet ein Objekt")
+        if unknown := sorted(set(item) - WITHHOLD_KEYS):
+            raise WithholdError(f"{where}: unbekannte Angabe {', '.join(unknown)}")
+        bid, kind, lang, code = (item.get(k) for k in ("business", "kind", "lang", "code"))
+        if not isinstance(bid, int) or isinstance(bid, bool) or bid <= 0:
+            raise WithholdError(f"{where}: business muss die ID des Geschäfts sein (Zahl > 0)")
+        if kind not in KINDS:
+            raise WithholdError(f"{where}: kind muss eine von {', '.join(KINDS)} sein")
+        if lang is not None and lang not in LANGS:
+            raise WithholdError(f"{where}: lang muss eine von {', '.join(LANGS)} sein")
+        if not isinstance(code, str) or not WITHHOLD_CODE.fullmatch(code):
+            raise WithholdError(f"{where}: code muss ein Befundcode sein (a-z, 0-9, _)")
+        found.setdefault(bid, {}).setdefault(kind, set()).add(code)
+    return {
+        bid: {k: sorted(kinds[k]) for k in KINDS if k in kinds}
+        for bid, kinds in sorted(found.items())
+    }
+
+
+def held_by_checks(exported: dict, wanted: dict[str, list[str]]) -> dict[str, list[str]]:
+    """Textarten aus wanted, die ohne Befund von checks erschienen wären (im Export ohne
+    Sperre stehen), mit ihren Codes. Eine Textart, die die Pipeline selbst schon sperrt,
+    fehlt: Sie steht wie bisher nur unter checks.withheld."""
+    own = set((exported.get("checks") or {}).get("withheld") or [])
+    return {k: list(wanted[k]) for k in KINDS if k in wanted and k not in own}
 
 
 def _sentences(record: dict, lang: str, kind: str, facts: dict[str, dict]) -> list[dict]:
@@ -53,6 +115,7 @@ def export_record(
     settings: TextSettings | None = None,
     file_hash: str | None = None,
     names=None,
+    held: dict[str, list[str]] | None = None,
 ) -> tuple[dict | None, str]:
     """Exportform eines Texts, oder None mit dem Grund, warum er draussen bleibt.
 
@@ -61,10 +124,14 @@ def export_record(
     wurde; der Export nennt die ersten FILE_HASH_CHARS Zeichen (fileHash).
     names: Namen der Ratsmitglieder aus den Rohdaten (pipeline.texts.checks.names_for); eine
     Textart mit vollem Namen in Satz oder Beleg bleibt gesperrt (release_state).
+    held: Textarten, die checks beanstandet hat, mit den Codes (held_by_checks); sie sind
+    gesperrt und stehen mit den Codes unter checks.withheldByChecks. Ist der Teaser darunter,
+    erscheint nichts (Grund «von checks zurückgehalten»).
     """
     checks = record.get("checks") or {}
     review = record.get("review") or {}
-    state = release_state(record, settings or load_text_settings(), names=names)
+    held = held or {}
+    state = release_state(record, settings or load_text_settings(), names=names, held=held)
     released, reason = state.released, state.reason
     if not released:
         return None, reason
@@ -126,7 +193,9 @@ def export_record(
                 | ({"ai_note"} if (checks.get("ai") or {}).get("notes") else set())
             ),
         }
-        | ({"withheld": withheld} if withheld else {}),
+        | ({"withheld": withheld} if withheld else {})
+        # Von checks zurückgehalten (Teilmenge von withheld): Textart -> Befundcodes
+        | ({"withheldByChecks": dict(held)} if held else {}),
         "generated": {
             "date": generated.get("date"),
             "model": writer.get("model"),
@@ -154,9 +223,21 @@ class BusinessTexts:
 
     texts: dict[int, dict] = field(default_factory=dict)
     skipped: dict[int, str] = field(default_factory=dict)
+    # Von checks zurückgehalten: Geschäft -> Textart -> Codes. Mit Teaser ganz ohne texts,
+    # dann im Bericht businesses[<id>].textsWithheldByChecks.
+    held: dict[int, dict[str, list[str]]] = field(default_factory=dict)
+    # Einträge von --withhold-texts ohne Wirkung (Geschäft -> Grund), nur fürs Log
+    held_ignored: dict[int, str] = field(default_factory=dict)
 
     @classmethod
-    def load(cls, snapshots: list[Path], content: Path = store.CONTENT) -> "BusinessTexts":
+    def load(
+        cls,
+        snapshots: list[Path],
+        content: Path = store.CONTENT,
+        withhold: dict[int, dict[str, list[str]]] | None = None,
+    ) -> "BusinessTexts":
+        """withhold: Textbefunde von checks (load_withhold); ohne wie bisher."""
+        withhold = withhold or {}
         settings = load_text_settings()
         sources = load_sources(snapshots, LANGS, settings.source_fields)
         # Dieselben Einzelstimmen wie die Nachrechnung der Berichte (Snapshots der Sessionen):
@@ -164,15 +245,31 @@ class BusinessTexts:
         names = names_for(snapshots, settings)
         labels = {k: m["label"] for k, m in settings.raw["models"].items() if m.get("label")}
         out = cls()
+        loaded: set[int] = set()
         for record, digest in store.all_records_hashed(content):
             bid = int(record["id"])
-            exported, reason = export_record(
-                record, sources.get(bid), labels, settings, digest, names
-            )
+            loaded.add(bid)
+            args = (record, sources.get(bid), labels, settings, digest, names)
+            exported, reason = export_record(*args)
+            if exported is not None and bid in withhold:
+                if held := held_by_checks(exported, withhold[bid]):
+                    out.held[bid] = held
+                    exported, reason = export_record(*args, held=held)
+                else:
+                    out.held_ignored[bid] = "Textart schon gesperrt"
+            elif bid in withhold:
+                out.held_ignored[bid] = f"ohnehin ohne KI-Text ({reason})"
             if exported is None:
                 out.skipped[bid] = reason
             else:
                 out.texts[bid] = exported
+        for bid in sorted(set(withhold) - loaded):
+            out.held_ignored[bid] = "keine Datei in content/businesses"
+        if withhold:
+            print(
+                f"--withhold-texts: {len(withhold)} Geschäfte, {len(out.held)} davon "
+                f"zurückgehalten, {len(out.held_ignored)} ohne Wirkung"
+            )
         return out
 
     def attach(self, report: dict, compact: bool = False) -> dict:
@@ -181,6 +278,9 @@ class BusinessTexts:
         for key, business in report.get("businesses", {}).items():
             item = self.texts.get(int(key))
             if item is None:
+                # Teaser von checks zurückgehalten: kein Text, nur der Vermerk
+                if held := self.held.get(int(key)):
+                    business["textsWithheldByChecks"] = dict(held)
                 continue
             if compact:
                 item = {
@@ -202,3 +302,9 @@ class BusinessTexts:
         print(f", ausgelassen {dict(reasons)}" if reasons else "")
         for b in sorted(ids & set(self.skipped)):
             print(f"  ohne KI-Text {b}: {self.skipped[b]}")
+        # Nur Codes und Textarten, nie Satztext (Befunde können Namen betreffen)
+        for b in sorted(ids & set(self.held)):
+            kinds = "; ".join(f"{k} ({', '.join(v)})" for k, v in self.held[b].items())
+            print(f"  von checks zurückgehalten {b}: {kinds}")
+        for b in sorted(ids & set(self.held_ignored)):
+            print(f"  --withhold-texts ohne Wirkung {b}: {self.held_ignored[b]}")

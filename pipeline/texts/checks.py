@@ -1112,6 +1112,9 @@ def fail_findings(record: dict, settings: TextSettings) -> list[dict]:
 # freigegeben, auch mit übersteuerten harten Befunden), blocked (gesperrt), missing (kein Satz),
 # rejected (von Hand abgelehnt).
 RELEASED, HAND, BLOCKED, MISSING, REJECTED = "released", "hand", "blocked", "missing", "rejected"
+# Grund einer Sperre durch die unabhängige Prüfung (release_state mit held, nur Export)
+CHECKS_WITHHELD = "checks_withheld"
+CHECKS_WITHHELD_REASON = "von checks zurückgehalten"
 PUBLISHED_REVIEW = ("unreviewed", "reviewed")
 
 
@@ -1190,7 +1193,11 @@ def _full_name_finding(kind: str, lang: str) -> dict:
 
 
 def release_state(
-    record: dict, settings: TextSettings, source_hash: str | None = None, names=None
+    record: dict,
+    settings: TextSettings,
+    source_hash: str | None = None,
+    names=None,
+    held: Iterable[str] = (),
 ) -> Release:
     """Was von einem Text erscheinen darf, pro Textart und Sprache, mit den Gründen. Grundlage
     für Export, Lauf (Neuschreiben) und Dashboard (docs/texte.md, «Freigabe pro Textart» und
@@ -1222,7 +1229,12 @@ def release_state(
     Freigabe noch Übersteuern aufheben, auch wenn die gespeicherten Befunde ihn nicht kennen
     (ältere Rohdaten). Ohne release.per_kind erscheint dann nichts. So trägt der Export nie
     einen vollen Namen, den die Nachrechnung als Fehler meldet. Ohne names wie bisher nur
-    nach den gespeicherten Befunden."""
+    nach den gespeicherten Befunden.
+
+    held (nur Export, --withhold-texts): Textarten, die die unabhängige Prüfung (checks/)
+    beanstandet hat. Eine sonst freie Textart daraus ist in jeder Sprache gesperrt (Grund
+    checks_withheld), danach gelten Teaser- und Antragsregel wie sonst. Ohne release.per_kind
+    erscheint dann nichts (docs/texte.md, «Zurückgehalten von checks»)."""
     langs = settings.languages
     checks = record.get("checks") or {}
     state = checks.get("status")
@@ -1301,6 +1313,18 @@ def release_state(
     def free(kind: str) -> bool:
         return kinds[kind].state in (RELEASED, HAND)
 
+    # Zurückgehalten von checks: vor Teaser- und Antragsregel, damit beide wie bei jeder
+    # anderen Sperre greifen. Ohne Freigabe pro Textart ganz oder gar nicht.
+    held = {k for k in held if k in kinds}
+    if any(free(k) for k in held):
+        for kind in TEXT_KINDS if not per_kind else sorted(held, key=TEXT_KINDS.index):
+            if free(kind):
+                kinds[kind].state = BLOCKED
+                kinds[kind].langs = {
+                    lang: BLOCKED if v in (RELEASED, HAND) else v
+                    for lang, v in kinds[kind].langs.items()
+                }
+                kinds[kind].reasons.append(CHECKS_WITHHELD)
     if not free("teaser"):
         for kind in TEXT_KINDS[1:]:
             if free(kind):
@@ -1319,7 +1343,9 @@ def release_state(
     reason = ""
     if not released:
         teaser = kinds["teaser"]
-        if any(x.get("text") not in TEXT_KINDS for x in teaser.findings):
+        if CHECKS_WITHHELD in teaser.reasons:
+            reason = CHECKS_WITHHELD_REASON
+        elif any(x.get("text") not in TEXT_KINDS for x in teaser.findings):
             reason = "Prüfung fail"
         elif teaser.findings:
             reason = "Prüfung fail im Teaser"
