@@ -24,9 +24,11 @@ name: Überwachung
 # Statusseite von Metanet (M17, deploy/metanet.py, config/stoerungen.yaml metanet): Zuerst liest
 # ein Schritt den Stand (höchstens 10 s, continue-on-error) und legt ihn bereinigt als Artefakt
 # metanet-status ab (Dashboard der Redaktion). Meldet Metanet eine Störung oder Wartung an
-# unserem Server oder am Netzwerk (mode verschieben), prüft dieser Lauf nichts, endet grün mit
-# Hinweis, und der Aufrufer plant den Nachversuch nach dem gemeldeten Ende. Scheitert eine
-# Prüfung, während Metanet eine Störung meldet, ist sie Klasse B «Störung bei Metanet». Zuletzt
+# unserem Server oder am Netzwerk (mode verschieben, Variable METANET_MODE übersteuert), prüft
+# dieser Lauf die Website nicht, endet grün mit Hinweis, und der Aufrufer plant den Nachversuch
+# nach dem gemeldeten Ende. Die Frische pro Rat prüft er trotzdem, wenn status.json in kurzer
+# Zeit lesbar ist: Hält eine Pause die Daten zu lange auf, wird der Lauf rot (Klasse A). Scheitert
+# eine Prüfung, während Metanet eine Störung meldet, ist sie Klasse B «Störung bei Metanet». Zuletzt
 # prüft ein Schritt, ob eine angekündigte Wartung in einen festen Termin einer laufenden Session
 # fällt (Hinweis-Issue über den Aufrufer, Klasse C). Ohne die Secrets METANET_STATUS_URL und
 # METANET_SERVER oder bei unlesbarer Statusseite läuft alles wie vorher. Beide Secrets kommen
@@ -93,6 +95,7 @@ jobs:
         env:
           METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
           METANET_SERVER: ${{ secrets.METANET_SERVER }}
+          METANET_MODE: ${{ vars.METANET_MODE }}
         run: >
           timeout 20 python3 -m deploy metanet abfragen --out "$RUNNER_TEMP/metanet/metanet.json"
           --gate ueberwachung --attempt "$ATTEMPT"
@@ -134,6 +137,7 @@ jobs:
       - name: Erreichbar einordnen
         id: k_erreichbar
         if: steps.erreichbar.outcome == 'failure'
+        timeout-minutes: 2  # fragt Metanet neu ab (höchstens 12 s)
         env:
           METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
           METANET_SERVER: ${{ secrets.METANET_SERVER }}
@@ -165,6 +169,7 @@ jobs:
       - name: Zertifikat einordnen
         id: k_zertifikat
         if: steps.zertifikat.outcome == 'failure'
+        timeout-minutes: 2  # fragt Metanet neu ab (höchstens 12 s)
         env:
           METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
           METANET_SERVER: ${{ secrets.METANET_SERVER }}
@@ -199,6 +204,7 @@ jobs:
       - name: Browser einordnen
         id: k_browser
         if: steps.browser.outcome == 'failure'
+        timeout-minutes: 2  # fragt Metanet neu ab (höchstens 12 s)
         env:
           METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
           METANET_SERVER: ${{ secrets.METANET_SERVER }}
@@ -206,13 +212,24 @@ jobs:
           python3 -m deploy klasse --scope ueberwachung --area ueberwachung-browser
           --attempt "$ATTEMPT" --log "$RUNNER_TEMP/browser.log"
           --metanet "$RUNNER_TEMP/metanet/metanet.json"
+      # Während einer Pause wegen Metanet (Review R1): status.json einmal kurz lesen, ohne die
+      # Wiederholungen von «Erreichbar und Datenstand». Nicht lesbar: keine Frische, kein Befund
+      # (die Website ist dann wohl wirklich in Wartung).
+      - name: Datenstand während Metanet-Meldung
+        if: ${{ !cancelled() && steps.metanet.outputs.retry == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 1
+        run: |
+          curl -fsS --connect-timeout 10 --max-time 20 "${SITE_URL%/}/data/status.json" \
+            -o "$RUNNER_TEMP/status.json" || rm -f "$RUNNER_TEMP/status.json"
       # Pro Rat: letzter fester Termin einer laufenden Session online (deploy/freshness.py).
       # Sessionstage aus data/abruf.json der Website, Läufe und Releases über die API. Nach dem
       # Upload eines Zeitplan-Laufs (SCHEDULE_START) der Termin dieses Laufs.
       # DEPLOY_PAUSED (Rollback): Die Website bleibt absichtlich stehen, darum keine Prüfung.
-      # Zuletzt und auch nach einem roten Schritt davor, damit jeder Befund im Lauf steht.
+      # Zuletzt und auch nach einem roten Schritt davor, damit jeder Befund im Lauf steht. Auch
+      # während einer Pause wegen Metanet: eine Pause darf die Daten nicht unbemerkt aufhalten.
       - name: Frische pro Rat
-        if: ${{ !cancelled() && steps.metanet.outputs.retry != 'true' }}
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           DEPLOY_PAUSED: ${{ vars.DEPLOY_PAUSED }}

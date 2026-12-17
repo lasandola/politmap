@@ -15,7 +15,11 @@ name: Prüfen
 # (deploy/metanet.py, höchstens 10 s, nie rot) und legt ihn bereinigt als Artefakt metanet-status
 # ab, damit die Seite Status der Redaktion an Sessionstagen höchstens 15 Minuten alt ist. Nur er
 # sieht die Secrets METANET_STATUS_URL und METANET_SERVER (über env, maskiert); ohne sie tut er
-# nichts. Er verschiebt nichts: «Prüfen» braucht das Hosting nicht.
+# nichts. Er verschiebt nichts: «Prüfen» braucht das Hosting nicht. Er prüft aber, ob eine
+# angekündigte Wartung in einen festen Termin einer laufenden Session fällt (Review R9: auch eine
+# am selben Tag angekündigte Wartung soll vorher gemeldet sein). Nur dann läuft danach der Job
+# «Störungen» (stoerung.yml) und öffnet oder ergänzt das Hinweis-Issue (Klasse C, ohne
+# Kommentare); geschlossen wird es von der Überwachung (07:00 und nach jedem Upload).
 
 on:
   workflow_dispatch:
@@ -187,10 +191,13 @@ jobs:
     name: Metanet
     if: vars.PRUEFEN_PAUSED != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     continue-on-error: true  # die Statusseite hält nie etwas auf
     permissions:
       contents: read
+    outputs:
+      # hint: Wartung in einem festen Termin angekündigt (Job «Störungen» meldet sie)
+      termin: ${{ steps.termine.outputs.termin }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -204,6 +211,7 @@ jobs:
         env:
           METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
           METANET_SERVER: ${{ secrets.METANET_SERVER }}
+          METANET_MODE: ${{ vars.METANET_MODE }}
         run: timeout 20 python3 -m deploy metanet abfragen --out "$RUNNER_TEMP/metanet/metanet.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.metanet.outputs.configured == 'true'
@@ -213,3 +221,39 @@ jobs:
           if-no-files-found: ignore
           retention-days: 2
           overwrite: true
+      # Wie in der Überwachung: angekündigte Wartung in einem festen Termin (Befund metanet-termin)
+      - name: Wartung in festen Terminen
+        id: termine
+        if: steps.metanet.outputs.configured == 'true' && vars.SITE_URL != ''
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          curl -fsS --connect-timeout 10 --max-time 20 "${SITE_URL%/}/data/abruf.json" \
+            -o "$RUNNER_TEMP/abruf.json" || rm -f "$RUNNER_TEMP/abruf.json"
+          python3 -m deploy metanet termine --metanet "$RUNNER_TEMP/metanet/metanet.json" \
+            --abruf "$RUNNER_TEMP/abruf.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
+        continue-on-error: true
+        with:
+          name: stoerung-metanet-termin
+          path: stoerung-befunde/
+          retention-days: 1
+          overwrite: true
+
+  # Hinweis-Issue «Wartung bei Metanet in einem festen Termin» (M17, Review R9), nur auf main und
+  # nur bei einem Treffer: sonst liefe an Sessionstagen alle 15 Minuten ein Job mehr. Färbt nie
+  # rot (continue-on-error in stoerung.yml).
+  stoerung:
+    name: Störungen
+    needs: metanet
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.metanet.outputs.termin == 'hint' }}
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: ./.github/workflows/stoerung.yml
+    with:
+      workflow: pruefen.yml

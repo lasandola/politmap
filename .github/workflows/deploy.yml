@@ -33,8 +33,12 @@ name: Website
 #   Netzwerk (config/stoerungen.yaml, metanet.mode verschieben), lädt der Lauf nichts hoch, endet
 #   grün mit Hinweis «Wartung bei Metanet bis …», und der Job «Störungen» plant den Nachversuch
 #   nach dem gemeldeten Ende (höchstens metanet.max_wait_hours, sonst holt es der nächste feste
-#   Termin nach). Scheitert der Upload, während Metanet eine Störung meldet, ist das Klasse B
-#   «Störung bei Metanet». Secrets METANET_STATUS_URL, METANET_SERVER nur in diesen Schritten.
+#   Termin nach). Eine Meldung hält höchstens metanet.max_pause_hours ab Beginn auf, eine ohne
+#   bekannten Beginn nur den ersten Versuch. Ein Start von Hand (Person, Versuch 1: Rollback,
+#   «Upload wiederholen» der Redaktion, Run workflow) verschiebt nie, er zeigt die Meldung nur an;
+#   Notschalter für alle Läufe: Variable METANET_MODE=anzeigen. Scheitert der Upload, während
+#   Metanet eine Störung meldet, ist das Klasse B «Störung bei Metanet». Secrets
+#   METANET_STATUS_URL, METANET_SERVER nur in diesen Schritten.
 
 # Actions sind auf Commits gepinnt (Kommentar = Version); Dependabot hält sie aktuell.
 
@@ -364,7 +368,9 @@ jobs:
             deploy
             config
       # Statusseite von Metanet (M17): nie länger als 10 s, nie rot. Bei Störung oder Wartung an
-      # unserem Server oder am Netzwerk retry=true: nichts wird hochgeladen.
+      # unserem Server oder am Netzwerk retry=true: nichts wird hochgeladen. MANUAL: von einer
+      # Person gestartet (nicht github-actions[bot], also auch aus der Redaktion), oder mit force
+      # bzw. rollback_run, im ersten Versuch: nur anzeigen, nie verschieben.
       - name: Metanet abfragen
         id: metanet
         continue-on-error: true
@@ -372,9 +378,13 @@ jobs:
         env:
           METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
           METANET_SERVER: ${{ secrets.METANET_SERVER }}
+          METANET_MODE: ${{ vars.METANET_MODE }}
+          MANUAL: >-
+            ${{ github.event_name == 'workflow_dispatch' && (inputs.attempt || '1') == '1'
+            && (github.actor != 'github-actions[bot]' || inputs.force || inputs.rollback_run != '') }}
         run: >
           timeout 20 python3 -m deploy metanet abfragen --out "$RUNNER_TEMP/metanet/metanet.json"
-          --gate website-upload --attempt "$ATTEMPT"
+          --gate website-upload --attempt "$ATTEMPT" --manual "$MANUAL"
       # Merkmal für die Seite Status der Redaktion (Rauchtest «Verschoben»)
       - name: Verschoben wegen Metanet
         if: steps.metanet.outputs.retry == 'true'
@@ -461,6 +471,7 @@ jobs:
       - name: Upload einordnen
         id: k_upload
         if: steps.upload.outcome == 'failure'
+        timeout-minutes: 2  # fragt Metanet neu ab (höchstens 12 s)
         env:
           METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
           METANET_SERVER: ${{ secrets.METANET_SERVER }}
@@ -492,6 +503,7 @@ jobs:
       - name: Rauchtest einordnen
         id: k_smoke
         if: steps.smoke.outcome == 'failure'
+        timeout-minutes: 2  # fragt Metanet neu ab (höchstens 12 s)
         env:
           METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
           METANET_SERVER: ${{ secrets.METANET_SERVER }}

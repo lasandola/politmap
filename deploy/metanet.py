@@ -15,8 +15,12 @@ config/stoerungen.yaml unter metanet (eigene Version). Drei Teile:
 - `termine` (Überwachung): Fällt eine angekündigte Wartung in einen festen Termin einer laufenden
   Session (data/abruf.json), gibt es einmal ein Hinweis-Issue (Klasse C, Bereich metanet-termin).
 
-Die Statusseite darf nie etwas blockieren: höchstens timeout_seconds, jeder Fehler und jede
-unbekannte Form ergeben «nicht lesbar», und dann läuft alles wie ohne sie. Das Format des
+Die Statusseite darf nie etwas blockieren: höchstens timeout_seconds (auch hart: der Abruf läuft
+in einem eigenen Thread), jeder Fehler und jede unbekannte Form ergeben «nicht lesbar», und dann
+läuft alles wie ohne sie. Auch eine Pause ist begrenzt (Entscheid E6 vom 17.12.2026: verschieben
+bis zum gemeldeten Ende): eine Meldung zählt nur bis max_pause_hours nach ihrem Beginn; ohne
+bekannten Beginn (Meldung ohne Zeit, Zustand einer Komponente) verschiebt sie nur den ersten
+Versuch, der Nachversuch läuft wie ohne Statusseite. Das Format des
 Ereignisstroms ist nicht dokumentiert. Der Parser liest darum nur erwartete Felder, sucht
 Komponenten, Gruppen und Meldungen unter bekannten Schlüsseln (auch in Hüllen {"data": […]}) und
 nimmt nur, was er sicher deuten kann; Annahmen in docs/betrieb.md.
@@ -33,9 +37,12 @@ Nur Standardbibliothek: Die Jobs haben deploy/ und config/ und python3, aber kei
 
 from __future__ import annotations
 
+import http.client
 import json
+import math
 import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -118,6 +125,9 @@ HOST = re.compile(r"\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}\b",
 URL = re.compile(r"\b(?:https?|ftps?)://\S+", re.IGNORECASE)
 MAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
 CONTROL = re.compile(r"[\x00-\x1f\x7f<>]")
+NOT_LETTER_BEFORE = r"(?<![^\W\d_])"  # davor kein Buchstabe (Ziffer, Bindestrich, Punkt erlaubt)
+NOT_LETTER_AFTER = r"(?![^\W\d_])"
+LINE_BYTES = 65_536  # höchstens so viel pro readline: lange Zeilen kommen in Stücken
 
 
 @dataclass(frozen=True)
@@ -126,7 +136,8 @@ class Settings:
     timeout: float
     max_wait_hours: float
     after_end_minutes: int
-    max_incident_hours: float
+    max_pause_hours: float
+    pause_issue_hours: float
     horizon_days: int
     slot_minutes: int
     messages: int
@@ -147,7 +158,8 @@ def settings(cfg: dict) -> Settings:
         timeout=float(m["timeout_seconds"]),
         max_wait_hours=float(m["max_wait_hours"]),
         after_end_minutes=int(m["after_end_minutes"]),
-        max_incident_hours=float(m["max_incident_hours"]),
+        max_pause_hours=float(m["max_pause_hours"]),
+        pause_issue_hours=float(m["pause_issue_hours"]),
         horizon_days=int(m["horizon_days"]),
         slot_minutes=int(m["slot_minutes"]),
         messages=int(m["messages"]),
@@ -172,7 +184,8 @@ def validate(cfg: dict, name: str) -> None:
         "timeout_seconds",
         "max_wait_hours",
         "after_end_minutes",
-        "max_incident_hours",
+        "max_pause_hours",
+        "pause_issue_hours",
         "horizon_days",
         "slot_minutes",
         "messages",
@@ -183,6 +196,8 @@ def validate(cfg: dict, name: str) -> None:
             raise ValueError(f"{name}: metanet.{key} muss eine Zahl > 0 sein")
     if m["timeout_seconds"] > 10:
         raise ValueError(f"{name}: metanet.timeout_seconds höchstens 10")
+    if m["pause_issue_hours"] > m["max_pause_hours"]:
+        raise ValueError(f"{name}: metanet.pause_issue_hours höchstens max_pause_hours")
     for key in ("pause_states", "network", "dns", "areas", "override"):
         if not isinstance(m.get(key), list) or not all(isinstance(x, str) for x in m[key]):
             raise ValueError(f"{name}: metanet.{key} muss eine Liste von Texten sein")
@@ -235,6 +250,10 @@ def mask_lines(url: str, server: str) -> list[str]:
     return out
 
 
+def _secret_pattern(part: str) -> str:
+    return NOT_LETTER_BEFORE + re.escape(part) + NOT_LETTER_AFTER
+
+
 def clean_title(text: object, url: str, server: str, limit: int) -> str:
     """Titel einer Meldung für Artefakt und Dashboard: ohne unseren Servernamen, ohne die Adresse
     der Statusseite, ohne andere Hostnamen, Adressen und Steuerzeichen, gekürzt."""
@@ -242,10 +261,11 @@ def clean_title(text: object, url: str, server: str, limit: int) -> str:
     t = URL.sub("", t)
     t = MAIL.sub("", t)
     host = urllib.parse.urlsplit(url).hostname or "" if url else ""
+    # Wortgrenze nur Buchstaben: auch in «srv1-ssd» oder «srv12» ersetzen (lieber zu viel)
     for part in secret_parts("", server):
-        t = re.sub(rf"(?<![\w-]){re.escape(part)}(?![\w-])", "unser Server", t, flags=re.I)
+        t = re.sub(_secret_pattern(part), "unser Server", t, flags=re.I)
     for part in secret_parts(url, "") if host else []:
-        t = re.sub(rf"(?<![\w-]){re.escape(part)}(?![\w-])", "Statusseite", t, flags=re.I)
+        t = re.sub(_secret_pattern(part), "Statusseite", t, flags=re.I)
     t = HOST.sub("Server", t)
     t = CONTROL.sub(" ", t)
     t = " ".join(t.split())
@@ -273,14 +293,18 @@ def stream_url(url: str) -> str:
 
 
 def read_events(lines, deadline: float, clock=time.monotonic) -> str | None:
-    """Erstes Ereignis mit dem ganzen Stand aus einem Ereignisstrom (Zeilen als bytes):
-    event init_event (oder ohne Namen) mit Daten, die mit { beginnen. Eine Antwort, die direkt
-    mit { beginnt, gilt als JSON ohne Ereignisstrom."""
-    event, data, size, plain = "", [], 0, None
-    for raw in lines:
-        size += len(raw)
+    """Erstes Ereignis mit dem ganzen Stand aus einem Ereignisstrom (Zeilen als bytes, auch in
+    Stücken ohne Zeilenende, siehe LINE_BYTES): event init_event (oder ohne Namen) mit Daten, die
+    mit { beginnen. Eine Antwort, die direkt mit { beginnt, gilt als JSON ohne Ereignisstrom."""
+    event, data, size, plain, piece = "", [], 0, None, b""
+    for chunk in lines:
+        size += len(chunk)
         if size > MAX_BYTES or clock() > deadline:
             return None
+        piece += chunk
+        if not piece.endswith(b"\n"):
+            continue  # Zeile noch nicht fertig (readline mit Grenze)
+        raw, piece = piece, b""
         line = raw.decode("utf-8", errors="replace").rstrip("\r\n")
         if plain is not None:
             plain.append(line)
@@ -302,6 +326,14 @@ def read_events(lines, deadline: float, clock=time.monotonic) -> str | None:
             event = value.strip()
         elif field_name == "data":
             data.append(value)
+    if piece:  # letzte Zeile ohne Zeilenende
+        line = piece.decode("utf-8", errors="replace").rstrip("\r")
+        if plain is not None:
+            plain.append(line)
+        elif line.startswith("data:"):
+            data.append(line[5:].removeprefix(" "))
+        elif not event and not data and line.lstrip().startswith(("{", "[")):
+            plain = [line]
     if plain is not None:
         return "\n".join(plain)
     text = "\n".join(data)
@@ -324,16 +356,43 @@ def fetch(url: str, timeout: float, opener=urllib.request.urlopen) -> str:
     )
     try:
         with opener(request, timeout=timeout) as response:
-            text = read_events(iter(response.readline, b""), deadline)
+            text = read_events(iter(lambda: response.readline(LINE_BYTES), b""), deadline)
     except urllib.error.HTTPError as error:
         raise FetchError(f"HTTP {error.code}") from None
     except TimeoutError:
         raise FetchError("Zeitlimit") from None
-    except (urllib.error.URLError, OSError, ValueError) as error:
+    except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as error:
+        # HTTPException: z. B. IncompleteRead, abgebrochene Antwort
         raise FetchError(type(getattr(error, "reason", error)).__name__) from None
     if text is None:
         raise FetchError("kein Stand im Ereignisstrom (Zeitlimit oder Form)")
     return text
+
+
+def bounded(fetcher, url: str, timeout: float) -> str:
+    """fetcher höchstens timeout plus 2 Sekunden, auch wenn eine Gegenstelle Byte um Byte tröpfelt
+    (das Zeitlimit von urlopen gilt pro Lesen). Der Thread bleibt dann liegen (daemon) und endet
+    mit dem Prozess. Jede Ausnahme des Abrufs wird FetchError."""
+    box: dict = {}
+
+    def work():
+        try:
+            box["text"] = fetcher(url, timeout)
+        except BaseException as error:  # noqa: BLE001 - jede Ausnahme heisst «nicht erreichbar»
+            box["error"] = error
+
+    worker = threading.Thread(target=work, daemon=True)
+    worker.start()
+    worker.join(timeout + 2)
+    if worker.is_alive():
+        raise FetchError("Zeitlimit")
+    if "error" in box:
+        if isinstance(box["error"], FetchError):
+            raise box["error"]
+        raise FetchError(type(box["error"]).__name__)
+    if not isinstance(box.get("text"), str):
+        raise FetchError("keine Antwort")
+    return box["text"]
 
 
 # --- Deuten ------------------------------------------------------------------------------------
@@ -344,6 +403,8 @@ def _when(value) -> datetime | None:
     if isinstance(value, bool) or value is None:
         return None
     if isinstance(value, (int, float)):
+        if not math.isfinite(value):
+            return None
         seconds = value / 1000 if value > 1e11 else value
         if not 1e9 <= seconds <= 4e9:
             return None
@@ -354,9 +415,12 @@ def _when(value) -> datetime | None:
             return _when(int(text))
         try:
             when = datetime.fromisoformat(text.replace("Z", "+00:00"))
-        except ValueError:
+            # Ohne Zeitzone weiss niemand, was gemeint ist (UTC, Zürich?): verwerfen
+            if when.tzinfo is None or when.utcoffset() is None:
+                return None
+            return when.astimezone(UTC)
+        except (ValueError, OverflowError):  # z. B. Jahr 0001 mit Offset
             return None
-        return (when if when.tzinfo else when.replace(tzinfo=UTC)).astimezone(UTC)
     return None
 
 
@@ -374,6 +438,8 @@ def state_of(value) -> str:
     if isinstance(value, bool) or value is None:
         return "unbekannt"
     if isinstance(value, (int, float)):
+        if not math.isfinite(value) or value != int(value):
+            return "unbekannt"
         return {1: "ok", 0: "eingeschraenkt", -1: "ausfall"}.get(int(value), "unbekannt")
     word = str(value).strip().lower().replace(" ", "_")
     for state, words in STATE_WORDS.items():
@@ -547,8 +613,8 @@ def issue_of(key: str, item: dict, comps: dict[str, Component], by_role: dict, n
     ).lower()
     scheduled = item.get("scheduled") is True or key in MAINTENANCE_KEYS or "maint" in words
     done = any(item.get(k) is True for k in DONE_FLAGS)
-    if done:
-        phase = "vorbei"
+    if done or key in PAST_KEYS:
+        phase = "vorbei"  # unter recent, past, resolved: nie laufend, auch ohne Ende
     elif start and start > now:
         phase = "angekuendigt"
     elif end and end <= now:
@@ -594,9 +660,13 @@ class Reading:
     issues: list[Issue]
 
 
+def _no_constant(name: str):
+    raise ValueError(f"{name} ist kein JSON")
+
+
 def interpret(text: str, server: str, s: Settings, now: datetime) -> Reading:
     try:
-        data = json.loads(text)
+        data = json.loads(text, parse_constant=_no_constant)  # NaN, Infinity: unbekannte Form
     except ValueError:
         return Reading(False, "nicht_lesbar", {}, [])
     if not isinstance(data, dict):
@@ -625,17 +695,21 @@ def interpret(text: str, server: str, s: Settings, now: datetime) -> Reading:
 
 def _active(issue: Issue, s: Settings, now: datetime) -> bool:
     """Laufende Meldung, die einen Lauf aufhält: an unserem Server oder am Netzwerk, Wartung oder
-    Störung, nicht dauerhaft (standing), eine Störung nur in den ersten max_incident_hours."""
+    Störung, nicht dauerhaft (standing), und nur bis max_pause_hours nach ihrem Beginn (alte,
+    offen gelassene Meldungen und lange Wartungen halten nicht länger auf). Ohne Beginn zählt sie
+    (pause_of: dann ohne since, gate verschiebt nur den ersten Versuch)."""
     if issue.phase != "laufend" or not issue.affects & {"server", "network"} or issue.standing:
         return False
-    if issue.kind == "stoerung" and issue.start:
-        return now - issue.start <= timedelta(hours=s.max_incident_hours)
+    if issue.start:
+        return now - issue.start <= timedelta(hours=s.max_pause_hours)
     return True
 
 
 def pause_of(reading: Reading, s: Settings, now: datetime) -> dict | None:
     """Laufende Störung oder Wartung an unserem Server oder am Netzwerk: Art, Ende (falls bei
-    allen Meldungen bekannt), betroffene Rollen. Ein Zustand aus pause_states wirkt genauso."""
+    allen Meldungen bekannt), betroffene Rollen und Beginn (since: frühester Beginn der Meldungen
+    mit Zeit; None, wenn keine Meldung einen Beginn hat). Ein Zustand aus pause_states wirkt
+    genauso, hat aber nie einen Beginn (die Statusseite nennt keinen)."""
     if not reading.readable:
         return None
     active = [i for i in reading.issues if _active(i, s, now)]
@@ -644,12 +718,14 @@ def pause_of(reading: Reading, s: Settings, now: datetime) -> dict | None:
         return None
     ends = [i.end for i in active]
     until = max(ends) if active and all(ends) and not states else None
+    starts = [i.start for i in active if i.start]
+    since = min(starts) if starts else None
     maintenance = any(i.kind == "wartung" for i in active) or any(
         reading.states.get(r) == "wartung" for r in states
     )
     affects = sorted({r for i in active for r in i.affects & {"server", "network"}} | set(states))
     kind = "wartung" if maintenance else "stoerung"
-    return {"kind": kind, "until": _iso(until), "affects": affects}
+    return {"kind": kind, "until": _iso(until), "affects": affects, "since": _iso(since)}
 
 
 def _entry(issue: Issue, url: str, server: str, s: Settings) -> dict:
@@ -700,18 +776,18 @@ def summary(reading: Reading, url: str, server: str, s: Settings, now: datetime)
 
 
 def read(url: str, server: str, s: Settings, now: datetime, fetcher=fetch) -> dict:
-    """Abruf und Deutung; nie eine Ausnahme: Fehler ergeben readable false mit Grund."""
+    """Abruf und Deutung; nie eine Ausnahme: jeder Fehler ergibt readable false mit Grund
+    (auch unerwartete wie OverflowError oder IncompleteRead, Review R2)."""
     if not url or not server:
         return summary(Reading(False, "nicht_eingerichtet", {}, []), url, server, s, now)
     try:
-        text = fetcher(url, s.timeout)
-    except FetchError:
+        text = bounded(fetcher, url, s.timeout)
+    except Exception:  # noqa: BLE001 - die Statusseite hält nie etwas auf
         return summary(Reading(False, "nicht_erreichbar", {}, []), url, server, s, now)
     try:
-        reading = interpret(text, server, s, now)
-    except (RecursionError, ValueError, TypeError, AttributeError, KeyError):
-        reading = Reading(False, "nicht_lesbar", {}, [])
-    return summary(reading, url, server, s, now)
+        return summary(interpret(text, server, s, now), url, server, s, now)
+    except Exception:  # noqa: BLE001
+        return summary(Reading(False, "nicht_lesbar", {}, []), url, server, s, now)
 
 
 # --- Datei lesen (andere Schritte, Dashboard-Probe) ---------------------------------------------
@@ -766,17 +842,48 @@ def describe(status: dict) -> str:
 # --- Verschieben (Gate) -------------------------------------------------------------------------
 
 
+def mode_override(env=os.environ) -> tuple[str | None, list[str]]:
+    """Notschalter: Variable METANET_MODE (verschieben, anzeigen) übersteuert metanet.mode; leer
+    gilt die Einstellung. Unbekannter Wert: Warnung, Einstellung gilt."""
+    value = str(env.get("METANET_MODE") or "").strip().lower()
+    if not value:
+        return None, []
+    if value in MODES:
+        return value, [f"Statusseite von Metanet: METANET_MODE={value} gilt statt metanet.mode."]
+    return None, ["::warning title=Metanet::METANET_MODE unbekannt, es gilt metanet.mode."]
+
+
 def gate(
-    status: dict, s: Settings, scope: str, attempt: int, now: datetime
+    status: dict,
+    s: Settings,
+    scope: str,
+    attempt: int,
+    now: datetime,
+    manual: bool = False,
 ) -> tuple[dict | None, list[str]]:
     """Läuft eine Störung oder Wartung an unserem Server oder am Netzwerk und gilt mode
-    verschieben: Befund «pause» für den Job «Störungen» und Zeilen fürs Log. Sonst (None, [])."""
+    verschieben: Befund «pause» für den Job «Störungen» und Zeilen fürs Log. Sonst (None, Zeilen).
+
+    Nicht verschoben wird ein Start von Hand (manual: Rollback, «Upload wiederholen», Run
+    workflow) und ein zweiter Versuch, wenn die Pause keinen bekannten Beginn hat (Zustand einer
+    Komponente oder Meldung ohne Zeit): sonst hielte ein hängender Zustand jeden Lauf auf."""
     pause = status.get("pause") if status.get("readable") else None
     if not pause or s.mode != "verschieben":
         return None, []
     kind = "Wartung" if pause.get("kind") == "wartung" else "Störung"
     until = _when(pause.get("until"))
+    since = _when(pause.get("since"))
     label = f"{kind} bei Metanet" + (f" bis {zurich(pause.get('until'))}" if until else "")
+    if manual:
+        return None, [
+            f"::notice title=Metanet::{label} gemeldet. Von Hand gestartet: nur angezeigt, "
+            "der Lauf versucht es trotzdem."
+        ]
+    if since is None and attempt >= 2:
+        return None, [
+            f"::notice title=Metanet::{label} gemeldet, ohne bekannten Beginn. Der zweite Versuch "
+            "läuft wie ohne Statusseite."
+        ]
     wait_until, no_retry = None, ""
     if attempt >= 2:
         no_retry = "schon der zweite Versuch; der nächste feste Termin holt es nach"
@@ -797,6 +904,9 @@ def gate(
         "retry_inputs": {},
         "wait_until": _iso(wait_until) or "",
         "no_retry": no_retry,
+        # Beginn der Pause (Meldung mit Zeit): der Job «Störungen» meldet sie nach
+        # pause_issue_hours als Issue; leer ohne bekannten Beginn
+        "since": _iso(since) or "",
     }
     then = (
         f"Nachversuch nach {zurich(_iso(wait_until))} (Zürcher Zeit)." if wait_until else no_retry

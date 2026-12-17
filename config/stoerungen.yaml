@@ -28,14 +28,20 @@
 #   Klasse B mit verschiedenen Werten einer Eingabe, startet ein Nachversuch mit diesem Wert
 #   (z. B. rat nr und sr: beide); ohne merge startet je einer pro Eingabesatz.
 #
-# - metanet (M17, deploy/metanet.py): Statusseite des Hostings. mode: verschieben (Entscheid E6,
-#   Variante B, Standard) oder anzeigen (nur Dashboard und Einordnung, nichts wird verschoben).
+# - metanet (M17, deploy/metanet.py): Statusseite des Hostings. mode: verschieben (Entscheid E6
+#   vom 17.12.2026: warten bis zum gemeldeten Ende) oder anzeigen (nur Dashboard und Einordnung,
+#   nichts wird verschoben). Die Variable METANET_MODE übersteuert mode (Notschalter, leer = hier);
+#   ein Start der Website von Hand verschiebt nie.
 #   Meldet die Statusseite eine laufende Störung oder Wartung an unserem Server oder am Netzwerk,
 #   versuchen Upload und Überwachung nichts, enden grün und planen den Nachversuch auf das
 #   gemeldete Ende plus after_end_minutes, wenn es höchstens max_wait_hours entfernt ist (sonst
-#   holt es der nächste feste Termin nach; ohne Ende nach retry_minutes). Eine laufende Störung
-#   zählt nur in den ersten max_incident_hours (alte, offen gelassene Meldungen halten nichts
-#   auf). pause_states: Zustände einer Komponente, die ohne Meldung genauso wirken. network, dns:
+#   holt es der nächste feste Termin nach; ohne Ende nach retry_minutes). Eine Meldung zählt nur
+#   bis max_pause_hours nach ihrem Beginn, auch eine Wartung mit späterem Ende; danach läuft alles
+#   wie ohne Statusseite. Ohne bekannten Beginn (Meldung ohne Zeit, Zustand aus pause_states)
+#   verschiebt sie nur den ersten Versuch. Ist eine Pause länger als pause_issue_hours, meldet der
+#   Job «Störungen» sie als Issue (Klasse B, Ursache metanet). Meldungen unter recent, past und
+#   resolved sind immer vorbei. pause_states: Zustände einer Komponente, die ohne Meldung genauso
+#   wirken. network, dns:
 #   reguläre Ausdrücke gegen Namen von Komponenten oder Gruppen (keine Hostnamen: der Name
 #   unseres Servers kommt nur als Secret METANET_SERVER). areas, override: Scheitert ein Schritt
 #   dieser Prüfstellen mit einer dieser Ursachen, während Metanet eine Störung meldet, gilt die
@@ -51,8 +57,11 @@
 # ohne force und kinds; Nachkontrolle beider Räte in einem Nachversuch.
 # 1.2.0 (17.12.2026, M17): Statusseite von Metanet (metanet, Ursachen metanet und
 # metanet_termin, Bereich metanet-termin).
+# 1.3.0 (17.12.2026, Review M17 R1, R9): max_incident_hours ersetzt durch max_pause_hours (gilt für
+# Störung und Wartung ab Beginn), neu pause_issue_hours; Prüfen meldet den Hinweis auf eine
+# Wartung in einem festen Termin (workflows pruefen.yml).
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -149,7 +158,7 @@
     "metanet": {
       "class": "B",
       "text": "Störung oder Wartung bei Metanet gemeldet",
-      "action": "Statusseite von Metanet ansehen. Der nächste Versuch folgt nach dem gemeldeten Ende von selbst, bei langen Wartungen mit dem nächsten festen Termin (docs/betrieb.md, Statusseite von Metanet)."
+      "action": "Statusseite von Metanet ansehen. Der nächste Versuch folgt nach dem gemeldeten Ende von selbst, bei langen Wartungen mit dem nächsten festen Termin; nach der Höchstdauer ab Beginn (metanet.max_pause_hours) laufen Upload und Überwachung wie ohne Statusseite. Dringend: Website von Hand starten (Actions oder Redaktion, «Upload wiederholen») oder Variable METANET_MODE=anzeigen (docs/betrieb.md, Statusseite von Metanet)."
     },
     "metanet_termin": {
       "class": "C",
@@ -242,7 +251,8 @@
     "timeout_seconds": 10,
     "max_wait_hours": 3,
     "after_end_minutes": 15,
-    "max_incident_hours": 24,
+    "max_pause_hours": 12,
+    "pause_issue_hours": 6,
     "horizon_days": 14,
     "slot_minutes": 60,
     "messages": 3,
@@ -275,6 +285,9 @@
     },
     "nachversuch.yml": {
       "jobs": [{"match": "^ueberwachung / site$", "scope": "ueberwachung"}]
+    },
+    "pruefen.yml": {
+      "jobs": []
     },
     "texte.yml": {
       "jobs": [{"match": "^(vorabprobe|erzeugen|uebernehmen|pull-request)$", "scope": "ki-texte"}],

@@ -23,7 +23,9 @@ docs/betrieb.md, «Fehlerklassen und Störungen». Drei Teile:
   Eingaben (nur die aus config, nichts anderes).
 
 Statusseite von Metanet (M17, deploy/metanet.py): Ein Befund «pause» (Lauf wegen einer gemeldeten
-Störung oder Wartung verschoben) ändert kein Issue; mit wait_until startet ein Nachversuch, der bis
+Störung oder Wartung verschoben) ändert kein Issue, ausser die Pause dauert schon länger als
+metanet.pause_issue_hours (since): dann ein Issue der Klasse B wie bei einem Fehlversuch, das der
+erste grüne Lauf schliesst. Mit wait_until startet ein Nachversuch, der bis
 dahin wartet (gemeldetes Ende), sonst holt es der nächste feste Termin nach. Ein Befund «hint»
 (Klasse C, Wartung in einem festen Termin) öffnet einmal ein Issue «Hinweis: …» ohne Kommentare;
 ok schliesst es. `klasse` ordnet einen Fehler des Hostings als Ursache metanet (B) ein, wenn die
@@ -199,6 +201,7 @@ def read_befunde(folder: Path | None, cfg: dict) -> list[dict]:
             details = item.get("details") if isinstance(item.get("details"), list) else []
             extra = item.get("retry_inputs") if isinstance(item.get("retry_inputs"), dict) else {}
             wait = str(item.get("wait_until") or "")
+            since = str(item.get("since") or "")
             out.append(
                 {
                     "scope": scope,
@@ -214,6 +217,8 @@ def read_befunde(folder: Path | None, cfg: dict) -> list[dict]:
                     # Statusseite von Metanet: Nachversuch nicht vor diesem Zeitpunkt (UTC)
                     "wait_until": wait if ISO.match(wait) else "",
                     "no_retry": " ".join(str(item.get("no_retry") or "").split())[:200],
+                    # Beginn der Pause (ISO, UTC), sonst leer
+                    "since": since if ISO.match(since) and _time(since) else "",
                 }
             )
     return out
@@ -304,6 +309,8 @@ class Observation:
     no_retry: str = ""
     # Nachversuch nicht vor diesem Zeitpunkt (ISO, UTC; Statusseite von Metanet)
     wait_until: str = ""
+    # pause: Beginn der gemeldeten Störung oder Wartung (ISO, UTC), sonst leer
+    since: str = ""
 
     def klass(self, cfg: dict) -> str:
         if self.state in ("retry", "pause"):
@@ -386,9 +393,17 @@ def observe(cfg: dict, workflow: str, jobs: list[dict], befunde: list[dict]) -> 
             b = pauses[0]
             wait = max((x.get("wait_until") or "" for x in pauses), default="")
             no_retry = "" if wait else b.get("no_retry") or "nächster fester Termin"
+            since = min((x["since"] for x in pauses if x.get("since")), default="")
             out.append(
                 Observation(
-                    scope, "pause", b["reason"], b["label"], [], no_retry=no_retry, wait_until=wait
+                    scope,
+                    "pause",
+                    b["reason"],
+                    b["label"],
+                    [],
+                    no_retry=no_retry,
+                    wait_until=wait,
+                    since=since,
                 )
             )
         elif hints := [b for b in befunde_ if b["state"] == "hint"]:
@@ -480,7 +495,7 @@ def _zurich(when: datetime) -> str:
 def _time(value) -> datetime | None:
     try:
         return datetime.fromisoformat(str(value).replace("Z", "+00:00")).astimezone(UTC)
-    except ValueError:
+    except (ValueError, OverflowError):
         return None
 
 
@@ -501,12 +516,32 @@ def _digest(obs: Observation) -> str:
     ]
 
 
+def long_pause(cfg: dict, obs: Observation, now: datetime) -> bool:
+    """Verschoben wegen Metanet, und die gemeldete Störung oder Wartung begann vor mehr als
+    metanet.pause_issue_hours: dann meldet der Job «Störungen» sie als Issue (Review R1)."""
+    hours = (cfg.get("metanet") or {}).get("pause_issue_hours")
+    since = _time(obs.since) if obs.since else None
+    return (
+        obs.state == "pause"
+        and bool(hours)
+        and since is not None
+        and (now - since >= timedelta(hours=float(hours)))
+    )
+
+
 def render_body(cfg: dict, state: dict, obs: Observation, run: Run) -> str:
     reason = cfg["reasons"][obs.reason]
     cls = obs.klass(cfg)
     since = _time(state["since"]) or run.now
     what = reason["text"] + (f" ({obs.label})" if obs.label else "")
     lines = [f"**Was:** {what}. Klasse {cls} ({CLASS_TEXT[cls]})."]
+    if obs.state == "pause" and obs.since and _time(obs.since):
+        cap = (cfg.get("metanet") or {}).get("max_pause_hours", 0)
+        lines.append(
+            f"**Verschoben:** Metanet meldet die Störung oder Wartung seit "
+            f"{_zurich(_time(obs.since))} (Zürcher Zeit); die Läufe warten. Ab {float(cap):g} "
+            "Stunden nach dem Beginn laufen sie wie ohne Statusseite."
+        )
     if cls == "B" and obs.state == "fail":
         if obs.no_retry:
             lines.append(f"**Nachversuch:** keiner ({obs.no_retry}).")
@@ -578,7 +613,9 @@ def report(cfg: dict, api, observations: list[Observation], run: Run) -> list[st
             )
             what = obs.label or "Metanet meldet eine Störung"
             lines.append(f"{title}: verschoben, {what}; {then}.")
-            continue
+            if not long_pause(cfg, obs, run.now):
+                continue
+            # Länger als pause_issue_hours: als Störung (Klasse B) melden, unten wie fail
         if obs.state == "ok":
             for issue, data in issues:
                 if data["key"].split(":")[0] != obs.scope or issue.get("state") == "closed":
@@ -660,11 +697,10 @@ def report(cfg: dict, api, observations: list[Observation], run: Run) -> list[st
         changed = data.get("digest") != _digest(obs)
         state["digest"] = _digest(obs)
         if changed or last is None or run.now - last >= min_gap:
-            note = (
-                " Erster Fehlversuch dieses Laufs; ein zweiter Versuch folgt von selbst."
-                if obs.state == "retry"
-                else ""
-            )
+            note = {
+                "retry": " Erster Fehlversuch dieses Laufs; ein zweiter Versuch folgt von selbst.",
+                "pause": " Der Lauf ist weiter verschoben (Statusseite von Metanet).",
+            }.get(obs.state, "")
             what = cfg["reasons"][obs.reason]["text"] + (f" ({obs.label})" if obs.label else "")
             api.comment(
                 issue["number"],
@@ -785,10 +821,11 @@ def wait_seconds(cfg: dict, until: str, now: datetime) -> int:
     default = int(cfg["retry_minutes"]) * 60
     if not until:
         return default
-    if not ISO.match(until):
+    target = _time(until) if ISO.match(until) else None
+    if target is None:  # auch gültiges Muster mit unmöglichem Datum (Review R3)
         raise ValueError("warten_bis: kein Zeitpunkt (YYYY-MM-DDTHH:MM:SSZ)")
     cap = float((cfg.get("metanet") or {}).get("max_wait_hours", 0)) * 3600
-    left = (_time(until) - now).total_seconds()
+    left = (target - now).total_seconds()
     return int(max(60, min(left, cap or default)))
 
 

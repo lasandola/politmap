@@ -144,6 +144,11 @@ def main() -> int:
     ma.add_argument("--out", type=Path, required=True, help="Bereinigte Datei (Artefakt)")
     ma.add_argument("--gate", default="", help="Bereich: bei Störung oder Wartung verschieben")
     ma.add_argument("--attempt", default="1")
+    ma.add_argument(
+        "--manual",
+        default="false",
+        help="true: von Hand gestartet (Rollback, Upload wiederholen): nur anzeigen",
+    )
     ma.add_argument("--befunde", type=Path, default=Path("stoerung-befunde"))
     mt = msub.add_parser("termine", help="Angekündigte Wartung in einem festen Termin?")
     mt.add_argument("--metanet", type=Path, required=True, help="Datei von «metanet abfragen»")
@@ -407,16 +412,26 @@ def _nachversuch(args) -> int:
 def _metanet_active(cfg: dict, path: Path) -> dict | None:
     """Laufende Störung oder Wartung bei Metanet für `klasse`: mit den Secrets in der Umgebung
     frisch abgefragt (höchstens timeout_seconds), sonst aus der Datei (höchstens 60 Minuten alt).
-    Jeder Fehler: None, also Einordnung wie ohne Statusseite."""
+    Jeder Fehler, auch ein unerwarteter: None, also Einordnung wie ohne Statusseite."""
     from . import metanet as mn
 
     if "metanet" not in cfg:
         return None
-    s = mn.settings(cfg)
-    now = datetime.now(UTC)
     url, server = mn.secrets_from_env()
     for line in mn.mask_lines(url, server):
         print(line, flush=True)
+    try:
+        return _metanet_fresh(cfg, path, url, server)
+    except Exception:  # noqa: BLE001 - die Statusseite hält nie etwas auf (Review R2)
+        print("Statusseite von Metanet: nicht lesbar, Einordnung wie ohne sie.")
+        return None
+
+
+def _metanet_fresh(cfg: dict, path: Path, url: str, server: str) -> dict | None:
+    from . import metanet as mn
+
+    s = mn.settings(cfg)
+    now = datetime.now(UTC)
     status = None
     if url and server:
         status = mn.read(url, server, s, now)
@@ -432,7 +447,26 @@ def _metanet_active(cfg: dict, path: Path) -> dict | None:
 
 
 def _metanet(args) -> int:
-    """Statusseite von Metanet (deploy/metanet.py). Immer Exit 0: Sie darf nie etwas aufhalten."""
+    """Statusseite von Metanet (deploy/metanet.py). Immer Exit 0: Sie darf nie etwas aufhalten,
+    auch nicht mit einem unerwarteten Fehler (dann läuft alles wie ohne sie)."""
+    from . import metanet as mn
+
+    url, server = mn.secrets_from_env()
+    for line in mn.mask_lines(url, server):
+        print(line, flush=True)
+    try:
+        return _metanet_run(args, url, server)
+    except Exception as error:  # noqa: BLE001
+        print(
+            f"::warning title=Metanet::Statusseite nicht ausgewertet ({type(error).__name__}); "
+            "alles läuft wie ohne sie."
+        )
+        return 0
+
+
+def _metanet_run(args, url: str, server: str) -> int:
+    from dataclasses import replace
+
     from . import metanet as mn
     from .stoerung import SCOPE, load_config, write_befund
 
@@ -452,10 +486,13 @@ def _metanet(args) -> int:
         )
         print(text)
         _append("GITHUB_STEP_SUMMARY", f"\n{text}\n")
+        _append("GITHUB_OUTPUT", f"termin={befund['state']}")
         return 0
-    url, server = mn.secrets_from_env()
-    for line in mn.mask_lines(url, server):
-        print(line, flush=True)
+    mode, notes = mn.mode_override()
+    for x in notes:
+        print(x)
+    if mode:
+        s = replace(s, mode=mode)
     status = mn.read(url, server, s, now)
     configured = status["problem"] != "nicht_eingerichtet"
     if configured:
@@ -469,11 +506,14 @@ def _metanet(args) -> int:
         if not SCOPE.match(args.gate):
             print(f"::warning title=Metanet::Bereich ungültig: {args.gate[:60]!r}")
             return 0
-        befund, lines = mn.gate(status, s, args.gate, _attempt(args.attempt), now)
+        manual = str(args.manual).strip().lower() == "true"
+        befund, lines = mn.gate(status, s, args.gate, _attempt(args.attempt), now, manual=manual)
+        for x in lines:
+            print(x)
+        if lines and not befund:
+            _append("GITHUB_STEP_SUMMARY", "\n" + lines[0].split("::")[-1] + "\n")
         if befund:
             write_befund(args.befunde, f"{args.gate}--metanet", befund)
-            for x in lines:
-                print(x)
             _append("GITHUB_STEP_SUMMARY", "\n**Verschoben:** " + lines[0].split("::")[-1])
             # Wie Klasse B im ersten Versuch: die folgenden Schritte lassen den Rest aus
             _append("GITHUB_OUTPUT", "retry=true")
