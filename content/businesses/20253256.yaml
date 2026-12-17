@@ -1,0 +1,336 @@
+# KI-Texte zu Geschäft 25.3256, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253256
+number: '25.3256'
+title:
+  de: Die Kleinen hängt man zu Hunderten auf, den Grossen lässt man laufen
+  fr: On attrape les petits poissons par centaines, on laisse filer les gros
+  it: Due pesi, due misure. Pene per gli acquirenti, impunità per le piattaforme commerciali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Kennzeichnungspflicht für in der Schweiz verbotene Produkte auf Handelsplattformen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass Handelsplattformen Produkte, die in der Schweiz verboten sind, auf ihren Angebotsseiten deutlich kennzeichnen.
+      facts: [f2]
+    - text: Laut Bundesrat führt die aktuelle Praxis zu viel Aufwand für Polizei und Staatsanwaltschaften bei Sachverhalten mit geringem objektivem Unrechtsgehalt.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Regel für Handelsplattformen.
+      facts: [f2]
+    - text: Sie sollen verbotene Produkte in der Schweiz deutlich kennzeichnen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande l'obligation de signaler les produits interdits en Suisse sur les plateformes de commerce en ligne.
+      facts: [f2]
+    summary:
+    - text: La motion demande que les plateformes de commerce en ligne signalent clairement sur leurs pages d'offre les produits qui sont interdits en Suisse.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la pratique actuelle entraîne une charge de travail trop importante pour la police et les ministères publics dans des cas dont le degré d'illicéité est objectivement faible.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande une nouvelle règle pour les plateformes de commerce en ligne.
+      facts: [f2]
+    - text: Elles doivent signaler clairement les produits interdits en Suisse.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'obbligo di contrassegnare i prodotti vietati in Svizzera sulle piattaforme commerciali.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che le piattaforme commerciali contrassegnino chiaramente nelle loro offerte i prodotti vietati in Svizzera.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'attuale prassi comporta un onere eccessivo per la polizia e i pubblici ministeri in casi con un basso grado di ingiustizia oggettiva.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede una nuova regola per le piattaforme commerciali.
+      facts: [f2]
+    - text: Esse devono contrassegnare chiaramente i prodotti vietati in Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Handelsplattformen sollen verpflichtet werden, Produkte, die in der Schweiz verboten sind, auf ihren Angebotsseiten deutlich zu kennzeichnen.
+  quote: Zusätzlich sind die Handelsplattformen wie TEMU, Amazone und ähnliche zu verpflichten auf ihren Angebotsseiten alle Produkte, welche in der Schweiz verboten sind klar und deutlich zu kennzeichnen, so dass der Konsument sofort erkennt, dass er bei Bestellung dieses Produktes gegen gesetzliche Bestimmungen der Schweiz verstösst.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat führt die aktuelle Definition der Verwechselbarkeit von Imitationswaffen mit Feuerwaffen zu vielen Strafverfahren bei geringem objektivem Unrechtsgehalt.
+  quote: Dies bedeutet viel Aufwand für Polizei und Staatsanwaltschaften zu Sachverhalten, deren Unrechtsgehalt objektiv gesehen klein ist.
+- id: f5
+  field: response
+  lang: de
+  statement: Das fedpol arbeitet an einer Revision der Waffenverordnung, damit Imitationswaffen nur noch dann als verwechselbar gelten, wenn auch eine Fachperson sie nicht auf den ersten Blick unterscheiden kann.
+  quote: Imitationswaffen sollen nur noch dann als verwechselbar mit echten Feuerwaffen eingestuft werden, wenn auch eine Fachperson diese nicht auf den ersten Blick von einer echten Feuerwaffe unterscheiden kann.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine Anpassung der Strafbestimmungen im Waffengesetz derzeit nicht für erforderlich.
+  quote: Eine Anpassung der Strafbestimmungen im Waffengesetz (Art. 33, 34 WG) erachtet der Bundesrat deswegen aktuell nicht als erforderlich.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: deutlich
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: deutlich
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: banned_term
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: importante
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ef2214a96a5d
+    kindHashes:
+      teaser: c63fe2221d97
+      summary: 490c7dc9a102
+      summaryEasy: 55a4c6291993
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 14390
+      outputTokens: 2385
+      seconds: 14.8
+      calls: 9
+      chf: 0.015789
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«polizia e i pubblici ministeri»: Der deutsche Satz sagt ''Polizei und Staatsanwaltschaften'', nicht ''Polizei und Staatsanwälte'' (publik Ministeri). ''Pubblici ministeri'' sind Ankläger/Staatsanwälte im strafprozessualen Sinne, nicht die Behörde ''Staatsanwaltschaften''.'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Waffengesetzes, um entweder Angestellte von Handelsplattformen wie TEMU zu verfolgen oder Bagatellfälle beim Import von Waffen per Bussenentscheid zu regeln.
+  quote: Der Bundesrat wird beauftragt, das Waffengesetz so anzupassen, dass entweder nicht nur die Bürgerinnen und Bürger in diesem Land wegen Widerhandlungen gegen das Waffengesetz verfolgt und verurteilt werden, sondern auch die Angestellten der Handelsplattform TEMU o.ä. oder falls dies nicht möglich ist das Waffengesetz so zu ändern, dass die Bagatellfälle beim Import von "Waffen" mittels einfachem Bussenentscheid geregelt werden können.
+  reason: Zitat hat 437 Zeichen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Bürger oft unwissentlich Produkte wie Wasserpistolen oder Steinschleudern kaufen, die unter das Waffengesetz fallen und nicht als verboten gekennzeichnet sind.
+  quote: Diese kaufen auf Handelsplattformen wie TEMU, aber auch Amazone o.ä., Produkte wie Wasserpistolen, Steinschleudern u.ä., welche unter das Waffengesetz fallen und wissen dies nicht. Diese Produkte sind auch nicht als in der Schweiz verboten gekennzeichnet und der Konsument wird im Glauben gelassen es handle sich um unproblematische Produkte, die in der Schweiz legal seien und so in die Irre geführt.
+  reason: Zitat hat 401 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:624aedc6b7966007
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253256
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24374
+    outputTokens: 2178
+    seconds: 23.6
+    calls: 10
+    chf: 0.005746
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Imitationswaffen»: Die Zitate sprechen von ''Sachverhalten, deren Unrechtsgehalt objektiv gesehen klein ist'', nicht spezifisch von Imitationswaffen oder deren Verwechselbarkeit mit Feuerwaffen.'
+    previous:
+      de.summary.2: Laut Bundesrat führt die aktuelle Definition der Verwechselbarkeit von Imitationswaffen mit Feuerwaffen zu vielen Strafverfahren bei geringem objektivem Unrechtsgehalt.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: banned_term
+      lang: fr
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt, dass Handelsplattformen Produkte, die in der Schweiz verboten sind, auf ihren Angebotsseiten deutlich kennzeichnen.
+      - Laut Bundesrat führt die aktuelle Praxis zu viel Aufwand für Polizei und Staatsanwaltschaften bei Sachverhalten mit geringem objektivem Unrechtsgehalt.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7488
+        outputTokens: 498
+        seconds: 5.7
+        calls: 3
+        chf: 0.001697
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4812
+        outputTokens: 860
+        seconds: 6.1
+        calls: 3
+        chf: 0.005467
+        structuredOutput: json_schema

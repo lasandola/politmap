@@ -1,0 +1,334 @@
+# KI-Texte zu Geschäft 24.4340, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244340
+number: '24.4340'
+title:
+  de: Vollumfänglicher Abzug der Krankenversicherungsprämien von der direkten Bundessteuer
+  fr: Impôt fédéral direct. Déduction totale des primes d'assurance-maladie
+  it: Deduzione integrale dei premi per l’assicurazione contro le malattie in ambito di imposta federale diretta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass Prämien für die obligatorische und private Krankenversicherung von der Bundessteuer abzugsfähig sind.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Bundesgesetzes über die direkte Bundessteuer, um Prämien und Beiträge für die obligatorische und private Krankenversicherung abzugsfähig zu machen.
+      facts: [f1]
+    - text: Laut Begründung sei ein vollumfänglicher Steuerabzug ein geeignetes Mittel zur Entlastung der Prämienzahler und schaffe einen Anreiz zur Eindämmung der Prämiensteigerungen.
+      facts: [f2, f3]
+    - text: Das Eidgenössische Finanzdepartement beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Die Motion will eine Änderung beim Gesetz über die direkte Bundessteuer.
+      facts: [f1]
+    - text: Prämien für die obligatorische und private Krankenversicherung sollen von der Steuer abziehbar sein.
+      facts: [f1]
+    - text: Laut Begründung entlastet dies die Personen, die die Prämien bezahlen.
+      facts: [f2]
+    - text: Das Finanzdepartement beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande que les primes d'assurance-maladie obligatoire et privée soient déductibles de l'impôt fédéral.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi fédérale sur l'impôt fédéral direct afin de rendre déductibles les primes et cotisations d'assurance-maladie privée et obligatoire.
+      facts: [f1]
+    - text: Selon le développement, une déduction fiscale complète serait un moyen approprié pour alléger la charge des payeurs de primes et créerait un incitatif pour contenir la hausse des primes.
+      facts: [f2, f3]
+    - text: Le Département fédéral des finances propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: La motion veut changer la loi sur l'impôt fédéral direct.
+      facts: [f1]
+    - text: Les primes d'assurance-maladie obligatoire et privée doivent être déductibles des impôts.
+      facts: [f1]
+    - text: Selon le développement, cela aide les personnes qui paient les primes.
+      facts: [f2]
+    - text: Le Département fédéral des finances propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede che i premi per l'assicurazione malattie obbligatoria e privata siano deducibili dalle imposte federali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sull'imposta federale diretta per rendere deducibili i premi e i contributi per l'assicurazione obbligatoria contro le malattie e per l'assicurazione malattie privata.
+      facts: [f1]
+    - text: Secondo la motivazione, una deduzione fiscale integrale sarebbe un mezzo adeguato per sgravare chi paga i premi e creerebbe un incentivo per contenere l'aumento di tali premi.
+      facts: [f2, f3]
+    - text: Il Dipartimento federale delle finanze propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: La mozione vuole cambiare la legge sull'imposta federale diretta.
+      facts: [f1]
+    - text: I premi per l'assicurazione malattie obbligatoria e privata devono essere deducibili dalle tasse.
+      facts: [f1]
+    - text: Secondo la motivazione, questo aiuta chi paga i premi.
+      facts: [f2]
+    - text: Il Dipartimento federale delle finanze propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Bundesgesetzes über die direkte Bundessteuer, um Prämien und Beiträge für die obligatorische und private Krankenversicherung abzugsfähig zu machen.
+  quote: 'Bst. k (neu): Prämien und Beiträge für die obligatorische und private Krankenversicherung.'
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein vollumfänglicher Steuerabzug ein geeignetes Mittel zur Entlastung der Prämienzahler sei.
+  quote: Dazu ist der vollumfängliche Steuerabzug bei der direkten Bundessteuer ein geeignetes Mittel.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde ein Steuerabzug einen Anreiz für Behörden und Politiker schaffen, die Prämiensteigerungen einzudämmen, da höhere Prämien zu geringeren Steuereinnahmen führen.
+  quote: Denn höhere Prämien bedeuten geringere Steuereinnahmen. So entsteht ein Anreiz für Behörden und Politiker, sich endlich für die Eindämmung des Prämienschubs einzusetzen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: a2ad2db8417b
+    kindHashes:
+      teaser: a80d2147270c
+      summary: e63a6a6938b6
+      summaryEasy: 2df15a7354cb
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«entlastet dies die Personen, die die Prämien bezahlen»: Das Zitat sagt, der Steuerabzug sei ''ein geeignetes Mittel'' dafür, aber nicht dass er die Prämienzahler entlastet. Die Entlastung wird nicht explizit behauptet.'
+    usage:
+      inputTokens: 16175
+      outputTokens: 11952
+      seconds: 98.4
+      calls: 10
+      chf: 0.045561
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«privée»: Der deutsche Satz sagt nur ''obligatorische'', nicht ''private'' Krankenversicherung; die Übersetzung fügt ''privée'' hinzu, was im Deutschen fehlt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e creerebbe un incentivo»: Der deutsche Satz sagt «schaffe einen Anreiz» (Indikativ), nicht «creerebbe» (Konditional). Die Übersetzung fügt eine Irrealis-/Möglichkeitsnuance hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates sind Steuerabzüge für Krankenkassenprämien nicht geeignet, da sie primär Personen mit hohen Einkommen entlasten und hohe Mindereinnahmen verursachen.
+  quote: Massnahmen im Steuerbereich – namentlich Abzüge von Krankenkassenprämien – sind nach Ansicht des Bundesrates hingegen nicht geeignet, um eine wirksame Entlastung von den stetig steigenden Gesundheitskosten und damit den hohen Krankenkassenprämien zu bewirken, da sie eine Symptombekämpfung darstellen, anstatt das Problem anzugehen; in erster Linie Personen mit hohen Einkommen entlasten; hohe Mindereinnahmen verursachen.
+  reason: Zitat hat 422 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:89f042cbe45a66fe
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244340
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24390
+    outputTokens: 2316
+    seconds: 33.9
+    calls: 10
+    chf: 0.005804
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat»: Der Antragsteller der Ablehnung ist nicht der Bundesrat, sondern die zuständige Behörde (Eidgenössisches Finanzdepartement EFD).'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat»: Der Antragsteller der Ablehnung ist nicht der Bundesrat, sondern die zuständige Behörde (Eidgenössisches Finanzdepartement EFD).'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.4: Der Bundesrat beantragt die Ablehnung der Motion.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Die Motion will eine Änderung beim Gesetz über die direkte Bundessteuer.
+      - Prämien für die obligatorische und private Krankenversicherung sollen von der Steuer abziehbar sein.
+      - Laut Begründung entlastet dies die Personen, die die Prämien bezahlen.
+      - Das Finanzdepartement beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7452
+        outputTokens: 593
+        seconds: 9.7
+        calls: 3
+        chf: 0.001728
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6617
+        outputTokens: 10124
+        seconds: 85.0
+        calls: 4
+        chf: 0.034342
+        structuredOutput: none

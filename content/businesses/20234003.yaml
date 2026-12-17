@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 23.4003, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234003
+number: '23.4003'
+title:
+  de: KVG. Ermöglichung von freiwilligen qualitätsabhängigen Spitaltarifen
+  fr: LAMal. Possibilité d'opter pour des tarifs hospitaliers fixés en fonction de la qualité
+  it: LAMal. Consentire l'applicazione di tariffe ospedaliere volontarie basate sulla qualità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass Versicherer und Spitäler freiwillig qualitätsabhängige Tarife vereinbaren können.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert einen Vorschlag des Bundesrats, um die Vereinbarung von qualitätsabhängigen Tarifen auf freiwilliger Basis zwischen Versicherern und Spitälern zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung sollen die Tarifpartner die Qualitätsindikatoren sowie die Zu- oder Abschläge partnerschaftlich festlegen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für Spitäler und Versicherer.
+      facts: [f1]
+    - text: Es sollen freiwillig Tarife je nach Qualität vereinbart werden können.
+      facts: [f1]
+    - text: Laut Begründung sollen die Partner die Qualitäts-Regeln gemeinsam festlegen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande que les assureurs et les hôpitaux puissent convenir volontairement de tarifs selon la qualité.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral soumette un projet permettant aux assureurs et aux hôpitaux de convenir de tarifs fixés en fonction de la qualité sur une base volontaire.
+      facts: [f1]
+    - text: Selon le développement, les partenaires tarifaires devraient fixer d'un commun accord les indicateurs de qualité ainsi que les suppléments ou les rabais.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour les hôpitaux et les assureurs.
+      facts: [f1]
+    - text: Il s'agirait de pouvoir convenir volontairement de tarifs selon la qualité.
+      facts: [f1]
+    - text: Selon le développement, les partenaires doivent fixer ensemble les règles de qualité.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che assicuratori e ospedali possano concordare volontariamente tariffe basate sulla qualità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di presentare una proposta per consentire la stipulazione di tariffe basate sulla qualità su base volontaria tra assicuratori e ospedali.
+      facts: [f1]
+    - text: Secondo la motivazione, i partner tariffali dovrebbero stabilire in modo paritario gli indicatori della qualità e i relativi supplementi o deduzioni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per ospedali e assicuratori.
+      facts: [f1]
+    - text: Si dovrebbero poter concordare tariffe volontarie in base alla qualità.
+      facts: [f1]
+    - text: Secondo la motivazione, i partner devono stabilire insieme le regole sulla qualità.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert einen Vorschlag des Bundesrats, um die Vereinbarung von qualitätsabhängigen Tarifen auf freiwilliger Basis zwischen Versicherern und Spitälern zu ermöglichen.
+  quote: Der Bundesrat wird gebeten, der Bundesversammlung einen Vorschlag zu unterbreiten, damit qualitätsabhängige Tarife auf freiwilliger Basis zwischen Spitälern und Versicherern vereinbart werden können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass aktuelle finanzielle Anreize für Qualitätsinvestitionen ungenügend sind, da Einsparungen oft ausserhalb des Spitals anfallen.
+  quote: Ausserdem fallen realisierte Einsparungen zu einem grossen Teil ausserhalb des Spitals an. Aus diesen Gründen sind die heute bestehenden finanziellen Anreize, in Qualität zu investieren, im Ergebnis ungenügend.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen die Tarifpartner die Qualitätsindikatoren sowie die Gestaltung der Zu- oder Abschläge partnerschaftlich festlegen.
+  quote: Dabei sollen die Tarifpartner die Qualitätsindikatoren (z.B. pro Spitalabteilung oder pro Krankheitsbild) sowie die Gestaltung der Zu- oder Abschläge partnerschaftlich bestimmen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird die notwendige Qualität bereits heute als Voraussetzung für eine Vergütung durch die obligatorische Krankenpflegeversicherung verlangt.
+  quote: Die notwendige Qualität wird heute für eine Vergütung durch die obligatorische Krankenpflegeversicherung (OKP) vorausgesetzt; Anreize zu deren Steigerung bestehen im Rahmen des Qualitätswettbewerbes unter den Spitälern.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass Qualitätszuschläge zu Mehrkosten führen könnten, ohne die Qualität der gesamten OKP-Leistungen zu verbessern.
+  quote: Demgegenüber können Qualitätszuschläge zu Mehrkosten führen, ohne dass die Qualität für die gesamten OKP-Leistungen gesichert oder verbessert würde.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 437f2f89f9de
+    kindHashes:
+      teaser: 4bc59fbdcf3a
+      summary: 4f412d075538
+      summaryEasy: 93fa16c3d16b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9718
+      outputTokens: 2569
+      seconds: 13.3
+      calls: 6
+      chf: 0.013538
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les règles de qualité»: Der deutsche Satz sagt ''Qualitäts-Regeln'', was im Kontext Qualitätsindikatoren meint; die Übersetzung mit ''règles de qualité'' suggeriert allerdings allgemeine Qualitätsregeln statt spezifischer Qualitätsindikatoren und Zu-/Abschläge. Zudem fehlt die Zuordnung zu Tarifpartnern (''Tarifpartner'' vs. allgemein ''les partenaires'').'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c900422a91d75f70
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234003
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20001'
+    business: 20244507
+    de:
+      name: FDP-Liberale Fraktion
+      abbreviation: Fraktion RL
+    fr:
+      name: Groupe libéral-radical
+      abbreviation: Groupe RL
+    it:
+      name: Gruppo liberale radicale
+      abbreviation: Gruppo RL
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19585
+    outputTokens: 1650
+    seconds: 30.1
+    calls: 8
+    chf: 0.004577
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Sie wollen»: Die Zitate sagen, dass die Tarife vereinbart werden können sollen, nicht dass Spitäler und Versicherer selbst wollen. ''Sie wollen'' behauptet einen Willen der Akteure, der nicht in den Zitaten oder amtlichen Angaben steht.'
+    previous:
+      de.summaryEasy.2: Sie wollen freiwillig Tarife je nach Qualität vereinbaren.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

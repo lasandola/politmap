@@ -1,0 +1,163 @@
+# KI-Texte zu Geschäft 24.2040, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20242040
+number: '24.2040'
+title:
+  de: Faire Löhne für alle!
+  fr: Des salaires équitables pour tout le monde !
+  it: Salari equi per tutti!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts: {}
+facts: []
+checks:
+  status: fail
+  rules:
+  - check: missing_text
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  ai: null
+error: 'gemma-4-31b: keine gültige Antwort (facts ist leer)'
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:08+00:00'
+  fields: [title]
+  hash: sha256:bbc41ddc882985a7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20242040
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PETITION
+    business: 20262001
+    de:
+      name: Petition
+      abbreviation: Pet.
+    fr:
+      name: Pétition
+      abbreviation: Pét.
+    it:
+      name: Petizione
+      abbreviation: Pet.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  usage:
+    inputTokens: 1199
+    outputTokens: 12
+    seconds: 1.8
+    calls: 2
+    chf: 0.000245
+    structuredOutput: json_schema

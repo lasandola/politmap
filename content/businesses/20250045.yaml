@@ -1,0 +1,339 @@
+# KI-Texte zu Geschäft 25.045, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250045
+number: '25.045'
+title:
+  de: Erhöhung des Garantiekapitals der Afrikanischen Entwicklungsbank. Beteiligung der Schweiz
+  fr: Augmentation du capital appelable de la Banque africaine de développement. Participation de la Suisse
+  it: Aumento del capitale di garanzia della Banca africana di sviluppo. Partecipazione della Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt einen Verpflichtungskredit für die Erhöhung des Garantiekapitals der Afrikanischen Entwicklungsbank.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt die Genehmigung eines Verpflichtungskredits von 1,56 Milliarden Franken für die Erhöhung des Garantiekapitals der Afrikanischen Entwicklungsbank.
+      facts: [f1]
+    - text: Die Zusage in Höhe von 1561,36 Millionen Franken stellt eine Eventualverbindlichkeit dar.
+      facts: [f3]
+    - text: Damit soll die höchste Bonität der Bank gesichert werden.
+      facts: [f2]
+    - text: Zudem will die Schweiz ihren Einfluss in der Bank stärken und zur nachhaltigen wirtschaftlichen Entwicklung in Afrika beitragen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will Geld für die Afrikanische Entwicklungsbank bereitstellen.
+      facts: [f1]
+    - text: Es geht um einen Kredit von 1,56 Milliarden Franken.
+      facts: [f1]
+    - text: Das Geld ist ein Garantiekapital.
+      facts: [f3]
+    - text: Es wird nur unter besonderen Umständen genutzt.
+      facts: [f3]
+    - text: Die Bank soll so sehr kreditwürdig bleiben.
+      facts: [f2]
+    - text: Die Schweiz will damit ihren Einfluss in der Bank stärken.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande un crédit d'engagement pour l'augmentation du capital appelable de la Banque africaine de développement.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose l'approbation d'un crédit d'engagement de 1,56 milliard de francs pour l'augmentation du capital appelable de la Banque africaine de développement.
+      facts: [f1]
+    - text: L'engagement d'un montant de 1561,36 millions de francs constitue un engagement conditionnel.
+      facts: [f3]
+    - text: Cela doit permettre de garantir la plus haute solvabilité de la banque.
+      facts: [f2]
+    - text: De plus, la Suisse souhaite renforcer son influence au sein de la banque et contribuer au développement économique durable en Afrique.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut mettre de l'argent à disposition de la Banque africaine de développement.
+      facts: [f1]
+    - text: Il s'agit d'un crédit de 1,56 milliard de francs.
+      facts: [f1]
+    - text: Cet argent est un capital appelable.
+      facts: [f3]
+    - text: Il n'est utilisé que dans des circonstances exceptionnelles.
+      facts: [f3]
+    - text: La banque doit ainsi rester très solvable.
+      facts: [f2]
+    - text: La Suisse veut ainsi renforcer son influence dans la banque.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede un credito d'impegno per l'aumento del capitale di garanzia della Banca africana di sviluppo.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di approvare un credito d'impegno di 1,56 miliardi di franchi per l'aumento del capitale di garanzia della Banca africana di sviluppo.
+      facts: [f1]
+    - text: L'impegno di 1561,36 milioni di franchi rappresenta un'obbligazione eventuale.
+      facts: [f3]
+    - text: Ciò deve garantire la massima solvibilità della banca.
+      facts: [f2]
+    - text: Inoltre, la Svizzera intende rafforzare la propria influenza all'interno della Banca e contribuire a uno sviluppo economico sostenibile in Africa.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole mettere a disposizione dei fondi per la Banca africana di sviluppo.
+      facts: [f1]
+    - text: Si tratta di un credito di 1,56 miliardi di franchi.
+      facts: [f1]
+    - text: Il denaro è un capitale di garanzia.
+      facts: [f3]
+    - text: Verrà usato solo in circostanze eccezionali.
+      facts: [f3]
+    - text: La banca deve restare molto affidabile per i prestiti.
+      facts: [f2]
+    - text: La Svizzera vuole così rafforzare la propria influenza nella Banca.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt die Genehmigung eines Verpflichtungskredits von 1,56 Milliarden Franken für die Erhöhung des Garantiekapitals der Afrikanischen Entwicklungsbank (AfDB).
+  quote: Er beantragt dem Parlament, einen Verpflichtungskredit in der Höhe von 1,56 Milliarden Franken zu genehmigen, wie er am 30. April beschlossen hat.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat dient die Erhöhung des Garantiekapitals dazu, die höchste Bonität der Bank zu sichern, nachdem die Kreditwürdigkeit eines nichtregionalen Mitgliedslandes herabgestuft wurde.
+  quote: Nach der Herabstufung der Kreditwürdigkeit eines nichtregionalen Mitgliedslandes hatten die Gouverneure der AfDB im Mai 2024 beschlossen, das Garantiekapital zu erhöhen, um die höchste Bonität der Bank zu sichern.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Zusage der Schweiz in Höhe von 1561,36 Millionen Franken besteht nur aus Garantiekapital, welches eine Eventualverbindlichkeit darstellt.
+  quote: Die Zusage der Schweiz in der Höhe von 1561,36 Millionen Franken besteht ausschliesslich aus Garantiekapital. Garantiekapital ist eine Eventualverbindlichkeit, die nur unter ausserordentlichen Umständen abgerufen werden kann, was bisher noch nie vorgekommen ist.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Durch die Beteiligung will die Schweiz ihren Einfluss in der AfDB stärken und zur nachhaltigen wirtschaftlichen Entwicklung in Afrika beitragen.
+  quote: Damit würde die Schweiz ihren Einfluss in der AfDB stärken und einen Beitrag an eine nachhaltige und inklusive wirtschaftliche Entwicklung in Afrika leisten.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: renforc
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b950c204a46a
+    kindHashes:
+      teaser: 70d95135e08a
+      summary: 13d8248fe783
+      summaryEasy: 81721fc0d445
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11485
+      outputTokens: 2088
+      seconds: 7.2
+      calls: 6
+      chf: 0.013155
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:07+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f468ddb01d699662
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250045
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13615
+    outputTokens: 1934
+    seconds: 21.7
+    calls: 7
+    chf: 0.003497
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Bundesrat»: Die Zitate sprechen von den Gouverneuren der AfDB, nicht vom Bundesrat, die das Garantiekapital erhöhen wollen, um die höchste Bonität zu sichern.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Laut Bundesrat»: Die Zitate sprechen von den Gouverneuren der AfDB, nicht vom Bundesrat, die das Garantiekapital erhöhen wollen, um die höchste Bonität zu sichern.'
+    previous:
+      de.summary.3: Laut Bundesrat soll damit die höchste Bonität der Bank gesichert werden.
+      de.summaryEasy.5: Laut Bundesrat soll die Bank so sehr kreditwürdig bleiben.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]

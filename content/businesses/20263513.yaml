@@ -158,6 +158,24 @@ checks:
     text: summary
     sentence: 1
     detail: '«Nationalrat (NR)»: amtlich «Consiglio nazionale (CN)»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CEATE-N»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CAPTE-N»'
   ai:
     model:
       key: kimi-k2.6

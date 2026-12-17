@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 25.427, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250427
+number: '25.427'
+title:
+  de: Topsharing im Bundesrat
+  fr: Partage de la fonction de conseiller fédéral
+  it: Top sharing nel Consiglio federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Topsharing im Bundesrat möglich wird.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert Änderungen an der Bundesverfassung, dem Regierungs- und Verwaltungsorganisationsgesetz sowie weiteren Erlassen, um Topsharing im Bundesrat zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung sollen so die Vereinbarkeit von Karriere und Familie verbessert und jüngere Personen für das Amt gewonnen werden.
+      facts: [f4]
+    - text: Die Begründung führt an, dass Sichtweisen der jüngeren Bevölkerung in der Exekutive fehlen und die aktuelle Ausgestaltung des Amtes potenzielle Kandidaten abschreckt.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Topsharing im Bundesrat ermöglichen.
+      facts: [f1]
+    - text: Dafür sollen die Bundesverfassung und andere Gesetze geändert werden.
+      facts: [f1]
+    - text: Laut Begründung soll Beruf und Familie besser vereinbar sein.
+      facts: [f4]
+    - text: Laut Begründung sollen so auch jüngere Personen kandidieren.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que le partage de la fonction de conseiller fédéral soit possible.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande des modifications de la Constitution fédérale, de la loi sur l’organisation du gouvernement et de l’administration ainsi que d'autres actes législatifs afin d'autoriser le partage de la fonction de conseiller fédéral.
+      facts: [f1]
+    - text: Selon le développement, cela devrait permettre d'améliorer la conciliation entre carrière et famille et d'attirer des personnes plus jeunes pour cette fonction.
+      facts: [f4]
+    - text: Le développement indique que les points de vue de la population plus jeune manquent au sein de l'exécutif et que la configuration actuelle de la fonction dissuade des candidats potentiels.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut permettre le partage de la fonction de conseiller fédéral.
+      facts: [f1]
+    - text: Pour cela, la Constitution fédérale et d'autres lois doivent être modifiées.
+      facts: [f1]
+    - text: Selon le développement, le travail et la famille doivent être mieux conciliables.
+      facts: [f4]
+    - text: Selon le développement, des personnes plus jeunes doivent ainsi pouvoir candidater.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che il top sharing diventi possibile nel Consiglio federale.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede modifiche alla Costituzione federale, alla legge sull'organizzazione del Governo e dell'Amministrazione e ad altri atti normativi per consentire il top sharing nel Consiglio federale.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe migliorare la conciliabilità tra carriera e famiglia e attrarre persone più giovani per la carica.
+      facts: [f4]
+    - text: La motivazione sostiene che nell'esecutivo manchino i punti di vista della popolazione più giovane e che l'attuale organizzazione della funzione scoraggi potenziali candidati.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole consentire il top sharing nel Consiglio federale.
+      facts: [f1]
+    - text: Per fare ciò, devono essere modificate la Costituzione federale e altre leggi.
+      facts: [f1]
+    - text: Secondo la motivazione, lavoro e famiglia devono essere più conciliabili.
+      facts: [f4]
+    - text: Secondo la motivazione, così dovrebbero candidarsi anche persone più giovani.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht Änderungen an der Bundesverfassung, dem Regierungs- und Verwaltungsorganisationsgesetz sowie weiteren Erlassen vor, um Jobsharing im Bundesrat zu ermöglichen.
+  quote: Die Bundesverfassung, das Regierungs- und Verwaltungsorganisationsgesetz sowie allfällige weitere Erlasse sollen dahingehend geändert werden, dass ein Jobsharing im Bundesrat möglich wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Sichtweisen der jüngeren Bevölkerung in der Exekutive fehlen, da das Durchschnittsalter im Bundesrat bei gut 61 Jahren liegt.
+  quote: Die Altersgruppe kurz vor der Pensionierung ist also deutlich übervertreten, während die Sichtweisen der jüngeren Bevölkerung in der Exekutive gänzlich fehlen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung schrecken die aktuelle Ausgestaltung des Amtes und die fehlende Möglichkeit des Topsharings potenzielle Kandidaten aufgrund der Vereinbarkeit von Amt und Familie ab.
+  quote: Die aktuelle Ausgestaltung des Amtes, die zunehmend erwartete Leistung, die fehlende Möglichkeit des Topsharings und die daraus resultierende fehlende Möglichkeit zur Vereinbarkeit von Amt und Familie halten viele Politikerinnen und Politiker von einer Kandidatur ab
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der geforderten Flexibilisierung ist es, die Vereinbarkeit von Karriere und Familie für Bundesrätinnen und Bundesräte zu ermöglichen und so jüngere Personen für das Amt zu gewinnen.
+  quote: Diese Vereinbarkeit von Karriere und Familie soll auch für Bundesrätinnen und Bundesräte ermöglicht werden. Mit der geforderten Flexibilisierung soll zudem sichergestellt werden, dass in Zukunft wieder jüngere Personen für ein Bundesratsamt kandidieren
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: verbessert
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 32.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 602 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.7, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 1cbf0b492941
+    kindHashes:
+      teaser: 4aed2cd54569
+      summary: bdc418ef8464
+      summaryEasy: f5c6c021bc03
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10526
+      outputTokens: 1729
+      seconds: 20.1
+      calls: 6
+      chf: 0.011503
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«ainsi pouvoir»: Der deutsche Satz sagt ''sollen so auch jüngere Personen kandidieren'', nicht ''sollen so jüngere Personen kandidieren können''. Die Übersetzung fügt ein Modalverb ''pouvoir'' hinzu, das im Deutschen nicht steht und eine Möglichkeit statt einer beabsichtigten Wirkung suggeriert.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:32+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:06bf0fb4aaca76da
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250427
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15961
+    outputTokens: 1811
+    seconds: 28.2
+    calls: 8
+    chf: 0.003917
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Jobsharing»: Das Zitat und die amtlichen Angaben sprechen von ''Topsharing'', nicht von ''Jobsharing''.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Jobsharing»: Das Zitat und die amtlichen Angaben sprechen von ''Topsharing'', nicht von ''Jobsharing''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Jobsharing»: Das Zitat und die amtlichen Angaben sprechen von ''Topsharing'', nicht von ''Jobsharing''.'
+    previous:
+      de.teaser.1: Eine parlamentarische Initiative verlangt, dass Jobsharing im Bundesrat möglich wird.
+      de.summary.1: Die parlamentarische Initiative fordert Änderungen an der Bundesverfassung, dem Regierungs- und Verwaltungsorganisationsgesetz sowie weiteren Erlassen, um Jobsharing im Bundesrat zu ermöglichen.
+      de.summaryEasy.1: Eine parlamentarische Initiative will Jobsharing im Bundesrat ermöglichen.
+    changedSentences: 3
+    retranslated: [fr.teaser.1, fr.summary.1, fr.summaryEasy.1, it.teaser.1, it.summary.1, it.summaryEasy.1]

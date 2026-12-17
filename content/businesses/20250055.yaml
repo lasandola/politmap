@@ -1,0 +1,310 @@
+# KI-Texte zu Geschäft 25.055, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250055
+number: '25.055'
+title:
+  de: Abgeltung von Leistungen des regionalen Personenverkehrs (RPV) für die Jahre 2026–2028. Verpflichtungskredit
+  fr: Indemnisation des prestations de transport régional de voyageurs (TRV) pour les années 2026 à 2028. Crédit d’engagement
+  it: Indennizzo dell'offerta di trasporto del traffico regionale viaggiatori (TRV) negli anni 2026–2028. Credito d’impegno
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den regionalen Personenverkehr von 2026 bis 2028 mit knapp 3,4 Milliarden Franken mitfinanzieren.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt dem Parlament einen Verpflichtungskredit von knapp 3,4 Milliarden Franken für die Jahre 2026 bis 2028.
+      facts: [f4]
+    - text: Damit sollen Leistungen des regionalen Personenverkehrs mit Bahn, Bus, Seilbahn und Schiff mitfinanziert werden.
+      facts: [f1]
+    - text: Die ungedeckten Kosten dieses Verkehrs werden vom Bund und den Kantonen getragen.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Bundesrat will den regionalen Personenverkehr mitfinanzieren.
+      facts: [f1]
+    - text: Dazu gehören S-Bahnen, Busse, Seilbahnen und Schiffe.
+      facts: [f2]
+    - text: Der Bund und die Kantone bezahlen die Kosten, die nicht durch Tickets gedeckt sind.
+      facts: [f3]
+    - text: Der Bundesrat beantragt dafür knapp 3,4 Milliarden Franken für die Jahre 2026 bis 2028.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut cofinancer le transport régional de voyageurs de 2026 à 2028 à hauteur de près de 3,4 milliards de francs.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose au Parlement un crédit d’engagement de près de 3,4 milliards de francs pour les années 2026 à 2028.
+      facts: [f4]
+    - text: Ce montant doit servir à cofinancer les prestations du transport régional de voyageurs par train, bus, installation à câbles et bateau.
+      facts: [f1]
+    - text: Les coûts non couverts de ce transport sont pris en charge par la Confédération et les cantons.
+      facts: [f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut cofinancer le transport régional de voyageurs.
+      facts: [f1]
+    - text: Cela comprend les trains RER, les bus, les installations à câbles et les bateaux.
+      facts: [f2]
+    - text: La Confédération et les cantons paient les coûts non couverts par les billets.
+      facts: [f3]
+    - text: Le Conseil fédéral demande près de 3,4 milliards de francs pour 2026 à 2028.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende cofinanziare il traffico regionale viaggiatori dal 2026 al 2028 con quasi 3,4 miliardi di franchi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede al Parlamento un credito d’impegno di quasi 3,4 miliardi di franchi per gli anni dal 2026 al 2028.
+      facts: [f4]
+    - text: L'importo serve a cofinanziare le prestazioni del traffico regionale viaggiatori effettuato con treni, autobus, impianti a fune e battelli.
+      facts: [f1]
+    - text: I costi non coperti di questo traffico sono a carico della Confederazione e dei Cantoni.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cofinanziare il traffico regionale viaggiatori.
+      facts: [f1]
+    - text: Questo comprende treni suburbani, autobus, impianti a fune e battelli.
+      facts: [f2]
+    - text: La Confederazione e i Cantoni pagano i costi non coperti dai biglietti.
+      facts: [f3]
+    - text: Il Consiglio federale chiede quasi 3,4 miliardi di franchi per gli anni 2026–2028.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, den regionalen Personenverkehr in den Jahren 2026 bis 2028 mit fast 3,4 Milliarden Franken mitzufinanzieren.
+  quote: Der Bundesrat will den regionalen Personenverkehr mit Bahn, Bus, Seilbahn und Schiff in den Jahren 2026 bis 2028 mit knapp 3,4 Milliarden Franken mitfinanzieren.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Zum regionalen Personenverkehr zählen S-Bahnen, Busverkehre in Agglomerationen und im regionalen Umland sowie bestimmte Seilbahn- und Schiffsverbindungen.
+  quote: Der RPV umfasst das Angebot, das innerhalb einer Region erbracht wird. Dazu gehören S-Bahnen und Busverkehre in Agglomerationen und ins regionale Umland sowie einzelne Seilbahn- und Schiffsverbindungen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die ungedeckten Kosten des regionalen Personenverkehrs werden vom Bund und den Kantonen getragen.
+  quote: Die Ticket- und Abo-Erlöse decken die Kosten nur etwa zur Hälfte. Der Bund und die Kantone übernehmen die ungedeckten Kosten.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament einen Verpflichtungskredit von knapp 3,4 Milliarden Franken für die nächsten drei Jahre.
+  quote: Für die kommenden drei Jahre beantragt der Bundesrat dem Parlament einen Verpflichtungskredit von knapp 3,4 Milliarden Franken.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 95564aea2c1f
+    kindHashes:
+      teaser: 18f5f71dcac0
+      summary: 810ef8eab9c5
+      summaryEasy: 8afe9e98d31d
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5339
+      outputTokens: 861
+      seconds: 6.4
+      calls: 3
+      chf: 0.005786
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«treni suburbani»: Der deutsche Satz sagt «S-Bahnen», nicht allgemein «treni suburbani» (S-Bahnen sind ein spezifischer Begriff im Schweizer Kontext für ein bestimmtes Zugsystem)'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dai biglietti»: Der deutsche Satz sagt «die nicht durch Tickets gedeckt sind» nicht explizit, sondern nur «die ungedeckten Kosten»; die Übersetzung fügt hinzu, dass die Kosten durch Tickets gedeckt sein sollen, was im Deutschen nicht steht'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:09+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:0fb18cfd46b4ed2c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250055
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121025'
+    business: 20250058
+    de:
+      name: Bundesamt für Verkehr
+      abbreviation: BAV
+    fr:
+      name: Office fédéral des transports
+      abbreviation: OFT
+    it:
+      name: Ufficio federale dei trasporti
+      abbreviation: UFT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7688
+    outputTokens: 1334
+    seconds: 20.7
+    calls: 4
+    chf: 0.002071
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

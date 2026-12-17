@@ -1,0 +1,261 @@
+# KI-Texte zu Geschäft 25.056, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250056
+number: '25.056'
+title:
+  de: Hochschulförderungs- und -koordinationsgesetz. Änderung
+  fr: Loi sur l'encouragement et la coordination des hautes écoles. Modification
+  it: Legge federale sulla promozione e sul coordinamento del settore universitario svizzero. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Fachhochschulen praxisintegrierte Bachelorstudiengänge in den MINT-Bereichen ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt eine Änderung des Hochschulförderungs- und -koordinationsgesetzes für Bachelorstudiengänge in den MINT-Bereichen.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Bundesrat will neue Studiengänge an Fachhochschulen erlauben.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut permettre aux hautes écoles spécialisées des filières d’études bachelor intégrant une partie pratique dans le domaine MINT.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose la modification de la loi sur l'encouragement et la coordination des hautes écoles pour des filières d’études bachelor dans le domaine MINT.
+      facts: [f1]
+    summaryEasy:
+    - text: Le Conseil fédéral veut permettre de nouveaux cours d'études dans les hautes écoles spécialisées.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole consentire alle SUP cicli di studio bachelor con pratica integrata nei campi MINT.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di modificare la legge federale sulla promozione e sul coordinamento del settore universitario svizzero per i cicli di studio bachelor nei campi MINT.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Consiglio federale vuole permettere nuovi cicli di studio nelle SUP.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die vorgeschlagene Änderung des HFKG soll Fachhochschulen ermöglichen, praxisintegrierte Bachelorstudiengänge in den MINT-Bereichen anzubieten.
+  quote: Die vorgeschlagene Änderung des HFKG eröffnet den Fachhochschulen die Möglichkeit, in den Bereichen Mathematik, Informatik, Naturwissenschaft und Technik (MINT) Bachelorstudiengänge anzubieten, in denen die Praxiserfahrung in der Arbeitswelt integriert ist.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen Personen mit gymnasialer oder Berufsmatura prüfungsfrei zu diesen Studiengängen zugelassen werden, auch ohne spezifische Arbeitswelterfahrung.
+  quote: Maturandinnen und Maturanden mit gymnasialer sowie mit Berufsmatura können prüfungsfrei zu PiBS zugelassen werden, auch wenn sie keine spezifische Arbeitswelterfahrung mitbringen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die praxisintegrierten Bachelorstudiengänge sollen eine Dauer von vier Jahren haben.
+  quote: Ebenso wird im neuen Gesetzesartikel festgelegt, dass PiBS-Studiengänge vier Jahre dauern, also ein Jahr länger als die ordentlichen Bachelorstudiengänge.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Ein Praxisanteil in einem Unternehmen von 40 Prozent der Studienzeit soll durch eine Verordnung des Hochschulrates geregelt werden.
+  quote: Weitere Bedingungen – wie zum Beispiel das Erfordernis eines von der Fachhochschule validierten Praxisanteils in einem Unternehmen im Umfang von 40 Prozent der Studienzeit – werden in einer Verordnung des Hochschulrates geregelt werden.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 147 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: acc6b57483de
+    kindHashes:
+      teaser: 29378d69c2a3
+      summary: a111cd5405a6
+      summaryEasy: 37fcb89bbd0e
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 5729
+      outputTokens: 5287
+      seconds: 51.4
+      calls: 4
+      chf: 0.019298
+      structuredOutput: none
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:10+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d03d4a7b5a6c7b7d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250056
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7524
+    outputTokens: 774
+    seconds: 10.5
+    calls: 4
+    chf: 0.001814
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

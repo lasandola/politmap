@@ -1,0 +1,368 @@
+# KI-Texte zu Geschäft 25.051, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250051
+number: '25.051'
+title:
+  de: Internationaler automatischer Informationsaustausch betreffend Lohndaten. Bundesgesetz
+  fr: Échange international automatique de renseignements concernant les données salariales. Loi fédérale
+  it: Scambio automatico internazionale di informazioni relative a dati salariali. Legge federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat schlägt ein Gesetz für den automatischen Informationsaustausch von Lohndaten mit Frankreich und Italien vor.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die gesetzliche Grundlage für den Informationsaustausch aus Abkommen mit Frankreich und Italien schaffen.
+      facts: [f1]
+    - text: Die Abkommen sehen einen automatischen Informationsaustausch für die Besteuerung von Grenzgängerinnen und Grenzgängern sowie für Arbeitnehmende vor, die im anderen Vertragsstaat arbeiten.
+      facts: [f2, f3]
+    - text: Das Gesetz soll die Übermittlung von Informationen zwischen den kantonalen Steuerbehörden und der Eidgenössischen Steuerverwaltung regeln.
+      facts: [f4]
+    - text: Laut Bundesrat sollen die Kantone künftig die elektronische Übermittlung von Lohndaten durch Arbeitgeber verlangen können.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Gesetz schaffen.
+      facts: [f1]
+    - text: Es geht um den Austausch von Lohndaten mit Frankreich und Italien.
+      facts: [f1]
+    - text: Das betrifft die Steuern von Grenzgängern und Arbeitnehmenden.
+      facts: [f2, f3]
+    - text: Das Gesetz regelt den Datenfluss zwischen Kantonen und der Eidgenössischen Steuerverwaltung.
+      facts: [f4]
+    - text: Laut Bundesrat können Kantone Lohndaten dann elektronisch verlangen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose une loi pour l'échange automatique de renseignements sur les données salariales avec la France et l'Italie.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut créer la base légale pour l'échange de renseignements issu d'accords avec la France et l'Italie.
+      facts: [f1]
+    - text: Les accords prévoient un échange automatique de renseignements pour l'imposition des travailleurs frontaliers ainsi que pour les travailleurs qui travaillent dans l'autre État contractant.
+      facts: [f2, f3]
+    - text: La loi doit régler la transmission d'informations entre les autorités fiscales cantonales et l'Administration fédérale des contributions.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, les cantons pourront à l'avenir exiger la transmission électronique des données salariales par les employeurs.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut créer une nouvelle loi.
+      facts: [f1]
+    - text: Il s'agit de l'échange de données salariales avec la France et l'Italie.
+      facts: [f1]
+    - text: Cela concerne les impôts des travailleurs frontaliers et des salariés.
+      facts: [f2, f3]
+    - text: La loi règle le flux de données entre les cantons et l'Administration fédérale des contributions.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, les cantons pourront demander les données salariales par voie électronique.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone una legge per lo scambio automatico di informazioni sui dati salariali con Francia e Italia.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole creare la base legale per lo scambio di informazioni previsto dagli Accordi con la Francia e con l'Italia.
+      facts: [f1]
+    - text: Gli accordi prevedono uno scambio automatico di informazioni per l'imposizione dei lavoratori frontalieri e per i lavoratori dipendenti che lavorano nell'altro Stato contraente.
+      facts: [f2, f3]
+    - text: La legge deve regolare la trasmissione di informazioni tra le autorità fiscali cantonali e l'Amministrazione federale delle contribuzioni.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, i Cantoni potranno in futuro chiedere che il datore di lavoro trasmetta i dati salariali in forma elettronica.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole creare una nuova legge.
+      facts: [f1]
+    - text: Riguarda lo scambio di dati salariali con Francia e Italia.
+      facts: [f1]
+    - text: Questo riguarda le tasse dei frontalieri e dei lavoratori.
+      facts: [f2, f3]
+    - text: La legge regola il flusso di dati tra Cantoni e Amministrazione federale delle contribuzioni.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, i Cantoni potranno chiedere i dati salariali elettronicamente.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt ein neues Bundesgesetz vor, um die gesetzliche Grundlage für den Informationsaustausch aus Abkommen mit Frankreich und Italien zu schaffen.
+  quote: Damit schlägt der Bundesrat vor, die gesetzliche Grundlage für die Umsetzung des Informationsaustausches zu schaffen, den die Schweiz in Abkommen mit Frankreich und Italien vereinbart hat.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen mit Italien sieht einen automatischen Informationsaustausch für die Besteuerung von Grenzgängerinnen und Grenzgängern in ihrem Wohnsitzstaat vor.
+  quote: Das Abkommen, das seit dem 1. Januar 2024 anwendbar ist, sieht einen automatischen und gegenseitigen Austausch von Informationen vor, die für die Besteuerung von Grenzgängerinnen und Grenzgängern in ihrem Wohnsitzstaat erforderlich sind.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen mit Frankreich regelt die Besteuerung von Telearbeit durch einen automatischen Informationsaustausch über Arbeitnehmende.
+  quote: Es führt einen automatischen und gegenseitigen Austausch von Informationen ein, die für die Besteuerung von Arbeitnehmenden erforderlich sind, die in einem der Vertragsstaaten ansässig sind und für Arbeitgebende im anderen Vertragsstaat arbeiten.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das neue Gesetz soll insbesondere die Übermittlung von Informationen zwischen den kantonalen Steuerbehörden und der Eidgenössischen Steuerverwaltung regeln.
+  quote: Dies betrifft vor allem die Übermittlung der Informationen zwischen den kantonalen Steuerbehörden und der Eidgenössischen Steuerverwaltung (ESTV).
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen die Kantone künftig verlangen können, dass Arbeitgeber Lohndaten in elektronischer Form übermitteln.
+  quote: So sollen beispielsweise die Kantone verlangen können, dass die Arbeitgeber den zuständigen Behörden die Lohndaten in elektronischer Form übermitteln müssen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0577e0ecbc87
+    kindHashes:
+      teaser: ffc01f8fb6c1
+      summary: 5c09e9ec6433
+      summaryEasy: be1bd363fc8a
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13037
+      outputTokens: 3200
+      seconds: 24.7
+      calls: 7
+      chf: 0.017422
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ainsi que pour les travailleurs qui travaillent dans l''autre État contractant»: Der deutsche Satz sagt ''sowie für Arbeitnehmende'', nicht ''sowie für Arbeitnehmende, die im anderen Vertragsstaat arbeiten''. Die Übersetzung fügt eine einschränkende Tatsache hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«et des salariés»: Der deutsche Satz sagt ''Grenzgängern und Arbeitnehmenden'', was bedeutet, dass beide Gruppen identisch sind (Grenzgänger sind Arbeitnehmende). Die französische Übersetzung ''travailleurs frontaliers et des salariés'' suggeriert zwei verschiedene Gruppen, was eine neue Tatsache behauptet.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«les cantons pourront demander»: Der deutsche Satz sagt ''können Kantone Lohndaten dann elektronisch verlangen'', was eine allgemeine Möglichkeit ausdrückt. Die französische Übersetzung mit ''pourront demander'' und das Fehlen von ''durch Arbeitgeber'' lässt unklar, wer die Daten liefern soll. Zudem fehlt ''durch Arbeitgeber'' vollständig, was eine wesentliche Angabe des deutschen Satzes ist.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«previsto dagli Accordi»: Der deutsche Satz sagt «aus Abkommen», nicht «vorgesehen von Abkommen»; die Übersetzung suggeriert, die Abkommen selbst seien die Quelle der Verpflichtung, während der deutsche Satz die Abkommen als Grundlage nennt, aus denen der Austausch erfolgt'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«per l''imposizione»: Der deutsche Satz sagt nur «für die Besteuerung von Grenzgängerinnen und Grenzgängern sowie für Arbeitnehmende», die Übersetzung fügt explizit «per l''imposizione» (für die Besteuerung) auch für die zweite Gruppe hinzu, wo der deutsche Satz dies nicht sagt'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«in futuro»: Der deutsche Satz sagt «sollen die Kantone künftig», was eine geplante künftige Regelung ausdrückt; die Übersetzung mit «in futuro» suggeriert jedoch eine zeitliche Verschiebung oder Zukunftsperspektive, die stärker betont ist als im Deutschen, aber im Kontext äquivalent. Kein Befund – doch «potranno» statt «sollen» ist Modus, kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«le tasse dei frontalieri e dei lavoratori»: Der deutsche Satz sagt «die Steuern von Grenzgängern und Arbeitnehmenden», die Übersetzung lässt «die im anderen Vertragsstaat arbeiten» weg und verallgemeinert zu «dei lavoratori»; zudem sind «frontalieri» nur Grenzgänger, nicht Grenzgängerinnen und Grenzgänger'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«i dati salariali elettronicamente»: Der deutsche Satz sagt «können Kantone Lohndaten dann elektronisch verlangen», was bedeutet die elektronische Übermittlung durch Arbeitgeber; die Übersetzung sagt «chiedere i dati salariali elettronicamente», was bedeutet, die Kantone selbst fragen elektronisch an, nicht dass die Arbeitgeber elektronisch übermitteln'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:09+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:bdf01256f26d4403
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250051
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13912
+    outputTokens: 1834
+    seconds: 31.4
+    calls: 7
+    chf: 0.003516
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Italien betrifft die Besteuerung von Grenzgängerinnen und Grenzgängern, während das Abkommen mit Frankreich die Besteuerung von Telearbeit regelt»: Die Zitate weisen nicht explizit zu, welches Abkommen zu welchem Land gehört. Beide Zitate beschreiben ähnliche Sachverhalte ohne klare Zuordnung zu Frankreich oder Italien.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Grenzgängern und Telearbeitenden»: Die Zitate sprechen von Grenzgängerinnen und Grenzgängern sowie von Arbeitnehmenden, die in einem Vertragsstaat ansässig sind und für Arbeitgebende im anderen arbeiten – nicht explizit von ''Telearbeitenden'' als gesonderte Kategorie.'
+    previous:
+      de.summary.2: Das Abkommen mit Italien betrifft die Besteuerung von Grenzgängerinnen und Grenzgängern, während das Abkommen mit Frankreich die Besteuerung von Telearbeit regelt.
+      de.summaryEasy.3: Das betrifft die Steuern von Grenzgängern und Telearbeitenden.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

@@ -158,6 +158,30 @@ checks:
     text: summaryEasy
     sentence: 3
     detail: '«Ständerat (SR)»: amtlich «Conseil des États (CE)»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.», Abkürzung «CIP-E»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CIP-E»'
   ai:
     model:
       key: kimi-k2.6

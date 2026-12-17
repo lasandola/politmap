@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 24.3100, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243100
+number: '24.3100'
+title:
+  de: Gymnasiale Maturität. Den Schülerinnen und Schülern mit einer DYS-Störung die Nutzung von Computern erlauben
+  fr: Maturité gymnasiale. Autoriser l'étudiant concerné par un trouble dys à utiliser un ordinateur
+  it: Maturità liceale. Autorizzare gli studenti con disturbi dell'apprendimento a usare il computer in classe
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Schüler mit Legasthenie oder Lernstörungen an Gymnasien Computer nutzen dürfen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Massnahmen, damit Schüler mit Legasthenie oder anderen Lernstörungen in der gymnasialen Ausbildung Computer mit entsprechender Software nutzen können.
+      facts: [f1]
+    - text: Laut Begründung sind etwa 8 % der Schweizer Schüler von DYS-Störungen betroffen, wobei die Computernutzung nur nicht in der gymnasialen Bildung anerkannt werde.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da die Zuständigkeit für den Nachteilsausgleich an Gymnasien ausschliesslich bei den Kantonen liege.
+      facts: [f6, f4]
+    summaryEasy:
+    - text: Eine Motion fordert Hilfe für Schüler mit Lernstörungen an Gymnasien.
+      facts: [f1]
+    - text: Diese Schüler sollen Computer mit spezieller Software nutzen dürfen.
+      facts: [f1]
+    - text: Laut Begründung haben etwa 8 % der Schweizer Schüler solche Lernstörungen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    - text: Er sagt, dass nur die Kantone für diese Regeln zuständig sind.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que les élèves dyslexiques ou souffrant de troubles d'apprentissage puissent utiliser un ordinateur au gymnase.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures pour que les élèves dyslexiques ou souffrant d'autres troubles d'apprentissage puissent utiliser un ordinateur avec le logiciel adéquat dans le cadre de leurs études gymnasiales.
+      facts: [f1]
+    - text: Selon le développement, environ 8 % des élèves suisses sont touchés par des troubles DYS, mais l'utilisation de l'ordinateur ne serait pas reconnue au niveau gymnasial.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car la compétence en matière de compensation des désavantages dans les gymnases relève exclusivement des cantons.
+      facts: [f6, f4]
+    summaryEasy:
+    - text: Une motion demande de l'aide pour les élèves avec des troubles d'apprentissage au gymnase.
+      facts: [f1]
+    - text: Ces élèves devraient pouvoir utiliser un ordinateur avec un logiciel spécial.
+      facts: [f1]
+    - text: Selon le développement, environ 8 % des élèves suisses ont ces troubles d'apprentissage.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    - text: Il dit que seuls les cantons sont responsables de ces règles.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che gli studenti con dislessia o disturbi dell'apprendimento nei licei possano usare il computer.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure affinché gli studenti con dislessia o altri disturbi dell'apprendimento possano utilizzare il computer con software appositi durante la formazione liceale.
+      facts: [f1]
+    - text: Secondo la motivazione, circa l'8% degli studenti svizzeri è affetto da disturbi DYS, ma l'uso del computer non sarebbe riconosciuto solo nella formazione liceale.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché la competenza per la compensazione degli svantaggi nei licei spetta esclusivamente ai Cantoni.
+      facts: [f6, f4]
+    summaryEasy:
+    - text: Una mozione chiede aiuto per gli studenti con disturbi dell'apprendimento nei licei.
+      facts: [f1]
+    - text: Questi studenti dovrebbero poter usare il computer con software speciali.
+      facts: [f1]
+    - text: Secondo la motivazione, circa l'8% degli studenti svizzeri ha tali disturbi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    - text: Dice che solo i Cantoni sono responsabili di queste regole.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Massnahmen zu ergreifen, damit Schülerinnen und Schüler mit Legasthenie oder anderen Lernstörungen in der gymnasialen Ausbildung Computer mit entsprechender Software nutzen können.
+  quote: Der Bundesrat wird beauftragt, die Gesetzgebung zu ändern oder geeignete Massnahmen zu ergreifen, damit Schülerinnen und Schüler mit Legasthenie (Dyslexie) oder mit Lernstörungen im weiteren Sinne (Dyslexie, Dysorthographie, Dysphasie, Dyspraxie, Dysgraphie, etc.) im Rahmen ihrer gymnasialen Ausbildung einen Computer mit der entsprechenden Software benutzen zu können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass etwa 8 % der Schweizer Schülerinnen und Schüler von DYS-Störungen betroffen sind.
+  quote: Von Lernstörungen wie z. B. Dyslexie, Dyspraxie, Dysortographie, Dysphasie (DYS-Störungen) sind etwa 8 % der Schweizer Schülerinnen und Schüler betroffen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wird die Nutzung von Computern in anderen Schulstufen anerkannt, jedoch nicht in der gymnasialen Bildung.
+  quote: Der Einsatz eines Computers für Schülerinnen und Schüler mit einer DYS-Störung wird als wesentlicher Beitrag überall anerkannt, nur nicht in der gymnasialen Bildung.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Zuständigkeit für Massnahmen zum Nachteilsausgleich an Gymnasien ausschliesslich bei den Kantonen.
+  quote: Er hat dabei auf die ausschliessliche Zuständigkeit der Kantone in diesem Bereich verwiesen (Art. 62 Abs. 3 der Bundesverfassung und Art. 20 des Behindertengleichstellungsgesetzes [BehiG; SR 151.3]). Diese umfasst auch die Rechtsetzung und Verabschiedung von Massnahmen betreffend den Nachteilsausgleich an Gymnasien.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Schweizerische Maturitätskommission derzeit eine gesamtschweizerisch verbindliche Vorgabe für den Nachteilsausgleich erarbeitet.
+  quote: Nachdem die SMK bereits im September 2022 eine Empfehung an die Kantone zur Harmonisierung des Nachteilsausgleichs bei Abschlussprüfungen abgegeben hatte, erarbeitet sie zurzeit aufgrund der neuen Richtlinienkompetenz eine gesamtschweizerisch verbindliche Vorgabe.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 3cbb65e98d9c
+    kindHashes:
+      teaser: 3065ce44e24a
+      summary: 28ac46c1d118
+      summaryEasy: 96217deea89c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 7174
+      outputTokens: 1089
+      seconds: 11.7
+      calls: 4
+      chf: 0.007571
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ne serait pas reconnue au niveau gymnasial»: Der deutsche Satz sagt «nur nicht in der gymnasialen Bildung», die Übersetzung lässt das «nur» weg und sagt allgemein «ne serait pas reconnue au niveau gymnasial», was den Ausschluss anderer Stufen suggeriert, wo die Nutzung anerkannt wäre'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«non sarebbe riconosciuto solo»: Der deutsche Satz sagt, die Computernutzung werde ''nur nicht in der gymnasialen Bildung'' anerkannt (d.h. überall sonst schon), das Italienische sagt, sie werde ''nicht nur'' in der gymnasialen Bildung anerkannt (d.h. auch anderswo nicht).'
+      kind: negation
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:510eec495e8674d9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243100
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12337
+    outputTokens: 1711
+    seconds: 18.3
+    calls: 5
+    chf: 0.003152
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

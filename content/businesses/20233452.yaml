@@ -1,0 +1,333 @@
+# KI-Texte zu Geschäft 23.3452, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233452
+number: '23.3452'
+title:
+  de: Limitierung der Vergütungen im Bankenwesen
+  fr: Limitation des rémunérations dans le secteur bancaire
+  it: Limitare le retribuzioni nel settore bancario
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Begrenzung der jährlichen Gesamtvergütungen im Bankenwesen auf 3 bis 5 Millionen Franken.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Bankengesetzes, um die jährlichen Gesamtvergütungen im Bankenwesen, einschliesslich variabler Anteile wie Boni, auf 3 bis 5 Millionen Franken zu begrenzen.
+      facts: [f1, f3]
+    - text: Laut Begründung ist eine Regulierung nötig, da Institute aufgrund ihrer volkswirtschaftlichen Bedeutung im Notfall staatlich unterstützt werden müssen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will die Löhne im Bankenwesen begrenzen.
+      facts: [f1]
+    - text: Die jährliche Bezahlung darf 3 bis 5 Millionen Franken nicht überschreiten.
+      facts: [f1]
+    - text: Laut Begründung gilt dies auch für Boni.
+      facts: [f3]
+    - text: Laut Begründung müssen systemrelevante Banken im Notfall vom Staat gerettet werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande de limiter les rémunérations annuelles dans le secteur bancaire à 3-5 millions de francs.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi sur les banques afin de limiter les rémunérations annuelles dans le secteur bancaire, y compris les éléments variables comme les bonus, à 3-5 millions de francs.
+      facts: [f1, f3]
+    - text: Selon le développement, une régulation est nécessaire car les établissements doivent pouvoir être soutenus par l'État en cas d'urgence en raison de leur importance pour l'économie.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut limiter les salaires dans le secteur bancaire.
+      facts: [f1]
+    - text: La rémunération annuelle ne doit pas dépasser 3-5 millions de francs.
+      facts: [f1]
+    - text: Selon le développement, cela s'applique aussi aux bonus.
+      facts: [f3]
+    - text: Selon le développement, l'État doit sauver les banques d'importance systémique en cas d'urgence.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di limitare le retribuzioni totali annuali nel settore bancario a 3-5 milioni di franchi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge sulle banche per limitare le retribuzioni totali annuali nel settore bancario, inclusi i componenti variabili come i bonus, a 3-5 milioni di franchi.
+      facts: [f1, f3]
+    - text: Secondo la motivazione, una regolamentazione è necessaria poiché gli istituti, data la loro importanza economica, devono essere sostenuti dallo Stato in caso di emergenza.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole limitare i salari nel settore bancario.
+      facts: [f1]
+    - text: La paga annuale non deve superare i 3-5 milioni di franchi.
+      facts: [f1]
+    - text: Secondo la motivazione, questo vale anche per i bonus.
+      facts: [f3]
+    - text: Secondo la motivazione, lo Stato deve salvare le banche di rilevanza sistemica in caso di emergenza.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Bankengesetzes, um die jährlichen Gesamtvergütungen im Bankenwesen auf 3 bis 5 Millionen Franken zu begrenzen.
+  quote: Der Bundesrat wird beauftragt, der Bundesversammlung einen Entwurf zu einer Änderung des Bundesgesetzes über die Banken und Sparkassen (Bankengesetz) und allfälliger weiterer gesetzlicher Grundlagen vorzulegen, um die Vergütungen ("total compensation") im Bankenwesen zu limitieren. Die Vergütung pro Jahr darf 3-5 Millionen Franken nicht überschreiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Regulierung nötig ist, da systemrelevante Institute im Notfall staatlich unterstützt werden müssen.
+  quote: Eine Regulierung ist gerechtfertigt, weil die gleichen Institute aufgrund ihrer volkswirtschaftlichen Bedeutung für allfällige gravierende Fehler nicht einfach ihrem Schicksal überlassen werden können, sondern vom Staat im Notfall unterstützt und gerettet werden müssen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Limitierung soll auch variable Vergütungsanteile wie Boni einschliessen.
+  quote: Die Limitierung stellt aber sicher, dass auch allfällige variable Vergütungsanteile wie beispielsweise Boni nicht zu einer Überschreitung der Obergrenze von 3-5 Millionen Franken führen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen die notwendigen Massnahmen im Bereich der Vergütungen systemrelevanter Banken im Rahmen eines Berichts innerhalb eines Jahres geprüft werden.
+  quote: Dieser Bericht wird sich auch vertieft mit der Frage auseinandersetzen, welche Massnahmen im Bereich der Vergütungen von systemrelevanten Banken angezeigt sind.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: a4bd5afc97de
+    kindHashes:
+      teaser: 8f260b36244a
+      summary: a9775bc79022
+      summaryEasy: 25b0dfcff7cd
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10593
+      outputTokens: 2102
+      seconds: 14.6
+      calls: 6
+      chf: 0.012662
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«leur importance pour l''économie»: Der deutsche Satz sagt ''volkswirtschaftliche Bedeutung'', die Übersetzung sagt ''leur importance pour l''économie'' (Bedeutung für die Wirtschaft), was enger ist als ''volkswirtschaftlich''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«d''importance systémique»: Der deutsche Satz sagt ''Banken'' ohne Zusatz, die Übersetzung fügt ''d''importance systémique'' (systemrelevant) hinzu, was im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«salari»: Der deutsche Satz sagt ''Löhne'', die Übersetzung sagt ''salari'' (Gehälter). Im Kontext der Motion geht es um ''Vergütungen/retribuzioni'', nicht nur um Löhne/Saläre. ''Salari'' ist enger als ''Löhne'' und passt nicht zur Sache.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«di rilevanza sistemica»: Der deutsche Satz sagt ''Banken'' allgemein, die Übersetzung fügt ''di rilevanza sistemica'' (systemrelevant) hinzu, was im deutschen Satz nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b05722ac9e8184fd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233452
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16307
+    outputTokens: 1621
+    seconds: 22.9
+    calls: 8
+    chf: 0.00391
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«systemrelevante Institute»: Die Begründung spricht von ''gleichen Institute'' und ''volkswirtschaftlicher Bedeutung'', nicht von ''systemrelevante Institute''.'
+    previous:
+      de.summary.2: Laut Begründung ist eine Regulierung nötig, da systemrelevante Institute im Notfall staatlich unterstützt werden müssen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

@@ -1,0 +1,291 @@
+# KI-Texte zu Geschäft 25.4145, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254145
+number: '25.4145'
+title:
+  de: Für gesunde Bundesfinanzen. Subventionsüberprüfung optimieren
+  fr: Optimiser l'examen des subventions pour garantir la santé des finances fédérales
+  it: Per finanze federali sane. Ottimizzare l'esame dei sussidi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Anpassung der Subventionsprüfung für den Abbau schädlicher Subventionen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Subventionsprüfung so anzupassen, dass ein Paket zum Abbau schädlicher Subventionen entsteht.
+      facts: [f1]
+    - text: Laut Bundesrat ist es nicht zielführend, die Subventionsüberprüfung in ein systematisches Entlastungsprogramm umzuwandeln.
+      facts: [f4]
+    - text: Der Bundesrat beabsichtigt, im Subventionsgesetz festzulegen, dass Finanzhilfen grundsätzlich maximal 50 Prozent der Kosten der unterstützten Aufgabe betragen dürfen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert den Abbau von schädlichen Subventionen.
+      facts: [f1]
+    - text: Der Bundesrat will dies nicht als festes Programm machen.
+      facts: [f4]
+    - text: Er will aber eine neue Regel im Gesetz einführen.
+      facts: [f3]
+    - text: Finanzhilfen sollen grundsätzlich maximal 50 Prozent der Kosten betragen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande d'adapter l'examen des subventions pour réduire les subventions nuisibles.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'adapter l'examen des subventions afin de mettre en place un ensemble de mesures permettant de réduire les subventions nuisibles.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, il n'est pas judicieux de transformer l'examen des subventions en un programme d'allégement systématique.
+      facts: [f4]
+    - text: Le Conseil fédéral souhaite inscrire dans la loi sur les subventions que les aides financières ne peuvent en principe pas excéder 50 % des coûts de la tâche soutenue.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de réduire les subventions nuisibles.
+      facts: [f1]
+    - text: Le Conseil fédéral ne veut pas en faire un programme fixe.
+      facts: [f4]
+    - text: Il veut toutefois introduire une nouvelle règle dans la loi.
+      facts: [f3]
+    - text: Les aides financières ne doivent en principe pas dépasser 50 % des coûts.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di adeguare il riesame dei sussidi per eliminare quelli dannosi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di adeguare il riesame dei sussidi in modo da poter elaborare un pacchetto volto all’eliminazione di quelli dannosi.
+      facts: [f1]
+    - text: Secondo il Consiglio federale non è opportuno trasformare il riesame dei sussidi in un programma di sgravio sistematico.
+      facts: [f4]
+    - text: Il Consiglio federale intende inserire nella LSu una disposizione secondo cui gli aiuti finanziari non potranno superare, in linea di principio, il 50 per cento dei costi dell’attività sovvenzionata.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di eliminare i sussidi dannosi.
+      facts: [f1]
+    - text: Il Consiglio federale non vuole farlo come programma fisso.
+      facts: [f4]
+    - text: Vuole invece introdurre una nuova regola nella legge.
+      facts: [f3]
+    - text: Gli aiuti finanziari dovrebbero essere al massimo il 50 per cento dei costi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Subventionsprüfung so anzupassen, dass ein Paket zum Abbau schädlicher Subventionen entsteht.
+  quote: Der Bundesrat wird beauftragt, die Subventionsprüfung gemäss Subventionsgesetz (SuG) so anzupassen, dass daraus ein Paket für einen Abbau von schädlichen Subventionen hervorgeht.
+- id: f3
+  field: response
+  lang: de
+  statement: Der Bundesrat beabsichtigt, im Subventionsgesetz festzulegen, dass Finanzhilfen grundsätzlich maximal 50 Prozent der Kosten der unterstützten Aufgabe betragen dürfen.
+  quote: Zudem will er neu im Subventionsgesetz (SuG; SR 616.1) festschreiben, dass Finanzhilfen künftig 50 Prozent der Kosten der unterstützten Aufgabe grundsätzlich nicht übersteigen dürfen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es nicht zielführend, die Subventionsüberprüfung in ein systematisches Entlastungsprogramm umzuwandeln.
+  quote: Er erachtet es aber nicht als zielführend, die Subventionsüberprüfung zu einem systematischen Entlastungsprogramm umzubauen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: judicieu
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ff88b3498d48
+    kindHashes:
+      teaser: 19ca7dc9f98c
+      summary: c4e283280fa2
+      summaryEasy: 74da981a722d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 14762
+      outputTokens: 3378
+      seconds: 17.5
+      calls: 9
+      chf: 0.018991
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sgravio sistematico»: Der deutsche Satz sagt ''Entlastungsprogramm'', nicht ''sistematisches Entlastungsprogramm'' im Sinne einer systematischen Steuerentlastung; ''sgravio'' bedeutet primär Steuererleichterung/Steuerentlastung, was eine falsche Bedeutung ist'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«nella LSu»: Der deutsche Satz sagt ''im Subventionsgesetz'', nicht ''in der LSu'' (Subventionsverordnung); LSu steht für Leistungsauftrags- und Subventionsverordnung, was ein anderes Gesetz ist'
+      kind: subject
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat hat 415 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:24:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c82b2fc73c614375
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254145
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21391
+    outputTokens: 2568
+    seconds: 38.8
+    calls: 10
+    chf: 0.005305
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«systematisches Entlastungsprogramm»: Das Zitat sagt ''systematischen Entlastungsprogramm'', nicht ''systematisches Entlastungsprogramm''. Der Satz hat ''Entlastungsprogramm'' statt ''Entlastungsprogramm''.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«beabsichtigt jedoch»: Das Zitat sagt ''will er neu'', nicht ''beabsichtigt er jedoch''. Die Zuschreibung ist anders als im Zitat.'
+    previous:
+      de.summary.2: Laut Bundesrat ist es nicht zielführend, die Subventionsüberprüfung in ein systematisches Entlastungsprogramm umzuwandeln.
+      de.summary.3: Er beabsichtigt jedoch, im Subventionsgesetz festzulegen, dass Finanzhilfen grundsätzlich maximal 50 Prozent der Kosten der unterstützten Aufgabe betragen dürfen.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summary.3, it.summary.2, it.summary.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die Motion fordert den Bundesrat auf, die Subventionsprüfung so anzupassen, dass ein Paket zum Abbau schädlicher Subventionen entsteht.
+      - Laut Bundesrat ist es nicht zielführend, die Subventionsüberprüfung zu einem systematischen Entlastungsprogramm umzubauen.
+      - Er will neu im Subventionsgesetz festschreiben, dass Finanzhilfen grundsätzlich 50 Prozent der Kosten der unterstützten Aufgabe nicht übersteigen dürfen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6524
+        outputTokens: 696
+        seconds: 15.5
+        calls: 3
+        chf: 0.001583
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4927
+        outputTokens: 1046
+        seconds: 4.4
+        calls: 3
+        chf: 0.006094
+        structuredOutput: json_schema

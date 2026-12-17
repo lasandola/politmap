@@ -1,0 +1,353 @@
+# KI-Texte zu Geschäft 25.469, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250469
+number: '25.469'
+title:
+  de: Ordnungsbussen in die AHV!
+  fr: Verser le produit des amendes d'ordre à l'AVS !
+  it: Multe disciplinari a favore dell'AVS!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Erträge aus Ordnungsbussen direkt in die AHV fliessen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Ordnungsbussengesetz und das Strassenverkehrsgesetz so geändert werden, dass sämtliche Erträge aus Ordnungsbussen direkt in die AHV fliessen können.
+      facts: [f1]
+    - text: Die Vollzugsorgane sollen eine Aufwandsentschädigung von höchstens 20% erhalten.
+      facts: [f2]
+    - text: Laut Begründung belaufen sich die Einnahmen aus Ordnungsbussen gemäss Schätzungen auf einen Betrag zwischen 800 und 1'200 Millionen Schweizer Franken.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Geld aus Ordnungsbussen für die AHV nutzen.
+      facts: [f1]
+    - text: Dafür sollen das Ordnungsbussengesetz und das Strassenverkehrsgesetz geändert werden.
+      facts: [f1]
+    - text: Die Vollzugsorgane sollen höchstens 20% als Entschädigung erhalten.
+      facts: [f2]
+    - text: Die Einnahmen liegen laut Begründung zwischen 800 und 1'200 Millionen Schweizer Franken.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que le produit des amendes d'ordre soit versé directement à l'AVS.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi sur les amendes d'ordre et la loi fédérale sur la circulation routière soient modifiées de manière que le produit des amendes d'ordre puisse être directement versé à l'AVS.
+      facts: [f1]
+    - text: Les organes d'exécution recevraient une indemnité de 20 % au maximum.
+      facts: [f2]
+    - text: Selon le développement, les recettes provenant des amendes d'ordre s'élèvent, selon les estimations, à un montant compris entre 800 et 1200 millions de francs suisses.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut utiliser l'argent des amendes d'ordre pour l'AVS.
+      facts: [f1]
+    - text: Pour cela, la loi sur les amendes d'ordre et la loi fédérale sur la circulation routière doivent être modifiées.
+      facts: [f1]
+    - text: Les organes d'exécution recevraient au maximum 20 % comme indemnité.
+      facts: [f2]
+    - text: Le produit se situe selon le développement entre 800 et 1200 millions de francs suisses.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i proventi delle multe disciplinari confluiscano direttamente nell'AVS.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la legge sulle multe disciplinari e la legge federale sulla circolazione stradale siano modificate in modo tale che tutti i proventi delle multe disciplinari possano confluire direttamente nell'AVS.
+      facts: [f1]
+    - text: Agli organi esecutivi andrebbe rimborsato un massimo del 20% delle spese sostenute.
+      facts: [f2]
+    - text: Secondo la motivazione, le entrate derivanti dalle multe disciplinari ammontano, secondo le stime, a un importo compreso tra 800 e 1200 milioni di franchi svizzeri.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole usare i soldi delle multe disciplinari per l'AVS.
+      facts: [f1]
+    - text: Per questo devono essere modificate la legge sulle multe disciplinari e la legge federale sulla circolazione stradale.
+      facts: [f1]
+    - text: Gli organi esecutivi devono ricevere al massimo il 20% come rimborso.
+      facts: [f2]
+    - text: Secondo la motivazione, le entrate sono tra 800 e 1200 milioni di franchi svizzeri.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Ordnungsbussengesetz sowie das Strassenverkehrsgesetz sollen so geändert werden, dass sämtliche Erträge aus Ordnungsbussen direkt in die AHV fliessen können.
+  quote: 'Das Ordnungsbussengesetz (OBG; SR 314.1) : Art. 2 und das Strassenverkehrsgesetz (SVG; SR 741.01) : Art. 90 und Art. 106 sollen dahingehend abgeändert werden, dass der Ertrag aus sämtlichen Ordnungsbussen direkt in die AHV fliessen kann.'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vollzugsorgane sollen eine Aufwandsentschädigung von höchstens 20% erhalten.
+  quote: Den Vollzugsorganen soll eine Aufwandsentschädigung von maximal 20% vergütet werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schätzt die Einnahmen aus Ordnungsbussen auf einen Betrag zwischen 800 und 1'200 Millionen Schweizer Franken.
+  quote: Gemäss Schätzungen belaufen sich die Einnahmen für Ordnungsbussen zwischen 800 und 1'200 Mio. Schweizer Franken.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass diese Einnahmen, abzüglich des Administrativaufwands, künftig direkt in die AHV fliessen sollen, analog zur Tabaksteuer.
+  quote: Ähnlich wie die Tabaksteuer sollen diese Einnahmen deshalb künftig abzüglich einem Anteil für den Administrativaufwand direkt in die notleidende AHV fliessen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.8, Richtwert 60
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 3282bd62853b
+    kindHashes:
+      teaser: 97ea65f2bdc0
+      summary: a3241c0528d5
+      summaryEasy: 099025ce9ed6
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10652
+      outputTokens: 2396
+      seconds: 24.2
+      calls: 6
+      chf: 0.013579
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«selon les estimations»: Der deutsche Satz sagt ''gemäss Schätzungen'', nicht ''gemäss Schätzungen'' zusätzlich zu ''laut Begründung''. Die französische Übersetzung fügt ''selon les estimations'' als zusätzliche Quellenangabe ein, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«selon le développement»: Der deutsche Satz sagt ''laut Begründung'', die französische Übersetzung sagt ''selon le développement''. Obwohl ''développement'' die amtliche französische Bezeichnung für ''Begründung'' ist, steht im deutschen Satz nicht ''Entwicklung'' sondern ''Begründung''. Die Begriffsliste bestätigt dies nicht als amtliche Übersetzung im Geschäftskontext. Die Übersetzung verwendet die allgemeine amtliche Bezeichnung, aber der deutsche Satz hat ''Begründung'' als spezifischen Begriff, der im Kontext des Geschäfts korrekt übersetzt werden sollte.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«rimborsato»: Der deutsche Satz spricht von einer ''Aufwandsentschädigung'', nicht von einer Rückerstattung/Rückvergütung (''rimborsato''). ''Rimborsato'' impliziert, dass bereits ausgelegte Kosten zurückgezahlt werden, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«rimborso»: Der deutsche Satz spricht von ''Entschädigung'', nicht von ''Rimborso'' (Rückerstattung/Rückvergütung). ''Rimborso'' impliziert die Rückzahlung bereits geleisteter Auslagen, was im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:31e0775bfc811fce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250469
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  usage:
+    inputTokens: 13067
+    outputTokens: 1630
+    seconds: 23.1
+    calls: 7
+    chf: 0.003265
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«laut Begründung»: Das Zitat sagt «Gemäss Schätzungen», nicht «laut Begründung».'
+    previous:
+      de.summary.3: Laut Begründung belaufen sich die Einnahmen aus Ordnungsbussen auf einen Betrag zwischen 800 und 1'200 Millionen Schweizer Franken.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

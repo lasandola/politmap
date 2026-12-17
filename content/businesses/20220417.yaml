@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 22.417, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220417
+number: '22.417'
+title:
+  de: Fördermassnahmen zugunsten der elektronischen Medien
+  fr: Mesures d'aide en faveur des médias électroniques
+  it: Misure di promozione a favore dei media elettronici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt finanzielle Unterstützung für elektronische Medien.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative sieht Änderungen am Radio- und Fernsehgesetz vor.
+      facts: [f1]
+    - text: Die Finanzierung soll aus dem Ertrag der Radio- und Fernsehabgabe erfolgen und maximal ein Prozent dieses Ertrags betragen.
+      facts: [f2]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will elektronische Medien finanziell unterstützen.
+      facts: [f1]
+    - text: Dafür soll das Gesetz geändert werden.
+      facts: [f1]
+    - text: Das Geld kommt aus der Radio- und Fernsehabgabe.
+      facts: [f2]
+    - text: Es darf höchstens ein Prozent dieses Ertrags sein.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande un soutien financier pour les médias électroniques.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire prévoit des modifications de la loi sur la radio et la télévision.
+      facts: [f1]
+    - text: Le financement doit provenir du produit de la redevance de radio-télévision et s'élever au maximum à un pour cent de ce produit.
+      facts: [f2]
+    summaryEasy:
+    - text: Une initiative parlementaire veut soutenir financièrement les médias électroniques.
+      facts: [f1]
+    - text: Pour cela, la loi doit être modifiée.
+      facts: [f1]
+    - text: L'argent provient de la redevance de radio-télévision.
+      facts: [f2]
+    - text: Cela doit représenter au maximum un pour cent de ce produit.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un sostegno finanziario per i media elettronici.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare prevede modifiche alla legge sulla radiotelevisione.
+      facts: [f1]
+    - text: Il finanziamento deve provenire dai proventi del canone radiotelevisivo e ammontare al massimo all'uno per cento di tali proventi.
+      facts: [f2]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole sostenere finanziariamente i media elettronici.
+      facts: [f1]
+    - text: Per questo motivo la legge deve essere modificata.
+      facts: [f1]
+    - text: Il denaro proviene dal canone radiotelevisivo.
+      facts: [f2]
+    - text: Può ammontare al massimo all'uno per cento di questi proventi.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative sieht Änderungen am Radio- und Fernsehgesetz vor, um Aus- und Weiterbildung, die Selbstregulierung der Branche sowie Agenturleistungen finanziell zu unterstützen.
+  quote: Mit dieser parlamentarischen Initiative soll Artikel 76 des Bundesgesetzes vom 24. März 2006 über Radio und Fernsehen (RTVG) geändert und sollen die neuen Artikel 76a-76c ins 3. Kapitel dieses Gesetzes eingefügt werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Finanzierung der Fördermassnahmen soll aus dem Ertrag der Radio- und Fernsehabgabe erfolgen und maximal ein Prozent dieses Ertrags betragen.
+  quote: Die Beiträge zur Förderung der elektronischen Medien werden aus dem Ertrag der Abgabe für Radio und Fernsehen entrichtet (Art. 68a). Der Anteil beträgt höchstens ein Prozent des gesamten Ertrags der Abgabe.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Verkehr und Fernmeldewesen des Ständerates schlägt vor, die Abgabenanteile für lokal-regionale Radio- und Fernsehveranstalter von derzeit 4 bis 6 Prozent auf 6 bis 8 Prozent des Abgabeertrags zu erhöhen.
+  quote: Gemäss Kommissionsentwurf sollen die Abgabenanteile für die lokal-regionalen Radio- und Fernsehveranstalter von heute 4 bis 6 Prozent auf neu 6 bis 8 Prozent des Abgabeertrags erhöht werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Verkehr und Fernmeldewesen des Ständerates sieht vor, die finanzielle Unterstützung für die Nutzungsforschung der Stiftung Mediapulse auszubauen und dabei auch den Betrieb einzubeziehen.
+  quote: Zum anderen hat sie einstimmig beschlossen, die finanzielle Unterstützung für Mediapulse (Nutzungsforschung) auszubauen, um neben der Entwicklung und der Beschaffung von Erhebungsmethoden und -systemen auch den Betrieb einzubeziehen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, auf den Gesetzesentwurf der Kommission für Verkehr und Fernmeldewesen des Ständerates einzutreten.
+  quote: Darin beantragt der Bundesrat dem Parlament, auf den Gesetzesentwurf der Kommission einzutreten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 2fe87a446936
+    kindHashes:
+      teaser: 3c54672edb9e
+      summary: 93e11928c2fb
+      summaryEasy: ecc03a0f4ab0
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 9586
+      outputTokens: 2543
+      seconds: 15.3
+      calls: 6
+      chf: 0.013381
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:23:43+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:4f20cd8054581dd3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220417
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10022'
+    business: 20254409
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121010'
+    business: 20240060
+    de:
+      name: Bundesamt für Kommunikation
+      abbreviation: BAKOM
+    fr:
+      name: Office fédéral de la communication
+      abbreviation: OFCOM
+    it:
+      name: Ufficio federale delle comunicazioni
+      abbreviation: UFCOM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20991
+    outputTokens: 1493
+    seconds: 18.8
+    calls: 7
+    chf: 0.004795
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Aus- und Weiterbildung, die Selbstregulierung der Branche sowie Agenturleistungen»: Die genannten Förderbereiche (Aus- und Weiterbildung, Selbstregulierung, Agenturleistungen) stehen weder im Zitat noch in den amtlichen Angaben.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Weiterbildung und Selbstregulierung»: Die genannten Verwendungszwecke stehen weder im Zitat noch in den amtlichen Angaben.'
+    previous:
+      de.summary.1: Die parlamentarische Initiative sieht Änderungen am Radio- und Fernsehgesetz vor, um Aus- und Weiterbildung, die Selbstregulierung der Branche sowie Agenturleistungen finanziell zu unterstützen.
+      de.summaryEasy.2: Das Geld soll für Weiterbildung und Selbstregulierung sein.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]

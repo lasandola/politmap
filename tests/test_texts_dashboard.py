@@ -12,7 +12,16 @@ from tests.test_texts_rewrite import SETTINGS
 from tests.test_texts_run import api, raw  # noqa: F401
 from tests.texts_fixtures import write_snapshot
 
-TOP = {"generatedAt", "commit", "configVersion", "sessions", "labels", "hard", "businesses"}
+TOP = {
+    "generatedAt",
+    "commit",
+    "configVersion",
+    "sessions",
+    "labels",
+    "hard",
+    "notOverridable",
+    "businesses",
+}
 ENTRY = {
     "id",
     "number",
@@ -92,6 +101,7 @@ def test_dashboard_shape(stored, export):  # noqa: F811
     assert data["sessions"] == {"5215": "Session 5215", "5216": "Session 5216"}
     assert data["labels"]["number_not_in_quotes"] == "Zahl ohne Beleg"
     assert data["hard"] == SETTINGS.raw["review"]["hard_checks"]
+    assert data["notOverridable"] == ["missing_text", "quote_not_found"]
     assert all(set(b) == ENTRY for b in data["businesses"])
     ids = [b["id"] for b in data["businesses"]]
     # Legislatur 52 aus Export und Rohdaten, ältere Legislatur und session-*.json nicht
@@ -116,6 +126,8 @@ def test_dashboard_entry_with_file(stored, export):  # noqa: F811
         "online": True,
         "why": [],
         "langs": dict.fromkeys(("de", "fr", "it"), "freigegeben"),
+        "overridden": {},
+        "fullName": [],
     }
     assert b["texts"]["de"]["summary"][0]["facts"] == ["f1"]
     assert set(b["facts"]["f1"]) == {"quote", "field", "lang"}
@@ -125,6 +137,7 @@ def test_dashboard_entry_with_file(stored, export):  # noqa: F811
         "label",
         "level",
         "hard",
+        "overridden",
         "source",
         "lang",
         "kind",
@@ -132,6 +145,7 @@ def test_dashboard_entry_with_file(stored, export):  # noqa: F811
         "detail",
     }
     assert ki[0]["kind"] == "summary" and ki[0]["hard"] is False and ki[0]["level"] == "fail"
+    assert ki[0]["overridden"] is False
     assert [h["what"] for h in b["history"]][:2] == ["geschrieben", "KI-Prüfung"]
     assert b["review"]["status"] == "unreviewed"
     # Geschäft nur in den Rohdaten (SR 5216), ohne Datei: Nummer und Titel aus den Rohdaten
@@ -142,6 +156,7 @@ def test_dashboard_entry_with_file(stored, export):  # noqa: F811
         "online": False,
         "why": [],
         "langs": {},
+        "overridden": {},
     }
     export_only = _entry(data, 20269000)
     assert export_only["title"] == "Nur im Export" and export_only["sessions"] == [5216]
@@ -189,7 +204,14 @@ def test_dashboard_states_for_error_source_and_rejection(stored, export):  # noq
     failed = _entry(data, 20260002)
     assert failed["state"] == "ohne"
     assert failed["error"] == "zu wenig amtlicher Text: 1 belegter Fakt, mindestens 3 nötig"
-    assert failed["kinds"]["summary"] == {"state": "ohne", "online": False, "why": [], "langs": {}}
+    assert failed["kinds"]["summary"] == {
+        "state": "ohne",
+        "online": False,
+        "why": [],
+        "langs": {},
+        "overridden": {},
+        "fullName": [],
+    }
     record["review"]["status"] = "rejected"
     store.write(record, content)
     rejected = _entry(_build(stored, export), 20260001)

@@ -1,0 +1,406 @@
+# KI-Texte zu Geschäft 24.092, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240092
+number: '24.092'
+title:
+  de: «Wahrung der schweizerischen Neutralität (Neutralitätsinitiative)», Volksinitiative
+  fr: «Sauvegarder la neutralité suisse (initiative sur la neutralité)». Initiative populaire
+  it: «Salvaguardia della neutralità svizzera (Iniziativa sulla neutralità)». lniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Wahrung der schweizerischen Neutralität» will ein starres Neutralitätsverständnis in der Verfassung verankern.
+      facts: [f1]
+    summary:
+    - text: Die Volksinitiative «Wahrung der schweizerischen Neutralität» strebt die Verankerung eines starren Neutralitätsverständnisses in der Bundesverfassung an.
+      facts: [f1]
+    - text: Sie sieht vor, dass ausserhalb der UNO keine Sanktionen gegen kriegsführende Staaten mehr ergriffen werden dürfen und die Zusammenarbeit mit Militär- oder Verteidigungsbündnissen stark eingeschränkt wird.
+      facts: [f2, f3]
+    - text: Der Bundesrat empfiehlt die Ablehnung ohne Gegenvorschlag, da ein starres Verständnis den aussenpolitischen Handlungsspielraum einschränken würde.
+      facts: [f4, f5]
+    - text: Laut Bundesrat liegt das Mittragen international breit abgestützter Sanktionen im Interesse der Schweiz.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Volksinitiative «Wahrung der schweizerischen Neutralität» will neue Regeln in der Verfassung.
+      facts: [f1]
+    - text: Sanktionen gegen kriegsführende Staaten sollen nur noch über die UNO möglich sein.
+      facts: [f2]
+    - text: Die Zusammenarbeit mit Militärbündnissen soll stark eingeschränkt werden.
+      facts: [f3]
+    - text: Der Bundesrat will die Initiative ablehnen.
+      facts: [f4]
+    - text: Laut Bundesrat würde die Initiative den Spielraum in der Aussenpolitik einschränken.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: L'initiative populaire « Sauvegarder la neutralité suisse (initiative sur la neutralité) » veut inscrire une définition rigide de la neutralité dans la Constitution.
+      facts: [f1]
+    summary:
+    - text: L'initiative populaire « Sauvegarder la neutralité suisse (initiative sur la neutralité) » vise l'inscription dans la Constitution fédérale d'une définition rigide de la neutralité.
+      facts: [f1]
+    - text: Elle prévoit qu'aucune sanction ne puisse plus être prise en dehors de l'ONU contre des États belligérants et que la coopération avec des alliances militaires ou défensives soit fortement limitée.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose de rejeter l'initiative sans lui opposer de contre-projet, car une définition rigide réduirait la marge de manœuvre en matière de politique étrangère.
+      facts: [f4, f5]
+    - text: Selon le Conseil fédéral, s'associer à des sanctions largement approuvées sur le plan international sert les intérêts de la Suisse.
+      facts: [f6]
+    summaryEasy:
+    - text: L'initiative populaire « Sauvegarder la neutralité suisse (initiative sur la neutralité) » veut de nouvelles règles dans la Constitution.
+      facts: [f1]
+    - text: Les sanctions contre des États belligérants ne seraient possibles que via l'ONU.
+      facts: [f2]
+    - text: La coopération avec des alliances militaires doit être fortement limitée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de l'initiative.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, l'initiative réduirait la marge de manœuvre en politique étrangère.
+      facts: [f5]
+  it:
+    teaser:
+    - text: L'iniziativa popolare «Salvaguardia della neutralità svizzera (Iniziativa sulla neutralità)» vuole un concetto rigido di neutralità nella Costituzione.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa popolare «Salvaguardia della neutralità svizzera (Iniziativa sulla neutralità)» mira a iscrivere nella Costituzione federale un concetto rigido di neutralità.
+      facts: [f1]
+    - text: Prevede che non si possano più riprendere sanzioni contro Stati belligeranti al di fuori dell'ONU e che la cooperazione con alleanze militari o di difesa sia fortemente limitata.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere l'iniziativa senza controprogetto, poiché un concetto rigido limiterebbe il margine di manovra in politica estera.
+      facts: [f4, f5]
+    - text: Secondo il Consiglio federale, riprendere sanzioni che godono di un ampio sostegno a livello internazionale è nell'interesse della Svizzera.
+      facts: [f6]
+    summaryEasy:
+    - text: L'iniziativa popolare «Salvaguardia della neutralità svizzera (Iniziativa sulla neutralità)» vuole nuove regole nella Costituzione.
+      facts: [f1]
+    - text: Le sanzioni contro Stati belligeranti dovrebbero essere possibili solo tramite l'ONU.
+      facts: [f2]
+    - text: La cooperazione con alleanze militari dovrebbe essere fortemente limitata.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere l'iniziativa.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, l'iniziativa limiterebbe il margine di manovra in politica estera.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative «Wahrung der schweizerischen Neutralität» strebt die Verankerung eines starren Neutralitätsverständnisses in der Bundesverfassung an.
+  quote: Die Initiative will ein starres Verständnis der Neutralität in der Bundesverfassung verankern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Initiative sieht vor, dass ausserhalb der UNO keine Sanktionen gegen kriegsführende Staaten mehr ergriffen werden dürfen.
+  quote: So könnten in Zukunft ausserhalb der UNO keine Sanktionen mehr gegen kriegsführende Staaten ergriffen werden
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Zusammenarbeit mit Militär- oder Verteidigungsbündnissen soll durch die Initiative stark eingeschränkt werden.
+  quote: die Zusammenarbeit mit Militär- oder Verteidigungsbündnissen würde stark eingeschränkt
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat empfiehlt den Eidgenössischen Räten, die Initiative ohne Gegenvorschlag abzulehnen.
+  quote: Er empfiehlt den Eidgenössischen Räten, die Initiative ohne Gegenvorschlag abzulehnen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat würde die Verankerung eines starren Neutralitätsverständnisses in der Verfassung den aussenpolitischen Handlungsspielraum einschränken.
+  quote: Der Bundesrat ist der Meinung, dass die Verankerung eines starren Neutralitätsverständnisses in der Verfassung nicht im Interesse der Schweiz ist und den aussenpolitischen Handlungsspielraum einschränken würde.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass das Mittragen international breit abgestützter Sanktionen im Interesse der Schweiz liegt.
+  quote: Der Bundesrat ist insbesondere der Ansicht, dass ein Mittragen von international breit abgestützten Sanktionen im Interesse der Schweiz ist.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 610 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.1, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 165 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 688 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 46.4, Richtwert 60
+  - check: too_long
+    level: warn
+    lang: it
+    text: teaser
+    detail: 151 Zeichen, höchstens 150 (Ziel 120)
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 650 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 46.2, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: ecc5b86a5213
+    kindHashes:
+      teaser: 964bdeeaa80c
+      summary: ce8ef1d8f595
+      summaryEasy: 7539b8fcab42
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6059
+      outputTokens: 1030
+      seconds: 5.2
+      calls: 3
+      chf: 0.006725
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«che godono di un ampio sostegno a livello internazionale»: Der deutsche Satz sagt «international breit abgestützter», was breite internationale Unterstützung meint; «ampio sostegno» bedeutet «grosse Unterstützung», was nicht ganz dasselbe ist.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuove regole»: Der deutsche Satz sagt nur «neue Regeln», aber die Initiative will ein «starres Neutralitätsverständnis» verankern, nicht beliebige neue Regeln.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:07+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d2e97926fc99492b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240092
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentOffices.office
+    key: '1121037'
+    business: 20240092
+    de:
+      name: Direktion für Völkerrecht
+      abbreviation: DV
+    fr:
+      name: Direction du droit international public
+      abbreviation: DDIP
+    it:
+      name: Direzione del diritto internazionale pubblico
+      abbreviation: DDIP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8631
+    outputTokens: 1700
+    seconds: 21.6
+    calls: 4
+    chf: 0.002406
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

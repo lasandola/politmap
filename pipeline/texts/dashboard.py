@@ -5,7 +5,12 @@ content/businesses/, die Exporte der Sessionen (<rat>-<session>.json) und auf Wu
 Rohdaten. Es schreibt eine JSON-Datei, die nur hinter dem Login der Redaktion liegt: Sie
 enthält alle Sätze, auch solche mit einem Befund person_name, damit man sie bearbeiten kann.
 Kein Sprachmodell, keine Kennzahl. Ausgang pro Textart und Sprache aus release_state, wie im
-Export.
+Export. Von Hand übersteuerte harte Regeln (seit 0.19.0) stehen pro Textart und Sprache unter
+kinds[K].overridden, ein übersteuerter Befund hat overridden true und behält hard. Die Regeln
+unter review.not_overridable stehen oben unter notOverridable und gelten nie als übersteuert.
+Mit --raw rechnet es wie der Export mit den Namen der Ratsmitglieder: Ein voller Name (Vor- und
+Nachname) in einem Satz oder Beleg sperrt die Textart in dieser Sprache, person_name gilt dort
+nicht als übersteuert, und kinds[K].fullName nennt die Sprachen (nie den Namen).
 """
 
 import json
@@ -26,6 +31,10 @@ from .checks import (
     RELEASED,
     KindRelease,
     ai_findings_as_rules,
+    finding_overridden,
+    full_name_kinds,
+    hand_overrides,
+    names_for,
     release_state,
 )
 from .settings import TEXT_KINDS, TextSettings
@@ -212,9 +221,10 @@ def _why(record: dict, kind: str, kr: KindRelease, settings: TextSettings) -> li
     return labels + [r for r in reasons if r not in labels]
 
 
-def _findings(record: dict, settings: TextSettings) -> list[dict]:
-    """Befunde fail und warn aus Regeln und KI-Prüfung, mit Bezeichnung und «hard». Das
-    Detail nennt keine Namen (person_name speichert nur «nennt ein Ratsmitglied»)."""
+def _findings(record: dict, settings: TextSettings, names=None) -> list[dict]:
+    """Befunde fail und warn aus Regeln und KI-Prüfung, mit Bezeichnung, «hard» und
+    «overridden» (harter Befund überall, wo er gilt, von Hand übersteuert). Das Detail nennt
+    keine Namen (person_name speichert nur «nennt ein Ratsmitglied»)."""
     checks = record.get("checks") or {}
     out = []
     for source, items in (
@@ -232,6 +242,7 @@ def _findings(record: dict, settings: TextSettings) -> list[dict]:
                     "label": settings.review_text("labels", check),
                     "level": level,
                     "hard": level == "fail" and settings.is_hard(check),
+                    "overridden": finding_overridden(record, x, settings, names),
                     "source": source,
                     "lang": x.get("lang"),
                     "kind": x.get("text"),
@@ -298,6 +309,7 @@ def _history(record: dict, settings: TextSettings) -> list[dict]:
         if note := rw.get("stopped") or rw.get("error"):
             parts.append(str(note))
         out.append({"what": "neu geschrieben", "date": rw.get("date"), "detail": " · ".join(parts)})
+    word = settings.review_text("labels", "overridden")
     for x in (record.get("review") or {}).get("history") or []:
         kind = x.get("kind")
         detail = settings.review_text("kind_labels", kind) if kind else ""
@@ -305,6 +317,21 @@ def _history(record: dict, settings: TextSettings) -> list[dict]:
             detail += f": {', '.join(x['languages'])}"
         if x.get("sentences"):
             detail += f", Satz {', '.join(str(n) for n in x['sentences'])}"
+        # Nie übersteuerbare Regeln (review.not_overridable) nennt der Verlauf nicht: Sie hatten
+        # keine Wirkung, auch wenn eine alte oder von Hand geänderte Datei sie aufführt
+        over = x.get("overridden")
+        parts = []
+        for lang, checks in over.items() if isinstance(over, dict) else ():
+            listed = checks if isinstance(checks, list) else []
+            shown = [
+                settings.review_text("labels", c)
+                for c in listed
+                if isinstance(c, str) and c not in settings.not_overridable
+            ]
+            if shown:
+                parts.append(f"{lang} {', '.join(shown)}")
+        if parts:
+            detail += f" · {word}: {'; '.join(parts)}"
         out.append(
             {
                 "what": HISTORY.get(x.get("action"), str(x.get("action"))),
@@ -323,10 +350,13 @@ def business_entry(
     online: set[str],
     source_hash: str | None,
     url: str | None,
+    names=None,
 ) -> dict:
-    """Eintrag eines Geschäfts mit Datei."""
+    """Eintrag eines Geschäfts mit Datei. names: Namen der Ratsmitglieder aus den Rohdaten
+    (nur mit --raw), wie im Export."""
     review = record.get("review") or {}
-    rel = release_state(record, settings, source_hash)
+    rel = release_state(record, settings, source_hash, names)
+    named = full_name_kinds(record, settings, names)
     changed = source_hash is not None and (record.get("source") or {}).get("hash") != source_hash
     if record.get("error"):
         state = "ohne"
@@ -342,11 +372,17 @@ def business_entry(
     for kind in TEXT_KINDS:
         kr = rel.kinds[kind]
         kind_state = {"ohne": "ohne", "abgelehnt": "abgelehnt"}.get(state, STATES[kr.state])
+        over = (
+            hand_overrides(record, kind, settings, names=names) if settings.release_per_kind else {}
+        )
+        full = [lang for lang in settings.languages if (kind, lang) in named]
         kinds[kind] = {
             "state": kind_state,
             "online": kind in online,
             "why": [] if state == "ohne" else _why(record, kind, kr, settings),
             "langs": {} if state == "ohne" else {k: STATES[v] for k, v in kr.langs.items()},
+            "overridden": {} if state == "ohne" else over,
+            "fullName": [] if state == "ohne" else full,
         }
     texts = record.get("texts") or {}
     rewrite = (record.get("generated") or {}).get("rewrite") or {}
@@ -376,7 +412,7 @@ def business_entry(
             x["id"]: {"quote": x.get("quote", ""), "field": x.get("field"), "lang": x.get("lang")}
             for x in record.get("facts") or []
         },
-        "findings": _findings(record, settings),
+        "findings": _findings(record, settings, names),
         "review": review,
         "history": _history(record, settings),
         "previous": {
@@ -399,7 +435,8 @@ def open_entry(bid: int, info: dict, sessions: list[int]) -> dict:
         "state": "offen",
         "error": None,
         "kinds": {
-            k: {"state": "offen", "online": False, "why": [], "langs": {}} for k in TEXT_KINDS
+            k: {"state": "offen", "online": False, "why": [], "langs": {}, "overridden": {}}
+            for k in TEXT_KINDS
         },
         "texts": {},
         "facts": {},
@@ -466,6 +503,7 @@ def build(
         if snapshots
         else {}
     )
+    names = names_for(snapshots, settings) if snapshots else None
     businesses = []
     for bid in sorted(catalog.members):
         sessions = sorted(catalog.members[bid])
@@ -485,6 +523,7 @@ def build(
                 online,
                 src.hash() if src else None,
                 info.get("url"),
+                names,
             )
         )
     businesses.sort(
@@ -498,6 +537,7 @@ def build(
         "sessions": {str(k): v for k, v in sorted(catalog.sessions.items())},
         "labels": dict((settings.raw.get("review") or {}).get("labels") or {}),
         "hard": list((settings.raw.get("review") or {}).get("hard_checks") or []),
+        "notOverridable": list(settings.not_overridable),
         "businesses": businesses,
     }
 

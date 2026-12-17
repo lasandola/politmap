@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 24.3228, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243228
+number: '24.3228'
+title:
+  de: Kein Verzicht auf die Nutzung der Wasserkraft am Doubs
+  fr: Ne pas renoncer à l'utilisation de la force hydraulique sur le Doubs
+  it: Non bisogna rinunciare all'energia idroelettrica del Doubs
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Stromproduktion am Doubs sicherstellt und den Richtplan des Kantons Jura prüft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Stromproduktion am Doubs zu gewährleisten und den Richtplan des Kantons Jura kritisch zu überprüfen.
+      facts: [f1]
+    - text: Laut Begründung will der Kanton Jura die Bellefontaine-Schwelle aus dem Richtplan streichen.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass die Anpassung des Richtplans den Weiterbetrieb bestehender Kraftwerke nicht gefährdet.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert den Bundesrat auf, die Stromproduktion am Doubs zu sichern.
+      facts: [f1]
+    - text: Der Bundesrat soll den Richtplan des Kantons Jura prüfen.
+      facts: [f1]
+    - text: Laut Bundesrat ist der Betrieb der Kraftwerke nicht gefährdet.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande au Conseil fédéral de garantir la production d'électricité sur le Doubs et d'examiner le plan directeur du canton du Jura.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de garantir la production d'électricité sur le Doubs et de procéder à un examen critique du plan directeur du canton du Jura.
+      facts: [f1]
+    - text: Selon le développement, le canton du Jura souhaite supprimer le seuil de Bellefontaine du plan directeur.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis que l'adaptation du plan directeur ne compromet pas la poursuite de l'exploitation des centrales existantes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande au Conseil fédéral de sécuriser la production d'électricité sur le Doubs.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner le plan directeur du canton du Jura.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, l'exploitation des centrales n'est pas menacée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di garantire la produzione di energia sul Doubs e di esaminare il piano direttore del Cantone del Giura.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di garantire la produzione di energia elettrica sul Doubs e di esaminare criticamente il piano direttore del Cantone del Giura.
+      facts: [f1]
+    - text: Secondo la motivazione, il Cantone del Giura vuole eliminare la soglia di Bellefontaine dal piano direttore.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che la modifica del piano direttore non metta a rischio l'esercizio delle centrali esistenti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede al Consiglio federale di assicurare la produzione di energia sul Doubs.
+      facts: [f1]
+    - text: Il Consiglio federale deve esaminare il piano direttore del Cantone del Giura.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, l'esercizio delle centrali non è a rischio.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Stromproduktion am Doubs sicherzustellen und den Richtplan des Kantons Jura kritisch zu prüfen.
+  quote: Der Bundesrat wird beauftragt, die Aufrechterhaltung der Stromproduktion am Doubs zu gewährleisten und dazu den Richtplan des Kantons Jura kritisch zu überprüfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Kanton Jura die Bellefontaine-Schwelle aus dem Richtplan streichen will, was auf einem unzureichenden Bericht basiere.
+  quote: Der Kanton Jura veröffentlicht in seiner Pressemitteilung einen Bericht, mit dem er seinen Entscheid, die Bellefontaine-Schwelle am Doubs aus dem Richtplan des Kantons Jura (Blatt 5.10) zu streichen, rechtfertigt.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat gefährdet die Anpassung des Richtplans den Weiterbetrieb bestehender Kraftwerke am Doubs nicht.
+  quote: Der Bundesrat ist der Ansicht, dass die Anpassung des Objektblatts 5.10 Wasserkraft im Richtplan des Kantons Jura den Weiterbetrieb dieser Kraftwerke nicht gefährdet, wie der Motionär befürchtet.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass eine Studie die Produktion für eine Errichtung in einem geschützten Objekt als nicht ausreichend bewertet hat.
+  quote: Diese Studie ist nun zum Schluss gelangt, dass die erwartete Produktion im Hinblick auf das Bundesrecht für eine Errichtung der Anlage in einem Objekt, das im Bundesinventar der Landschaften und Naturdenkmäler von nationaler Bedeutung (BLN) aufgeführt ist, nicht ausreichen würde.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 145 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: a18df91cfea8
+    kindHashes:
+      teaser: 90259b681953
+      summary: 79de0fe0fdec
+      summaryEasy: bdee1b28c2ec
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5141
+      outputTokens: 813
+      seconds: 6.4
+      calls: 3
+      chf: 0.005524
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:13+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:bd6d9c4073905f09
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243228
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8606
+    outputTokens: 1392
+    seconds: 19.0
+    calls: 4
+    chf: 0.002278
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

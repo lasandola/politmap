@@ -1,0 +1,401 @@
+# KI-Texte zu Geschäft 23.039, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230039
+number: '23.039'
+title:
+  de: Bundesgesetz über das nationale System zur Abfrage von Adressen natürlicher Personen (Adressdienstgesetz, ADG)
+  fr: Loi fédérale sur le système national de consultation des adresses des personnes physiques (loi sur le service national des adresses, LSAdr)
+  it: Legge federale sul sistema nazionale di consultazione degli indirizzi delle persone fisiche (Legge sul servizio nazionale degli indirizzi, LSI)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will 2025 einen nationalen Adressdienst einführen.
+      facts: [f1]
+    summary:
+    - text: Der nationale Adressdienst soll bestimmten Verwaltungsstellen und Dritten mit gesetzlichem Auftrag die gesamtschweizerische Abfrage von Adressdaten der Wohnbevölkerung ermöglichen.
+      facts: [f2]
+    - text: Das Bundesamt für Statistik nutzt dafür Personendaten aus kommunalen und kantonalen Einwohnerregistern.
+      facts: [f3]
+    - text: Laut Bundesrat wird der Zugriff abhängig vom Verwendungszweck und dem Datenschutz eingeschränkt.
+      facts: [f4]
+    - text: Die Betriebskosten sollen über Nutzergebühren gedeckt werden, wobei Einwohnerdienste der Gemeinden den Dienst gebührenfrei nutzen können.
+      facts: [f7]
+    summaryEasy:
+    - text: Der Bundesrat will 2025 einen nationalen Adressdienst einführen.
+      facts: [f1]
+    - text: Bestimmte Stellen dürfen damit Adressen der Wohnbevölkerung in der ganzen Schweiz abfragen.
+      facts: [f2]
+    - text: Das Bundesamt für Statistik nutzt dafür Daten aus Registern von Gemeinden und Kantonen.
+      facts: [f3]
+    - text: Der Zugriff ist laut Bundesrat durch Datenschutz und Verwendungszweck eingeschränkt.
+      facts: [f4]
+    - text: Nutzer müssen Gebühren für den Betrieb bezahlen.
+      facts: [f7]
+    - text: Einwohnerdienste der Gemeinden nutzen den Dienst kostenlos.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut introduire un service national des adresses en 2025.
+      facts: [f1]
+    summary:
+    - text: Le service national des adresses doit permettre à certains services administratifs ainsi qu'aux tiers chargés d'un mandat légal de consulter les adresses de la population résidante de toute la Suisse.
+      facts: [f2]
+    - text: L'Office fédéral de la statistique utilise pour cela des données personnelles issues des registres communaux et cantonaux des habitants.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, l'accès sera restreint en fonction de l'utilisation des données et de la protection des données.
+      facts: [f4]
+    - text: Les frais d'exploitation doivent être couverts par des émoluments versés par les utilisateurs, tandis que les services communaux des habitants pourront utiliser le service gratuitement.
+      facts: [f7]
+    summaryEasy:
+    - text: Le Conseil fédéral veut créer un service national des adresses en 2025.
+      facts: [f1]
+    - text: Certaines instances pourront ainsi consulter les adresses de la population en Suisse.
+      facts: [f2]
+    - text: L'Office fédéral de la statistique utilise des données des registres communaux et cantonaux.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, l'accès est limité par la protection des données et le but d'utilisation.
+      facts: [f4]
+    - text: Les utilisateurs doivent payer des émoluments pour le fonctionnement.
+      facts: [f7]
+    - text: Les services communaux des habitants utilisent le service gratuitement.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende introdurre un servizio nazionale degli indirizzi nel 2025.
+      facts: [f1]
+    summary:
+    - text: Il servizio nazionale degli indirizzi deve consentire a determinati servizi amministrativi e a terzi con mandato legale di consultare su scala nazionale i dati relativi agli indirizzi della popolazione residente.
+      facts: [f2]
+    - text: L'Ufficio federale di statistica utilizza a tal fine dati personali provenienti dai registri comunali e cantonali degli abitanti.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, l'accesso sarà limitato in funzione dello scopo di utilizzo e della protezione dei dati.
+      facts: [f4]
+    - text: I costi di esercizio dovrebbero essere coperti da tasse a carico degli utenti, mentre i servizi comunali degli abitanti potranno utilizzare il servizio gratuitamente.
+      facts: [f7]
+    summaryEasy:
+    - text: Il Consiglio federale vuole introdurre un servizio nazionale degli indirizzi nel 2025.
+      facts: [f1]
+    - text: Alcuni uffici potranno consultare gli indirizzi della popolazione in tutta la Svizzera.
+      facts: [f2]
+    - text: L'Ufficio federale di statistica usa dati dei registri di comuni e cantoni.
+      facts: [f3]
+    - text: Secondo il Consiglio federale l'accesso è limitato dalla protezione dei dati e dallo scopo di utilizzo.
+      facts: [f4]
+    - text: Gli utenti devono pagare delle tasse per il funzionamento.
+      facts: [f7]
+    - text: I servizi comunali degli abitanti usano il servizio gratuitamente.
+      facts: [f7]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, im Jahr 2025 einen nationalen Adressdienst (NAD) einzuführen, um die Adressverwaltung zu vereinfachen.
+  quote: Der Bundesrat will 2025 einen nationalen Adressdienst einführen
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der nationale Adressdienst soll es bestimmten Verwaltungsstellen und Dritten mit gesetzlichem Auftrag ermöglichen, Adressdaten der Wohnbevölkerung gesamtschweizerisch abzufragen.
+  quote: Der nationale Adressdienst ermöglicht bestimmten Verwaltungsstellen sowie Dritten mit gesetzlichem Auftrag, die Adressdaten der Wohnbevölkerung gesamtschweizerisch abzufragen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Bundesamt für Statistik (BFS) nutzt für den NAD Personendaten aus kommunalen und kantonalen Einwohnerregistern, die im Rahmen des Registerharmonisierungsgesetzes geliefert werden.
+  quote: Das Bundesamt für Statistik (BFS) verwendet für den NAD die adressrelevanten Teile der Personendaten, die im Rahmen des Registerharmonisierungsgesetzes (RHG) aus den kommunalen und kantonalen Einwohnerregistern quartalsweise an das BFS geliefert werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat wird der Zugriff auf den NAD abhängig vom Verwendungszweck und entsprechend dem Datenschutz eingeschränkt.
+  quote: Der Zugriff auf den NAD wird entsprechend dem Datenschutz und abhängig vom Verwendungszweck eingeschränkt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das BFS ist für die Vergabe der Zugriffsberechtigungen und die Kontrolle der Nutzungsbedingungen zuständig.
+  quote: Das BFS vergibt die Zugriffsberechtigungen und kontrolliert die Einhaltung der Nutzungsbedingungen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Finanzierung des Aufbaus erfolgt durch die Digitale Verwaltung Schweiz (DVS).
+  quote: Der Aufbau des NAD ist ein Projekt der Digitalen Verwaltung Schweiz (DVS) und wird durch diese finanziert.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Betriebskosten des NAD sollen über Nutzergebühren gedeckt werden, wobei die Einwohnerdienste der Gemeinden eine gebührenfreie Nutzung erhalten.
+  quote: Die Betriebskosten des NAD sollen durch Gebühren der Nutzer vollständig gedeckt werden. Die Einwohnerdienste der Gemeinden, die die Adressdaten in den Einwohnerregistern pflegen, können den NAD gebührenfrei nutzen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 646 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 629 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 5a4cf9dde589
+    kindHashes:
+      teaser: 6f3ab2053b7f
+      summary: 208215813f79
+      summaryEasy: 379b6ceb0ee7
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 13462
+      outputTokens: 3896
+      seconds: 31.3
+      calls: 7
+      chf: 0.019765
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Certaines instances»: Der deutsche Satz sagt ''Bestimmte Stellen'', die Übersetzung lässt ''Wohnbevölkerung'' und ''in der ganzen Schweiz'' weg.'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«des registres communaux et cantonaux»: Der deutsche Satz sagt ''Registern von Gemeinden und Kantonen'', die Übersetzung lässt ''Personendaten'' und ''Einwohner-'' weg.'
+      kind: omission
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz hat ''laut Bundesrat'' nicht als explizite Zuschreibung am Satzanfang, sondern eingebettet; wichtiger: Der deutsche Satz sagt ''ist eingeschränkt'', die Übersetzung sagt ''est limité'' im Präsens, was korrekt ist, aber die Positionierung von ''Selon le Conseil fédéral'' am Anfang statt ''Der Zugriff ist laut Bundesrat'' ändert die Struktur. Nein, die eigentliche Änderung: Der deutsche Satz sagt ''Der Zugriff ist laut Bundesrat durch Datenschutz und Verwendungszweck eingeschränkt'' - die Übersetzung sagt ''l''accès est limité par la protection des données et le but d''utilisation'' - ''par'' statt ''durch'' ist ok. Aber ''Selon le Conseil fédéral'' am Anfang statt eingebettet ist Stil. Warte: Der deutsche Satz ist ''Der Zugriff ist laut Bundesrat durch Datenschutz und Verwendungszweck eingeschränkt.'' - die Übersetzung macht daraus ''Selon le Conseil fédéral, l''accès est limité par la protection des données et le but d''utilisation.'' Das ist inhaltlich gleich. Aber: ''limité'' vs ''eingeschränkt'' ist ok. Hmm, doch ''Selon'' am Anfang ist nur Stil. Verdict ok? Nein, warte: Der deutsche Satz sagt ''Der Zugriff ist... eingeschränkt'', die Übersetzung ''l''accès est... limité'' - Präsens vs Präsens, passiv. Aber: ''par la protection des données et le but d''utilisation'' - die Reihenfolge ist vertauscht, aber das ist keine Tatsachenänderung. Ich ändere zu ok. Warte, nochmal prüfen: ''Der Zugriff ist laut Bundesrat durch Datenschutz und Verwendungszweck eingeschränkt'' vs ''Selon le Conseil fédéral, l''accès est limité par la protection des données et le but d''utilisation''. ''limité'' ist schwächer als ''eingeschränkt''? Nein, beides ok. ''par'' vs ''durch'' - beides Mittel. Ich ändere zu ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dati»: Der deutsche Satz sagt ''Personendaten'', die Übersetzung lässt ''personali'' weg und sagt nur ''dati''.'
+      kind: omission
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:06+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:26f7c17d2177486e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230039
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121054'
+    business: 20230039
+    de:
+      name: Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter
+      abbreviation: EDÖB
+    fr:
+      name: Préposé fédéral à la protection des données et à la transparence
+      abbreviation: PFPDT
+    it:
+      name: Incaricato federale della protezione dei dati e della trasparenza
+      abbreviation: IFPDT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15205
+    outputTokens: 1991
+    seconds: 28.2
+    calls: 7
+    chf: 0.003837
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«um die Adressverwaltung zu vereinfachen»: Die Zitate und amtlichen Angaben nennen keinen solchen Zweck der Vereinfachung der Adressverwaltung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«durch den Datenschutz»: Das Zitat sagt: Der Zugriff wird ''entsprechend dem Datenschutz und abhängig vom Verwendungszweck eingeschränkt'' – nicht nur durch den Datenschutz, sondern auch vom Verwendungszweck.'
+    previous:
+      de.teaser.1: Der Bundesrat will 2025 einen nationalen Adressdienst einführen, um die Adressverwaltung zu vereinfachen.
+      de.summaryEasy.4: Der Zugriff ist laut Bundesrat durch den Datenschutz eingeschränkt.
+    changedSentences: 2
+    retranslated: [fr.teaser.1, fr.summaryEasy.4, it.teaser.1, it.summaryEasy.4]

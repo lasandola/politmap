@@ -1,0 +1,344 @@
+# KI-Texte zu Geschäft 25.3004, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253004
+number: '25.3004'
+title:
+  de: Schaffung der gesetzlichen Grundlagen zur Verbesserung des Verkehrsmanagements auf den Nord-Süd-Achsen
+  fr: Créer les bases légales visant à améliorer la gestion du trafic sur les axes nord-sud
+  it: Creazione delle basi legali per migliorare la gestione della viabilità lungo gli assi nord-sud
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt gesetzliche Grundlagen für temporäre Fahrverbote für den Ausweichverkehr auf Kantonsstrassen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Grundlagen, damit betroffene Kantone bei starker Überlastung temporäre Fahrverbote für den Ausweichverkehr auf bestimmten Kantonsstrassen erlassen können.
+      facts: [f1]
+    - text: Laut Begründung ist es das Ziel, die lokale Bevölkerung auf den Nord-Süd-Strassenachsen N2 und N13 vor unerwünschtem Ausweichverkehr zu schützen.
+      facts: [f2]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für den Verkehr.
+      facts: [f1]
+    - text: Kantone sollen bei starkem Verkehr Fahrverbote auf Kantonsstrassen erlassen können.
+      facts: [f1]
+    - text: Laut Begründung soll das die Menschen an den Achsen N2 und N13 schützen.
+      facts: [f2]
+    - text: Die Ablehnung der Motion wird beantragt.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande des bases légales pour des interdictions temporaires de circuler pour le trafic d’évitement.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation des bases légales afin que les cantons concernés puissent, en cas de surcharge, édicter des interdictions temporaires de circuler pour le trafic d’évitement sur certaines routes cantonales.
+      facts: [f1]
+    - text: Selon le développement, l’objectif est de protéger la population locale sur les axes nord-sud N2 et N13 contre le trafic d’évitement indésirable.
+      facts: [f2]
+    - text: Le rejet de la motion est proposé.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour le trafic.
+      facts: [f1]
+    - text: Les cantons pourraient interdire la circulation sur des routes cantonales en cas de fort trafic.
+      facts: [f1]
+    - text: Selon le développement, cela doit protéger les gens sur les axes N2 et N13.
+      facts: [f2]
+    - text: Le rejet de la motion est proposé.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede basi legali per divieti temporanei di circolazione per il traffico parassitario sulle strade cantonali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento delle basi legali affinché i Cantoni interessati, in caso di forti congestionamenti, possano emanare divieti temporanei di circolazione per il traffico parassitario su determinati tratti di strade cantonali.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obiettivo è tutelare la popolazione locale lungo gli assi nord-sud H2 e H13 da un riversamento indesiderato di traffico.
+      facts: [f2]
+    - text: Si propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per il traffico.
+      facts: [f1]
+    - text: I Cantoni dovrebbero poter emanare divieti di circolazione sulle strade cantonali.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve proteggere le persone sugli assi H2 e H13.
+      facts: [f2]
+    - text: Si propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, damit betroffene Kantone bei starker Überlastung temporäre Fahrverbote für den Ausweichverkehr auf bestimmten Kantonsstrassen erlassen können.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen und verordnungstechnischen Grundlagen so anzupassen, dass die vom Ausweichverkehr auf den Nord-Süd-Transitachsen betroffenen Kantone bei starker Überlastung die Möglichkeit erhalten, auch auf Streckenabschnitten der Kantonsstrassen, die der Durchgangsstrassenverordnung (DSV) unterliegen, temporäre Fahrverbote für den Ausweichverkehr zu erlassen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Massnahme soll die lokale Bevölkerung auf den Nord-Süd-Strassenachsen N2 und N13 vor unerwünschtem Ausweichverkehr schützen.
+  quote: Ziel dieser Massnahme ist es, die lokale Bevölkerung bei starker Verkehrsüberlastung auf den beiden wichtigen Nord-Süd-Strassenachsen (N2 und N13) vor unerwünschtem Ausweichverkehr zu schützen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Kantone Uri, Graubünden und Tessin sollen in Abstimmung mit dem ASTRA die Möglichkeit erhalten, die Kantonsstrassen H2 und H13 temporär für den Ausweichverkehr zu sperren, wobei Anwohner und Zubringer ausgenommen bleiben.
+  quote: Die Kantone Uri, Graubünden und Tessin sollen in besonders prekären Situationen und in Abstimmung mit dem ASTRA die Möglichkeit erhalten, die betroffenen Strecken der Kantonsstrassen H2 und H13 temporär für den Ausweichverkehr zu sperren, wobei Anwohner und Zubringer ausgenommen bleiben.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung verhindert die Durchgangsstrassenverordnung derzeit temporäre Fahrverbote auf den Hauptstrassen der Gotthard- und San-Bernardino-Achse.
+  quote: Allerdings verweist der Bundesrat auch auf die Durchgangsstrassenverordnung, die temporäre Fahrverbote auf den beiden betroffenen Hauptstrassen der Gotthard- und San-Bernardino-Achse derzeit verhindert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass die beantragte Ausnahmeregelung nicht nur auf die H2 und die H13 beschränkt werden könnte, da auch im Mittelland viele Gemeinden von Ausweichverkehr betroffen sind.
+  quote: Zudem ist zu berücksichtigen, dass auch im Mittelland viele Gemeinden und Agglomerationen täglich von Ausweichverkehr betroffen sind. Die mit der Motion beantragte Ausnahmeregelung könnte aus Sicht des Bundesrates deshalb nicht auf die H2 und die H13 beschränkt werden.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b0ed61cb7a1d
+    kindHashes:
+      teaser: f917d1c9ac43
+      summary: e6533996fc69
+      summaryEasy: 09878154afd9
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12249
+      outputTokens: 1894
+      seconds: 9.6
+      calls: 7
+      chf: 0.013031
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«H2 e H13»: Der deutsche Satz sagt N2 und N13, nicht H2 und H13'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dovrebbero poter»: Der deutsche Satz sagt ''sollen bei starkem Verkehr'', die Übersetzung lässt ''bei starkem Verkehr'' weg'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«H2 e H13»: Der deutsche Satz sagt N2 und N13, nicht H2 und H13'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3867941ab0cc3b8f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253004
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: authors.canton
+    key: '1661022'
+    business: 20230310
+    de:
+      name: Uri
+      abbreviation: UR
+    fr:
+      name: Uri
+      abbreviation: UR
+    it:
+      name: Uri
+      abbreviation: UR
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121023'
+    business: 20204339
+    de:
+      name: Bundesamt für Strassen
+      abbreviation: ASTRA
+    fr:
+      name: Office fédéral des routes
+      abbreviation: OFROU
+    it:
+      name: Ufficio federale delle strade
+      abbreviation: USTRA
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18762
+    outputTokens: 2007
+    seconds: 26.5
+    calls: 8
+    chf: 0.004555
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat»: Der Antragsteller der Ablehnung ist laut amtlichen Angaben nicht genannt; das Zitat (responseProposal) enthält nur «Ablehnung» ohne Urheberschaft. Die amtlichen Angaben nennen als zuständige Behörde das UVEK, nicht den Bundesrat als Antragsteller.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat»: Der Antragsteller der Ablehnung ist laut amtlichen Angaben nicht genannt; das Zitat (responseProposal) enthält nur «Ablehnung» ohne Urheberschaft. Die amtlichen Angaben nennen als zuständige Behörde das UVEK, nicht den Bundesrat als Antragsteller.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.4: Der Bundesrat beantragt die Ablehnung der Motion.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

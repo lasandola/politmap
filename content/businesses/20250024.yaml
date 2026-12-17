@@ -1,0 +1,355 @@
+# KI-Texte zu Geschäft 25.024, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250024
+number: '25.024'
+title:
+  de: Kriegsmaterialgesetzes (Aufnahme einer Abweichungskompetenz für den Bundesrat). Änderung
+  fr: Loi fédérale sur le matériel de guerre (introduction d’une compétence dérogatoire pour le Conseil fédéral). Modification
+  it: Legge federale sul materiale bellico (introduzione di una facoltà di deroga per il Consiglio federale). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Kompetenz erhalten, unter bestimmten Bedingungen von Bewilligungskriterien für Auslandsgeschäfte abzuweichen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, bei ausserordentlichen Umständen und zur Wahrung der Schweizer Interessen von den Bewilligungskriterien für Auslandsgeschäfte abweichen zu dürfen.
+      facts: [f1]
+    - text: Dies könnte etwa dazu dienen, die Ausfuhr von Einzelteilen und Baugruppen bei industrieller Zusammenarbeit mit in Konflikte verwickelten Partnerstaaten aufrechtzuerhalten.
+      facts: [f3]
+    - text: Eine solche Abweichung darf nur für einen begrenzten Zeitraum erfolgen und erfordert den Einbezug des Parlaments.
+      facts: [f5]
+    - text: Internationale Verpflichtungen wie der Vertrag über den Waffenhandel und das humanitäre Völkerrecht müssen weiterhin erfüllt werden.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will eine neue Kompetenz.
+      facts: [f1]
+    - text: Er möchte bei besonderen Umständen von Regeln für Auslandsgeschäfte abweichen.
+      facts: [f1]
+    - text: Das hilft bei der Zusammenarbeit mit Partnerstaaten in bewaffneten Konflikten.
+      facts: [f3]
+    - text: Die Abweichung gilt nur für eine begrenzte Zeit.
+      facts: [f5]
+    - text: Das Parlament wird bei dieser Entscheidung einbezogen.
+      facts: [f5]
+    - text: Internationale Verträge und das Völkerrecht müssen trotzdem eingehalten werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut pouvoir s'écarter, sous certaines conditions, des critères d'autorisation pour les affaires avec l'étranger.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose de pouvoir s'écarter des critères d'autorisation pour les affaires avec l'étranger en cas de circonstances exceptionnelles et pour sauvegarder les intérêts du pays.
+      facts: [f1]
+    - text: Cela pourrait servir, par exemple, à maintenir l'exportation de pièces détachées et d'éléments d'assemblage dans le cadre de collaborations industrielles avec des États partenaires impliqués dans des conflits.
+      facts: [f3]
+    - text: Une telle dérogation ne peut intervenir que pour une période limitée et requiert l'implication du Parlement.
+      facts: [f5]
+    - text: Les obligations internationales, telles que le Traité sur le commerce des armes et le droit international humanitaire, doivent continuer d'être respectées.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une nouvelle compétence.
+      facts: [f1]
+    - text: Il veut s'écarter de règles pour les affaires avec l'étranger dans certains cas.
+      facts: [f1]
+    - text: Cela aide pour la collaboration avec des États partenaires en conflit armé.
+      facts: [f3]
+    - text: La dérogation ne vaut que pour un temps limité.
+      facts: [f5]
+    - text: Le Parlement est impliqué dans cette décision.
+      facts: [f5]
+    - text: Les traités internationaux et le droit international doivent être respectés.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole ottenere la competenza di derogare, a certe condizioni, ai criteri di autorizzazione per affari con l'estero.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di poter derogare ai criteri di autorizzazione per affari con l'estero in presenza di eventi straordinari e per la salvaguardia degli interessi della Svizzera.
+      facts: [f1]
+    - text: Ciò potrebbe servire, ad esempio, a mantenere l'esportazione di singoli componenti e di assemblaggi nel quadro di collaborazioni industriali con Stati partner coinvolti in conflitti.
+      facts: [f3]
+    - text: Una tale deroga può avvenire solo per un periodo limitato e richiede il coinvolgimento del Parlamento.
+      facts: [f5]
+    - text: Gli obblighi internazionali, come il Trattato sul commercio delle armi e il diritto internazionale umanitario, devono continuare a essere rispettati.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una nuova competenza.
+      facts: [f1]
+    - text: Vuole derogare alle regole per affari con l'estero in circostanze particolari.
+      facts: [f1]
+    - text: Questo aiuta la collaborazione con Stati partner in conflitti armati.
+      facts: [f3]
+    - text: La deroga vale solo per un tempo limitato.
+      facts: [f5]
+    - text: Il Parlamento viene coinvolto in questa decisione.
+      facts: [f5]
+    - text: I trattati internazionali e il diritto internazionale devono essere comunque rispettati.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, dem Bundesrat die Kompetenz zu geben, bei ausserordentlichen Umständen und zur Wahrung der Schweizer Interessen von den Bewilligungskriterien für Auslandsgeschäfte abzuweichen.
+  quote: Mit der Vorlage soll dem Bundesrat neu die Kompetenz eingeräumt werden, im Falle ausserordentlicher Umstände und zur Wahrung der Interessen der Schweiz von den Bewilligungskriterien für Auslandsgeschäfte abzuweichen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die neue Kompetenz könnte beispielsweise genutzt werden, um die Ausfuhr von Einzelteilen und Baugruppen im Rahmen industrieller Zusammenarbeit mit Partnerstaaten aufrechtzuerhalten, die in bewaffnete Konflikte verwickelt sind.
+  quote: Die dem Bundesrat im Rahmen dieser KMG-Revision eingeräumte neue Kompetenz könnte zum Beispiel erforderlich werden, um im Rahmen der industriellen Zusammenarbeit zwischen Schweizer Zulieferbetrieben und Rüstungsunternehmen in Partnerstaaten, die plötzlich in einen bewaffneten Konflikt verwickelt sind, die Ausfuhr bestimmter Einzelteile und Baugruppen aufrechtzuerhalten.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Trotz der neuen Kompetenz muss der Bundesrat die internationalen Verpflichtungen der Schweiz, wie den Vertrag über den Waffenhandel und das humanitäre Völkerrecht, erfüllen.
+  quote: Der Bundesrat wäre weiterhin gehalten, die aussenpolitischen Grundsätze der Schweiz zu wahren und ihre internationalen Verpflichtungen zu erfüllen. Diese Verpflichtungen beinhalten insbesondere den Vertrag über den Waffenhandel, das Neutralitätsrecht, das humanitäre Völkerrecht und die Menschenrechte.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Eine Abweichung von den Bewilligungskriterien darf nur für einen begrenzten Zeitraum erfolgen und erfordert den Einbezug des Parlaments.
+  quote: Der Bundesrat dürfte nur für einen begrenzten Zeitraum von den Bewilligungskriterien abweichen. Sollte die Abweichungskompetenz zur Anwendung kommen, wird auch das Parlament einbezogen, sodass es seiner Aufsichtsrolle über die Exekutive vollumfänglich nachkommen kann.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 666 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 625 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 2178b9e73ed2
+    kindHashes:
+      teaser: c882aaaad0aa
+      summary: 2d17c932d1e7
+      summaryEasy: 48c3a88bba1d
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6267
+      outputTokens: 1597
+      seconds: 10.8
+      calls: 3
+      chf: 0.008551
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«aide»: Der deutsche Satz sagt ''Das hilft'', was eine Aussage über den Nutzen ist; die Übersetzung sagt dasselbe, aber der deutsche Originalsatz in der Begründung lautet ''Dies könnte etwa dazu dienen'' – hier ist ''hilft'' stärker als ''könnte dienen''. Allerdings: Der deutsche Satz für diesen Eintrag lautet explizit ''Das hilft bei der Zusammenarbeit'', was mit ''Cela aide'' übereinstimmt. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«mantenere»: Der deutsche Satz sagt «aufrechtzuerhalten» (aufrechterhalten), nicht «mantenere» (beibehalten/erhalten). Die Bedeutung ist ähnlich, aber die Übersetzung fügt keine neue Tatsache hinzu – doch «mantenere» impliziert «weiterführen», was «aufrechtzuerhalten» entspricht. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«aiuta»: Der deutsche Satz sagt «hilft bei der Zusammenarbeit» (unterstützt/ist hilfreich), die Übersetzung sagt «Questo aiuta» (Dies hilft). Die Bedeutung ist ähnlich, aber «Das hilft bei der Zusammenarbeit» ist etwas anderes als «Dies unterstützt die Zusammenarbeit». Doch «hilft» und «aiuta» sind äquivalent. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«I trattati internazionali e il diritto internazionale»: Der deutsche Satz sagt «Internationale Verträge und das Völkerrecht», die Übersetzung sagt «I trattati internazionali e il diritto internazionale». «Diritto internazionale» umfasst mehr als «humanitäres Völkerrecht» – aber im deutschen Original steht «Völkerrecht», nicht «humanitäres Völkerrecht». Der deutsche Satz in summaryEasy.6 lautet «Internationale Verträge und das Völkerrecht», was «diritto internazionale» entspricht. Kein Widerspruch.'
+      kind: subject
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Abweichungskompetenz es ermöglichen, die Ausfuhrpolitik für Kriegsmaterial an geopolitische Gegebenheiten anzupassen und die industrielle Kapazität im Inland für die Landesverteidigung zu erhalten.
+  quote: Die Abweichungskompetenz soll dem Bundesrat einen Handlungsspielraum bieten, um die Ausfuhrpolitik für Kriegsmaterial an sich ändernde geopolitische Gegebenheiten anpassen zu können. Dies würde es ermöglichen, die aussen- oder sicherheitspolitischen Interessen der Schweiz zu wahren. Zudem liesse sich dadurch eine an die Bedürfnisse der Schweizer Landesverteidigung angepasste industrielle Kapazität im Inland aufrechterhalten.
+  reason: Zitat hat 428 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:03+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:88f92aea91cd2f07
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250024
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8544
+    outputTokens: 1834
+    seconds: 25.3
+    calls: 4
+    chf: 0.002442
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

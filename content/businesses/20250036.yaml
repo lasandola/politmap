@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 25.036, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250036
+number: '25.036'
+title:
+  de: Militärgesetz, Verordnung der Bundesversammlung über die Verwaltung der Armee und Armeeorganisation. Änderung
+  fr: Loi sur l’armée, ordonnance de l’Assemblée fédérale concernant l’administration de l’armée et organisation de l’armée. Modification
+  it: Legge militare, ordinanza dell’Assemblea federale sull’amministrazione dell’esercito e organizzazione dell’esercito. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Rekrutenschulen und Wiederholungskurse flexibler und milizfreundlicher gestalten.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, Rekrutenschulen je nach Ausbildungsbedürfnissen der Truppengattungen kürzer als 18 Wochen zu gestalten.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will die Ausbildung in der Armee flexibler machen.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut organiser les écoles de recrues et les cours de répétition de manière plus flexible et pratique.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention de rendre les écoles de recrues plus courtes que 18 semaines, selon les besoins de formation des différentes armes.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut rendre la formation dans l'armée plus flexible.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole rendere le scuole reclute e i corsi di ripetizione più flessibili e conformi al sistema di milizia.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende rendere le scuole reclute più brevi di 18 settimane, a seconda delle esigenze d'istruzione delle diverse Armi.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole rendere più flessibile l'istruzione nell'esercito.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Rekrutenschulen und Wiederholungskurse flexibler und milizfreundlicher zu gestalten.
+  quote: Mit der Vorlage gestaltet er die Rekrutenschule sowie die Wiederholungskurse flexibler und milizfreundlicher
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen Rekrutenschulen je nach Ausbildungsbedürfnissen der Truppengattungen kürzer als 18 Wochen dauern können.
+  quote: Die Vorlage sieht vor, dass nicht mehr alle Rekrutenschulen 18 Wochen dauern müssen, sondern diese entsprechend den Ausbildungsbedürfnissen der verschiedenen Truppengattungen auch kürzer ausfallen können.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Austausch und die Kommunikation zwischen der Armee und ihren Angehörigen sollen langfristig vollständig digitalisiert werden.
+  quote: Der Austausch und Schriftverkehr zwischen der Armee und ihren Angehörigen wird längerfristig vollkommen digitalisiert.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Instrument der Requisition soll erweitert werden, um auch Immaterialgüter, Arbeits- und Dienstleistungen sowie beherrschbare Naturkräfte wie Strom und Daten zu erfassen.
+  quote: Mit der Änderung des Militärgesetzes können nun auch beherrschbare Naturkräfte (zum Beispiel Strom, Daten und Funkfrequenzen), Immaterialgüter sowie Arbeits- und Dienstleistungen requiriert werden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Grundzüge von Kompensationsgeschäften bei Rüstungsbeschaffungen im Ausland sollen rechtlich im Militärgesetz verankert werden.
+  quote: Die Voraussetzungen, die Grenzen und die Kontrolle von Kompensationsgeschäften bei Rüstungsbeschaffungen im Ausland sind heute nicht formell geregelt. Deren Grundzüge werden im Militärgesetz nun rechtlich verankert.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht eine Übergangsbestimmung vor, die es dem Bundesrat erlaubt, den Effektivbestand der Armee für maximal fünf Jahre zu überschreiten.
+  quote: Die Revision enthält zudem eine Übergangsbestimmung, die es dem Bundesrat erlaubt, den Effektivbestand der Armee während längstens fünf Jahren zu überschreiten.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 47.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 96d5ef28a3c2
+    kindHashes:
+      teaser: 7cc04bf199b0
+      summary: 269a4bf188a3
+      summaryEasy: f726bca752e0
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 3989
+      outputTokens: 355
+      seconds: 2.8
+      calls: 3
+      chf: 0.003458
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«pratique»: Der deutsche Satz sagt «milizfreundlicher», nicht «pratique/praktischer». «Milizfreundlich» ist ein spezifischer Begriff mit politischer Bedeutung, «pratique» ist eine allgemeinere, unterschiedliche Nuance.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:05+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:826a5bde0bd25178
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250036
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentOffices.office
+    key: '1121076'
+    business: 20250036
+    de:
+      name: Gruppe Verteidigung
+    fr:
+      name: Groupement Défense
+    it:
+      name: Aggruppamento Difesa
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9588
+    outputTokens: 905
+    seconds: 11.1
+    calls: 4
+    chf: 0.00228
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

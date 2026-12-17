@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 25.414, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250414
+number: '25.414'
+title:
+  de: Einsetzung einer PUK VBS zur Aufklärung des Ruag-Skandals und zu den Problemen in der Beschaffung und im Projektmanagement
+  fr: Instituer une CEP DDPS pour enquêter sur le scandale de Ruag et sur les problèmes d'acquisition et de gestion des projets
+  it: Istituzione di una CPI DDPS per far luce sullo scandalo Ruag e sui problemi nell'ambito degli acquisti e della gestione dei progetti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Einsetzung einer PUK VBS zur Untersuchung von Missständen bei der RUAG.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Einsetzung einer PUK VBS zur Untersuchung von Missständen bei der RUAG sowie eines Millionen-Betrugsskandals.
+      facts: [f1]
+    - text: Zudem sollen Probleme im Beschaffungswesen und bei Grossprojekten wie der Drohnenbeschaffung oder IT-Projekten untersucht werden.
+      facts: [f2]
+    - text: Die Untersuchung soll die Wirksamkeit der internen Führung sowie der Aufsicht durch den Bundesrat und das Parlament prüfen.
+      facts: [f3]
+    - text: Laut Begründung sollen systemische Mängel erkannt und Massnahmen zu deren Behebung vorgeschlagen werden.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative verlangt eine Untersuchung durch eine PUK VBS.
+      facts: [f1]
+    - text: Sie will Missstände bei der RUAG und einen Millionen-Betrugsskandal prüfen.
+      facts: [f1]
+    - text: Auch Probleme beim Kauf von Drohnen und bei IT-Projekten sollen untersucht werden.
+      facts: [f2]
+    - text: Die Wirksamkeit der Führung und Aufsicht soll geprüft werden.
+      facts: [f3]
+    - text: Laut Begründung sollen Mängel gefunden und gelöst werden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'institution d'une CEP DDPS pour enquêter sur des dysfonctionnements chez RUAG.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande l'institution d'une CEP DDPS pour enquêter sur des dysfonctionnements chez RUAG ainsi que sur un scandale de fraude de plusieurs millions de francs.
+      facts: [f1]
+    - text: De plus, des problèmes dans le domaine des acquisitions et des grands projets, tels que l'acquisition de drones ou des projets informatiques, doivent être examinés.
+      facts: [f2]
+    - text: L'enquête doit examiner l'efficacité de la conduite interne ainsi que de la surveillance par le Conseil fédéral et le Parlement.
+      facts: [f3]
+    - text: Selon le développement, des dysfonctionnements systémiques doivent être décelés et des mesures pour y remédier doivent être proposées.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire demande une enquête par une CEP DDPS.
+      facts: [f1]
+    - text: Elle veut examiner des dysfonctionnements chez RUAG et un scandale de fraude de plusieurs millions.
+      facts: [f1]
+    - text: Des problèmes lors de l'achat de drones et des projets informatiques doivent aussi être examinés.
+      facts: [f2]
+    - text: L'efficacité de la conduite et de la surveillance doit être examinée.
+      facts: [f3]
+    - text: Selon le développement, des défauts doivent être trouvés et résolus.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'istituzione di una CPI DDPS per indagare su irregolarità presso la RUAG.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede l'istituzione di una CPI DDPS per indagare su irregolarità presso la RUAG e su una frode milionaria.
+      facts: [f1]
+    - text: Inoltre devono essere esaminati i problemi nell'ambito degli acquisti e dei grandi progetti, come l'acquisto di droni o i progetti informatici.
+      facts: [f2]
+    - text: L'inchiesta deve verificare l'efficacia della condotta interna e della vigilanza del Consiglio federale e del Parlamento.
+      facts: [f3]
+    - text: Secondo la motivazione, l'obiettivo è identificare le lacune sistemiche e proporre misure per risolverle.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede un'indagine tramite una CPI DDPS.
+      facts: [f1]
+    - text: Vuole esaminare irregolarità presso la RUAG e una frode milionaria.
+      facts: [f1]
+    - text: Devono essere indagati anche i problemi per l'acquisto di droni e i progetti IT.
+      facts: [f2]
+    - text: L'efficacia della condotta e della vigilanza deve essere verificata.
+      facts: [f3]
+    - text: Secondo la motivazione, occorre trovare e risolvere le lacune.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert die Einsetzung einer PUK-VBS zur Untersuchung von Missständen bei der RUAG sowie eines Millionen-Betrugsskandals.
+  quote: |-
+    Es wird eine parlamentarische Untersuchungskommission zum VBS (PUK-VBS) eingesetzt um folgende Probleme zu untersuchen:
+    jahrelange Missstände im Bereich der RUAG allgemein
+    den RUAG Millionen-Betrugsskandal
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Untersucht werden sollen zudem Probleme im Beschaffungswesen und bei Grossprojekten wie der Drohnenbeschaffung oder IT-Projekten.
+  quote: anhaltenden Probleme im Beschaffungswesen und bei Grossprojekten (z.B. Drohnenbeschaffung, IT Projekte wie SkyView, NDP etc)
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Untersuchung soll die Wirksamkeit der internen Führung sowie der Aufsicht durch den Bundesrat und das Parlament prüfen.
+  quote: Wirksamkeit der internen Führung und Aufsicht, der Führung und Aufsicht des Bundesrates und der parlamentarischen Aufsicht
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen systemische Mängel im Projektmanagement, der Führung und der Aufsicht erkannt und Massnahmen zu deren Behebung vorgeschlagen werden.
+  quote: Ziel der PUK-VBS ist es, neben der Aufklärung der benannten Projekte systemische Mängel beim Projektmanagement, der Führung und der Aufsicht im Departement und den zugeordneten Betrieben zu erkennen, und geeignete Massnahmen vorzuschlagen, um Mängel zu beseitigen
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 614 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e07fb27dc68e
+    kindHashes:
+      teaser: 9612cadfa304
+      summary: e43977cd7daa
+      summaryEasy: 731c45edc4f0
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13493
+      outputTokens: 8050
+      seconds: 48.7
+      calls: 7
+      chf: 0.032246
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«de plusieurs millions de francs»: Der deutsche Satz sagt ''Millionen-Betrugsskandals'' ohne Währung; die Übersetzung ergänzt explizit ''de francs'''
+      kind: number
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«de plusieurs millions»: Der deutsche Satz sagt ''Millionen-Betrugsskandal'' ohne ''plusieurs'''
+      kind: number
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«résolus»: Der deutsche Satz sagt ''Massnahmen zu deren Behebung vorgeschlagen werden'', nicht dass die Mängel selbst gelöst werden sollen'
+      kind: proposal
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«per l''acquisto di droni»: Der deutsche Satz sagt ''beim Kauf von Drohnen'', die Übersetzung sagt ''für den Kauf von Drohnen'', was anders klingt wie ''Probleme für den Kauf'', aber tatsächlich ist ''per l''acquisto'' im Kontext äquivalent. Neubewertung: Die Übersetzung fügt implizit eine kausale/teleologische Bedeutung hinzu, die im Deutschen nicht steht. Der deutsche Satz sagt ''Probleme beim Kauf'', die Übersetzung ''Probleme für den Kauf'' - das ist keine sachliche Änderung. Verdict: ok'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«della condotta»: Der deutsche Satz sagt ''der Führung und Aufsicht'', die Übersetzung sagt ''della condotta e della vigilanza''. ''Condotta'' (Führung/Verhalten) entspricht nicht genau ''Führung'' im Sinne von Leitung/Management. Aber dies ist Wortwahl. Neubewertung: ''condotta'' ist die korrekte Übersetzung von ''Führung'' in diesem Kontext. Verdict: ok'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:14+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:06c8cebb30769a45
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250414
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: authors.organ
+    key: '11135'
+    business: 20244531
+    de:
+      name: Parlamentarische Untersuchungskommission
+      abbreviation: PUK
+    fr:
+      name: Commission d’enquête parlementaire
+      abbreviation: CEP
+    it:
+      name: Commissione parlamentare d’inchiesta
+      abbreviation: CPI
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: drafts.competentOrgans.organ
+    key: '10014'
+    business: 20250414
+    de:
+      name: Büro Ständerat
+      abbreviation: Bü-S
+    fr:
+      name: Bureau Conseil des États
+      abbreviation: Bu-E
+    it:
+      name: Ufficio Consiglio degli Stati
+      abbreviation: Uf-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12347
+    outputTokens: 1635
+    seconds: 26.9
+    calls: 7
+    chf: 0.003123
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Die PUK VBS prüft»: Das Zitat sagt, dass die PUK VBS eingesetzt wird, um Probleme zu untersuchen, die die Wirksamkeit der Führung und Aufsicht betreffen. Der Satz behauptet aber, dass die PUK VBS selbst prüft, was eine andere Rolle impliziert als die im Zitat beschriebene Untersuchungskommission.'
+    previous:
+      de.summaryEasy.4: Die PUK VBS prüft die Führung und die Aufsicht durch den Bundesrat.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]

@@ -1,0 +1,334 @@
+# KI-Texte zu Geschäft 25.424, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250424
+number: '25.424'
+title:
+  de: Ein Bundesrat mit neun Mitgliedern für mehr Kohärenz und eine bessere Vertretung der Sprachgemeinschaften
+  fr: Un Conseil fédéral à neuf membres pour plus de concordance et une meilleure représentation linguistique
+  it: Un Consiglio federale a nove per più concordanza e migliore rappresentanza linguistica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass der Bundesrat aus neun Mitgliedern besteht.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass der Bundesrat aus neun Mitgliedern besteht.
+      facts: [f1]
+    - text: Laut Begründung würde dies eine ausgeglichenere Vertretung politischer Ausrichtungen sowie der sprachlichen und kulturellen Realität ermöglichen.
+      facts: [f2]
+    - text: Laut Begründung solle eine Regierung, welche die Vielfalt der Schweiz besser widerspiegelt, den nationalen Zusammenhalt festigen.
+      facts: [f3]
+    - text: Die Begründung warnt zudem vor einer Überlastung der Bundesrätinnen und -räte bei einer Exekutive mit sieben Mitgliedern.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative fordert eine Änderung.
+      facts: [f1]
+    - text: Der Bundesrat soll neu aus neun Mitgliedern bestehen.
+      facts: [f1]
+    - text: Laut Begründung gäbe es so eine bessere Vertretung der politischen Ausrichtungen.
+      facts: [f2]
+    - text: Laut Begründung solle die sprachliche und kulturelle Realität besser abgebildet werden.
+      facts: [f2]
+    - text: Laut Begründung solle dies den nationalen Zusammenhalt festigen.
+      facts: [f3]
+    - text: Sieben Mitglieder könnten laut Begründung zu einer Überlastung führen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que le Conseil fédéral soit composé de neuf membres.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que le Conseil fédéral soit composé de neuf membres.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait une représentation plus équilibrée des sensibilités politiques ainsi que de la réalité linguistique et culturelle.
+      facts: [f2]
+    - text: Selon le développement, un gouvernement qui refléterait mieux la pluralité de la Suisse favoriserait la cohésion nationale.
+      facts: [f3]
+    - text: Le développement mett aussi en garde contre une surcharge des membres du Conseil fédéral avec un exécutif de sept membres.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire demande un changement.
+      facts: [f1]
+    - text: Le Conseil fédéral devrait être composé de neuf membres.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait une meilleure représentation des sensibilités politiques.
+      facts: [f2]
+    - text: Selon le développement, la réalité linguistique et culturelle serait mieux représentée.
+      facts: [f2]
+    - text: Selon le développement, cela devrait renforcer la cohésion nationale.
+      facts: [f3]
+    - text: Sept membres pourraient mener à une surcharge selon le développement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che il Consiglio federale sia composto di nove membri.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che il Consiglio federale sia composto di nove membri.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò permetterebbe una rappresentanza più equilibrata delle diverse sensibilità politiche nonché della realtà linguistica e culturale.
+      facts: [f2]
+    - text: Secondo la motivazione, un governo che rispecchi meglio la pluralità della Svizzera rafforzerebbe la coesione nazionale.
+      facts: [f3]
+    - text: La motivazione avverte inoltre del rischio di un sovraccarico dei consiglieri federali con un esecutivo di sette membri.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede un cambiamento.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe essere composto di nove membri.
+      facts: [f1]
+    - text: Secondo la motivazione, ci sarebbe così una migliore rappresentanza delle sensibilità politiche.
+      facts: [f2]
+    - text: Secondo la motivazione, la realtà linguistica e culturale dovrebbe essere meglio rappresentata.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe rafforzare la coesione nazionale.
+      facts: [f3]
+    - text: Sette membri potrebbero portare a un sovraccarico, secondo la motivazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, die Bundesverfassung so zu ändern, dass der Bundesrat aus neun Mitgliedern besteht.
+  quote: Der Bundesrat besteht aus neun Mitgliedern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Erhöhung auf neun Mitglieder eine ausgeglichenere Vertretung politischer Ausrichtungen sowie der sprachlichen und kulturellen Realität ermöglichen würde.
+  quote: Eine Erhöhung der Anzahl Bundesratsmitglieder auf neun würde erlauben, dass die verschiedenen politischen Ausrichtungen ausgeglichener vertreten wären und dass die sprachliche und die kulturelle Realität unseres Landes besser abgebildet würden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde eine Regierung, welche die Vielfalt der Schweiz besser widerspiegelt, den nationalen Zusammenhalt festigen.
+  quote: Eine Regierung, die die Vielfalt der Schweiz besser widerspiegelt, würde das Konkordanzprinzip stärken und den Einbezug der Minderheiten fördern, was den nationalen Zusammenhalt festigen würde.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung warnt davor, dass eine Exekutive mit sieben Mitgliedern zu einer Überlastung der Bundesrätinnen und -räte führen kann.
+  quote: 'In der beschriebenen Situation ist eine Exekutive mit nur sieben Mitgliedern immer weniger angemessen: Es besteht das Risiko, die einzelnen Bundesrätinnen und -räte zu überlasten und immer mehr Verantwortung an die Staatssekretariate und an die Bundesverwaltung abzugeben.'
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 37.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 6b14671767c1
+    kindHashes:
+      teaser: ef115960982b
+      summary: a0ff2c94c8f3
+      summaryEasy: 7987d798b1cd
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 11211
+      outputTokens: 2420
+      seconds: 32.4
+      calls: 6
+      chf: 0.013987
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:32+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:5dc3991e1f991a16
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250424
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14900
+    outputTokens: 1809
+    seconds: 23.5
+    calls: 8
+    chf: 0.003704
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Änderung der Bundesverfassung»: Die Zitate und amtlichen Angaben sagen nicht, dass die Bundesverfassung geändert werden soll. Eine parlamentarische Initiative kann verschiedene Rechtsformen anstreben.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«die Bundesverfassung ändern»: Die Zitate und amtlichen Angaben sagen nicht, dass die Bundesverfassung geändert werden soll. Eine parlamentarische Initiative kann verschiedene Rechtsformen anstreben.'
+    previous:
+      de.summary.1: Eine parlamentarische Initiative verlangt eine Änderung der Bundesverfassung, damit der Bundesrat aus neun Mitgliedern besteht.
+      de.summaryEasy.1: Eine parlamentarische Initiative will die Bundesverfassung ändern.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.1, it.summary.1, it.summaryEasy.1]

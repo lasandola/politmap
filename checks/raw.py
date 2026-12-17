@@ -170,10 +170,7 @@ def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) ->
             vote.tally[token] += 1
             vote.groups.setdefault(group, Counter())[token] += 1
             vote.members.setdefault(group, set()).add(mid)
-            first, last = member.get("firstName"), member.get("lastName")
-            if first and last:
-                names.add(f"{first} {last}")
-                names.add(f"{last} {first}")
+            names.update(full_names(member))
         result = {k: n for k, n in vote.result.items() if n}
         if dict(vote.tally) != result:
             findings.error(
@@ -234,6 +231,17 @@ def load_snapshot(folder: Path, council: str, seats: int, findings: Findings) ->
         files=_checksums(folder),
         fetched_at=max(fetched.values(), default=None),
     )
+
+
+def full_names(member: dict) -> tuple[str, ...]:
+    """Volle Namen eines Ratsmitglieds aus assemblyMember einer Einzelstimme: «Vorname Nachname»
+    und «Nachname Vorname» aus firstName und lastName, beide nicht leer, unverändert, mit einem
+    Leerzeichen dazwischen (docs/texte.md, Namen von Ratsmitgliedern, Form (b)). Dieselbe Form
+    prüft invariants.py im ganzen Export und texts.py für V(K). Nur im Speicher."""
+    first, last = member.get("firstName"), member.get("lastName")
+    if first and last:
+        return (f"{first} {last}", f"{last} {first}")
+    return ()
 
 
 def _organs(b: dict, lang: str) -> list[Organ]:

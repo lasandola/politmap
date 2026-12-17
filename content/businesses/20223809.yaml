@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 22.3809, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223809
+number: '22.3809'
+title:
+  de: Deklarationspflicht und Zollbeschränkungen für Fleisch von mehrtägigen Tiertransporten aus dem Ausland
+  fr: Déclaration obligatoire et restrictions douanières pour la viande issue de transports d'animaux de plusieurs jours en provenance de l'étranger
+  it: Carne di animali trasportati per diversi giorni di provenienza estera. Obbligo di dichiarazione e restrizioni doganali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Deklarationspflicht und Zollbeschränkungen für Fleisch aus mehrtägigen Tiertransporten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Deklarationspflicht für die Herkunft und das Verarbeitungsland sowie Zollbeschränkungen für Fleisch aus mehrtägigen Tiertransporten erlässt.
+      facts: [f1]
+    - text: Laut Begründung seien lange Tiertransporte tierquälerisch und eine Konkurrenz für Schweizer Bauern.
+      facts: [f2]
+    - text: Der Bundesrat erachtet diese Massnahmen als nicht zielführend und beantragt die Ablehnung der Motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Die Motion fordert neue Regeln für Fleisch aus langen Tiertransporten.
+      facts: [f1]
+    - text: Der Bundesrat soll die Herkunft und das Verarbeitungsland kennzeichnen lassen.
+      facts: [f1]
+    - text: Zudem fordert die Motion Beschränkungen beim Zoll.
+      facts: [f1]
+    - text: Der Bundesrat sieht darin keinen Nutzen.
+      facts: [f3]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande une déclaration obligatoire et des restrictions douanières pour la viande issue de transports d'animaux de plusieurs jours.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral édicte une obligation de déclarer la provenance et le pays de transformation ainsi que des restrictions douanières pour la viande issue de transports d'animaux de plusieurs jours.
+      facts: [f1]
+    - text: Selon le développement, les longs transports d'animaux sont cruels envers les animaux et constituent une concurrence pour les paysans suisses.
+      facts: [f2]
+    - text: Le Conseil fédéral estime que ces mesures ne seraient guère pertinentes et propose de rejeter la motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: La motion demande de nouvelles règles pour la viande issue de longs transports d'animaux.
+      facts: [f1]
+    - text: Le Conseil fédéral doit faire indiquer la provenance et le pays de transformation.
+      facts: [f1]
+    - text: La motion demande aussi des restrictions douanières.
+      facts: [f1]
+    - text: Le Conseil fédéral n'y voit aucun intérêt.
+      facts: [f3]
+    - text: Il propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede un obbligo di dichiarazione e restrizioni doganali per la carne di animali trasportati per diversi giorni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale introduca un obbligo di dichiarazione della provenienza e del Paese di trasformazione, nonché restrizioni doganali, per la carne di animali trasportati per diversi giorni.
+      facts: [f1]
+    - text: Secondo la motivazione, i lunghi trasporti di animali sono crudeli e rappresentano una concorrenza per i contadini svizzeri.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che queste misure non siano appropriate e propone di respingere la mozione.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: La mozione chiede nuove regole per la carne di animali trasportati a lungo.
+      facts: [f1]
+    - text: Il Consiglio federale deve far indicare la provenienza e il Paese di trasformazione.
+      facts: [f1]
+    - text: La mozione chiede inoltre restrizioni alla dogana.
+      facts: [f1]
+    - text: Il Consiglio federale non vede alcun beneficio in ciò.
+      facts: [f3]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Deklarationspflicht für die Herkunft und das Verarbeitungsland von ausländischem Fleisch aus mehrtägigen Tiertransporten sowie entsprechende Zollbeschränkungen.
+  quote: Der Bundesrat wird beauftragt, gestützt auf Artikel 160 Absatz 1 der Bundesverfassung, eine Deklarationspflicht der Herkunft und des Verarbeitungslandes für ausländisches Fleisch aus mehrtägigen Tiertransporten zu erlassen und dafür Zollbeschränkungen zu erlassen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass lange Tiertransporte auf Schiffen oder Lastwagen tierquälerisch seien und eine Konkurrenz für Schweizer Bauern darstellten.
+  quote: Das Billigfleisch aus tagelangen Tiertransporten mit Lastwagen oder auf Schiffen ist demnach nicht nur für die Tiere eine Qual, sondern auch eine Konkurrenz für unsere heimischen Bauern, welche sich an alle Standards halten.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wären eine Deklarationspflicht und Zollbeschränkungen für Fleisch aus mehrtägigen Tiertransporten nicht zielführend, da Verhältnismässigkeit und Durchsetzbarkeit kaum gegeben seien.
+  quote: Eine Deklarationspflicht und Zollbeschränkungen für Fleisch von mehrtägigen Tiertransporten aus dem Ausland erachtet der Bundesrat jedoch nicht als zielführend. Namentlich dürften die Verhältnismässigkeit und die Durchsetzbarkeit kaum gegeben sein.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: d57b59024882
+    kindHashes:
+      teaser: d22f35866bb8
+      summary: be9473d17109
+      summaryEasy: 634b3f140b7f
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5258
+      outputTokens: 816
+      seconds: 6.2
+      calls: 3
+      chf: 0.005603
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass Massnahmen wie Zollerhöhungen oder Deklarationspflichten den Nicht-Diskriminierungsanforderungen der Welthandelsorganisation (WTO) unterliegen.
+  quote: Solche Massnahmen unterliegen insbesondere den Nicht-Diskriminierungsanforderungen der Welthandelsorganisation (WTO) gemäss dem Allgemeinen Zoll- und Handelsabkommen (GATT; SR 632.21) und, sofern es sich um eine Deklarationspflicht handelt, dem Übereinkommen über technische Handelshemmnisse (SR 632.231.41).
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:24:36+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a47c062927c3099d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223809
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10018'
+    business: 20250434
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10160
+    outputTokens: 1496
+    seconds: 17.8
+    calls: 4
+    chf: 0.00263
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

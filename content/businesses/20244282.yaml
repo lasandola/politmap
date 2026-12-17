@@ -106,6 +106,36 @@ checks:
     lang: it
     text: teaser
     detail: 130 Zeichen, Ziel 120
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6

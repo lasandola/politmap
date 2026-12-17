@@ -111,6 +111,30 @@ checks:
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 34.6, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6

@@ -151,6 +151,30 @@ checks:
     text: summary
     sentence: 1
     detail: '«Ständerat (SR)»: amtlich «Consiglio degli Stati (CS)»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CdG-E»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CdG-E»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CdG-S»'
   ai:
     model:
       key: kimi-k2.6

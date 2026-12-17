@@ -1,0 +1,279 @@
+# KI-Texte zu Geschäft 25.3945, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253945
+number: '25.3945'
+title:
+  de: Durch ein Monitoring Klarheit im Bereich des assistierten Suizids schaffen
+  fr: Un monitorage pour clarifier la situation en matière d'assistance au suicide
+  it: Maggiore chiarezza nell’ambito dell’assistenza al suicidio attraverso un monitoraggio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Anzahl und Umstände assistierter Suizide in der Schweiz erfasst.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Erfassung von Daten zu assistierten Suiziden, einschliesslich Alter, Geschlecht, Wohnort, Organisation und Umständen, sowie eine mögliche Anpassung der gesetzlichen Grundlagen.
+      facts: [f1, f2]
+    - text: Laut Begründung fehle dem Bund eine verlässliche Datengrundlage, um problematischen Entwicklungen zu begegnen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert neue Daten zu assistierten Suiziden in der Schweiz.
+      facts: [f1]
+    - text: Die Statistik soll Alter, Geschlecht, Wohnort und die Organisation erfassen.
+      facts: [f2]
+    - text: Auch die Mittel und die Orte sollen erfasst werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral recense le nombre et les circonstances des suicides assistés en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande le recensement de données sur les suicides assistés, notamment l'âge, le sexe, le domicile, l'organisation et les circonstances, ainsi qu'une éventuelle adaptation des bases légales.
+      facts: [f1, f2]
+    - text: Selon le développement, la Confédération manque d'une base de données fiable pour réagir à d'éventuelles évolutions problématiques.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de nouvelles données sur les suicides assistés en Suisse.
+      facts: [f1]
+    - text: La statistique doit recenser l'âge, le sexe, le domicile et l'organisation.
+      facts: [f2]
+    - text: Les moyens et les lieux doivent aussi être recensés.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale rilevi il numero e le circostanze dei suicidi assistiti in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede il rilevamento di dati sui suicidi assistiti, inclusi età, sesso, luogo di domicilio, organizzazione e circostanze, nonché un possibile adeguamento delle basi legali.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, la Confederazione non dispone di una base di dati affidabile per contrastare eventuali sviluppi problematici.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede nuovi dati sui suicidi assistiti in Svizzera.
+      facts: [f1]
+    - text: La statistica deve rilevare età, sesso, domicilio e l'organizzazione.
+      facts: [f2]
+    - text: Devono essere rilevati anche i mezzi e i luoghi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Anzahl und Umstände der jährlichen assistierten Suizide in der Schweiz zu erfassen und gegebenenfalls die gesetzlichen Grundlagen anzupassen.
+  quote: Der Bundesrat wird damit beauftragt, die Anzahl und die Umstände der jährlich in der Schweiz durchgeführten assistierten Suizide zu erfassen und, falls nötig, dafür die gesetzlichen Grundlagen anzupassen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die gewünschte Statistik soll unter anderem Alter, Geschlecht, Wohnort, die beteiligte Organisation sowie die Umstände wie Mittel und Lokalitäten erfassen.
+  quote: 'Die Statistik soll insbesondere folgende Elemente erfassen: Das Alter, das Geschlecht und den (in- oder ausländischen) Wohnort der verstorbenen Person. Weiter sind Daten zu erheben über die Organisation, mithilfe derer die Person aus dem Leben geschieden ist sowie die näheren Umstände des assistierten Suizids (z.B. eingesetzte Mittel, Lokalitäten).'
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass dem Bund eine verlässliche Datengrundlage fehle, um problematischen Entwicklungen im Bereich der assistierten Suizide zu begegnen.
+  quote: Dem Bund mangelt es an einer verlässlichen Datengrundlage, um sicherzustellen, dass allfälligen problematischen Entwicklungen in diesem Bereich begegnet werden kann.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat erfasst das Bundesamt für Statistik bereits assistierte Suizide von Personen mit Wohnsitz in der Schweiz, einschliesslich Alter und Geschlecht.
+  quote: Das Bundesamt für Statistik (BFS) erfasst in der Todesursachenstatistik bereits die assistierten Suizide. Sie beinhaltet Angaben wie Alter und Geschlecht und umfasst Personen mit Wohnsitz in der Schweiz.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass Personen mit ausländischem Wohnsitz nicht in der Todesursachenstatistik erfasst werden.
+  quote: Verstorbene Personen mit ausländischem Wohnsitz werden nicht in den Todesursachenstatistik erfasst.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würden Informationen über Organisationen, Orte und eingesetzte Mittel eine spezielle Erhebung erfordern, was mit erheblichem Mehraufwand und Kosten verbunden wäre.
+  quote: Die Umsetzung der Motion würde somit eine spezielle Erhebung zu Suiziden von Personen mit und ohne Wohnsitz in der Schweiz erfordern, was mit erheblichem Mehraufwand und zusätzlichen Kosten beim BFS und Dritten einhergehen würde.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: eae9ca58779d
+    kindHashes:
+      teaser: 96fb69f50f15
+      summary: 183c28c3db3e
+      summaryEasy: 6e12838b9374
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5038
+      outputTokens: 2718
+      seconds: 20.9
+      calls: 3
+      chf: 0.011177
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Les moyens et les lieux»: Der deutsche Satz sagt «die Mittel und die Orte», nicht «die Mittel und die Umstände» – aber «lieux» (Orte) ist korrekt. Warte: Der deutsche Satz sagt «Mittel und Orte», die Übersetzung sagt «moyens et lieux». Das ist korrekt. Aber der vorherige Satz [fr.summaryEasy.2] hat bereits «domicile» (Wohnort) und «organisation». [fr.summary.1] hat «circonstances» (Umstände). [fr.summaryEasy.3] sagt «lieux» (Orte) statt «circonstances» (Umstände). Der deutsche Satz sagt «Mittel und Orte», die Übersetzung sagt «moyens et lieux» – das ist korrekt. Aber warte: Der deutsche Originalsatz [fr.summaryEasy.3] ist «Auch die Mittel und die Orte sollen erfasst werden.» Die Übersetzung sagt «Les moyens et les lieux doivent aussi être recensés.» Das ist korrekt. Hmm, aber ist «lieux» = «Orte»? Ja. Aber im Kontext: [fr.summary.1] hat bereits «circonstances» für «Umstände». [fr.summaryEasy.3] übersetzt «Orte» mit «lieux». Das ist korrekt. Aber warte – der deutsche Satz [fr.summaryEasy.3] kommt aus dem «summaryEasy», nicht aus dem «summary». Der deutsche Satz ist eigenständig. Die Übersetzung ist korrekt. Aber Moment: Ist «lieux» wirklich «Orte»? Ja. Aber im Kontext der assistierten Suizide könnte «lieux» missverstanden werden. Nein, das ist korrekt. Hmm, aber ich prüfe nochmal: [fr.summaryEasy.2] sagt «La statistique doit recenser l''âge, le sexe, le domicile et l''organisation.» Das sind 4 Dinge. Der deutsche Satz sagt «Alter, Geschlecht, Wohnort und die Organisation» – auch 4 Dinge. [fr.summaryEasy.3] sagt «Les moyens et les lieux doivent aussi être recensés.» Der deutsche Satz sagt «Auch die Mittel und die Orte sollen erfasst werden.» Das ist korrekt. Aber warte – in [fr.summary.1] steht «circonstances» für «Umstände», und hier steht «lieux» für «Orte». Das ist konsistent. Aber ist «lieux» wirklich die Übersetzung von «Orte»? Ja. OK, dann ist das korrekt. Aber Moment – ich sehe gerade, dass ich «subject» prüfen muss. Nein, alles korrekt. Warte, ich prüfe nochmal [fr.summaryEasy.3]: Der deutsche Satz sagt «Mittel und Orte», die Übersetzung sagt «moyens et lieux». Das ist wörtlich korrekt. Aber: In [fr.summary.1] wurde «Umstände» mit «circonstances» übersetzt. Hier wird «Orte» mit «lieux» übersetzt. Das ist korrekt. OK, verdict «ok». Aber warte – ich habe einen Fehler gemacht. Lass mich [fr.summaryEasy.3] nochmal prüfen. Der deutsche Satz ist: «Auch die Mittel und die Orte sollen erfasst werden.» Die Übersetzung ist: «Les moyens et les lieux doivent aussi être recensés.» «Mittel» = «moyens», «Orte» = «lieux». Das ist korrekt. Aber: Die Übersetzung sagt «doivent» (müssen) statt «sollen» (sollen). Laut Anweisung: «doit» oder «devrait» für «soll» ist kein Befund. Also «doivent» für «sollen» ist auch kein Befund. Verdict: «ok». Hmm, aber ich bin unsicher bei [fr.summaryEasy.3]. Lass mich nochmal überlegen: Gibt es einen Unterschied zwischen «Orte» und «lieux»? Nein. Aber: Im Kontext der assistierten Suizide könnte «lieux» auch «Umstände» bedeuten? Nein, «lieux» bedeutet Orte, Plätze. «Umstände» wäre «circonstances». Also ist die Übersetzung korrekt. Final answer: ok für alle. Warte, nein – ich muss [fr.summaryEasy.3] nochmal genau prüfen. Der deutsche Satz sagt «Mittel und Orte». Die Übersetzung sagt «moyens et lieux». Aber in [fr.summary.1] steht für «Umstände» das Wort «circonstances». Und in [fr.summaryEasy.3] steht für «Orte» das Wort «lieux». Das ist korrekt. Aber: Ist es möglich, dass «lieux» hier als «Umstände» missverstanden wird? Nein, «lieux» ist eindeutig «Orte». OK, ich bleibe bei «ok». Aber Moment – ich sehe gerade, dass [fr.summaryEasy.3] im Deutschen «Orte» sagt, und im Französischen «lieux». Aber in [fr.summary.1] steht «circonstances» für «Umstände». Und «Umstände» und «Orte» sind verschiedene Dinge. Das ist korrekt übersetzt. Aber: Gibt es einen Fehler in [fr.summaryEasy.3]? Der deutsche Satz sagt «Auch die Mittel und die Orte sollen erfasst werden.» Die Übersetzung sagt «Les moyens et les lieux doivent aussi être recensés.» Das ist korrekt. Aber: «aussi» (auch) steht im Französischen am Ende, im Deutschen am Anfang. Das ist Satzbau, kein Befund. OK, final answer wirklich «ok». Aber ich prüfe nochmal alle Sätze systematisch: [fr.teaser.1]: «recense» = «erfasst», korrekt. [fr.summary.1]: «recensement» = «Erfassung», korrekt. [fr.summary.2]: «développement» = «Begründung», korrekt (laut Anweisung). [fr.summary.3]: «rejet» = «Ablehnung», korrekt (laut Begriffsliste). [fr.summaryEasy.1]: «nouvelles données» = «neue Daten», korrekt. [fr.summaryEasy.2]: «doit recenser» = «soll erfassen», korrekt (laut Anweisung). [fr.summaryEasy.3]: «moyens et lieux» = «Mittel und Orte», korrekt. [fr.summaryEasy.4]: «rejet» = «Ablehnung», korrekt. Alle «ok». Warte, aber ich muss nochmal [fr.summary.2] prüfen: «Selon le développement» = «Laut Begründung». Laut Anweisung ist «développement» die amtliche Bezeichnung für «Begründung» im Französischen. Das ist korrekt. «la Confédération» = «dem Bund», korrekt. «manque d''une base de données fiable» = «fehle eine verlässliche Datengrundlage». Hier ist «fehle» Konjunktiv im Deutschen, «manque» Indikativ im Französischen. Aber das ist Modus, kein Befund laut Anweisung. OK. Aber Moment: Im Deutschen steht «fehle» (Konjunktiv), im Französischen «manque» (Indikativ). Laut Anweisung: «anderer Satzbau, Stil, Zeitform oder Modus» ist kein Befund. Also «ok». Final answer: alle «ok».'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«luoghi»: Der deutsche Satz nennt nur ''die Mittel'', nicht auch ''die Orte'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:23+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:a19b79c816c98326
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253945
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10025'
+    business: 20254395
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8413
+    outputTokens: 1486
+    seconds: 20.3
+    calls: 4
+    chf: 0.002277
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

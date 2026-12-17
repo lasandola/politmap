@@ -1,0 +1,360 @@
+# KI-Texte zu Geschäft 23.477, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230477
+number: '23.477'
+title:
+  de: Solidarbürgschaften zugunsten des Autoverlads
+  fr: Cautionnements solidaires en faveur du chargement des automobiles
+  it: Fideiussioni solidali a favore del carico di autoveicoli
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, Solidarbürgschaften vom regionalen Personenverkehr auf den Autoverlad auszuweiten.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative sieht vor, dass der Bund bei Investitionen im Verkehrsbereich eines Unternehmens einer Gläubigerin eine Bürgschaft gewähren kann, sofern dies im Interesse der Besteller liegt.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Bürgschaften für den Autoverlad einführen.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande d'étendre les cautionnements solidaires du transport régional de voyageurs au chargement des automobiles.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire prévoit que la Confédération peut octroyer un cautionnement au créancier en cas d'investissement dans le domaine des transports de la part d'une entreprise, si cela est dans l'intérêt du maître de l'ouvrage.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut introduire des cautionnements pour le chargement des automobiles.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di estendere le fideiussioni solidali dal traffico regionale viaggiatori al carico di autoveicoli.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare prevede che la Confederazione possa accordare al creditore una fideiussione in caso di investimenti nel settore dei trasporti da parte di un'impresa, se è nell'interesse del committente.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole introdurre fideiussioni per il carico di autoveicoli.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Verkehr und Fernmeldewesen des Nationalrates schlägt vor, das Instrument der Solidarbürgschaften vom regionalen Personenverkehr auf den Autoverlad auszuweiten.
+  quote: Die Kommission für Verkehr und Fernmeldewesen des Nationalrates (KVF-N) hat ihren Erlassentwurf, mit welchem sie eine Ausdehnung des im regionalen Personenverkehr (RPV) zur Anwendung kommenden Instruments der Solidarbürgschaften auf den Autoverlad vorschlägt, definitiv angenommen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut der Kommission sollen Transportunternehmen dadurch eine geringere Zinsbelastung bei der Finanzierung von Betriebsmitteln erhalten, was zu tieferen Abgeltungen für den Besteller führt.
+  quote: Auf diese Weise soll den Transportunternehmen eine tiefere Zinsbelastung bei der Finanzierung von Betriebsmitteln ermöglicht werden und damit für den Besteller tiefere Abgeltungen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat befürwortet, dass subventionierte Autoverlade künftig eine Bürgschaft des Bundes für den Kauf von Rollmaterial erhalten können.
+  quote: Subventionierte Autoverlade sollen bei der Kapitalbeschaffung für den Kauf von Rollmaterial künftig von einer Bürgschaft des Bundes profitieren können.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat können nur Autoverlade eine Solidarbürgschaft in Anspruch nehmen, bei denen der Bund Leistungen bestellt und bezahlt, während kostendeckende Betriebe ausgeschlossen sind.
+  quote: Da Bundesbürgschaften gemäss Subventionsgesetz als Finanzhilfen gelten, können sie nur dort gewährt werden, wo der Bund Leistungen bestellt und bezahlt. Autoverlade, deren Betrieb kostendeckend ist, können keine Solidarbürgschaft in Anspruch nehmen.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Der Entwurf sieht vor, dass der Bund bei Investitionen im Verkehrsbereich einer Gläubigerin eine Bürgschaft gewähren kann, sofern dies im Interesse der Besteller liegt.
+  quote: Bei Investitionen im Verkehrsbereich eines Unternehmens kann der Bund der Gläubigerin eine Bürgschaft gewähren, wenn dies im Interesse der Besteller ist.
+- id: f6
+  field: submittedText
+  lang: de
+  statement: Das Bundesamt für Verkehr (BAV) soll die Bedingungen und die Form der Bürgschaft im Detail regeln.
+  quote: Das BAV regelt die Form und die Bedingungen der Bürgschaft im Einzelnen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 2.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 29.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 44.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: bb3ab9cbdbba
+    kindHashes:
+      teaser: f30c4e0f1a06
+      summary: d3c7be65f13f
+      summaryEasy: 8b9937e1e8db
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 12652
+      outputTokens: 1742
+      seconds: 15.4
+      calls: 9
+      chf: 0.012817
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«au créancier»: Der deutsche Satz sagt, der Bund gewährt einer Gläubigerin eine Bürgschaft; die Übersetzung sagt, er gewährt dem Gläubiger (männlich) eine Bürgschaft, was geschlechtlich eine andere Aussage ist. Zudem fehlt in der Übersetzung, dass die Bürgschaft der Gläubigerin gewährt wird (indirektes Objekt fehlt), stattdessen wird «au créancier» als Adressat hinzugefügt, was den Sachverhalt verschiebt.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«al creditore»: Der deutsche Satz sagt «einer Gläubigerin» (Dativ, indirektes Objekt), die Übersetzung sagt «al creditore» (an den Gläubiger, Richtung/Adressat), was semantisch passt, aber «accordare al creditore» bedeutet «dem Gläubiger gewähren» – dies ist korrekt. Kein Befund.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:56+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:a9092020663c779d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230477
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121025'
+    business: 20250058
+    de:
+      name: Bundesamt für Verkehr
+      abbreviation: BAV
+    fr:
+      name: Office fédéral des transports
+      abbreviation: OFT
+    it:
+      name: Ufficio federale dei trasporti
+      abbreviation: UFT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25114
+    outputTokens: 1493
+    seconds: 21.0
+    calls: 10
+    chf: 0.00562
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«einer Gläubigerin»: Die Zitate sprechen von ''der Gläubigerin'' (bestimmter Artikel), nicht ''einer Gläubigerin'' (unbestimmter Artikel); zudem fehlt im Satz die Einengung auf den Autoverlad, die die Initiative eigentlich vorsieht'
+    previous:
+      de.summary.1: Die parlamentarische Initiative sieht vor, dass der Bund bei Investitionen im Verkehrsbereich einer Gläubigerin eine Bürgschaft gewähren kann, sofern dies im Interesse der Besteller liegt.
+    changedSentences: 1
+    retranslated: [fr.summary.1, it.summary.1]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    previous:
+      summary:
+      - Die parlamentarische Initiative sieht vor, dass der Bund beim Autoverlad bei Investitionen im Verkehrsbereich der Gläubigerin eine Bürgschaft gewähren kann, sofern dies im Interesse der Besteller liegt.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7800
+        outputTokens: 274
+        seconds: 3.9
+        calls: 3
+        chf: 0.00167
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4193
+        outputTokens: 528
+        seconds: 5.0
+        calls: 3
+        chf: 0.0041
+        structuredOutput: json_schema

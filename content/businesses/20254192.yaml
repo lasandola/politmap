@@ -1,0 +1,347 @@
+# KI-Texte zu Geschäft 25.4192, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254192
+number: '25.4192'
+title:
+  de: Investitionsbedingungen für Unternehmen verbessern
+  fr: Améliorer les conditions d'investissement pour les entreprises
+  it: Migliorare le condizioni di investimento per le imprese
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Massnahmen zur Entlastung der Investitionstätigkeit von Unternehmen prüft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Prüfung von Überabschreibungen sowie OECD-konformen Steuergutschriften für grosse Investitionen, um die volkswirtschaftliche Dynamik zu stärken.
+      facts: [f1, f2, f4]
+    - text: Laut Begründung sollen dadurch Arbeitsplätze in der Produktion, bei Hauptsitzfunktionen sowie in Forschung und Entwicklung gesichert und KMU entlastet werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will die Investitionen von Unternehmen in der Schweiz fördern.
+      facts: [f1]
+    - text: Der Bundesrat soll Überabschreibungen und Steuergutschriften für grosse Investitionen prüfen.
+      facts: [f2]
+    - text: Laut Begründung sollen die Steuergutschriften OECD-konform sein.
+      facts: [f4]
+    - text: Laut Begründung sollen so Arbeitsplätze gesichert und KMU entlastet werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral examine des mesures pour alléger l'activité d'investissement des entreprises.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'examen de suramortissements ainsi que de crédits d'impôt conformes à l'OCDE pour les investissements d'envergure, afin de renforcer la dynamique économique nationale.
+      facts: [f1, f2, f4]
+    - text: Selon le développement, cela devrait permettre de sécuriser des emplois dans la production, les fonctions de siège ainsi que dans la recherche et le développement, tout en allégeant la charge des PME.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut favoriser les investissements des entreprises en Suisse.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner des suramortissements et des crédits d'impôt pour les grands investissements.
+      facts: [f2]
+    - text: Selon le développement, les crédits d'impôt doivent être conformes à l'OCDE.
+      facts: [f4]
+    - text: Selon le développement, cela doit sécuriser des emplois et alléger les PME.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di esaminare misure per sgravare l’attività di investimento delle imprese.
+      facts: [f1]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede di esaminare l'introduzione di ammortamenti sotto lo zero e di crediti d'imposta conformi agli standard dell'OCSE per investimenti, al fine di rafforzare il dinamismo dell'economia nazionale.
+      facts: [f1, f2, f4]
+    - text: Secondo la motivazione, l’obiettivo è garantire posti di lavoro nella produzione, nelle funzioni collegate alle sedi principali e nella ricerca e nello sviluppo, sgravando le PMI.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole favorire gli investimenti delle imprese in Svizzera.
+      facts: [f1]
+    - text: Il Consiglio federale deve esaminare ammortamenti sotto lo zero e crediti d’imposta per grandi investimenti.
+      facts: [f2]
+    - text: Secondo la motivazione, i crediti d’imposta devono essere conformi agli standard dell’OCSE.
+      facts: [f4]
+    - text: Secondo la motivazione, così si vogliono garantire posti di lavoro e sgravare le PMI.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen zur Entlastung der Investitionstätigkeit von Unternehmen prüfen, um die volkswirtschaftliche Dynamik zu stärken.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu treffen, welche die Investitionstätigkeit von Unternehmen in der Schweiz entlasten und dadurch die volkswirtschaftliche Dynamik stärken.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion schlägt konkret die Prüfung von Überabschreibungen sowie Steuergutschriften für grosse Investitionen vor.
+  quote: |-
+    Der Bundesrat soll dabei insbesondere folgende Möglichkeiten prüfen:
+    - Einführung von Überabschreibungen, um Investitionskosten in der Schweiz gezielt zu senken;
+    - Einführung von Steuergutschriften für grosse Investitionen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch die Senkung der Investitionskosten Arbeitsplätze in der Produktion, bei Hauptsitzfunktionen sowie in Forschung und Entwicklung gesichert und KMU entlastet werden sollen.
+  quote: Mit einem entsprechenden Paket können attraktive Arbeitsplätze im Bereich Forschung und Entwicklung, bei Hauptsitzfunktionen sowie in der Produktion international tätiger Unternehmen langfristig gesichert und gleichzeitig KMU entlastet werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die vorgeschlagenen Steuergutschriften sollen international zulässig und insbesondere OECD-konform sein.
+  quote: Die Steuergutschriften sollen zudem international zulässig und insbesondere OECD-konform, sein.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat dürften unter dem aktuellen OECD-Regelwerk ausschliesslich Qualified Refundable Tax Credits (QRTCs) kompatibel sein.
+  quote: Unter dem derzeit geltenden OECD-Regelwerk dürften ausschliesslich Qualified Refundable Tax Credits (QRTCs) kompatibel sein.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die im Motionstext erwähnten Massnahmen aufgrund laufender Arbeiten innerhalb der OECD noch nicht abschliessend beurteilt werden können.
+  quote: Aus diesem Grund lassen sich die beiden im Motionstext erwähnten Massnahmen noch nicht abschliessend beurteilen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4852e649cef5
+    kindHashes:
+      teaser: 00a3ddc0e68d
+      summary: a42e778fefeb
+      summaryEasy: de0d63671831
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5205
+      outputTokens: 1172
+      seconds: 9.1
+      calls: 3
+      chf: 0.006639
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«tout en allégeant la charge des PME»: Der deutsche Satz sagt ''und KMU entlastet werden'', die Übersetzung fügt ''tout en'' (während/dabei) hinzu, was eine gleichzeitige Bedingung oder Art und Weise suggeriert, die im Deutschen nicht steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«per investimenti»: Der deutsche Satz sagt «für grosse Investitionen», die Übersetzung lässt «grosse» weg.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sgravando le PMI»: Der deutsche Satz sagt «und KMU entlastet werden» (beides: Arbeitsplätze sichern UND KMU entlasten), die Übersetzung macht die KMU-Entlastung zu einem bloßen Instrument (Gerundium), nicht zu einem gleichrangigen Ziel.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«per grandi investimenti»: Der deutsche Satz sagt «für grosse Investitionen», die Übersetzung sagt korrekt «per grandi investimenti» – warte, das ist identisch. Nein: Der deutsche Satz hat «grosse», die Übersetzung hat «grandi» – das ist korrekt. Aber: Der deutsche Satz sagt «soll prüfen», die Übersetzung «deve esaminare» – das ist korrekt (Modus). Prüfung: Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:27+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c436b5c7b276f41c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254192
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14400
+    outputTokens: 1891
+    seconds: 22.4
+    calls: 6
+    chf: 0.003636
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summary
+        sentence: 1
+        detail: importanti
+      sentences: [it.summary.1]
+      changedSentences: 1

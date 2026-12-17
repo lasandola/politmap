@@ -1,0 +1,370 @@
+# KI-Texte zu Geschäft 23.047, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230047
+number: '23.047'
+title:
+  de: Kartellgesetz (KG). Änderung
+  fr: Loi sur les cartels (LCart). Modification
+  it: Legge sui cartelli (LCart). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will mit einer Teilrevision des Kartellgesetzes die Wirksamkeit des Gesetzes verbessern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Zusammenschlusskontrolle durch den SIEC-Test an internationale Standards anpassen.
+      facts: [f2]
+    - text: Laut Bundesrat soll das Kartellzivilrecht gestärkt werden, damit insbesondere Konsumenten und die öffentliche Hand Zivilklagen einreichen können.
+      facts: [f3]
+    - text: Zudem sieht die Vorlage eine Verkürzung der Widerspruchsfrist von fünf auf zwei Monate sowie neue Regeln zur Unschuldsvermutung, zur Beweislast und zum Untersuchungsgrundsatz vor.
+      facts: [f4, f6]
+    - text: Zur Verbesserung der Situation von KMUs sollen Ordnungsfristen und eine Parteienentschädigung für das erstinstanzliche Verwaltungsverfahren vor der WEKO eingeführt werden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Kartellgesetz verbessern.
+      facts: [f1]
+    - text: Die Kontrolle von Firmenzusammenschlüssen soll internationalen Standards entsprechen.
+      facts: [f2]
+    - text: Konsumenten und die öffentliche Hand sollen leichter Zivilklagen einreichen können.
+      facts: [f3]
+    - text: Eine Frist für Widersprüche soll von fünf auf zwei Monate sinken.
+      facts: [f4]
+    - text: Es soll neue Regeln zur Unschuldsvermutung und zur Beweislast geben.
+      facts: [f6]
+    - text: KMU sollen durch neue Fristen und Entschädigungen unterstützt werden.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer l'efficacité de la loi sur les cartels par une révision partielle.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut adapter le contrôle des concentrations aux normes internationales grâce au test SIEC.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le droit civil des cartels doit être renforcé pour que les consommateurs et les pouvoirs publics puissent notamment intenter des actions civiles.
+      facts: [f3]
+    - text: De plus, le projet prévoit une réduction du délai d'opposition de cinq à deux mois ainsi que de nouvelles règles sur la présomption d'innocence, le fardeau de la preuve et le principe de l'instruction.
+      facts: [f4, f6]
+    - text: Afin d'améliorer la situation des PME, des délais d'ordre et une allocation de dépens pour la procédure administrative de première instance devant la COMCO doivent être introduits.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer la loi sur les cartels.
+      facts: [f1]
+    - text: Le contrôle des concentrations doit correspondre aux normes internationales.
+      facts: [f2]
+    - text: Les consommateurs et les pouvoirs publics doivent pouvoir intenter plus facilement des actions civiles.
+      facts: [f3]
+    - text: Un délai d'opposition doit passer de cinq à deux mois.
+      facts: [f4]
+    - text: Il doit y avoir de nouvelles règles sur la présomption d'innocence et le fardeau de la preuve.
+      facts: [f6]
+    - text: Les PME doivent être soutenues par de nouveaux délais et des indemnités.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare l'efficacia della legge sui cartelli con una revisione parziale.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole adeguare il controllo delle concentrazioni agli standard internazionali attraverso il test SIEC.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il diritto civile antitrust deve essere rafforzato affinché, in particolare, i consumatori e gli organi pubblici possano intentare azioni civili.
+      facts: [f3]
+    - text: Inoltre, la proposta prevede una riduzione del periodo di opposizione da cinque a due mesi, nonché nuove norme sulla presunzione di innocenza, sull'onere della prova e sul principio inquisitorio.
+      facts: [f4, f6]
+    - text: Per migliorare la situazione delle PMI, dovrebbero essere introdotti termini regolatori e spese ripetibili per il procedimento amministrativo di prima istanza dinanzi alla COMCO.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare la legge sui cartelli.
+      facts: [f1]
+    - text: Il controllo delle fusioni tra imprese deve seguire gli standard internazionali.
+      facts: [f2]
+    - text: Consumatori e organi pubblici devono poter intentare più facilmente azioni civili.
+      facts: [f3]
+    - text: Il periodo di opposizione deve scendere da cinque a due mesi.
+      facts: [f4]
+    - text: Devono esserci nuove norme sulla presunzione di innocenza e sull'onere della prova.
+      facts: [f6]
+    - text: Le PMI devono essere sostenute con nuovi termini e indennizzi.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt mit der Teilrevision des Kartellgesetzes, die Wirksamkeit des Gesetzes zu verbessern.
+  quote: Mit der vorgeschlagenen Revision wird die Wirksamkeit des Kartellgesetzes verbessert.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Zusammenschlusskontrolle soll durch die Einführung des SIEC-Tests an internationale Standards angepasst werden.
+  quote: Durch den Wechsel vom heutigen qualifizierten Marktbeherrschungstest zum Significant Impediment to Effective Competition-Test (SIEC-Test) wird der Prüfstandard dem internationalen Standard angepasst.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll das Kartellzivilrecht gestärkt werden, sodass insbesondere Konsumenten und die öffentliche Hand Zivilklagen einreichen können.
+  quote: Unter anderem sollen zukünftig insbesondere auch Konsumentinnen und Konsumenten sowie die öffentliche Hand gestützt auf das Kartellrecht Zivilklage einreichen können.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Im Rahmen der Verbesserung des Widerspruchsverfahrens soll die entsprechende Frist von fünf auf zwei Monate verkürzt werden.
+  quote: Zweitens wird die Widerspruchsfrist von fünf auf zwei Monate verkürzt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Zur Verbesserung der Situation von KMUs sollen Ordnungsfristen und eine Parteienentschädigung für das erstinstanzliche Verwaltungsverfahren vor der WEKO eingeführt werden.
+  quote: Mit der Einführung von Ordnungsfristen für kartellrechtliche Verfahren und der Einführung einer Parteienentschädigung für das erstinstanzliche Verwaltungsverfahren vor der Wettbewerbskommission (WEKO) soll insbesondere die Situation von KMUs in kartellrechtlichen Verfahren verbessert werden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, Regeln zur Unschuldsvermutung, zur Beweislast und zum Untersuchungsgrundsatz in das Gesetz aufzunehmen.
+  quote: Schliesslich werden Regeln zum Untersuchungsgrundsatz, zur Unschuldsvermutung und zur Beweislast in das KG aufgenommen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 603 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 664 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 17 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 676 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 8ac4b564c23e
+    kindHashes:
+      teaser: 8dd729787197
+      summary: acff8901c80a
+      summaryEasy: b4e2735d4fbe
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 8593
+      outputTokens: 1301
+      seconds: 6.1
+      calls: 5
+      chf: 0.009059
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«plus facilement»: Der deutsche Satz sagt nur ''Zivilklagen einreichen können'', nicht ''leichter'' einreichen können'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«délais»: Der deutsche Satz sagt ''neue Fristen'', nicht ''nouveaux délais/délais d''ordre'' im Sinne von Ordnungsfristen; zudem fehlt die Spezifizierung ''für das erstinstanzliche Verwaltungsverfahren vor der WEKO'''
+      kind: addition
+    followUp:
+      rounds: 2
+      sentences: 2
+      unquoted: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:53+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:707084350fec0804
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230047
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9064
+    outputTokens: 1720
+    seconds: 19.8
+    calls: 4
+    chf: 0.002501
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,334 @@
+# KI-Texte zu Geschäft 25.039, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250039
+number: '25.039'
+title:
+  de: Bundesgesetz über den Erwerbsersatz (Angleichung der EO-Leistungen). Änderung
+  fr: Loi fédérale sur les allocations pour perte de gain (Harmonisation des prestations dans le régime des APG). Modification
+  it: Legge sulle indennità di perdita di guadagno (Armonizzazione delle prestazioni nell’ordinamento delle IPG). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Leistungen der Erwerbsersatzordnung vereinheitlichen und an gesellschaftliche Entwicklungen anpassen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will die Leistungen der Erwerbsersatzordnung vereinheitlichen und an gesellschaftliche Entwicklungen anpassen.
+      facts: [f1]
+    - text: Die Kinderzulage soll aufgehoben werden, da sie zu einer Überentschädigung führt.
+      facts: [f3]
+    - text: Die Mutterschaftsentschädigung soll bei einem Spitalaufenthalt der Mutter um die tatsächliche Dauer, maximal jedoch auf 56 Tage, verlängert werden.
+      facts: [f4]
+    - text: Der Anspruch auf Entschädigung des anderen Elternteils soll bestehen bleiben, wenn das Neugeborene bei der Geburt oder innerhalb der ersten 14 Tage verstirbt.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will die Leistungen der Erwerbsersatzordnung vereinheitlichen.
+      facts: [f1]
+    - text: Die Kinderzulage soll wegfallen.
+      facts: [f3]
+    - text: Diese Zulage führt zu einer Überentschädigung.
+      facts: [f3]
+    - text: Die Mutterschaftsentschädigung kann bei einem Spitalaufenthalt verlängert werden.
+      facts: [f4]
+    - text: Dies gilt für die tatsächliche Dauer, höchstens aber auf 56 Tage.
+      facts: [f4]
+    - text: Der andere Elternteil behält den Anspruch bei einem frühen Tod des Kindes.
+      facts: [f5]
+    - text: Dies gilt bei einem Tod bei der Geburt oder innerhalb von 14 Tagen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut harmoniser les prestations des APG et les adapter à l’évolution de la société.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut harmoniser les prestations des APG et les adapter à l’évolution de la société.
+      facts: [f1]
+    - text: L'allocation pour enfant devrait être supprimée, car elle entraîne une surindemnisation.
+      facts: [f3]
+    - text: L’allocation de maternité doit être prolongée en cas d’hospitalisation de la mère pour la durée effective, jusqu’à un maximum de 56 jours.
+      facts: [f4]
+    - text: Le droit à l’allocation à l’autre parent doit être maintenu si le nouveau-né décède à la naissance ou dans les 14 jours qui suivent.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut harmoniser les prestations des APG.
+      facts: [f1]
+    - text: L’allocation pour enfant doit être supprimée.
+      facts: [f3]
+    - text: Cette allocation entraîne une surindemnisation.
+      facts: [f3]
+    - text: L’allocation de maternité peut être prolongée en cas d’hospitalisation.
+      facts: [f4]
+    - text: Ceci vaut pour la durée effective, maximum 56 jours.
+      facts: [f4]
+    - text: L’autre parent garde son droit en cas de décès précoce de l’enfant.
+      facts: [f5]
+    - text: Ceci vaut en cas de décès à la naissance ou sous 14 jours.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole armonizzare le prestazioni dell'ordinamento delle IPG e adeguarle all'evoluzione della società.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole armonizzare le prestazioni dell'ordinamento delle IPG e adeguarle all'evoluzione della società.
+      facts: [f1]
+    - text: L'assegno per i figli dovrebbe essere soppresso, poiché comporta un sovraindennizzo.
+      facts: [f3]
+    - text: L'indennità di maternità dovrebbe essere prolungata in caso di degenza ospedaliera della madre per la durata effettiva, fino a un massimo di 56 giorni.
+      facts: [f4]
+    - text: Il diritto all'indennità per l'altro genitore dovrebbe essere mantenuto se il neonato nasce morto o muore entro i primi 14 giorni.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole armonizzare le prestazioni dell'ordinamento delle IPG.
+      facts: [f1]
+    - text: L'assegno per i figli dovrebbe essere soppresso.
+      facts: [f3]
+    - text: Questo assegno porta a un sovraindennizzo.
+      facts: [f3]
+    - text: L'indennità di maternità può essere prolungata in caso di degenza ospedaliera.
+      facts: [f4]
+    - text: Ciò vale per la durata effettiva, massimo 56 giorni.
+      facts: [f4]
+    - text: L'altro genitore mantiene il diritto in caso di morte precoce del figlio.
+      facts: [f5]
+    - text: Ciò vale per un decesso alla nascita o entro 14 giorni.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Leistungen der Erwerbsersatzordnung (EO) zu vereinheitlichen und an gesellschaftliche Entwicklungen anzupassen.
+  quote: Der Bundesrat will die Leistungen der Erwerbsersatzordnung (EO) vereinheitlichen und sie besser an die gesellschaftlichen Entwicklungen anpassen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Kinderzulage soll aufgehoben werden, da sie laut Bundesrat zu einer Überentschädigung führt.
+  quote: Aufgehoben wird hingegen die Kinderzulage, die vor Inkrafttreten des Bundesgesetzes über die Familienzulagen (FamZG) eingeführt wurde und nun nicht mehr notwendig ist. Sie führt zu einer Überentschädigung
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, die Mutterschaftsentschädigung bei einem Spitalaufenthalt der Mutter um die tatsächliche Dauer, maximal jedoch auf 56 Tage, zu verlängern.
+  quote: Der Entwurf sieht vor, dass die Mutterschaftsentschädigung um die tatsächliche Dauer des Spitalaufenthalts der Mutter verlängert werden kann, wie bei einem längeren Spitalaufenthalt des Neugeborenen, höchstens aber auf 56 Tage.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Anspruch auf Entschädigung des anderen Elternteils soll bestehen bleiben, wenn das Neugeborene bei der Geburt oder innerhalb der ersten 14 Tage verstirbt.
+  quote: Die Änderungsvorlage sieht vor, dass der Vater bzw. die Ehefrau der Mutter den Anspruch behält, wenn das Neugeborene bei der Geburt oder innerhalb der ersten 14 Tage verstirbt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f650953e645b
+    kindHashes:
+      teaser: d1f683bea4fd
+      summary: 647bbe7eee2d
+      summaryEasy: fd2ee04b1919
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 12076
+      outputTokens: 2293
+      seconds: 12.3
+      calls: 6
+      chf: 0.014125
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen die Betriebszulage und die Zulage für Betreuungskosten auf alle EO-Anspruchsberechtigten ausgeweitet werden.
+  quote: Künftig soll die Betriebszulage, mit der ein Teil der Fixkosten von Selbstständigen während ihrer Dienstzeit gedeckt wird, auf alle EO-Bezügerinnen und -Bezüger mit einer selbstständigen Erwerbstätigkeit ausgeweitet werden. Die Betriebszulage unterstützt sie dabei, die Kosten während ihres Urlaubs zu bestreiten. Auch die Zulage für Betreuungskosten wird gemäss Vorlage beibehalten und auf alle EO-Anspruchsberechtigten ausgeweitet.
+  reason: Zitat hat 433 Zeichen
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Bei einem Spitalaufenthalt des Kindes von mindestens vier Tagen soll ein Elternteil eine Betreuungsentschädigung für maximal 98 Tage erhalten können.
+  quote: Wenn ein Kind während mindestens vier Tagen im Spital bleiben muss, soll ein Elternteil die Erwerbstätigkeit unterbrechen und für die Dauer des Spitalaufenthalts eine Betreuungsentschädigung erhalten können. Die Entschädigung kann jedoch während höchstens 98 Tagen ‒ Spitalaufenthalt und Genesung eingeschlossen ‒ ausgerichtet werden.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:05+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:299e934c0af21420
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250039
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16795
+    outputTokens: 2214
+    seconds: 32.2
+    calls: 7
+    chf: 0.004245
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«laut Bundesrat»: Die Zitate sagen nicht, wer die Überentschädigung feststellt; der Bundesrat wird nicht als Quelle genannt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Bundesrat»: Die Zitate sagen nicht, wer die Überentschädigung feststellt; der Bundesrat wird nicht als Quelle genannt.'
+    previous:
+      de.summary.2: Die Kinderzulage soll aufgehoben werden, da sie laut Bundesrat zu einer Überentschädigung führt.
+      de.summaryEasy.3: Laut Bundesrat führt diese Zulage zu einer Überentschädigung.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

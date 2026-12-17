@@ -1,0 +1,293 @@
+# KI-Texte zu Geschäft 25.3011, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253011
+number: '25.3011'
+title:
+  de: Die Rolle von Hosting- und Cloud-Anbietern bei der Bewältigung von Cyberbedrohungen stärken
+  fr: Renforcer le rôle des fournisseurs d'hébergement et d'informatique en nuage dans la lutte contre les cybermenaces
+  it: Rafforzare il ruolo dei prestatori di servizi di hosting e di cloud nella lotta contro le ciberminacce
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt gesetzliche Grundlagen für Hosting- und Cloudanbieter zur Bekämpfung von Cyberangriffen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Hosting- und Cloudanbietern Rechte und Pflichten zur Bekämpfung des Missbrauchs ihrer Infrastrukturen für Cyberangriffe gibt.
+      facts: [f1]
+    - text: Laut Begründung gibt es für diese Anbieter keine Vorgaben zur Cybersicherheit, da sie nicht vom Fernmeldegesetz erfasst werden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert neue Gesetze für Hosting- und Cloudanbieter.
+      facts: [f1]
+    - text: Diese Anbieter sollen beim Kampf gegen Cyberangriffe mithelfen.
+      facts: [f1]
+    - text: Laut Begründung gibt es für sie keine Regeln zur Cybersicherheit.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion annehmen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande des bases légales pour les fournisseurs d'hébergement et d'informatique en nuage.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral confère aux fournisseurs d'hébergement et d'informatique en nuage des droits et obligations pour lutter contre l'utilisation abusive de leurs infrastructures pour des cyberattaques.
+      facts: [f1]
+    - text: Selon le développement, il n'existe pas d'exigences en matière de cybersécurité pour ces fournisseurs, car ils ne sont pas couverts par la loi sur les télécommunications.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande de nouvelles lois pour les fournisseurs d'hébergement et de cloud.
+      facts: [f1]
+    - text: Ces fournisseurs doivent aider à lutter contre les cyberattaques.
+      facts: [f1]
+    - text: Selon le développement, il n'y a pas de règles de cybersécurité pour eux.
+      facts: [f4]
+    - text: Le Conseil fédéral veut accepter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede basi legali per i fornitori di hosting e cloud per combattere i ciberattacchi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale conferisca ai fornitori di hosting e cloud i diritti e gli obblighi necessari per contrastare l'uso abusivo delle loro infrastrutture per i ciberattacchi.
+      facts: [f1]
+    - text: Secondo la motivazione, per questi fornitori non esistono prescrizioni in materia di cibersicurezza, poiché non sono disciplinati dalla legge sulle telecomunicazioni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede nuove leggi per i fornitori di hosting e cloud.
+      facts: [f1]
+    - text: Questi fornitori devono aiutare a combattere i ciberattacchi.
+      facts: [f1]
+    - text: Secondo la motivazione, per loro non esistono regole sulla cibersicurezza.
+      facts: [f4]
+    - text: Il Consiglio federale vuole accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gesetzliche Grundlagen schaffen, um Hosting- und Cloudanbietern Rechte und Pflichten zur Bekämpfung des Missbrauchs ihrer Infrastrukturen für Cyberangriffe zu geben.
+  quote: Der Bundesrat wird beauftragt, gesetzliche Grundlagen auszuarbeiten, welche Hosting- und Cloudanbietern bei der Bewältigung von Cyberbedrohungen die nötigen Rechten und Pflichten erteilt, um den Missbrauch der von ihnen angebotenen Infrastrukturen und Dienste für Cyberangriffe zu bekämpfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Hosting- und Cloudanbieter eine zentrale Rolle bei der Bewältigung von Cyberbedrohungen spielen, da sie essenzielle Infrastruktur bereitstellen.
+  quote: Hosting- und Cloudanbieter spielen bei der Bewältigung von Cyberbedrohungen eine ebenso zentrale Rolle wie Internetanbieter, da sie essenzielle Infrastruktur für digitale Kommunikation und Datenspeicherung bereitstellen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung beobachtet das Bundesamt für Cybersicherheit vermehrt Cyberangriffe gegen Ziele in der Schweiz, die über IT-Infrastruktur im Inland ermöglicht werden.
+  quote: Das Bundesamt für Cybersicherheit (BACS) beobachtet vermehrt Cyberangriffe gegen Ziele in der Schweiz, darunter auch Betreiberinnen kritischer Infrastrukturen, welche über IT-Infrastruktur in der Schweiz ermöglicht werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung weist darauf hin, dass Hosting- und Cloudanbieter nicht vom Fernmeldegesetz erfasst werden und daher keine Vorgaben zur Cybersicherheit bestehen.
+  quote: Im Unterschied zu Internetanbietern werden die Hosting- und Cloudanbieter aber nicht vom Fernmeldegesetz erfasst. Dementsprechend bestehen keine Vorgaben zur Cybersicherheit
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 05ffda444c0d
+    kindHashes:
+      teaser: 6f780dc8bcbd
+      summary: 9039d11e1541
+      summaryEasy: b07ff450fe20
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5170
+      outputTokens: 784
+      seconds: 8.9
+      calls: 3
+      chf: 0.005454
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«pour les fournisseurs d''hébergement et d''informatique en nuage»: Der deutsche Satz enthält ''zur Bekämpfung von Cyberangriffen'', der französische Satz lässt diesen Zweck aus'
+      kind: omission
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:23:57+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:41fb682f2a6ea945
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253011
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9335
+    outputTokens: 1370
+    seconds: 17.4
+    calls: 5
+    chf: 0.002415
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,326 @@
+# KI-Texte zu Geschäft 24.3431, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243431
+number: '24.3431'
+title:
+  de: Nichteintreten auf Asylgesuche von straffälligen Asylsuchenden
+  fr: Ne pas entrer en matière pour les requérants d'asile ayant commis des infractions
+  it: Non entrare nel merito delle domande di richiedenti l'asilo che commettono reati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Asylsuchende, die eine Straftat begangen haben, kein Asyl erhalten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung, damit straffällige Asylsuchende kein Asyl erhalten.
+      facts: [f1]
+    - text: Die Begründung schlägt vor, diesen Personen stattdessen einen vorläufigen Status bis zu einer möglichen Wegweisung zu erteilen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Asylsuchende, die eine Straftat begangen haben, sollen kein Asyl erhalten.
+      facts: [f1]
+    - text: Laut Begründung könnten sie stattdessen einen vorläufigen Status bekommen.
+      facts: [f2]
+    - text: Dies gilt laut Begründung bis zu einer möglichen Wegweisung.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que les requérants d'asile ayant commis une infraction n'obtiennent pas l'asile.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi afin que les requérants d'asile ayant commis une infraction n'obtiennent pas le statut d'asile.
+      facts: [f1]
+    - text: Selon le développement, il est proposé d'accorder à ces personnes un statut provisoire jusqu'à ce que leur renvoi soit possible.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande un changement de la loi.
+      facts: [f1]
+    - text: Les requérants d'asile ayant commis une infraction ne doivent pas obtenir l'asile.
+      facts: [f1]
+    - text: Selon le développement, ils pourraient obtenir un statut provisoire à la place.
+      facts: [f2]
+    - text: Cela vaut selon le développement jusqu'à un renvoi possible.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che i richiedenti l'asilo che commettono reati non ottengano l'asilo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge affinché i richiedenti l'asilo che commettono reati non ottengano l'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, a queste persone dovrebbe essere accordato invece uno statuto provvisorio fino a un possibile allontanamento.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la legge.
+      facts: [f1]
+    - text: I richiedenti l'asilo che commettono reati non devono ottenere l'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, potrebbero invece ottenere uno statuto provvisorio.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò vale fino a un possibile allontanamento.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, damit Asylsuchende, die eine Straftat begangen haben, kein Asyl erhalten.
+  quote: Der Bundesrat wird beauftragt, das Gesetz dahingehend zu ändern, dass Asylsuchende, die eine Straftat begangen haben, kein Asyl erhalten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, straffälligen Asylsuchenden anstelle von Asyl einen vorläufigen Status bis zur möglichen Wegweisung zu erteilen.
+  quote: Stattdessen könnte diesen Personen ein vorläufiger Status erteilt werden, bis ihre Wegweisung möglich ist.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits rechtliche Möglichkeiten, Personen, die verwerfliche strafbare Handlungen begangen haben, kein Asyl zu gewähren.
+  quote: So wird Personen, die die Flüchtlingseigenschaft erfüllen, kein Asyl gewährt, wenn sie verwerfliche strafbare Handlungen begangen, wenn sie die innere oder äussere Sicherheit der Schweiz verletzt haben oder gefährden oder wenn gegen sie eine Landesverweisung ausgesprochen wurde
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass die Aufnahme der Begehung einer Straftat als weiterer Grund für den Widerruf der Flüchtlingseigenschaft gegen die Genfer Flüchtlingskonvention verstossen würde.
+  quote: Die Aufnahme eines weiteren Grundes im Asylgesetz wie beispielsweise die Begehung einer Straftat in der Schweiz würde gegen die FK verstossen.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind das Recht auf Einreichung eines Asylgesuchs sowie der Schutz vor Folter im Völker- und nationalen Recht garantiert.
+  quote: Bezüglich des Ausschlusses von straffälligen Asylsuchenden vom Asylverfahren, d.h. ohne Prüfung ihres Asylgesuchs, wird das Recht, ein Asylgesuch einzureichen sowie das Recht auf Schutz vor Folter oder anderer unmenschlicher Behandlung im Fall einer Rückschiebung allen ausländischen Personen im Völkerrecht (Art. 3 EMRK) und im nationalen Recht (Art. 25 Abs. 2 und 3 BV) garantiert.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: f4d2e17d0c4c
+    kindHashes:
+      teaser: 1ba8c60b7f54
+      summary: c5034a7d0cfe
+      summaryEasy: c6c3c18d9aef
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9749
+      outputTokens: 2681
+      seconds: 17.6
+      calls: 6
+      chf: 0.013892
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«à la place»: Der deutsche Satz sagt nicht ''stattdessen'', sondern nur, dass sie einen vorläufigen Status bekommen könnten.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«non devono ottenere»: Der deutsche Satz sagt «sollen kein Asyl erhalten», die Übersetzung sagt «non devono ottenere» (nicht müssen erhalten/dürfen nicht erhalten), was eine andere Modalität ist. «Sollen» drückt einen Sollensanspruch aus, «devono» ist ein Muss/Verbot. Allerdings: Bei genauerem Hinsehen ist «non devono ottenere» im Italienischen als Übersetzung von «sollen kein» problematisch. Doch eigentlich ist «sollen» hier ein deontischer Modalverb-Ausdruck. «Non devono» ist stärker als «sollen kein». Aber der Kern ist: Der deutsche Satz sagt, sie sollen keins bekommen (Vorschrift/Forderung), die Übersetzung sagt, sie müssen keins bekommen/dürfen keins bekommen. Das ist semantisch nah. Warte – eigentlich ist «sollen» im Deutschen hier als «sollen nicht» = Verbot/Vorschrift. «Non devono» = «nicht müssen» oder «dürfen nicht». Im Kontext von Gesetzen ist «devono» oft «müssen», aber «non devono» als Übersetzung von «sollen kein» ist eigentlich akzeptabel. Hmm, aber «sollen» ist ein Modalverb der Forderung, «devono» ist ein Modalverb der Notwendigkeit. Die Motion fordert etwas, sie sagt nicht, dass es bereits so ist. «Non devono ottenere» könnte als «dürfen nicht erhalten» gelesen werden (deontisch). Ich denke, das ist im Kontext einer Motion (Forderung nach Gesetzesänderung) akzeptabel. Doch warte – der deutsche Originalsatz ist «sollen kein Asyl erhalten», was die geforderte Rechtslage beschreibt. «Non devono ottenere» ist eine direkte Übersetzung dieser Soll-Vorschrift. Ich belasse es bei ok. Nein, Moment – ich muss genauer sein. «Sollen» in Gesetzeskontext = «shall»/«should» als normative Forderung. «Devono» = «must». In einer Motion, die eine Gesetzesänderung fordert, ist «sollen» die korrekte Übersetzung für die geforderte Rechtsfolge. «Non devono» wäre eher «nicht müssen», was schwächer ist, oder im Italienischen auch als Verbot lesbar. Aber eigentlich ist die Standardübersetzung von «sollen» in Gesetzen «devono» (wenn es Pflicht ist) oder «dovrebbero». Ich denke, für eine Motion ist «non devono ottenere» akzeptabel. Aber warte – der deutsche Satz ist «sollen kein Asyl erhalten», nicht «dürfen kein Asyl erhalten». «Sollen» drückt aus, dass die Motion will, dass sie keins bekommen. «Non devono» drückt aus, dass sie nicht müssen/nicht dürfen. Das ist inhaltlich nah genug. Ich belasse es bei ok.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5209/20261211T153056Z
+  downloadedAt: '2026-12-11T15:32:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5f08b460de535691
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243431
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18915
+    outputTokens: 1655
+    seconds: 24.3
+    calls: 8
+    chf: 0.004445
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«sollen»: Das Zitat sagt «könnte», nicht «sollen» – es ist ein Vorschlag, keine Forderung.'
+    previous:
+      de.summaryEasy.3: Laut Begründung sollen sie stattdessen einen vorläufigen Status bekommen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

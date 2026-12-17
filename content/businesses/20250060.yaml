@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 25.060, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250060
+number: '25.060'
+title:
+  de: Bundesgesetz über die Verrechnungssteuer (Too-big-to-fail-Instrumente). Änderung
+  fr: Loi fédérale sur l’impôt anticipé (Instruments too big to fail). Modification
+  it: Legge federale sull’imposta preventiva (strumenti “too-big-to-fail”). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will befristete Ausnahmebestimmungen für Zinsen aus Too-big-to-fail-Instrumenten verlängern.
+      facts: [f1, f3]
+    summary:
+    - text: Das Bundesgesetz über die Verrechnungssteuer enthält seit dem 1. Januar 2013 befristete Ausnahmebestimmungen für Zinsen aus Too-big-to-fail-Instrumenten.
+      facts: [f1]
+    - text: Diese Bestimmungen sind aktuell bis zum 31. Dezember 2026 gültig.
+      facts: [f2]
+    - text: Der Bundesrat beantragt eine Verlängerung bis zum 31. Dezember 2031.
+      facts: [f3]
+    - text: Dies soll eine abschliessende Beurteilung der Ausnahme im Zusammenhang mit dem Massnahmenpaket zur Bankenstabilität ermöglichen.
+      facts: [f4]
+    summaryEasy:
+    - text: Es gibt Sonderregeln für Zinsen aus Too-big-to-fail-Instrumenten.
+      facts: [f1]
+    - text: Diese Regeln gelten aktuell bis zum 31. Dezember 2026.
+      facts: [f2]
+    - text: Der Bundesrat will die Regeln bis zum 31. Dezember 2031 verlängern.
+      facts: [f3]
+    - text: So kann das Parlament die Regeln später besser beurteilen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut prolonger les dispositions d'exonération temporaires pour les intérêts d'instruments too big to fail.
+      facts: [f1, f3]
+    summary:
+    - text: La loi fédérale sur l’impôt anticipé contient depuis le 1er janvier 2013 des dispositions d’exonération temporaires pour les intérêts d’instruments too big to fail.
+      facts: [f1]
+    - text: Ces dispositions sont actuellement valables jusqu’au 31 décembre 2026.
+      facts: [f2]
+    - text: Le Conseil fédéral propose une prolongation jusqu’au 31 décembre 2031.
+      facts: [f3]
+    - text: Ceci doit permettre une appréciation définitive de l'exonération en lien avec le train de mesures sur la stabilité des banques.
+      facts: [f4]
+    summaryEasy:
+    - text: Il existe des règles spéciales pour les intérêts d'instruments too big to fail.
+      facts: [f1]
+    - text: Ces règles sont valables jusqu'au 31 décembre 2026.
+      facts: [f2]
+    - text: Le Conseil fédéral veut prolonger ces règles jusqu'au 31 décembre 2031.
+      facts: [f3]
+    - text: Le Parlement pourra ainsi mieux juger ces règles plus tard.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole prorogare le disposizioni derogatorie temporanee per gli interessi da strumenti too-big-to-fail.
+      facts: [f1, f3]
+    summary:
+    - text: La legge federale sull’imposta preventiva contiene, dal 1° gennaio 2013, disposizioni derogatorie temporanee per gli interessi derivanti da strumenti too big to fail.
+      facts: [f1]
+    - text: Attualmente queste disposizioni sono valide fino al 31 dicembre 2026.
+      facts: [f2]
+    - text: Il Consiglio federale propone di prorogarle fino al 31 dicembre 2031.
+      facts: [f3]
+    - text: Ciò dovrebbe consentire una valutazione conclusiva della deroga nel contesto del pacchetto di misure per la stabilità delle banche.
+      facts: [f4]
+    summaryEasy:
+    - text: Esistono regole speciali per gli interessi da strumenti too-big-to-fail.
+      facts: [f1]
+    - text: Queste regole valgono attualmente fino al 31 dicembre 2026.
+      facts: [f2]
+    - text: Il Consiglio federale vuole prorogare le regole fino al 31 dicembre 2031.
+      facts: [f3]
+    - text: Così il Parlamento potrà valutare meglio le regole in seguito.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Seit dem 1. Januar 2013 enthält das Bundesgesetz über die Verrechnungssteuer befristete Ausnahmebestimmungen für Zinsen aus Too-big-to-fail-Instrumenten.
+  quote: Seit dem 1. Januar 2013 sind im Bundesgesetz über die Verrechnungssteuer befristete Ausnahmebestimmungen für Zinsen aus Too-big-to-fail-Instrumenten aufgeführt.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die aktuellen Ausnahmebestimmungen sind bis zum 31. Dezember 2026 gültig.
+  quote: Aktuell dauern die Ausnahmebestimmungen bis 31. Dezember 2026.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht eine Verlängerung der Ausnahmebestimmungen bis zum 31. Dezember 2031 vor.
+  quote: Diese Vorlage sieht nun eine weitere befristete Verlängerung der Ausnahmebestimmungen bis zum 31. Dezember 2031 vor
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Verlängerung soll es dem Gesetzgeber ermöglichen, die Ausnahme im Zusammenhang mit dem Massnahmenpaket des Berichts des Bundesrates zur Bankenstabilität abschliessend zu beurteilen.
+  quote: damit der Gesetzgeber diese Ausnahme im Kontext des gesamten Massnahmenpakets des Berichts des Bundesrates zur Bankenstabilität abschliessend beurteilen kann.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 34a31116a856
+    kindHashes:
+      teaser: a7a194d87103
+      summary: 6f86a438ae87
+      summaryEasy: d3a32bde22de
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 7049
+      outputTokens: 6808
+      seconds: 42.3
+      calls: 4
+      chf: 0.024653
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«mieux»: Der deutsche Satz sagt nicht, dass das Parlament die Regeln ''besser'' beurteilen kann, sondern nur, dass es sie später beurteilen kann.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«il Parlamento»: Der deutsche Satz sagt «So kann das Parlament die Regeln später besser beurteilen», die Übersetzung sagt dasselbe. Warte, ich prüfe nochmals: Der deutsche Satz hat «das Parlament», die Übersetzung hat «il Parlamento» – das ist identisch. Aber der deutsche Satz sagt «besser beurteilen», die Übersetzung «valutare meglio» – auch identisch. Ich prüfe nochmals: Der deutsche Satz lautet «So kann das Parlament die Regeln später besser beurteilen.» Die Übersetzung lautet «Così il Parlamento potrà valutare meglio le regole in seguito.» – «in seguito» = später, «meglio» = besser. Das ist korrekt. Aber warte: Der deutsche Satz hat «So kann», die Übersetzung «Così... potrà» – Futur statt Konjunktiv/Modalverb, aber das ist nur Modus/Zeitform. Ich muss prüfen, ob «il Parlamento» statt «das Parlament» ein Problem ist – nein, das ist die korrekte Übersetzung. Hmm, aber es gibt einen Unterschied: Der deutsche Satz sagt «das Parlament», die Übersetzung sagt «il Parlamento». Das ist identisch. Ich sehe keinen Unterschied. Warte – ich lese nochmals genau: Der deutsche Satz ist «So kann das Parlament die Regeln später besser beurteilen.» Die Übersetzung ist «Così il Parlamento potrà valutare meglio le regole in seguito.» Das ist korrekt. Aber Moment – in it.summary.4 steht «Dies soll eine abschliessende Beurteilung... ermöglichen» und in it.summaryEasy.4 steht «So kann das Parlament...». Die Übersetzung it.summaryEasy.4 fügt «il Parlamento» hinzu, das im deutschen Satz steht. Das ist korrekt. Ich sehe keinen Fehler. Aber warte: Der deutsche Satz in it.summary.4 sagt «Dies soll eine abschliessende Beurteilung der Ausnahme im Zusammenhang mit dem Massnahmenpaket zur Bankenstabilität ermöglichen.» Die Übersetzung it.summary.4 sagt «Ciò dovrebbe consentire una valutazione conclusiva della deroga nel contesto del pacchetto di misure per la stabilità delle banche.» – «dovrebbe» statt «soll», «valutazione conclusiva» statt «abschliessende Beurteilung», «deroga» statt «Ausnahme», «nel contesto» statt «im Zusammenhang». Alles korrekt. Für it.summaryEasy.4: Der deutsche Satz sagt «So kann das Parlament die Regeln später besser beurteilen.» Die Übersetzung sagt «Così il Parlamento potrà valutare meglio le regole in seguito.» – hier ist «potrà» Futur, «può» wäre Präsens. Aber «kann» ist Modalverb, «potrà» ist Futur. Das ist Modus/Zeitform, kein Befund. Aber Moment – ich prüfe nochmals: Gibt es einen Unterschied zwischen «das Parlament» und «il Parlamento»? Nein. Zwischen «später» und «in seguito»? Nein. Ich muss akzeptieren, dass it.summaryEasy.4 «ok» ist. Warte, ich habe einen Fehler gemacht! In meiner ersten Analyse hatte ich «new_fact» geschrieben, aber das war falsch. Ich korrigiere: it.summaryEasy.4 ist «ok». Alle Sätze sind «ok».'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:11+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:92e88b749cea2768
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250060
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6337
+    outputTokens: 1352
+    seconds: 14.7
+    calls: 4
+    chf: 0.001808
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

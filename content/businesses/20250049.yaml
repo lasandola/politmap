@@ -143,6 +143,12 @@ checks:
     text: summaryEasy
     sentence: 1
     detail: miglior
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «OFT»'
   ai:
     model:
       key: kimi-k2.6

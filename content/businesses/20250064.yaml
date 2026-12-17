@@ -1,0 +1,359 @@
+# KI-Texte zu Geschäft 25.064, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250064
+number: '25.064'
+title:
+  de: Bundesgesetz über das Urheberrecht und verwandte Schutzrechte (URG). Änderung (Leistungsschutzrecht für Medienunternehmen)
+  fr: Loi fédérale sur le droit d’auteur et les droits voisins (LDA). Modification (droit voisin en faveur des entreprises de médias)
+  it: Legge federale sul diritto d’autore e sui diritti di protezione affini (LDA). Modifica (Diritto di protezione affine per le imprese mediatiche)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will, dass grosse Onlinedienste Medienunternehmen für die Nutzung journalistischer Leistungen bezahlen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, eine Vergütung für die Nutzung von Snippets durch grosse Onlinedienste einzuführen, an der auch Journalistinnen und Journalisten beteiligt werden sollen.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Der Bundesrat will eine neue Regelung.
+      facts: [f1]
+    - text: Grosse Onlinedienste sollen Medienunternehmen Geld bezahlen.
+      facts: [f1]
+    - text: Das gilt für die Nutzung von Snippets.
+      facts: [f2]
+    - text: Auch Journalistinnen und Journalisten sollen einen Teil erhalten.
+      facts: [f2]
+    - text: Die Pflicht gilt nur für Dienste mit mindestens 10 Prozent der Schweizer Bevölkerung als Nutzern.
+      facts: [f3]
+    - text: Eine Verwertungsgesellschaft soll die Rechte organisieren.
+      facts: [f4]
+    - text: Künstliche Intelligenz wird im Entwurf nicht behandelt.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut que les grands services en ligne rémunèrent les entreprises de médias pour l'utilisation de prestations journalistiques.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention d'introduire une rémunération pour l'utilisation de snippets par les grands services en ligne, à laquelle les journalistes doivent également participer.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une nouvelle règle.
+      facts: [f1]
+    - text: Les grands services en ligne doivent payer les entreprises de médias.
+      facts: [f1]
+    - text: Cela concerne l'utilisation de snippets.
+      facts: [f2]
+    - text: Les journalistes doivent aussi recevoir une part.
+      facts: [f2]
+    - text: L'obligation concerne seulement les services avec au moins 10 % de la population suisse comme utilisateurs.
+      facts: [f3]
+    - text: Une société de gestion doit organiser les droits.
+      facts: [f4]
+    - text: L'intelligence artificielle n'est pas traitée dans le projet.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole che i grandi servizi online paghino le imprese mediatiche per l'uso di prestazioni giornalistiche.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende introdurre un compenso per l'utilizzo di snippet da parte dei grandi servizi online, a cui debbano partecipare adeguatamente anche i giornalisti.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una nuova regola.
+      facts: [f1]
+    - text: I grandi servizi online devono pagare le imprese mediatiche.
+      facts: [f1]
+    - text: Questo vale per l'uso di snippet.
+      facts: [f2]
+    - text: Anche i giornalisti devono ricevere una parte.
+      facts: [f2]
+    - text: L'obbligo vale solo per servizi con almeno il 10 per cento della popolazione svizzera come utenti.
+      facts: [f3]
+    - text: Una società di gestione deve organizzare i diritti.
+      facts: [f4]
+    - text: L'intelligenza artificiale non è trattata nel disegno del Consiglio federale.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, dass Medienunternehmen eine Vergütung für die Nutzung ihrer journalistischen Leistungen durch grosse Onlinedienste erhalten.
+  quote: Medienunternehmen sollen für die Nutzung ihrer journalistischen Leistungen durch grosse Onlinedienste eine Vergütung erhalten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Gesetzesentwurf sieht eine Vergütung für die Nutzung von Snippets vor, an der auch Journalistinnen und Journalisten angemessen beteiligt werden sollen.
+  quote: Der Gesetzesentwurf sieht vor, dass grosse Onlinedienste den Medienunternehmen für die Nutzung von Snippets eine Vergütung entrichten. Journalistinnen und Journalisten sollen an dieser Vergütung angemessen beteiligt werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Vergütungspflicht gilt nur für Onlinedienste mit einer jährlichen durchschnittlichen Nutzerzahl von mindestens 10 Prozent der Schweizer Bevölkerung.
+  quote: Vergütungspflichtig wären ausschliesslich Onlinedienste, die eine durchschnittliche Zahl von Nutzerinnen und Nutzern von mindestens 10 Prozent der Schweizer Bevölkerung pro Jahr aufweisen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Verwertung der Rechte an den Medieninhalten soll über eine Verwertungsgesellschaft kollektiv organisiert werden.
+  quote: Die Verwertung der Rechte an den Medieninhalten soll kollektiv über eine Verwertungsgesellschaft erfolgen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Nutzung von künstlicher Intelligenz im Medienbereich wird im aktuellen Gesetzesentwurf nicht thematisiert.
+  quote: Die Nutzung von KI im Medienbereich ist im vorliegenden Gesetzesentwurf nicht behandelt.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 144 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 52199bb8a78b
+    kindHashes:
+      teaser: d15c490f66a4
+      summary: 7bb119f93d49
+      summaryEasy: 5e330757d1dc
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5306
+      outputTokens: 917
+      seconds: 5.4
+      calls: 3
+      chf: 0.005935
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«disegno del Consiglio federale»: Der deutsche Satz sagt ''im Entwurf'', nicht spezifisch ''im Entwurf des Bundesrates''. Die Übersetzung fügt ''del Consiglio federale'' hinzu, was zwar dem amtlichen Titel entspricht, aber eine Spezifizierung darstellt, die im deutschen Satz nicht explizit steht.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:22+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:bc6eb7e01fff7598
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250064
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121058'
+    business: 20250064
+    de:
+      name: Eidgenössisches Institut für Geistiges Eigentum
+      abbreviation: IGE
+    fr:
+      name: Institut Fédéral de la Propriété Intellectuelle
+      abbreviation: IPI
+    it:
+      name: Istituto Federale della Proprietà Intellettuale
+      abbreviation: IPI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7590
+    outputTokens: 1235
+    seconds: 16.0
+    calls: 4
+    chf: 0.002012
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

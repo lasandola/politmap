@@ -1,0 +1,391 @@
+# KI-Texte zu Geschäft 25.3957, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253957
+number: '25.3957'
+title:
+  de: Gesamtpaket zu den Massnahmen über die Bankenstabilität
+  fr: Train de mesures en matière de stabilité bancaire
+  it: Pacchetto globale relativo alle misure per la stabilità delle banche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein Gesamtpaket zu den Massnahmen über die Bankenstabilität.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat dem Parlament ein Gesamtpaket zu den Massnahmen über die Bankenstabilität vorlegt.
+      facts: [f1]
+    - text: Das Paket soll eine umfassende Beurteilung der Auswirkungen auf die Finanzstabilität, die Volkswirtschaft, den Finanzplatz, die betroffenen Banken, Firmen und Haushalte sowie die Wettbewerbsfähigkeit ermöglichen.
+      facts: [f2]
+    - text: Zudem fordert die Motion, von einer vorzeitigen Verabschiedung einzelner Teilmassnahmen, insbesondere im Bereich der Kapitalisierung, abzusehen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion verlangt ein Gesamtpaket zu Massnahmen für die Bankenstabilität.
+      facts: [f1]
+    - text: Das Paket soll die Folgen für die Wirtschaft und die Finanzstabilität prüfen.
+      facts: [f2]
+    - text: Einzelne Massnahmen zur Kapitalisierung sollen nicht vorzeitig beschlossen werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande un train de mesures en matière de stabilité bancaire.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral soumette au Parlement un train de mesures en matière de stabilité bancaire.
+      facts: [f1]
+    - text: Le paquet doit permettre une évaluation complète des effets sur la stabilité financière, l’économie nationale, la place financière, les banques concernées, les entreprises et les ménages ainsi que sur la compétitivité.
+      facts: [f2]
+    - text: De plus, la motion demande de s'abstenir d'adopter prématurément des mesures ponctuelles, notamment dans le domaine de la capitalisation.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un train de mesures pour la stabilité bancaire.
+      facts: [f1]
+    - text: Ce paquet doit examiner les conséquences pour l'économie et la stabilité financière.
+      facts: [f2]
+    - text: Certaines mesures sur la capitalisation ne doivent pas être adoptées trop tôt.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un pacchetto globale relativo alle misure per la stabilità delle banche.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti al Parlamento un pacchetto globale relativo alle misure per la stabilità delle banche.
+      facts: [f1]
+    - text: Il pacchetto deve consentire una valutazione complessiva delle ripercussioni sulla stabilità finanziaria, sull’economia nazionale, sulla piazza finanziaria, sulle banche interessate, sulle imprese e sulle economie domestiche, nonché sulla competitività.
+      facts: [f2]
+    - text: Inoltre la mozione chiede di rinunciare all'adozione anticipata di singole misure parziali, in particolare nel settore della capitalizzazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un pacchetto globale per la stabilità delle banche.
+      facts: [f1]
+    - text: Il pacchetto deve valutare le conseguenze per l'economia e la stabilità finanziaria.
+      facts: [f2]
+    - text: Le singole misure sulla capitalizzazione non devono essere decise in anticipo.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll dem Parlament ein Gesamtpaket zu den Massnahmen über die Bankenstabilität vorlegen.
+  quote: Der Bundesrat wird beauftragt, dem Parlament ein Gesamtpaket zu den Massnahmen über die Bankenstabilität vorzulegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Paket soll eine umfassende Beurteilung der Auswirkungen auf die Finanzstabilität, die Volkswirtschaft, den Finanzplatz, die betroffenen Banken, Firmen und Haushalte sowie die Wettbewerbsfähigkeit ermöglichen.
+  quote: Dieses soll eine umfassende Beurteilung der Auswirkungen auf die Finanzstabilität, die Volkswirtschaft, den Finanzplatz, die betroffenen Banken, unsere Firmen und Haushalte sowie auf die Wettbewerbsfähigkeit ermöglichen
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, von einer vorzeitigen Verabschiedung einzelner Teilmassnahmen, insbesondere im Bereich der Kapitalisierung, abzusehen.
+  quote: Von einer vorzeitigen Verabschiedung einzelner Teilmassnahmen, auch auf Verordnungsebene, insbesondere im Bereich der Kapitalisierung mit der nun laufenden Vernehmlassung zur Eigenmittelverordnung, ist abzusehen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung plant der Bundesrat, die Kapitalbehandlung von ausländischen Tochtergesellschaften systemrelevanter Banken separat vom übrigen Gesetzespaket zu behandeln.
+  quote: Insbesondere plant der Bundesrat die Massnahme 15 zur Kapitalbehandlung von ausländischen Tochtergesellschaften systemrelevanter Banken separat von den ebenfalls die Kapitalisierung betreffenden Verordnungsanpassungen, und separat vom übrigen Gesetzespaket
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine zügige Umsetzung der Massnahmen höchste Priorität habe, um die Finanzstabilität zu stärken.
+  quote: Die zügige Umsetzung dieses Pakets hat für den Bundesrat höchste Priorität, um die Finanzstabilität zu stärken.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 50ebf930da34
+    kindHashes:
+      teaser: af9e654350b3
+      summary: 898cb84ff7d8
+      summaryEasy: bd508050640d
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Firmen und Haushalte»: Das Zitat sagt «unsere Firmen und Haushalte», nicht «Firmen und Haushalte».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Wirtschaft»: Das Zitat nennt «Volkswirtschaft, den Finanzplatz, die betroffenen Banken, unsere Firmen und Haushalte sowie auf die Wettbewerbsfähigkeit», nicht «Wirtschaft» als Oberbegriff.'
+    usage:
+      inputTokens: 20223
+      outputTokens: 5069
+      seconds: 39.5
+      calls: 12
+      chf: 0.027341
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«l''économie et la stabilité financière»: Der deutsche Satz nennt ''die Wirtschaft und die Finanzstabilität'' als zwei getrennte Prüfgegenstände, aber die Übersetzung lässt ''Volkswirtschaft'', ''Finanzplatz'', ''betroffenen Banken'', ''Firmen'', ''Haushalte'' und ''Wettbewerbsfähigkeit'' weg und reduziert auf nur zwei Aspekte.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sulle imprese e sulle economie domestiche»: Der deutsche Satz sagt ''Firmen und Haushalte'', nicht ''Unternehmen und Haushaltswirtschaften'' – ''economie domestiche'' ist eine Addition, die eine falsche Nuance erzeugt (Haushaltswirtschaften statt Haushalte), aber die eigentliche Addition ist die Interpretation als separate Kategorie; jedoch prüft ''imprese'' vs ''Firmen'' und ''economie domestiche'' vs ''Haushalte'' zeigt: ''economie domestiche'' suggeriert ''Haushaltswirtschaften'' was nicht im Deutschen steht. Aber eigentlich: ''sulle imprese e sulle economie domestiche'' entspricht ''auf Firmen und Haushalte'' – ''imprese'' = Firmen, ''economie domestiche'' = Haushalte. Keine Addition. Warte: Der deutsche Satz hat ''Firmen und Haushalte'', der italienische ''imprese e economie domestiche''. ''Economie domestiche'' ist eine ungewöhnliche Übersetzung für ''Haushalte'', aber keine Tatsachenänderung. Aber es gibt ''sulla competitività'' – ''die Wettbewerbsfähigkeit'' – passt. Nein, Moment: Der deutsche Satz hat ''die betroffenen Banken, Firmen und Haushalte'', der italienische hat ''le banche interessate, sulle imprese e sulle economie domestiche''. Aber ''sulle imprese'' vs ''Firmen'' – ''imprese'' ist breiter als ''Firmen''. Aber keine Tatsachenänderung. Ich muss prüfen: Gibt es eine Addition? ''Economie domestiche'' ist eine seltsame Übersetzung, aber ''Haushalte'' = ''famiglie'' oder ''nuclei familiari'', nicht ''economie domestiche''. Aber das ist wording, keine Tatsache. Tatsächlich: Der italienische Satz hat ''sulle imprese e sulle economie domestiche'' – das entspricht ''Firmen und Haushalte''. Keine Addition. Aber Moment – der deutsche Satz hat ''die betroffenen Banken'', der italienische ''le banche interessate'' – passt. Alles ok? Nein, warte: ''economie domestiche'' ist falsch für ''Haushalte'', aber keine Tatsachenänderung, nur wording. Aber eigentlich: Im Deutschen steht ''Haushalte'', was Privathaushalte meint. ''Economie domestiche'' würde ''domestic economies'' bedeuten, also nationale Volkswirtschaften – das wäre eine Tatsachenänderung! ''Economie domestiche'' = inländische Volkswirtschaften, nicht Privathaushalte. Das ist eine Tatsachenänderung – es geht nicht mehr um Privathaushalte, sondern um nationale Wirtschaften. Aber es gibt bereits ''l''economia nazionale'' = ''die Volkswirtschaft''. ''Economie domestiche'' wäre dann redundant oder falsch. Tatsächlich: ''Haushalte'' = ''famiglie'' oder ''nuclei familiari''. ''Economie domestiche'' ist eine Fehlübersetzung, die ''domestic economies'' (nationale Wirtschaften) meint, was bereits durch ''economia nazionale'' abgedeckt ist. Das ist eine Tatsachenänderung: Statt Privathaushalte werden nationale Wirtschaften genannt, die bereits genannt sind. verdict: contradiction, kind: subject, words: ''economie domestiche'', reason: ''Haushalte'' meint Privathaushalte, nicht nationale Wirtschaften'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5210/20261211T152047Z
+  downloadedAt: '2026-12-11T15:23:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8ac6839a17d864e6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253957
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: authors.organ
+    key: '11135'
+    business: 20244531
+    de:
+      name: Parlamentarische Untersuchungskommission
+      abbreviation: PUK
+    fr:
+      name: Commission d’enquête parlementaire
+      abbreviation: CEP
+    it:
+      name: Commissione parlamentare d’inchiesta
+      abbreviation: CPI
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 33710
+    outputTokens: 3032
+    seconds: 50.7
+    calls: 12
+    chf: 0.007955
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.2]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«unter anderem»: Das Zitat nennt alle genannten Bereiche explizit und ohne ''unter anderem'' – es ist eine abschliessende Aufzählung: Finanzstabilität, Volkswirtschaft, Finanzplatz, betroffene Banken, Firmen und Haushalte sowie Wettbewerbsfähigkeit.'
+    previous:
+      de.summary.2: Das Paket soll eine umfassende Beurteilung der Auswirkungen auf unter anderem die Finanzstabilität, die Volkswirtschaft und die Wettbewerbsfähigkeit ermöglichen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat dem Parlament ein Gesamtpaket zu den Massnahmen über die Bankenstabilität vorlegt.
+      - Das Paket soll eine umfassende Beurteilung der Auswirkungen auf die Finanzstabilität, die Volkswirtschaft, den Finanzplatz, die betroffenen Banken, Firmen und Haushalte sowie die Wettbewerbsfähigkeit ermöglichen.
+      - Zudem fordert die Motion, von einer vorzeitigen Verabschiedung einzelner Teilmassnahmen, insbesondere im Bereich der Kapitalisierung, abzusehen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion verlangt ein Gesamtpaket zu Massnahmen für die Bankenstabilität.
+      - Das Paket soll die Folgen für die Wirtschaft und die Finanzstabilität prüfen.
+      - Einzelne Massnahmen zur Kapitalisierung sollen nicht vorzeitig beschlossen werden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    translationCorrection:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.2, it.summaryEasy.3]
+      changedSentences: 2
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 11967
+        outputTokens: 1366
+        seconds: 20.0
+        calls: 4
+        chf: 0.00294
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7108
+        outputTokens: 2096
+        seconds: 20.7
+        calls: 4
+        chf: 0.010553
+        structuredOutput: json_schema

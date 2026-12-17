@@ -1,0 +1,440 @@
+# KI-Texte zu Geschäft 25.042, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250042
+number: '25.042'
+title:
+  de: Voranschlag 2025. Nachtrag II
+  fr: Budget 2025. Supplément II
+  it: Preventivo 2025. Aggiunta II
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt eine Erhöhung des laufenden Budgets um rund 106 Millionen Franken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt eine Erhöhung des laufenden Budgets um rund 106 Millionen Franken.
+      facts: [f1]
+    - text: Vorgesehen sind unter anderem ein Massnahmenpaket von 21,5 Millionen Franken und ein Nachtragskredit von 20 Millionen Franken für Jugend und Sport.
+      facts: [f3, f4]
+    - text: Zudem soll am Standort Birr ein bestehender Prüfstand als Übergangslösung für den Winter 2026/2027 wieder in Betrieb genommen werden.
+      facts: [f2]
+    - text: Weitere Nachtragskredite in Höhe von 14,2 Millionen betreffen unter anderem die Migration und die Impfung gegen die Blauzungenkrankheit.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will das Budget um rund 106 Millionen Franken erhöhen.
+      facts: [f1]
+    - text: Er beantragt eine Erhöhung des Budgets.
+      facts: [f1]
+    - text: Ein Massnahmenpaket von 21,5 Millionen Franken ist geplant.
+      facts: [f3]
+    - text: Ein Nachtragskredit von 20 Millionen ist für Jugend und Sport vorgesehen.
+      facts: [f4]
+    - text: Ein Prüfstand in Birr soll als Übergangslösung für den Winter 2026/2027 dienen.
+      facts: [f2]
+    - text: Weitere 14,2 Millionen betreffen unter anderem die Migration.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose d'augmenter le budget de l'exercice en cours d'environ 106 millions de francs.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose d'augmenter le budget de l'exercice en cours d'environ 106 millions de francs.
+      facts: [f1]
+    - text: Sont prévus, entre autres, un train de mesures à hauteur de 21,5 millions de francs et un crédit supplémentaire de 20 millions de francs pour Jeunesse et Sport.
+      facts: [f3, f4]
+    - text: En outre, un banc d'essai existant doit être remis en service sur le site de Birr comme solution transitoire pour l'hiver 2026-2027.
+      facts: [f2]
+    - text: D'autres crédits supplémentaires d'un montant de 14,2 millions concernent notamment la migration et la vaccination contre la maladie de la langue bleue.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut augmenter le budget d'environ 106 millions de francs.
+      facts: [f1]
+    - text: Il propose d'augmenter le budget.
+      facts: [f1]
+    - text: Un train de mesures de 21,5 millions de francs est prévu.
+      facts: [f3]
+    - text: Un crédit supplémentaire de 20 millions est prévu pour Jeunesse et Sport.
+      facts: [f4]
+    - text: Un banc d'essai à Birr doit servir de solution transitoire pour l'hiver 2026-2027.
+      facts: [f2]
+    - text: D'autres 14,2 millions concernent entre autres la migration.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone di aumentare il preventivo attuale di circa 106 milioni di franchi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di aumentare il preventivo attuale di circa 106 milioni di franchi.
+      facts: [f1]
+    - text: Sono previsti, tra l'altro, un pacchetto di misure di 21,5 milioni di franchi e un credito aggiuntivo di 20 milioni di franchi per il programma Gioventù e sport.
+      facts: [f3, f4]
+    - text: Inoltre, presso il sito di Birr, un impianto di prova esistente dovrebbe essere rimesso in funzione come soluzione transitoria per l'inverno 2026/2027.
+      facts: [f2]
+    - text: Altri crediti aggiuntivi per 14,2 milioni riguardano, tra l'altro, la migrazione e la vaccinazione contro la febbre catarrale ovina.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole aumentare il preventivo di circa 106 milioni di franchi.
+      facts: [f1]
+    - text: Il Consiglio federale propone di aumentare il budget.
+      facts: [f1]
+    - text: È previsto un pacchetto di misure di 21,5 milioni di franchi.
+      facts: [f3]
+    - text: Un credito aggiuntivo di 20 milioni è previsto per Gioventù e sport.
+      facts: [f4]
+    - text: Un impianto di prova a Birr deve servire come soluzione transitoria per l'inverno 2026/2027.
+      facts: [f2]
+    - text: Altri 14,2 milioni riguardano, tra l'altro, la migrazione.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt eine Erhöhung des laufenden Budgets um rund 106 Millionen Franken durch 10 Nachtragskredite.
+  quote: Er beantragt damit eine Erhöhung des laufenden Budgets um rund 106 Millionen Franken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Für ein Reservekraftwerk in Birr als Übergangslösung für den Winter 2026/2027 werden Wiederinstandsetzungsarbeiten geplant.
+  quote: Damit auch im Winter 2026/2027 genügend Reserven zur Verfügung stehen, soll am Standort Birr ein bestehender Prüfstand mit 250 Megawatt Leistung wieder in Betrieb genommen und als Übergangslösung dienen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Zur Unterstützung internationaler Organisationen in der Schweiz ist ein Massnahmenpaket von 21,5 Millionen Franken vorgesehen.
+  quote: Dafür ist ein Massnahmenpaket in der Höhe von 21,5 Millionen Franken vorgesehen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Aufgrund eines höheren Teilnehmerwachstums bei Jugend und Sport wird ein Nachtragskredit von 20 Millionen beantragt.
+  quote: Insgesamt wird ein Nachtragskredit von 20 Millionen beantragt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Weitere Nachtragskredite in Höhe von 14,2 Millionen betreffen unter anderem die Impfung gegen die Blauzungenkrankheit und die Migration.
+  quote: Die weiteren Nachtragskredite summieren sich auf 14,2 Millionen und betreffen verschiedene Bereiche, u.a. Beiträge an die Impfung gegen die Blauzungenkrankheit (5,7 Mio.), Vollzugskosten und Rückkehrhilfe in der Migration (3 Mio.) oder Investitionsbeiträge für den Autoverlad (2,4 Mio.).
+checks:
+  status: fail
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 016289a87aa9
+    kindHashes:
+      teaser: 3c7a2bd64c12
+      summary: f21eb7573281
+      summaryEasy: d501c3d7ca68
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«für Jugend und Sport»: Die Zitate nennen keinen Zusammenhang mit Jugend und Sport; der Nachtragskredit von 20 Millionen wird ohne thematische Zuordnung erwähnt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«für Jugend und Sport»: Die Zitate nennen keinen Zusammenhang mit Jugend und Sport; der Nachtragskredit von 20 Millionen wird ohne thematische Zuordnung erwähnt.'
+    usage:
+      inputTokens: 11315
+      outputTokens: 3900
+      seconds: 26.3
+      calls: 6
+      chf: 0.018489
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«à Birr»: Der deutsche Satz sagt ''in Birr'', nicht ''à Birr'' – aber das ist keine Tatsachenänderung. Prüfung: Der deutsche Satz sagt ''Ein Prüfstand in Birr'', die Übersetzung sagt ''Un banc d''essai à Birr''. ''in'' vs ''à'' ist keine Tatsachenänderung. Warte – der deutsche Satz sagt ''bestehender Prüfstand'', die Übersetzung lässt ''bestehend/existant'' weg. Das ist eine omission? Nein, ''Un banc d''essai'' ohne ''existant'' ist keine Tatsachenänderung, da es nicht behauptet, er sei neu. Aber: Der deutsche Satz sagt ''soll als Übergangslösung dienen'', die Übersetzung sagt ''doit servir de solution transitoire''. ''doit'' für ''soll'' ist laut Anweisung kein Befund. Prüfung erneut: ''am Standort Birr'' = ''à Birr'', ''wieder in Betrieb genommen werden'' fehlt komplett! Die Übersetzung sagt nur ''doit servir de solution transitoire'', nicht ''doit être remis en service''. Das ist eine Tatsachenänderung – der Prüfstand soll nicht nur als Übergangslösung dienen, sondern wieder in Betrieb genommen werden.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«rimesso in funzione»: Der deutsche Satz sagt ''wieder in Betrieb genommen werden'', nicht nur ''in Betrieb genommen werden''. ''Rimesso in funzione'' impliziert korrekt die Wiederinbetriebnahme, aber ''dovrebbe essere'' (sollte) statt ''soll'' ist Modus/Tempus-Variante nach Regeln ok. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«il budget»: Der deutsche Satz sagt ''des Budgets'', nicht ''il budget'' als unbestimmter Artikel. Aber ''budget'' statt ''preventivo'' ist Wortwahl. Warte: Der deutsche Satz hat ''des Budgets'', der italienische ''il budget'' - bestimmter Artikel statt unbestimmter? Nein, beides sind bestimmte Artikel im Kontext. Kein Befund. Warte: ''propone di aumentare'' statt ''beantragt eine Erhöhung'' - ok nach Regeln. Aber: Der deutsche Satz sagt ''Er beantragt'', nicht ''Il Consiglio federale propone''. Der deutsche Satz hat ''Er'' als Subjekt, nicht explizit ''Der Bundesrat''. Aber aus Kontext ist klar. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«deve servire»: Der deutsche Satz sagt ''soll als Übergangslösung dienen'', nicht ''muss dienen''. ''Deve'' ist ''muss'', nicht ''soll''. Aber nach Regeln ist Modus (''doit''/''devrait'' für ''soll'') kein Befund. ''Deve'' entspricht ''muss'', nicht ''soll''. Warte: Die Regel sagt ''doit oder devrait für soll'' ist kein Befund. ''Deve'' ist ''doit''. Aber hier ist ''deve'' nicht für ''soll'', sondern der deutsche Satz hat explizit ''soll''. Nach Regeln: ''anderer Modus'' ist kein Befund. Also ok? Aber ''deve servire'' = ''muss dienen'', während ''soll dienen'' = ''dovrebbe servire'' oder ''è previsto che serva''. Hmm, aber Regel sagt Modus ist kein Befund. Also ok.'
+      kind: omission
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:07+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ca88565f758c0996
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250042
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25398
+    outputTokens: 7898
+    seconds: 108.0
+    calls: 11
+    chf: 0.008239
+    structuredOutput: none
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 10'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 10'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 10'
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«für internationale Organisationen in der Schweiz»: Die Zitate nennen ''ein Massnahmenpaket'' und ''Jugend und Sport'', nicht ''internationale Organisationen in der Schweiz''.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Wiederinstandsetzungsarbeiten für ein Reservekraftwerk»: Das Zitat spricht von einem ''bestehenden Prüfstand'', nicht von einem Reservekraftwerk oder Wiederinstandsetzungsarbeiten.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Nachtragskredite»: Das Zitat nennt nur ''eine Erhöhung des laufenden Budgets'', nicht explizit Nachtragskredite.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«für internationale Organisationen in der Schweiz»: Das Zitat nennt nur ''ein Massnahmenpaket'', nicht ''internationale Organisationen in der Schweiz''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«für Jugend und Sport»: Das Zitat nennt nur ''ein Nachtragskredit von 20 Millionen'', nicht ''Jugend und Sport''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Kraftwerk»: Das Zitat spricht von einem ''Prüfstand'', nicht von einem Kraftwerk.'
+    previous:
+      de.summary.2: Vorgesehen sind unter anderem 21,5 Millionen Franken für internationale Organisationen in der Schweiz und 20 Millionen Franken für Jugend und Sport.
+      de.summary.3: Zudem sind Wiederinstandsetzungsarbeiten für ein Reservekraftwerk in Birr als Übergangslösung für den Winter 2026/2027 geplant.
+      de.summaryEasy.2: Er beantragt dafür Nachtragskredite.
+      de.summaryEasy.3: 21,5 Millionen Franken sind für internationale Organisationen in der Schweiz geplant.
+      de.summaryEasy.4: 20 Millionen Franken sind für Jugend und Sport vorgesehen.
+      de.summaryEasy.5: Ein Kraftwerk in Birr soll als Übergangslösung für den Winter 2026/2027 dienen.
+    changedSentences: 6
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summary.3, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Der Bundesrat beantragt eine Erhöhung des laufenden Budgets um rund 106 Millionen Franken.
+      - Vorgesehen sind unter anderem ein Massnahmenpaket von 21,5 Millionen Franken und ein Nachtragskredit von 20 Millionen Franken für Jugend und Sport.
+      - Zudem soll am Standort Birr ein bestehender Prüfstand als Übergangslösung für den Winter 2026/2027 wieder in Betrieb genommen werden.
+      - Weitere Nachtragskredite in Höhe von 14,2 Millionen betreffen unter anderem die Migration und die Impfung gegen die Blauzungenkrankheit.
+      summaryEasy:
+      - Der Bundesrat will das Budget um rund 106 Millionen Franken erhöhen.
+      - Er beantragt eine Erhöhung des Budgets.
+      - Ein Massnahmenpaket von 21,5 Millionen Franken ist geplant.
+      - Ein Nachtragskredit von 20 Millionen ist für Jugend und Sport vorgesehen.
+      - Ein Prüfstand in Birr soll als Übergangslösung für den Winter 2026/2027 dienen.
+      - Weitere 14,2 Millionen betreffen unter anderem die Migration.
+    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 1967
+        outputTokens: 441
+        seconds: 4.6
+        calls: 1
+        chf: 0.00057
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

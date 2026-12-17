@@ -1,0 +1,439 @@
+# KI-Texte zu Geschäft 25.041, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250041
+number: '25.041'
+title:
+  de: Voranschlag 2026 mit integriertem Aufgaben- und Finanzplan 2027-2029
+  fr: Budget 2026 assorti du plan intégré des tâches et des finances 2027-2029
+  it: Preventivo 2026 con piano integrato dei compiti e delle finanze 2027-2029
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Voranschlag 2026 enthält alle Einnahmen und Ausgaben des Bundes für 2026 sowie die Aussichten bis 2029.
+      facts: [f1]
+    summary:
+    - text: Für das Jahr 2026 budgetiert der Bundesrat ein Finanzierungsdefizit von 845 Millionen.
+      facts: [f2]
+    - text: Die ordentlichen Ausgaben steigen um 5,1 Prozent, unter anderem wegen der 13. AHV-Rente und des Armeebudgets.
+      facts: [f3]
+    - text: Zudem ist ein ausserordentlicher Zahlungsbedarf von 600 Millionen für Schutzsuchende aus der Ukraine vorgesehen.
+      facts: [f4]
+    - text: Laut Bundesrat drohen ohne das Entlastungspaket ab 2027 Defizite von bis zu 3 Milliarden Franken.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat plant die Einnahmen und Ausgaben für das Jahr 2026.
+      facts: [f1]
+    - text: Für 2026 rechnet er mit einem Minus von 845 Millionen.
+      facts: [f2]
+    - text: Die Ausgaben steigen um 5,1 Prozent.
+      facts: [f3]
+    - text: Gründe sind unter anderem die 13. AHV-Rente und das Armeebudget.
+      facts: [f3]
+    - text: Für Schutzsuchende aus der Ukraine sind 600 Millionen vorgesehen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le budget 2026 contient toutes les recettes et dépenses de la Confédération pour 2026 ainsi que les perspectives jusqu'en 2029.
+      facts: [f1]
+    summary:
+    - text: Pour l'année 2026, le Conseil fédéral budgetise un déficit de financement de 845 millions.
+      facts: [f2]
+    - text: Les dépenses ordinaires augmentent de 5,1 %, notamment en raison de la 13e rente AVS et du budget de l'armée.
+      facts: [f3]
+    - text: De plus, un besoin de financement extraordinaire de 600 millions est prévu pour les personnes à protéger en provenance d'Ukraine.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, sans le programme d'allégement budgétaire, des déficits allant jusqu'à 3 milliards de francs menacent dès 2027.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral planifie les recettes et les dépenses pour l'année 2026.
+      facts: [f1]
+    - text: Pour 2026, il prévoit un moins de 845 millions.
+      facts: [f2]
+    - text: Les dépenses augmentent de 5,1 %.
+      facts: [f3]
+    - text: Les raisons sont notamment la 13e rente AVS et le budget de l'armée.
+      facts: [f3]
+    - text: 600 millions sont prévus pour les personnes à protéger d'Ukraine.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il preventivo 2026 contiene tutte le entrate e le uscite della Confederazione per il 2026 e le previsioni fino al 2029.
+      facts: [f1]
+    summary:
+    - text: Per l'anno 2026 il Consiglio federale budgetta un deficit di finanziamento di 845 milioni.
+      facts: [f2]
+    - text: Le uscite ordinarie aumentano del 5,1 per cento, tra l'altro a causa della 13esima mensilità AVS e del budget dell'esercito.
+      facts: [f3]
+    - text: Inoltre è previsto un fabbisogno finanziario eccezionale di 600 milioni per le persone in cerca di protezione provenienti dall'Ucraina.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, senza il pacchetto di sgravio, dal 2027 si rischierebbero deficit fino a 3 miliardi di franchi.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale pianifica le entrate e le uscite per l'anno 2026.
+      facts: [f1]
+    - text: Per il 2026 prevede un minus di 845 milioni.
+      facts: [f2]
+    - text: Le uscite aumentano del 5,1 per cento.
+      facts: [f3]
+    - text: I motivi sono, tra l'altro, la 13esima mensilità AVS e il budget dell'esercito.
+      facts: [f3]
+    - text: Per le persone in cerca di protezione dall'Ucraina sono previsti 600 milioni.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Voranschlag 2026 umfasst sämtliche Einnahmen und Ausgaben des Bundes für das Jahr 2026 sowie die Aussichten für die drei folgenden Planjahre.
+  quote: Darin sind sämtliche Einnahmen und Ausgaben des Bundes aufgeführt, wie sie für das Jahr 2026 vorgesehen sind, sowie die Aussichten für die drei darauffolgenden Planjahre.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Für das Jahr 2026 wird ein Finanzierungsdefizit von 845 Millionen budgetiert.
+  quote: Für 2026 wird ein Finanzierungsdefizit von 845 Millionen budgetiert.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die ordentlichen Ausgaben steigen 2026 um 5,1 Prozent, was unter anderem durch die 13. AHV-Rente und das Armeebudget bedingt ist.
+  quote: Die ordentlichen Ausgaben steigen 2026 um 5,1 Prozent – getrieben durch die 13. AHV-Rente, das Armeebudget, den Kantonsanteil an den Erträgen der OECD-Mindeststeuer und durch Beiträge an EU-Forschungsprogramme.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Es ist ein ausserordentlicher Zahlungsbedarf von 600 Millionen für Schutzsuchende aus der Ukraine vorgesehen.
+  quote: Zudem ist ein ausserordentlicher Zahlungsbedarf von 600 Millionen für Schutzsuchende aus der Ukraine vorgesehen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sind ohne die Umsetzung des Entlastungspakets 27 ab 2027 Defizite von bis zu 3 Milliarden Franken und ab 2029 von über 4 Milliarden Franken zu erwarten.
+  quote: Ohne dessen Umsetzung würden ab 2027 Defizite von bis zu 3 Milliarden Franken drohen, ab 2029 von mehr als 4 Milliarden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Nachmeldung zum Budget 2026 verabschiedet, die den finanzpolitischen Handlungsspielraum um 290 Millionen erhöht.
+  quote: Der Bundesrat hat an seiner Sitzung vom 12. November 2025 eine Nachmeldung zum Budget 2026 verabschiedet. Diese steht im Zusammenhang mit den temporären Mehreinnahmen aus dem Kanton Genf. Die Nachmeldung erhöht im Voranschlag 2026 den finanzpolitischen Handlungsspielraum um 290 Millionen.
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 54d1c0f892e9
+    kindHashes:
+      teaser: 2a7090fd8223
+      summary: 20ac8b75a506
+      summaryEasy: 27b0b951d684
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6073
+      outputTokens: 1262
+      seconds: 6.0
+      calls: 3
+      chf: 0.00743
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«besoin de financement extraordinaire»: Der deutsche Satz sagt «ausserordentlicher Zahlungsbedarf», nicht «besoin de financement extraordinaire» (ausserordentlicher Finanzierungsbedarf). «Zahlungsbedarf» und «Finanzierungsbedarf» sind verschiedene Begriffe.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«moins de 845 millions»: Der deutsche Satz sagt «Minus von 845 Millionen», die Übersetzung sagt «moins de 845 millions» (weniger als 845 Millionen), was einen anderen Betrag bedeutet.'
+      kind: number
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«personnes à protéger d''Ukraine»: Der deutsche Satz sagt «Schutzsuchende aus der Ukraine», die Übersetzung sagt «personnes à protéger d''Ukraine» (zu beschützende Personen aus der Ukraine). «Schutzsuchende» sind Personen, die Schutz suchen, «personnes à protéger» sind Personen, die geschützt werden müssen – das ist eine andere Tatsachenbehauptung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«fabbisogno finanziario eccezionale»: Der deutsche Satz sagt «ausserordentlicher Zahlungsbedarf», nicht «fabbisogno finanziario» (Finanzierungsbedarf). «Zahlungsbedarf» und «Finanzierungsbedarf» sind unterschiedliche Begriffe; «fabbisogno finanziario» behauptet eine andere, im Deutschen nicht enthaltene Tatsache.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:20+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:c2a7725e940b8215
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250041
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13769
+    outputTokens: 2060
+    seconds: 26.2
+    calls: 5
+    chf: 0.003578
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 27'
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

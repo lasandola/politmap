@@ -1,0 +1,387 @@
+# KI-Texte zu Geschäft 25.067, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250067
+number: '25.067'
+title:
+  de: «Für eine sichere Ernährung – durch Stärkung einer nachhaltigen inländischen Produktion, mehr pflanzliche Lebensmittel und sauberes Trinkwasser (Ernährungsinitiative)». Volksinitiative
+  fr: «Pour une alimentation sûre – grâce au renforcement de la production indigène durable, à davantage de denrées alimentaires végétales et à une eau potable propre (initiative sur l’alimentation)». Initiative populaire
+  it: «Per un’alimentazione sicura – mediante il rafforzamento di una produzione nazionale sostenibile, più derrate alimentari vegetali e acqua potabile pulita (Iniziativa sull’alimentazione)». Iniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Ernährungsinitiative fordert eine stärkere Selbstversorgung und mehr pflanzliche Lebensmittel.
+      facts: [f1, f2]
+    summary:
+    - text: Die Volksinitiative «Für eine sichere Ernährung – durch Stärkung einer nachhaltigen inländischen Produktion, mehr pflanzliche Lebensmittel und sauberes Trinkwasser (Ernährungsinitiative)» verlangt eine stärkere Ausrichtung auf pflanzliche statt tierische Lebensmittel.
+      facts: [f2]
+    summaryEasy:
+    - text: Die Volksinitiative will mehr pflanzliche Lebensmittel.
+      facts: [f2]
+    - text: Sie fordert eine stärkere Selbstversorgung.
+      facts: [f1]
+    - text: Der Netto-Selbstversorgungsgrad soll von 46 Prozent auf mindestens 70 Prozent steigen.
+      facts: [f3]
+    - text: Sauberes Trinkwasser und die Bodenfruchtbarkeit sollen gesichert werden.
+      facts: [f4]
+    - text: Diese Ziele sollen innerhalb von 10 Jahren erreicht werden.
+      facts: [f5]
+    - text: Der Bundesrat will die Initiative ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: L’initiative sur l’alimentation demande une autosuffisance accrue et davantage de denrées alimentaires végétales.
+      facts: [f1, f2]
+    summary:
+    - text: L’initiative populaire « Pour une alimentation sûre – grâce au renforcement de la production indigène durable, à davantage de denrées alimentaires végétales et à une eau potable propre (initiative sur l’alimentation) » demande une orientation accrue vers les denrées alimentaires végétales plutôt qu’animales.
+      facts: [f2]
+    summaryEasy:
+    - text: L’initiative populaire veut plus de denrées alimentaires végétales.
+      facts: [f2]
+    - text: Elle demande une autosuffisance accrue.
+      facts: [f1]
+    - text: Le taux d’autosuffisance net doit passer de 46 % à au moins 70 %.
+      facts: [f3]
+    - text: L’eau potable propre et la fertilité des sols doivent être garanties.
+      facts: [f4]
+    - text: Ces objectifs doivent être atteints en 10 ans.
+      facts: [f5]
+    - text: Le Conseil fédéral veut rejeter l’initiative.
+      facts: [f7]
+  it:
+    teaser:
+    - text: L'«Iniziativa sull'alimentazione» chiede un maggiore autoapprovvigionamento e più derrate alimentari vegetali.
+      facts: [f1, f2]
+    summary:
+    - text: L'iniziativa popolare «Per un’alimentazione sicura – mediante il rafforzamento di una produzione nazionale sostenibile, più derrate alimentari vegetali e acqua potabile pulita (Iniziativa sull’alimentazione)» richiede un maggiore orientamento verso le derrate alimentari di origine vegetale anziché animale.
+      facts: [f2]
+    summaryEasy:
+    - text: L'iniziativa popolare vuole più derrate alimentari vegetali.
+      facts: [f2]
+    - text: Chiede un rafforzamento dell'autoapprovvigionamento.
+      facts: [f1]
+    - text: Il grado di autoapprovvigionamento netto deve salire dal 46 al minimo al 70 per cento.
+      facts: [f3]
+    - text: Vanno garantite l'acqua potabile pulita e la fertilità del suolo.
+      facts: [f4]
+    - text: Questi obiettivi devono essere raggiunti entro 10 anni.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere l'iniziativa.
+      facts: [f7]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Ernährungsinitiative fordert die Stärkung der Selbstversorgung, die Sicherung der Grundwasserressourcen sowie die Förderung einer nachhaltigen Land- und Ernährungswirtschaft.
+  quote: Sie sieht die Stärkung der Selbstversorgung, die Sicherung der Grundwasserressourcen sowie die Förderung einer nachhaltigen Land- und Ernährungswirtschaft vor
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Initiative verlangt eine stärkere Ausrichtung der Land- und Ernährungswirtschaft auf pflanzliche statt tierische Lebensmittel.
+  quote: verlangt unter anderem, dass die Land- und Ernährungswirtschaft vermehrt auf die Produktion und den Konsum von pflanzlichen statt tierischen Lebensmitteln ausgerichtet wird
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Ernährungssicherheit soll durch eine Erhöhung des Netto-Selbstversorgungsgrads von 46 Prozent auf mindestens 70 Prozent gesteigert werden.
+  quote: Die Ernährungssicherheit soll durch eine Steigerung des Netto-Selbstversorgungsgrads von heute 46 Prozent auf mindestens 70 Prozent erhöht werden
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Initiative fordert die Sicherstellung von Bodenfruchtbarkeit, Biodiversität und sauberem Trinkwasser sowie die Einhaltung von Höchstwerten für Nährstoffeinträge.
+  quote: Weiter fordert die Initiative die Sicherstellung von genügend sauberem Trinkwasser, der Biodiversität und der Bodenfruchtbarkeit. Die in den Umweltzielen Landwirtschaft festgelegten Höchstwerte für Dünger- bzw. Nährstoffeinträge in die Umwelt dürfen nicht mehr überschritten werden
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Ziele der Initiative sollen innerhalb von 10 Jahren nach deren Annahme erreicht werden.
+  quote: Die Ziele sollen bis 10 Jahre nach Annahme der Initiative erreicht werden
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat wären die Ziele der Initiative nur durch tiefgreifende staatliche Interventionen realisierbar.
+  quote: Die Ziele der Initiative wären nur mit tiefgreifenden staatlichen Interventionen erreichbar
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat empfiehlt dem Parlament, die Initiative ohne Gegenentwurf oder Gegenvorschlag abzulehnen.
+  quote: Er empfiehlt dem Parlament, die Initiative ohne direkten Gegenentwurf oder indirekten Gegenvorschlag abzulehnen
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: 'nur de: [''46 percent''], nur it: []'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: f50dfe4ca484
+    kindHashes:
+      teaser: 73f994dab74c
+      summary: bb56a8e2f255
+      summaryEasy: ccc16943bbc0
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10804
+      outputTokens: 1668
+      seconds: 7.6
+      calls: 6
+      chf: 0.011486
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«46 al minimo al 70»: Der deutsche Satz sagt ''von 46 Prozent auf mindestens 70 Prozent'', die Übersetzung setzt ''al minimo'' (mindestens) fälschlicherweise vor die 70, was ''46 zum Minimum 70'' bedeutet, statt dass 46 der Ausgangswert und 70 das Minimum ist.'
+      kind: number
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:23+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:2961d65aa6abad95
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250067
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21653
+    outputTokens: 2508
+    seconds: 33.1
+    calls: 9
+    chf: 0.005334
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [''46 percent''], nur it: []'
+      sentences: [it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]
+      changedSentences: 2
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summaryEasy]
+    before:
+    - check: numbers_differ_between_languages
+      lang: it
+      text: summaryEasy
+    previous:
+      summaryEasy:
+      - Die Volksinitiative will mehr pflanzliche Lebensmittel.
+      - Sie fordert eine stärkere Selbstversorgung.
+      - Der Netto-Selbstversorgungsgrad soll von 46 Prozent auf mindestens 70 Prozent steigen.
+      - Sauberes Trinkwasser und die Bodenfruchtbarkeit sollen gesichert werden.
+      - Diese Ziele sollen innerhalb von 10 Jahren erreicht werden.
+      - Der Bundesrat will die Initiative ablehnen.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [''46 percent''], nur it: []'
+      sentences: [it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]
+      changedSentences: 0
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 10034
+        outputTokens: 858
+        seconds: 12.4
+        calls: 4
+        chf: 0.00235
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5423
+        outputTokens: 846
+        seconds: 4.2
+        calls: 3
+        chf: 0.005792
+        structuredOutput: json_schema

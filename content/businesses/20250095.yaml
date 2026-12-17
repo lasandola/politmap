@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 25.095, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250095
+number: '25.095'
+title:
+  de: G-7-Gipfel in Evian. Einsatz der Armee im Assistenzdienst
+  fr: Sommet du G7 à Evian. Engagement de l'armée en service d'appui
+  it: Vertice del G7 à Evian. Impiego dell'esercito nel servizio di assistenza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die zivilen Behörden während des G7-Gipfels in Évian-les-Bains mit der Armee unterstützen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat hat einen Assistenzdiensteinsatz der Armee vom 15. bis 17. Juni 2026 gutgeheissen.
+      facts: [f1]
+    - text: Der Einsatz erfolgt auf Gesuch der Regierungen der Kantone Genf, Waadt und Wallis.
+      facts: [f2]
+    - text: Es werden mindestens 2000 und maximal 5000 Armeeangehörige eingesetzt.
+      facts: [f3]
+    - text: Die Armee übernimmt Aufgaben in den Bereichen Objektschutz, Überwachung, Erkundung, Transport und Logistik zur Unterstützung der Kantonspolizeien.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat setzt die Armee für den G7-Gipfel in Évian-les-Bains ein.
+      facts: [f1]
+    - text: Der Einsatz dauert vom 15. bis 17. Juni 2026.
+      facts: [f1]
+    - text: Die Kantone Genf, Waadt und Wallis haben darum gebeten.
+      facts: [f2]
+    - text: Es arbeiten mindestens 2000 und maximal 5000 Personen der Armee.
+      facts: [f3]
+    - text: Sie helfen den Kantonspolizeien beim Objektschutz und bei der Überwachung.
+      facts: [f4]
+    - text: Sie helfen auch bei der Erkundung, beim Transport und bei der Logistik.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut soutenir les autorités civiles avec l'armée lors du Sommet du G7 à Évian-les-Bains.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a approuvé un engagement de l'armée en service d'appui du 15 au 17 juin 2026.
+      facts: [f1]
+    - text: L'engagement intervient à la demande des gouvernements des cantons de Genève, de Vaud et du Valais.
+      facts: [f2]
+    - text: Au moins 2000 et au maximum 5000 militaires seront engagés.
+      facts: [f3]
+    - text: L'armée assume des tâches de protection d'objets, de surveillance, de reconnaissance, de transport et de logistique pour soutenir les polices cantonales.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral engage l'armée pour le Sommet du G7 à Évian-les-Bains.
+      facts: [f1]
+    - text: L'engagement dure du 15 au 17 juin 2026.
+      facts: [f1]
+    - text: Les cantons de Genève, de Vaud et du Valais l'ont demandé.
+      facts: [f2]
+    - text: Au moins 2000 et au maximum 5000 personnes de l'armée travaillent.
+      facts: [f3]
+    - text: Elles aident les polices cantonales pour la protection d'objets et la surveillance.
+      facts: [f4]
+    - text: Elles aident aussi pour la reconnaissance, le transport et la logistique.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende sostenere le autorità civili durante il vertice del G7 a Évian-les-Bains con l'esercito.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale ha approvato un impiego dell'esercito in servizio d'appoggio dal 15 al 17 giugno 2026.
+      facts: [f1]
+    - text: L'impiego avviene su richiesta dei governi dei Cantoni di Ginevra, di Vaud e del Vallese.
+      facts: [f2]
+    - text: Saranno impiegati almeno 2000 e al massimo 5000 militari.
+      facts: [f3]
+    - text: L'esercito assumerà compiti di protezione degli oggetti, di sorveglianza, di ricognizione, di trasporto e di logistica a sostegno delle polizie cantonali.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale impiega l'esercito per il vertice del G7 a Évian-les-Bains.
+      facts: [f1]
+    - text: L'impiego dura dal 15 al 17 giugno 2026.
+      facts: [f1]
+    - text: I Cantoni di Ginevra, di Vaud e del Vallese lo hanno chiesto.
+      facts: [f2]
+    - text: Lavorano almeno 2000 e al massimo 5000 persone dell'esercito.
+      facts: [f3]
+    - text: Aiutano le polizie cantonali nella protezione degli oggetti e nella sorveglianza.
+      facts: [f4]
+    - text: Aiutano anche nella ricognizione, nel trasporto e nella logistica.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat einen Assistenzdiensteinsatz der Armee zur Unterstützung der zivilen Behörden während des G7-Gipfels in Évian-les-Bains vom 15. bis 17. Juni 2026 gutgeheissen.
+  quote: Der Bundesrat hat in seiner Sitzung vom 28. Januar 2026 einen Assistenzdiensteinsatz der Armee zur Unterstützung der zivilen Behörden bei der Gewährleistung der Sicherheit während des G7-Gipfels in Évian-les-Bains (Frankreich) vom 15. bis zum 17. Juni 2026 gutgeheissen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Einsatz erfolgt auf Gesuch der Regierungen der Kantone Genf, Waadt und Wallis.
+  quote: Die Regierungen der Kantone Genf, Waadt und Wallis haben den Bund um Unterstützung bei der Gewährleistung der Sicherheit anlässlich des G7-Gipfels ersucht.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat den Einsatz von mindestens 2000 und maximal 5000 Armeeangehörigen gutgeheissen.
+  quote: Im Rahmen der für den G7-Gipfel vorgesehenen Sicherheitsmassnahmen und auf Gesuch der kantonalen Behörden hat der Bundesrat den subsidiären Einsatz von nötigenfalls über 2000, maximal aber 5000 Armeeangehörigen im Assistenzdienst gutgeheissen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Armee übernimmt Aufgaben in den Bereichen Objektschutz, Überwachung, Erkundung, Transport und Logistik zur Unterstützung der Kantonspolizeien.
+  quote: Die Armee unterstützt die Kantonspolizeien der Kantone Genf, Waadt und Wallis, indem sie insbesondere Aufgaben im Bereich Objektschutz, Überwachung, Erkundung, Transport und Logistik übernimmt.
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 55498fd98d85
+    kindHashes:
+      teaser: 79dc475d6a60
+      summary: 852ee4848f8f
+      summaryEasy: b3a131b264ee
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6027
+      outputTokens: 993
+      seconds: 4.2
+      calls: 3
+      chf: 0.006595
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat einer temporären Einschränkung der Luftraumnutzung in der Genferseeregion vom 10. bis 18. Juni 2026 zugestimmt.
+  quote: Der Bundesrat hat zudem einer temporären Einschränkung der Luftraumnutzung in der Genferseeregion zugestimmt. [...] Der Luftraum ist von Mittwoch, 10. Juni 2026, 13 Uhr Ortszeit, bis Donnerstag, 18. Juni 2026, 3 Uhr Ortszeit, eingeschränkt.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:30+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:8e9b81126f22ff26
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250095
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9131
+    outputTokens: 1872
+    seconds: 22.8
+    calls: 4
+    chf: 0.002575
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

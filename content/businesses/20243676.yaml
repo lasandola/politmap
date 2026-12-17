@@ -1,0 +1,342 @@
+# KI-Texte zu Geschäft 24.3676, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243676
+number: '24.3676'
+title:
+  de: Betroffene schützen. Strafverfolgungsbehörden aus- und weiterbilden
+  fr: Former les autorités de poursuite pénale pour mieux protéger les victimes
+  it: Formare le autorità di perseguimento penale per proteggere le vittime
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Verpflichtung der Strafverfolgungsbehörden zu Aus- und Weiterbildungen bei Gewaltformen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt gesetzliche Grundlagen, um Polizei, Staatsanwaltschaft und Gerichte zu kontinuierlichen Aus- und Weiterbildungen zu sexualisierter, häuslicher und geschlechtsbezogener Gewalt zu verpflichten.
+      facts: [f1]
+    - text: Laut Begründung können geeignete Schulungen die Handlungssicherheit erhöhen und die Sekundärviktimisierung minimieren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert eine Pflicht zur Weiterbildung für Polizei, Staatsanwaltschaft und Gerichte.
+      facts: [f1]
+    - text: Es geht um sexualisierte, häusliche und geschlechtsbezogene Gewalt.
+      facts: [f1]
+    - text: Laut Begründung helfen Schulungen den Behörden bei ihrer Arbeit.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande d'obliger les autorités de poursuite pénale à suivre des formations sur les violences.
+      facts: [f1]
+    summary:
+    - text: La motion demande de créer des bases légales obligeant la police, le ministère public et les tribunaux à suivre des formations continues sur la violence sexuelle, la violence domestique et la violence sexiste.
+      facts: [f1]
+    - text: Selon le développement, des formations appropriées permettraient d'améliorer la justesse de l'action et de réduire les risques de victimisation secondaire.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande une obligation de formation pour la police, le ministère public et les tribunaux.
+      facts: [f1]
+    - text: Il s'agit de la violence sexuelle, domestique et sexiste.
+      facts: [f1]
+    - text: Selon le développement, des formations aident les autorités dans leur travail.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede l'obbligo di formazione e formazione continua per le autorità di perseguimento penale.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede basi legali per obbligare corpi di polizia, procuratori pubblici e tribunali a seguire regolarmente corsi di formazione e formazione continua sulla violenza sessualizzata, la violenza domestica e la violenza di genere.
+      facts: [f1]
+    - text: Secondo la motivazione, una formazione adeguata può contribuire a dare maggiore sicurezza e ridurre i rischi di vittimizzazione secondaria.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede l'obbligo di formazione per polizia, procuratori e tribunali.
+      facts: [f1]
+    - text: Riguarda la violenza sessualizzata, domestica e di genere.
+      facts: [f1]
+    - text: Secondo la motivazione, i corsi aiutano le autorità nel loro lavoro.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert gesetzliche Grundlagen, um Polizei, Staatsanwaltschaft und Gerichte zu kontinuierlichen Aus- und Weiterbildungen zu sexualisierter, häuslicher und geschlechtsbezogener Gewalt zu verpflichten.
+  quote: Der Bundesrat wird beauftragt, die gesetzliche Grundlagen zu schaffen, um in der Schweiz alle Strafverfolgungsbehörden Polizei, Staatsanwaltschaft und Gerichte zu kontinuierlichen Aus- und Weiterbildungen zu sexualisierter, häuslicher und geschlechtsbezogener Gewalt zu verpflichten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass geeignete Schulungen die Handlungssicherheit erhöhen und die Sekundärviktimisierung minimieren können.
+  quote: Geeignete Schulung erhöht die Handlungssicherheit und minimiert die Sekundärviktimisierung.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat plant bis Ende 2025 einen Bericht zu veröffentlichen, in dem unter anderem die Verpflichtung zu Aus- und Weiterbildungen der Staatsanwaltschaften und Gerichte geprüft wird.
+  quote: Im Rahmen der Erfüllung des Postulats sieht der Bundesrat vor, auch die Frage der Verpflichtung zu Aus- und Weiterbildungen der Staatsanwaltschaften und Gerichte zu prüfen. Die Veröffentlichung des Berichts ist bis Ende 2025 vorgesehen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: e517b2c978e6
+    kindHashes:
+      teaser: 19a21a5acf7d
+      summary: 896c33d91d23
+      summaryEasy: a50e91d837e8
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4956
+      outputTokens: 1188
+      seconds: 11.0
+      calls: 3
+      chf: 0.006538
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«les violences»: Der deutsche Satz sagt «bei Gewaltformen» (Arten von Gewalt), nicht «les violences» (die Gewalt allgemein oder Gewalttaten). Die Übersetzung ändert den Bezug von Gewaltformen zu Gewalt im allgemeinen Sinn.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«une obligation de formation»: Der deutsche Satz sagt «Pflicht zur Weiterbildung», die Übersetzung sagt «obligation de formation» (allgemeine Ausbildungspflicht), was Weiterbildung und erste Ausbildung umfasst, nicht nur Weiterbildung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les autorités»: Der deutsche Satz sagt «Schulungen helfen ... bei ihrer Arbeit», ohne zu spezifizieren wem. Die Übersetzung fügt «les autorités» (den Behörden) als konkreten Akteur hinzu, der im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«autorità di perseguimento penale»: Der deutsche Satz spricht von ''Strafverfolgungsbehörden'' bei ''Gewaltformen'', die Übersetzung lässt ''bei Gewaltformen'' weg und verallgemeinert den Bezug'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dare maggiore sicurezza»: Der deutsche Satz sagt ''Handlungssicherheit erhöhen'', die Übersetzung fügt ''dare'' hinzu, was als ''Geben von Sicherheit'' missverstanden werden kann, aber ''sicurezza'' entspricht hier ''Handlungssicherheit'' im Kontext; jedoch ''ridurre i rischi di vittimizzazione secondaria'' fügt ''rischi'' hinzu, das im Deutschen nicht steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«formazione»: Der deutsche Satz sagt ''Weiterbildung'', die Übersetzung sagt ''formazione'' (allgemein Bildung/Ausbildung), nicht ''formazione continua''; ''Aus- und Weiterbildung'' wurde zu nur ''formazione'''
+      kind: subject
+rejectedFacts:
+- id: f3
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ea7dddd29b4ccc60
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243676
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9209
+    outputTokens: 1339
+    seconds: 18.1
+    calls: 4
+    chf: 0.002377
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

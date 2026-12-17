@@ -1,4 +1,5 @@
-"""Gegenprobe Freigabe von Hand (config/texts.yaml 0.17.0): Pipeline gegen Nachrechnung.
+"""Gegenprobe Freigabe von Hand (config/texts.yaml 0.17.0, Übersteuern harter Regeln 0.19.0):
+Pipeline gegen Nachrechnung.
 
 Dateien aus einem Lauf mit Attrappen (die KI-Prüfung meldet die Zusammenfassung), ein Entwurf
 aus dem Dashboard über `pipeline.texts apply-draft` (Freigabe ohne Bearbeitung, Ablehnung,
@@ -10,12 +11,14 @@ Export muss bestehen, ein manipulierter auffallen.
 
 import copy
 import hashlib
+import json
 from datetime import date
 
 import pytest
 
 from checks import texts as check_side
 from checks.findings import Findings
+from checks.raw import full_names
 from pipeline.export.texts import BusinessTexts
 from pipeline.texts import review, store
 from pipeline.texts import run as runner
@@ -80,14 +83,27 @@ def _export(files, compact: bool = False) -> dict:
     return rep
 
 
-def _recount(rep: dict, files) -> set[tuple[str, str]]:
-    """Fehler der Nachrechnung (Code, Stelle). Der Speicher der Datei wird geleert, weil die
-    Dateien sich zwischen den Schritten ändern."""
+def _recount(rep: dict, files, names=None, hints: bool = False) -> set[tuple[str, str]]:
+    """Fehler der Nachrechnung (Code, Stelle), mit hints auch die Hinweise. names: volle Namen
+    aus den Rohdaten (None: ohne Rohdaten). Der Speicher der Datei wird geleert, weil die Dateien
+    sich zwischen den Schritten ändern."""
     check_side._stored.cache_clear()
     found = Findings()
-    check_side.check_texts(rep, found, content=files["content"])
+    check_side.check_texts(rep, found, content=files["content"], member_names=names)
     check_side.check_quotes(rep, files["raw"], found)
-    return {(x.code, x.where) for x in found.errors()}
+    keep = ("error", "warning") if hints else ("error",)
+    return {(x.code, x.where) for x in found.items if x.severity in keep}
+
+
+def _raw_names(files) -> set[str]:
+    """Volle Namen wie die Nachrechnung aus den Einzelstimmen der Snapshots (raw.full_names;
+    die Testdaten haben nur votings/, keinen ganzen Snapshot). Erfundene Namen."""
+    names: set[str] = set()
+    for folder in files["raw"]:
+        for f in sorted((folder / "votings").glob("*.json")):
+            for entry in json.loads(f.read_text(encoding="utf-8"))["payload"]["content"]:
+                names.update(full_names(entry["assemblyMember"]))
+    return names
 
 
 def _apply(files, drafts: dict) -> review.Result:
@@ -259,3 +275,102 @@ def test_export_older_than_the_file_is_not_compared(files):
     _apply(files, _hand_draft(files))
     assert _texts(before, APPROVED)["fileHash"] != _file_hash(files, APPROVED)
     assert _recount(before, files) == set()
+
+
+def test_overridden_hard_rules_pass_the_recount(files):
+    """Harte Regeln von Hand übersteuert (override im Entwurf): an einer Textart (Satz ohne Beleg
+    und Name in de, erfundener Name aus den Testdaten) erscheint die Zusammenfassung; der Export
+    behält die Form von review.kinds, die Nachrechnung muss ihn bestehen."""
+    every = list(LANGS)
+    named = "Laut Muster soll das Gesetz gelten."
+    drafts = {
+        APPROVED: _draft(
+            files,
+            APPROVED,
+            actions=[
+                {
+                    "kind": "summary",
+                    "action": "approve",
+                    "languages": every,
+                    "override": {"de": ["sentence_without_fact"]},
+                }
+            ],
+            edits=[{"kind": "summary", "lang": "de", "sentence": 1, "text": EDIT_DE, "facts": []}],
+        ),
+        EDITED: _draft(
+            files,
+            EDITED,
+            actions=[
+                {
+                    "kind": "summary",
+                    "action": "approve",
+                    "languages": every,
+                    "override": {"de": ["person_name"]},
+                }
+            ],
+            edits=[
+                {"kind": "summary", "lang": "de", "sentence": 1, "text": named, "facts": ["f1"]}
+            ],
+        ),
+    }
+    _apply(files, drafts)
+    rep = _export(files)
+    for b in IDS:
+        t = _texts(rep, b)
+        assert "withheld" not in t["checks"] and t["checks"]["status"] == "warn"
+        assert t["review"]["kinds"] == {"summary": {"date": TODAY, "languages": every}}
+        _schema_ok(t)
+    assert _recount(rep, files) == set()
+
+
+def test_full_name_stays_out_even_when_overridden(files):
+    """Datei mit gültigem Übersteuern person_name, deren Satz einen vollen Namen nennt
+    (erfundener Name aus den Testdaten, etwa nach geänderten Rohdaten): Der Export sperrt die
+    Zusammenfassung, trägt den Namen nicht, und die Nachrechnung besteht."""
+    record = store.load(APPROVED, files["content"])
+    record["texts"]["de"]["summary"][0]["text"] = "Laut Anna Muster soll das Gesetz gelten."
+    kinds = record["review"].setdefault("kinds", {})
+    kinds["summary"] = {
+        "status": "approved",
+        "date": TODAY,
+        "languages": list(LANGS),
+        "hashes": {lang: lang_hash(record, "summary", lang) for lang in LANGS},
+        "edited": [],
+        "overrides": {"de": ["person_name"]},
+    }
+    store.write(record, files["content"])
+    rep = _export(files)
+    t = _texts(rep, APPROVED)
+    assert t["checks"]["withheld"] == ["summary"] and t["checks"]["status"] == "warn"
+    assert "Anna Muster" not in str(rep)
+    _schema_ok(t)
+    assert _recount(rep, files) == set()
+
+
+def test_full_name_from_new_raw_data_without_ai_check(files):
+    """Der Randfall: Datei ohne KI-Prüfung, Status warn, ohne gespeicherten Befund person_name;
+    die Zusammenfassung nennt einen vollen Namen, den erst die Rohdaten kennen (erfundener Name
+    aus den Testdaten). Der Export sperrt sie nach V(K). Die Nachrechnung mit den Namen derselben
+    Rohdaten besteht ohne text_withheld; ohne Rohdaten bleibt nur der Hinweis
+    text_withheld_unverified."""
+    record = store.load(APPROVED, files["content"])
+    record["texts"]["de"]["summary"][0]["text"] = "Laut Anna Muster soll das Gesetz gelten."
+    record["checks"].pop("ai", None)
+    record["checks"]["status"] = "warn"
+    record["checks"]["rules"] = [
+        {"check": "ai_check_missing", "level": "warn", "detail": "ohne KI-Prüfung"}
+    ]
+    store.write(record, files["content"])
+    rep = _export(files)
+    t = _texts(rep, APPROVED)
+    assert t["checks"]["withheld"] == ["summary"] and t["checks"]["aiCheck"] is not True
+    assert t["fileHash"] == _file_hash(files, APPROVED)
+    assert "Anna Muster" not in str(rep)
+    _schema_ok(t)
+    names = _raw_names(files)
+    assert names and _recount(rep, files, names, hints=True) == set()
+    where = "nr-5216: businesses[26.999].texts.checks.aiCheck"
+    assert _recount(rep, files, hints=True) == {("text_withheld_unverified", where)}
+    # Mutationsprobe: ohne dieses Ratsmitglied in den Rohdaten erklärt nichts die Sperre: rot
+    others = {n for n in names if "Muster" not in n}
+    assert _recount(rep, files, others) == {("text_withheld", where)}

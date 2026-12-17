@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 25.4077, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254077
+number: '25.4077'
+title:
+  de: Sicherheit statt politische Pseudokorrektheit
+  fr: La sécurité doit primer l'argument du politiquement correct
+  it: Sicurezza anziché pseudo-correttezza politica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Polizeikorps Daten für Personenfahndungen ohne Einschränkungen veröffentlichen können.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Polizeikorps auf allen Ebenen umfassende Täterprofile mit Körpermerkmalen und Hautfarbe aufnehmen und veröffentlichen können.
+      facts: [f1]
+    - text: Laut Bundesrat enthalten aktuell weniger als 1% der Personenausschreibungen im RIPOL eine Angabe der Hautfarbe.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Daten für die Suche nach Tätern.
+      facts: [f1]
+    - text: Die Polizei soll auch die Hautfarbe in Täterprofilen angeben dürfen.
+      facts: [f1]
+    - text: Laut Bundesrat nutzen weniger als 1% der Fahndungen die Hautfarbe.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les corps de police puissent publier des données pour la recherche de personnes sans limitation.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les corps de police à tous les niveaux puissent enregistrer et publier des profils complets des auteurs d'infractions comprenant des caractéristiques physiques et la couleur de peau.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, moins de 1 % des signalements de personnes dans le RIPOL mentionnent actuellement la couleur de peau.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande plus de données pour chercher des auteurs d'infractions.
+      facts: [f1]
+    - text: La police doit pouvoir indiquer aussi la couleur de peau dans les profils.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, moins de 1 % des recherches utilisent la couleur de peau.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i corpi di polizia possano pubblicare senza restrizioni i dati per la ricerca di persone.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i corpi di polizia di tutti i livelli possano registrare e pubblicare profili completi degli autori con caratteristiche fisiche e colore della pelle.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, attualmente meno dell'1% delle segnalazioni di persone in RIPOL contiene un'indicazione del colore della pelle.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede più dati per la ricerca dei colpevoli.
+      facts: [f1]
+    - text: La polizia deve poter indicare anche il colore della pelle.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, meno dell'1% delle ricerche usa il colore della pelle.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Polizeikorps auf allen Ebenen ohne Einschränkungen Daten für Personenfahndungen aufnehmen und veröffentlichen können, insbesondere umfassende Täterprofile mit Körpermerkmalen und Hautfarbe.
+  quote: damit die Polizeikorps von Bund, Kantonen und Gemeinden zum Zweck von Personenfahndungen ohne Einschränkungen Daten aufnehmen, erfassen und veröffentlichen können, insbesondere umfassende Täterprofile mit allen erfassbaren Körpermerkmalen samt Hautfarbe und sonstigen Auffälligkeiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung darf die Polizei seit dem 5. September 2025 die Hautfarbe des Täters im nationalen Fahndungssystem Ripol nicht mehr angeben.
+  quote: Seit dem 5. September 2025 ist es nicht mehr möglich, einen entsprechenden Eintrag im nationalen Fahndungssystem Ripol zu machen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die Rubrik Hautfarbe im RIPOL im Sommer 2025 sistiert, da die groben Kategorisierungen wenig präzise seien und in weniger als 1% der Ausschreibungen genutzt wurden.
+  quote: Die Auswertung der RIPOL-Daten hat ergeben, dass aktuell weniger als 1% der Personenausschreibungen eine Angabe der Hautfarbe enthalten.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass die Herkunft einer Person weiterhin über präzisere Typologien wie etwa Nordafrikaner oder Südländer beschrieben werden kann.
+  quote: Dabei ist aber zu beachten, dass die Herkunft einer Person weiterhin mit anderen und präziseren Typologien beschrieben werden kann, die ebenfalls Angaben über die Hautfarbe enthalten, so etwa "Asiate", "Mitteleuropäer", "Nordafrikaner", "Nordländer", "Orientale", "Schwarzafrikaner", "Slawe", "Südamerikaner" und "Südländer".
+- id: f5
+  field: response
+  lang: de
+  statement: Nach einer Konsultation wird fedpol in Absprache mit den Kantonspolizeien eine Kategorisierung nach Hautfarbe im RIPOL sicherstellen und dabei praxisuntaugliche Bezeichnungen wie gelb und rot entfernen.
+  quote: Fedpol wird entsprechend in Absprache mit den Kantonspolizeien eine Kategorisierung nach Hautfarbe im RIPOL sicherstellen. Das soll aber gleichzeitig für eine Modernisierung der einzelnen Kategorisierungen genutzt werden, so dass namentlich auf die praxisuntauglichen, problematischen Farbbezeichnungen «gelb» und «rot» verzichtet werden kann.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 0e47afe1ef43
+    kindHashes:
+      teaser: 3a45586a3a32
+      summary: 70bef713e281
+      summaryEasy: 38a8b436eb91
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9889
+      outputTokens: 2147
+      seconds: 12.9
+      calls: 6
+      chf: 0.012374
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«recherches utilisent»: Der deutsche Satz spricht von ''Fahndungen'', die die Hautfarbe nutzen; die Übersetzung sagt ''recherches'' (Suchen/Fahndungen), aber ''utilisent'' (nutzen) impliziert aktiv, dass die Fahndungen die Hautfarbe als Suchkriterium verwenden. Der deutsche Satz sagt ''nutzen die Hautfarbe'', was im Kontext bedeutet, dass die Hautfarbe in den Fahndungen enthalten ist. Die Übersetzung ist akzeptabel, aber ''recherches'' für ''Fahndungen'' ist etwas weit. Dennoch: Der entscheidende Unterschied ist, dass der deutsche Satz ''weniger als 1% der Fahndungen'' sagt, während die Übersetzung ''moins de 1% des recherches'' sagt – das ist in Ordnung. Warte: Nochmals prüfen – ''nutzen die Hautfarbe'' vs ''utilisent la couleur de peau'' – beides sagt, dass die Hautfarbe verwendet wird. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«segnalazioni di persone»: Der deutsche Satz sagt ''Personenausschreibungen'', die Übersetzung sagt ''segnalazioni di persone'' (Meldungen von Personen), was einen anderen Gegenstand bezeichnet.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ricerche»: Der deutsche Satz sagt ''Fahndungen'', die Übersetzung sagt ''ricerche'' (Suchen/Recherchen), was einen allgemeineren Begriff ist und den spezifischen Kontext der Fahndung verfehlt.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:24:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d159bf8763299d4f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254077
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18117
+    outputTokens: 1811
+    seconds: 33.6
+    calls: 7
+    chf: 0.004348
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«im Sommer 2025 sistiert»: Die Zitate sagen nicht, wann oder ob die Rubrik Hautfarbe sistiert wurde; sie nennen nur, dass weniger als 1% der Ausschreibungen sie enthalten.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«im Sommer 2025 gestoppt wurde»: Die Zitate sagen nicht, wann oder ob die Rubrik Hautfarbe gestoppt wurde; sie nennen nur, dass weniger als 1% der Ausschreibungen sie enthalten.'
+    previous:
+      de.summary.2: Laut Bundesrat wurde die Rubrik Hautfarbe im RIPOL im Sommer 2025 sistiert, da die Kategorisierungen wenig präzise seien und in weniger als 1% der Ausschreibungen genutzt wurden.
+      de.summaryEasy.3: Der Bundesrat sagt, dass die Rubrik Hautfarbe im System RIPOL im Sommer 2025 gestoppt wurde.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

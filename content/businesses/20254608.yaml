@@ -175,6 +175,42 @@ checks:
     lang: it
     text: summaryEasy
     detail: 'nur de: [''2004427.7 million'', ''2024875.2 million''], nur it: [''427.7 million'', ''875.2 million'']'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 7
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulat», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 7
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
   ai:
     model:
       key: kimi-k2.6

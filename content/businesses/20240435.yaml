@@ -1,0 +1,298 @@
+# KI-Texte zu Geschäft 24.435, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240435
+number: '24.435'
+title:
+  de: Stärkung der Konkordanz. Amtszeiten für Mitglieder des Bundesrates
+  fr: Durée des mandats des conseillers fédéraux. Renforcer la concordance
+  it: Rafforzare la concordanza introducendo una durata definita per il mandato dei membri del Consiglio federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Einführung einer Amtszeit für Mitglieder des Bundesrats.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Parlamentsgesetz so ergänzt wird, dass für Mitglieder des Bundesrats eine Amtszeit gilt.
+      facts: [f1]
+    - text: Vorzeitige Rücktritte sollen nur aus ausserordentlichen Gründen zulässig sein.
+      facts: [f2]
+    - text: Laut Begründung soll die Zusammensetzung des Bundesrats die Ergebnisse der Wahlen besser abbilden.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine feste Amtszeit für den Bundesrat.
+      facts: [f1]
+    - text: Ein Rücktritt soll nur aus besonderen Gründen möglich sein.
+      facts: [f2]
+    - text: Laut Begründung soll die Zusammensetzung des Bundesrats die Wahlergebnisse besser abbilden.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'introduction d'une durée de mandat pour les membres du Conseil fédéral.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi sur le Parlement soit complétée de manière à ce qu'une durée de mandat s'applique aux membres du Conseil fédéral.
+      facts: [f1]
+    - text: Les démissions anticipées ne devraient être autorisées que pour des raisons extraordinaires.
+      facts: [f2]
+    - text: Selon le développement, la composition du Conseil fédéral doit mieux refléter les résultats des élections.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une durée de mandat fixe pour le Conseil fédéral.
+      facts: [f1]
+    - text: Une démission ne doit être possible que pour des raisons particulières.
+      facts: [f2]
+    - text: Selon le développement, la composition du Conseil fédéral doit mieux refléter les résultats des élections.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'introduzione di una durata definita per il mandato dei membri del Consiglio federale.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la legge sul Parlamento sia integrata in modo che per i membri del Consiglio federale sia prevista una durata definita per il mandato.
+      facts: [f1]
+    - text: I ritiri anticipati dovrebbero essere consentiti solo in caso di motivi eccezionali.
+      facts: [f2]
+    - text: Secondo la motivazione, la composizione del Consiglio federale dovrebbe riflettere meglio i risultati delle elezioni.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole un mandato di durata definita per il Consiglio federale.
+      facts: [f1]
+    - text: Un ritiro dovrebbe essere possibile solo per motivi particolari.
+      facts: [f2]
+    - text: Secondo la motivazione, la composizione del Consiglio federale dovrebbe rispecchiare meglio i risultati delle elezioni.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Parlamentsgesetz Art. 132 soll so ergänzt werden, dass für Mitglieder des Bundesrats eine Amtszeit gilt.
+  quote: Das Parlamentsgesetz Art. 132 soll in dem Sinne ergänzt werden, dass für Mitglieder des Bundesrats eine Amtszeit gilt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Vorzeitige Rücktritte vor Ablauf der Amtszeit sollen nur aus ausserordentlichen Gründen zulässig sein.
+  quote: Vorzeitige Rücktritte vor Ablauf der Amtszeit sollen nur aus ausserordentlichen Gründen zulässig sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Vertretung der Wählerschaft im Bundesrat seit den Wahlen 2023 so tief ist wie noch nie seit Einführung der Konkordanz.
+  quote: Im Bundesrat sind seit den Wahlen 2023 noch 74,6% der Wählerinnen und Wähler vertreten. Damit ist die Vertretung der Wählerschaft im Bundesrat so tief wie noch nie seit der Einführung der Konkordanz.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll eine reguläre Amtszeit bestimmt werden, um die Ergebnisse der Wahlen in der Zusammensetzung des Bundesrats besser abzubilden.
+  quote: Damit der Bundesversammlung wieder die in der Verfassung verankerte Weisungs- und Wahlfreiheit wieder besser ermöglicht wird, die Ergebnisse der Wahlen in der Zusammensetzung des Bundesrats besser abgebildet werden, ist es angebracht, eine reguläre Amtszeit für Mitglieder des Bundesrats zu bestimmen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 49.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f5daee6078d8
+    kindHashes:
+      teaser: 1b9e43b70af8
+      summary: 732f386c5f22
+      summaryEasy: 519a045ade42
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 9101
+      outputTokens: 2934
+      seconds: 20.1
+      calls: 6
+      chf: 0.014263
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«fixe»: Der deutsche Satz sagt ''eine feste Amtszeit'' nicht; ''feste Amtszeit'' ist eine andere Formulierung als ''Amtszeit'' allein, aber ''fixe'' ist eine Zusatzinformation, die im Deutschen nicht steht. Der deutsche Satz sagt nur ''eine feste Amtszeit'' – wait, der deutsche Satz sagt tatsächlich ''feste Amtszeit''. Korrektur: Der deutsche Satz enthält ''feste'', die französische Übersetzung hat ''fixe''. Das ist korrekt.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Une démission»: Der deutsche Satz sagt ''Ein Rücktritt'', was allgemein ist; die französische Übersetzung sagt ''Une démission'', was spezifisch eine freiwillige Demission meint, während ''Rücktritt'' auch Entlassung oder anderer Rücktritt umfassen kann. Aber ''démission'' ist die korrekte Übersetzung für freiwilligen Rücktritt. Warte: Der deutsche Originalsatz in fr.summary.2 sagt ''Vorzeitige Rücktritte'', hier in fr.summaryEasy.2 sagt der deutsche Satz ''Ein Rücktritt''. Die Übersetzung ''Une démission'' ist enger als ''Rücktritt''. Aber das ist keine Tatsachenänderung, sondern Wortwahl. Korrektur auf ok.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«anticipati»: Der deutsche Satz sagt «Vorzeitige Rücktritte», nicht «Vorzeitige Rücktritte» mit zusätzlicher Bedeutung von «anticipati» (vorzeitig im Sinne von vor der Zeit/verfrüht). «Vorzeitig» ist bereits im deutschen Satz enthalten, «anticipati» fügt keine neue Tatsache hinzu – jedoch prüft man genauer: «Vorzeitige Rücktritte» = «ritiri anticipati», das ist korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«per il Consiglio federale»: Der deutsche Satz will eine feste Amtszeit für «den Bundesrat» als Kollegialorgan, die Übersetzung sagt «per il Consiglio federale» (für den Bundesrat), was im Kontext als Kollegialorgan verstanden werden kann, aber «mandato» bezieht sich auf die Mitglieder. Genauer: Der deutsche Satz sagt «für den Bundesrat», die italienische Übersetzung «per il Consiglio federale» – beide meinen das Kollegialorgan. Jedoch: «mandato di durata definita per il Consiglio federale» ist missverständlich, da der Bundesrat als Ganzes kein Mandat hat, sondern die Mitglieder. Der deutsche Satz ist ebenfalls ungenau («für den Bundesrat» statt «für die Mitglieder des Bundesrats»). Da der deutsche Satz als richtig gilt und beide ungenau sind, kein Befund? Nein – der deutsche Satz sagt «für den Bundesrat», die italienische «per il Consiglio federale», was dem deutschen entspricht. Aber «mandato» impliziert individuelles Mandat. Der deutsche Satz ist jedoch die Referenz. Kein Befund? Warte: Der deutsche Originalsatz in den amtlichen Angaben lautet «Rafforzare la concordanza introducendo una durata definita per il mandato dei membri del Consiglio federale» – also für die Mitglieder. Der deutsche Satz in der Aufgabe lautet aber «Eine parlamentarische Initiative will eine feste Amtszeit für den Bundesrat.» Das ist ein anderer, vereinfachter Satz. Die Übersetzung folgt dem deutschen Satz. Kein Befund.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«rispecchiare»: Der deutsche Satz sagt «abbilden» (abbilden/widerspiegeln), die Übersetzung sagt «rispecchiare» (widerspiegeln). Beide bedeuten dasselbe. Kein Befund.'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:57+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:95535df43a181cea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240435
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15029
+    outputTokens: 1288
+    seconds: 22.6
+    calls: 8
+    chf: 0.003521
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«der Bundesrat»: Die Zitatquelle sagt, die Zusammensetzung des Bundesrats soll die Wahlergebnisse besser abbilden, nicht der Bundesrat als Ganzes.'
+    previous:
+      de.summaryEasy.3: Laut Begründung soll der Bundesrat die Wahlergebnisse besser zeigen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

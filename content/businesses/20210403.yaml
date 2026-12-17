@@ -1,0 +1,380 @@
+# KI-Texte zu Geschäft 21.403, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210403
+number: '21.403'
+title:
+  de: Überführung der Anstossfinanzierung in eine zeitgemässe Lösung
+  fr: Remplacer le financement de départ par une solution adaptée aux réalités actuelles
+  it: Sostituire il finanziamento iniziale con una soluzione moderna
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, die befristete Anstossfinanzierung durch eine stetige Unterstützung zu ersetzen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative will die befristete Anstossfinanzierung durch eine stetige Unterstützung ersetzen, um die frühkindliche Bildung zu verbessern und Elternbeiträge zu vergünstigen.
+      facts: [f1]
+    - text: Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat schlägt vor, die Eltern für die institutionelle Kinderbetreuung finanziell zu entlasten; die Kosten hierfür schätzt sie auf jährlich 710 Millionen Franken.
+      facts: [f2]
+    - text: Im Mehrheitsmodell der Kommission erhalten Eltern zunächst einen Beitrag von 20 Prozent, der nach vier Jahren je nach Engagement der Kantone auf bis zu 10 Prozent gekürzt werden kann.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Unterstützung für die Kinderbetreuung.
+      facts: [f1]
+    - text: Die befristete Anstossfinanzierung soll durch eine dauerhafte Hilfe ersetzt werden.
+      facts: [f1]
+    - text: Die Kosten für Eltern sollen sinken.
+      facts: [f1, f2]
+    - text: Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat schätzt die Kosten auf jährlich etwa 710 Millionen Franken.
+      facts: [f2]
+    - text: Eltern sollen zuerst einen Beitrag von 20 Prozent erhalten.
+      facts: [f4]
+    - text: Nach vier Jahren kann dieser Beitrag auf bis zu 10 Prozent sinken.
+      facts: [f4]
+    - text: Das hängt vom Geld der Kantone ab.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande de remplacer le financement de départ limité dans le temps par un soutien durable.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire veut remplacer le financement de départ limité dans le temps par un soutien durable afin d'améliorer l'éducation de la petite enfance et de réduire les contributions des parents.
+      facts: [f1]
+    - text: La Commission de la science, de l'éducation et de la culture Conseil national propose d'alléger la charge financière des parents pour la garde institutionnelle; elle estime les coûts à 710 millions de francs par an.
+      facts: [f2]
+    - text: Dans le modèle de la majorité de la commission, les parents reçoivent d'abord une contribution de 20 %, qui peut être réduite jusqu'à 10 % après quatre ans selon l'engagement des cantons.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut un nouveau soutien pour la garde des enfants.
+      facts: [f1]
+    - text: Le financement de départ limité dans le temps doit être remplacé par une aide durable.
+      facts: [f1]
+    - text: Les coûts pour les parents doivent baisser.
+      facts: [f1, f2]
+    - text: La Commission de la science, de l'éducation et de la culture Conseil national estime les coûts à environ 710 millions de francs par an.
+      facts: [f2]
+    - text: Les parents doivent d'abord recevoir une contribution de 20 %.
+      facts: [f4]
+    - text: Après quatre ans, cette contribution peut descendre jusqu'à 10 %.
+      facts: [f4]
+    - text: Cela dépend de l'argent des cantons.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di sostituire il finanziamento iniziale con un sostegno permanente.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare mira a sostituire il finanziamento iniziale con un sostegno permanente per migliorare l'educazione della prima infanzia e ridurre i contributi versati dai genitori.
+      facts: [f1]
+    - text: La Commissione della scienza, dell'educazione e della cultura Consiglio nazionale propone di sgravare finanziariamente i genitori nell'ambito della custodia istituzionale di bambini; stima i costi annuali in 710 milioni di franchi.
+      facts: [f2]
+    - text: Nel modello di maggioranza della Commissione, i genitori riceverebbero inizialmente un contributo del 20 per cento, che dopo quattro anni potrebbe essere ridotto fino al 10 per cento a seconda dell'impegno dei Cantoni.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole un nuovo sostegno per la custodia di bambini.
+      facts: [f1]
+    - text: Il finanziamento iniziale deve essere sostituito da un aiuto permanente.
+      facts: [f1]
+    - text: I costi per i genitori devono diminuire.
+      facts: [f1, f2]
+    - text: La Commissione della scienza, dell'educazione e della cultura Consiglio nazionale stima costi di circa 710 milioni di franchi all'anno.
+      facts: [f2]
+    - text: I genitori dovrebbero ricevere prima un contributo del 20 per cento.
+      facts: [f4]
+    - text: Dopo quattro anni questo contributo può scendere fino al 10 per cento.
+      facts: [f4]
+    - text: Questo dipende dai fondi dei Cantoni.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative zielt darauf ab, die befristete Anstossfinanzierung durch eine stetige Unterstützung zu ersetzen, um Elternbeiträge zu vergünstigen und die frühkindliche Bildung zu verbessern.
+  quote: Die befristete und mittlerweile mehrfach verlängerte Anstossfinanzierung (Bundesgesetz über Finanzhilfen für familienergänzende Kinderbetreuung) wird abgelöst und überführt in eine stetige Unterstützung, welche eine massgebliche Vergünstigung der Elternbeiträge und eine Verbesserung der frühkindlichen Bildung bewirkt
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Wissenschaft, Bildung und Kultur des Nationalrates schlägt vor, die Kosten für Eltern bei der institutionellen Kinderbetreuung mit jährlich etwa 710 Millionen Franken zu senken.
+  quote: Zum einen sollen die Eltern für die institutionelle Kinderbetreuung finanziell entlastet werden - hierfür schätzt die Kommission die Kosten auf jährlich 710 Millionen
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Im Mehrheitsmodell der Kommission erhalten Eltern zunächst einen Beitrag von 20 Prozent, der nach vier Jahren je nach Engagement der Kantone auf bis zu 10 Prozent gekürzt werden kann.
+  quote: A priori erhalten die Eltern 20 Prozent. Nach vier Jahren wird die Höhe des Bundesbeitrags in Abhängigkeit des finanziellen Engagements der Kantone für die familienergänzende Kinderbetreuung neu festgelegt und allenfalls bis auf 10 Prozent gekürzt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 609 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 24 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 641 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: d37c732343df
+    kindHashes:
+      teaser: 5b66955144e6
+      summary: f015547dd8b3
+      summaryEasy: 169c0cf5ab71
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 17101
+      outputTokens: 14141
+      seconds: 94.0
+      calls: 8
+      chf: 0.052684
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«de l''argent»: Der deutsche Satz sagt ''vom Geld der Kantone'' nicht, sondern ''vom Engagement der Kantone'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«fondi»: Der deutsche Satz sagt ''vom Geld der Kantone'', nicht ''von den Fonds der Kantone''. ''Fondi'' impliziert dedizierte Fonds/Rücklagen, nicht nur allgemeines Geld/Mittel.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Kommission sollen die Kantone jährlich 60 Millionen Franken erhalten, um die Politik der frühen Förderung weiterzuentwickeln.
+  quote: zum anderen sollen die Kantone in ihrer Weiterentwicklung einer Politik der frühen Förderung jährlich 60 Millionen unterstützt werden.
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat lehnt Bundesbeiträge zur Senkung der Elternkosten sowie Finanzhilfen an die Kantone für die frühe Förderung klar ab.
+  quote: Er lehnt aber einen Bundesbeitrag, mit dem die Kosten der Eltern für die familienergänzende Kinderbetreuung gesenkt werden sollen, grundsätzlich ab. [...] Finanzhilfen des Bundes an die Kantone für die Weiterentwicklung der familienergänzenden Kinderbetreuung und der frühen Förderung von Kindern lehnt der Bundesrat klar ab.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:50+00:00'
+  fields: [title, initialSituation, submittedText]
+  hash: sha256:2912c01ff0d9be81
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210403
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21879
+    outputTokens: 2015
+    seconds: 24.1
+    calls: 7
+    chf: 0.005182
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«mit jährlich etwa 710 Millionen Franken zu senken»: Die Zitate sprechen von ''finanziell entlastet werden'' und ''Kosten auf jährlich 710 Millionen'', nicht von einer konkreten Senkung um diesen Betrag.'
+    previous:
+      de.summary.2: Die Kommission für Wissenschaft, Bildung und Kultur Nationalrat schlägt vor, die Kosten für Eltern bei der institutionellen Kinderbetreuung mit jährlich etwa 710 Millionen Franken zu senken.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

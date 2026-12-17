@@ -1,0 +1,282 @@
+# KI-Texte zu Geschäft 25.048, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250048
+number: '25.048'
+title:
+  de: Abkommen zwischen der Schweiz und Argentinien über Soziale Sicherheit. Genehmigung
+  fr: Convention de sécurité sociale entre la Suisse et l’Argentine. Approbation
+  it: Convenzione di sicurezza sociale tra la Svizzera e l’Argentina.  Approvazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Abkommen zwischen der Schweiz und Argentinien über Soziale Sicherheit genehmigen lassen.
+      facts: [f6]
+    summary:
+    - text: Das am 27. Mai 2024 unterzeichnete Abkommen koordiniert die Alters-, Hinterlassenen- und Invaliditätsvorsorge, in der Schweiz die AHV und IV.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Die Schweiz und Argentinien haben ein Abkommen über soziale Sicherheit unterzeichnet.
+      facts: [f6]
+    - text: Es betrifft in der Schweiz die AHV und IV.
+      facts: [f2]
+    - text: Das Abkommen regelt die Auszahlung von Renten ins Ausland.
+      facts: [f1]
+    - text: Es soll den Zugang zu Leistungen erleichtern.
+      facts: [f3]
+    - text: Das Parlament muss das Abkommen genehmigen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut faire approuver la convention de sécurité sociale entre la Suisse et l’Argentine.
+      facts: [f6]
+    summary:
+    - text: La convention signée le 27 mai 2024 coordonne les assurances vieillesse, décès et invalidité, soit l’AVS et l’AI pour la Suisse.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: La Suisse et l’Argentine ont signé une convention de sécurité sociale.
+      facts: [f6]
+    - text: En Suisse, elle concerne l’AVS et l’AI.
+      facts: [f2]
+    - text: La convention règle le versement des rentes à l’étranger.
+      facts: [f1]
+    - text: Elle doit faciliter l’accès aux prestations.
+      facts: [f3]
+    - text: Le Parlement doit approuver la convention.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede l'approvazione della Convenzione di sicurezza sociale tra la Svizzera e l'Argentina.
+      facts: [f6]
+    summary:
+    - text: La Convenzione firmata il 27 maggio 2024 coordina le assicurazioni per la vecchiaia, i superstiti e l'invalidità, ossia per la Svizzera l'AVS e l'AI.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: La Svizzera e l'Argentina hanno firmato una Convenzione di sicurezza sociale.
+      facts: [f6]
+    - text: In Svizzera riguarda l'AVS e l'AI.
+      facts: [f2]
+    - text: La Convenzione regola il versamento delle rendite all'estero.
+      facts: [f1]
+    - text: Deve facilitare l'accesso alle prestazioni.
+      facts: [f3]
+    - text: Il Parlamento deve approvare la Convenzione.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen koordiniert die Alters-, Hinterlassenen- und Invaliditätsvorsorge der Schweiz und Argentiniens.
+  quote: Das Abkommen koordiniert die Alters-, Hinterlassenen- und Invaliditätsvorsorge der Vertragsstaaten und regelt insbesondere die Auszahlung von Renten ins Ausland.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: In der Schweiz betrifft das Abkommen die AHV und IV.
+  quote: Es erfasst die Alters-, Hinterlassenen- und Invaliditätsvorsorge, in der Schweiz folglich die AHV und IV.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen soll die Gleichbehandlung der Versicherten sowie den Zugang zu Leistungen gewährleisten.
+  quote: Das Abkommen gewährleistet die Gleichbehandlung der Versicherten sowie den erleichterten Zugang zu Leistungen und es regelt insbesondere die Auszahlung von Renten ins Ausland.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Entsendung von Arbeitnehmenden zwischen den Staaten soll durch das Abkommen erleichtert werden.
+  quote: Es fördert zudem den wirtschaftlichen Austausch zwischen den beiden Staaten, indem es die Entsendung von Arbeitnehmenden in den anderen Staat erleichtert.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen enthält Regelungen zur Zusammenarbeit bei der Bekämpfung von Missbrauch.
+  quote: Darüber hinaus enthält das Abkommen Bestimmungen über die Zusammenarbeit in der Missbrauchsbekämpfung.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Das am 27. Mai 2024 unterzeichnete Abkommen bedarf der Genehmigung durch die Parlamente der Vertragsstaaten.
+  quote: Das Abkommen mit Argentinien wurde am 27. Mai 2024 unterzeichnet. Damit es in Kraft treten kann, muss es zunächst von den Parlamenten der Vertragsstaaten genehmigt werden.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4c6b7f17f7eb
+    kindHashes:
+      teaser: fdfb54e74a6f
+      summary: 99270194c085
+      summaryEasy: df36adb6f2b9
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4734
+      outputTokens: 642
+      seconds: 3.8
+      calls: 3
+      chf: 0.004766
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:08+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:e0077b396a64a625
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250048
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6893
+    outputTokens: 1160
+    seconds: 12.3
+    calls: 4
+    chf: 0.001843
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

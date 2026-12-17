@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 23.086, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230086
+number: '23.086'
+title:
+  de: Investitionsprüfgesetz
+  fr: Loi fédérale sur l’examen des investissements étrangers
+  it: Legge sulla verifica degli investimenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will Übernahmen von inländischen Unternehmen durch ausländische Investoren prüfen.
+      facts: [f2]
+    summary:
+    - text: Der Bundesrat hat am 15. Dezember 2023 die Botschaft für ein Investitionsprüfgesetz verabschiedet.
+      facts: [f1]
+    - text: Ziel ist es, Übernahmen von inländischen Unternehmen durch ausländische Investoren zu verhindern, sofern die öffentliche Ordnung oder Sicherheit der Schweiz gefährdet wird.
+      facts: [f2]
+    - text: Der Entwurf sieht eine Genehmigungspflicht für staatlich kontrollierte ausländische Investoren in besonders kritischen Bereichen vor, wie etwa bei der Strom- und Wasserversorgung.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Gesetz für Investitionen.
+      facts: [f1]
+    - text: Ausländische Investoren sollen nicht jedes Schweizer Unternehmen übernehmen dürfen.
+      facts: [f2]
+    - text: Das gilt, wenn die Sicherheit der Schweiz gefährdet wird.
+      facts: [f2]
+    - text: Staatliche Investoren aus dem Ausland brauchen eine Genehmigung.
+      facts: [f3]
+    - text: Das betrifft zum Beispiel die Strom- und Wasserversorgung.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut examiner les acquisitions d'entreprises nationales par des investisseurs étrangers.
+      facts: [f2]
+    summary:
+    - text: Le Conseil fédéral a approuvé, le 15 décembre 2023, le message relatif à la loi fédérale sur l’examen des investissements étrangers.
+      facts: [f1]
+    - text: L'objectif est d'empêcher les acquisitions d'entreprises nationales par des investisseurs étrangers lorsque l'ordre ou la sécurité publics de la Suisse sont menacés.
+      facts: [f2]
+    - text: Le projet d'acte prévoit une obligation d'approbation pour les investisseurs étrangers contrôlés par un État dans des domaines particulièrement critiques, comme l'approvisionnement en électricité et en eau.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une nouvelle loi sur les investissements.
+      facts: [f1]
+    - text: Les investisseurs étrangers ne doivent pas pouvoir reprendre toutes les entreprises suisses.
+      facts: [f2]
+    - text: Cela s'applique si la sécurité de la Suisse est menacée.
+      facts: [f2]
+    - text: Les investisseurs étatiques étrangers ont besoin d'une autorisation.
+      facts: [f3]
+    - text: Cela concerne par exemple l'approvisionnement en électricité et en eau.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole esaminare le acquisizioni di imprese nazionali da parte di investitori esteri.
+      facts: [f2]
+    summary:
+    - text: Il 15 dicembre 2023 il Consiglio federale ha adottato il messaggio per una Legge sulla verifica degli investimenti.
+      facts: [f1]
+    - text: L'obiettivo è impedire le acquisizioni di imprese nazionali da parte di investitori esteri se l'ordine pubblico o la sicurezza della Svizzera sono messi a rischio.
+      facts: [f2]
+    - text: Il progetto prevede l'obbligo di approvazione per gli investitori esteri controllati da uno Stato in settori particolarmente critici, come l'approvvigionamento elettrico e idrico.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una nuova legge sugli investimenti.
+      facts: [f1]
+    - text: Gli investitori esteri non devono poter acquisire ogni impresa svizzera.
+      facts: [f2]
+    - text: Questo vale se è a rischio la sicurezza della Svizzera.
+      facts: [f2]
+    - text: Gli investitori statali esteri hanno bisogno di un'approvazione.
+      facts: [f3]
+    - text: Questo riguarda, per esempio, l'approvvigionamento elettrico e idrico.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat am 15. Dezember 2023 die Botschaft für ein Investitionsprüfgesetz verabschiedet.
+  quote: Der Bundesrat hat am 15. Dezember 2023 die Botschaft für ein Investitionsprüfgesetz verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziel der Investitionsprüfung ist es, Übernahmen von inländischen Unternehmen durch ausländische Investoren zu verhindern, sofern die öffentliche Ordnung oder Sicherheit der Schweiz gefährdet wird.
+  quote: Mit der Einführung einer Investitionsprüfung sollen Übernahmen von inländischen Unternehmen durch ausländische Investoren verhindert werden können, wenn diese Übernahmen die öffentliche Ordnung oder Sicherheit der Schweiz gefährden oder bedrohen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Gesetzesentwurf sieht eine Genehmigungspflicht für Übernahmen von Unternehmen in besonders kritischen Bereichen durch staatlich kontrollierte ausländische Investoren vor.
+  quote: Zu diesem Zweck sieht der Gesetzesentwurf vor, Übernahmen von inländischen Unternehmen einer Genehmigungspflicht zu unterstellen. Dies betrifft Unternehmen, die in einem besonders kritischen Bereich tätig sind und durch ausländische Investoren übernommen werden, die staatlich kontrolliert sind.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Zu den besonders kritischen Bereichen gehören unter anderem die Strom- und Wasserversorgung sowie Gesundheits-, Telekom- und Transportinfrastrukturen.
+  quote: 'Die besonders kritischen Bereiche umfassen u. a.: Rüstungsgüter, zivil und militärisch verwendbare Güter, Stromnetze, Stromproduktion, Wasserversorgung sowie Gesundheits-, Telekom- und Transportinfrastrukturen.'
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist das Kosten-Nutzen-Verhältnis einer Investitionsprüfung ungünstig und das bestehende Regelwerk ausreichend.
+  quote: 'Der Bundesrat lehnt die Einführung einer Investitionsprüfung jedoch weiterhin ab: Das Kosten-Nutzen-Verhältnis einer Investitionsprüfung ist ungünstig und das bestehende Regelwerk ausreichend.'
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 49dd059e5587
+    kindHashes:
+      teaser: 204e3a78d7d7
+      summary: 6aa6e10c8ca7
+      summaryEasy: ff64380af0a1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5547
+      outputTokens: 1040
+      seconds: 6.3
+      calls: 3
+      chf: 0.006448
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Les investisseurs étatiques étrangers»: Der deutsche Satz sagt ''Staatliche Investoren aus dem Ausland'', die Übersetzung lässt ''ausländisch'' weg und sagt nur ''étatiques étrangers'', was ''staatliche ausländische'' wäre – aber ''étatiques'' allein bedeutet ''staatlich'', nicht ''ausländisch''. Die Wendung ''investisseurs étatiques étrangers'' ist zwar unüblich, aber hier steht tatsächlich ''étatiques étrangers'', was beides enthält. Warte, nochmals prüfen: ''Les investisseurs étatiques étrangers'' = ''die staatlichen ausländischen Investoren''. Das ist korrekt. Doch ''staatliche Investoren aus dem Ausland'' vs ''staatliche ausländische Investoren'' – das ist derselbe Sachverhalt. Verdict: ok.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:54+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:1ce66eea2923676a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230086
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7431
+    outputTokens: 1464
+    seconds: 19.4
+    calls: 4
+    chf: 0.002072
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

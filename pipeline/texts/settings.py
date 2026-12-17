@@ -394,14 +394,29 @@ class TextSettings:
     @property
     def hard_checks(self) -> frozenset[str]:
         """Harte Regeln (review.hard_checks, seit 0.17.0): Ein Befund fail dieser Prüfungen
-        sperrt auch nach einer Freigabe von Hand. Ohne Eintrag ist jede Regel hart (keine
-        Freigabe von Hand hebt einen Befund auf)."""
+        sperrt auch nach einer Freigabe von Hand, ausser die Freigabe übersteuert seine Regel
+        in dieser Sprache ausdrücklich (overrides, seit 0.19.0; nie die Regeln unter
+        review.not_overridable und nie person_name bei einem vollen Namen). Ohne Eintrag ist
+        jede Regel hart: Eine Freigabe hebt einen Befund dann nur mit Übersteuern auf."""
         raw = (self.raw.get("review") or {}).get("hard_checks")
         return frozenset(str(x) for x in raw) if raw is not None else frozenset({"*"})
 
     def is_hard(self, check: str) -> bool:
         hard = self.hard_checks
         return "*" in hard or check in hard
+
+    @property
+    def not_overridable(self) -> tuple[str, ...]:
+        """Harte Regeln, die sich nie von Hand übersteuern lassen (review.not_overridable, seit
+        0.19.0), in der Folge der Konfiguration. Ohne Eintrag nur missing_text: Ohne Satz gibt
+        es nichts freizugeben."""
+        raw = (self.raw.get("review") or {}).get("not_overridable")
+        return tuple(str(x) for x in raw) if raw is not None else ("missing_text",)
+
+    def can_override(self, check: str) -> bool:
+        """Lässt sich ein Befund dieser Regel von Hand übersteuern? Nur harte Regeln, ausser
+        denen unter review.not_overridable."""
+        return self.is_hard(check) and check not in self.not_overridable
 
     @property
     def max_sentence_chars(self) -> int:

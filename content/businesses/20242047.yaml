@@ -82,9 +82,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.17.1
-  promptVersion: '9'
-  promptHash: d2028e235f55
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -125,7 +125,7 @@ generated:
       abbreviation: CTT-S
   - field: organ.council
     key: '1311000'
-    business: 20260068
+    business: 20260425
     de:
       name: Nationalrat
       abbreviation: NR
@@ -137,7 +137,7 @@ generated:
       abbreviation: CN
   - field: organ.council
     key: '1311001'
-    business: 20260068
+    business: 20260425
     de:
       name: Ständerat
       abbreviation: SR
@@ -162,7 +162,7 @@ generated:
   usage:
     inputTokens: 598
     outputTokens: 67
-    seconds: 1.2
+    seconds: 0.9
     calls: 1
     chf: 0.000146
     structuredOutput: json_schema

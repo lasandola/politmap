@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 24.3045, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243045
+number: '24.3045'
+title:
+  de: Generelle Aufhebung der Schleppschlauchpflicht
+  fr: Suppression générale de l'obligation d'utilisation du pendillard
+  it: Abolizione dell'obbligo generale di impiegare tubi flessibili a strascico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aufhebung der allgemeinen Pflicht für Landwirte, beim Ausbringen von Gülle einen Schleppschlauch zu nutzen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Aufhebung der allgemeinen Pflicht zum Einsatz von Schleppschläuchen beim Ausbringen von Gülle sowie die Anpassung der Luftreinhalte-Verordnung.
+      facts: [f1]
+    - text: Laut Begründung führen die hohen Kosten für die Geräte dazu, dass Landwirte Lohnunternehmen nutzen oder chemische Dünger verwenden.
+      facts: [f2, f3]
+    - text: Der Bundesrat verweist auf bestehende Ausnahmen und beantragt die Ablehnung der Motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Eine Motion fordert die Aufhebung einer Pflicht.
+      facts: [f1]
+    - text: Landwirte sollen Gülle nicht mehr zwingend mit einem Schleppschlauch ausbringen müssen.
+      facts: [f1]
+    - text: Die Geräte für diese Technik sind laut Begründung sehr teuer.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande la suppression de l'obligation générale d'utiliser un pendillard pour l'épandage du lisier.
+      facts: [f1]
+    summary:
+    - text: La motion demande la suppression de l'obligation généralisée faite aux agriculteurs d'utiliser un pendillard pour l'épandage du lisier ainsi que l'adaptation de l'Ordonnance sur la protection de l'air.
+      facts: [f1]
+    - text: Selon le développement, les coûts élevés des équipements conduisent les agriculteurs à faire appel à des entreprises agricoles ou à utiliser des engrais chimiques.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral renvoie aux exceptions existantes et propose le rejet de la motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Une motion demande la suppression d'une obligation.
+      facts: [f1]
+    - text: Les agriculteurs ne devraient plus être obligés d'utiliser un pendillard pour épandre le lisier.
+      facts: [f1]
+    - text: Les appareils pour cette technique sont très chers selon le développement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'abolizione dell'obbligo generale per gli agricoltori di usare tubi flessibili a strascico.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'abolizione dell'obbligo generale di impiegare tubi flessibili a strascico per lo spandimento del liquame e l'adeguamento dell'ordinanza sulla protezione contro l'inquinamento atmosferico.
+      facts: [f1]
+    - text: Secondo la motivazione, gli alti costi delle attrezzature spingono gli agricoltori a ricorrere a contoterzisti o a utilizzare concimi chimici.
+      facts: [f2, f3]
+    - text: Il Consiglio federale rimanda alle eccezioni esistenti e propone di respingere la mozione.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Una mozione chiede l'abolizione di un obbligo.
+      facts: [f1]
+    - text: Gli agricoltori non dovrebbero più essere obbligati a usare tubi flessibili a strascico per il liquame.
+      facts: [f1]
+    - text: Secondo la motivazione, queste attrezzature sono molto care.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Aufhebung der allgemeinen Pflicht für Landwirte, beim Ausbringen von Gülle einen Schleppschlauch zu verwenden, sowie die Anpassung der Luftreinhalte-Verordnung.
+  quote: Der Bundesrat wird beauftragt, die allgemeine Pflicht der Landwirtinnen und Landwirte, einen Schleppschlauch für das Ausbringen von Gülle einzusetzen, aufzuheben und Anhang 2 der Luftreinhalte-Verordnung entsprechend anzupassen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Kosten für Schleppschlauchverteiler sehr hoch seien und viele Landwirte daher auf Lohnunternehmen angewiesen sind.
+  quote: Die Beschaffung von Schleppschlauchverteilern ist ausserdem sehr teuer; sehr viele Landwirtinnen und Landwirte haben die nötigen Mittel dazu nicht und nehmen darum die Leistungen von Lohnunternehmen in Anspruch.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt die Schleppschlauch-Pflicht dazu, dass auf bestimmten Flächen natürlicher Dünger durch chemische Dünger ersetzt wird.
+  quote: So verzichten viele Landwirtinnen und Landwirte aufgrund des Schleppschlauch-Obligatoriums nun auf bestimmten Flächen auf das Ausbringen von natürlichem Dünger und verwenden stattdessen offenbar chemische Dünger.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurden emissionsarme Ausbringtechniken zwischen 2008 und 2021 gefördert, wobei der Bund rund 189 Millionen Franken aufwendete.
+  quote: Emissionsarme Ausbringtechniken wurden von 2008-2021 durch Bund und Kantone finanziell gefördert. Allein der Bund hat hierfür insgesamt rund 189 Millionen Franken aufgewendet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hat beschlossen, dass ab dem 1. Januar 2024 emissionsmindernde Verfahren bei der Ausbringung von flüssigen Hofdüngern generell vorgeschrieben sind.
+  quote: Am 12. Februar 2020 hat der Bundesrat beschlossen, ab dem 1. Januar 2022 emissionsmindernde Verfahren bei jeglicher Ausbringung von flüssigen Hofdüngern generell vorzuschreiben. Um der Branche mehr Zeit einzuräumen, hat der Bundesrat die Inkraftsetzung der Massnahme nachträglich um 2 Jahre auf den 1. Januar 2024 verschoben.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es Ausnahmen von der Pflicht, unter anderem für Flächen im Sömmerungsgebiet.
+  quote: In Absprache mit Kantonen und betroffenen Kreisen wurden zahlreiche Flächen definiert, die von der Pflicht ausgenommen sind, u.a. auf Flächen im Sömmerungsgebiet.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 9a3c6236022e
+    kindHashes:
+      teaser: 1d814c1b106e
+      summary: 101ef9a3bb1d
+      summaryEasy: 13b6067905a1
+    sentences: 24
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«chemische Dünger»: Die Zitate sagen ''offenbar chemische Dünger'', nicht dass Landwirte chemische Dünger verwenden. Der Satz behauptet dies als Tatsache.'
+    usage:
+      inputTokens: 14753
+      outputTokens: 2766
+      seconds: 23.1
+      calls: 9
+      chf: 0.01715
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», nicht «laut Motivazione» – die Begründung eines Vorstosses heisst im Italienischen amtlich «motivazione», aber hier geht es um die Angabe zur Herkunft der Information. Die Übersetzung verwendet die amtliche Bezeichnung «motivazione» statt «Begründung», was gemäss Anweisung kein Befund ist.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:9d0a7b1351771c40
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243045
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22992
+    outputTokens: 2677
+    seconds: 37.8
+    calls: 10
+    chf: 0.005669
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«eine Änderung»: Der Zitat spricht von einer Aufhebung einer Pflicht und Anpassung eines Anhangs, nicht allgemein von ''einer Änderung''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«nicht mehr nur mit einem Schleppschlauch ausbringen dürfen»: Die Zitate fordern die Aufhebung der Pflicht, einen Schleppschlauch einzusetzen – nicht, dass er ''nicht mehr nur'' verwendet werden darf, sondern dass die Pflicht ganz entfällt.'
+    previous:
+      de.summaryEasy.1: Eine Motion fordert eine Änderung.
+      de.summaryEasy.2: Landwirte sollen Gülle nicht mehr nur mit einem Schleppschlauch ausbringen dürfen.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.1, fr.summaryEasy.2, it.summaryEasy.1, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion fordert die Aufhebung der allgemeinen Pflicht zum Einsatz von Schleppschläuchen beim Ausbringen von Gülle sowie die Anpassung der Luftreinhalte-Verordnung.
+      - Laut Begründung führen die hohen Kosten für die Geräte dazu, dass Landwirte Lohnunternehmen nutzen oder chemische Dünger verwenden.
+      - Der Bundesrat verweist auf bestehende Ausnahmen und beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7041
+        outputTokens: 694
+        seconds: 9.5
+        calls: 3
+        chf: 0.001686
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4864
+        outputTokens: 864
+        seconds: 7.5
+        calls: 3
+        chf: 0.00551
+        structuredOutput: json_schema

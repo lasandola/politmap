@@ -1,0 +1,336 @@
+# KI-Texte zu Geschäft 20.490, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20200490
+number: '20.490'
+title:
+  de: Pharmazeutische Industrie und Medizin. Mehr Transparenz
+  fr: Industrie pharmaceutique et médecine. Plus de transparence!
+  it: Industria farmaceutica e medicina. Maggiore trasparenza!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt mehr Transparenz bei Interessenbindungen in der Pharma- und Medizinbranche.
+      facts: [f4]
+    summary:
+    - text: Die parlamentarische Initiative sieht eine Änderung des Heilmittelgesetzes vor.
+      facts: [f1]
+    - text: Der Bundesrat soll die Führung eines Registers sowie die Informationsübermittlung regeln und die öffentliche Zugänglichkeit sicherstellen.
+      facts: [f3]
+    - text: Laut Begründung würden die Kenntnis von Interessenbindungen und eine Ausdehnung der Integritätspflicht auf Medizinprodukte die Unabhängigkeit und Glaubwürdigkeit im Gesundheitssystem stärken.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Heilmittelgesetz ändern.
+      facts: [f1]
+    - text: Der Bundesrat soll ein öffentliches Register führen.
+      facts: [f3]
+    - text: Laut Begründung sollen darin Interessenbindungen von Ärzten und Spitälern stehen.
+      facts: [f4]
+    - text: Laut Begründung stärkt dies die Unabhängigkeit im Gesundheitssystem.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande plus de transparence sur les liens d'intérêts dans le secteur pharma et médical.
+      facts: [f4]
+    summary:
+    - text: L'initiative parlementaire prévoit une modification de la loi fédérale sur les médicaments et les dispositifs médicaux (LPTh).
+      facts: [f1]
+    - text: Le Conseil fédéral doit régler la tenue d'un registre ainsi que la transmission des informations et garantir l'accès du public.
+      facts: [f3]
+    - text: Selon le développement, la connaissance des liens d'intérêts et l'extension de l'obligation d'intégrité aux dispositifs médicaux renforceraient l'indépendance et la crédibilité du système de santé.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la LPTh.
+      facts: [f1]
+    - text: Le Conseil fédéral doit tenir un registre public.
+      facts: [f3]
+    - text: Selon le développement, les liens d'intérêts des médecins et hôpitaux doivent y figurer.
+      facts: [f4]
+    - text: Selon le développement, cela renforce l'indépendance du système de santé.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede maggiore trasparenza sui legami d'interesse nel settore farmaceutico e medico.
+      facts: [f4]
+    summary:
+    - text: L'iniziativa parlamentare prevede una modifica della legge federale sui medicamenti e i dispositivi medici (LATer).
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe regolare la tenuta di un registro e la trasmissione delle informazioni, garantendone l'accessibilità al pubblico.
+      facts: [f3]
+    - text: Secondo la motivazione, la conoscenza dei legami d'interesse e l'estensione dell'obbligo d'integrità ai dispositivi medici rafforzerebbero l'indipendenza e la credibilità del sistema sanitario.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la legge federale sui medicamenti e i dispositivi medici (LATer).
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe gestire un registro pubblico.
+      facts: [f3]
+    - text: Secondo la motivazione, vi dovrebbero figurare i legami d'interesse di medici e ospedali.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò rafforza l'indipendenza nel sistema sanitario.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht eine Änderung des Bundesgesetzes über Arzneimittel und Medizinprodukte (Heilmittelgesetz) vor.
+  quote: Das Bundesgesetz über Arzneimittel und Medizinprodukte (Heilmittelgesetz) wird wie folgt geändert
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Führung des Registers sowie die Informationsübermittlung regeln und die öffentliche Zugänglichkeit sicherstellen.
+  quote: Der Bundesrat regelt die Informationsübermittlung und die Führung des Registers. Er sorgt insbesondere dafür, dass die im Register enthaltenen Informationen öffentlich zugänglich sind.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Regelung zur Kenntnis der Interessenbindungen und die Ausdehnung der Integritätspflicht auf Medizinprodukte die Unabhängigkeit und Glaubwürdigkeit im Gesundheitssystem stärken würde.
+  quote: Eine adäquate Regelung, die es erlaubt, die Interessenbindungen von Ärztinnen und Ärzten und Spitälern zu kennen, und die die Integritätspflicht (Art. 55 des Heilmittelgesetzes) auf Medizinprodukte ausdehnt, würde viel dazu beitragen, dass die Unabhängigkeit (und damit die Glaubwürdigkeit) von lebenswichtigen Komponenten unseres Gesundheitssystems gestärkt würde.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: stärkt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 27.6, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 80b16ff06c3b
+    kindHashes:
+      teaser: 86c79ff7fcda
+      summary: 66bd14484292
+      summaryEasy: cf20519f4b7e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5219
+      outputTokens: 1085
+      seconds: 6.8
+      calls: 3
+      chf: 0.006386
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«et les dispositifs médicaux (LPTh)»: Der deutsche Satz nennt nur das Heilmittelgesetz, nicht die Medizinprodukte im Gesetzestitel'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la transmission des informations»: Der deutsche Satz nennt nur die Führung eines Registers und die öffentliche Zugänglichkeit, nicht die ''Informationsübermittlung'' als separate Pflicht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«e i dispositivi medici (LATer)»: Der deutsche Satz erwähnt nur das Heilmittelgesetz, nicht die Medizinprodukte oder die Abkürzung LATer.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«l''estensione dell''obbligo d''integrità ai dispositivi medici»: Der deutsche Satz nennt nur die Kenntnis von Interessenbindungen und die Ausdehnung der Integritätspflicht auf Medizinprodukte als zwei separate Punkte, die beide die Unabhängigkeit stärken würden; die Übersetzung ergänzt ''estensione dell''obbligo d''integrità ai dispositivi medici'' als zusätzliche Tatsache, die im deutschen Satz so nicht steht – die deutsche Version nennt ''Ausdehnung der Integritätspflicht auf Medizinprodukte'' als eigenen Punkt, nicht als Ergänzung zu den Interessenbindungen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«e i dispositivi medici (LATer)»: Der deutsche Satz erwähnt nur das Heilmittelgesetz, nicht die Medizinprodukte oder die Abkürzung LATer.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ärztinnen, Ärzte und Spitäler sollen ihre Interessenbindungen offenlegen, insbesondere Leistungen ohne Entgelt, Verträge, wirtschaftliche Beteiligungen sowie Beteiligungen an Forschungsprojekten.
+  quote: 'Die Ärztinnen und Ärzte und Spitäler legen ihre Interessenbindungen offen. Die Angaben umfassen insbesondere: a. Leistungen, die sie ohne Entgelt von Wirtschaftsakteuren erhalten; b. Verträge, die sie an Wirtschaftsakteure binden; c. wirtschaftliche Beteiligungen, die sie bei Wirtschaftsakteuren halten; d. Beteiligungen an Forschungsprojekten sowie präklinischen und klinischen Versuchen in der Schweiz und im Ausland.'
+  reason: Zitat hat 420 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:49+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:61be35e3e7bdeba2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20200490
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9829
+    outputTokens: 1403
+    seconds: 17.4
+    calls: 5
+    chf: 0.002527
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

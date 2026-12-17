@@ -1,0 +1,229 @@
+# KI-Texte zu Geschäft 24.3062, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243062
+number: '24.3062'
+title:
+  de: Medikamentenbeschriftung. Auch für Menschen mit Sehbehinderung (Braillebeschriftung auf Medikamenten)
+  fr: Étiquetage des médicaments. Penser également aux personnes malvoyantes (inscription en braille)
+  it: Etichettare i medicamenti in braille per le persone con disabilità visive
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Braillebeschriftung für Name, Darreichungsform und Wirkstärke von Medikamenten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Anpassung der Arzneimittel-Zulassungsverordnung, um Name, Darreichungsform und Wirkstärke von Medikamenten in Blindenschrift auf der Verpackung anzubringen.
+      facts: [f1]
+    - text: Laut Begründung ist die Blindenschrift auf Faltschachteln für Medikamente in der Schweiz derzeit nicht gesetzlich geregelt.
+      facts: [f2]
+    - text: Der Bundesrat erklärt sich bereit, eine Braille-Pflicht analog zur EU grundsätzlich umzusetzen, beantragt jedoch die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Die Motion fordert eine Beschriftung in Blindenschrift auf Medikamenten.
+      facts: [f1]
+    - text: Das betrifft den Namen, die Form und die Wirkstärke.
+      facts: [f1]
+    - text: Laut Begründung gibt es dafür aktuell keine gesetzliche Regel.
+      facts: [f2]
+    - text: Der Bundesrat will eine Pflicht analog zur EU grundsätzlich umsetzen.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande une inscription en braille pour le nom, la forme d'administration et la puissance des médicaments.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de l'ordonnance sur les exigences relatives aux médicaments afin d'apposer le nom, la forme d'administration et la puissance des médicaments en braille sur l'emballage.
+      facts: [f1]
+    - text: Selon le développement, la mention du braille sur l'emballage externe des médicaments n'est pas réglée dans la loi en Suisse actuellement.
+      facts: [f2]
+    - text: Le Conseil fédéral se déclare prêt à mettre en œuvre sur le principe une obligation du braille analogue à l'UE, mais propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: La motion demande une inscription en braille sur les médicaments.
+      facts: [f1]
+    - text: Cela concerne le nom, la forme et la puissance.
+      facts: [f1]
+    - text: Selon le développement, il n'y a pas de règle légale actuelle.
+      facts: [f2]
+    - text: Le Conseil fédéral veut mettre en œuvre une obligation analogue à l'UE.
+      facts: [f4]
+    - text: Il propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede l'etichettatura in braille per nome, forma farmaceutica e potenza dei medicamenti.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede l'adeguamento dell'ordinanza per l'omologazione di medicamenti per includere sulla confezione il nome, la forma farmaceutica e la potenza del medicamento in braille.
+      facts: [f1]
+    - text: Secondo la motivazione, l'apposizione di indicazioni in braille sulle scatole pieghevoli per medicamenti non è attualmente disciplinata dalla legge in Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale si dichiara disposto a attuare in linea di principio un obbligo del braille analogamente all'UE, ma propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: La mozione chiede l'etichettatura in braille sui medicamenti.
+      facts: [f1]
+    - text: Riguarda il nome, la forma e la potenza.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente non esiste una regola legale.
+      facts: [f2]
+    - text: Il Consiglio federale vuole attuare un obbligo simile all'UE.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Arzneimittel-Zulassungsverordnung, um Name, Darreichungsform und Wirkstärke von Medikamenten in Blindenschrift auf der Verpackung anzubringen.
+  quote: Der Bundesrat wird beauftragt, die Arzneimittel-Zulassungsverordnung so anzupassen, dass sie der EU-Richtlinie 2004/27/EG folgt und den Namen, die Darreichungsform und die Wirkstärke der Medikamente in Blindenschrift auf der Verpackung der Arzneimittel anbringt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Blindenschrift auf Faltschachteln für Medikamente in der Schweiz derzeit nicht gesetzlich geregelt ist.
+  quote: In der Schweiz ist das zusätzliche Aufführen der Blindenschrift auf Faltschachteln für Medikamente nicht gesetzlich geregelt.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Forderung nach der Angabe von Darreichungsform und Dosisstärke eine Schweizer Sonderlösung darstellen, die technische und praktische Herausforderungen mit sich brächte.
+  quote: Müssten in der Schweiz auch die Darreichungsform und Dosisstärke mehrsprachig auf der äusseren Packung angebracht werden, wie in der Motion gefordert, so wäre dies eine Schweizer Sonderlösung, welche für die Zulassungsinhaberinnen technische und praktische Herausforderungen mit sich bringen würde.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erklärt sich bereit, eine Braille-Pflicht für die Verpackung von Humanarzneimitteln analog zur EU grundsätzlich umzusetzen.
+  quote: Der Bundesrat ist bereit, den Vorschlag einer Braille-Pflicht für die Verpackung von Humanarzneimitteln analog der EU grundsätzlich umzusetzen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 80eb6d874c7a
+    kindHashes:
+      teaser: 490458a49f5f
+      summary: 4e78976047ed
+      summaryEasy: bfb4731f399c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6063
+      outputTokens: 1888
+      seconds: 13.9
+      calls: 4
+      chf: 0.009302
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«l''emballage externe»: Der deutsche Satz sagt ''Faltschachteln'', die Übersetzung sagt ''l''emballage externe'' (äussere Verpackung), was allgemeiner ist und nicht die spezifische Form der Faltschachtel wiedergibt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sulle scatole pieghevoli»: Der deutsche Satz sagt ''auf Faltschachteln'' nicht explizit, sondern nur ''Blindenschrift auf Faltschachteln für Medikamente''. Die Übersetzung fügt ''sulle scatole pieghevoli'' als Spezifizierung hinzu, aber der deutsche Satz hat ''Faltschachteln'' bereits im Begriff. Warte: Der deutsche Satz sagt ''Blindenschrift auf Faltschachteln für Medikamente'' – ''Faltschachteln'' ist explizit genannt. Die Übersetzung sagt ''sulle scatole pieghevoli per medicamenti''. Das ist korrekt. Nein, warte nochmals: Der deutsche Satz ist ''die Blindenschrift auf Faltschachteln für Medikamente''. Die Übersetzung ist ''l''apposizione di indicazioni in braille sulle scatole pieghevoli per medicamenti''. ''Faltschachteln'' = ''scatole pieghevoli''. Das ist korrekt. Aber: Der deutsche Satz sagt ''ist... nicht gesetzlich geregelt'', die Übersetzung sagt ''non è attualmente disciplinata dalla legge''. Das ist korrekt. Hmm, aber ''in der Schweiz'' fehlt in der Übersetzung? Nein, ''in Svizzera'' ist da. OK, ich sehe keinen Fehler. Warte: ''die Blindenschrift'' (Subjekt) vs ''l''apposizione di indicazioni in braille'' (die Anbringung von Angaben). Das ist leicht anders, aber keine Tatsachenänderung. OK.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:10+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4c8b20d9546d6540
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243062
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10385
+    outputTokens: 1496
+    seconds: 19.2
+    calls: 5
+    chf: 0.002675
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
