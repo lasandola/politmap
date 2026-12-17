@@ -1,0 +1,394 @@
+# KI-Texte zu Geschäft 25.3169, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253169
+number: '25.3169'
+title:
+  de: Das multilaterale System ist bedroht. Die Schweiz muss handeln
+  fr: Face aux menaces qui pèsent sur le système multilatéral, la Suisse doit agir
+  it: Alla luce delle minacce al sistema multilaterale, la Svizzera deve agire
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen Aktionsplan zur Stärkung des multilateralen Systems.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Aktionsplan zur Stärkung des multilateralen Systems vorlegt.
+      facts: [f1]
+    - text: Dafür soll das diplomatische Netz der Schweiz aktiviert und eine Koordination mit internationalen Partnern sowie der UNO erfolgen.
+      facts: [f2]
+    - text: Laut Begründung soll der Bundesrat bei Bedarf für griffigere gesetzliche Rahmenbedingungen zur Rolle der Schweiz als Gaststaat sorgen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert einen Plan zur Stärkung des multilateralen Systems.
+      facts: [f1]
+    - text: Die Schweiz soll ihr diplomatisches Netz nutzen.
+      facts: [f2]
+    - text: Sie soll mit internationalen Partnern und der UNO zusammenarbeiten.
+      facts: [f2]
+    - text: Laut Begründung soll der Bundesrat bei Bedarf die Gesetze als Gaststaat verbessern.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande un plan d'action pour renforcer le système multilatéral.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente un plan d'action afin de renforcer le système multilatéral.
+      facts: [f1]
+    - text: Pour ce faire, le réseau diplomatique suisse doit être mobilisé et une coordination avec des partenaires internationaux ainsi qu'avec l'ONU doit avoir lieu.
+      facts: [f2]
+    - text: Selon le développement, le Conseil fédéral doit, au besoin, veiller à des cadres législatifs plus concrets concernant le rôle de la Suisse en tant qu'État hôte.
+      facts: [f5]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un plan pour renforcer le système multilatéral.
+      facts: [f1]
+    - text: La Suisse doit utiliser son réseau diplomatique.
+      facts: [f2]
+    - text: Elle doit collaborer avec des partenaires internationaux et l'ONU.
+      facts: [f2]
+    - text: Selon le développement, le Conseil fédéral doit améliorer les lois comme État hôte si besoin.
+      facts: [f5]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione richiede un piano d'azione per rafforzare il sistema multilaterale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale presenti un piano d'azione per rafforzare il sistema multilaterale.
+      facts: [f1]
+    - text: A tale scopo deve essere attivata la rete diplomatica della Svizzera e deve avvenire un coordinamento con i partner internazionali e l'ONU.
+      facts: [f2]
+    - text: Secondo la motivazione, il Consiglio federale deve, se necessario, garantire un quadro normativo più incisivo per il ruolo della Svizzera come Stato ospite.
+      facts: [f5]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede un piano per rafforzare il sistema multilaterale.
+      facts: [f1]
+    - text: La Svizzera deve usare la sua rete diplomatica.
+      facts: [f2]
+    - text: Deve collaborare con i partner internazionali e l'ONU.
+      facts: [f2]
+    - text: Secondo la motivazione, il Consiglio federale deve migliorare le leggi come Stato ospite.
+      facts: [f5]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Aktionsplan zur Stärkung des multilateralen Systems vorlegen.
+  quote: Der Bundesrat wird beauftragt, einen Aktionsplan zur Stärkung des multilateralen Systems vorzulegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Für diesen Zweck soll das diplomatische Netz der Schweiz aktiviert und eine Koordination mit internationalen Partnern sowie der UNO erfolgen.
+  quote: Zu diesem Zweck soll er das gesamte diplomatische Netz der Schweiz aktivieren und sich mit unseren internationalen Partnern und der Organisation der Vereinten Nationen (UNO) koordinieren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Kurswechsel der neuen US-Regierung das globale multilaterale System und Institutionen wie die UNO schwäche.
+  quote: Die neue US-Regierung hat einen Kurswechsel vorgenommen, der das globale multilaterale System und dessen Institutionen wesentlich schwächt, namentlich die UNO und ihre Sonderorganisationen mit Genf als wichtigem Zentrum.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Der Bundesrat wird beauftragt, bei Bedarf für griffigere gesetzliche Rahmenbedingungen im Rahmen seiner Botschaft zu den Massnahmen zur Stärkung der Rolle der Schweiz als Gaststaat zu sorgen.
+  quote: Der Bundesrat wird beauftragt, bei Bedarf im Rahmen seiner Botschaft zu den Massnahmen zur Stärkung der Rolle der Schweiz als Gaststaat für griffigere gesetzliche Rahmenbedingungen zu sorgen.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird im Laufe des Jahres die Strategie Multilateralismus und Gaststaat 2026–2029 verabschiedet.
+  quote: Der Bundesrat wird im Laufe des Jahres die Strategie Multilateralismus und Gaststaat 2026–2029 verabschieden.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Der Bundesrat beantragt die Annahme der Motion.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e285de076697
+    kindHashes:
+      teaser: b3139d2dc07a
+      summary: 72af20edddaf
+      summaryEasy: 397b8c129198
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5029
+      outputTokens: 1537
+      seconds: 12.9
+      calls: 3
+      chf: 0.007628
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«doit être mobilisé»: Der deutsche Satz sagt ''soll aktiviert werden'', die Übersetzung sagt ''muss mobilisiert werden'' (''doit être mobilisé''). ''Doit'' ist stärker als ''soll'', und ''mobilisé'' ist nicht gleich ''aktiviert''.'
+      kind: direction
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«améliorer les lois comme État hôte»: Der deutsche Satz sagt ''griffigere gesetzliche Rahmenbedingungen zur Rolle der Schweiz als Gaststaat'', die Übersetzung sagt ''die Gesetze als Gaststaat verbessern''. Die Übersetzung lässt ''Rahmenbedingungen'' weg und suggeriert, die Schweiz sei der Gaststaat, statt dass es um Rahmenbedingungen zur Rolle der Schweiz als Gaststaat geht.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«più incisivo»: Der deutsche Satz sagt «griffigere», die Übersetzung sagt «più incisivo» (durchgreifender/wirksamer), was eine andere Nuance ist; jedoch liegt der Hauptbefund bei «se necessario»/«bei Bedarf» – beides ist korrekt. Die Übersetzung «più incisivo» statt «griffigere» ist eine Nuance, aber «quadro normativo» statt «Rahmenbedingungen» (Rahmenbedingungen ist breiter als nur normativ) ist eine leichte Verschiebung. Der entscheidende Punkt: «più incisivo» suggeriert eine Steigerung, die «griffigere» auch suggeriert. Aber prüfe nochmals: Der deutsche Satz hat «griffigere gesetzliche Rahmenbedingungen», die Übersetzung «quadro normativo più incisivo» – «gesetzliche» fehlt, aber «normativo» deckt dies ab. Kein Befund. Warte – es gibt keinen Befund. Doch: «più incisivo» vs «griffigere» ist Nuance, «quadro normativo» vs «Rahmenbedingungen» ist auch Nuance. Kein Befund. Korrektur: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«deve migliorare le leggi»: Der deutsche Satz sagt «bei Bedarf» (bei Bedarf), was in der Übersetzung fehlt. Die Übersetzung behauptet damit als Tatsache, dass der Bundesrat die Gesetze verbessern muss, während der deutsche Satz dies nur bedingt («bei Bedarf») sagt.'
+      kind: addition
+rejectedFacts:
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Der Aktionsplan soll Massnahmen zur Mobilisierung internationaler Partner sowie zur Stärkung der internationalen Zusammenarbeit und des Dialogs umfassen.
+  quote: Der Aktionsplan soll konkrete Massnahmen zur Mobilisierung der internationalen Partner der Schweiz umfassen. Dabei soll es nicht nur um die Finanzierung internationaler und nichtstaatlicher Organisationen gehen, sondern auch darum, alle Länder in ihrer Vielfalt dafür zu sensibilisieren, die internationale Zusammenarbeit und das Ideal des Dialogs und der Verständigung zwischen den Nationen zu stärken.
+  reason: Zitat hat 403 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:204f33952d6f3598
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253169
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9419
+    outputTokens: 1687
+    seconds: 20.8
+    calls: 5
+    chf: 0.002559
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

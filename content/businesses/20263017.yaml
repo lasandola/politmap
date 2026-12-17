@@ -158,6 +158,42 @@ checks:
     text: summaryEasy
     sentence: 3
     detail: rafforz
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», Abkürzung «Parl»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», Abkürzung «Parl»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Parl»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 7
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6

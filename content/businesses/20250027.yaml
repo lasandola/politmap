@@ -1,0 +1,376 @@
+# KI-Texte zu Geschäft 25.027, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250027
+number: '25.027'
+title:
+  de: Strafgesetzbuch (Reform der lebenslangen Freiheitsstrafe). Änderung
+  fr: Code pénal (réforme de la peine privative de liberté à vie). Modification
+  it: Codice penale (Riforma della pena detentiva a vita). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die bedingte Entlassung aus der lebenslangen Freiheitsstrafe künftig erstmals nach 17 Jahren prüfen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat schlägt vor, die bedingte Entlassung aus der lebenslangen Freiheitsstrafe künftig erstmals nach 17 Jahren zu überprüfen.
+      facts: [f1]
+    - text: Ziel ist eine bessere Abgrenzung dieser Strafe von der 20-jährigen Freiheitsstrafe und der Verwahrung.
+      facts: [f2]
+    - text: Laut Bundesrat soll der Vollzug der lebenslangen Freiheitsstrafe punktuell angepasst werden, wenn gleichzeitig eine Verwahrung angeordnet wurde.
+      facts: [f3]
+    - text: Nach 25 Jahren im Vollzug der Freiheitsstrafe soll eine Unterbringung in einer auf den Verwahrungsvollzug spezialisierten Einrichtung möglich sein.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will die lebenslange Freiheitsstrafe ändern.
+      facts: [f1, f2]
+    - text: Eine bedingte Entlassung soll erstmals nach 17 Jahren geprüft werden können.
+      facts: [f1]
+    - text: Die Strafe soll sich besser von anderen Strafen unterscheiden.
+      facts: [f2]
+    - text: Bei einer angeordneten Verwahrung soll der Vollzug angepasst werden.
+      facts: [f3]
+    - text: Nach 25 Jahren ist eine Unterbringung in einer speziellen Einrichtung möglich.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut désormais examiner la libération conditionnelle d'une peine privative de liberté à vie après 17 ans.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose que la libération conditionnelle d'une peine privative de liberté à vie ne puisse être examinée pour la première fois qu'après 17 ans.
+      facts: [f1]
+    - text: L'objectif est de mieux distinguer cette peine de la peine privative de liberté de 20 ans et de l'internement.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'exécution de la peine privative de liberté à vie doit être adaptée ponctuellement lorsqu'une mesure d'internement a été ordonnée simultanément.
+      facts: [f3]
+    - text: Après 25 ans d'exécution de la peine privative de liberté, un placement dans un établissement spécialisé en matière d'exécution des internements doit être possible.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier la peine privative de liberté à vie.
+      facts: [f1, f2]
+    - text: Une libération conditionnelle peut être examinée après 17 ans.
+      facts: [f1]
+    - text: La peine doit mieux se distinguer d'autres peines.
+      facts: [f2]
+    - text: L'exécution doit être adaptée en cas d'internement ordonné.
+      facts: [f3]
+    - text: Après 25 ans, un placement dans un établissement spécialisé est possible.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole esaminare la liberazione condizionale dalla pena detentiva a vita dopo 17 anni.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone che la liberazione condizionale dalla pena detentiva a vita possa essere esaminata per la prima volta dopo 17 anni.
+      facts: [f1]
+    - text: L'obiettivo è una migliore delimitazione di questa pena rispetto alla pena detentiva di 20 anni e all'internamento.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'esecuzione della pena detentiva a vita dovrebbe essere adeguata in modo mirato se è stata contemporaneamente ordinata una misura di internamento.
+      facts: [f3]
+    - text: Dopo 25 anni di esecuzione della pena detentiva, dovrebbe essere possibile il collocamento in un istituto specializzato nell'esecuzione dell'internamento.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare la pena detentiva a vita.
+      facts: [f1, f2]
+    - text: La liberazione condizionale può essere esaminata dopo 17 anni.
+      facts: [f1]
+    - text: La pena deve differenziarsi meglio da altre pene.
+      facts: [f2]
+    - text: L'esecuzione della pena deve essere adeguata se è ordinato l'internamento.
+      facts: [f3]
+    - text: Dopo 25 anni è possibile il collocamento in un istituto speciale.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, die bedingte Entlassung aus der lebenslangen Freiheitsstrafe künftig erstmals nach 17 Jahren zu überprüfen.
+  quote: Die bedingte Entlassung aus der lebenslangen Freiheitsstrafe soll künftig erstmals nach 17 Jahren überprüft werden können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziel der Änderung ist eine bessere Abgrenzung der lebenslangen Freiheitsstrafe von der 20-jährigen Freiheitsstrafe und der Verwahrung.
+  quote: Dies mit dem Ziel, die lebenslange Freiheitsstrafe besser von der 20-jährigen Freiheitsstrafe und der Verwahrung abzugrenzen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll der Vollzug der lebenslangen Freiheitsstrafe punktuell angepasst werden, wenn gleichzeitig eine Verwahrung angeordnet wurde.
+  quote: Da sich der Strafvollzug bei einer lebenslangen Freiheitsstrafe jedoch deutlich von jenem bei einer Verwahrung unterscheidet, schlägt der Bundesrat vor, den Vollzug der lebenslangen Freiheitsstrafe punktuell anzupassen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Nach 25 Jahren im Vollzug der Freiheitsstrafe soll eine Unterbringung in einer auf den Verwahrungsvollzug spezialisierten Einrichtung möglich sein.
+  quote: Nach 25 Jahren im Vollzug der Freiheitsstrafe soll es demnach möglich sein, dass die inhaftierte Person in einer besonderen, auf den Verwahrungsvollzug spezialisierten Einrichtung untergebracht werden kann.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 609 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 174014fc1efd
+    kindHashes:
+      teaser: 38982227c60a
+      summary: 8a908a4c9e10
+      summaryEasy: e7e6dfc489ff
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«wenn gleichzeitig eine Verwahrung angeordnet wurde»: Die Zitate sagen, dass sich der Strafvollzug bei lebenslanger Freiheitsstrafe deutlich von jenem bei einer Verwahrung unterscheidet, nicht dass eine Verwahrung gleichzeitig angeordnet wurde.'
+    usage:
+      inputTokens: 17030
+      outputTokens: 3940
+      seconds: 17.9
+      calls: 9
+      chf: 0.022038
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«ne puisse être examinée»: Der deutsche Satz sagt nur, dass die Entlassung ''erstmals nach 17 Jahren'' geprüft werden soll, nicht dass sie ''nur dann'' oder ''nicht früher'' geprüft werden darf. ''Ne puisse être examinée'' fügt eine Einschränkung hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«è possibile»: Der deutsche Satz sagt ''soll ... möglich sein'' (Modalverb), die Übersetzung sagt ''è possibile'' (ist möglich), was eine tatsächliche Möglichkeit ausdrückt statt einer Soll-Vorschrift. Zudem fehlt ''soll'' als Ausdruck des Sollens.'
+      kind: omission
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:19+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:fd9f7887316016c4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250027
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20260061
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23637
+    outputTokens: 2591
+    seconds: 34.5
+    calls: 11
+    chf: 0.005764
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«gleichzeitigen Verwahrung»: Das Zitat spricht nicht von einer ''gleichzeitigen Verwahrung'', sondern davon, dass sich der Strafvollzug bei lebenslanger Freiheitsstrafe ''deutlich von jenem bei einer Verwahrung unterscheidet''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«gleichzeitigen Verwahrung»: Das Zitat spricht nicht von einer ''gleichzeitigen Verwahrung'', sondern davon, dass sich der Strafvollzug bei lebenslanger Freiheitsstrafe ''deutlich von jenem bei einer Verwahrung unterscheidet''.'
+    previous:
+      de.summary.3: Bei einer gleichzeitigen Verwahrung soll der Vollzug der lebenslangen Freiheitsstrafe punktuell angepasst werden.
+      de.summaryEasy.4: Bei einer gleichzeitigen Verwahrung soll der Vollzug angepasst werden.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Der Bundesrat schlägt vor, die bedingte Entlassung aus der lebenslangen Freiheitsstrafe künftig erstmals nach 17 Jahren zu überprüfen.
+      - Ziel ist eine bessere Abgrenzung dieser Strafe von der 20-jährigen Freiheitsstrafe und der Verwahrung.
+      - Laut Bundesrat soll der Vollzug der lebenslangen Freiheitsstrafe punktuell angepasst werden, wenn gleichzeitig eine Verwahrung angeordnet wurde.
+      - Nach 25 Jahren im Vollzug der Freiheitsstrafe soll eine Unterbringung in einer auf den Verwahrungsvollzug spezialisierten Einrichtung möglich sein.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6528
+        outputTokens: 745
+        seconds: 11.0
+        calls: 3
+        chf: 0.001604
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5670
+        outputTokens: 1542
+        seconds: 7.5
+        calls: 3
+        chf: 0.008028
+        structuredOutput: json_schema

@@ -1,0 +1,419 @@
+# KI-Texte zu Geschäft 25.061, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250061
+number: '25.061'
+title:
+  de: Gaststaat 2026-2029
+  fr: Etat hôte 2026-2029
+  it: Stato ospite 2026–2029
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt Kredite und ein Darlehen für das internationale Genf für die Periode 2026–2029.
+      facts: [f4, f5]
+    summary:
+    - text: Der Bundesrat beantragt dem Parlament für die Periode 2026–2029 einen Kredit von 130,4 Millionen Franken.
+      facts: [f4]
+    - text: Zudem beantragt er ein zinsloses Darlehen von 78 Millionen Franken mit einer Laufzeit von 50 Jahren an die Stiftung FIPOI für Liegenschaftssanierungen.
+      facts: [f5]
+    - text: Laut Bundesrat reagieren die Massnahmen auf finanzielle Probleme internationaler Organisationen und den Wettbewerb um deren Standort.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will Geld für das internationale Genf geben.
+      facts: [f4, f5]
+    - text: Er beantragt einen Kredit von 130,4 Millionen Franken für die Jahre 2026 bis 2029.
+      facts: [f4]
+    - text: Er beantragt ein zinsloses Darlehen von 78 Millionen Franken über 50 Jahre an die Stiftung FIPOI.
+      facts: [f5]
+    - text: Dieses Geld ist für die Sanierung von Gebäuden.
+      facts: [f5]
+    - text: Laut Bundesrat haben internationale Organisationen finanzielle Probleme.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral sollicite des crédits et un prêt pour la Genève internationale pour la période 2026-2029.
+      facts: [f4, f5]
+    summary:
+    - text: Le Conseil fédéral sollicite auprès du Parlement un crédit de 130,4 millions de francs pour la période 2026-2029.
+      facts: [f4]
+    - text: De plus, il sollicite un prêt sans intérêt de 78 millions de francs sur 50 ans en faveur de la Fondation FIPOI pour la rénovation de bâtiments.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, ces mesures répondent aux difficultés financières des organisations internationales et à la concurrence pour leur accueil.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut donner de l'argent pour la Genève internationale.
+      facts: [f4, f5]
+    - text: Il sollicite un crédit de 130,4 millions de francs pour 2026 à 2029.
+      facts: [f4]
+    - text: Il propose un prêt sans intérêt de 78 millions de francs sur 50 ans à la Fondation FIPOI.
+      facts: [f5]
+    - text: Cet argent sert à rénover des bâtiments.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, des organisations internationales ont des problèmes financiers.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede crediti e un prestito per la Ginevra internazionale per il periodo 2026–2029.
+      facts: [f4, f5]
+    summary:
+    - text: Il Consiglio federale chiede al Parlamento un credito di 130,4 milioni di franchi per il periodo 2026–2029.
+      facts: [f4]
+    - text: Inoltre chiede un prestito a interesse zero di 78 milioni di franchi con una durata di 50 anni alla Fondazione per gli immobili delle organizzazioni internazionali (FIPOI) per la sanificazione di immobili.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, le misure rispondono alle difficoltà finanziarie delle organizzazioni internazionali e alla concorrenza per la loro sede.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole dare denaro per la Ginevra internazionale.
+      facts: [f4, f5]
+    - text: Chiede un credito di 130,4 milioni di franchi per gli anni 2026–2029.
+      facts: [f4]
+    - text: Propone un mutuo a interesse zero di 78 milioni di franchi per 50 anni alla Fondazione FIPOI.
+      facts: [f5]
+    - text: Questo denaro serve per sanare gli edifici.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, le organizzazioni internazionali hanno problemi finanziari.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat bewilligte 269 Millionen Franken zur Stärkung des internationalen Genf.
+  quote: An seiner Sitzung vom 20. Juni 2025 hat der Bundesrat 269 Millionen Franken für das internationale Genf bewilligt.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sind die Massnahmen eine Reaktion auf finanzielle Probleme internationaler Organisationen und den Wettbewerb um deren Standort.
+  quote: Die Massnahmen sind eine Reaktion auf die finanziellen Schwierigkeiten internationaler Organisationen und den zunehmenden Wettbewerb zwischen Staaten um deren Standort.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Für die Periode 2026–2029 beantragt der Bundesrat dem Parlament einen Kredit von 130,4 Millionen Franken.
+  quote: Für die Periode 2026–2029 beantragt der Bundesrat dem Parlament im Rahmen der neuen Gaststaatbotschaft einen Kredit von 130,4 Millionen Franken – inklusive 21,5 Millionen Franken für die Weiterführung der dringlichen Massnahmen im Jahr 2026.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt ein zinsloses Darlehen von 78 Millionen Franken mit einer Laufzeit von 50 Jahren an die Stiftung FIPOI für Liegenschaftssanierungen.
+  quote: Darüber hinaus beantragt der Bundesrat ein zinsloses Darlehen von 78 Millionen Franken mit einer Laufzeit von 50 Jahren an die FIPOI für die dringend notwendige Sanierung eines Drittels ihres Liegenschaftsportfolios.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: In den Jahren 2025 und 2026 werden die Rückzahlungen von Darlehen an die Stiftung FIPOI für bestimmte Organisationen ausgesetzt.
+  quote: Zudem werden im Sinne einer dringlichen Stabilisierungsmassnahme in den Jahren 2025 und 2026 für bestimmte internationale Organisationen die Rückzahlungen von Darlehen an die Stiftung FIPOI (Immobilienstiftung für die internationalen Organisationen) ausgesetzt (19,3 bzw. 19,4 Mio. CHF).
+checks:
+  status: fail
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 3166a7e3d1ff
+    kindHashes:
+      teaser: 44e31b0f98e8
+      summary: b10b5cf3d2dc
+      summaryEasy: 900855437e67
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Gebäuden»: Die Zitate sprechen von ''Liegenschaften'', nicht von ''Gebäuden''. ''Liegenschaft'' ist ein rechtlicher Begriff, der Grundstücke mit allen darauf befindlichen Bauten umfasst, nicht nur Gebäude.'
+    usage:
+      inputTokens: 17263
+      outputTokens: 3408
+      seconds: 24.8
+      calls: 9
+      chf: 0.020582
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sanificazione»: Der deutsche Satz sagt ''Liegenschaftssanierungen'' (Gebäudesanierungen), nicht ''Sanificazione'' (Reinigung/Desinfektion im Hygiene-Sinn). Die Übersetzung suggeriert eine andere Art von Massnahme.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Propone»: Der deutsche Satz sagt ''beantragt'' (chiede), nicht ''propone'' (schlägt vor). Es geht um einen Antrag des Bundesrats ans Parlament, nicht um einen Vorschlag an die FIPOI.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«sanare»: Der deutsche Satz sagt ''Sanierung'' (Instandsetzung, Renovierung), nicht ''sanare'' (heilen, finanziell sanieren). Die Übersetzung suggeriert finanzielle Sanierung statt baulicher Sanierung.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat möchte Genf als Zentrum des Multilateralismus sowie als Innovationsstandort für neue Technologien positionieren.
+  quote: Der Bundesrat will die Rolle Genfs – und damit auch der Schweiz – als Zentrum des Multilateralismus stärken. Einerseits soll Genfs humanitäre Tradition, insbesondere der Schutz des Völkerrechts, weiter gefördert werden. Andererseits soll Genf als Innovationsstandort für globale Lösungen angesichts der Herausforderungen der Gouvernanz neuer Technologien (z. B. künstliche Intelligenz, Quanteninformatik) positioniert werden.
+  reason: Zitat hat 425 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:02+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:517a76952dc453fb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250061
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121102'
+    business: 20250061
+    de:
+      name: Staatssekretariat EDA
+    fr:
+      name: Secrétariat d’État du DFAE
+      abbreviation: Secrétariat d’Etat du DFAE
+    it:
+      name: Segreteria di Stato del DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26802
+    outputTokens: 2608
+    seconds: 34.5
+    calls: 10
+    chf: 0.006404
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«will er der Stiftung FIPOI ein zinsloses Darlehen von 78 Millionen Franken geben»: Der Satz behauptet, der Bundesrat ''will ... geben'', aber die Zitate sagen er ''beantragt'' ein Darlehen beim Parlament. Zudem fehlt die Laufzeit von 50 Jahren.'
+    previous:
+      de.summaryEasy.3: Zudem will er der Stiftung FIPOI ein zinsloses Darlehen von 78 Millionen Franken geben.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summaryEasy:
+      - Der Bundesrat will Geld für das internationale Genf geben.
+      - Er beantragt einen Kredit von 130,4 Millionen Franken für die Jahre 2026 bis 2029.
+      - Er beantragt ein zinsloses Darlehen von 78 Millionen Franken über 50 Jahre an die Stiftung FIPOI.
+      - Dieses Geld ist für die Sanierung von Gebäuden.
+      - Laut Bundesrat haben internationale Organisationen finanzielle Probleme.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 8235
+        outputTokens: 705
+        seconds: 8.2
+        calls: 3
+        chf: 0.001929
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5756
+        outputTokens: 1243
+        seconds: 9.1
+        calls: 3
+        chf: 0.007183
+        structuredOutput: json_schema

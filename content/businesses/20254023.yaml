@@ -1,0 +1,357 @@
+# KI-Texte zu Geschäft 25.4023, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254023
+number: '25.4023'
+title:
+  de: Altersarbeit steuerlich entlasten
+  fr: Allégements fiscaux en faveur des retraités qui continuent à travailler
+  it: Sgravi fiscali per chi lavora dopo la pensione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat fordert Massnahmen, um Anreize für Pensionierte zu schaffen, über das AHV-Alter hinaus weiterzuarbeiten.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Massnahmen, um Anreize für Pensionierte zu schaffen, über das AHV-Alter hinaus weiterzuarbeiten.
+      facts: [f1]
+    - text: Dabei soll geprüft werden, ob ein jährliches Erwerbseinkommen ab dem ordentlichen Pensionierungsalter bis zu einem Höchstbetrag, beispielsweise 150% der maximalen AHV Altersrente, nur zur Hälfte besteuert werden sollte.
+      facts: [f2]
+    - text: Laut Begründung sollen die Steuererleichterungen erst ab dem ordentlichen Pensionierungsalter von 65 Jahren gelten, um Frühpensionierungen zu vermeiden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f4]
+    summaryEasy:
+    - text: Das Postulat fordert Anreize für Pensionierte zum Weiterarbeiten.
+      facts: [f1]
+    - text: Der Bundesrat soll Massnahmen dafür in einem Bericht aufzeigen.
+      facts: [f1]
+    - text: Laut Begründung soll ein Teil des Lohns ab 65 Jahren weniger besteuert werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le postulat demande des mesures pour inciter les retraités à continuer de travailler au-delà de l'âge de la retraite.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'élaborer un rapport sur les mesures visant à inciter les retraités à continuer de travailler au-delà de l'âge de la retraite AVS.
+      facts: [f1]
+    - text: Il s'agit d'examiner si un revenu annuel provenant d'une activité lucrative à partir de l'âge ordinaire de la retraite devrait être imposé qu'à moitié, jusqu'à un montant maximal, par exemple 150 % de la rente AVS maximale.
+      facts: [f2]
+    - text: Selon le développement, les allégements fiscaux ne devraient s'appliquer qu'à partir de l'âge ordinaire de la retraite de 65 ans, afin d'éviter les retraites anticipées.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Le postulat demande des incitations pour que les retraités continuent à travailler.
+      facts: [f1]
+    - text: Le Conseil fédéral doit présenter des mesures dans un rapport.
+      facts: [f1]
+    - text: Selon le développement, une partie du salaire dès 65 ans serait moins imposée.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il postulato chiede misure per creare incentivi affinché i pensionati continuino a lavorare oltre l'età AVS.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle misure per creare incentivi affinché i pensionati continuino a lavorare oltre l'età AVS.
+      facts: [f1]
+    - text: In tale contesto si dovrebbe esaminare se il reddito annuo da attività lucrativa a partire dall'età ordinaria di pensionamento, fino a un importo massimo, ad esempio il 150 per cento della rendita massima di vecchiaia AVS, debba essere tassato solo per la metà.
+      facts: [f2]
+    - text: Secondo la motivazione, gli sgravi fiscali dovrebbero essere applicati solo a partire dall'età ordinaria di pensionamento di 65 anni per evitare pensionamenti anticipati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Il postulato chiede incentivi per i pensionati a continuare a lavorare.
+      facts: [f1]
+    - text: Il Consiglio federale deve indicare le misure in un rapporto.
+      facts: [f1]
+    - text: Secondo la motivazione, parte del salario dai 65 anni deve essere meno tassata.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht Massnahmen aufzeigen, um Anreize für Pensionierte zu schaffen, über das AHV-Alter hinaus weiterzuarbeiten.
+  quote: Der Bundesrat wird daher beauftragt, in einem Bericht aufzuzeigen, welche Massnahmen dazu geeignet sind.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob ein jährliches Erwerbseinkommen ab dem ordentlichen Pensionierungsalter bis zu einem Höchstbetrag, beispielsweise 150% der maximalen AHV Altersrente, nur zur Hälfte besteuert werden sollte.
+  quote: Dabei hat er insbesondere zu prüfen, ob ein jährliches Erwerbseinkommen ab dem ordentlichen Pensionierungsalter bis zu einem bestimmten Höchstbetrag, z.B. bis zu 150% der maximalen AHV Altersrente, nur noch zur Hälfte besteuert werden sollte.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Steuererleichterungen erst ab dem ordentlichen Pensionierungsalter von 65 Jahren vorgesehen wären, um Frühpensionierungen zu vermeiden.
+  quote: Um Fehlanreize für gesellschafts- und wirtschaftspolitisch unerwünschte vermehrte Frühpensionierungen zu verhindern, wären diese Steuererleichterungen erst ab dem ordentlichen Pensionierungsalter von 65 Jahren vorzusehen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 613 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 639 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ec07828ff076
+    kindHashes:
+      teaser: 3ee4e031ff20
+      summary: f960fb974846
+      summaryEasy: 1910dad024c3
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 15790
+      outputTokens: 4092
+      seconds: 30.4
+      calls: 9
+      chf: 0.02175
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«qu''à moitié»: Der deutsche Satz sagt ''nur zur Hälfte'', was eine Begrenzung auf 50% bedeutet; ''qu''à moitié'' bedeutet ebenfalls ''nur zur Hälfte'', aber die französische Formulierung ist hier korrekt. Warte: Beide bedeuten 50%. Nein, ''nur zur Hälfte'' = 50% Steuerpflicht, ''qu''à moitié'' = 50% Steuerpflicht. Das ist identisch. Aber: ''devrait être imposé qu''à moitié'' vs ''nur zur Hälfte besteuert werden sollte'' – beide meinen, dass 50% des Einkommens steuerpflichtig sind. Kein Befund.'
+      kind: number
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«une partie du salaire»: Der deutsche Satz sagt ''ein Teil des Lohns'', was korrekt übersetzt ist. Aber: Der deutsche Originalsatz in summary.2 spezifiziert ''ein jährliches Erwerbseinkommen... nur zur Hälfte besteuert'', während summaryEasy.3 nur allgemein ''une partie du salaire... moins imposée'' sagt. ''Moins imposée'' ist weniger präzise als ''nur zur Hälfte'', aber keine neue Tatsache. Warte: ''moins imposée'' könnte bedeuten, dass die Steuer nur etwas reduziert wird, nicht unbedingt halbiert. Aber der deutsche Satz sagt ''weniger besteuert'', was ebenfalls unbestimmt ist. Kein Befund.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:26+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:88c4b8541811a653
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254023
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 30661
+    outputTokens: 2366
+    seconds: 32.9
+    calls: 11
+    chf: 0.007079
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«dass mehr Pensionierte weiterarbeiten»: Die Zitate sprechen nur von Massnahmen aufzuzeigen, nicht von einer Steigerung der Anzahl arbeitender Pensionierter als Ziel.'
+    previous:
+      de.summaryEasy.1: Das Postulat will, dass mehr Pensionierte weiterarbeiten.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Das Postulat verlangt vom Bundesrat einen Bericht über Massnahmen, die Pensionierte zum Weiterarbeiten anregen sollen.
+      - Dabei soll geprüft werden, ob Erwerbseinkommen ab dem ordentlichen Pensionierungsalter bis zu einem Höchstbetrag nur zur Hälfte besteuert werden könnten.
+      - Laut Begründung sollen die Erleichterungen erst ab 65 Jahren gelten, um Frühpensionierungen zu vermeiden.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8881
+        outputTokens: 861
+        seconds: 12.8
+        calls: 3
+        chf: 0.002121
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5425
+        outputTokens: 1191
+        seconds: 13.1
+        calls: 3
+        chf: 0.006828
+        structuredOutput: json_schema

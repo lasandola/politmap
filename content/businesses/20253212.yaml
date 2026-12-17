@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 25.3212, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253212
+number: '25.3212'
+title:
+  de: Wissenschaftliche Alternativen zur Lebensmittelpyramide
+  fr: Pyramide alimentaire. Méthodes scientifiques de substitution
+  it: Alternative scientifiche alla piramide alimentare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt die Evaluation wissenschaftlicher Alternativen zur Lebensmittelpyramide.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, wissenschaftliche Alternativen zur Lebensmittelpyramide als Darstellungsform von Ernährungsempfehlungen zu evaluieren.
+      facts: [f1]
+    - text: Dabei soll das neu entwickelte Ernährungstableau des internationalen Wissenschaftsnetzwerks «Nourish – Your Choice» explizit überprüft werden.
+      facts: [f2]
+    - text: Laut Begründung sei die aktuelle Lebensmittelpyramide irreführend und verfehle die kulturelle Bedeutung von Fleisch in der Schweizer Küche.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f4]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über neue Formen für Ernährungsempfehlungen.
+      facts: [f1]
+    - text: Der Bundesrat soll Alternativen zur Lebensmittelpyramide prüfen.
+      facts: [f1]
+    - text: Das Ernährungstableau des Netzwerks «Nourish – Your Choice» soll dabei geprüft werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Un postulat demande l'évaluation d'alternatives scientifiques à la pyramide alimentaire.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'évaluer des alternatives scientifiques à la pyramide alimentaire comme forme de présentation des recommandations nutritionnelles.
+      facts: [f1]
+    - text: À cet effet, le tableau nutritionnel récemment élaboré par le réseau scientifique international « Nourish – Your Choice » doit être examiné spécifiquement.
+      facts: [f2]
+    - text: Selon le développement, la pyramide alimentaire actuelle serait trompeuse et ne tiendrait pas compte de l'importance culturelle de la viande dans la cuisine suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur de nouvelles formes de recommandations nutritionnelles.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner des alternatives à la pyramide alimentaire.
+      facts: [f1]
+    - text: Le tableau nutritionnel du réseau « Nourish – Your Choice » doit être examiné.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un postulato chiede la valutazione di alternative scientifiche alla piramide alimentare.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di valutare alternative scientifiche alla piramide alimentare come forma di rappresentazione delle raccomandazioni nutrizionali.
+      facts: [f1]
+    - text: A tal fine, deve essere esaminato esplicitamente il nuovo schema nutrizionale sviluppato dalla rete scientifica internazionale «Nourish – Your Choice».
+      facts: [f2]
+    - text: Secondo la motivazione, l'attuale piramide alimentare sarebbe fuorviante e non terrebbe conto del valore culturale della carne nella cucina tradizionale svizzera.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto su nuove forme per le raccomandazioni nutrizionali.
+      facts: [f1]
+    - text: Il Consiglio federale deve valutare le alternative alla piramide alimentare.
+      facts: [f1]
+    - text: Deve essere esaminato il quadro nutrizionale della rete «Nourish – Your Choice».
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll wissenschaftliche Alternativen zur Lebensmittelpyramide als Darstellungsform von Ernährungsempfehlungen evaluieren.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht wissenschaftliche Alternativen zur Lebensmittelpyramide als Darstellungsform von Ernährungsempfehlungen des Bundes zu evaluieren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Ernährungstableau des Netzwerks «Nourish – Your Choice» soll explizit überprüft werden.
+  quote: Dabei soll das neu entwickelte Ernährungstableau des internationalen Wissenschaftsnetzwerks «Nourish – Your Choice» explizit überprüft werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Lebensmittelpyramide irreführend sei und die kulturelle Bedeutung von Fleisch in der Schweizer Küche verfehle.
+  quote: Die Lebensmittelpyramide erfüllt diese Anforderungen nicht. Sie ist irreführend und verfehlt die kulturelle Bedeutung von beispielsweise Fleisch in der traditionellen Schweizer Küche.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll dem Anliegen im Rahmen eines Berichts zu den wissenschaftlichen Grundlagen der Ernährungsempfehlungen Rechnung getragen werden.
+  quote: Dem vorliegenden Anliegen soll im Rahmen dieses Berichts Rechnung getragen werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 46.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: ba974686c5cf
+    kindHashes:
+      teaser: 2aa27f44daa2
+      summary: 7ed38ddae583
+      summaryEasy: 203a42dabac8
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 14307
+      outputTokens: 3718
+      seconds: 27.1
+      calls: 9
+      chf: 0.019738
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«sur de nouvelles formes de recommandations nutritionnelles»: Der deutsche Satz sagt «einen Bericht über neue Formen für Ernährungsempfehlungen», nicht «über neue Formen von Ernährungsempfehlungen». Die Übersetzung lässt «für» weg und suggeriert damit, die neuen Formen seien selbst Empfehlungen, statt dass es um neue Darstellungsformen für Empfehlungen geht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«nuovo schema nutrizionale sviluppato»: Der deutsche Satz sagt «neu entwickelte», die Übersetzung fügt «sviluppato» hinzu, was «entwickelt» bedeutet – dies ist bereits in «neu entwickelte» enthalten, aber «schema nutrizionale» statt «Ernährungstableau» ist ok. Warte: «sviluppato» ist explizit als Partizip hinzugefügt, im Deutschen ist es implizit in «neu entwickelte». Aber das ist keine neue Tatsache. Lassen Sie mich neu prüfen: «nuovo schema nutrizionale sviluppato» – das deutsche «neu entwickelte Ernährungstableau» wird als «nuovo schema nutrizionale sviluppato» übersetzt. «Sviluppato» ist die explizite Angabe «entwickelt», im Deutschen ist «entwickelt» in «neu entwickelte» enthalten. Keine neue Tatsache. Aber: «deve essere esaminato» statt «soll explizit überprüft werden» – «esplicitamente» fehlt! Das ist eine omission, aber keine neue Tatsache. Ich ändere zu ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«nella cucina tradizionale svizzera»: Der deutsche Satz sagt «in der Schweizer Küche», die Übersetzung ergänzt «tradizionale» (traditionell), was im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:36+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:941f0609c94908bb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253212
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20242
+    outputTokens: 2104
+    seconds: 25.6
+    calls: 11
+    chf: 0.00489
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.2]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Begründung sei»: Die Begründung sagt ''ist'', nicht ''sei''. Es handelt sich um eine direkte Behauptung im Original, keine indirekte Rede oder Zuschreibung.'
+    previous:
+      de.summary.3: Laut Begründung sei die aktuelle Lebensmittelpyramide irreführend und verfehle die kulturelle Bedeutung von Fleisch in der Schweizer Küche.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Das Postulat verlangt vom Bundesrat einen Bericht über wissenschaftliche Alternativen zur Lebensmittelpyramide als Darstellungsform von Ernährungsempfehlungen.
+      - Dabei soll das Ernährungstableau des Netzwerks «Nourish – Your Choice» explizit überprüft werden.
+      - Laut Begründung ist die aktuelle Lebensmittelpyramide irreführend und verfehlt die kulturelle Bedeutung von Fleisch in der Schweizer Küche.
+      - Der Bundesrat beantragt die Annahme des Postulates.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5727
+        outputTokens: 656
+        seconds: 7.5
+        calls: 3
+        chf: 0.001408
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4812
+        outputTokens: 1314
+        seconds: 8.1
+        calls: 3
+        chf: 0.006829
+        structuredOutput: json_schema

@@ -1,0 +1,242 @@
+# KI-Texte zu Geschäft 24.3099, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243099
+number: '24.3099'
+title:
+  de: 13. Hinterlassenen- und 13. IV-Rente
+  fr: Pour une 13e rente de survivant et une 13e rente AI
+  it: 13esima mensilità per superstiti e 13esima mensilità AI
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass auch für die Invaliden- und die Hinterlassenenrente ein jährlicher Zuschlag gesetzlich verankert wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Anspruch auf einen jährlichen Zuschlag von einem Zwölftel auch für die Invaliden- und die Hinterlassenenrente gesetzlich verankert wird.
+      facts: [f1]
+    - text: Laut Begründung soll der Finanzierungsmodus des Bundesbeitrags gemäss Art. 77 und 78 IVG auch für die Rentenerhöhung gelten.
+      facts: [f3]
+    - text: Der Bundesrat hält die Einführung der Leistungen aufgrund der angespannten Bundesfinanzen und der wirtschaftlichen Auswirkungen für nicht angezeigt und beantragt die Ablehnung der Motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine 13. Rente für Invaliden und Hinterlassene.
+      facts: [f1]
+    - text: Das ist ein jährlicher Zuschlag von einem Zwölftel.
+      facts: [f1]
+    - text: Der Bundesrat lehnt diese Forderung ab.
+      facts: [f7]
+    - text: Er nennt als Grund die angespannten Finanzen des Bundes.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande l'inscription légale d'un supplément annuel aussi pour la rente d'invalidité et de survivant.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le droit à un supplément annuel correspondant à un douzième soit également inscrit dans la loi pour la rente d'invalidité et de survivant.
+      facts: [f1]
+    - text: Selon le développement, le mode de financement des contributions de la Confédération selon les art. 77 et 78 LAI doit également s'appliquer à l'augmentation des rentes.
+      facts: [f3]
+    - text: Le Conseil fédéral estime que l'introduction de ces prestations n'est pas judicieuse en raison de la situation tendue des finances fédérales et des effets économiques, et propose le rejet de la motion.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Une motion demande une 13e rente pour les invalides et les survivants.
+      facts: [f1]
+    - text: C'est un supplément annuel d'un douzième.
+      facts: [f1]
+    - text: Le Conseil fédéral rejette cette demande.
+      facts: [f7]
+    - text: Il cite comme motif les finances tendues de la Confédération.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che un supplemento annuo sia sancito per legge anche per le rendite AI e per superstiti.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il diritto a un supplemento annuo pari a un dodicesimo sia sancito nella legge anche per le rendite AI e per superstiti.
+      facts: [f1]
+    - text: Secondo la motivazione, le modalità di finanziamento del contributo federale secondo gli articoli 77 e 78 LAI devono essere applicate anche all'aumento delle rendite.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene che l'introduzione delle prestazioni non sia opportuna a causa della difficile situazione delle finanze federali e dell'impatto economico e propone di respingere la mozione.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Una mozione chiede una 13esima mensilità per invalidi e superstiti.
+      facts: [f1]
+    - text: Si tratta di un supplemento annuo di un dodicesimo.
+      facts: [f1]
+    - text: Il Consiglio federale respinge questa richiesta.
+      facts: [f7]
+    - text: Come motivo cita le difficili finanze della Confederazione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass der Anspruch auf einen jährlichen Zuschlag von einem Zwölftel auch für die Invaliden- und die Hinterlassenenrente gesetzlich verankert wird.
+  quote: Der Anspruch auf einen jährlichen Zuschlag in der Höhe eines Zwölftels ist auch bei der Invaliden- und der Hinterlassenenrente gesetzlich zu verankern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die 1. Säule bisher als Einheit behandelt wurde und daher auch Invaliden- und Hinterlassenenrenten 13 Mal ausbezahlt werden müssten.
+  quote: Die 1. Säule wurde bisher zurecht als Einheit behandelt. Die Ansätze der AHV-Renten und der Invalidenrenten sind deshalb identisch. Das bedeutet, dass nebst den Altersrenten auch die Invalidenrenten und die Hinterlassenrenten 13 Mal ausbezahlt werden müssen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll der bestehende Finanzierungsmodus des Bundesbeitrags gemäss Art. 77 und 78 IVG auch für die Rentenerhöhung gelten.
+  quote: 'Art. 77 und 78 IVG regeln die Grundsätze der Finanzierung der IV sowie im Spezifischen den Bundesbeitrag: Dieser Finanzierungsmodus soll auch für die Rentenerhöhung gelten.'
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine 13. Hinterlassenenrente die jährlichen Ausgaben der AHV um etwa 150 Millionen Franken erhöhen.
+  quote: Eine 13. Hinterlassenenrente würde die Ausgaben der Alters- und Hinterlassenenversicherung (AHV) jährlich um rund 150 Millionen Franken erhöhen, wobei sich der Anteil des Bundes auf 30 Millionen Franken beläuft.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat schätzt, dass eine 13. IV-Rente die Ausgaben der Invalidenversicherung im Jahr 2026 um rund 460 Millionen Franken erhöhen würde.
+  quote: Die 13. IV-Rente würde die Ausgaben der Invalidenversicherung (IV) im Jahr 2026 um rund 460 Millionen Franken erhöhen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält die Einführung der geforderten Leistungen aufgrund der angespannten Bundesfinanzen und der wirtschaftlichen Auswirkungen für nicht angezeigt.
+  quote: Der Bundesrat ist jedoch der Meinung, dass wegen der angespannten Lage der Bundesfinanzen und der Auswirkungen einer Gegenfinanzierung auf die Wirtschaft und die Bevölkerung die Einführung der mit der Motion geforderten neuen Leistungen nicht angezeigt ist.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: judicieu
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: ccc4c476b9c4
+    kindHashes:
+      teaser: af23cb1954f0
+      summary: ec287259bba8
+      summaryEasy: 0f211f53886c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4762
+      outputTokens: 825
+      seconds: 7.3
+      calls: 3
+      chf: 0.005332
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«le modalità di finanziamento del contributo federale»: Der deutsche Satz sagt nur ''der Finanzierungsmodus des Bundesbeitrags'', nicht spezifisch ''die Modalitäten der Finanzierung des Bundesbeitrags'' als zusätzliche explizite Kategorie; zudem wird ''gelten'' als ''devono essere applicate'' (müssen angewendet werden) stärker formuliert'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d5e651856cc50607
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243099
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20006'
+    business: 20263372
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9092
+    outputTokens: 1764
+    seconds: 18.7
+    calls: 4
+    chf: 0.002524
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

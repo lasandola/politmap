@@ -1,0 +1,270 @@
+# KI-Texte zu Geschäft 23.457, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230457
+number: '23.457'
+title:
+  de: Für eine fairere Besteuerung. Negative Effekte der warmen Progression bei der direkten Bundessteuer ausschliessen
+  fr: Impôt fédéral direct. Supprimer les effets négatifs de la progression à chaud afin d'assurer une imposition plus équitable
+  it: Per un'imposizione fiscale più equa. Eliminare gli effetti negativi della progressione "a caldo" in materia d'imposta federale diretta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Steuertabellen zusätzlich an den Nominallohnindex anpassen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die Steuertabellen zusätzlich zu den Konsumentenpreisen an den Nominallohnindex angepasst werden.
+      facts: [f1]
+    - text: Damit sollen aus Sicht der Steuerzahler die negativen Effekte der warmen Progression bei der direkten Bundessteuer verhindert werden.
+      facts: [f2]
+    - text: Laut Begründung würde dies verhindern, dass die Steuereinnahmen überproportional zum Einkommenswachstum steigen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Steuertabellen anpassen.
+      facts: [f1]
+    - text: Die Steuertabellen sollen zusätzlich an den Nominallohnindex angepasst werden.
+      facts: [f1]
+    - text: Das soll negative Effekte der warmen Progression verhindern.
+      facts: [f2]
+    - text: Laut Begründung sollen die Steuereinnahmen so nicht zu stark steigen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut adapter les barèmes fiscaux également à l'indice des salaires nominaux.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les barèmes fiscaux soient adaptés à l'indice des salaires nominaux, en plus des prix à la consommation.
+      facts: [f1]
+    - text: L'objectif est d'éviter, du point de vue des contribuables, les effets négatifs de la progression à chaud en matière d'impôt fédéral direct.
+      facts: [f2]
+    - text: Selon le développement, cela empêcherait les recettes fiscales d'augmenter de manière disproportionnée par rapport à la croissance des revenus.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut adapter les barèmes fiscaux.
+      facts: [f1]
+    - text: Les barèmes fiscaux doivent être adaptés aussi à l'indice des salaires nominaux.
+      facts: [f1]
+    - text: Cela doit éviter les effets négatifs de la progression à chaud.
+      facts: [f2]
+    - text: Selon le développement, les recettes fiscales ne doivent pas trop augmenter.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole adeguare le tabelle di calcolo anche all'indice dei salari nominali.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le tabelle di calcolo siano adeguate all'indice dei salari nominali, oltre che ai prezzi al consumo.
+      facts: [f1]
+    - text: Nell'ottica dei contribuenti, ciò dovrebbe prevenire gli effetti negativi della progressione «a caldo» per quanto riguarda l'imposta federale diretta.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò eviterebbe che il gettito fiscale aumenti in modo sproporzionato rispetto alla crescita del reddito.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole adeguare le tabelle di calcolo.
+      facts: [f1]
+    - text: Le tabelle di calcolo devono essere adeguate anche all'indice dei salari nominali.
+      facts: [f1]
+    - text: Ciò deve prevenire gli effetti negativi della progressione «a caldo».
+      facts: [f2]
+    - text: Secondo la motivazione, il gettito fiscale non deve aumentare troppo.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert, dass die Steuertabellen zusätzlich zu den Konsumentenpreisen an den Nominallohnindex angepasst werden.
+  quote: Die rechtlichen Grundlagen sind zu schaffen, damit die Steuertabellen nicht nur jährlich an die Konsumentenpreise angepasst, sondern die Steuertabellen zusätzlich an den Nominallohnindex angepasst werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, die negativen Effekte der warmen Progression bei der direkten Bundessteuer aus Sicht der Steuerzahler zu verhindern.
+  quote: Damit sollen aus Sicht der Steuerzahler die negativen Effekte der warmen Progression in Bezug auf die direkte Bundessteuer verhindert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Avenir Suisse führte der Reallohnanstieg zwischen 2010 und 2020 bei der direkten Bundessteuer zu einer höheren Steuerbelastung für natürliche Personen.
+  quote: Gemäss Avenir Suisse hat der in der Schweiz zwischen 2010 und 2020 erfolgte Reallohnanstieg von durchschnittlich 8,43% bei der direkten Bundessteuer zu einer Zunahme der Steuerbelastung für die Einkommen natürlicher Personen um 16,14% geführt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Anpassung an den Nominallohnindex verhindern würde, dass Steuereinnahmen überproportional zum Einkommenswachstum steigen.
+  quote: Eine Anpassung der Steuertabellen an den Nominallohnindex würde verhindern, dass die Steuereinnahmen überproportional zum Einkommenswachstum steigen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Gemäss Avenir Suisse wären im Jahr 2020 allein bei der direkten Bundessteuer 800 Millionen Franken bei den Steuerzahlern verblieben.
+  quote: In diesem Fall wären gemäss Avenir Suisse 800 Millionen Franken bei der direkten Bundessteuer alleine im Jahr 2020 in den Portemonnaies der Steuerzahler geblieben und nicht an den Staat umverteilt worden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 33.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 5792157bf2ee
+    kindHashes:
+      teaser: 02a031f89a46
+      summary: a9b3ebcb0d64
+      summaryEasy: 512b66c5dc42
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11121
+      outputTokens: 1758
+      seconds: 7.9
+      calls: 7
+      chf: 0.011947
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Nell''ottica dei contribuenti»: Der deutsche Satz sagt nicht «aus Sicht der Steuerzahler», sondern allgemein «sollen... verhindert werden»'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:56+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:c0a70a370800955a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230457
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  usage:
+    inputTokens: 15015
+    outputTokens: 1525
+    seconds: 20.5
+    calls: 8
+    chf: 0.003613
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«die Steuern ändern»: Die Initiative will nicht allgemein ''die Steuern ändern'', sondern konkret die Steuertabellen an den Nominallohnindex anpassen.'
+    previous:
+      de.summaryEasy.1: Eine parlamentarische Initiative will die Steuern ändern.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

@@ -1,0 +1,294 @@
+# KI-Texte zu Geschäft 23.4281, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234281
+number: '23.4281'
+title:
+  de: Pflege durch Angehörige verbindlich regeln
+  fr: Réglementer de manière contraignante les soins prodigués par des proches
+  it: Regolamentare in modo vincolante le cure da parte dei familiari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, Pflege durch Angehörige nur in Ausnahmefällen über die OKP abrechnen zu dürfen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes, damit Pflege durch Angehörige nur in Ausnahmefällen und unter klaren Qualitätsvorgaben über die obligatorische Krankenpflegeversicherung abgerechnet werden darf.
+      facts: [f1]
+    - text: Laut Begründung sind die aktuellen Administrativ-Verträge zur Sicherstellung der Qualität unzureichend.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für die Pflege durch Angehörige.
+      facts: [f1]
+    - text: Diese Leistungen sollen nur in Ausnahmefällen über die Versicherung abgerechnet werden.
+      facts: [f1]
+    - text: Es braucht laut Begründung klare Regeln für die Qualität.
+      facts: [f1, f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande que les soins prodigués par des proches ne soient facturés à l'AOS que dans des cas exceptionnels.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi fédérale sur l'assurance-maladie (LAMal) afin que les prestations de soins fournies par des proches ne puissent être facturées à l'assurance obligatoire des soins (AOS) que dans des cas exceptionnels et selon des prescriptions claires en matière de qualité.
+      facts: [f1]
+    - text: Selon le développement, les conventions administratives actuelles pour garantir la qualité sont insuffisantes.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut de nouvelles règles pour les soins prodigués par des proches.
+      facts: [f1]
+    - text: Ces prestations ne doivent être facturées à l'assurance que dans des cas exceptionnels.
+      facts: [f1]
+    - text: Selon le développement, il faut des règles claires pour la qualité.
+      facts: [f1, f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che le cure da parte di familiari siano fatturate all'AOMS solo in casi eccezionali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di modificare la legge federale sull’assicurazione malattie affinché le prestazioni di cura fornite da familiari possano essere fatturate all’assicurazione obbligatoria delle cure medico-sanitarie solo in casi eccezionali e a condizione che rispondano a chiari requisiti di qualità.
+      facts: [f1]
+    - text: Secondo la motivazione, gli attuali contratti amministrativi per garantire la qualità sono insufficienti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per le cure da parte di familiari.
+      facts: [f1]
+    - text: Queste prestazioni devono essere fatturate all'assicurazione solo in casi eccezionali.
+      facts: [f1]
+    - text: Secondo la motivazione servono regole chiare per la qualità.
+      facts: [f1, f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes, damit Pflegeleistungen durch Angehörige nur noch in Ausnahmefällen und unter klaren Qualitätsvorgaben über die obligatorische Krankenpflegeversicherung abgerechnet werden dürfen.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Krankenversicherung (KVG) dahingehend anzupassen, dass durch Angehörige erbrachte Pflegeleistungen nur in Ausnahmefällen und unter klaren Vorgaben insbesondere hinsichtlich der zu erfüllenden Qualität zulasten der obligatorischen Krankenpflegeversicherung (OKP) abgerechnet werden dürfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Kosten im Spitex-Bereich in knapp zehn Jahren um rund 70 Prozent gestiegen sind.
+  quote: In knapp 10 Jahren sind die Spitex-Kosten um rund 70 Prozent gestiegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sind die aktuellen Administrativ-Verträge zur Sicherstellung der Pflegequalität unzureichend und es fehlen klare gesetzliche Grundlagen.
+  quote: Solche Verträge sind hinsichtlich der zu erbringenden Qualität aber völlig unzureichend. Sie können so ausgestaltet werden, dass Qualitätsvorgaben gezielt umgangen werden können. Daher sind solche Administrativ-Verträge ohne klare gesetzliche Grundlagen wertlos.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat dürfen Angehörige ohne professionelle Ausbildung Leistungen der Grundpflege nur unter Überwachung oder Begleitung durch diplomiertes Pflegepersonal zulasten der OKP erbringen.
+  quote: Ergänzend dazu hat das Bundesgericht definiert, dass Angehörige ohne professionelle Pflegeausbildung nur Leistungen der Grundpflege unter Überwachung oder Begleitung durch diplomiertes Pflegepersonal zu Lasten der obligatorischen Krankenpflegeversicherung (OKP) erbringen dürfen
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: dd6cbb43cd52
+    kindHashes:
+      teaser: 86d67b3b120f
+      summary: 7a0155389d67
+      summaryEasy: 1dedaf961ce0
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11809
+      outputTokens: 1995
+      seconds: 12.0
+      calls: 7
+      chf: 0.01307
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz sagt nur ''Es braucht laut Begründung'', nicht dass die Begründung dies behauptet. Die Übersetzung fügt ''Selon le développement'' hinzu, was im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«a condizione che rispondano a chiari requisiti di qualità»: Der deutsche Satz sagt ''unter klaren Qualitätsvorgaben'', nicht dass die Leistungen ''chiari requisiti di qualità'' erfüllen müssen. Die italienische Formulierung legt nahe, dass die Leistungen selbst den Anforderungen genügen müssen, während der Deutsche eher sagt, dass die Abrechnung unter klaren Vorgaben erfolgt. Zudem ist ''a condizione che'' eine stärkere Bedingung als ''unter''. Dennoch: Der Hauptunterschied ist die Hinzufügung von ''e a condizione che rispondano a'' als zusätzliche explizite Bedingung, während im Deutschen ''unter klaren Qualitätsvorgaben'' ein Begleitumstand ist.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass anhand verfügbarer Zahlen nicht ermittelt werden kann, wie viele pflegende Angehörige angestellt sind oder wie stark sie die Kostenentwicklung beeinflussen.
+  quote: Anhand der verfügbaren Zahlen (insbesondere Statistik der Hilfe und Pflege zu Hause des Bundesamtes für Statistik und Daten der Krankenversicherer zu OKP-Ausgaben) lässt sich nicht ermitteln, wie viele pflegende Angehörige bei einer Organisation der Krankenpflege und Hilfe angestellt sind und wie viele Leistungen sie erbracht haben. Es ist deshalb auch nicht klar, inwieweit Pflegeleistungen von Angehörigen die Kostenentwicklung bei der Pflege zu Hause beeinflussen.
+  reason: Zitat hat 469 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cf37c986a4cfd8b1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234281
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16554
+    outputTokens: 1653
+    seconds: 21.3
+    calls: 7
+    chf: 0.003972
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«strengere Regeln»: Die Zitate sprechen von „nur in Ausnahmefällen und unter klaren Vorgaben“ sowie „klare gesetzliche Grundlagen“, nicht von „strengeren Regeln“ für die Abrechnung. Die Motion will die Abrechnung stark einschränken, nicht verschärfen.'
+    previous:
+      de.teaser.1: Die Motion verlangt strengere Regeln für die Abrechnung von Pflegeleistungen durch Angehörige über die OKP.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]

@@ -158,6 +158,36 @@ checks:
     text: summaryEasy
     sentence: 2
     detail: miglior
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Adoption»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Adoption»'
   ai:
     model:
       key: kimi-k2.6

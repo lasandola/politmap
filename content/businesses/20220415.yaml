@@ -1,0 +1,348 @@
+# KI-Texte zu Geschäft 22.415, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220415
+number: '22.415'
+title:
+  de: Faire Teilnahme der SRG am audiovisuellen Produktionsmarkt
+  fr: Participation équitable de la SSR au marché de la production audiovisuelle
+  it: Partecipazione equa della SSR al mercato della produzione audiovisiva
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt verbindliche Vorgaben für die Zusammenarbeit der SRG mit der audiovisuellen Industrie.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative will, dass die SRG zur Stärkung einer veranstalterunabhängigen audiovisuellen Industrie sowie zur Förderung der Vielfalt der Programmproduktion in der Schweiz beiträgt.
+      facts: [f3]
+    - text: Laut Begründung sind gesetzliche Regeln nötig, damit die Branche auf Augenhöhe mit der SRG verhandeln kann und eine Grundlage für den Wettbewerb besteht.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt, auf den Gesetzesentwurf einzutreten.
+      facts: [f2]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Regeln für die SRG.
+      facts: [f1]
+    - text: Die SRG soll die unabhängige Film- und Fernsehbranche in der Schweiz stärken.
+      facts: [f3]
+    - text: Laut Begründung braucht es Gesetze für faire Verhandlungen mit der SRG.
+      facts: [f5]
+    - text: Laut Begründung soll auch der Wettbewerb gewahrt bleiben.
+      facts: [f6]
+    - text: Der Bundesrat will, dass das Parlament den Entwurf prüft.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des directives contraignantes pour la collaboration de la SSR avec l'industrie audiovisuelle.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire veut que la SSR contribue au renforcement d'une industrie audiovisuelle indépendante des diffuseurs ainsi qu'à la promotion de la diversité de la production des programmes en Suisse.
+      facts: [f3]
+    - text: Selon le développement, des règles légales sont nécessaires pour que la branche puisse négocier d'égal à égal avec la SSR et pour qu'il existe une base pour la concurrence.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose d'entrer en matière sur le projet de loi.
+      facts: [f2]
+    summaryEasy:
+    - text: Une initiative parlementaire veut de nouvelles règles pour la SSR.
+      facts: [f1]
+    - text: La SSR doit renforcer la branche indépendante du film et de la télévision en Suisse.
+      facts: [f3]
+    - text: Selon le développement, des lois sont nécessaires pour des négociations équitables avec la SSR.
+      facts: [f5]
+    - text: Selon le développement, la concurrence doit aussi être préservée.
+      facts: [f6]
+    - text: Le Conseil fédéral veut que le Parlement examine le projet.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede prescrizioni vincolanti per la collaborazione della SSR con l'industria audiovisiva.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare vuole che la SSR contribuisca a rafforzare un'industria audiovisiva indipendente dalle emittenti e a promuovere la pluralità della produzione di programmi in Svizzera.
+      facts: [f3]
+    - text: Secondo la motivazione sono necessarie norme legali affinché il settore possa negoziare alla pari con la SSR e vi sia una base per la concorrenza.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di entrare in materia sul progetto di legge.
+      facts: [f2]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole nuove regole per la SSR.
+      facts: [f1]
+    - text: La SSR deve rafforzare il settore indipendente del cinema e della TV in Svizzera.
+      facts: [f3]
+    - text: Secondo la motivazione, servono leggi per negoziare equamente con la SSR.
+      facts: [f5]
+    - text: Secondo la motivazione deve essere garantita anche la concorrenza.
+      facts: [f6]
+    - text: Il Consiglio federale vuole che il Parlamento esamini il progetto.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Verkehr und Fernmeldewesen des Nationalrates möchte, dass die SRG-Konzession verbindliche Vorgaben zur Zusammenarbeit mit der unabhängigen audiovisuellen Industrie enthält.
+  quote: Die Kommission für Verkehr und Fernmeldewesen des Nationalrats (KVF-N) will, dass in der SRG-Konzession zwingend Vorgaben zur Zusammenarbeit mit der unabhängigen audiovisuellen Industrie gemacht werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, auf den Gesetzesentwurf der Kommission einzutreten.
+  quote: Der Bundesrat beantragt dem Parlament, auf den Gesetzesentwurf einzutreten.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die vorgeschlagene Änderung des RTVG sieht vor, dass die SRG zur Stärkung einer veranstalterunabhängigen audiovisuellen Industrie in der Schweiz beitragen soll.
+  quote: 'Die SRG trägt bei zur: [...] bbis. [neu] Entfaltung und Stärkung einer veranstalterunabhängigen audiovisuellen Industrie sowie zur Förderung der Vielfalt der Programmproduktion in der Schweiz'
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass verbindliche gesetzliche Regeln nötig sind, da die Konzession allein als Soft Law nicht ausreiche, um auf Augenhöhe mit der SRG zu verhandeln.
+  quote: Die Vergabe von Aufträgen durch die SRG an den veranstalterunabhängigen Markt braucht verbindliche Regeln auf gesetzlicher Grundlage. Die Konzession allein bleibt in diesem Bereich "soft law". Ohne diese kann die audiovisuelle Branche in der Schweiz die in der Konzession vorgegebene Branchenvereinbarung nicht auf Augenhöhe mit der mächtigen SRG verhandeln.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll eine gesetzliche Grundlage geschaffen werden, um den Wettbewerb zu wahren, wenn die SRG selbst als Anbieterin von Produktionsdienstleistungen auftritt.
+  quote: Um zu diesem Ziel einvernehmliche Regelungen in der Branchenvereinbarung treffen zu können, bedarf es vor dem Hintergrund des Wettbewerbsrechts einer gesetzlichen Grundlage (Art. 25 Abs. 3 Bst. e).
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 1149ec3d0103
+    kindHashes:
+      teaser: caa40afa0129
+      summary: 2bdea82b9af6
+      summaryEasy: 5a85554cd79e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11035
+      outputTokens: 2467
+      seconds: 16.9
+      calls: 6
+      chf: 0.014022
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«che il Parlamento esamini»: Der deutsche Satz sagt nur, der Bundesrat wolle, dass der Entwurf geprüft wird, nicht spezifisch dass das Parlament ihn prüft (obwohl impliziert, ist dies im Deutschen nicht ausdrücklich genannt).'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Der Gesetzesentwurf sieht vor, dass die Konzession Mindestanteile für die Berücksichtigung der audiovisuellen Industrie vorschreiben kann.
+  quote: 'die Konzession bestimmt namentlich: [...] d.[neu] die Einzelheiten der Berücksichtigung der veranstalterunabhängigen audiovisuellen Industrie in der Schweiz nach Artikel 24 Absatz 4 Buchstabe bbis; sie kann entsprechende Mindestanteile vorschreiben.'
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:05+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:4447124e7ca09cc4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220415
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 22462
+    outputTokens: 1995
+    seconds: 23.1
+    calls: 8
+    chf: 0.00529
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«wenn die SRG selbst als Anbieterin von Produktionsdienstleistungen auftritt»: Die Zitate sprechen von Wettbewerbsrecht und gesetzlicher Grundlage allgemein, nicht spezifisch davon, dass die SRG selbst als Anbieterin von Produktionsdienstleistungen auftritt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«wenn die SRG selbst Produktionen anbietet»: Das Zitat spricht von Wettbewerbsrecht als Hintergrund für eine gesetzliche Grundlage, nicht davon, dass die SRG selbst Produktionen anbietet.'
+    previous:
+      de.summary.2: Laut Begründung sind gesetzliche Regeln nötig, damit die Branche auf Augenhöhe mit der SRG verhandeln kann und der Wettbewerb gewahrt bleibt, wenn die SRG selbst als Anbieterin von Produktionsdienstleistungen auftritt.
+      de.summaryEasy.4: Laut Begründung soll auch der Wettbewerb geschützt werden, wenn die SRG selbst Produktionen anbietet.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]

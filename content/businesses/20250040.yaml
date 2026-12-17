@@ -1,0 +1,505 @@
+# KI-Texte zu Geschäft 25.040, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250040
+number: '25.040'
+title:
+  de: Immobilienbotschaft zivil 2025
+  fr: Message sur les immeubles civils 2025
+  it: Messaggio 2025 sugli immobili civili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt neun Verpflichtungskredite im Gesamtvolumen von 511,8 Millionen Franken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt dem Parlament neun Verpflichtungskredite mit einem Gesamtvolumen von 511,8 Millionen Franken.
+      facts: [f1]
+    - text: Das grösste Projekt ist die Sanierung des Verwaltungsgebäudes Taubenstrasse 16 in Bern mit 92,7 Millionen Franken.
+      facts: [f3]
+    - text: Weitere Kredite sind unter anderem für einen Neubau in St. Margrethen, verschiedene Sanierungen sowie Zumieten vorgesehen.
+      facts: [f4, f5, f7]
+    - text: Vorrang haben Projekte beispielsweise mit vertraglichen Verpflichtungen, wenn sie grössere bauliche Schäden verhindern oder zu einer wirtschaftlichen Entlastung führen.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will neun Kredite beantragen.
+      facts: [f1]
+    - text: Insgesamt geht es um 511,8 Millionen Franken.
+      facts: [f1]
+    - text: Das Geld ist für Gebäude und Sanierungen gedacht.
+      facts: [f3, f4, f5]
+    - text: Ein Projekt in Bern kostet 92,7 Millionen Franken.
+      facts: [f3]
+    - text: Vorrang haben Projekte mit vertraglichen Verpflichtungen.
+      facts: [f2]
+    - text: Auch Projekte gegen grössere bauliche Schäden haben Vorrang.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral demande neuf crédits d'engagement pour un montant total de 511,8 millions de francs.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral demande au Parlement neuf crédits d’engagement pour un montant total de 511,8 millions de francs.
+      facts: [f1]
+    - text: Le plus grand projet est la rénovation du bâtiment administratif sis à la Taubenstrasse 16 à Berne, pour 92,7 millions de francs.
+      facts: [f3]
+    - text: D'autres crédits sont prévus, entre autres, pour une construction à St. Margrethen, diverses rénovations ainsi que pour la location d'espaces.
+      facts: [f4, f5, f7]
+    - text: La priorité est donnée, par exemple, aux projets assortis d'obligations contractuelles s'ils permettent d'éviter des dommages structurels ou d'aboutir à un soulagement économique.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut demander neuf crédits.
+      facts: [f1]
+    - text: Le montant total est de 511,8 millions de francs.
+      facts: [f1]
+    - text: L'argent est prévu pour des bâtiments et des rénovations.
+      facts: [f3, f4, f5]
+    - text: Un projet à Berne coûte 92,7 millions de francs.
+      facts: [f3]
+    - text: La priorité va aux projets avec des obligations contractuelles.
+      facts: [f2]
+    - text: Les projets contre les dommages structurels sont aussi prioritaires.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede nove crediti d'impegno per un volume totale di 511,8 milioni di franchi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede al Parlamento nove crediti d’impegno per un volume complessivo di 511,8 milioni di franchi.
+      facts: [f1]
+    - text: Il progetto più grande è il risanamento dell’edificio amministrativo in Taubenstrasse 16 a Berna per 92,7 milioni di franchi.
+      facts: [f3]
+    - text: Altri crediti sono previsti, tra l’altro, per una nuova costruzione a St. Margrethen, diversi risanamenti e locazioni.
+      facts: [f4, f5, f7]
+    - text: Hanno la precedenza, ad esempio, i progetti con obblighi contrattuali, quelli che consentono di evitare danni nell'ambito della costruzione o che portano a un risparmio economico.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole chiedere nove crediti.
+      facts: [f1]
+    - text: In totale si tratta di 511,8 milioni di franchi.
+      facts: [f1]
+    - text: Il denaro serve per edifici e risanamenti.
+      facts: [f3, f4, f5]
+    - text: Un progetto a Berna costa 92,7 milioni di franchi.
+      facts: [f3]
+    - text: Hanno la precedenza i progetti con obblighi contrattuali.
+      facts: [f2]
+    - text: Hanno la precedenza anche i progetti contro i danni alla costruzione.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament neun Verpflichtungskredite mit einem Gesamtvolumen von 511,8 Millionen Franken.
+  quote: Darin beantragt er dem Parlament neun Verpflichtungskredite in der Höhe von insgesamt 511,8 Millionen Franken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat werden Bauprojekte priorisiert, die beispielsweise vertragliche Verpflichtungen haben, bauliche Schäden verhindern oder zu wirtschaftlicher Entlastung führen.
+  quote: Vorrang haben Projekte beispielsweise mit vertraglichen Verpflichtungen, wenn sie grössere bauliche Schäden verhindern, wenn deren Umsetzung zu einer wirtschaftlichen Entlastung führt sowie wenn sie sich im Bau befinden oder wenn deren Planung weit fortgeschritten ist.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Sanierung des Verwaltungsgebäudes Taubenstrasse 16 in Bern ist mit 92,7 Millionen Franken das grösste Projekt der Botschaft.
+  quote: Mit 92,7 Millionen Franken ist die Sanierung des Verwaltungsgebäudes Taubenstrasse 16 in Bern das grösste Bauprojekt in der Immobilienbotschaft 2025.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Für den Neubau eines Interventionszentrums in St. Margrethen wird ein Verpflichtungskredit von 87,6 Millionen Franken beantragt.
+  quote: Der Verpflichtungskredit für den Neubau des Interventionszentrums beträgt 87,6 Millionen Franken.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Es werden Kredite für die Sanierung des Gebäudes Bollwerk (17,1 Mio. Fr.), des Rechenzentrums PRIMUS (45,7 Mio. Fr.), des Bundesasylzentrums Giffers (19,8 Mio. Fr.) und des Gebäudes in Posieux (27,9 Mio. Fr.) beantragt.
+  quote: Es werden Verpflichtungskredite für die Sanierung des Verwaltungsgebäudes Bollwerk in Bern über 17,1 Millionen Franken, für die Sanierung des Rechenzentrums PRIMUS in Bern über 45,7 Millionen Franken, für die Sanierung des Bundesasylzentrums Giffers über 19,8 Millionen Franken sowie die Sanierung des Forschungs- und Verwaltungsgebäudes in Posieux für 27,9 Millionen Franken beantragt.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Ein Verpflichtungskredit von 160 Millionen Franken ist für kleinere Vorhaben, dringliche Käufe und zukünftige Projektierungen vorgesehen.
+  quote: Für nicht einzeln spezifizierte Vorhaben unter einem Betrag von 10 Millionen Franken, für nicht planbare oder dringliche Liegenschaftskäufe sowie für die Projektierung von zukünftigen Immobilienbotschaftsprojekten wird ein weiterer Verpflichtungskredit in Höhe von 160 Millionen Franken beantragt.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Für die Verlängerung von zwei Zumieten in Bern und Wabern werden insgesamt 61 Millionen Franken beantragt.
+  quote: Für die Zumiete von Büroräumen in Bern für die Verteidigung und das Bundesamt für Informatik und Telekommunikation (BIT) sowie in Wabern für das Staatssekretariat für Migration (SEM) werden zwei Verpflichtungskredite über total 61 Millionen Franken beantragt.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f8757dbf269c
+    kindHashes:
+      teaser: 0d4787381cee
+      summary: 4cd182a16465
+      summaryEasy: 3b8096231fd1
+    sentences: 33
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«St. Margrethen»: Der Neubau ist in Interlaken geplant, nicht in St. Margrethen.'
+    usage:
+      inputTokens: 19957
+      outputTokens: 9506
+      seconds: 71.3
+      calls: 10
+      chf: 0.040492
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«ou d''aboutir à un soulagement économique»: Der deutsche Satz sagt ''wenn sie ... zu einer wirtschaftlichen Entlastung führen'' (beides zusammen als Bedingung), die Übersetzung suggeriert mit ''ou'' eine Alternative, was eine andere Bedeutung ergibt.'
+      kind: negation
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«des bâtiments»: Der deutsche Satz nennt nur ''Sanierungen'', die Übersetzung fügt ''bâtiments'' hinzu, was nicht im deutschen Satz steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«contre les dommages structurels»: Der deutsche Satz sagt ''grössere bauliche Schäden verhindern'', die Übersetzung sagt ''contre les dommages structurels'' ohne ''grössere''/''grands'', was eine andere Aussage ist.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«che portano a un risparmio economico»: Der deutsche Satz sagt ''wirtschaftliche Entlastung'', nicht ''Risparmio'' (Ersparnis); zudem fehlt im Deutschen die Kausalität ''che portano a'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«contro i danni alla costruzione»: Der deutsche Satz sagt ''gegen grössere bauliche Schäden'', die Übersetzung lässt ''grössere'' (gravi) weg'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:06+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:45e3f71e265c20b1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250040
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121004'
+    business: 20260040
+    de:
+      name: Bundesamt für Bauten und Logistik
+      abbreviation: BBL
+    fr:
+      name: Office fédéral des constructions et de la logistique
+      abbreviation: OFCL
+    it:
+      name: Ufficio federale delle costruzioni e della logistica
+      abbreviation: UFCL
+  - field: drafts.competentOffices.office
+    key: '1121008'
+    business: 20240018
+    de:
+      name: Bundesamt für Informatik und Telekommunikation
+      abbreviation: BIT
+    fr:
+      name: Office fédéral de l'informatique et de la télécommunication
+      abbreviation: OFIT
+    it:
+      name: Ufficio federale dell'informatica e della telecomunicazione
+      abbreviation: UFIT
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 31846
+    outputTokens: 4029
+    seconds: 64.1
+    calls: 12
+    chf: 0.007981
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«St. Margrethen»: Der Zitat nennt ''Neubau des Interventionszentrums'', nicht ''St. Margrethen''.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«beispielsweise vertragliche Verpflichtungen haben oder bauliche Schäden verhindern»: Das Zitat sagt: ''mit vertraglichen Verpflichtungen'' (nicht ''haben'') und ''wenn sie grössere bauliche Schäden verhindern'' (beides gleichzeitig, nicht ''oder'').'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«St. Margrethen»: Das Zitat nennt ''Neubau des Interventionszentrums'', nicht den Ort St. Margrethen.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«wenn sie bauliche Schäden verhindern»: Das Zitat sagt ''wenn sie grössere bauliche Schäden verhindern'' (nicht nur ''bauliche Schäden''), und dies ist nur eines von mehreren Kriterien, nicht das einzige.'
+    previous:
+      de.summary.3: Weitere Mittel sind unter anderem für einen Neubau in St. Margrethen, verschiedene Sanierungen sowie Zumieten in Bern und Wabern vorgesehen.
+      de.summary.4: Laut Bundesrat werden Bauprojekte priorisiert, die beispielsweise vertragliche Verpflichtungen haben oder bauliche Schäden verhindern.
+      de.summaryEasy.4: Es gibt auch Geld für einen Neubau in St. Margrethen.
+      de.summaryEasy.5: Laut Bundesrat haben Projekte Vorrang, wenn sie bauliche Schäden verhindern.
+    changedSentences: 4
+    retranslated: [fr.summary.3, fr.summary.4, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.3, it.summary.4, it.summaryEasy.4, it.summaryEasy.5]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: banned_term
+      lang: it
+      text: summary
+      sentence: 4
+    - check: banned_term
+      lang: it
+      text: summaryEasy
+      sentence: 5
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Der Bundesrat beantragt dem Parlament neun Verpflichtungskredite über insgesamt 511,8 Millionen Franken.
+      - Das grösste Projekt ist die Sanierung des Verwaltungsgebäudes Taubenstrasse 16 in Bern mit 92,7 Millionen Franken.
+      - Weitere Mittel sind unter anderem für einen Neubau eines Interventionszentrums, verschiedene Sanierungen sowie Zumieten in Bern und Wabern vorgesehen.
+      - Laut Bundesrat haben Projekte Vorrang, wenn sie beispielsweise vertragliche Verpflichtungen haben oder grössere bauliche Schäden verhindern.
+      summaryEasy:
+      - Der Bundesrat will neun Kredite beantragen.
+      - Insgesamt geht es um 511,8 Millionen Franken.
+      - Das meiste Geld fliesst in die Sanierung eines Gebäudes in Bern.
+      - Es gibt auch Geld für ein neues Interventionszentrum.
+      - Laut Bundesrat haben Projekte Vorrang, wenn sie grössere bauliche Schäden verhindern.
+    translationCorrection:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 4
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 6
+        detail: importants
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summary
+        sentence: 4
+        detail: importanti
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 6
+        detail: importanti
+      sentences: [fr.summary.4, fr.summaryEasy.6, it.summary.4, it.summaryEasy.6]
+      changedSentences: 4
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 13847
+        outputTokens: 1304
+        seconds: 22.9
+        calls: 5
+        chf: 0.003291
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6174
+        outputTokens: 1328
+        seconds: 13.1
+        calls: 3
+        chf: 0.007688
+        structuredOutput: json_schema

@@ -1,0 +1,279 @@
+# KI-Texte zu Geschäft 20.451, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20200451
+number: '20.451'
+title:
+  de: Armut ist kein Verbrechen
+  fr: La pauvreté n'est pas un crime
+  it: La povertà non è un reato
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will den Schutz vor Wegweisungen bei Sozialhilfebezug verbessern.
+      facts: [f1, f2]
+    summary:
+    - text: Die parlamentarische Initiative «Armut ist kein Verbrechen» verlangt, dass Personen, die seit über 10 Jahren in der Schweiz leben, unverschuldet Sozialhilfe beziehen können, ohne einer Wegweisung gegenüberzustehen.
+      facts: [f2]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Ausländer vor einer Wegweisung schützen.
+      facts: [f1, f2]
+    - text: Das gilt für Personen, die seit über 10 Jahren in der Schweiz leben.
+      facts: [f2]
+    - text: Sie sollen unverschuldet Sozialhilfe beziehen können.
+      facts: [f2]
+    - text: Wer die Not mutwillig herbeigeführt hat, ist ausgenommen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut améliorer la protection contre le renvoi en cas de recours à l'aide sociale.
+      facts: [f1, f2]
+    summary:
+    - text: L'initiative parlementaire « La pauvreté n'est pas un crime » demande que les personnes vivant en Suisse depuis plus de 10 ans puissent percevoir l'aide sociale sans être menacées de renvoi, dès lors qu'elles n'en sont pas responsables.
+      facts: [f2]
+    summaryEasy:
+    - text: Une initiative parlementaire veut protéger les étrangers contre le renvoi.
+      facts: [f1, f2]
+    - text: Cela concerne les personnes vivant en Suisse depuis plus de 10 ans.
+      facts: [f2]
+    - text: Elles doivent pouvoir recevoir l'aide sociale sans faute.
+      facts: [f2]
+    - text: Les personnes ayant provoqué leur détresse sont exclues.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare mira a migliorare la protezione contro l'allontanamento in caso di ricorso agli aiuti sociali.
+      facts: [f1, f2]
+    summary:
+    - text: L'iniziativa parlamentare «La povertà non è un reato» chiede che le persone che vivono in Svizzera da oltre 10 anni possano ricevere aiuti sociali senza colpa senza rischiare l'allontanamento dal Paese.
+      facts: [f2]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole proteggere gli stranieri dall'allontanamento.
+      facts: [f1, f2]
+    - text: Questo vale per chi vive in Svizzera da oltre 10 anni.
+      facts: [f2]
+    - text: Queste persone devono poter ricevere aiuti sociali senza colpa.
+      facts: [f2]
+    - text: Sono esclusi coloro che hanno causato l'indigenza intenzionalmente.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative kritisiert, dass ausländische Personen aufgrund von Sozialhilfebezug aus der Schweiz weggewiesen werden können.
+  quote: Dies führt dazu, dass ausländische Menschen, die seit Jahrzehnten in der Schweiz leben, arbeiten und Steuern zahlen, oder sogar hier geboren wurden oder als Kleinkinder in die Schweiz gekommen sind, aber aus irgendeinem Grund (Arbeitsplatzverlust, Unfall, Krankheit, Trennung vom Ehegatten, Pech) auf Sozialhilfe angewiesen sind, wegen Sozialhilfebezug aus der Schweiz weggewiesen werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorlage fordert, dass Personen, die seit über 10 Jahren in der Schweiz leben, unverschuldet Sozialhilfe beziehen können, ohne einer Wegweisung gegenüberzustehen.
+  quote: Nach über 10 Jahren in der Schweiz sollte es Ausländerinnen und Ausländer möglich sein, unverschuldet Sozialhilfe zu beziehen, ohne direkt mit einer Wegweisung konfrontiert zu sein.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Von der vorgeschlagenen Regelung sollen Personen ausgenommen werden, die ihre Bedürftigkeit mutwillig herbeigeführt oder unverändert gelassen haben.
+  quote: Ausgenommen werden sollen Personen, die ihre eigene Bedürftigkeit mutwillig herbeigeführt bzw. unverändert gelassen haben.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Drohung mit der Wegweisung dazu führt, dass Menschen auf notwendige Unterstützung verzichten.
+  quote: Die Drohung mit der Wegweisung wegen Sozialhilfebezug drängt Menschen dazu, auf nötige Unterstützung zu verzichten.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die vorgeschlagene Schutzfrist von zehn Jahren orientiert sich an der Rechtsprechung des Bundesgerichts.
+  quote: In Anlehnung an die Rechtsprechung des Bundesgerichts (BGE 144 I 266, Entscheid Marc Spescha) soll eine entsprechende Schutzfrist bei zehn Jahren angesetzt werden.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: fe61e8e9f199
+    kindHashes:
+      teaser: d0be65fa5c89
+      summary: 4accfc696fcb
+      summaryEasy: 70f16714ac1d
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 5900
+      outputTokens: 901
+      seconds: 5.0
+      calls: 4
+      chf: 0.006243
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«détresse»: Der deutsche Satz sagt ''Not'', die Übersetzung sagt ''détresse'' (Notlage/Verzweiflung). ''Not'' im Kontext der Initiative bedeutet materielle Not/Armut, nicht psychische Verzweiflung.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«senza colpa»: Der deutsche Satz sagt «unverschuldet», die Übersetzung sagt «ohne Schuld», was eine andere Bedeutung hat; die Sozialhilfe ist unverschuldet, nicht die Person ohne Schuld. Zudem: «aiuti sociali senza colpa» ist missverständlich – es soll heissen, dass die Notlage unverschuldet ist, nicht die Sozialhilfe.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«senza colpa»: Der deutsche Satz sagt «unverschuldet», die Übersetzung sagt «ohne Schuld»; die Sozialhilfe soll unverschuldet bezogen werden können, d.h. die Notlage ist unverschuldet, nicht die Person ohne Schuld.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:49+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:637dc80524c3c3e9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20200451
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 8118
+    outputTokens: 1171
+    seconds: 13.4
+    calls: 4
+    chf: 0.002092
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

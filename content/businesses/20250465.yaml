@@ -126,6 +126,30 @@ checks:
     text: summaryEasy
     sentence: 4
     detail: '«Nationalrat (NR)»: amtlich «Conseil national (CN)»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.», Abkürzung «CSSS-N»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CSSS-N»'
   ai:
     model:
       key: kimi-k2.6

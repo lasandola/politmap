@@ -117,6 +117,60 @@ checks:
     lang: it
     text: teaser
     detail: 138 Zeichen, Ziel 120
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
   ai:
     model:
       key: kimi-k2.6

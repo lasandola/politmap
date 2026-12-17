@@ -123,6 +123,60 @@ checks:
     lang: it
     text: teaser
     detail: 123 Zeichen, Ziel 120
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «SRC»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «SRC»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «SIC»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «SIC»'
   ai:
     model:
       key: kimi-k2.6

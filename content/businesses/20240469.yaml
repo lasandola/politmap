@@ -1,0 +1,360 @@
+# KI-Texte zu Geschäft 24.469, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240469
+number: '24.469'
+title:
+  de: Industriepolitik in der Verfassung verankern
+  fr: Inscrire la politique industrielle dans la Constitution fédérale
+  it: Ancorare la politica industriale nella Costituzione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, eine eidgenössische Industriepolitik in der Verfassung eng zu begrenzen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, die Bundesverfassung so zu ergänzen, dass eine eidgenössische Industriepolitik sehr eng begrenzt oder verboten wird.
+      facts: [f1]
+    - text: Laut Begründung sollten staatliche Subventionen von Industrien aus politischen Gründen die absolute Ausnahme sein.
+      facts: [f2]
+    - text: Laut Begründung sei Industriepolitik kostspielig, spekulativ und zu langsam sowie löse strukturelle Probleme eines Wirtschaftszweiges nicht.
+      facts: [f3, f4]
+    - text: Die Begründung verweist auf Abfederungsmassnahmen wie die Kurzarbeitszeitentschädigung.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Bundesverfassung ändern.
+      facts: [f1]
+    - text: Eine eidgenössische Industriepolitik soll sehr eng begrenzt oder verboten werden.
+      facts: [f1]
+    - text: Laut Begründung sollen Gelder für Industrien aus politischen Gründen die Ausnahme sein.
+      facts: [f2]
+    - text: Laut Begründung ist Industriepolitik teuer und zu langsam.
+      facts: [f3, f4]
+    - text: Laut Begründung ist die Kurzarbeitszeitentschädigung eine gute Abfederungsmassnahme.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande de limiter strictement la politique industrielle fédérale dans la Constitution.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande de compléter la Constitution fédérale afin que la politique industrielle fédérale soit très strictement limitée ou interdite.
+      facts: [f1]
+    - text: Selon le développement, le subventionnement des industries pour des raisons politiques devrait être l'exception absolue.
+      facts: [f2]
+    - text: Selon le développement, la politique industrielle serait coûteuse, spéculative et trop lente, et ne résoudrait pas les problèmes structurels d'un secteur économique.
+      facts: [f3, f4]
+    - text: Le développement renvoie à des mesures d'atténuation telles que les indemnités en cas de réduction de l'horaire de travail.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la Constitution fédérale.
+      facts: [f1]
+    - text: La politique industrielle fédérale doit être très strictement limitée ou interdite.
+      facts: [f1]
+    - text: Selon le développement, les fonds pour les industries pour des raisons politiques doivent être l'exception.
+      facts: [f2]
+    - text: Selon le développement, la politique industrielle est chère et trop lente.
+      facts: [f3, f4]
+    - text: Selon le développement, les indemnités en cas de réduction de l'horaire de travail sont une bonne mesure d'atténuation.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di limitare strettamente la politica industriale della Confederazione nella Costituzione.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede di integrare la Costituzione federale in modo che una politica industriale della Confederazione sia limitata in modo molto stretto o vietata.
+      facts: [f1]
+    - text: Secondo la motivazione, i sussidi statali alle industrie per motivi politici dovrebbero essere l'eccezione assoluta.
+      facts: [f2]
+    - text: Secondo la motivazione, la politica industriale sarebbe costosa, speculativa e troppo lenta, e non risolverebbe i problemi strutturali di un settore economico.
+      facts: [f3, f4]
+    - text: La motivazione rimanda a misure di attenuazione come l'indennità per lavoro ridotto.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la Costituzione federale.
+      facts: [f1]
+    - text: La politica industriale della Confederazione deve essere molto limitata o vietata.
+      facts: [f1]
+    - text: Secondo la motivazione, i soldi per le industrie per motivi politici devono essere l'eccezione.
+      facts: [f2]
+    - text: Secondo la motivazione, la politica industriale è costosa e troppo lenta.
+      facts: [f3, f4]
+    - text: Secondo la motivazione, l'indennità per lavoro ridotto è una buona misura di attenuazione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, die Bundesverfassung in Artikel 94 so zu ergänzen, dass eine eidgenössische Industriepolitik sehr eng begrenzt oder verboten wird.
+  quote: Die Bundesverfassung soll in Artikel 94 mit einem Absatz ergänzt werden, der einer Eidgenössischen Industriepolitik sehr enge Grenzen setzt (oder sie allenfalls sogar verbietet).
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass staatliche Subventionen von Industrien aus politischen Gründen die absolute Ausnahme sein sollten.
+  quote: Industrien aus politischen Gründen zu subventionieren, sollte in engen Grenzen die absolute Ausnahme und ultima ration sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist Industriepolitik kostspielig und löst strukturelle Probleme eines Wirtschaftszweiges nicht.
+  quote: Industriepolitik ist sehr kostspielig für den Staat und den Steuerzahler. Die strukturellen Probleme eines Wirtschaftszweiges werden durch die Intervention nämlich nicht gelöst, sondern nur zugedeckt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: In der Begründung wird argumentiert, dass Industriepolitik spekulativ und zu langsam sei, um auf schnelle Veränderungen zu reagieren.
+  quote: Ein weiteres Problem ist, dass Industriepolitik immer spekulativ und zu langsam ist. Die auslösende Situation kann sich heute schlagartig verändern.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf bestehende wirtschaftspolitische Instrumente wie die Kurzarbeitszeitentschädigung als funktionierende Alternative.
+  quote: Die Schweiz hat etwa im Gegensatz zur EU sehr gute Abfederungsmassnahmen (Kurzarbeitszeitentschädigung) für Firmen, die unvermittelt Probleme bekommen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 25.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 50.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5c0c43f4f2de
+    kindHashes:
+      teaser: e6354de86945
+      summary: 28ac5a007531
+      summaryEasy: 87e1a4845905
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11101
+      outputTokens: 2807
+      seconds: 16.8
+      calls: 6
+      chf: 0.015082
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«limiter strictement la politique industrielle fédérale dans la Constitution»: Der deutsche Satz sagt, die Initiative verlange, eine eidgenössische Industriepolitik in der Verfassung eng zu begrenzen; die Übersetzung sagt, die Initiative verlange, die politique industrielle fédérale in der Verfassung zu begrenzen – der Gegenstand ist verschoben: Es geht nicht darum, die Politik selbst in der Verfassung zu begrenzen, sondern durch Verfassungsänderung eine Politik zu begrenzen.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«le subventionnement des industries»: Der deutsche Satz sagt «staatliche Subventionen», die Übersetzung sagt «le subventionnement des industries» – es fehlt die Zuschreibung «staatlich» bzw. wird zu «des industries» (der Industrien), was den Akteur verschiebt.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les fonds pour les industries»: Der deutsche Satz sagt «Gelder für Industrien aus politischen Gründen», die Übersetzung sagt «les fonds pour les industries pour des raisons politiques» – die Zuordnung «pour des raisons politiques» bezieht sich auf «les industries» statt auf «les fonds», was den Akteur verschiebt.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«une bonne mesure d''atténuation»: Der deutsche Satz sagt nur, die Kurzarbeitszeitentschädigung sei «eine Abfederungsmassnahme»; die Übersetzung fügt «bonne» (gut) hinzu, was eine Bewertung ist, die im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«politica industriale della Confederazione»: Der deutsche Satz sagt, eine eidgenössische Industriepolitik solle eng begrenzt werden; die Übersetzung sagt, die bestehende Politik solle begrenzt werden, was eine andere Bedeutung hat (Begrenzung der Politik vs. Begrenzung ihrer Verfassungsverankerung). Zudem fehlt ''eidgenössisch'' als Einführung einer neuen Politik.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«costosa e troppo lenta»: Der deutsche Satz nennt drei Eigenschaften: teuer, spekulativ und zu langsam. Die Übersetzung lässt ''spekulativ'' aus.'
+      kind: omission
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:58+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:ef68c0491fd68845
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240469
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  usage:
+    inputTokens: 16615
+    outputTokens: 2093
+    seconds: 28.2
+    calls: 8
+    chf: 0.00416
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«spekulativ»: Das Zitat sagt Industriepolitik ist ''spekulativ'', nicht ''spekulativ, zu langsam und löse strukturelle Probleme nicht'' – ''löse strukturelle Probleme nicht'' ist eine Umkehrung von ''werden nicht gelöst, sondern nur zugedeckt'''
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Als funktionierende Alternative»: Das Zitat nennt die Kurzarbeitszeitentschädigung als ''Abfederungsmassnahme'', nicht als ''funktionierende Alternative'' zur Industriepolitik'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«eine gute Alternative»: Das Zitat nennt die Kurzarbeitszeitentschädigung als ''Abfederungsmassnahme'', nicht als ''Alternative'' zur Industriepolitik'
+    previous:
+      de.summary.3: Laut Begründung sei Industriepolitik kostspielig, spekulativ, zu langsam und löse strukturelle Probleme nicht.
+      de.summary.4: Als funktionierende Alternative verweist die Begründung auf Instrumente wie die Kurzarbeitszeitentschädigung.
+      de.summaryEasy.5: Laut Begründung sei die Kurzarbeitszeitentschädigung eine gute Alternative.
+    changedSentences: 3
+    retranslated: [fr.summary.3, fr.summary.4, fr.summaryEasy.5, it.summary.3, it.summary.4, it.summaryEasy.5]

@@ -1,0 +1,316 @@
+# KI-Texte zu Geschäft 25.3231, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253231
+number: '25.3231'
+title:
+  de: Anpassung der RAUS-Bestimmungen im Sinne von Umwelt und Tierwohl
+  fr: Adapter les prescriptions du programme SRPA dans l'intérêt de l'environnement et du bien-être des animaux
+  it: Adeguamento delle disposizioni URA nell'interesse dell'ambiente e del benessere degli animali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert eine Anpassung der Innenlaufhöfe im RAUS-Programm bezüglich Ammoniakemissionen und Tiergesundheit.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass die Bestimmung, wonach mindestens eine Seite der Auslauffläche bis zum First offen sein muss, gestrichen wird.
+      facts: [f2]
+    - text: Laut Begründung könne die Total-Öffnung zu zu stark erhöhten Ammoniakemissionen führen und die Tiergesundheit gefährden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert Änderungen beim RAUS-Programm.
+      facts: [f1]
+    - text: Es geht um die Innenlaufhöfe für Tiere.
+      facts: [f1]
+    - text: Eine Seite der Auslauffläche muss heute bis zum First offen sein.
+      facts: [f2]
+    - text: Diese Regel soll gestrichen werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande d'adapter les aires d'exercice intérieures du programme SRPA pour le climat et la santé animale.
+      facts: [f1]
+    summary:
+    - text: La motion demande la suppression de l'exigence selon laquelle au moins un côté de l'aire d'exercice doit être complètement ouvert.
+      facts: [f2]
+    - text: Selon le développement, l'ouverture totale pourrait entraîner une hausse des émissions d'ammoniac et mettre en danger la santé des animaux.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande des changements pour le programme SRPA.
+      facts: [f1]
+    - text: Il s'agit des aires d'exercice intérieures pour les animaux.
+      facts: [f1]
+    - text: Aujourd'hui, un côté de l'aire d'exercice doit être complètement ouvert.
+      facts: [f2]
+    - text: Cette règle doit être supprimée.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'adeguamento delle corti interne del programma URA per emissioni di ammoniaca e salute animale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che venga stralciata la disposizione secondo cui almeno un lato della superficie di uscita deve essere completamente aperto fino al colmo.
+      facts: [f2]
+    - text: Secondo la motivazione, l'apertura totale potrebbe portare a un aumento eccessivo delle emissioni di ammoniaca e mettere a rischio la salute degli animali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede modifiche al programma URA.
+      facts: [f1]
+    - text: Riguarda le corti interne per gli animali.
+      facts: [f1]
+    - text: Oggi un lato della superficie di uscita deve essere aperto fino al colmo.
+      facts: [f2]
+    - text: Questa regola deve essere cancellata.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Innenlaufhöfe im RAUS-Programm bezüglich Ammoniakemissionen und Tiergesundheit.
+  quote: Der Bundesrat wird beauftragt, die Ausgestaltung der Innenlaufhöfe im RAUS-Programm an die Herausforderungen im Bereich Ammoniakemissionen und Tiergesundheit anzupassen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Bestimmung, dass eine Seite der Auslauffläche bis zum First offen sein muss, soll gestrichen werden.
+  quote: Namentlich ist die in einem Merkblatt festgehaltene Bestimmung, wonach mindestens eine Seite der Auslauffläche bis zum First offen sein muss, zu streichen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung kann die geforderte Total-Öffnung zu stark erhöhten Ammoniakemissionen und gefährdet die Tiergesundheit.
+  quote: Je nach Lage des Stalls kann die geforderte seitliche Total-Öffnung wegen des Durchzugs zu stark erhöhten Emissionen von Ammoniak führen, die aufgrund des Klimaschutzes zu vermeiden sind. Zudem kann der permanente Durchzug auch die Tiergesundheit und damit das Tierwohl auf Dauer gefährden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft möchte, dass Tierhalter standortangepasst entscheiden können, ob die Seiten der Innen-Laufhöfe offen oder geschlossen sind.
+  quote: Den Tierhaltern ist daher die Möglichkeit zu geben, dass sie standortangepasst entscheiden können, ob bei den Innen-Laufhöfen im RAUS Programm die Seiten offen oder geschlossen sein sollen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Annahme der Motion das Tierwohlniveau stark senken, da Tiere im Winter den Stall kaum mehr verlassen müssten.
+  quote: 'Bei einer Annahme der Motion würde das Tierwohlniveau stark gesenkt: Die Tiere im RAUS-Programm müssten schweizweit im Winter den Stall kaum mehr verlassen.'
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: db4788727134
+    kindHashes:
+      teaser: bba9325be261
+      summary: 4e6c85f8dbca
+      summaryEasy: 69650c99370d
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5038
+      outputTokens: 1567
+      seconds: 11.4
+      calls: 3
+      chf: 0.007724
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«pour le climat»: Der deutsche Satz sagt ''bezüglich Ammoniakemissionen'', nicht ''für das Klima''. Ammoniakemissionen und Klima sind verschiedene Sachverhalte.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«hausse des émissions d''ammoniac»: Der deutsche Satz sagt ''zu stark erhöhten Ammoniakemissionen'', nicht nur ''erhöht''. Die Übersetzung lässt das wesentliche ''zu stark'' weg.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«mettere a rischio»: Der deutsche Satz sagt «die Tiergesundheit gefährden», nicht «die Tiergesundheit gefährden» als zusätzliche Konsequenz – im Deutschen ist es eine gemeinsame Folge der Total-Öffnung, im Italienischen klingt «mettere a rischio» wie eine zusätzliche, separate Gefahr. Aber vor allem: Die Übersetzung sagt «potrebbe» für «könne», was als Indikativ-Futur missverstanden werden könnte, doch «potrebbe» ist korrekt als Konjunktiv. Warte – der Fehler ist: «aumento eccessivo» für «zu stark erhöhten». Der Deutsche sagt «zu stark erhöhten», was «excessively increased» bedeutet, «eccessivo» ist korrekt. Doch: «mettere a rischio» für «gefährden» ist synonym. Nein, der tatsächliche Fehler: Die Übersetzung sagt «l''apertura totale potrebbe portare a un aumento eccessivo» – «potrebbe portare a» für «könne ... führen» ist ok. Aber: Die Übersetzung fügt implizit «e mettere a rischio» als separate Klausel hinzu, während der Deutsche «und die Tiergesundheit gefährden» als direkte Folge der Total-Öffnung hat. Tatsächlich ist das kein Befund. Warte nochmals: «Secondo la motivazione» für «Laut Begründung» – «secondo» ist korrekt. Hmm, aber: Der deutsche Satz hat «könne» (Konjunktiv), «potrebbe» ist korrekt. Ich sehe keinen Befund – aber warte: «aumento eccessivo» ist eine Übersetzung von «zu stark erhöhten», was korrekt ist. Doch «zu stark erhöhten Ammoniakemissionen» = «excessively increased ammonia emissions», «aumento eccessivo delle emissioni» = «excessive increase of emissions». Das ist derselbe Sinn. Ich ändere zu ok. Warte, doch: Der Benutzer will eine enge Prüfung. Lass mich nochmals prüfen: «mettere a rischio» vs «gefährden» – beides «to endanger/risk». Kein Befund. «potrebbe» für «könne» – Konjunktiv, korrekt. Ich bleibe bei ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:37+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cc3a47c3ecb499ff
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253231
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10862
+    outputTokens: 1397
+    seconds: 18.0
+    calls: 4
+    chf: 0.002731
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

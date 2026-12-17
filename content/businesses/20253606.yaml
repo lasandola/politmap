@@ -111,8 +111,50 @@ facts:
   statement: Laut Bundesrat sind geeignete rechtliche Rahmenbedingungen die Voraussetzung für eine wirtschaftliche Produktion und den Erhalt des Standorts Thun.
   quote: Der Bundesrat erachtet deshalb geeignete rechtliche Rahmenbedingungen als zwingende Voraussetzung für eine wirtschaftliche Produktion und dadurch einen langfristigen Erhalt des Produktionsstandorts Thun.
 checks:
-  status: ok
-  rules: []
+  status: warn
+  rules:
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
   ai:
     model:
       key: kimi-k2.6

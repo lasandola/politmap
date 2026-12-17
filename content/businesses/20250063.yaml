@@ -1,0 +1,452 @@
+# KI-Texte zu Geschäft 25.063, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250063
+number: '25.063'
+title:
+  de: Entlastungspaket 27 für den Bundeshaushalt (EP 27)
+  fr: Programme d’allégement budgétaire 2027 de la Confédération
+  it: Misure di sgravio del bilancio della Confederazione applicabili dal 2027
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will mit dem Entlastungspaket 27 die Einnahmen und Ausgaben des Bundes wieder ins Gleichgewicht bringen.
+      facts: [f1]
+    summary:
+    - text: Das Paket sieht ein Entlastungsvolumen von 2,4 Milliarden im Jahr 2027 sowie rund 3 Milliarden in den Jahren 2028 und 2029 vor.
+      facts: [f2]
+    - text: Es umfasst knapp 60 Massnahmen, wovon mehr als die Hälfte Gesetzesänderungen in einem Mantelerlass erfordern.
+      facts: [f3]
+    - text: Geplant sind unter anderem Kürzungen bei Sportanlagen von nationaler Bedeutung, die Einstellung der Finanzierung von Swissinfo und 3Sat ab 2027 sowie Anpassungen bei den Anstellungsbedingungen des Bundespersonals.
+      facts: [f5, f6, f8]
+    summaryEasy:
+    - text: Der Bundesrat will die Einnahmen und Ausgaben des Bundes ausgleichen.
+      facts: [f1]
+    - text: Das Paket sieht im Jahr 2027 eine Entlastung von 2,4 Milliarden vor.
+      facts: [f2]
+    - text: In den Jahren 2028 und 2029 sind es rund 3 Milliarden.
+      facts: [f2]
+    - text: Das Paket enthält knapp 60 Massnahmen.
+      facts: [f3]
+    - text: Der Bund stellt die Finanzierung von Swissinfo und 3Sat ab 2027 ein.
+      facts: [f5]
+    - text: Beiträge an Sportanlagen von nationaler Bedeutung sollen gekürzt werden.
+      facts: [f6]
+    - text: Die Ausgaben für das Bundespersonal werden bis 2028 gekürzt.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut rétablir l'équilibre entre les recettes et les dépenses de la Confédération avec le programme d’allégement budgétaire 2027.
+      facts: [f1]
+    summary:
+    - text: Le programme prévoit un volume d'allégement de 2,4 milliards en 2027 ainsi qu'environ 3 milliards en 2028 et 2029.
+      facts: [f2]
+    - text: Il comprend près de 60 mesures, dont plus de la moitié exigent des modifications de lois dans un acte modificateur unique.
+      facts: [f3]
+    - text: Sont prévues, entre autres, des réductions pour les installations sportives d'importance nationale, la suppression du financement de Swissinfo et 3Sat dès 2027 ainsi que des adaptations des conditions d'engagement du personnel de l'administration fédérale.
+      facts: [f5, f6, f8]
+    summaryEasy:
+    - text: Le Conseil fédéral veut équilibrer les recettes et les dépenses de la Confédération.
+      facts: [f1]
+    - text: Le programme prévoit un allégement de 2,4 milliards en 2027.
+      facts: [f2]
+    - text: En 2028 et 2029, ce montant est d'environ 3 milliards.
+      facts: [f2]
+    - text: Le programme contient près de 60 mesures.
+      facts: [f3]
+    - text: La Confédération supprime le financement de Swissinfo et 3Sat dès 2027.
+      facts: [f5]
+    - text: Les contributions aux installations sportives d'importance nationale doivent être réduites.
+      facts: [f6]
+    - text: Les dépenses pour le personnel de l'administration fédérale seront réduites d'ici 2028.
+      facts: [f8]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole riequilibrare entrate e uscite della Confederazione con il pacchetto di sgravio 27.
+      facts: [f1]
+    summary:
+    - text: Il pacchetto prevede un volume di sgravio di 2,4 miliardi nel 2027 e di circa 3 miliardi negli anni 2028 e 2029.
+      facts: [f2]
+    - text: Comprende quasi 60 misure, di cui più della metà richiede modifiche legislative in un atto mantello.
+      facts: [f3]
+    - text: Sono previste, tra l'altro, riduzioni per gli impianti sportivi d'importanza nazionale, la sospensione del finanziamento di Swissinfo e 3Sat dal 2027 e adeguamenti delle condizioni d'impiego del personale federale.
+      facts: [f5, f6, f8]
+    summaryEasy:
+    - text: Il Consiglio federale vuole equilibrare entrate e uscite della Confederazione.
+      facts: [f1]
+    - text: Il pacchetto prevede uno sgravio di 2,4 miliardi nel 2027.
+      facts: [f2]
+    - text: Negli anni 2028 e 2029 sono circa 3 miliardi.
+      facts: [f2]
+    - text: Il pacchetto contiene quasi 60 misure.
+      facts: [f3]
+    - text: La Confederazione sospende il finanziamento di Swissinfo e 3Sat dal 2027.
+      facts: [f5]
+    - text: I contributi per gli impianti sportivi d'importanza nazionale saranno ridotti.
+      facts: [f6]
+    - text: Le uscite per il personale federale saranno ridotte entro il 2028.
+      facts: [f8]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Botschaft zum Entlastungspaket 27 verabschiedet, um die Einnahmen und Ausgaben des Bundes wieder ins Gleichgewicht zu bringen.
+  quote: Das Entlastungspaket ist nötig, um in den kommenden Jahren die Einnahmen und Ausgaben des Bundes wieder ins Gleichgewicht zu bringen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Paket sieht ein Entlastungsvolumen von 2,4 Milliarden im Jahr 2027 sowie rund 3 Milliarden in den Jahren 2028 und 2029 vor.
+  quote: Es umfasst ein Entlastungsvolumen von 2,4 Milliarden im Jahr 2027 und rund 3 Milliarden in den Jahren 2028 und 2029.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Paket umfasst knapp 60 Massnahmen, wovon mehr als die Hälfte Gesetzesänderungen erfordert, die in einem Mantelerlass zusammengefasst werden.
+  quote: Insgesamt umfasst das Paket knapp 60 Massnahmen, von denen mehr als die Hälfte Gesetzesänderungen erfordern. Diese werden in einem Mantelerlass zusammengefasst.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen künftig bis zu 200 Millionen pro Jahr aus der CO2-Abgabe für den Ersatz von Heizungen und Energieeffizienzmassnahmen bei Gebäuden eingesetzt werden.
+  quote: Künftig sollen aus der CO2-Abgabe bis zu 200 Millionen pro Jahr für den Ersatz von Heizungen und Energieeffizienzmassnahmen bei Gebäuden eingesetzt werden können.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bund stellt die Finanzierung von Angeboten wie Swissinfo und 3Sat ab 2027 ein und verzichtet ab 2029 auf finanzielle Beiträge an die SRG für das Auslandangebot.
+  quote: Die Finanzierung von Angeboten wie Swissinfo und 3Sat durch den Bund wird ab 2027 eingestellt, der Beitrag an TV5Monde hingegen erst ab 2029.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant, die Beiträge an Sportanlagen von nationaler Bedeutung (NASAK 5) zu kürzen, während der Bereich Jugend und Sport ausgenommen bleibt.
+  quote: Der Bundesrat hat beschlossen, den Förderbereich Jugend und Sport vollständig von Sparmassnahmen auszunehmen. Stattdessen sollen die Beiträge an Sportanlagen von nationaler Bedeutung (NASAK 5) gekürzt werden.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Einnahmenseite trägt 340 Millionen Franken zum Entlastungsvolumen bei, insbesondere durch die höhere Besteuerung von Kapitalbezügen aus Vorsorgegeldern und die Versteigerung von Importkontingenten in der Landwirtschaft.
+  quote: 340 Millionen Franken trägt die Einnahmenseite bei, insbesondere die höhere Besteuerung der Kapitalbezüge aus Vorsorgegeldern und die Versteigerung der Importkontingente im Bereich der Landwirtschaft.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die Eigenausgaben des Bundes werden bis 2028 um 300 Millionen gekürzt, wovon mindestens 100 Millionen durch Anpassungen bei den Anstellungsbedingungen des Bundespersonals erreicht werden.
+  quote: Die Eigenausgaben des Bundes werden bis 2028 um 300 Millionen gekürzt. Rund 190 Millionen davon entfallen auf die Personalausgaben, wobei mindestens 100 Millionen durch Anpassungen bei den Anstellungsbedingungen des Bundespersonal erreicht werden.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 147 Zeichen, Ziel 120
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: teaser
+    detail: 'nur de: [''27''], nur fr: [''2027'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: b01287b394c3
+    kindHashes:
+      teaser: 2c1b08afed39
+      summary: 8aa6bf658bc3
+      summaryEasy: 96b32bdd7695
+    sentences: 33
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«2,4 Milliarden»: Das Zitat sagt 2,4 Milliarden, nicht 2,4 Milliarden – der Satz hat ein Komma statt Punkt als Dezimaltrennzeichen verwendet. Warte: Das ist nur Schreibweise. Tatsächlich: Der Satz sagt ''2,4 Milliarden'' mit Komma, das Zitat auch. Nein, beides gleich. Verdict: ok.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: '«Die Ausgaben für das Bundespersonal werden bis 2028 gekürzt»: Die Zitate sagen, dass die Eigenausgaben des Bundes insgesamt um 300 Millionen gekürzt werden, davon 190 Millionen bei Personalausgaben. Nicht alle Personalausgaben werden gekürzt, sondern mindestens 100 Millionen durch Anpassungen bei Anstellungsbedingungen. Der Satz behauptet pauschal, die Ausgaben für das Bundespersonal werden gekürzt, was die Zitate so nicht sagen – es sind nur Teile der Personalausgaben betroffen, und Jugend und Sport ist ausgenommen.'
+    usage:
+      inputTokens: 11719
+      outputTokens: 3008
+      seconds: 15.5
+      calls: 6
+      chf: 0.016055
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«des réductions pour les installations sportives»: Der deutsche Satz sagt «Kürzungen bei Sportanlagen», die Übersetzung sagt «réductions pour» (Reduktionen für/zugunsten), was den Gegenstand verändert: es geht um Kürzungen der Beiträge, nicht um Reduktionen zugunsten der Anlagen.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«d''ici 2028»: Der deutsche Satz sagt «bis 2028», was eine Frist bis spätestens 2028 bedeutet; «d''ici 2028» bedeutet «bis spätestens 2028» und ist äquivalent. Kein Befund – doch: Der deutsche Satz sagt «werden gekürzt», die Übersetzung «seront réduites» mit «d''ici 2028». Die Zeitangabe ist im Deutschen nicht explizit als «d''ici»/«bis spätestens» formuliert, aber «bis 2028» entspricht «d''ici 2028». Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«entro il 2028»: Der deutsche Satz nennt keine Jahresfrist für die Kürzung; die Übersetzung fügt ''bis 2028'' hinzu'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:22+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:4f63390f6819d498
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250063
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121011'
+    business: 20240027
+    de:
+      name: Bundesamt für Kultur
+      abbreviation: BAK
+    fr:
+      name: Office fédéral de la culture
+      abbreviation: OFC
+    it:
+      name: Ufficio federale della cultura
+      abbreviation: UFC
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 35789
+    outputTokens: 3641
+    seconds: 47.8
+    calls: 11
+    chf: 0.008614
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [''27''], nur fr: []'
+      sentences: [fr.teaser.1]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«2,4 Milliarden»: Das Zitat sagt 2,4 Milliarden, nicht 2,4 Milliarden – der Satz hat ein Komma statt Punkt als Dezimaltrennzeichen verwendet. Warte: Das ist nur Schreibweise. Tatsächlich: Der Satz sagt ''2,4 Milliarden'' mit Komma, das Zitat auch. Nein, beides gleich. Verdict: ok.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 7
+      detail: '«Die Ausgaben für das Bundespersonal werden bis 2028 gekürzt»: Die Zitate sagen, dass die Eigenausgaben des Bundes insgesamt um 300 Millionen gekürzt werden, davon 190 Millionen bei Personalausgaben. Nicht alle Personalausgaben werden gekürzt, sondern mindestens 100 Millionen durch Anpassungen bei Anstellungsbedingungen. Der Satz behauptet pauschal, die Ausgaben für das Bundespersonal werden gekürzt, was die Zitate so nicht sagen – es sind nur Teile der Personalausgaben betroffen, und Jugend und Sport ist ausgenommen.'
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.1: unverändert, der Befund verlangt eine Änderung)'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [teaser, summary, summaryEasy]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: teaser
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 7
+    previous:
+      teaser:
+      - Der Bundesrat will mit dem Entlastungspaket 27 die Einnahmen und Ausgaben des Bundes wieder ins Gleichgewicht bringen.
+      summary:
+      - Das Paket sieht ein Entlastungsvolumen von 2,4 Milliarden im Jahr 2027 sowie rund 3 Milliarden in den Jahren 2028 und 2029 vor.
+      - Es umfasst knapp 60 Massnahmen, wovon mehr als die Hälfte Gesetzesänderungen in einem Mantelerlass erfordern.
+      - Geplant sind unter anderem Kürzungen bei Sportanlagen von nationaler Bedeutung, die Einstellung der Finanzierung von Swissinfo und 3Sat ab 2027 sowie Anpassungen bei den Anstellungsbedingungen des Bundespersonals.
+      summaryEasy:
+      - Der Bundesrat will die Einnahmen und Ausgaben des Bundes ausgleichen.
+      - Das Paket sieht im Jahr 2027 eine Entlastung von 2,4 Milliarden vor.
+      - In den Jahren 2028 und 2029 sind es rund 3 Milliarden.
+      - Das Paket enthält knapp 60 Massnahmen.
+      - Der Bund stellt die Finanzierung von Swissinfo und 3Sat ab 2027 ein.
+      - Beiträge an Sportanlagen von nationaler Bedeutung sollen gekürzt werden.
+      - Die Ausgaben für das Bundespersonal werden bis 2028 gekürzt.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [''27''], nur fr: [''2027'']'
+      sentences: [fr.teaser.1]
+      changedSentences: 1
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 13856
+        outputTokens: 1217
+        seconds: 14.0
+        calls: 4
+        chf: 0.003258
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5662
+        outputTokens: 1429
+        seconds: 8.0
+        calls: 3
+        chf: 0.007684
+        structuredOutput: json_schema

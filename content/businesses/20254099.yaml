@@ -1,0 +1,343 @@
+# KI-Texte zu Geschäft 25.4099, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254099
+number: '25.4099'
+title:
+  de: Einführung einer Kontrollschildpflicht für Lastenräder und Longtail-Velos
+  fr: Imposer des plaques d'immatriculation pour les vélos cargos et "longtails"
+  it: Obbligo di targa per le cargo bike e le "longtail"
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Kontrollschildpflicht für Lastenräder und Longtail-Velos.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Lastenräder und Longtail-Velos unabhängig von einem elektrischen Antrieb ein Kontrollschild benötigen. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Eine Motion fordert Kontrollschilder für Lastenräder und Longtail-Velos.
+      facts: [f1]
+    - text: Diese müssen mit einem Kontrollschild versehen werden.
+      facts: [f1]
+    - text: Laut Begründung hilft das, Halter besser zu finden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande l'obligation d'une plaque d'immatriculation pour les vélos cargos et « longtails ».
+      facts: [f1]
+    summary:
+    - text: La motion demande que les vélos cargos et « longtails » aient besoin d'une plaque d'immatriculation, indépendamment d'un moteur électrique. Le Conseil fédéral propose le rejet.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Une motion demande des plaques d'immatriculation pour les vélos cargos et « longtails ».
+      facts: [f1]
+    - text: Ceux-ci doivent être munis d'une plaque d'immatriculation.
+      facts: [f1]
+    - text: Selon le développement, cela aide à mieux trouver les détenteurs.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede l'obbligo di targa per le cargo bike e le longtail.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le cargo bike e le longtail richiedano una targa d'immatricolazione, indipendentemente dalla propulsione elettrica. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Una mozione chiede targhe per le cargo bike e le longtail.
+      facts: [f1]
+    - text: Questi devono essere dotati di una targa d'immatricolazione.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò aiuta a trovare meglio i proprietari.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Lastenräder und Longtail-Velos unabhängig von einem elektrischen Antrieb mit einem Kontrollschild versehen werden müssen.
+  quote: Der Bundesrat wird beauftragt, das geltende Recht dahingehend anzupassen, dass Lastenräder und Longtail-Velos mit einem Kontrollschild versehen werden müssen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Identifikation der Halter bei blockierten Trottoirs oder missachteten Verkehrsregeln ohne Kontrollschild nicht möglich ist.
+  quote: Wird etwa ein Trottoir blockiert – das Fussgängerinnen und Fussgängern vorbehalten ist – lässt sich die Halterin oder der Halter des Fahrzeugs nicht identifizieren.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die Immatrikulationspflicht für E-Lastenräder mit einem Gesamtgewicht von mehr als 250 kg bis 450 kg und elektrischem Antrieb bis 25 km/h bereits vorgeschrieben.
+  quote: Der Bundesrat hat in seinem Verordnungsrevisionspaket über den Langsamverkehr vom 13. Dezember 2024 die Immatrikulationspflicht für E-Lastenräder vorgeschrieben. Es handelt sich um die Fahrzeugart der schweren Motorfahrräder mit einem Gesamtgewicht von mehr als 250 kg bis 450 kg und elektrischem Antrieb bis 25 km/h.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass eine Definition von Lastenräder ohne Gewichtskriterien zu Abgrenzungsproblemen und administrativem Aufwand führen würde.
+  quote: Eine Definition von Lastenrädern anders als nach Gewicht würde Abgrenzungsprobleme mit sich bringen. Mit komplexen Vorschriften müsste festgelegt werden, was als Longtail-Bike oder als Cargobike gilt. All dies wäre mit administrativem Aufwand für Konsumentinnen und Konsumenten, die Kantone und das Fahrzeuggewerbe verbunden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f4ad7526806a
+    kindHashes:
+      teaser: f72999b3656c
+      summary: f55b71d0f31f
+      summaryEasy: faec39c9b96d
+    sentences: 18
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«unabhängig von einem elektrischen Antrieb»: Die Zitate sagen nichts über einen elektrischen Antrieb oder dessen Irrelevanz.'
+    usage:
+      inputTokens: 13309
+      outputTokens: 2932
+      seconds: 19.9
+      calls: 9
+      chf: 0.016781
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Secondo la motivazione'' (Laut der Motivazione/Begründung). ''Motivazione'' ist die amtliche italienische Bezeichnung für ''développement'' im Französischen, aber der deutsche Satz verwendet ''Begründung'', nicht ''Motivazione''. Allerdings: Die Übersetzung verwendet ''motivazione'' in der Bedeutung ''Begründung'', was inhaltlich korrekt ist. Bei genauer Prüfung: Der deutsche Text sagt ''Laut Begründung'', der italienische ''Secondo la motivazione''. Da ''motivazione'' die amtliche Übersetzung für ''développement'' ist (nicht für ''Begründung''), aber inhaltlich bedeutet ''motivazione'' hier ''Begründung'', ist dies keine Tatsachenänderung. Warte – die Instruktion sagt: ''Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione».'' Der deutsche Satz sagt ''Begründung'', nicht ''développement''. Die Übersetzung verwendet ''motivazione'' für ''Begründung''. Das ist die korrekte amtliche Bezeichnung im Italienischen für die Begründung eines Vorstosses. Kein Befund.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:24:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:887812bb89d16228
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254099
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23911
+    outputTokens: 1973
+    seconds: 27.2
+    calls: 11
+    chf: 0.005571
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«auch ohne elektrischen Antrieb»: Das Zitat fordert Kontrollschilder für alle Lastenräder und Longtail-Velos, ohne Einschränkung auf nicht-elektrische Antriebe; die Unterscheidung nach Antriebsart steht nirgends.'
+    previous:
+      de.summaryEasy.2: Das gilt auch ohne elektrischen Antrieb.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    previous:
+      summary:
+      - Die Motion fordert, dass Lastenräder und Longtail-Velos unabhängig von einem elektrischen Antrieb ein Kontrollschild benötigen. Der Bundesrat beantragt die Ablehnung.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6853
+        outputTokens: 611
+        seconds: 7.7
+        calls: 3
+        chf: 0.001615
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4644
+        outputTokens: 1084
+        seconds: 6.2
+        calls: 3
+        chf: 0.006038
+        structuredOutput: json_schema

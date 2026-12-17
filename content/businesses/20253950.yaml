@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 25.3950, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253950
+number: '25.3950'
+title:
+  de: Neue Ausschreibung für die UKW-Funkkonzessionen ab 1. Januar 2027
+  fr: Nouvel appel d'offres pour les concessions FM à partir du 1er janvier 2027
+  it: Nuova gara pubblica per le concessioni FM a partire dal 1° gennaio 2027
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat auf die geplante Einstellung des UKW-Rundfunks per 31. Dezember 2026 verzichtet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, bestehende UKW-Funkkonzessionen zu verlängern oder ein neues Ausschreibungsverfahren ab 1. Januar 2027 durchzuführen.
+      facts: [f2]
+    - text: Laut Begründung würde die Einstellung des UKW-Rundfunks private Radiosender gefährden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert den Verzicht auf die Abschaltung des UKW-Rundfunks am 31. Dezember 2026.
+      facts: [f1]
+    - text: Die Motion will eine Verlängerung der Konzessionen oder eine neue Ausschreibung ab 1. Januar 2027.
+      facts: [f2]
+    - text: Laut Begründung wären private Radiosender durch die Abschaltung gefährdet.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral renonce à la désactivation prévue de la FM au 31 décembre 2026.
+      facts: [f1]
+    summary:
+    - text: La motion demande de prolonger les concessions FM actuelles ou de lancer un nouvel appel d'offres à partir du 1er janvier 2027.
+      facts: [f2]
+    - text: Selon le développement, la désactivation de la FM mettrait en péril les radios privées.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande de renoncer à la désactivation de la FM au 31 décembre 2026.
+      facts: [f1]
+    - text: La motion veut une prolongation des concessions ou un nouvel appel d'offres dès le 1er janvier 2027.
+      facts: [f2]
+    - text: Selon le développement, les radios privées seraient mises en péril par la désactivation.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale rinunci alla disattivazione della radiodiffusione FM prevista per il 31 dicembre 2026.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di prorogare le attuali concessioni FM o di indire una nuova gara pubblica a partire dal 1° gennaio 2027.
+      facts: [f2]
+    - text: Secondo la motivazione, la disattivazione della radiodiffusione FM metterebbe a rischio le radio private.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede di non spegnere la radio FM il 31 dicembre 2026.
+      facts: [f1]
+    - text: La mozione vuole prorogare le concessioni o fare una nuova gara dal 1° gennaio 2027.
+      facts: [f2]
+    - text: Secondo la motivazione, lo spegnimento metterebbe a rischio le radio private.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll auf die geplante Einstellung des UKW-Rundfunks per 31. Dezember 2026 verzichten.
+  quote: Der Bundesrat wird beauftragt, auf die Einstellung des UKW-Rundfunks, die derzeit für den 31. Dezember 2026 geplant ist, zu verzichten
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion schlägt vor, bestehende UKW-Funkkonzessionen zu verlängern oder ein neues Ausschreibungsverfahren ab 1. Januar 2027 durchzuführen.
+  quote: stattdessen die aktuellen UKW-Funkkonzessionen zu verlängern oder ein neues Ausschreibungsverfahren für die Zuteilung der UKW-Funkkonzessionen ab 1. Januar 2027 – gegebenenfalls mittels einer Auktion – durchzuführen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Einstellung des UKW-Rundfunks private Radiosender gefährden und die Hörerschaft zu ausländischen Sendern treiben würde.
+  quote: Die Einstellung des UKW-Rundfunks würde die privaten Radiosender gefährden und die Schweizer Hörerschaft dazu veranlassen, auf ausländische Sender auszuweichen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Es wird vorgeschlagen, die Frist für die Einstellung des UKW-Rundfunks mindestens bis Ende 2031 zu verlängern.
+  quote: Die Frist für die Einstellung des UKW-Rundfunks sollte mindestens bis Ende 2031 verlängert und in Abstimmung mit den privaten Radiosendern festgelegt werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat einigten sich die privaten Radioveranstalter und die SRG bereits vor über zehn Jahren auf einen Migrationsplan zur Abschaltung der UKW-Verbreitung spätestens Ende 2024.
+  quote: Bereits vor über zehn Jahren einigten sich die privaten Radioveranstalter zusammen mit der SRG auf einen Migrationsplan und beschlossen, die UKW-Verbreitung spätestens Ende 2024 abzuschalten.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hat 2023 entschieden, die UKW-Funkkonzessionen ein letztes Mal bis Ende 2026 zu verlängern.
+  quote: Der Bundesrat hat 2023 entschieden, die seit 2008 geltenden UKW-Funkkonzessionen ein letztes Mal bis Ende 2026 zu verlängern.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.9, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 752cf8cff93c
+    kindHashes:
+      teaser: 48af017ccb0f
+      summary: 0c5bcee17e9f
+      summaryEasy: f61bb0591e5c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5001
+      outputTokens: 726
+      seconds: 4.6
+      calls: 3
+      chf: 0.005179
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2b2c122ddf040a6a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253950
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12942
+    outputTokens: 1699
+    seconds: 23.2
+    calls: 5
+    chf: 0.003268
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [''1''], nur fr: []'
+      sentences: [fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4]
+      changedSentences: 3

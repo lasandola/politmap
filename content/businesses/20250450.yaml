@@ -1,0 +1,337 @@
+# KI-Texte zu Geschäft 25.450, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250450
+number: '25.450'
+title:
+  de: Finma dem Öffentlichkeitsprinzip unterstellen
+  fr: Le principe de la transparence doit aussi s’appliquer à la Finma
+  it: Subordinare la Finma al principio di trasparenza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, die Finma dem Öffentlichkeitsprinzip zu unterstellen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative schlägt vor, das Bundesgesetz über das Öffentlichkeitsprinzip in der Verwaltung so anzupassen, dass es nur noch für die Schweizerische Nationalbank nicht gilt.
+      facts: [f1]
+    - text: Laut Begründung ist die Finma die einzige Aufsichtsbehörde der Bundesverwaltung, die nicht den allgemeinen Transparenzregeln untersteht.
+      facts: [f2]
+    - text: Die Begründung führt aus, dass bestehende Ausnahmen im Gesetz ausreichen würden, um Geschäfts- und Berufsgeheimnisse zu schützen.
+      facts: [f3]
+    - text: Laut Begründung wird die Notfusion von Credit Suisse und UBS als Beleg für die notwendige Sichtbarkeit der Finma-Tätigkeit genannt.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will mehr Transparenz bei der Finma.
+      facts: [f1, f2]
+    - text: Das Gesetz über das Öffentlichkeitsprinzip soll für die Finma gelten.
+      facts: [f1]
+    - text: Nur für die Schweizerische Nationalbank soll das Gesetz weiterhin nicht gelten.
+      facts: [f1]
+    - text: Laut Begründung sollen Geheimnisse durch bestehende Ausnahmen im Gesetz geschützt werden.
+      facts: [f3]
+    - text: Die Notfusion von Credit Suisse und UBS zeigt laut Begründung die Notwendigkeit.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande de soumettre la Finma au principe de la transparence.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire propose d'adapter la loi sur la transparence afin qu'elle ne s'applique plus seulement à la Banque nationale suisse.
+      facts: [f1]
+    - text: Selon le développement, la Finma est l'unique autorité de surveillance de l'administration fédérale qui n'est pas soumise aux règles générales en matière de transparence.
+      facts: [f2]
+    - text: Le développement expose que les exceptions prévues dans la loi seraient suffisantes pour protéger les secrets d'affaires et les secrets professionnels.
+      facts: [f3]
+    - text: Selon le développement, la fusion d'urgence de Credit Suisse et d'UBS est citée comme preuve de la visibilité nécessaire de l'activité de la Finma.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut plus de transparence à la Finma.
+      facts: [f1, f2]
+    - text: La loi sur la transparence doit s'appliquer à la Finma.
+      facts: [f1]
+    - text: La loi ne doit plus s'appliquer seulement à la Banque nationale suisse.
+      facts: [f1]
+    - text: Selon le développement, des exceptions dans la loi doivent protéger les secrets.
+      facts: [f3]
+    - text: La fusion d'urgence de Credit Suisse et UBS montre cette nécessité selon le développement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di subordinare la Finma al principio di trasparenza.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare propone di adattare la legge federale sul principio di trasparenza dell'amministrazione affinché non si applichi più solo alla Banca nazionale svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, la Finma è l'unica autorità di vigilanza dell'amministrazione federale a non essere soggetta alle norme generali di trasparenza.
+      facts: [f2]
+    - text: La motivazione spiega che le eccezioni esistenti nella legge sarebbero sufficienti per proteggere i segreti d'affari e professionali.
+      facts: [f3]
+    - text: Secondo la motivazione, la fusione d'urgenza di Credit Suisse e UBS è citata come prova della necessaria visibilità delle attività della Finma.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole più trasparenza presso la Finma.
+      facts: [f1, f2]
+    - text: La legge sul principio di trasparenza deve valere per la Finma.
+      facts: [f1]
+    - text: La legge non deve valere solo per la Banca nazionale svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, i segreti devono essere protetti da eccezioni già presenti nella legge.
+      facts: [f3]
+    - text: La fusione d'urgenza di Credit Suisse e UBS mostra la necessità, secondo la motivazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative schlägt vor, das Bundesgesetz über das Öffentlichkeitsprinzip in der Verwaltung so anzupassen, dass es nur noch für die Schweizerische Nationalbank nicht gilt.
+  quote: Das Gesetz gilt nicht für die Schweizerische Nationalbank.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die FINMA die einzige Aufsichtsbehörde der Bundesverwaltung ist, die nicht den allgemeinen Transparenzregeln untersteht.
+  quote: Die Finanzmarktaufsicht (FINMA) ist als einzige zur Bundesverwaltung gehörende Aufsichtsbehörde von den allgemein gültigen Transparenzregeln ausgenommen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung könnten die bestehenden Ausnahmen im Öffentlichkeitsgesetz ausreichen, um Geschäfts- und Berufsgeheimnisse der Finma zu schützen.
+  quote: Die im Öffentlichkeitsgesetz verankerten Ausnahmen würden reichen, um die Geheimhaltung von Tätigkeitsbereichen der Finma, die dem Geschäfts- und Berufsgeheimnis unterliegen, zu wahren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf die Notfusion von Credit Suisse und UBS als Beleg für die notwendige Sichtbarkeit der FINMA-Tätigkeit.
+  quote: Die Ereignisse rund um die Notfusion der Credit Suisse und der UBS zeigen deutlich, wie wichtig es ist, der Tätigkeit der FINMA mehr Sichtbarkeit zu geben.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 5
+    detail: Notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 614 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 609 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: f2d9e46b5234
+    kindHashes:
+      teaser: 868dafeab8f2
+      summary: 901b16da36c6
+      summaryEasy: d0012c2cd59d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5406
+      outputTokens: 1247
+      seconds: 13.2
+      calls: 3
+      chf: 0.006985
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«ne s''applique plus seulement à la Banque nationale suisse»: Der deutsche Satz sagt, das Gesetz soll nur noch für die SNB nicht gelten (nur die SNB ist ausgenommen). Die Übersetzung sagt, es gelte nicht mehr nur für die SNB (die SNB wäre nicht mehr die einzige Ausnahme, sondern es gälte für niemanden oder für mehrere).'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«ne doit plus s''appliquer seulement à la Banque nationale suisse»: Der deutsche Satz sagt, nur für die SNB soll das Gesetz weiterhin nicht gelten (alle anderen, einschliesslich Finma, sollen unter das Gesetz fallen). Die Übersetzung sagt, das Gesetz gelte nicht mehr nur für die SNB (die SNB wäre nicht mehr die einzige, für die es gilt oder nicht gilt).'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«exceptions dans la loi»: Der deutsche Satz sagt ''bestehende Ausnahmen'', die Übersetzung sagt nur ''des exceptions'' ohne ''bestehende/bestehenden''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«non deve valere solo per la Banca nazionale svizzera»: Der deutsche Satz sagt, das Gesetz soll NUR für die SNB nicht gelten (Ausnahme bleibt). Der italienische Satz sagt, das Gesetz soll NICHT NUR für die SNB gelten (d.h. auch für andere), was die Bedeutung umkehrt.'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:608111980b31cc25
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250450
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121084'
+    business: 20260021
+    de:
+      name: Nachrichtendienst des Bundes
+      abbreviation: NDB
+    fr:
+      name: Service de renseignement de la Confédération
+      abbreviation: SRC
+    it:
+      name: Servizio delle attività informative della Confederazione
+      abbreviation: SIC
+  usage:
+    inputTokens: 9243
+    outputTokens: 1577
+    seconds: 18.9
+    calls: 5
+    chf: 0.002479
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,376 @@
+# KI-Texte zu Geschäft 17.523, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20170523
+number: '17.523'
+title:
+  de: Ermöglichung von Doppelnamen bei der Heirat
+  fr: Autoriser le double nom en cas de mariage
+  it: Possibilità di portare il doppio cognome dopo il matrimonio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Heiratswillige nach der Eheschliessung Doppelnamen tragen können.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Gesetzesänderung, um Heiratswilligen das Tragen von Doppelnamen nach der Eheschliessung zu ermöglichen.
+      facts: [f1]
+    - text: Die Rechtskommission des Nationalrates schlägt vor, dass Ehegatten oder eingetragene Partner unabhängig voneinander sowie Kinder auf Wunsch der Eltern einen Doppelnamen tragen können.
+      facts: [f2, f3]
+    - text: Die Vorlage sieht vor, dass bereits verheiratete Personen, Partner in eingetragenen Partnerschaften sowie minderjährige Kinder nachträglich einen Doppelnamen bilden können.
+      facts: [f4]
+    - text: Der Bundesrat begrüsst den Vorschlag der Rechtskommission des Nationalrates und regt an, dass Ehegatten die Reihenfolge der Namen selbst wählen können.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Paare sollen nach der Hochzeit Doppelnamen tragen können.
+      facts: [f1]
+    - text: Auch Kinder sollen auf Wunsch der Eltern einen Doppelnamen erhalten.
+      facts: [f3]
+    - text: Bereits verheiratete Personen und minderjährige Kinder sollen dies nachträglich tun können.
+      facts: [f4]
+    - text: Der Bundesrat begrüsst den Vorschlag der Rechtskommission des Nationalrates.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les personnes qui se marient puissent porter un double nom.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande une modification de la loi pour permettre aux personnes qui se marient de porter un double nom après le mariage.
+      facts: [f1]
+    - text: La Commission des affaires juridiques Conseil national propose que les époux ou les partenaires enregistrés puissent porter un double nom indépendamment l'un de l'autre et que les enfants puissent en porter un sur souhait des parents.
+      facts: [f2, f3]
+    - text: Le projet prévoit que les personnes déjà mariées, les partenaires dans des partenariats enregistrés ainsi que les enfants mineurs puissent former a posteriori un double nom.
+      facts: [f4]
+    - text: Le Conseil fédéral accueille favorablement la proposition de la Commission des affaires juridiques Conseil national et suggère que les époux puissent choisir eux-mêmes l'ordre des noms.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer la loi.
+      facts: [f1]
+    - text: Les couples devraient pouvoir porter des doubles noms après le mariage.
+      facts: [f1]
+    - text: Les enfants devraient aussi pouvoir avoir un double nom sur souhait des parents.
+      facts: [f3]
+    - text: Les personnes déjà mariées et les enfants mineurs devraient pouvoir le faire a posteriori.
+      facts: [f4]
+    - text: Le Conseil fédéral accueille favorablement la proposition de la Commission des affaires juridiques Conseil national.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che chi intende sposarsi possa portare il doppio cognome dopo il matrimonio.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare richiede una modifica di legge per consentire a chi intende sposarsi di portare il doppio cognome dopo il matrimonio.
+      facts: [f1]
+    - text: La Commissione degli affari giuridici del Consiglio nazionale propone che i coniugi o i partner registrati possano portare un doppio cognome indipendentemente l'uno dall'altro e che ciò sia possibile anche per i figli, se i genitori lo desiderano.
+      facts: [f2, f3]
+    - text: Il progetto prevede che le persone già coniugate, i partner in un'unione domestica registrata e i figli minorenni possano formare a posteriori un doppio cognome.
+      facts: [f4]
+    - text: Il Consiglio federale accoglie la proposta della Commissione degli affari giuridici del Consiglio nazionale e suggerisce che i coniugi possano scegliere autonomamente l'ordine dei cognomi.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una modifica della legge.
+      facts: [f1]
+    - text: Le coppie dovrebbero poter portare il doppio cognome dopo il matrimonio.
+      facts: [f1]
+    - text: Anche i figli dovrebbero ricevere un doppio cognome se i genitori lo desiderano.
+      facts: [f3]
+    - text: Anche chi è già sposato e i figli minorenni dovrebbero poterlo fare a posteriori.
+      facts: [f4]
+    - text: Il Consiglio federale accoglie la proposta della Commissione degli affari giuridici del Consiglio nazionale.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Gesetzesänderung, um Heiratswilligen das Tragen von Doppelnamen nach der Eheschliessung zu ermöglichen.
+  quote: Heiratswilligen sei durch eine entsprechende Gesetzesänderung zu ermöglichen, nach der Eheschliessung künftig auch Doppelnamen tragen zu können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Rechtskommission des Nationalrates schlägt vor, dass Ehegatten oder eingetragene Partner unabhängig voneinander einen Doppelnamen tragen können.
+  quote: Nebst den bestehenden Möglichkeiten der Namensführung soll es neu möglich sein, dass sich die Ehegatten oder die eingetragenen Partnerinnen oder Partner unabhängig voneinander entscheiden können, einen Doppelnamen zu tragen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Vorlage der Rechtskommission des Nationalrates sollen Kinder einen Doppelnamen aus den Namen der Eltern tragen können, sofern die Eltern dies wünschen.
+  quote: Die Kinder sollen einen Doppelnamen tragen können, der sich aus den Namen der Eltern zusammensetzt, wenn die Eltern das wünschen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, dass bereits verheiratete Personen, Partner in eingetragenen Partnerschaften sowie minderjährige Kinder nachträglich einen Doppelnamen bilden können.
+  quote: Durch eine einfache Erklärung sollen auch bereits verheiratete oder in einer eingetragenen Partnerschaft lebende Personen sowie die minderjährigen Kinder verheirateter und unverheirateter Eltern die Möglichkeit erhalten, gestützt auf das Übergangsrecht nachträglich einen Doppelnamen nach neuem Recht zu bilden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat unterstützt die Wiedereinführung von Doppelnamen für Ehepartner sowie für Kinder, unabhängig vom Familienstand der Eltern.
+  quote: Ehepartnerinnen und Ehepartner sollen künftig wieder einen Doppelnamen tragen dürfen. Der Bundesrat begrüsst in seiner Stellungnahme vom 24. Januar 2024 den entsprechenden Vorschlag der Rechtskommission des Nationalrats (RK-N). Neu sollen auch die Kinder einen Doppelnamen tragen können, unabhängig davon, ob ihre Eltern miteinander verheiratet sind.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat regt an, dass die Ehegatten die Reihenfolge der Doppelnamen selbst wählen können.
+  quote: So soll es beispielsweise möglich sein, die Reihenfolge der Doppelnamen den Ehegatten zu überlassen. Jeder Ehegatte könnte für sich entscheiden, welcher der erste und welcher der zweite Name sein soll.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 659 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 744 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 743 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 2887353eb71f
+    kindHashes:
+      teaser: 05f885e6ddc6
+      summary: 5dc9af411ce8
+      summaryEasy: b6f8ae9d0e03
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«regt an»: Die Zitate sagen, dass der Bundesrat den Vorschlag begrüsst und dass die Reihenfolge den Ehegatten überlassen werden soll; nicht dass der Bundesrat dies anregt. Die Formulierung «regt an» ist eine Zuschreibung, die so nicht in den Zitaten steht.'
+    usage:
+      inputTokens: 20827
+      outputTokens: 11151
+      seconds: 75.8
+      calls: 11
+      chf: 0.045949
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«indépendamment l''un de l''autre»: Der deutsche Satz sagt nur ''unabhängig voneinander'', was im Kontext bedeutet, dass Ehegatten und eingetragene Partner jeweils für sich einen Doppelnamen tragen können; die französische Übersetzung fügt ''indépendamment l''un de l''autre'' hinzu, was eine wechselseitige Unabhängigkeit suggeriert, die im Deutschen nicht explizit ausgedrückt ist. Allerdings: ''unabhängig voneinander'' bedeutet im Deutschen tatsächlich, dass jeder Partner unabhängig vom anderen entscheiden kann. Nach genauer Prüfung: keine neue Tatsache. Korrektur: ok'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«i partner registrati»: Der deutsche Satz sagt ''eingetragene Partner'', aber die Übersetzung fügt ''registrati'' hinzu, was im Deutschen nicht explizit steht – allerdings ist ''eingetragen'' = ''registrato'' korrekt. Kein Befund. Warte: ''registrati'' ist korrekte Übersetzung von ''eingetragen''. Prüfung: ''unabhängig voneinander'' = ''indipendentemente l''uno dall''altro'' – korrekt. ''Kinder auf Wunsch der Eltern'' = ''figli, se i genitori lo desiderano'' – korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«unione domestica registrata»: Der deutsche Satz sagt ''eingetragenen Partnerschaften'', die Übersetzung sagt ''unione domestica registrata'' (eingetragene häusliche Gemeinschaft), was ein anderer Begriff ist als ''eingetragene Partnerschaft''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«chi è già sposato»: Der deutsche Satz sagt ''Bereits verheiratete Personen'', die Übersetzung sagt ''chi è già sposato'' (wer bereits verheiratet ist). Prüfung: ''Personen'' fehlt, aber ''chi'' = ''wer'' ist korrekt. Kein Befund. Warte: ''Bereits verheiratete Personen und minderjährige Kinder'' vs ''chi è già sposato e i figli minorenni''. ''Personen'' ist weggelassen, aber das ändert nichts. Kein Befund. Nein, warte: ''Partner in eingetragenen Partnerschaften'' fehlt komplett! Der deutsche Satz nennt ''Bereits verheiratete Personen'' (und implizit die Partner), aber der deutsche Originalsatz lautet: ''Bereits verheiratete Personen, Partner in eingetragenen Partnerschaften sowie minderjährige Kinder''. Die Übersetzung sagt nur ''chi è già sposato e i figli minorenni'' – die Partner in eingetragenen Partnerschaften fehlen! Das ist ''omission''.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:04+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:6d5d210a555cd9f2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20170523
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 31610
+    outputTokens: 3501
+    seconds: 43.9
+    calls: 11
+    chf: 0.007722
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Die Rechtskommission des Nationalrates schlägt vor»: Die Zitate stammen aus der Geschäftsschilderung/initialSituation, nicht aus einem Vorschlag der Rechtskommission des Nationalrates. Der Bundesrat begrüsst erst ''den entsprechenden Vorschlag der Rechtskommission des Nationalrats'' in seiner Stellungnahme, die Rechtskommission selbst wird nicht als Urheber dieser konkreten Formulierungen genannt.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Der Bundesrat unterstützt die Wiedereinführung und regt an»: Der Bundesrat begrüsst den Vorschlag der Rechtskommission, aber die Regelung zur freien Wahl der Reihenfolge der Namen stammt aus der Geschäftsschilderung als Beispiel (''beispielsweise''), nicht als eigene Regelung des Bundesrats. Der Bundesrat ''regt'' dies nicht selbst an.'
+    previous:
+      de.summary.2: Die Rechtskommission des Nationalrates schlägt vor, dass Ehegatten oder eingetragene Partner sowie Kinder einen Doppelnamen tragen können.
+      de.summary.4: Der Bundesrat unterstützt die Wiedereinführung und regt an, dass Ehegatten die Reihenfolge der Namen selbst wählen können.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summary.4, it.summary.2, it.summary.4]
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summary:
+      - Die parlamentarische Initiative fordert eine Gesetzesänderung, um das Tragen von Doppelnamen nach der Eheschliessung zu ermöglichen.
+      - Es wird vorgeschlagen, dass Ehegatten oder eingetragene Partner sowie Kinder einen Doppelnamen tragen können.
+      - Die Vorlage sieht vor, dass bereits verheiratete Personen, Partner in eingetragenen Partnerschaften sowie minderjährige Kinder dies nachträglich tun können.
+      - Der Bundesrat unterstützt die Wiedereinführung; zudem soll es beispielsweise möglich sein, die Reihenfolge der Namen selbst zu wählen.
+      summaryEasy:
+      - Eine parlamentarische Initiative will eine Änderung im Gesetz.
+      - Paare sollen nach der Hochzeit Doppelnamen tragen können.
+      - Auch Kinder sollen einen Doppelnamen aus den Namen der Eltern tragen können.
+      - Bereits verheiratete Personen und Kinder sollen dies nachträglich tun können.
+      - Der Bundesrat unterstützt diesen Vorschlag.
+      - Die Ehepartner sollen die Reihenfolge der Namen selbst wählen können.
+    accepted: true
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8693
+        outputTokens: 1096
+        seconds: 14.7
+        calls: 3
+        chf: 0.002177
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7155
+        outputTokens: 1878
+        seconds: 10.9
+        calls: 4
+        chf: 0.009927
+        structuredOutput: json_schema

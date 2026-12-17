@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 24.331, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240331
+number: '24.331'
+title:
+  de: Finanzielle Unterstützung für Imkerinnen und Imker bei geoklimatischen Ausnahmebedingungen
+  fr: Soutien financier direct aux apiculteurs et apicultrices lors de situations géoclimatiques exceptionnelles
+  it: Sostegno finanziario diretto agli apicoltori in situazioni geoclimatiche eccezionali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Jura fordert finanzielle Unterstützung für Imkerinnen und Imker bei geoklimatischen Ausnahmebedingungen.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Jura verlangt finanzielle Unterstützung für Imkerinnen und Imker, etwa durch Subventionen für den Kauf von Zucker zur Fütterung von Honigbienen bei geoklimatischen Ausnahmebedingungen.
+      facts: [f1]
+    - text: Laut Begründung erhält die Imkerei in der Schweiz derzeit keine Direktzahlungen.
+      facts: [f3]
+    - text: Die Begründung führt an, dass geoklimatische Bedingungen die Honigbienen daran hinderten, Nahrungsressourcen zu sammeln.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Kanton Jura fordert Geld für Imkerinnen und Imker.
+      facts: [f1]
+    - text: Das Geld soll für Zucker zum Füttern von Bienen sein.
+      facts: [f1]
+    - text: Dies gilt bei besonderen Wetterbedingungen.
+      facts: [f1]
+    - text: Laut Begründung gibt es derzeit keine Direktzahlungen für die Imkerei.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le Jura demande un soutien financier pour les apiculteurs et apicultrices lors de situations géoclimatiques exceptionnelles.
+      facts: [f1]
+    summary:
+    - text: Le Jura demande un soutien financier pour les apiculteurs et apicultrices, par exemple via des subsides pour l'achat de sucre pour le nourrissement des abeilles mellifères lors de situations géoclimatiques exceptionnelles.
+      facts: [f1]
+    - text: Selon le développement, l'apiculture en Suisse ne bénéficie actuellement d'aucun paiement direct.
+      facts: [f3]
+    - text: Selon le développement, des conditions géoclimatiques ont empêché les abeilles mellifères de récolter des ressources alimentaires.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Jura demande de l'argent pour les apiculteurs et apicultrices.
+      facts: [f1]
+    - text: L'argent doit servir à acheter du sucre pour nourrir les abeilles.
+      facts: [f1]
+    - text: Cela concerne des conditions météorologiques particulières.
+      facts: [f1]
+    - text: Selon le développement, il n'y a pas de paiements directs pour l'apiculture.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Cantone del Giura chiede un sostegno finanziario agli apicoltori in situazioni geoclimatiche eccezionali.
+      facts: [f1]
+    summary:
+    - text: Il Cantone del Giura chiede un sostegno finanziario agli apicoltori, ad esempio tramite sussidi per l'acquisto dello zucchero necessario al nutrimento di api mellifere in situazioni geoclimatiche avverse.
+      facts: [f1]
+    - text: Secondo la motivazione, l'apicoltura in Svizzera non beneficia attualmente di alcun pagamento diretto.
+      facts: [f3]
+    - text: Secondo la motivazione, le condizioni geoclimatiche hanno impedito alle api mellifere di raccogliere risorse alimentari.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Cantone del Giura chiede denaro per gli apicoltori.
+      facts: [f1]
+    - text: Il denaro serve per lo zucchero per nutrire le api.
+      facts: [f1]
+    - text: Questo vale in caso di condizioni meteo particolari.
+      facts: [f1]
+    - text: Secondo la motivazione, non ci sono pagamenti diretti per l'apicoltura.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Kanton Jura fordert finanzielle Unterstützung für Imkerinnen und Imker, etwa durch Subventionen für den Kauf von Zucker zur Fütterung von Honigbienen bei geoklimatischen Ausnahmebedingungen.
+  quote: fordert der Kanton Jura die Bundesversammlung auf, den Imkerinnen und Imkern finanzielle Unterstützung, beispielsweise in Form von Subventionen, zu gewähren für den Kauf von Zucker, wenn dieser aufgrund der geoklimatischen Bedingungen an Honigbienen verfüttert werden muss, um deren Überleben sicherzustellen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass klimatische Faktoren im Jahr 2021, wie Frühjahrsfrost und starke Niederschläge, die Honigbienen daran hinderten, Nahrungsressourcen zu sammeln.
+  quote: All diese klimatischen Faktoren hinderten die Honigbienen daran, die benötigten Nahrungsressourcen zu sammeln.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung erhält die Imkerei in der Schweiz derzeit keine Direktzahlungen.
+  quote: Die Imkerei erhält in der Schweiz jedoch keine Direktzahlungen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung weist darauf hin, dass nur 5 Prozent der Imkerinnen und Imker primär von den Einnahmen aus der Imkerei leben.
+  quote: In der Schweiz leben jedoch nur 5 Prozent der Imkerinnen und Imker in erster Linie von den Einnahmen aus der Imkerei, 95 Prozent gehen dieser Leidenschaft neben ihrer beruflichen Tätigkeit nach.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Gemäss einer Agroscope-Studie von 2017 wird der direkte ökonomische Wert der Kulturpflanzenbestäubung durch Insekten in der Schweiz auf 342 Millionen Franken jährlich geschätzt.
+  quote: Laut einer Studie von Agroscope aus dem Jahr 2017 wird der gesamte direkte ökonomische Wert der Kulturpflanzenbestäubung durch Insekten für die Schweiz auf 342 Millionen Franken pro Jahr geschätzt.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: be38f0fec133
+    kindHashes:
+      teaser: 38defc6c29b3
+      summary: 300fe6157254
+      summaryEasy: 59045674dcd0
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«geoklimatische Bedingungen»: Die Zitate sprechen von ''klimatischen Faktoren'', nicht von ''geoklimatischen Bedingungen''.'
+    usage:
+      inputTokens: 10498
+      outputTokens: 2255
+      seconds: 30.1
+      calls: 6
+      chf: 0.013064
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«météorologiques»: Der deutsche Satz sagt «besondere Wetterbedingungen» als Übersetzung von «geoklimatischen Ausnahmebedingungen», «météorologiques» beschränkt auf meteorologisch/wetterlich, während «géoclimatiques» geoklimatisch (geologisch-klimatisch) bedeutet'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«situazioni geoclimatiche avverse»: Der deutsche Satz sagt «geoklimatischen Ausnahmebedingungen», nicht «avverse» (ungünstig/besorgniserregend).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«condizioni meteo particolari»: Der deutsche Satz sagt «besondere Wetterbedingungen», was «condizioni meteorologiche particolari» wäre; «meteo» ist umgangssprachlich, aber im Sinne der Prüfung ist die Bedeutung identisch. Jedoch: «geoklimatisch» im Deutschen ist präziser als nur «meteo». Dennoch keine Tatsachenänderung. Warte – der deutsche Original im Geschäft ist «geoklimatischen Ausnahmebedingungen», hier im summaryEasy ist es «besondere Wetterbedingungen», das ist bereits eine Vereinfachung im Deutschen selbst. Die Übersetzung folgt dem deutschen summaryEasy-Satz. verdict: ok'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:24:40+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:1a6ba75ce4e61ce0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240331
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  usage:
+    inputTokens: 18388
+    outputTokens: 1859
+    seconds: 30.2
+    calls: 9
+    chf: 0.004421
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 2021'
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«klimatische Faktoren»: Die Zitate sprechen von ''geoklimatischen Bedingungen'' und ''klimatischen Faktoren'', nicht von rein ''klimatischen Faktoren''. Der Satz lässt den geologischen/geografischen Aspekt (''geo-'') weg.'
+    previous:
+      de.summary.3: Die Begründung führt an, dass klimatische Faktoren die Honigbienen daran hinderten, Nahrungsressourcen zu sammeln.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Der Kanton Jura verlangt finanzielle Unterstützung für Imkerinnen und Imker, etwa durch Subventionen für den Kauf von Zucker zur Fütterung von Honigbienen bei geoklimatischen Ausnahmebedingungen.
+      - Laut Begründung erhält die Imkerei in der Schweiz derzeit keine Direktzahlungen.
+      - Die Begründung führt an, dass geoklimatische Bedingungen die Honigbienen daran hinderten, Nahrungsressourcen zu sammeln.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1907
+        outputTokens: 279
+        seconds: 3.5
+        calls: 1
+        chf: 0.000493
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

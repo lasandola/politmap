@@ -1,0 +1,317 @@
+# KI-Texte zu Geschäft 25.3104, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253104
+number: '25.3104'
+title:
+  de: Strategie für den Umgang mit kriminellen minderjährigen Asylsuchenden
+  fr: Stratégie de prise en charge des requérants d'asile mineurs délinquants
+  it: Strategia per gestire i richiedenti l'asilo minorenni criminali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Strategie für den Umgang mit kriminellen minderjährigen Asylsuchenden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine Strategie für den Umgang mit kriminellen minderjährigen Asylsuchenden entwickelt.
+      facts: [f1]
+    - text: Laut Begründung sind eine einheitliche Umsetzung von Massnahmen sowie ein integriertes Rückführungsmanagement das Ziel.
+      facts: [f3]
+    - text: Laut Begründung stieg die Zahl unbegleiteter minderjähriger Asylsuchender von rund 400 im Jahr 2018 auf über 3200 im Jahr 2023.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Strategie für kriminelle minderjährige Asylsuchende.
+      facts: [f1]
+    - text: Laut Begründung sollen die Massnahmen einheitlich sein.
+      facts: [f3]
+    - text: Laut Begründung ist auch ein Rückführungsmanagement ein Ziel.
+      facts: [f3]
+    - text: Laut Begründung gab es 2018 rund 400 unbegleitete minderjährige Asylsuchende.
+      facts: [f2]
+    - text: Laut Begründung waren es 2023 über 3200.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une stratégie de prise en charge des requérants d'asile mineurs délinquants.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore une stratégie de prise en charge des requérants d'asile mineurs délinquants.
+      facts: [f1]
+    - text: Selon le développement, l'objectif est d'assurer une mise en œuvre harmonisée des mesures ainsi qu'une gestion coordonnée des retours.
+      facts: [f3]
+    - text: Selon le développement, le nombre de requérants d'asile mineurs non accompagnés est passé d'environ 400 en 2018 à plus de 3200 en 2023.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande une stratégie pour les requérants d'asile mineurs délinquants.
+      facts: [f1]
+    - text: Selon le développement, les mesures doivent être uniformes.
+      facts: [f3]
+    - text: Selon le développement, une gestion des retours est aussi un objectif.
+      facts: [f3]
+    - text: Selon le développement, il y avait environ 400 mineurs non accompagnés en 2018.
+      facts: [f2]
+    - text: Selon le développement, ils étaient plus de 3200 en 2023.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede una strategia per gestire i richiedenti l'asilo minorenni criminali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori una strategia per gestire i richiedenti l'asilo minorenni criminali.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obiettivo è garantire un'attuazione uniforme delle misure e una gestione integrata dei rimpatri.
+      facts: [f3]
+    - text: Secondo la motivazione, il numero di richiedenti l'asilo minorenni non accompagnati è aumentato da circa 400 nel 2018 a oltre 3200 nel 2023.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede una strategia per i richiedenti l'asilo minorenni criminali.
+      facts: [f1]
+    - text: Secondo la motivazione, le misure devono essere uniformi.
+      facts: [f3]
+    - text: Secondo la motivazione, l'obiettivo è anche una gestione dei rimpatri.
+      facts: [f3]
+    - text: Secondo la motivazione, nel 2018 c'erano circa 400 richiedenti l'asilo minorenni non accompagnati.
+      facts: [f2]
+    - text: Secondo la motivazione, nel 2023 erano oltre 3200.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine Strategie für den Umgang mit kriminellen minderjährigen Asylsuchenden entwickeln.
+  quote: Der Bundesrat wird beauftragt, eine Strategie für den Umgang mit kriminellen minderjährigen Asylsuchenden zu erarbeiten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zahl unbegleiteter minderjähriger Asylsuchender von rund 400 im Jahr 2018 auf über 3200 im Jahr 2023 gestiegen ist.
+  quote: Während es im Jahr 2018 in der ganzen Schweiz rund 400 UMAs waren, waren es im Jahr 2023 über 3200.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der geforderten Strategie ist eine einheitliche Umsetzung von Massnahmen sowie ein integriertes Rückführungsmanagement.
+  quote: Ziel ist eine einheitliche Umsetzung der Massnahmen sowie ein integriertes Rückführungsmanagement.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll ab Sommer 2025 eine nationale Task Force in einem 12-monatigen Pilotprojekt die Sicherheitslage betreffend kriminelle Intensivtäter aus dem Asyl- und Ausländerbereich verbessern.
+  quote: Ab Sommer 2025 wird in einem 12-monatigen Pilotprojekt, eine national agierende Task Force von Bund und Kantonen das Ziel verfolgen, die Sicherheitslage betreffend kriminelle Intensivtäter aus dem Asyl- und Ausländerbereich zu verbessern.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Der Bundesrat beantragt die Annahme der Motion.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 29a0489bbaa9
+    kindHashes:
+      teaser: 550256294be4
+      summary: 4060be009a7e
+      summaryEasy: 51b150f49162
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5268
+      outputTokens: 1327
+      seconds: 7.7
+      calls: 3
+      chf: 0.007142
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ainsi qu''une gestion coordonnée des retours»: Der deutsche Satz sagt «ein integriertes Rückführungsmanagement», die Übersetzung sagt «und ein koordiniertes Rückkehrmanagement» – «integriert» vs. «koordiniert» ist zwar Nuance, aber «ainsi que» stellt es als zusätzliches Element dar, während der deutsche Satz beides als gleichwertige Ziele nennt. Allerdings: Die wesentliche Abweichung ist, dass «integriert» zu «coordonnée» wird, was eine andere Nuance ist. Bei genauerem Hinsehen: Der deutsche Satz nennt zwei Dinge als Ziel: «einheitliche Umsetzung von Massnahmen» sowie «integriertes Rückführungsmanagement». Der französische Satz sagt «mise en œuvre harmonisée des mesures ainsi qu''une gestion coordonnée des retours». «Ainsi que» entspricht «sowie», «harmonisée» entspricht «einheitlich», «coordonnée» statt «integriert» ist Nuance. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«anche»: Der deutsche Satz sagt nicht «auch», sondern stellt das Rückführungsmanagement als eines von zwei gleichberechtigten Zielen dar, nicht als zusätzliches.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b44d08f93b0ae7bf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253104
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10254
+    outputTokens: 1805
+    seconds: 21.7
+    calls: 5
+    chf: 0.002773
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

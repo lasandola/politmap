@@ -1,0 +1,337 @@
+# KI-Texte zu Geschäft 21.3909, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20213909
+number: '21.3909'
+title:
+  de: Keine Bonuszahlungen für systemrelevante Banken
+  fr: Banques d'importance systémique. Interdire le versement de primes aux étages supérieurs de la hiérarchie
+  it: Nessun pagamento di bonus per le banche di rilevanza sistemica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Verbot von Bonuszahlungen für das oberste Organ und die Geschäftsführung systemrelevanter Banken.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die gesetzlichen Grundlagen so anzupassen, dass systemrelevante Banken keine Bonuszahlungen an das oberste Organ und verantwortliche Personen der Geschäftsführung leisten dürfen.
+      facts: [f1]
+    - text: Laut Begründung fördern bonusgetriebene Anreizsysteme eine aggressive Risikokultur.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass ein absolutes Verbot einen einschneidenden Eingriff in die Wirtschaftsfreiheit darstellen würde.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will Bonuszahlungen für systemrelevante Banken verbieten.
+      facts: [f1]
+    - text: Das Verbot soll für die Geschäftsführung und das oberste Organ gelten.
+      facts: [f1]
+    - text: Laut Begründung führen Boni zu einer riskanten Kultur.
+      facts: [f2]
+    - text: Der Bundesrat sieht darin einen zu starken Eingriff in die Wirtschaftsfreiheit.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande d'interdire le versement de primes aux banques d'importance systémique.
+      facts: [f1]
+    summary:
+    - text: La motion demande de modifier le droit de manière à interdire le versement de primes à l'organe suprême et aux membres des directions opérationnelle et stratégique des banques d'importance systémique.
+      facts: [f1]
+    - text: Selon le développement, les systèmes d'incitation à base de primes favorisent une prise de risques agressive.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis qu'une interdiction absolue porterait une atteinte majeure à la liberté économique.
+      facts: [f5]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut interdire les primes pour les banques d'importance systémique.
+      facts: [f1]
+    - text: L'interdiction concerne la direction et l'organe suprême.
+      facts: [f1]
+    - text: Selon le développement, les primes mènent à une culture risquée.
+      facts: [f2]
+    - text: Le Conseil fédéral y voit un trop fort impact sur la liberté économique.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede il divieto di pagamento di bonus per l'organo superiore e la direzione delle banche di rilevanza sistemica.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare le basi legali in modo che le banche di rilevanza sistemica non possano pagare alcun bonus all'organo superiore e alle persone responsabili della gestione aziendale.
+      facts: [f1]
+    - text: Secondo la motivazione, i sistemi di incentivi basati sui bonus promuovono una cultura del rischio aggressiva.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che un divieto assoluto rappresenterebbe un intervento incisivo nella libertà economica.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole vietare i bonus per le banche di rilevanza sistemica.
+      facts: [f1]
+    - text: Il divieto deve valere per la direzione e l'organo superiore.
+      facts: [f1]
+    - text: Secondo la motivazione, i bonus portano a una cultura rischiosa.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che l'intervento nella libertà economica sia troppo forte.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, die gesetzlichen Grundlagen so anzupassen, dass systemrelevante Banken keine Bonuszahlungen an das oberste Organ und verantwortliche Personen der Geschäftsführung leisten dürfen.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen für die systemrelevanten Banken so anzupassen, dass an das oberste Organ und an für die Geschäftsführung (operativ/und oder strategisch) verantwortliche Personen - u.a. CEO, VR-Präsidium, aber auch Risk-Management etc. - keine Bonuszahlungen erfolgen dürfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bonusgetriebene Anreizsysteme eine aggressive Risikokultur fördern und zu Schäden für Kunden, Aktionäre sowie den Staat führen können.
+  quote: Die jüngsten Vorfälle bei der Credit Suisse - Milliardenverluste wegen Archegos und Greensill - zeigen, wie bonusgetriebene Anreizsysteme eine aggressive Risikokultur fördern und Risk- und Compliancesysteme komplett vernachlässigt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Vergütungspolitik insbesondere für Banken eingeschränkt werden, die eine direkte oder indirekte Staatsgarantie beanspruchen können.
+  quote: Für Banken, die eine direkte oder indirekte Staatsgarantie für sich beanspruchen können, muss daher die Vergütungspolitik massiv eingeschränkt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass er gemäss Art. 10a BankG ermächtigt ist, bei unterstützten Finanzinstituten die Auszahlung variabler Vergütungen zu verbieten.
+  quote: So hat das Parlament für den Fall, dass sich eine staatliche Intervention trotz der ergriffenen Massnahmen nicht vermeiden lässt, mit dem Erlass von Art. 10a BankG den Bundesrat ermächtigt, beim unterstützten Finanzinstitut Anpassungen im Vergütungssystem anzuordnen oder beispielsweise die Auszahlung von variablen Vergütungen zu verbieten.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre ein absolutes Bonuszahlungsverbot für Verwaltungsrat und Geschäftsleitung systemrelevanter Banken ein einschneidender Eingriff in die Wirtschaftsfreiheit.
+  quote: Der Bundesrat ist der Ansicht, dass ein absolutes Verbot von Bonuszahlungen an Verwaltungsrat und Geschäftsleitung von systemrelevanten Banken angesichts der bereits ergriffenen Massnahmen nicht angemessen erscheint und einen einschneidenden Eingriff in die verfassungsmässig garantierte Wirtschaftsfreiheit darstellen würde.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 7771ea6ea6c1
+    kindHashes:
+      teaser: 51067ea597a2
+      summary: 35be83afd5a6
+      summaryEasy: e8bdec8852e6
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5524
+      outputTokens: 1288
+      seconds: 6.0
+      calls: 3
+      chf: 0.007178
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«cultura rischiosa»: Der deutsche Satz sagt «riskante Kultur» (risikoreiche Kultur), nicht «rischiosa» (gefährliche Kultur).'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«troppo forte»: Der deutsche Satz sagt «zu starken Eingriff», die Übersetzung sagt «intervento... troppo forte» (Eingriff zu stark), was inhaltlich ähnlich ist, aber «troppo forte» für «zu stark» ist ok. Warte: Der deutsche Satz ist «Der Bundesrat sieht darin einen zu starken Eingriff in die Wirtschaftsfreiheit.» Die Übersetzung sagt «l''intervento nella libertà economica sia troppo forte» — hier fehlt «darin» (dass es sich um das Verbot handelt), und «troppo forte» bezieht sich auf den Eingriff selbst, nicht auf «darin». Aber das ist keine Tatsachenänderung. Prüfung: «sia troppo forte» statt «zu starken Eingriff» — eigentlich ok. Nein, ich prüfe nochmals: Der deutsche Satz hat «sieht darin» (sieht darin), die Übersetzung hat «ritiene che... sia» (ist der Ansicht, dass... sei). Das ist keine Tatsachenänderung. Aber: «troppo forte» für «zu stark» ist ok. Tatsächlich ist die Übersetzung «l''intervento... sia troppo forte» — der Eingriff sei zu stark. Das entspricht «zu starken Eingriff». Verdict: ok.'
+      kind: wording
+source:
+  snapshot: parl_ws/sr/session_5212/20261211T152410Z
+  downloadedAt: '2026-12-11T15:24:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1cb776b94c24de70
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20213909
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9637
+    outputTokens: 1682
+    seconds: 20.9
+    calls: 4
+    chf: 0.0026
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

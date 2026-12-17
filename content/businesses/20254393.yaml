@@ -1,0 +1,347 @@
+# KI-Texte zu Geschäft 25.4393, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254393
+number: '25.4393'
+title:
+  de: Strategische Erhöhung der Schweizer Standortattraktivität inmitten der Mindestbesteuerung
+  fr: Augmentation stratégique de l'attractivité de la place économique suisse dans le contexte de l'imposition minimale
+  it: Rafforzamento strategico dell'attrattiva della piazza economica svizzera nell'ambito dell'imposizione minima
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Strategie zur nachhaltigen Steigerung der Standortattraktivität der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Strategie zur nachhaltigen Steigerung der Standortattraktivität der Schweiz zu erarbeiten, wobei steuerliche Anreizsysteme eine zentrale Rolle spielen sollen.
+      facts: [f1]
+    - text: Standortpolitische Handlungsmöglichkeiten sollen vor dem Hintergrund der eingeführten Mindeststeuer erörtert werden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert eine Strategie für die Standortattraktivität der Schweiz.
+      facts: [f1]
+    - text: Steuerliche Anreize sollen dabei eine zentrale Rolle spielen.
+      facts: [f1]
+    - text: Handlungsmöglichkeiten bei der Mindeststeuer sollen erörtert werden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande une stratégie pour renforcer durablement l'attractivité de la place économique suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'élaborer une stratégie visant à renforcer durablement l'attractivité de la place économique suisse, dans laquelle des incitations fiscales doivent jouer un rôle central.
+      facts: [f1]
+    - text: Les possibilités d'action en matière de politique d'implantation doivent être examinées dans le contexte de l'imposition minimale introduite.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande une stratégie pour l'attractivité de la Suisse.
+      facts: [f1]
+    - text: Les incitations fiscales doivent y jouer un rôle central.
+      facts: [f1]
+    - text: Les possibilités d'action pour l'imposition minimale doivent être examinées.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede una strategia per aumentare in modo duraturo l'attrattività della piazza economica svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di elaborare una strategia volta a rafforzare durevolmente l'attrattività della piazza economica svizzera, in cui i sistemi di incentivi fiscali debbano svolgere un ruolo centrale.
+      facts: [f1]
+    - text: Le possibilità d'intervento in materia di politica della piazza economica devono essere esaminate nel contesto dell'imposizione minima introdotta.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede una strategia per l'attrattività della Svizzera.
+      facts: [f1]
+    - text: Gli incentivi fiscali devono avere un ruolo centrale.
+      facts: [f1]
+    - text: Devono essere esaminate le possibilità d'intervento per l'imposizione minima.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Strategie zur nachhaltigen Steigerung der Standortattraktivität der Schweiz zu erarbeiten, wobei steuerliche Anreizsysteme eine zentrale Rolle spielen sollen.
+  quote: Der Bundesrat wird beauftragt, eine Strategie zur nachhaltigen Erhöhung der Standortattraktivität der Schweiz zu entwickeln, die insbesondere steuerliche Anreizsysteme umfasst, die in einem zunehmend internationalen Wettbewerb eine zentrale Rolle spielen.
+- id: f4
+  field: response
+  lang: de
+  statement: Im Rahmen des Berichts sollen standortpolitische Optionen im Kontext der globalen Mindeststeuer von 15 Prozent geprüft werden, einschliesslich der Ergänzungssteuer und möglicher Steuergutschriften.
+  quote: Der Bericht wird deshalb auch die standortpolitischen Handlungsmöglichkeiten vor dem Hintergrund der in der Schweiz und zahlreichen anderen Staaten eingeführten Mindeststeuer erörtern.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f713f7a02429
+    kindHashes:
+      teaser: 80fbe4acf747
+      summary: 3a2a7f016ca5
+      summaryEasy: e59daadb2674
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9849
+      outputTokens: 2810
+      seconds: 15.3
+      calls: 6
+      chf: 0.014339
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pour l''imposition minimale»: Es geht um Handlungsmöglichkeiten bei der Mindeststeuer im Sinne von ''vor dem Hintergrund der Mindeststeuer'', nicht um Handlungsmöglichkeiten für die Mindeststeuer selbst'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in materia di politica della piazza economica»: Der deutsche Satz sagt ''Standortpolitische Handlungsmöglichkeiten'', nicht ''Möglichkeiten d''intervento in materia di politica della piazza economica''. Die Übersetzung macht aus standortpolitischen Handlungsmöglichkeiten Handlungsmöglichkeiten in der Wirtschaftsstandortpolitik, was den Fokus verschiebt. Zudem fehlt ''vor dem Hintergrund'' = ''nel contesto'' als Rahmenbedingung, stattdessen wird ''eingeführt'' mit ''introdotta'' übersetzt, was ''eingeführten Mindeststeuer'' falsch wiedergibt – es heisst im Deutschen, die Handlungsmöglichkeiten sollen vor dem Hintergrund der eingeführten Mindeststeuer erörtert werden, nicht die Möglichkeiten für die Mindeststeuer.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«per l''imposizione minima»: Der deutsche Satz sagt ''Handlungsmöglichkeiten bei der Mindeststeuer'', nicht ''possibilità d''intervento per l''imposizione minima''. Die Übersetzung behauptet, es gehe um Handlungsmöglichkeiten für die Mindeststeuer, während der deutsche Satz von Handlungsmöglichkeiten bei der Mindeststeuer (d.h. im Zusammenhang mit, angesichts der Mindeststeuer) spricht.'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+- id: f3
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:29+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:4e5f7033ffbb79c7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254393
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14980
+    outputTokens: 1634
+    seconds: 24.9
+    calls: 8
+    chf: 0.00365
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 15'
+    - check: unit_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: 'Zahl mit Einheit ohne Beleg: 15 percent'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 15'
+    - check: unit_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: 'Zahl mit Einheit ohne Beleg: 15 percent'
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Im Rahmen eines Berichts»: Die Zitate sprechen von einem Bericht, der etwas erörtern wird, nicht davon, dass etwas ''im Rahmen eines Berichts'' geprüft werden soll. Diese Formulierung suggeriert einen Auftrag zur Berichterstattung, der so nicht in den Zitaten steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Optionen zur globalen Mindeststeuer»: Die Zitate sprechen von ''standortpolitischen Handlungsmöglichkeiten vor dem Hintergrund der ... eingeführten Mindeststeuer'', nicht von ''Optionen zur globalen Mindeststeuer''. Die Mindeststeuer ist bereits eingeführt, es geht um Handlungsmöglichkeiten im Kontext davon, nicht um Optionen zur Mindeststeuer selbst.'
+    previous:
+      de.summary.2: Im Rahmen eines Berichts sollen standortpolitische Optionen im Kontext der globalen Mindeststeuer geprüft werden.
+      de.summaryEasy.3: Optionen zur globalen Mindeststeuer sollen geprüft werden.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

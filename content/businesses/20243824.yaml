@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 24.3824, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243824
+number: '24.3824'
+title:
+  de: Rechtsgrundlage für die Ukraine-Hilfe
+  fr: Base légale pour l'aide à l'Ukraine
+  it: Base legale per l’aiuto all'Ucraina
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine auf einem Gesetz basierende Rechtsgrundlage für die Ukraine-Hilfe.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, für die Ukraine-Hilfe eine Rechtsgrundlage vorzulegen, die auf einem Gesetz basiert.
+      facts: [f1]
+    - text: Laut Begründung könnte ein Gesetz befristet werden.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass ein befristeter Staatsvertrag die neue Rechtsgrundlage bilden soll, und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Die Motion fordert eine neue Rechtsgrundlage für die Hilfe für die Ukraine.
+      facts: [f1]
+    - text: Diese Grundlage soll auf einem Gesetz basieren.
+      facts: [f1]
+    - text: Laut Begründung kann man ein Gesetz zeitlich begrenzen.
+      facts: [f2]
+    - text: Der Bundesrat will stattdessen einen befristeten Staatsvertrag.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une base légale se fondant sur une loi pour l'aide à l'Ukraine.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de soumettre une base légale se fondant sur une loi pour l'aide à l'Ukraine.
+      facts: [f1]
+    - text: Selon le développement, une loi pourrait être limitée dans le temps.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis qu'un traité international limité dans le temps doit constituer la nouvelle base légale et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: La motion demande une nouvelle base légale pour l'aide à l'Ukraine.
+      facts: [f1]
+    - text: Cette base doit se fonder sur une loi.
+      facts: [f1]
+    - text: Selon le développement, on peut limiter une loi dans le temps.
+      facts: [f2]
+    - text: Le Conseil fédéral veut plutôt un traité international limité dans le temps.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una base legale basata su una legge per l'aiuto all'Ucraina.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di presentare una base legale per l'aiuto all'Ucraina che si basi su una legge.
+      facts: [f1]
+    - text: Secondo la motivazione, una legge potrebbe essere a tempo determinato.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che la nuova base legale debba essere costituita da un trattato internazionale a tempo determinato e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: La mozione chiede una nuova base legale per l'aiuto all'Ucraina.
+      facts: [f1]
+    - text: Questa base legale deve basarsi su una legge.
+      facts: [f1]
+    - text: Secondo la motivazione, una legge può essere limitata nel tempo.
+      facts: [f2]
+    - text: Il Consiglio federale vuole invece un trattato internazionale a tempo determinato.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine auf einem Gesetz basierende Rechtsgrundlage für die Ukraine-Hilfe vorzulegen.
+  quote: Der Bundesrat wird beauftragt, für die Ukraine-Hilfe dem Parlament eine Rechtsgrundlage zu unterbreiten, die auf einem Gesetz basiert.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Gesetz im Gegensatz zu einem Staatsvertrag befristet werden könnte.
+  quote: Ein Gesetz kann auch befristet werden, was im Fall der Ukraine durchaus diskutabel (in Analogie auch zum Osthilfegesetz, welches befristet ist).
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen bis 2036 insgesamt 5 Milliarden Franken aufgewendet werden, um die Zusammenarbeit mit der Ukraine zu intensivieren.
+  quote: Er sieht vor, hierfür bis 2036 insgesamt 5 Milliarden Franken aufzuwenden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass ein befristeter Staatsvertrag mit der Ukraine die notwendige neue Rechtsgrundlage bilden soll.
+  quote: Der Bundesrat ist daher der Ansicht, dass ein mutmasslich bis 2036 befristeter Staatsvertrag mit der Ukraine die erforderliche neue Rechtsgrundlage bilden soll.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll der Vertrag rechtssetzende Bestimmungen enthalten und dem fakultativen Referendum unterstellt werden.
+  quote: Dieser Vertrag wird rechtssetzende Bestimmungen enthalten und dem fakultativen Referendum zu unterstellen sein.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 144451eb2a96
+    kindHashes:
+      teaser: 449a2f180f67
+      summary: 5958c27a1e40
+      summaryEasy: 3d31decf9db5
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 9705
+      outputTokens: 1748
+      seconds: 8.0
+      calls: 6
+      chf: 0.011067
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«debba essere costituita»: Der deutsche Satz sagt ''soll ... bilden'', nicht ''muss gebildet werden''. ''Debba'' drückt eine Notwendigkeit/Verpflichtung aus, während der deutsche Satz eine Empfehlung/Auffassung des Bundesrats wiedergibt.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f7c840d001102038
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243824
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10017'
+    business: 20243824
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16078
+    outputTokens: 1436
+    seconds: 19.5
+    calls: 7
+    chf: 0.00379
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«im Gegensatz zu einem Staatsvertrag»: Das Zitat erwähnt keinen Staatsvertrag, sondern nur, dass ein Gesetz befristet werden kann.'
+    previous:
+      de.summary.2: Laut Begründung könnte ein Gesetz im Gegensatz zu einem Staatsvertrag befristet werden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

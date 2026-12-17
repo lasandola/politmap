@@ -1,0 +1,323 @@
+# KI-Texte zu Geschäft 25.3232, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253232
+number: '25.3232'
+title:
+  de: Schluss mit Rückwirkungsklauseln in Volksinitiativen
+  fr: En finir avec les clauses de rétroactivité dans les initiatives populaires
+  it: Stop alle clausole di retroattività nelle iniziative popolari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein Verbot von Rückwirkungsklauseln in Volksinitiativen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass Rückwirkungsklauseln in Volksinitiativen verboten werden, da das Fehlen einer solchen Bestimmung laut Begründung zu Rechtsunsicherheit führe.
+      facts: [f2]
+    - text: Laut Bundesrat könnte ein generelles Verbot auch vorteilhafte Rückwirkungen für Betroffene ausschliessen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Die Motion will Rückwirkungsklauseln in Volksinitiativen verbieten.
+      facts: [f2]
+    - text: Laut Begründung gibt es heute zu viel Rechtsunsicherheit.
+      facts: [f2]
+    - text: Der Bundesrat sagt, ein Verbot könnte auch gute Folgen verhindern.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: La motion demande l'interdiction des clauses de rétroactivité dans les initiatives populaires.
+      facts: [f2]
+    summary:
+    - text: La motion demande que les clauses de rétroactivité dans les initiatives populaires soient interdites, car l'absence d'une telle disposition conduit, selon le développement, à une insécurité juridique.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, une interdiction générale pourrait également exclure des effets rétroactifs avantageux pour les personnes concernées.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: La motion veut interdire les clauses de rétroactivité dans les initiatives populaires.
+      facts: [f2]
+    - text: Selon le développement, il y a aujourd'hui trop d'insécurité juridique.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'une interdiction pourrait empêcher des conséquences positives.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: La mozione chiede il divieto di clausole di retroattività nelle iniziative popolari.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che le clausole di retroattività nelle iniziative popolari siano vietate, poiché l'assenza di una tale disposizione, secondo la motivazione, porterebbe a un'incertezza giuridica.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, un divieto generale potrebbe escludere anche effetti retroattivi vantaggiosi per gli interessati.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: La mozione vuole vietare le clausole di retroattività nelle iniziative popolari.
+      facts: [f2]
+    - text: Secondo la motivazione, oggi c'è troppa incertezza giuridica.
+      facts: [f2]
+    - text: Il Consiglio federale dice che un divieto potrebbe impedire anche conseguenze positive.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Fehlen einer verfassungsrechtlichen Bestimmung gegen die Rückwirkung von Volksinitiativen zu einer Rechtsunsicherheit führt, die dem Grundsatz von Treu und Glauben widerspricht.
+  quote: Aus diesen Ausführungen folgt, dass keine verfassungsrechtliche Bestimmung die Rückwirkung von Volksinitiativen verbietet und dass diese somit in ihrem Wortlaut eine Wirkung ab dem Zeitpunkt der Annahme durch das Stimmvolk vorsehen können. Dies führt zu einer Rechtsunsicherheit, die dem Grundsatz von Treu und Glauben zuwiderläuft.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte ein generelles Rückwirkungsverbot auch sinnvolle Rückwirkungen ausschliessen, die für die Betroffenen vorteilhaft wären.
+  quote: Zugleich ist darauf hinzuweisen, dass ein generelles Rückwirkungsverbot auch sinnvolle, die Betroffenen begünstigende Rückwirkungen ausschliessen könnten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 43.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: eda7ca659f9b
+    kindHashes:
+      teaser: b3edbb7468ab
+      summary: 0c4aa065ac2c
+      summaryEasy: db4967586828
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5090
+      outputTokens: 885
+      seconds: 6.2
+      calls: 3
+      chf: 0.005709
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«aujourd''hui»: Der deutsche Satz sagt ''heute'', aber die Übersetzung fügt ''aujourd''hui'' hinzu, was im Deutschen nicht steht – doch ''heute'' steht im Deutschen. Korrektur: Der deutsche Satz enthält ''heute'', also ist ''aujourd''hui'' korrekt. Neubewertung: ok'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«oggi»: Der deutsche Satz sagt nicht ''heute'', sondern nur, dass es zu viel Rechtsunsicherheit gibt.'
+      kind: addition
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Entwurf für eine Verfassungsänderung vorlegen, damit Volksinitiativen erst ab der Inkraftsetzung der Ausführungsbestimmungen oder nach Ablauf der maximalen Frist für deren Erlass wirken.
+  quote: Der Bundesrat wird beauftragt, einen Entwurf für eine Verfassungsänderung vorzulegen, die vorsieht, dass Volksinitiativen ihre Wirkung nicht bereits ab dem Datum ihrer Annahme durch das Stimmvolk entfalten dürfen, sondern erst ab dem Datum der Inkraftsetzung der Ausführungsbestimmungen beziehungsweise nach Ablauf der maximalen Frist, die dem Bundesrat für den Erlass der Ausführungsbestimmungen gesetzt wird.
+  reason: Zitat hat 410 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:23:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ce585692743de158
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253232
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10525
+    outputTokens: 1255
+    seconds: 17.4
+    calls: 4
+    chf: 0.002607
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

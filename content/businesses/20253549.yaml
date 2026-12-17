@@ -1,0 +1,343 @@
+# KI-Texte zu Geschäft 25.3549, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253549
+number: '25.3549'
+title:
+  de: Im Rudel lebender Problemwolf. Handeln muss möglich sein!
+  fr: Loup problématique appartenant à une meute. Il doit être possible d'agir !
+  it: Lupo problematico appartenente a un branco. Bisogna poter intervenire!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, den Abschuss von Problemwölfen auch dann zu bewilligen, wenn sie zu einem Rudel gehören.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, den Abschuss von Problemwölfen auch dann zu bewilligen, wenn diese zu einem Rudel gehören oder sich in dessen Streifgebiet aufhalten.
+      facts: [f1]
+    - text: Zudem fordert sie, dass bei der reaktiven Regulierung Schäden vorausschauend und auf dem gesamten Gebiet berücksichtigt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert den Abschuss von Problemwölfen.
+      facts: [f1]
+    - text: Dies soll auch gelten, wenn die Wölfe zu einem Rudel gehören.
+      facts: [f1]
+    - text: Schäden sollen vorausschauend auf dem ganzen Gebiet gezählt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande d'autoriser le tir de loups problématiques, même s'ils appartiennent à une meute.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'autoriser le tir de loups problématiques, même s'ils appartiennent à une meute ou se trouvent sur le territoire d'une meute.
+      facts: [f1]
+    - text: Elle demande en outre que, dans le cadre de la régulation réactive, les dommages soient pris en compte de manière prospective et sur l'ensemble du territoire.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande l'abattage des loups problématiques.
+      facts: [f1]
+    - text: Cela doit aussi s'appliquer si les loups appartiennent à une meute.
+      facts: [f1]
+    - text: Les dommages doivent être comptés de manière prévoyante sur tout le territoire.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di autorizzare l'abbattimento di lupi problematici anche se appartengono a un branco.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di autorizzare l'abbattimento di lupi problematici anche quando appartengono a un branco o si trovano nel suo areale abituale.
+      facts: [f1]
+    - text: Inoltre, chiede che nella regolazione reattiva i danni siano considerati in modo previsivo e sull'intero territorio.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede l'abbattimento di lupi problematici.
+      facts: [f1]
+    - text: Questo deve valere anche se i lupi appartengono a un branco.
+      facts: [f1]
+    - text: I danni devono essere contati in modo preventivo in tutto il territorio.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der Jagdgesetzgebung, um den Abschuss von Problemwölfen auch dann zu bewilligen, wenn diese zu einem Rudel gehören oder sich in dessen Streifgebiet aufhalten.
+  quote: Es muss möglich sein, den Abschuss von Problemwölfen, die erheblichen Schaden an Nutztieren anrichten oder Menschen gefährden (Art. 9b Abs. 1 Jagdverordnung, JSV), zu bewilligen, auch wenn diese Wölfe zu einem Rudel gehören oder sich im Streifgebiet eines Rudels aufhalten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass bei der reaktiven Regulierung Schäden vorausschauend und auf dem gesamten Gebiet berücksichtigt werden.
+  quote: 'Reaktive Regulierung (Art. 4c Abs. 1 JSV): Schäden sind auf dem ganzen Gebiet zu berücksichtigen, und zwar auch vorausschauend und nicht erst post factum'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung kritisiert, dass die aktuelle Regulierung von Rudelwölfen nur Schäden innerhalb von Sömmerungsbetrieben berücksichtigt.
+  quote: Schliesslich weisen wir auf eine Inkohärenz in Artikel 4c Absatz 1 JSV hin, der bei den Schwellenwerten für die Regulierung von Wölfen, die einem Rudel angehören, nur die Schäden innerhalb von Sömmerungsbetrieben berücksichtigt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein ganzjähriger Abschuss von Rudelwölfen aufgrund von Nutztierschäden dem Jagdgesetz und dem Tierschutzgesetz widersprechen.
+  quote: Der ganzjährige Abschuss von Wölfen eines Rudels wegen Nutztierschäden und somit die ganzjährige Regulation würde hingegen dem Bundesgesetz über die Jagd und den Schutz wildlebender Säugetiere und Vögel (Jagdgesetz, JSG, SR 922.0) und dem Tierschutzgesetz (TSchG, SR 455) widersprechen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 414cdd7c66ed
+    kindHashes:
+      teaser: a1c29809d3b9
+      summary: 1185662efabc
+      summaryEasy: 9748e1f97705
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 16592
+      outputTokens: 3101
+      seconds: 21.7
+      calls: 10
+      chf: 0.019258
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«l''abattage»: Der deutsche Satz sagt ''Abschuss'', was ''tir'' bedeutet; ''abattage'' bezeichnet spezifisch das Schlachten/Niedermachen von Tieren in landwirtschaftlichem Kontext, nicht den jagdlichen Schusswaffengebrauch'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«comptés»: Der deutsche Satz sagt ''berücksichtigt werden'', nicht ''gezählt werden''; ''comptés'' bedeutet gezählt, nicht berücksichtigt'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«previsivo»: Der deutsche Satz sagt ''vorausschauend'', nicht ''präventiv/vorbeugend''. ''Previsivo'' bedeutet ''vorausschauend/prognostisch'', was der Bedeutung von ''vorausschauend'' entspricht.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«contati»: Der deutsche Satz sagt ''berücksichtigt werden'', nicht ''gezählt werden''. ''Contati'' (gezählt) ist eine andere Tätigkeit als ''berücksichtigt''.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:22+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8c8ff85000053ce8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253549
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24113
+    outputTokens: 2135
+    seconds: 26.8
+    calls: 10
+    chf: 0.005677
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Änderung der Jagdgesetzgebung»: Das Zitat nennt die Jagdverordnung (JSV), nicht das Jagdgesetz; eine Gesetzesänderung wird nicht explizit gefordert.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Änderung der Jagdgesetze»: Das Zitat nennt die Jagdverordnung (JSV), nicht das Jagdgesetz; eine Gesetzesänderung wird nicht explizit gefordert.'
+    previous:
+      de.summary.1: Die Motion verlangt eine Änderung der Jagdgesetzgebung, um den Abschuss von Problemwölfen auch bei einer Zugehörigkeit zu einem Rudel zu bewilligen.
+      de.summaryEasy.1: Die Motion will eine Änderung der Jagdgesetze.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.1, it.summary.1, it.summaryEasy.1]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Die Motion fordert eine Änderung der Jagdverordnung.
+      - Problemwölfe sollen auch dann abgeschossen werden dürfen, wenn sie in einem Rudel leben.
+      - Schäden sollen vorausschauend und auf dem ganzen Gebiet gezählt werden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7355
+        outputTokens: 509
+        seconds: 6.6
+        calls: 3
+        chf: 0.001675
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5038
+        outputTokens: 974
+        seconds: 7.2
+        calls: 3
+        chf: 0.005945
+        structuredOutput: json_schema

@@ -1,0 +1,235 @@
+# KI-Texte zu Geschäft 25.4190, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254190
+number: '25.4190'
+title:
+  de: Erwerbseinkommen von AHV-Rentnern von der Bundessteuer befreien
+  fr: Pour une exonération de l'impôt fédéral sur le revenu des personnes ayant atteint l'âge de la retraite
+  it: Esentare dall'imposta federale il reddito da attività lucrativa dei beneficiari di una rendita AVS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass das Erwerbseinkommen von AHV-Rentnern von der Bundessteuer befreit wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Gesetzesänderungen, um das Erwerbseinkommen von Personen, die nach dem 65. Lebensjahr arbeiten, von der Bundessteuer zu befreien.
+      facts: [f1]
+    - text: Laut Begründung soll der Arbeitseinsatz von Rentnern dadurch belohnt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert eine Steuerbefreiung für AHV-Rentner.
+      facts: [f1]
+    - text: Das gilt für Personen, die nach dem 65. Lebensjahr arbeiten.
+      facts: [f1]
+    - text: Laut Begründung soll die Arbeit von Rentnern so belohnt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: La motion demande que le revenu d'activité des rentiers AVS soit exonéré de l'impôt fédéral.
+      facts: [f1]
+    summary:
+    - text: La motion demande des changements législatifs pour que les revenus obtenus par les personnes exerçant une activité lucrative après l'âge de 65 ans soient exonérés de l'impôt fédéral.
+      facts: [f1]
+    - text: Selon le développement, l'engagement professionnel des retraités devrait ainsi être récompensé.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande une exonération fiscale pour les rentiers AVS.
+      facts: [f1]
+    - text: Cela concerne les personnes qui travaillent après 65 ans.
+      facts: [f1]
+    - text: Selon le développement, le travail des retraités doit être ainsi récompensé.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: La mozione chiede che il reddito da attività lucrativa dei beneficiari di rendite AVS sia esente dall'imposta federale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede modifiche di legge affinché il reddito lavorativo delle persone che lavorano dopo i 65 anni sia esente dall'imposta federale.
+      facts: [f1]
+    - text: Secondo la motivazione, l'impegno lavorativo dei pensionati deve essere così ricompensato.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede un'esenzione fiscale per i pensionati AVS.
+      facts: [f1]
+    - text: Questo vale per chi lavora dopo i 65 anni.
+      facts: [f1]
+    - text: Secondo la motivazione, il lavoro dei pensionati deve essere così premiato.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesänderungen, um das Erwerbseinkommen von Personen, die nach dem 65. Lebensjahr arbeiten, von der Bundessteuer zu befreien.
+  quote: Der Bundesrat wird beauftragt, die nötigen Gesetzesänderungen vorzunehmen, damit das Erwerbseinkommen von AHV-Rentnern, die auch nach dem Eintrittsalter von 65 Jahren einer Erwerbstätigkeit nachgehen, von der Bundessteuer befreit ist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Arbeitseinsatz von Rentnern durch den Wegfall der Bundessteuern auf das Erwerbseinkommen belohnt werden soll.
+  quote: Dieser Arbeitseinsatz der Rentner soll belohnt werden, indem keine Bundessteuern auf diese Erwerbseinkommen mehr erhoben werden.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine steuerliche Entlastung des Erwerbseinkommens zu einer Ungleichbehandlung gegenüber anderen Erwerbstätigen führen.
+  quote: Eine solche Massnahme hätte eine Ungleichbehandlung mit anderen Erwerbstätigen zur Folge.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass für die Umsetzung der Motion keine verfassungsrechtliche Grundlage besteht.
+  quote: Nach geltendem Recht besteht dafür keine verfassungsrechtliche Grundlage.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Massnahme zu Mindereinnahmen bei Bund, Kantonen und Gemeinden führen, die statistisch nicht geschätzt werden können.
+  quote: Eine Umsetzung der Motion hätte Mindereinnahmen bei Bund, Kantonen und Gemeinden zur Folge, die aufgrund fehlender statistischer Daten nicht geschätzt werden können.
+checks:
+  status: warn
+  rules:
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 760544ffe165
+    kindHashes:
+      teaser: ce17268f13bc
+      summary: 09f2974b94aa
+      summaryEasy: 5ca85992704e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4466
+      outputTokens: 726
+      seconds: 3.6
+      calls: 3
+      chf: 0.004858
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:24:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f4c55b75b8cc7a58
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254190
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10715
+    outputTokens: 1327
+    seconds: 17.3
+    calls: 5
+    chf: 0.002674
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,450 @@
+# KI-Texte zu Geschäft 25.026, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250026
+number: '25.026'
+title:
+  de: «Keine 10-Millionen-Schweiz! (Nachhaltigkeitsinitiative)». Volksinitiative
+  fr: « Pas de Suisse à 10 millions ! (initiative pour la durabilité) ». Initiative populaire
+  it: «No a una Svizzera da 10 milioni! (Iniziativa per la sostenibilità)». Iniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative «Keine 10-Millionen-Schweiz! (Nachhaltigkeitsinitiative)» will die Wohnbevölkerung begrenzen.
+      facts: [f1]
+    summary:
+    - text: Die Volksinitiative verlangt, die ständige Wohnbevölkerung der Schweiz bis zum Jahr 2050 auf unter 10 Millionen Personen zu begrenzen.
+      facts: [f1]
+    - text: Bund und Kantone müssten bei einer Annahme Massnahmen für eine nachhaltige Bevölkerungsentwicklung ergreifen.
+      facts: [f2]
+    - text: Der Bundesrat empfiehlt die Ablehnung der Initiative ohne Gegenentwurf oder Gegenvorschlag.
+      facts: [f3]
+    - text: Laut Bundesrat gefährdet die Initiative den Wohlstand, die nachhaltige Wirtschaftsentwicklung und die Sicherheit.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Volksinitiative will die Wohnbevölkerung der Schweiz begrenzen.
+      facts: [f1]
+    - text: Bis zum Jahr 2050 sollen es unter 10 Millionen Personen sein.
+      facts: [f1]
+    - text: Bund und Kantone müssten dann Massnahmen für eine nachhaltige Bevölkerungsentwicklung treffen.
+      facts: [f2]
+    - text: Der Bundesrat empfiehlt, die Initiative abzulehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: L’initiative populaire « Pas de Suisse à 10 millions ! (initiative pour la durabilité) » veut limiter la population résidante.
+      facts: [f1]
+    summary:
+    - text: L'initiative populaire demande de limiter la population résidante permanente de la Suisse à moins de 10 millions de personnes d'ici à 2050.
+      facts: [f1]
+    - text: En cas d'adoption, la Confédération et les cantons devraient prendre des mesures pour un développement durable de la population.
+      facts: [f2]
+    - text: Le Conseil fédéral recommande le rejet de l'initiative sans contre-projet direct ou indirect.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, l'initiative menace la prospérité, le développement durable de l'économie et la sécurité.
+      facts: [f5]
+    summaryEasy:
+    - text: L'initiative populaire veut limiter la population de la Suisse.
+      facts: [f1]
+    - text: Elle doit être inférieure à 10 millions de personnes d'ici 2050.
+      facts: [f1]
+    - text: La Confédération et les cantons devraient alors prendre des mesures pour un développement durable de la population.
+      facts: [f2]
+    - text: Le Conseil fédéral recommande de rejeter l'initiative.
+      facts: [f3]
+  it:
+    teaser:
+    - text: L'iniziativa popolare «No a una Svizzera da 10 milioni! (Iniziativa per la sostenibilità)» mira a limitare la popolazione residente.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa popolare chiede di limitare la popolazione residente permanente della Svizzera a meno di 10 milioni di persone entro l'anno 2050.
+      facts: [f1]
+    - text: In caso di accogliere l'iniziativa, la Confederazione e i Cantoni dovrebbero adottare misure per uno sviluppo sostenibile della popolazione.
+      facts: [f2]
+    - text: Il Consiglio federale raccomanda di respingere l'iniziativa senza controprogetto diretto o indiretto.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, l'iniziativa mette a rischio la prosperità, lo sviluppo economico sostenibile e la sicurezza.
+      facts: [f5]
+    summaryEasy:
+    - text: L'iniziativa popolare vuole limitare la popolazione residente della Svizzera.
+      facts: [f1]
+    - text: Entro l'anno 2050 devono essere meno di 10 milioni di persone.
+      facts: [f1]
+    - text: La Confederazione e i Cantoni dovrebbero quindi prendere misure per uno sviluppo sostenibile della popolazione.
+      facts: [f2]
+    - text: Il Consiglio federale raccomanda di respingere l'iniziativa.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative zielt darauf ab, die ständige Wohnbevölkerung der Schweiz bis zum Jahr 2050 auf unter 10 Millionen Personen zu begrenzen.
+  quote: Die Initiative zielt darauf ab, die ständige Wohnbevölkerung der Schweiz bis zum Jahr 2050 auf unter 10 Millionen Personen zu begrenzen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Nach Annahme der Initiative müssten Bund und Kantone Massnahmen für eine nachhaltige Bevölkerungsentwicklung ergreifen.
+  quote: Nach Annahme der Initiative müssten Bund und Kantone umgehend Massnahmen für eine «nachhaltige» Bevölkerungsentwicklung ergreifen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, die Initiative ohne Gegenentwurf oder Gegenvorschlag zur Ablehnung zu empfehlen.
+  quote: Der Bundesrat beantragt dem Parlament, die Volksinitiative «Keine 10-Millionen-Schweiz (Nachhaltigkeitsinitiative)» der Stimmbevölkerung ohne direkten Gegenentwurf oder indirekten Gegenvorschlag vorzulegen und zur Ablehnung zu empfehlen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat müsste die Schweiz das Freizügigkeitsabkommen mit der EU kündigen, wenn die Bevölkerung 10 Millionen Personen übersteigt und keine wirksameren Klauseln ausgehandelt werden könnten.
+  quote: Die Schweiz müsste das Freizügigkeitsabkommen mit der EU kündigen, wenn mehr als 10 Millionen Personen in der Schweiz leben und keine wirksameren Ausnahme- oder Schutzklauseln ausgehandelt werden könnten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat sieht in der Initiative eine Gefährdung des Wohlstands, der nachhaltigen Wirtschaftsentwicklung und der Sicherheit.
+  quote: Die Initiative gefährdet seiner Ansicht nach den Wohlstand, die nachhaltige Wirtschaftsentwicklung und die Sicherheit in der Schweiz und stellt den bilateralen Weg mit der EU grundsätzlich in Frage.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: teaser
+    detail: 'nur de: [], nur fr: [''10 million'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: it
+    text: teaser
+    detail: 'nur de: [], nur it: [''10 million'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 65f20a7c6db0
+    kindHashes:
+      teaser: a4110b58dbf0
+      summary: e18300517b21
+      summaryEasy: 8b0c007b84dc
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 16540
+      outputTokens: 3001
+      seconds: 15.8
+      calls: 9
+      chf: 0.018927
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«sans contre-projet direct ou indirect»: Der deutsche Satz sagt ''ohne Gegenentwurf oder Gegenvorschlag'', die Übersetzung fügt ''direct'' hinzu, was nicht im deutschen Satz steht und eine Unterscheidung trifft, die dort nicht gemacht wird'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«accogliere»: Der deutsche Satz sagt «bei einer Annahme», die Übersetzung sagt «in caso di accogliere» – aber «accogliere» bedeutet Annahme, und die Konstruktion «in caso di accogliere» ist grammatisch ungewöhnlich; sie impliziert fälschlich, dass die Initiative bereits angenommen sei oder der Annahmeakt selbst gemeint ist, statt des hypothetischen Falls einer Annahme. Korrekt wäre «in caso di accoglimento» oder «qualora l''iniziativa fosse accolta». Die Übersetzung ist inhaltlich missverständlich.'
+      kind: proposal
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:03+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f6cd4798fe1db57e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250026
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 36708
+    outputTokens: 2217
+    seconds: 44.3
+    calls: 14
+    chf: 0.008228
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [], nur fr: [''10 million'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [], nur it: [''10 million'']'
+      sentences: [fr.teaser.1, it.teaser.1]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«nachhaltige Entwicklung»: Die Zitate sprechen von «nachhaltiger Bevölkerungsentwicklung», nicht allgemein von «nachhaltiger Entwicklung».'
+    previous:
+      de.summaryEasy.3: Bund und Kantone müssten dann Massnahmen für eine nachhaltige Entwicklung treffen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: teaser
+    - check: numbers_differ_between_languages
+      lang: it
+      text: teaser
+    previous:
+      teaser:
+      - Die Volksinitiative «Keine 10-Millionen-Schweiz! (Nachhaltigkeitsinitiative)» will die Wohnbevölkerung begrenzen.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [], nur fr: [''10 million'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [], nur it: [''10 million'']'
+      sentences: [fr.teaser.1, it.teaser.1]
+      changedSentences: 1
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 13338
+        outputTokens: 515
+        seconds: 17.1
+        calls: 5
+        chf: 0.002874
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5523
+        outputTokens: 915
+        seconds: 5.1
+        calls: 3
+        chf: 0.006059
+        structuredOutput: json_schema

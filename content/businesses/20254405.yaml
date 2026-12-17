@@ -1,0 +1,265 @@
+# KI-Texte zu Geschäft 25.4405, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254405
+number: '25.4405'
+title:
+  de: Wirksame Drohnen- und Luftabwehr schnell sicherstellen
+  fr: Défense contre les drones et les menaces aériennes
+  it: Garantire rapidamente la difesa aerea e anti-drone
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt die Beschaffung von Systemen und Munition zum Schutz des Schweizer Luftraums.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat auf die Bedrohung des europäischen Luftraums durch Russland reagiert und entsprechende Systeme sowie Munition beschafft.
+      facts: [f1]
+    - text: Ziel ist es, auch Angriffe von Drohnen in grosser Zahl neutralisieren zu können.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Die Motion fordert mehr Schutz für den Schweizer Luftraum.
+      facts: [f1]
+    - text: Der Bundesrat soll dafür neue Systeme und Munition kaufen.
+      facts: [f1]
+    - text: Die Schweiz soll auch viele Drohnen gleichzeitig abwehren können.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande l'acquisition de systèmes et de munitions pour protéger l'espace aérien suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral réagisse à la menace que fait peser la Russie sur l'espace aérien européen et qu'il acquière les systèmes et les munitions correspondants.
+      facts: [f1]
+    - text: L'objectif est de pouvoir neutraliser également des attaques de drones, y compris en grand nombre.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: La motion demande plus de protection pour l'espace aérien suisse.
+      facts: [f1]
+    - text: Le Conseil fédéral doit acheter de nouveaux systèmes et des munitions.
+      facts: [f1]
+    - text: La Suisse doit pouvoir repousser beaucoup de drones en même temps.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede l'acquisto di sistemi e munizioni per proteggere lo spazio aereo svizzero.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale reagisca alla minaccia della Russia per lo spazio aereo europeo e acquisti i sistemi e le munizioni corrispondenti.
+      facts: [f1]
+    - text: L'obiettivo è poter neutralizzare anche attacchi di droni in gran numero.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: La mozione chiede più protezione per lo spazio aereo svizzero.
+      facts: [f1]
+    - text: Il Consiglio federale deve comprare nuovi sistemi e munizioni.
+      facts: [f1]
+    - text: La Svizzera deve poter respingere molti droni contemporaneamente.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll schnell auf die Bedrohung des europäischen Luftraums durch Russland reagieren und entsprechende Systeme sowie Munition beschaffen.
+  quote: Der Bundesrat wird beauftragt, schnell und umfassend auf die ausserordentliche Bedrohung des europäischen Luftraums durch Russland zu reagieren. Dabei sind die nötigen Systeme und die Munition in der ausreichenden Menge zu beschaffen, um den Schweizer Luftraum zu schützen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorlage zielt darauf ab, Angriffe von Drohnen, auch in grosser Zahl, neutralisieren zu können.
+  quote: Es gilt ebenfalls einen Angriff von Drohnen (auch in grosser Zahl) neutralisieren zu können.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut VBS könnte die Schweiz einen Drohnenangriff, wie er in Polen vorkam, aktuell nicht abwehren.
+  quote: Nach Einschätzung des VBS wäre die Schweiz derzeit nicht in der Lage, einen Drohnenangriff, wie ihn Polen erlebt hat, abzuwehren.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht eine Abwehrstrategie vor, die sowohl konventionelle Bodluv-Systeme als auch unkonventionelle Massnahmen wie Abwehrdrohnen umfasst.
+  quote: Eine Abwehrstrategie wird konventionelle (Bodluv-Systeme) und unkonventionelle Massnahmen erfordern (beispielsweise Abwehrdrohnen).
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit, die bodengestützte Luftverteidigung innerhalb der verfügbaren Mittel zu priorisieren.
+  quote: Deswegen ist der Bundesrat bereit, die bodengestützte Luftverteidigung im Rahmen der zur Verfügung stehenden Mittel zu priorisieren, was sich entsprechend auf die Wiedererstellung anderer Fähigkeiten auswirkt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d49b62cebe8f
+    kindHashes:
+      teaser: 56cc4530a3df
+      summary: 8c96a83a4fbb
+      summaryEasy: f9be6eff9e7f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4796
+      outputTokens: 781
+      seconds: 5.6
+      calls: 3
+      chf: 0.005221
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«più»: Der deutsche Satz sagt ''mehr Schutz'', aber ''mehr'' ist eine Steigerung, die im Deutschen nicht steht; der deutsche Satz fordert Schutz, nicht mehr Schutz als bisher.'
+      kind: addition
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:24:09+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f8a9f9d74d47e278
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254405
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7089
+    outputTokens: 1247
+    seconds: 21.2
+    calls: 4
+    chf: 0.001917
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

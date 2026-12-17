@@ -1,0 +1,316 @@
+# KI-Texte zu Geschäft 25.094, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250094
+number: '25.094'
+title:
+  de: Bundesgesetz über subsidiäre Finanzhilfen zur Rettung systemkritischer Unternehmen der Elektrizitätswirtschaft. Änderung und Bundesbeschluss über einen Verpflichtungskredit
+  fr: Loi fédérale sur des aides financières subsidiaires destinées au sauvetage des entreprises du secteur de l’électricité d’importance systémique. Modification et arrêté fédéral portant approbation d’un crédit d’engagement
+  it: Legge federale sugli aiuti finanziari concessi a titolo sussidiario per salvare le imprese di rilevanza sistemica del settore dell’energia elettrica. Modifica e decreto federale che stanzia un credito d’impegno
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Finanzhilfen zur Rettung systemkritischer Stromunternehmen befristet verlängern.
+      facts: [f1, f2]
+    summary:
+    - text: Der Bundesrat beantragt, das Gesetz über subsidiäre Finanzhilfen zur Rettung systemkritischer Unternehmen der Elektrizitätswirtschaft als Übergangslösung bis 2031 zu verlängern.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bund kann Stromunternehmen bei Geldnot helfen.
+      facts: [f1]
+    - text: Der Bundesrat will diese Hilfe bis 2031 verlängern.
+      facts: [f2]
+    - text: Er will den Kredit für Darlehen auf sieben Milliarden Franken senken.
+      facts: [f3]
+    - text: Unternehmen müssen der ElCom eine Prognose über ihre Liquidität geben.
+      facts: [f4]
+    - text: Es gibt neue Regeln für die Organisation und das Risikomanagement.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut prolonger pour une durée limitée les aides financières pour le sauvetage des entreprises électriques d’importance systémique.
+      facts: [f1, f2]
+    summary:
+    - text: Le Conseil fédéral propose de prolonger, comme solution transitoire jusqu'en 2031, la loi fédérale sur des aides financières subsidiaires destinées au sauvetage des entreprises du secteur de l’électricité d’importance systémique.
+      facts: [f2]
+    summaryEasy:
+    - text: La Confédération peut aider les entreprises électriques en cas de manque de liquidités.
+      facts: [f1]
+    - text: Le Conseil fédéral veut prolonger cette aide jusqu'en 2031.
+      facts: [f2]
+    - text: Il veut réduire le crédit pour les prêts à sept milliards de francs.
+      facts: [f3]
+    - text: Les entreprises doivent fournir à l'ElCom une prévision de liquidités.
+      facts: [f4]
+    - text: Il y a de nouvelles règles pour l'organisation et la gestion des risques.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole prorogare a termine gli aiuti finanziari per salvare le imprese di rilevanza sistemica del settore dell’energia elettrica.
+      facts: [f1, f2]
+    summary:
+    - text: Il Consiglio federale propone di prorogare come soluzione transitoria fino al 2031 la Legge federale sugli aiuti finanziari concessi a titolo sussidiario per salvare le imprese di rilevanza sistemica del settore dell’energia elettrica.
+      facts: [f2]
+    summaryEasy:
+    - text: La Confederazione può aiutare le imprese elettriche in caso di mancanza di liquidità.
+      facts: [f1]
+    - text: Il Consiglio federale vuole prorogare questo aiuto fino al 2031.
+      facts: [f2]
+    - text: Propone di ridurre a sette miliardi di franchi il credito per i mutui.
+      facts: [f3]
+    - text: Le imprese devono fornire alla ElCom una previsione di liquidità.
+      facts: [f4]
+    - text: Ci sono nuove regole per l’organizzazione e la gestione dei rischi.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Bundesgesetz über subsidiäre Finanzhilfen zur Rettung systemkritischer Unternehmen der Elektrizitätswirtschaft (FiREG) ermöglicht eine temporäre Liquiditätsunterstützung der Schweizer Stromunternehmen durch den Bund.
+  quote: Es ist bis am 31. Dezember 2026 befristet und ermöglicht bei Bedarf eine temporäre Liquiditätsunterstützung der Schweizer Stromunternehmen durch den Bund.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll das FiREG als Übergangslösung befristet um fünf Jahre bis 2031 verlängert werden.
+  quote: Deshalb soll als Übergangslösung das FiREG befristet um fünf Jahre bis 2031 verlängert werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, den Verpflichtungskredit für allfällige Darlehen von zehn auf sieben Milliarden Franken zu reduzieren.
+  quote: Um die Kosten des Rettungsschirms (Bereitstellungsgebühr) für die unterstellten Unternehmen zu reduzieren, soll der für allfällige Darlehen vorgesehene Verpflichtungskredit von zehn auf sieben Milliarden Franken reduziert werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Unternehmen, die dem Rettungsschirm unterstellt sind, müssen der ElCom künftig eine Liquiditätsprognose übermitteln.
+  quote: Weiter müssen die dem Rettungsschirm unterstellten Unternehmen der ElCom künftig auch eine Liquiditätsprognose mitteilen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage zur Änderung des Stromversorgungsgesetzes sieht Massnahmen zur Stärkung der Resilienz systemkritischer Stromunternehmen vor, darunter Vorgaben zur Organisation und zum Risikomanagement.
+  quote: Sie führt im StromVG Massnahmen zur Stärkung der Resilienz systemkritischer Stromunternehmen ein. Dazu gehören Vorgaben zur Organisation, zu einem angemessenen Risikomanagement in Bezug auf Liquidität und Eigenkapital sowie zu Notfallplänen zur Aufrechterhaltung des Betriebs der Kraftwerkskapazitäten und des Marktzugangs.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 149 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 150 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: eccbf6987766
+    kindHashes:
+      teaser: be68777aacf5
+      summary: e618b3fc5043
+      summaryEasy: 62d709dce0ba
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 5232
+      outputTokens: 642
+      seconds: 3.3
+      calls: 3
+      chf: 0.005065
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:30+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:104c61f329e926eb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250094
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8841
+    outputTokens: 1302
+    seconds: 17.4
+    calls: 4
+    chf: 0.002289
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

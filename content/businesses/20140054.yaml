@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 14.054, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20140054
+number: '14.054'
+title:
+  de: Obligatorische Erdbebenversicherung. Abschreibung der Motion 11.3511
+  fr: Assurance tremblement de terre obligatoire. Classement de la motion no 11.3511
+  it: Assicurazione obbligatoria contro i terremoti. Stralcio della mozione no 11.3511
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt, die Motion für eine obligatorische Erdbebenversicherung abzuschreiben.
+      facts: [f1, f3]
+    summary:
+    - text: Die Motion verlangte eine schweizweit obligatorische Gebäudeversicherung gegen Erdbebenschäden mit einer einheitlichen Prämie.
+      facts: [f1, f2]
+    - text: Der Bundesrat beantragt nun, die Motion abzuschreiben.
+      facts: [f3]
+    - text: Laut Bundesrat lässt sich eine solche Versicherung derzeit weder über ein Konkordat aller Kantone noch über eine Bundeskompetenz umsetzen.
+      facts: [f4]
+    - text: Für eine Lösung auf Bundesebene fehle die notwendige Kompetenz in der Bundesverfassung.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion forderte eine Pflichtversicherung für Gebäude gegen Erdbebenschäden.
+      facts: [f1]
+    - text: Die Prämie sollte in der ganzen Schweiz gleich sein.
+      facts: [f2]
+    - text: Der Bundesrat will diese Forderung nun abschreiben.
+      facts: [f3]
+    - text: Laut Bundesrat gibt es dafür keine rechtliche Grundlage in der Verfassung.
+      facts: [f6]
+    - text: Auch nicht alle Kantone unterstützen eine solche Lösung.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose de classer la motion pour une assurance tremblement de terre obligatoire.
+      facts: [f1, f3]
+    summary:
+    - text: La motion demandait une assurance obligatoire des bâtiments contre les dommages résultant d'un tremblement de terre dans toute la Suisse avec une prime unifiée.
+      facts: [f1, f2]
+    - text: Le Conseil fédéral propose désormais de classer la motion.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, une telle assurance ne peut actuellement être mise en œuvre ni par un concordat de tous les cantons ni par une compétence de la Confédération.
+      facts: [f4]
+    - text: Pour une solution au niveau fédéral, la compétence nécessaire manque dans la Constitution fédérale.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demandait une assurance obligatoire pour les bâtiments contre les tremblements de terre.
+      facts: [f1]
+    - text: La prime devait être la même dans toute la Suisse.
+      facts: [f2]
+    - text: Le Conseil fédéral veut maintenant classer cette demande.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, il n'y a pas de base légale dans la Constitution.
+      facts: [f6]
+    - text: Tous les cantons ne soutiennent pas non plus une telle solution.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone lo stralcio della mozione per un'assicurazione obbligatoria contro i terremoti.
+      facts: [f1, f3]
+    summary:
+    - text: La mozione richiedeva un'assicurazione obbligatoria per gli immobili contro i danni provocati da terremoto in tutta la Svizzera con un premio uniforme.
+      facts: [f1, f2]
+    - text: Il Consiglio federale propone ora lo stralcio della mozione.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, un'assicurazione di questo tipo non è attualmente attuabile né tramite un concordato di tutti i Cantoni né attraverso una competenza della Confederazione.
+      facts: [f4]
+    - text: Per una soluzione a livello di Confederazione mancherebbe la necessaria competenza nella Costituzione federale.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiedeva un'assicurazione obbligatoria per gli edifici contro i terremoti.
+      facts: [f1]
+    - text: Il premio doveva essere uguale in tutta la Svizzera.
+      facts: [f2]
+    - text: Il Consiglio federale vuole ora stralciare questa richiesta.
+      facts: [f3]
+    - text: Secondo il Consiglio federale non c'è una base legale nella Costituzione.
+      facts: [f6]
+    - text: Anche non tutti i Cantoni sostengono una tale soluzione.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Motion Fournier beauftragte den Bundesrat, eine schweizweit obligatorische Gebäudeversicherung gegen Erdbebenschäden zu veranlassen.
+  quote: Mit der 2012 überwiesenen Motion von Ständerat Jean-René Fournier "Obligatorische Erdbebenversicherung" wurde der Bundesrat beauftragt, in der gesamten Schweiz eine obligatorische Versicherung von Gebäuden gegen Schäden, die durch Erdbeben verursacht werden, zu veranlassen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Motion sah vor, die Elementarschadenversicherung zu ergänzen und eine einheitliche Prämie in der gesamten Schweiz einzuführen.
+  quote: Die Elementarschadenversicherung sei in diesem Sinne zu ergänzen und die Prämie solle in der gesamten Schweiz einheitlich sein.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, die Motion abzuschreiben.
+  quote: In seinem heute verabschiedeten Bericht beantragt der Bundesrat dem Parlament, die Motion abzuschreiben.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat lässt sich eine gesamtschweizerische obligatorische Erdbebenversicherung derzeit weder über ein Konkordat aller Kantone noch über eine Bundeskompetenz umsetzen.
+  quote: Er kommt darin zum Schluss, dass sich eine gesamtschweizerische obligatorische Erdbebenversicherung zum heutigen Zeitpunkt weder als Konkordat aller Kantone noch im Rahmen einer Bundeskompetenz umsetzen lässt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Konsultation zeigte, dass nicht alle Kantone eine landesweite Erdbebenversicherung oder eine Lösung per Konkordat unterstützen.
+  quote: Die Konsultation hat ergeben, dass nicht alle Kantone eine landesweite Erdbebenversicherung unterstützen und zugleich auch nicht alle Kantone eine Lösung mittels Konkordat befürworten.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Für eine Regelung auf Bundesebene fehlt laut Bundesrat derzeit die notwendige Kompetenz in der Bundesverfassung.
+  quote: Für die alternativ mögliche Bundeslösung, bei welcher die Erdbebenversicherung auf Bundesebene geregelt und der Vollzug den Kantonen überlassen würde, fehlt gegenwärtig eine entsprechende Kompetenz in der Bundesverfassung.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 6540b93cfcd1
+    kindHashes:
+      teaser: 451754c23116
+      summary: 3fc1cb8d0d3d
+      summaryEasy: d83e28e59897
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5535
+      outputTokens: 903
+      seconds: 3.1
+      calls: 3
+      chf: 0.00603
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:23:41+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:953aaaaa09aee3a8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20140054
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7599
+    outputTokens: 1545
+    seconds: 20.9
+    calls: 4
+    chf: 0.002138
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

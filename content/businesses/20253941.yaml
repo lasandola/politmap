@@ -1,0 +1,373 @@
+# KI-Texte zu Geschäft 25.3941, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253941
+number: '25.3941'
+title:
+  de: Strategische Aufstockung des Personalbestands des Fedpol. Nur so kann die nationale Sicherheit gewährleistet werden
+  fr: Renforcement stratégique des effectifs de Fedpol. Une nécessité pour la sécurité nationale
+  it: Aumento strategico dell'effettivo del personale di fedpol. Una misura necessaria per la sicurezza nazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine schrittweise Erhöhung des Personalbestands des Fedpol bis 2035.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, den Personalbestand des Fedpol bis 2035 schrittweise um 100 bis 200 Stellen zu erhöhen.
+      facts: [f1]
+    - text: Die zusätzlichen Stellen sollen Bereiche wie Ermittlung, Analyse, IT-Forensik und internationale Zusammenarbeit abdecken, um die schwere Kriminalität auf Bundesebene wirksam zu bekämpfen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Personal für das Fedpol.
+      facts: [f1]
+    - text: Bis 2035 sollen 100 bis 200 neue Stellen geschaffen werden.
+      facts: [f1]
+    - text: Das Personal soll schwere Kriminalität auf Bundesebene bekämpfen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, den Personalbestand des Fedpol bis 2035 schrittweise um 100 bis 200 Stellen zu erhöhen.
+  quote: Der Bundesrat wird beauftragt, den Personalbestand des Fedpol über einen Zeitraum von zehn Jahren schrittweise um 10 bis 20 Stellen pro Jahr aufzustocken und somit bis 2035 100 bis 200 zusätzliche Stellen zu schaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die zusätzlichen Stellen sollen Bereiche wie Ermittlung, Analyse, IT-Forensik und internationale Zusammenarbeit abdecken.
+  quote: Diese umfassen Ermittlerinnen und Ermittler, Analystinnen und Analysten, Fachpersonen für IT-Forensik sowie Fachpersonen für internationale Zusammenarbeit.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Ziel der Aufstockung ist die Sicherstellung einer wirksamen Bekämpfung der schweren Kriminalität auf Bundesebene.
+  quote: Ziel ist es, eine wirksame Bekämpfung der schweren Kriminalität auf Bundesebene sicherzustellen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf einen starken Anstieg der digitalen Kriminalität im Jahr 2023.
+  quote: Noch beunruhigender ist der enorme Anstieg der digitalen Kriminalität im Jahr 2023 um 31,5 Prozent mit 44 111 Straftaten im digitalen Raum, von denen 92 Prozent die Cyber-Wirtschaftskriminalität betreffen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Schätzungen der Direktion des Fedpol fehlen rund 200 Ermittlerinnen und Ermittler für die vollumfängliche Aufgabenerfüllung.
+  quote: Den Schätzungen der Direktion des Fedpol zufolge bräuchte es rund 200 Ermittlerinnen und Ermittler mehr, damit die Bundespolizei ihre Aufgaben vollumfänglich erfüllen kann.
+- id: f6
+  field: response
+  lang: de
+  statement: Ein Bericht der Eidgenössischen Finanzkontrolle bestätigt, dass der Personalbestand insbesondere bei der Bundeskriminalpolizei nicht ausreicht.
+  quote: Die EFK kommt in ihrem Bericht zum Schluss, dass insbesondere bei der Bundeskriminalpolizei (BKP) der Personalbestand nicht ausreichend ist, um der steigenden Anzahl der Fälle und den immer komplexeren Herausforderungen der heutigen Strafverfolgung gerecht zu werden
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 2035'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 100, 2035'
+  - check: number_not_in_quotes
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 100, 2035'
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  - check: ai_check_missing
+    level: warn
+    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
+  ai: null
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:35:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2bcffcdcb15965f7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253941
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10002'
+    business: 20253958
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10769
+    outputTokens: 1671
+    seconds: 24.8
+    calls: 5
+    chf: 0.002822
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 2035'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 100, 2035'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 100, 2035'
+    changedSentences: 0
+    error: 'gemma-4-31b: keine gültige Antwort (de.teaser.1: unverändert, der Befund verlangt eine Änderung)'
+  translation:
+    from: de
+    languages: []
+    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: number_not_in_quotes'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser, summary, summaryEasy]
+    before:
+    - check: number_not_in_quotes
+      lang: de
+      text: teaser
+      sentence: 1
+    - check: number_not_in_quotes
+      lang: de
+      text: summary
+      sentence: 1
+    - check: number_not_in_quotes
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      teaser:
+      - Eine Motion verlangt eine schrittweise Erhöhung des Personalbestands des Fedpol bis 2035.
+      summary:
+      - Die Motion fordert den Bundesrat auf, den Personalbestand des Fedpol bis 2035 schrittweise um 100 bis 200 Stellen zu erhöhen.
+      - Die zusätzlichen Stellen sollen Bereiche wie Ermittlung, Analyse, IT-Forensik und internationale Zusammenarbeit abdecken, um die schwere Kriminalität auf Bundesebene wirksam zu bekämpfen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion fordert mehr Personal für das Fedpol.
+      - Bis 2035 sollen 100 bis 200 neue Stellen geschaffen werden.
+      - Das Personal soll schwere Kriminalität auf Bundesebene bekämpfen.
+      - Der Bundesrat will die Motion ablehnen.
+    stopped: deutsche Fassung mit Befund fail in teaser, summary, summaryEasy
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 2227
+        outputTokens: 428
+        seconds: 4.6
+        calls: 1
+        chf: 0.000617
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

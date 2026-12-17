@@ -1,0 +1,276 @@
+# KI-Texte zu Geschäft 25.4189, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254189
+number: '25.4189'
+title:
+  de: Sicherstellung eines integrativen stationären Behandlungsangebots in jedem Kanton
+  fr: Garantir des prestations de médecine intégrative en milieu hospitalier dans tous les cantons
+  it: Garantire un'offerta di prestazioni stazionarie di medicina integrativa in ogni Cantone
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass in jedem Kanton stationäre und ambulante integrative Behandlungen möglich sind.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes, damit jeder Kanton mindestens ein Spital mit integrativen Leistungen auf der Spitalliste führt. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: Die Motion will eine Änderung des Krankenversicherungsgesetzes.
+      facts: [f1]
+    - text: In jedem Kanton soll es integrative Behandlungen im Spital geben.
+      facts: [f1, f2]
+    - text: Laut Begründung nutzt integrative Medizin schul- und komplementärmedizinische Methoden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande que des traitements intégratifs stationnaires et ambulatoires soient possibles dans chaque canton.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la LAMal afin que chaque canton figure sur sa liste des hôpitaux au moins un établissement proposant des prestations de médecine intégrative. Le Conseil fédéral propose le rejet.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: La motion veut modifier la LAMal.
+      facts: [f1]
+    - text: Chaque canton doit proposer des traitements intégratifs à l'hôpital.
+      facts: [f1, f2]
+    - text: Selon le développement, la médecine intégrative combine des méthodes conventionnelles et complémentaires.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede che in ogni Cantone siano possibili cure integrative in regime stazionario e ambulatoriale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento della legge federale sull’assicurazione malattie affinché ogni Cantone iscriva nel proprio elenco degli ospedali almeno un ospedale che offra prestazioni di medicina integrativa. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f7]
+    summaryEasy:
+    - text: La mozione vuole una modifica della legge federale sull’assicurazione malattie.
+      facts: [f1]
+    - text: In ogni Cantone dovrebbero esserci cure integrative in ospedale.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, la medicina integrativa usa metodi della medicina tradizionale e complementare.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Krankenversicherungsgesetzes, um in jedem Kanton stationäre und ambulante integrative Behandlungen zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, das Bundesgesetz über die Krankenversicherung (KVG) entsprechend anzupassen, damit Patientinnen und Patienten in jedem Kanton die Möglichkeit haben, sich stationär und ambulant integrativ behandeln zu lassen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Jeder Kanton soll mindestens ein Spital auf der Spitalliste führen, das integrative Leistungen anbietet, wobei kleine Kantone ein ausserkantonales Spital festlegen können.
+  quote: Dazu muss jeder Kanton mindestens ein Spital auf der Spitalliste aufführen, das integrative Leistungen anbietet. Kleine Kantone haben die Möglichkeit, ein ausserkantonales Listenspital festzulegen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung definiert integrative Medizin als einen ganzheitlichen Ansatz unter Einsatz von schul- und komplementärmedizinischen Methoden.
+  quote: Der ganzheitliche Ansatz, bei dem schul- und komplementärmedizinische Methoden eingesetzt werden, wird als integrative Medizin bezeichnet.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die Umsetzung im Rahmen der geltenden Tarife erfolgen, sodass keine Mehrkosten entstehen.
+  quote: Die Umsetzung erfolgt im Rahmen der geltenden Tarife, so dass keine Mehrkosten entstehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat obliegt es primär den Kantonen, im Rahmen ihrer Spitalplanungskompetenz für die Berücksichtigung von Angeboten der integrativen Medizin zu sorgen.
+  quote: Im Rahmen ihrer Spitalplanungskompetenz obliegt es daher in erster Linie den Kantonen, für eine Berücksichtigung von qualitativ hochstehenden und wirtschaftlichen Angeboten in ihren Listenspitälern zu sorgen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht eine Änderung des KVG zur Förderung der integrativen Medizin nicht als notwendig an.
+  quote: Eine explizite Pflicht zur Förderung der integrativen Medizin im Rahmen der Spitalplanung durch eine Änderung des KVG ist daher nicht angezeigt.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 29.9, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 46.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ae71a2c3f8cd
+    kindHashes:
+      teaser: 01000d1121ad
+      summary: bab69f28966d
+      summaryEasy: 745790f5a437
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4332
+      outputTokens: 1333
+      seconds: 6.4
+      calls: 3
+      chf: 0.006598
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«e ambulatoriale»: Der deutsche Satz sagt nur ''stationär und ambulant'', die Übersetzung fügt ''ambulatoriale'' hinzu, aber der deutsche Satz sagt bereits ''ambulante''. Korrektur: Die Übersetzung fügt ''ambulatoriale'' hinzu, was im Deutschen ''ambulant'' entspricht – das ist korrekt. Kein Befund. Warte: Der deutsche Satz hat ''stationäre und ambulante'', die Übersetzung hat ''in regime stazionario e ambulatoriale'' – das ist korrekt. Aber ''cure integrative'' vs ''integrative Behandlungen'' – auch korrekt. Kein Befund. Warte nochmals: ''siano possibili'' vs ''möglich sind'' – korrekt. OK.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«almeno un ospedale che offra prestazioni di medicina integrativa»: Der deutsche Satz sagt ''mindestens ein Spital mit integrativen Leistungen'', die Übersetzung sagt ''almeno un ospedale che offra prestazioni di medicina integrativa'' – ''medicina integrativa'' statt ''integrative Leistungen''. Das ist korrekt. Aber: ''iscriva nel proprio elenco degli ospedali'' vs ''auf der Spitalliste führt'' – korrekt. ''Il Consiglio federale propone di respingere la mozione'' vs ''Der Bundesrat beantragt die Ablehnung'' – korrekt. Warte: ''adeguamento'' vs ''Anpassung'' – korrekt. Hmm, prüfe nochmals: ''affinché ogni Cantone iscriva... almeno un ospedale'' – der deutsche Satz sagt ''damit jeder Kanton mindestens ein Spital... auf der Spitalliste führt''. Das ist identisch. OK.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Secondo la motivazione''. ''Laut'' bedeutet ''gemäss'', ''secondo'' bedeutet ''gemäss/laut''. Aber ''motivazione'' ist die amtliche Übersetzung für ''Begründung'' bei Vorstössen. Das ist korrelt. Warte: ''usa'' vs ''nutzt'' – korrekt. ''metodi della medicina tradizionale e complementare'' vs ''schul- und komplementärmedizinische Methoden''. ''tradizionale'' ist nicht ganz ''schulmedizinisch'', aber ''medicina tradizionale'' kann als Übersetzung gelten. Hmm, ''schulmedizinisch'' ist spezifisch die evidenzbasierte Medizin, ''tradizionale'' ist eher ''traditionell''. Aber im Kontext der Parlamentsdienste mag das akzeptabel sein. Kein Befund wegen Wortwahl. OK.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:24:05+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:aa5a3d6de2b9675b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254189
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10365
+    outputTokens: 1324
+    seconds: 15.7
+    calls: 5
+    chf: 0.002603
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

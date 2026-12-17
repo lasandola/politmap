@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 25.4263, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254263
+number: '25.4263'
+title:
+  de: Vollumfänglicher Abzug der Krankenversicherungsprämien von der direkten Bundessteuer
+  fr: Impôt fédéral direct. Déduction totale des primes d'assurance-maladie
+  it: Deduzione integrale dei premi per l'assicurazione contro le malattie in ambito di imposta federale diretta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt den vollumfänglichen Abzug der Krankenversicherungsprämien von der direkten Bundessteuer.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass die Krankenversicherungsprämien vollumfänglich von der direkten Bundessteuer abgezogen werden können.
+      facts: [f2]
+    - text: Laut Begründung sei dies ein Mittel zur Entlastung der Prämienzahler und würde dazu führen, dass Behörden und Politiker daran interessiert sind, dass die Beiträge nicht weiter steigen.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da die Massnahme zu Mindereinnahmen bei der direkten Bundessteuer führen würde, welche die Kantone über den Kantonsanteil mittragen müssten.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert den vollumfänglichen Abzug der Krankenversicherungsprämien.
+      facts: [f2]
+    - text: Laut Begründung soll das die Menschen entlasten.
+      facts: [f2]
+    - text: Laut Begründung gäbe es dann ein Interesse, dass die Beiträge nicht steigen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+    - text: Er sagt, der Staat würde dann weniger Steuern einnehmen.
+      facts: [f6]
+    - text: Die Kantone müssten diesen Verlust mitbezahlen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande la déduction totale des primes d'assurance-maladie de l'impôt fédéral direct.
+      facts: [f2]
+    summary:
+    - text: La motion demande que les primes d'assurance-maladie puissent être intégralement déduites de l'impôt fédéral direct.
+      facts: [f2]
+    - text: Selon le développement, cela serait un moyen de soulager les personnes payant les primes et conduirait à ce que les autorités et les politiciens aient un intérêt à ce que les cotisations n'augmentent plus.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car la mesure entraînerait une diminution des recettes de l'impôt fédéral direct, que les cantons devraient également supporter via la part cantonale.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande la déduction totale des primes d'assurance-maladie.
+      facts: [f2]
+    - text: Selon le développement, cela doit soulager les gens.
+      facts: [f2]
+    - text: Selon le développement, il y aurait alors un intérêt à ce que les cotisations n'augmentent pas.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f4]
+    - text: Il dit que l'État percevrait alors moins d'impôts.
+      facts: [f6]
+    - text: Les cantons devraient payer une partie de cette perte.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede la deduzione integrale dei premi per l'assicurazione malattie dall'imposta federale diretta.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che i premi per l'assicurazione malattie possano essere dedotti integralmente dall'imposta federale diretta.
+      facts: [f2]
+    - text: Secondo la motivazione, questo sarebbe un mezzo per sgravare chi paga i premi e porterebbe le autorità e i politici a essere interessati a che i contributi non aumentino ulteriormente.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché la misura porterebbe a una riduzione del gettito dell'imposta federale diretta, che i Cantoni dovrebbero sostenere tramite la quota loro spettante.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede la deduzione integrale dei premi dell'assicurazione malattie.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò deve dare sollievo alle persone.
+      facts: [f2]
+    - text: Secondo la motivazione, così ci sarebbe un interesse a che i contributi non aumentino.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+    - text: Dice che lo Stato incasserebbe meno tasse.
+      facts: [f6]
+    - text: I Cantoni dovrebbero pagare parte di questa perdita.
+      facts: [f6]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein vollumfänglicher Steuerabzug bei der direkten Bundessteuer ein geeignetes Mittel zur Entlastung der Prämienzahler sei.
+  quote: Eine wirksame Entlastung der Prämienzahler ist dringend nötig. Dazu ist der vollumfängliche Steuerabzug bei der direkten Bundessteuer ein geeignetes Mittel.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll durch den Steuerabzug ein Anreiz für Behörden und Politiker entstehen, die Prämiensteigerungen einzudämmen, da höhere Prämien zu geringeren Steuereinnahmen führen.
+  quote: Bei einem Steuerabzug der obligatorischen und privaten Krankenkassenprämien werden der Bundesrat, die Verwaltung und das Parlament daran interessiert sein, dass die Beiträge nicht weiter steigen. Denn höhere Prämien bedeuten geringere Steuereinnahmen.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Massnahme zu Mindereinnahmen bei der direkten Bundessteuer führen, welche die Kantone über den Kantonsanteil mittragen müssten.
+  quote: Diese Massnahme würde zudem zu Mindereinnahmen bei der direkten Bundessteuer führen, die die Kantone über den Kantonsanteil mittragen müssten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 6f09819aef86
+    kindHashes:
+      teaser: f5c086c36886
+      summary: 8bf636d55bbf
+      summaryEasy: 71af467d579e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10648
+      outputTokens: 3018
+      seconds: 23.4
+      calls: 6
+      chf: 0.015443
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«l''État»: Der deutsche Satz sagt ''der Staat'', im Kontext des Geschäfts und der vorherigen Sätze ist dies der Bund/die Eidgenossenschaft; ''l''État'' ist jedoch nicht falsch, aber die Übersetzung präzisiert nicht den Bezug zur direkten Bundessteuer. Nein, eigentlich ist ''der Staat'' = ''l''État'', das ist korrekt. Prüfung: Der deutsche Satz sagt ''der Staat würde dann weniger Steuern einnehmen'' - ''l''État percevrait alors moins d''impôts''. Das ist eine allgemeinere Formulierung als ''direkte Bundessteuer'', aber nicht falsch. Warte: Der deutsche Satz sagt explizit ''der Staat'', nicht ''der Bund''. Das ist korrekt übersetzt. Aber: Im Kontext der vorherigen Sätze geht es um die direkte Bundessteuer. ''l''État'' ist aber korrekt für ''der Staat''. Kein Befund.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«lo Stato»: Der deutsche Satz sagt ''er'' (der Bundesrat), nicht ''der Staat''. Der Bundesrat ist eine konkrete Behörde, ''lo Stato'' ist eine allgemeinere Bezeichnung.'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Bundesgesetzes über die direkte Bundessteuer, um Prämien und Beiträge für die obligatorische und private Krankenversicherung abziehbar zu machen.
+  quote: 'Der Bundesrat wird beauftragt, das Bundesgesetz über die direkte Bundessteuer (DBG) wie folgt zu ändern: Art. 33 Schuldzinsen und andere Abzüge Abs. 1 Von den Einkünften werden abgezogen: Bst. k (neu): Prämien und Beiträge für die obligatorische und private Krankenversicherung.'
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f5
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates ist ein vollumfänglicher Abzug der Krankenkassenprämien nicht geeignet, um eine wirksame Entlastung herbeizuführen, und würde Personen mit tiefen und mittleren Einkommen kaum entlasten.
+  quote: Ein vollumfänglicher Abzug der Krankenkassenprämien bei der direkten Bundessteuer ist nach Ansicht des Bundesrates weiterhin nicht geeignet, um eine wirksame Entlastung von den stetig steigenden Gesundheitskosten und den hohen Krankenkassenprämien herbeizuführen. Es handelt sich vielmehr um eine Symptombekämpfung, die Personen mit tiefen und mittleren Einkommen nicht oder nur geringfügig entlasten würde.
+  reason: Zitat hat 407 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:24:06+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f4bd1b321e5282ac
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254263
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19781
+    outputTokens: 2359
+    seconds: 27.8
+    calls: 8
+    chf: 0.0049
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«ein Anreiz zur Eindämmung von Prämiensteigerungen»: Die Zitate sprechen von einem Interesse des Bundesrats, der Verwaltung und des Parlaments, dass die Beiträge nicht steigen, nicht von einem ''Anreiz zur Eindämmung von Prämiensteigerungen''.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Der Zitatgeber der Ablehnung ist nicht genannt; aus den amtlichen Angaben geht nur hervor, dass das EFD zuständig ist, nicht dass der Bundesrat selbst beantragt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«alle Kosten der Krankenversicherung»: Die Zitate und amtlichen Angaben sprechen von ''Krankenversicherungsprämien'', nicht von ''allen Kosten der Krankenversicherung''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«sollen die Prämien nicht weiter steigen»: Das Zitat sagt, der Bundesrat, die Verwaltung und das Parlament werden ''daran interessiert sein'', dass die Beiträge nicht steigen, nicht dass die Prämien ''sollen nicht weiter steigen''.'
+    previous:
+      de.summary.2: Laut Begründung sei dies ein Mittel zur Entlastung der Prämienzahler und ein Anreiz zur Eindämmung von Prämiensteigerungen.
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion, da die Massnahme zu Mindereinnahmen führen würde, welche die Kantone mittragen müssten.
+      de.summaryEasy.1: Eine Motion fordert einen Steuerabzug für alle Kosten der Krankenversicherung.
+      de.summaryEasy.3: Laut Begründung sollen die Prämien nicht weiter steigen.
+    changedSentences: 4
+    retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.3, it.summary.2, it.summary.3, it.summaryEasy.1, it.summaryEasy.3]

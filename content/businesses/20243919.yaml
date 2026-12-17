@@ -1,0 +1,361 @@
+# KI-Texte zu Geschäft 24.3919, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243919
+number: '24.3919'
+title:
+  de: Spitalzusatzversicherung. Freie Wahl der Versicherten gewährleisten
+  fr: Assurance complémentaire d'hospitalisation. Garantir le libre choix des assurés
+  it: Assicurazione complementare ospedaliera. Garantire la libertà di scelta degli assicurati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen besseren Schutz für Personen mit einer Spitalzusatzversicherung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Änderungen am Versicherungsvertragsgesetz, um Versicherte bei der Streichung eines Spitals von der anerkannten Liste individuell zu informieren. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f5]
+    summaryEasy:
+    - text: Eine Motion will den Schutz bei Spitalzusatzversicherungen verbessern.
+      facts: [f1]
+    - text: Versicherte sollen eine Information erhalten, wenn ein Spital nicht mehr anerkannt ist.
+      facts: [f2]
+    - text: Der Versicherer soll dann die minimale Kostenübernahme für ein Spital in der Nähe gewährleisten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une meilleure protection pour les personnes ayant une assurance complémentaire d'hospitalisation.
+      facts: [f1]
+    summary:
+    - text: La motion demande des modifications de la Loi sur le contrat d'assurance afin d'informer individuellement les assurés lors du retrait d'un hôpital de la liste des établissements reconnus. Le Conseil fédéral propose le rejet.
+      facts: [f1, f2, f5]
+    summaryEasy:
+    - text: Une motion veut améliorer la protection pour les assurances complémentaires d'hospitalisation.
+      facts: [f1]
+    - text: Les assurés doivent être informés quand un hôpital n'est plus reconnu.
+      facts: [f2]
+    - text: L'assureur doit alors garantir la prise en charge minimale des coûts pour un hôpital à proximité.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede una migliore protezione per le persone con un'assicurazione complementare ospedaliera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede modifiche alla legge sul contratto d'assicurazione per informare individualmente gli assicurati quando un ospedale viene rimosso dall'elenco di quelli riconosciuti. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f5]
+    summaryEasy:
+    - text: Una mozione vuole migliorare la protezione per le assicurazioni complementari ospedaliere.
+      facts: [f1]
+    - text: Gli assicurati devono essere informati se un ospedale non è più riconosciuto.
+      facts: [f2]
+    - text: L'assicuratore deve garantire la presa in carico minima dei costi per un ospedale nelle vicinanze.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Änderungen am Versicherungsvertragsgesetz, um Versicherte mit Spitalzusatzversicherungen besser zu schützen.
+  quote: Der Bundesrat wird beauftragt, die Änderungen des Versicherungsvertragsgesetzes (VVG, SR 221.229.1) vorzuschlagen, die notwendig sind, um den Versicherten, die über eine Spitalzusatzversicherung verfügen, Folgendes zu gewährleisten
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Versicherte sollen individuell informiert werden, wenn ein bei Vertragsabschluss zugelassenes Spital im Wohnkanton von der Liste der anerkannten Spitäler gestrichen wird.
+  quote: eine Information jeder versicherten Person durch den Versicherer, wenn ein bei Vertragsabschluss zugelassenes Spital, das sich im Wohnkanton der versicherten Person befindet, von der Liste der anerkannten Spitäler gestrichen wird
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Bei der Streichung eines Spitals soll die minimale Übernahme der Kosten gewährleistet sein, die für eine anerkannte Einrichtung in der Nähe des Wohnortes angefallen wären.
+  quote: wenn ein Spital von der Liste der anerkannten Einrichtungen gestrichen wird, die minimale Übernahme der Kosten, die der Versicherer für die Hospitalisierung und Pflege bei einer anerkannten Einrichtung in der Nähe des Wohnortes der versicherten Person übernommen hätte
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Versicherte oft Prämien für die freie Arztwahl und Behandlungen in Wohnortnähe zahlen, diese Leistungen aber bei Bedarf plötzlich nicht mehr garantiert sind.
+  quote: Oft haben sie jahrelang Prämien bezahlt, weil sie ihre Ärztin und ihren Arzt frei wählen und sich in der Nähe ihres Wohnortes operieren lassen können wollen. Und plötzlich, wenn Bedarf entsteht, stellen sie fest, dass die vom Versicherer erwartete Gegenleistung nicht garantiert ist
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine gesetzliche, individuelle Informationspflicht über Mutationen in Spitallisten die administrativen Kosten erhöhen und sei nicht verhältnismässig.
+  quote: Eine zusätzliche gesetzliche, individuelle Informationspflicht gegenüber den Versicherungsnehmenden über Mutationen im Bereich der Spitallisten ginge über die heutigen Vertragspflichten hinaus und erscheint nicht verhältnismässig. Sie würde die administrativen Kosten von Spitalversicherungen erhöhen
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 2b1ebc22cd07
+    kindHashes:
+      teaser: d82d0069bc09
+      summary: 34a679bb6200
+      summaryEasy: 35a2d2137047
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 10536
+      outputTokens: 1700
+      seconds: 10.8
+      calls: 7
+      chf: 0.011422
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«à proximité»: Der deutsche Satz sagt nichts über die Nähe des Spitals, sondern nur ''ein Spital'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«le assicurazioni complementari ospedaliere»: Der deutsche Satz sagt ''Spitalzusatzversicherungen'' (die Versicherungsprodukte), nicht ''le assicurazioni'' (die Versicherungsunternehmen). Die Übersetzung behauptet, die Motion wolle die Versicherungsunternehmen schützen, nicht die Versicherten bei den Produkten.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Pflicht zur minimalen Kostenübernahme die Wirtschafts- und Vertragsfreiheit der Versicherer unverhältnismässig einschränken würde.
+  quote: Mit der vom Motionär vorgeschlagenen Pflicht zur Übernahme mindestens der Kosten, die der Versicherer bei der Streichung eines Spitals von der Liste der anerkannten Spitäler für die Aufnahme und Pflege in einem anerkannten Spital in der Nähe des Wohnortes der versicherten Person übernommen hätte, würde faktisch ein Kontrahierungszwang eingeführt, und die Wirtschafts- und Vertragsfreiheit der Versicherer würden unverhältnismässig eingeschränkt
+  reason: Zitat hat 446 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:991ce1cb76f9a8c4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243919
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24234
+    outputTokens: 1625
+    seconds: 23.5
+    calls: 8
+    chf: 0.005497
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«mindestens die Kosten für ein anderes Spital in der Nähe übernehmen»: Das Zitat spricht von der ''minimale(n) Übernahme der Kosten'', nicht von ''mindestens''. ''Minimal'' bedeutet den kleinstmöglichen Betrag, ''mindestens'' bedeutet einen Mindestbetrag – das ist das Gegenteil.'
+    previous:
+      de.summaryEasy.3: Der Versicherer soll dann mindestens die Kosten für ein anderes Spital in der Nähe übernehmen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

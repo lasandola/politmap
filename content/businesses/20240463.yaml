@@ -1,0 +1,357 @@
+# KI-Texte zu Geschäft 24.463, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240463
+number: '24.463'
+title:
+  de: Nennung von Alter, Geschlecht und Staatsangehörigkeit bei Polizeimeldungen
+  fr: Information du public par la police. Pour que l'âge, le sexe et la nationalité soient indiqués
+  it: Indicare età, sesso e nazionalità nei comunicati di polizia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Nennung von Alter, Geschlecht und Staatsangehörigkeit bei Polizeimeldungen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Ergänzung der Strafprozessordnung, wonach Alter, Geschlecht und Staatsangehörigkeit von Tätern, Tatverdächtigen und Opfern bekanntgegeben werden sollen, sofern keine Gründe des Persönlichkeitsschutzes dagegen sprechen oder Personen identifiziert werden können.
+      facts: [f1]
+    - text: Laut Begründung soll die Bevölkerung so ein Bild über die Taten machen können und eine kohärente Praxis auf nationaler Ebene geschaffen werden.
+      facts: [f2, f5]
+    - text: Die Begründung verweist darauf, dass viele Kantone und Gemeinden die Staatsangehörigkeit bereits grundsätzlich nennen und die nationale Strafprozessordnung in einem Bundesgerichtsurteil als ohne Vorgaben dazu bezeichnet wurde.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Regeln für Polizeimeldungen.
+      facts: [f1]
+    - text: Alter, Geschlecht und Staatsangehörigkeit von Tätern und Opfern sollen genannt werden.
+      facts: [f1]
+    - text: Das gilt nur, wenn der Persönlichkeitsschutz es erlaubt.
+      facts: [f1]
+    - text: Laut Begründung soll die Bevölkerung sich so ein Bild über die Taten machen können.
+      facts: [f2]
+    - text: Laut Begründung ist Ziel eine einheitliche Praxis in der ganzen Schweiz.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande d'indiquer l'âge, le sexe et la nationalité dans les communications de la police.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande un complément au code de procédure pénale, selon lequel l'âge, le sexe et la nationalité des auteurs, des suspects et des victimes doivent être communiqués, pour autant qu'aucun motif de protection de la personnalité ne s'y oppose ou que personne ne puisse être ainsi identifié.
+      facts: [f1]
+    - text: Selon le développement, cela permettrait à la population de se faire une idée des actes commis et de créer une pratique cohérente au niveau national.
+      facts: [f2, f5]
+    - text: Selon le développement, de nombreux cantons et communes indiquent déjà en principe la nationalité et un arrêt du Tribunal fédéral a précisé que le code de procédure pénale ne contient pas de prescriptions à ce sujet.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut de nouvelles règles pour les communications de la police.
+      facts: [f1]
+    - text: L'âge, le sexe et la nationalité des auteurs et des victimes doivent être indiqués.
+      facts: [f1]
+    - text: Cela ne s'applique que si la protection de la personnalité le permet.
+      facts: [f1]
+    - text: Selon le développement, la population doit pouvoir se faire une idée des actes commis.
+      facts: [f2]
+    - text: Selon le développement, l'objectif est une pratique uniforme dans toute la Suisse.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'indicazione di età, sesso e nazionalità nei comunicati di polizia.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede un completamento del Codice di procedura penale, secondo cui l'età, il sesso e la nazionalità degli autori dei reati, degli indiziati e delle vittime debbano essere indicati, a meno che non vi si oppongano motivi di protezione della personalità o che tali dati consentano di identificare persone.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe permettere alla popolazione di farsi un'idea dei fatti e creare una prassi uniforme a livello nazionale.
+      facts: [f2, f5]
+    - text: Secondo la motivazione, molti Cantoni e Comuni indicano già in linea di principio la nazionalità e, in una sentenza del Tribunale federale, il Codice di procedura penale federale è stato descritto come privo di disposizioni in merito.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole nuove regole per i comunicati di polizia.
+      facts: [f1]
+    - text: Devono essere indicati età, sesso e nazionalità di autori e vittime.
+      facts: [f1]
+    - text: Questo vale solo se lo permette la protezione della personalità.
+      facts: [f1]
+    - text: Secondo la motivazione, la popolazione deve poter farsi un'idea dei fatti.
+      facts: [f2]
+    - text: Secondo la motivazione, l'obiettivo è una prassi uniforme in tutta la Svizzera.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Ergänzung von Artikel 74 StPO, wonach bei der Orientierung der Bevölkerung Alter, Geschlecht und Staatsangehörigkeit von Tätern, Tatverdächtigen und Opfern bekanntgegeben werden sollen.
+  quote: Bei der Orientierung der Bevölkerung, werden das Alter, das Geschlecht und die Staatsangehörigkeit der Täterinnen und Täter, Tatverdächtigen und Opfer bekanntgegeben, sofern keine Gründe des Persönlichkeitsschutzes dagegen sprechen oder Personen dadurch identifiziert werden können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Nennung dieser Angaben dazu dient, dass sich die Bevölkerung ein Bild über die Taten machen kann.
+  quote: Dazu gehört auch die Nennung von Alter, Geschlecht und Staatsangehörigkeit damit sich die Bevölkerung ein Bild über die Taten machen kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung gibt es bereits in zahlreichen Kantonen und Gemeinden die Praxis, die Staatsangehörigkeit in Polizeimeldungen grundsätzlich bekannt zu geben.
+  quote: Zahlreichen Kantone und Gemeinden geben daher in Polizeimeldungen die Staatsangehörigkeit grundsätzlich bekannt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung verweist auf ein Bundesgerichtsurteil, wonach die nationale Strafprozessordnung der Polizei keine Vorgaben zur Nennung von Nationalitäten macht.
+  quote: Im Urteil 1C_269/2021 vom 13. Oktober 2022 stellt das Bundesgericht fest, dass bei Polizeimeldungen zu Straftaten die nationale Strafprozessordnung massgebend sei. Und diese macht der Polizei keine Vorgaben zur Nennung von Nationalitäten.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der vorgeschlagenen Ergänzung ist die Schaffung einer kohärenten Praxis auf nationaler Ebene.
+  quote: Mit der vorgeschlagene Ergänzung soll eine kohärente Praxis auf nationaler Ebene geschaffen werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 676 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 680 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 706 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 09ddef80e1cf
+    kindHashes:
+      teaser: b8857d0e4f1b
+      summary: def54074948b
+      summaryEasy: 12423d48cff2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13442
+      outputTokens: 5023
+      seconds: 73.3
+      calls: 8
+      chf: 0.023134
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«ou que personne ne puisse être ainsi identifié»: Der deutsche Satz sagt ''oder Personen identifiziert werden können'' (d.h. wenn Identifizierung möglich ist, soll nicht genannt werden), die Übersetzung sagt ''ou que personne ne puisse être ainsi identifié'' (d.h. wenn niemand identifiziert werden kann). Die Verneinung ist umgekehrt.'
+      kind: negation
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«un arrêt du Tribunal fédéral a précisé que le code de procédure pénale ne contient pas de prescriptions à ce sujet»: Der deutsche Satz sagt, die ''nationale Strafprozessordnung'' wurde ''als ohne Vorgaben dazu bezeichnet'', nicht dass das Bundesgericht dies präzisiert hätte. Die Übersetzung behauptet, ein Bundesgerichtsurteil habe festgestellt, dass die StPO keine Vorschriften enthält – der deutsche Satz sagt nur, die StPO sei ''als ohne Vorgaben'' bezeichnet worden, ohne Urteil als Akteur zu nennen.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«des auteurs et des victimes»: Der deutsche Satz nennt ''Tätern und Opfern'', die Übersetzung lässt die Tatverdächtigen (''Tatverdächtigen'' in fr.summary.1) weg. Das ist keine neue Tatsache, aber eine Auslassung. Warte: Der deutsche Satz sagt nur ''Tätern und Opfern'' – keine Tatverdächtigen. Die Übersetzung ist also korrekt. Prüfung: ''Täter'' = ''auteurs'', ''Opfer'' = ''victimes''. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«si la protection de la personnalité le permet»: Der deutsche Satz sagt ''wenn der Persönlichkeitsschutz es erlaubt'', die Übersetzung sagt ''si la protection de la personnalité le permet''. Das ist gleichbedeutend. Warte, nochmals prüfen: ''Das gilt nur, wenn der Persönlichkeitsschutz es erlaubt'' vs ''Cela ne s''applique que si la protection de la personnalité le permet'' – das ist korrekt. Aber: Der deutsche Originalsatz in summary.1 sagt ''sofern keine Gründe des Persönlichkeitsschutzes dagegen sprechen'', was anders ist als ''wenn der Persönlichkeitsschutz es erlaubt''. In summaryEasy ist der deutsche Satz aber ''wenn der Persönlichkeitsschutz es erlaubt'', also ist die Übersetzung korrekt. Kein Befund.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«a meno che non vi si oppongano motivi di protezione della personalità o che tali dati consentano di identificare persone»: Der deutsche Satz sagt ''sofern keine Gründe des Persönlichkeitsschutzes dagegen sprechen oder Personen identifiziert werden können'' – die Übersetzung macht daraus zwei separate Bedingungen mit ''o'' (oder), während der deutsche Satz ''oder'' als Verbindung zweier Ausschlussgründe verwendet. Zudem suggeriert ''a meno che'' stärker eine Ausnahme als ''sofern'', und ''tali dati consentano di identificare persone'' ist unklar: es soll heissen, dass keine Identifizierung möglich sein darf, nicht dass die Daten eine Identifizierung ermöglichen.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«in una sentenza del Tribunale federale»: Der deutsche Satz sagt nur ''in einem Bundesgerichtsurteil'', nicht explizit ''in einer Entscheidung'' – aber das ist noch akzeptabel. Kritisch: Die Übersetzung fügt ''del Tribunale federale'' hinzu, als ob es nur ein einziges Urteil gäbe, während der deutsche Satz allgemeiner ist. Aber hauptsächlich: Der deutsche Satz sagt ''als ohne Vorgaben dazu bezeichnet wurde'', die Übersetzung sagt ''descritto come privo di disposizioni in merito'' – das ist inhaltlich ähnlich. Doch ''in una sentenza'' (in einer Entscheidung) ist eine Hinzufügung – der deutsche Satz sagt ''in einem Bundesgerichtsurteil'', was bereits ''sentenza'' impliziert. Eigentlich ok. Warte: Der deutsche Satz sagt ''die nationale Strafprozessordnung... als ohne Vorgaben dazu bezeichnet wurde'' – die Übersetzung sagt ''il Codice di procedura penale federale è stato descritto come privo di disposizioni in merito''. Das ist korrekt. Aber ''in una sentenza del Tribunale federale'' – der deutsche Satz hat ''in einem Bundesgerichtsurteil'', das ist ''in una sentenza del Tribunale federale''. Das ist ok. Doch: Die Übersetzung sagt ''molti Cantoni e Comuni indicano già in linea di principio la nazionalità'' – der deutsche Satz sagt ''dass viele Kantone und Gemeinden die Staatsangehörigkeit bereits grundsätzlich nennen''. ''Grundsätzlich'' vs ''in linea di principio'' ist ok. Aber: Der deutsche Satz sagt ''die Staatsangehörigkeit'', die Übersetzung sagt ''la nazionalità'' – das ist die übliche Übersetzung. Ich muss prüfen: Gibt es einen new_fact? ''in una sentenza del Tribunale federale'' – der deutsche Satz sagt ''in einem Bundesgerichtsurteil''. ''Bundesgericht'' ist ''Tribunale federale'', ''Urteil'' ist ''sentenza''. Das ist korrekt. Aber der deutsche Satz verwendet ''ein'' (unbestimmt), die Übersetzung auch ''una'' (unbestimmt). Ok. Tatsächlich ist hier kein new_fact. Ich muss nochmals prüfen: ''indicano già in linea di principio'' – ''nennen bereits grundsätzlich''. ''In linea di principio'' kann ''grundsätzlich'' bedeuten, ist aber etwas schwächer (''im Prinzip''). Aber das ist ''wording'', kein Befund. Doch: ''già'' (bereits) ist korrekt. Ich ändere zu ''ok''. Warte – nochmals genau: ''in una sentenza del Tribunale federale, il Codice di procedura penale federale è stato descritto come privo di disposizioni in merito''. Der deutsche Satz: ''in einem Bundesgerichtsurteil als ohne Vorgaben dazu bezeichnet wurde''. ''Bezeichnet'' vs ''descritto'' – ''bezeichnen'' kann ''als etwas bezeichnen'' = ''descrivere come''. ''Ohne Vorgaben'' vs ''privo di disposizioni'' – ''Vorgaben'' sind eher ''direttive'' oder ''indicazioni'', ''disposizioni'' sind ''Bestimmungen''. Das ist eine leichte Abweichung, aber im Rahmen. Ich bleibe bei ''ok''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«autori e vittime»: Der deutsche Satz sagt ''von Tätern und Opfern'', die Übersetzung sagt ''di autori e vittime''. Aber der deutsche Originalsatz in summary.1 umfasst auch ''Tatverdächtige''. In summaryEasy.2 fehlen die Tatverdächtigen. Der deutsche Satz für summaryEasy.2 lautet jedoch explizit nur ''Alter, Geschlecht und Staatsangehörigkeit von Tätern und Opfern sollen genannt werden'' – das ist korrekt übersetzt mit ''autori e vittime''. ''Täter'' = ''autori'', ''Opfer'' = ''vittime''. Das stimmt. Doch: Der deutsche Satz in summaryEasy.2 sagt ''von Tätern und Opfern'', nicht ''von Tatverdächtigen''. Die Übersetzung ist korrekt. Aber warte – in summary.1 steht ''Tätern, Tatverdächtigen und Opfern'', in summaryEasy.2 steht nur ''Tätern und Opfern''. Das ist eine korrekte Vereinfachung. Also ''ok''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«solo se lo permette»: Der deutsche Satz sagt ''Das gilt nur, wenn der Persönlichkeitsschutz es erlaubt''. Die Übersetzung sagt ''Questo vale solo se lo permette la protezione della personalità''. Das scheint identisch. Aber: Der deutsche Satz in summary.1 sagt ''sofern keine Gründe des Persönlichkeitsschutzes dagegen sprechen oder Personen identifiziert werden können''. Die summaryEasy.3 vereinfacht das zu ''nur wenn der Persönlichkeitsschutz es erlaubt''. Die Übersetzung ''solo se lo permette'' entspricht ''nur wenn er es erlaubt''. Das ist korrekt. Doch: ''lo permette'' bezieht sich auf ''la protezione della personalità'' – ''der Persönlichkeitsschutz erlaubt es''. Das ist inhaltlich etwas anders als ''Gründe des Persönlichkeitsschutzes dagegen sprechen''. Die Übersetzung suggeriert, der Persönlichkeitsschutz sei eine Instanz, die erlaubt, während es im Deutschen um Gründe geht. Aber das ist die Vereinfachung des deutschen Satzes, nicht der Übersetzung. Die Übersetzung folgt dem deutschen Satz. ''ok''.'
+      kind: negation
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5210/20261211T153318Z
+  downloadedAt: '2026-12-11T15:34:40+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:67e008a395c6915b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240463
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 16050
+    outputTokens: 2001
+    seconds: 30.1
+    calls: 8
+    chf: 0.00401
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 74'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«laut Bundesgericht»: Die Zitate sagen nicht ''laut Bundesgericht'', sondern zitieren ein spezifisches Urteil (1C_269/2021 vom 13. Oktober 2022). Die Formulierung ''laut Bundesgericht'' suggeriert eine allgemeine Aussage des Bundesgerichts, nicht ein konkretes Urteil.'
+    previous:
+      de.summary.3: Die Begründung verweist darauf, dass viele Kantone und Gemeinden die Staatsangehörigkeit bereits grundsätzlich nennen und die nationale Strafprozessordnung laut Bundesgericht keine Vorgaben dazu macht.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

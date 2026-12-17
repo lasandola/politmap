@@ -1,0 +1,382 @@
+# KI-Texte zu Geschäft 24.091, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240091
+number: '24.091'
+title:
+  de: Erstreckung der Verlustverrechnungen
+  fr: Prolongation du délai de compensation des pertes
+  it: Estensione della compensazione delle perdite
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat verzichtet auf einen Antrag zur Ausdehnung der Verlustverrechnungsperiode für Unternehmen.
+      facts: [f1, f4]
+    summary:
+    - text: Das Parlament beauftragte den Bundesrat, die Verlustverrechnungsperiode für Unternehmen von sieben auf zehn Jahre zu erstrecken.
+      facts: [f1]
+    - text: Die Vorlage sieht Anpassungen am Bundesgesetz über die direkte Bundessteuer sowie am Bundesgesetz über die Harmonisierung der direkten Steuern der Kantone und Gemeinden vor.
+      facts: [f2]
+    - text: Laut Bundesrat würde die Massnahme bei Bund, Kantonen und Gemeinden zu Mindereinnahmen führen.
+      facts: [f3]
+    - text: Aufgrund der finanziellen Lage des Bundeshaushalts verzichtet der Bundesrat auf einen Antrag auf Zustimmung.
+      facts: [f4]
+    summaryEasy:
+    - text: Unternehmen sollen Verluste über zehn statt sieben Jahre verrechnen dürfen.
+      facts: [f1]
+    - text: Dafür müssten zwei Steuergesetze angepasst werden.
+      facts: [f2]
+    - text: Laut Bundesrat würden Bund, Kantone und Gemeinden dadurch weniger Geld einnehmen.
+      facts: [f3]
+    - text: Wegen der finanziellen Lage des Bundeshaushalts stellt der Bundesrat keinen Antrag.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral s'abstient de proposer l'acceptation de la prolongation du délai de compensation des pertes.
+      facts: [f1, f4]
+    summary:
+    - text: Le Parlement a chargé le Conseil fédéral d'étendre le délai de compensation des pertes des entreprises de sept à dix ans.
+      facts: [f1]
+    - text: Le projet prévoit la modification de la loi fédérale sur l'impôt fédéral direct ainsi que de la loi fédérale sur l'harmonisation des impôts directs des cantons et des communes.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la mesure entraînerait une diminution des recettes fiscales pour la Confédération, les cantons et les communes.
+      facts: [f3]
+    - text: En raison de la situation financière du budget fédéral, le Conseil fédéral s'abstient de proposer l'acceptation du projet.
+      facts: [f4]
+    summaryEasy:
+    - text: Les entreprises pourraient compenser leurs pertes sur dix ans au lieu de sept.
+      facts: [f1]
+    - text: Pour cela, deux lois fiscales devraient être modifiées.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la Confédération, les cantons et les communes gagneraient moins d'argent.
+      facts: [f3]
+    - text: Le Conseil fédéral ne propose pas l'acceptation à cause du budget fédéral.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale rinuncia a un progetto per l'estensione della compensazione delle perdite per le imprese.
+      facts: [f1, f4]
+    summary:
+    - text: Il Parlamento ha incaricato il Consiglio federale di estendere il periodo di compensazione delle perdite per le imprese da sette a dieci anni.
+      facts: [f1]
+    - text: Il progetto prevede modifiche alla legge federale sull'imposta federale diretta e alla legge federale sull'armonizzazione delle imposte dirette dei Cantoni e dei Comuni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, la misura comporterebbe minori entrate per la Confederazione, i Cantoni e i Comuni.
+      facts: [f3]
+    - text: A causa della situazione finanziaria del bilancio della Confederazione, il Consiglio federale rinuncia a chiederne l'approvazione.
+      facts: [f4]
+    summaryEasy:
+    - text: Le imprese dovrebbero poter compensare le perdite per dieci anni invece di sette.
+      facts: [f1]
+    - text: Per questo bisognerebbe modificare due leggi sulle tasse.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, lo Stato e i comuni incasserebbero meno soldi.
+      facts: [f3]
+    - text: Il Consiglio federale non presenta un progetto per via del bilancio della Confederazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat wurde vom Parlament beauftragt, die gesetzlichen Grundlagen für eine Ausdehnung der Verlustverrechnungsperiode für Unternehmen von sieben auf zehn Jahre zu schaffen.
+  quote: Mit der Annahme der Motion 21.3001 «Möglichkeit zur Verlustverrechnung auf zehn Jahre erstrecken» wurde der Bundesrat vom Parlament beauftragt, die gesetzlichen Grundlagen zu schaffen, um die Verlustverrechnungsperiode für Unternehmen von heute sieben auf neu zehn Jahre auszudehnen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage beinhaltet Anpassungen am Bundesgesetz über die direkte Bundessteuer (DBG) sowie am Bundesgesetz über die Harmonisierung der direkten Steuern der Kantone und Gemeinden (StHG).
+  quote: Die Vorlage sieht eine Anpassung des Bundesgesetzes über die direkte Bundessteuer (DBG) und des Bundesgesetzes über die Harmonisierung der direkten Steuern der Kantone und Gemeinden (StHG) vor.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat würde die Massnahme bei Bund, Kantonen und Gemeinden zu Mindereinnahmen führen.
+  quote: Die Massnahme würde beim Bund, den Kantonen und den Gemeinden jedoch zu Mindereinnahmen führen, die sich mangels ausreichender statistischer Daten jedoch nicht quantifizieren lassen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Aufgrund der finanziellen Lage des Bundeshaushalts verzichtet der Bundesrat darauf, dem Parlament einen Antrag auf Zustimmung zu stellen.
+  quote: Der Bundesrat anerkennt im Grundsatz das Anliegen der Motion, erachtet die Massnahme aber nicht als prioritär und verzichtet angesichts der finanziellen Lage des Bundeshaushalts bei vergleichsweise bescheidenem Nutzen darauf, dem Parlament einen Antrag auf Zustimmung zu stellen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 936527a8020e
+    kindHashes:
+      teaser: 0e018ec423d2
+      summary: 74dd69afbf28
+      summaryEasy: 7d982543a25e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5883
+      outputTokens: 2319
+      seconds: 20.5
+      calls: 3
+      chf: 0.010487
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«s''abstient de proposer l''acceptation»: Der deutsche Satz sagt ''verzichtet auf einen Antrag'', die Übersetzung sagt ''unterlässt es, die Annahme vorzuschlagen'' – das ist inhaltlich gleichbedeutend, aber ''proposer l''acceptation'' impliziert einen positiven Annahmevorschlag, während der Deutsche ''verzichtet auf einen Antrag'' sagt. Allerdings: ''s''abstenir de proposer l''acceptation'' = unterlässt den Annahmeantrag. Prüfung: Der deutsche Satz sagt ''verzichtet auf einen Antrag zur Ausdehnung'', nicht ''verzichtet auf einen Antrag auf Annahme/Ablehnung''. Die Übersetzung sagt ''Annahme der Verlängerung'', der Deutsche sagt ''Antrag zur Ausdehnung''. Das ist derselbe Antrag. Aber: ''s''abstient de proposer l''acceptation'' bedeutet, er stellt keinen Annahmeantrag – das ist ein ''Verzicht auf einen Antrag''. Scheint ok. Nein, warte: Der deutsche Satz sagt ''verzichtet auf einen Antrag zur Ausdehnung'', die Übersetzung ''s''abstient de proposer l''acceptation de la prolongation''. Das ist inhaltlich identisch. Aber: ''l''acceptation'' = Annahme, nicht ''Ausdehnung''. Der Gegenstand des Antrags ist klar. Verdict: ok.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«s''abstient de proposer l''acceptation du projet»: Der deutsche Satz sagt ''verzichtet auf einen Antrag auf Zustimmung'', die Übersetzung sagt ''unterlässt es, die Annahme des Projekts vorzuschlagen''. ''Antrag auf Zustimmung'' vs ''proposer l''acceptation'' – ''Zustimmung'' ist nicht gleich ''Annahme des Projekts''. Der Bundesrat verzichtet auf einen Antrag, nicht auf einen Annahmevorschlag. Allerdings im parlamentarischen Kontext ist ''Antrag auf Zustimmung'' = ''proposition d''acceptation''. Aber: Der deutsche Satz sagt ''auf einen Antrag auf Zustimmung'', die Übersetzung ''proposer l''acceptation du projet''. Das ist inhaltlich ähnlich. Doch: ''Antrag auf Zustimmung'' bedeutet, der BR beantragt dem Parlament die Zustimmung. ''Proposer l''acceptation'' bedeutet, er schlägt die Annahme vor. Das ist gleich. Warte, nochmals prüfen: Der deutsche Satz sagt ''verzichtet auf einen Antrag auf Zustimmung'', nicht ''verzichtet auf die Zustimmung''. Die Übersetzung sagt ''s''abstient de proposer l''acceptation'' = unterlässt es, die Annahme vorzuschlagen. Das ist gleichbedeutend. Aber: Im Deutschen steht ''auf einen Antrag auf Zustimmung'', im Französischen ''proposer l''acceptation du projet''. Das ist nicht derselbe Ausdruck, aber inhaltlich gleich. Verdict: ok? Nein, Moment – ''Antrag auf Zustimmung'' ist technisch: Der BR stellt einen Antrag, dass das Parlament zustimmt. ''Proposer l''acceptation'' ist nicht standardisiert. Aber inhaltlich kein Faktenunterschied. Verdict: ok.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«ne propose pas l''acceptation»: Der deutsche Satz sagt ''stellt keinen Antrag'', die Übersetzung sagt ''schlägt die Annahme nicht vor''. ''Keinen Antrag stellen'' ist nicht gleich ''die Annahme nicht vorschlagen''. Der BR stellt keinen Antrag (überhaupt), nicht dass er die Annahme nicht vorschlägt. Außerdem fehlt ''auf Zustimmung'' bzw. wird zu ''acceptation'' verändert. Der deutsche Satz sagt explizit ''keinen Antrag'', die Übersetzung sagt ''ne propose pas l''acceptation'' – das ist ein aktiver Vorschlag der Annahme, nicht das Unterlassen eines Antrags. ''Stellt keinen Antrag'' = ''ne dépose pas de motion/proposition'', nicht ''ne propose pas l''acceptation''. Inhaltlich: Der BR könnte einen Antrag stellen, der keine Annahme vorschlägt (z.B. Ablehnung). Die Übersetzung sagt, er schlägt die Annahme nicht vor – impliziert, er könnte etwas anderes vorschlagen. Der Deutsche sagt, er stellt keinen Antrag. Das ist ein Unterschied. Verdict: contradiction, kind: proposal.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«per le imprese»: Der deutsche Satz sagt ''für Unternehmen'' als Bezug der Verlustverrechnungsperiode, die Übersetzung sagt ''per le imprese'' als Bezug der Kompensation selbst – aber der Kernunterschied ist: Der deutsche Satz sagt ''Verlustverrechnungsperiode'', die Übersetzung sagt ''compensazione delle perdite'' ohne ''Periode/periodo''. Es fehlt der Bezug zur Zeitspanne/Periode.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«lo Stato e i comuni»: Der deutsche Satz nennt ''Bund, Kantone und Gemeinden'', die Übersetzung sagt ''lo Stato e i comuni'' – es fehlen die Kantone, und ''Stato'' ist nicht die amtliche Entsprechung für ''Bund'' in diesem Kontext.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«non presenta un progetto»: Der deutsche Satz sagt ''stellt keinen Antrag'', die Übersetzung sagt ''non presenta un progetto'' (stellt keinen Entwurf/kein Projekt vor). Das ist eine andere Handlung – ein ''Progetto'' zu nicht präsentieren ist nicht dasselbe wie keinen ''Antrag'' zu stellen; zudem wird ''progetto'' im Deutschen nicht erwähnt.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:36:57+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:1ca879b75d65185c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240091
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8686
+    outputTokens: 1419
+    seconds: 19.7
+    calls: 4
+    chf: 0.002305
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

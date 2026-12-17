@@ -1,0 +1,435 @@
+# KI-Texte zu Geschäft 19.3597, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20193597
+number: '19.3597'
+title:
+  de: StGB. Vergehen gegen die Familie. Verweigerung des Rechts auf persönlichen Verkehr mit Strafe bedrohen
+  fr: CP. Délits contre la famille. Sanctionner le refus de respecter le droit aux relations personnelles
+  it: Codice penale. Reati contro la famiglia. Sanzionare il rifiuto di rispettare il diritto alle relazioni personali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen Straftatbestand für die unrechtmässige Verweigerung des Besuchsrechts bei Minderjährigen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat im Strafgesetzbuch einen Straftatbestand für die unrechtmässige Verweigerung des Rechts auf persönlichen Verkehr mit Minderjährigen einführt.
+      facts: [f1]
+    - text: Laut Fachleuten stellt diese Verweigerung eine Misshandlung gegenüber dem Kind und dem verdrängten Elternteil dar.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Strafe im Strafgesetzbuch.
+      facts: [f1]
+    - text: Diese Strafe soll gelten, wenn jemand den Kontakt zu Kindern unrechtmässig verweigert.
+      facts: [f1]
+    - text: Laut Fachleuten ist dies eine Misshandlung für das Kind und den anderen Elternteil.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande une infraction pénale pour le refus illicite du droit aux relations personnelles.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral introduise dans le Code pénal une infraction pour le refus fautif de confier un mineur au détenteur du droit aux relations personnelles.
+      facts: [f1]
+    - text: Selon le développement, ce refus constitue une maltraitance tant envers l'enfant qu'envers le parent évincé.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une nouvelle peine dans le Code pénal.
+      facts: [f1]
+    - text: Cette peine s'appliquerait en cas de refus illicite du contact avec les enfants.
+      facts: [f1]
+    - text: Selon le développement, c'est une maltraitance pour l'enfant et l'autre parent.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di un reato per il rifiuto illecito del diritto alle relazioni personali dei minorenni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale introduca nel Codice penale un reato per il rifiuto illecito del diritto alle relazioni personali con i minorenni.
+      facts: [f1]
+    - text: Secondo la motivazione, per gli specialisti tale rifiuto costituisce un maltrattamento nei confronti del figlio e del genitore privato del suo diritto.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede una nuova sanzione nel Codice penale.
+      facts: [f1]
+    - text: Questa sanzione deve valere se qualcuno nega il contatto con i figli in modo illecito.
+      facts: [f1]
+    - text: Secondo la motivazione, per gli specialisti questo è un maltrattamento per il figlio e l'altro genitore.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion ersucht den Bundesrat, im Strafgesetzbuch einen Straftatbestand für die unrechtmässige Verweigerung des Rechts auf persönlichen Verkehr mit Minderjährigen einzuführen.
+  quote: Der Bundesrat wird ersucht, über eine Änderung des Strafgesetzbuches einen Straftatbestand für Fälle einzuführen, in denen unrechtmässig verweigert wird, Minderjährige der Inhaberin oder dem Inhaber des Rechts auf persönlichen Verkehr anzuvertrauen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Umsetzung könnte durch eine Erweiterung von Artikel 220 StGB oder durch einen neuen Straftatbestand erfolgen.
+  quote: Die Bestimmung kann in Form einer Erweiterung von Artikel 220 StGB (Entziehen von Minderjährigen) oder eines neuen Straftatbestands erfolgen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die unrechtmässige Verweigerung des Besuchsrechts eine Misshandlung gegenüber dem Kind und dem verdrängten Elternteil darstelle.
+  quote: Laut den Fachleuten handelt es sich um eine Misshandlung sowohl gegenüber dem Kind als auch gegenüber dem verdrängten Elternteil.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würden zusätzliche Strafandrohungen bei Besuchsrechtskonflikten die Konflikte kaum vermeiden oder vorbeugen.
+  quote: Zusätzliche Strafandrohungen würden in diesem Fall Konflikte kaum vermeiden oder vorbeugen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat befürchtet, dass eine Bestrafung eines Elternteils indirekt auch dem Kind schaden könnte.
+  quote: Zudem sei zu befürchten, dass unter einer Bestrafung eines Elternteils zumindest indirekt auch das Kind leide.
+- id: f7
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates ist die Schaffung neuer Straftatbestände kein geeignetes Mittel zur Sicherstellung des Vollzugs des Besuchsrechts.
+  quote: Nach dem Gesagten erachtet der Bundesrat die Schaffung neuer Straftatbestände nach wie vor nicht als adäquates Mittel, um den Vollzug des Besuchsrechts sicherzustellen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 039842344286
+    kindHashes:
+      teaser: 7dee9cadc15b
+      summary: 268494ea1f8b
+      summaryEasy: 58aee578ee90
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11458
+      outputTokens: 2782
+      seconds: 21.3
+      calls: 7
+      chf: 0.015221
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«droit aux relations personnelles»: Der deutsche Satz sagt «Besuchsrechts bei Minderjährigen», die Übersetzung lässt «bei Minderjährigen» weg und spricht nur vom «droit aux relations personnelles» ohne Altersbezug.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«confier un mineur au détenteur du droit aux relations personnelles»: Der deutsche Satz sagt «Verweigerung des Rechts auf persönlichen Verkehr», die Übersetzung spricht vom «refus de confier un mineur» (Verweigerung, ein Minderjährigem an den Inhaber des Rechts zu übergeben), was ein anderer Sachverhalt ist.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«le développement»: Der deutsche Satz sagt «Laut Fachleuten», die Übersetzung sagt «Selon le développement» (laut Begründung), was eine andere Quelle ist.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«refus illicite du contact avec les enfants»: Der deutsche Satz sagt «jemand den Kontakt zu Kindern unrechtmässig verweigert», die Übersetzung sagt «refus illicite du contact avec les enfants» ohne den Akteur, der verweigert – aber das Hauptproblem ist, dass «les enfants» allgemein ist, während der deutsche Satz «zu Kindern» (zu bestimmten Kindern) meint. Kritisch: Die Übersetzung lässt die Passivkonstruktion/Agentenstruktur unklar.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le développement»: Der deutsche Satz sagt «Laut Fachleuten», die Übersetzung sagt «Selon le développement» (laut Begründung), was eine andere Quelle ist.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«relazioni personali»: Der deutsche Satz spricht vom ''Besuchsrecht'', nicht vom allgemeineren ''diritto alle relazioni personali''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«genitore privato del suo diritto»: Der deutsche Satz sagt «verdrängten Elternteil» (verdrängt = zurückgedrängt, ausgeschlossen), die Übersetzung sagt «genitore privato del suo diritto» (Elternteil, das seines Rechts beraubt ist). «Verdrängt» beschreibt die Situation des Ausschlusses, nicht nur den Rechtsentzug.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuova sanzione»: Der deutsche Satz sagt «neue Strafe», die Übersetzung sagt «nuova sanzione». «Sanctione» kann «Strafe» oder «Sanktion» bedeuten, im Kontext ist dies äquivalent. Kein Befund.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«l''altro genitore»: Der deutsche Satz sagt «den anderen Elternteil», die Übersetzung sagt «l''altro genitore». Dies ist korrekt. Aber: Der deutsche Satz sagt «verdrängten Elternteil» in it.summary.2, hier «anderen Elternteil». In it.summaryEasy.3 ist «anderen Elternteil» korrekt übersetzt. Kein Befund.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/sr/session_5211/20261211T152303Z
+  downloadedAt: '2026-12-11T15:23:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:014cb70d762be3f4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20193597
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 23833
+    outputTokens: 2521
+    seconds: 38.9
+    calls: 9
+    chf: 0.005775
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Begründung»: Die Zitate sagen «Laut den Fachleuten», nicht «Laut Begründung».'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat»: Das Zitat «Ablehnung» nennt keinen Antragsteller; die amtlichen Angaben nennen nur die zuständige Behörde EJPD, nicht dass der Bundesrat selbst beantragt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Laut Begründung»: Die Zitate sagen «Laut den Fachleuten», nicht «Laut Begründung».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat»: Das Zitat «Ablehnung» nennt keinen Antragsteller; die amtlichen Angaben nennen nur die zuständige Behörde EJPD, nicht dass der Bundesrat selbst beantragt.'
+    error: 'gemma-4-31b: keine gültige Antwort (de.summaryEasy.3: unverändert, der Befund verlangt eine Änderung)'
+  firstDate: '2026-12-16'
+  rewrite:
+    date: '2026-12-16'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat im Strafgesetzbuch einen Straftatbestand für die unrechtmässige Verweigerung des Rechts auf persönlichen Verkehr mit Minderjährigen einführt.
+      - Laut Begründung stellt diese Verweigerung eine Misshandlung gegenüber dem Kind und dem verdrängten Elternteil dar.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion fordert eine neue Strafe im Strafgesetzbuch.
+      - Diese Strafe soll gelten, wenn jemand den Kontakt zu Kindern unrechtmässig verbietet.
+      - Laut Begründung ist dies eine Misshandlung für das Kind und den anderen Elternteil.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8594
+        outputTokens: 777
+        seconds: 13.0
+        calls: 3
+        chf: 0.00203
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6450
+        outputTokens: 1681
+        seconds: 13.8
+        calls: 4
+        chf: 0.008913
+        structuredOutput: json_schema

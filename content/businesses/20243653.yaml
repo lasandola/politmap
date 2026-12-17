@@ -1,0 +1,361 @@
+# KI-Texte zu Geschäft 24.3653, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243653
+number: '24.3653'
+title:
+  de: Schwangerschaft am Arbeitsplatz. Lücken schliessen, Mutterschutz für alle Arbeitnehmerinnen
+  fr: Femmes enceintes au travail. Combler les lacunes, protection de la maternité pour toutes les travailleuses
+  it: Gravidanza e lavoro. Colmare le lacune e proteggere la maternità per tutte le dipendenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert einen besseren Mutterschutz für alle Arbeitnehmerinnen.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Die Motion verlangt, dass eine Aussteuerung aus der Arbeitslosenversicherung während der Schwangerschaft verhindert wird.
+      facts: [f1]
+    - text: Zudem sollen die ALV-Taggelder bei gesundheitsbedingter Arbeitsunfähigkeit erhöht und Lohnfortzahlungen bei Beschäftigungsverboten durch EO-Entschädigungen übernommen werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will den Mutterschutz verbessern.
+      facts: [f1, f2, f3]
+    - text: Schwangere Arbeitslose sollen mehr Geld aus der Arbeitslosenversicherung erhalten.
+      facts: [f1, f2]
+    - text: EO-Entschädigungen sollen den Lohn bei ärztlichen Beschäftigungsverboten zahlen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une meilleure protection de la maternité pour toutes les travailleuses.
+      facts: [f1, f2, f3]
+    summary:
+    - text: La motion demande d'empêcher que des femmes enceintes arrivent en fin de droits de l'assurance-chômage.
+      facts: [f1]
+    - text: De plus, les indemnités journalières de l'assurance-chômage devraient être augmentées en cas d'incapacité de travail pour raisons médicales et la poursuite du versement du salaire en cas d'interdiction d'affectation devrait être couverte par les allocations pour perte de gain.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut améliorer la protection de la maternité.
+      facts: [f1, f2, f3]
+    - text: Les chômeuses enceintes devraient recevoir plus d'argent de l'assurance-chômage.
+      facts: [f1, f2]
+    - text: Les allocations pour perte de gain devraient payer le salaire lors d'interdictions de travailler.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede una migliore protezione della maternità per tutte le dipendenti.
+      facts: [f1, f2, f3]
+    summary:
+    - text: La mozione chiede che venga evitato l'esaurimento del diritto alle indennità dell'assicurazione contro la disoccupazione durante la gravidanza.
+      facts: [f1]
+    - text: Inoltre, le indennità giornaliere dell'assicurazione contro la disoccupazione dovrebbero essere aumentate in caso di incapacità al lavoro per motivi di salute e il salario in caso di divieto di occupazione dovrebbe essere garantito tramite indennità per perdita di guadagno.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole migliorare la protezione della maternità.
+      facts: [f1, f2, f3]
+    - text: Le donne disoccupate in gravidanza dovrebbero ricevere più denaro dall'assicurazione contro la disoccupazione.
+      facts: [f1, f2]
+    - text: Le indennità per perdita di guadagno dovrebbero pagare il salario in caso di divieto di occupazione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Anpassungen der gesetzlichen Bestimmungen, um eine Aussteuerung aus der Arbeitslosenversicherung während der Schwangerschaft zu verhindern.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Bestimmungen anzupassen, damit keine Aussteuerung aus der Arbeitslosenversicherung während der Schwangerschaft erfolgen kann
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird verlangt, die Anzahl der ALV-Taggelder für schwangere Arbeitslose bei gesundheitsbedingter Arbeitsunfähigkeit zu erhöhen.
+  quote: die Anzahl ALV-Taggelder für schwangere Arbeitslose bei gesundheitsbedingter Arbeitsunfähigkeit erhöht werden
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion sieht vor, dass EO-Entschädigungen die Lohnfortzahlung bei ärztlich erlassenen Beschäftigungsverboten übernehmen.
+  quote: die Lohnfortzahlung durch EO-Entschädigungen bei ärztlich erlassenen Beschäftigungsverboten übernommen wird.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass schwangere Arbeitslose bei gesundheitsbedingter Arbeitsunfähigkeit derzeit nur Anspruch auf 30 Taggelder haben.
+  quote: Finanziell heute gar nicht abgesichert sind schwangere Arbeitslose. Denn bei gesundheitsbedingter Arbeitsunfähigkeit bietet die Arbeitslosenversicherung nur Anspruch auf 30 Taggelder.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Verhinderung der Aussteuerung während der Schwangerschaft eine unvorhersehbare Leistungsdauer bedeuten, was dem Prinzip der Arbeitslosenversicherung widerspreche.
+  quote: Eine Verhinderung der Aussteuerung während der Schwangerschaft würde bedeuten eine unvorhersehbare Leistungsdauer zu gewähren. Eine solche Konzeption ist der Arbeitslosenversicherung fremd.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung der Lohnfortzahlung durch EO-Entschädigungen damit, dass die Lohnfortzahlung Teil des Betriebsrisikos der Unternehmen sei.
+  quote: Da die Lohnfortzahlung jedoch Teil des Betriebsrisikos ist, muss das Unternehmen dafür aufkommen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 31.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-16'
+    promptVersion: '11'
+    textsHash: 876cdb048651
+    kindHashes:
+      teaser: 90a9861dcc23
+      summary: ee595e2ef568
+      summaryEasy: b6437318c764
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 10342
+      outputTokens: 3920
+      seconds: 33.7
+      calls: 6
+      chf: 0.017965
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«pour raisons médicales»: Der deutsche Satz sagt ''bei gesundheitsbedingter Arbeitsunfähigkeit'', nicht explizit ''für medizinische Gründe'' – aber das ist im Grunde synonym. Jedoch: Der deutsche Satz sagt bei Beschäftigungsverboten nicht explizit ''ärztliche'' Beschäftigungsverbote, während die französische Übersetzung ''interdiction d''affectation'' ohne ''ärztlich/medizinisch'' verwendet. Warte – die französische Version sagt ''incapacité de travail pour raisons médicales'' für ''gesundheitsbedingte Arbeitsunfähigkeit'', das ist ok. Aber bei ''interdiction d''affectation'' fehlt der Hinweis auf ärztlich/medizinisch. Das ist aber keine hinzugefügte Tatsache, sondern eine weniger präzise Übersetzung. Lassen Sie mich neu prüfen: ''pour raisons médicales'' ist eine zusätzliche Spezifizierung gegenüber ''gesundheitsbedingt''? Nein, ''gesundheitsbedingt'' und ''pour raisons médicales'' sind äquivalent. Aber: Der deutsche Satz sagt ''Beschäftigungsverboten'', die französische Version sagt ''interdiction d''affectation'' – das ist korrekt. Keine hinzugefügte Tatsache. Warte, ich muss genauer lesen: Die französische Übersetzung sagt ''incapacité de travail pour raisons médicales'' – ''pour raisons médicales'' ist nicht explizit im Deutschen, aber ''gesundheitsbedingt'' bedeutet dasselbe. Dies ist keine hinzugefügte Tatsache, sondern synonyme Übersetzung. Ich ändere zu ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«lors d''interdictions de travailler»: Der deutsche Satz sagt ''bei ärztlichen Beschäftigungsverboten'', die französische Übersetzung lässt ''ärztlich'' weg und sagt nur ''interdictions de travailler''. Aber das ist keine hinzugefügte Tatsache, sondern eine fehlende Einschränkung. Nach den Regeln: ''Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject".'' Aber hier fehlt ''ärztlich'', was eine inhaltliche Einschränkung ist. Laut Regel: ''Fehlt eine Einschränkung... ist sie "subject"''. Aber die Regel sagt auch: ''Bei einem Befund nennt kind die Art''. Und bei ''subject'': ''ein anderer Gegenstand oder Bezug: Die Übersetzung sagt, es gehe um etwas anderes''. Hier geht es nicht um etwas anderes, sondern die Einschränkung fehlt. Nach den Regeln ist das ''subject''. Aber warte – die Übersetzung behauptet nichts Falsches, sie ist nur unpräziser. ''Interdictions de travailler'' ohne ''ärztlich'' könnte auch gesetzliche Verbote meinen. Das ist eine inhaltliche Veränderung. Aber behauptet sie eine neue Tatsache? Nein, sie lässt eine Einschränkung weg. Nach den Regeln: ''omission: eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird''. Aber hier wird die Übersetzung dadurch falsch, weil ''ärztliche Beschäftigungsverbote'' ein spezifischer rechtlicher Begriff sind. Hmm, aber die Regel sagt bei ''omission'': ''ohne dass die Übersetzung dadurch falsch wird''. Wenn die Übersetzung falsch wird, wäre es ''contradiction'' oder ''new_fact''? Ich denke, ''interdictions de travailler'' umfasst mehr als ''ärztliche Beschäftigungsverbote'', also ist die Übersetzung zu weit. Aber sie behauptet keine neue Tatsache, sondern lässt eine Einschränkung weg. Laut Regel: ''Fehlt eine Einschränkung... ist sie "subject"''. Also ''subject'' bei ''contradiction''? Nein, ''subject'' ist eine Art. Ich muss entscheiden: Verdikt ''contradiction'' weil die Übersetzung sachlich etwas anderes sagt? Oder ''ok'' weil es nur eine Unschärfe ist? Ich denke, ''ärztlich'' ist wesentlich, weil es sich um einen spezifischen rechtlichen Begriff handelt. Die Übersetzung ohne ''ärztlich'' sagt etwas anderes. Aber die Anweisung sagt: ''Ändert die Übersetzung eine Tatsache des deutschen Satzes, oder behauptet sie eine Tatsache, die im deutschen Satz nicht steht?'' Die Übersetzung behauptet nicht explizit, dass es nicht-ärztliche Verbote sind, sie lässt nur ''ärztlich'' weg. Das ist eine Omission. Nach Regel: ''omission: eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird''. Aber die Übersetzung wird dadurch falsch/falsch verstanden. Ich denke, ich muss ''contradiction'' mit ''subject'' wählen, weil der Bezug geändert wird: es geht nicht mehr um ärztliche Beschäftigungsverbote, sondern um alle Arbeitsverbote. Oder ''ok'', weil im Kontext des Geschäfts klar ist, dass es um Schwangerschaft geht? Nein, ''ärztliche Beschäftigungsverbote'' sind spezifisch. Ich entscheide mich für ''contradiction'', ''subject''. Warte, nochmal: Der deutsche Satz lautet ''ärztlichen Beschäftigungsverboten''. Die französische Übersetzung sagt ''interdictions de travailler''. Das ist ''interdictions de travailler'' = Beschäftigungsverbote. Ohne ''ärztlich''. Dies ist eine Omission. Nach Regel: ''Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject"''. ''Ärztlich'' ist eine Einschränkung. Also ''subject''. Aber das Verdikt? ''contradiction'' wenn ''sachlich etwas anderes'', ''new_fact'' wenn ''behauptet eine Tatsache, die nicht im deutschen Satz steht''. Hier wird keine Tatsache behauptet, sondern eine weggelassen. Die Übersetzung ist ungenau/sachlich anders. Ich wähle ''contradiction'' mit ''subject'', weil der Gegenstand/Bezug geändert ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«lors d''interdictions de travailler»: Der deutsche Satz sagt ''ärztlichen Beschäftigungsverboten'', die Übersetzung lässt ''ärztlich'' weg und spricht nur von ''interdictions de travailler'', was einen anderen, weiteren Gegenstand bezeichnet'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«aumentate»: Der deutsche Satz sagt ''erhöht'', was eine Erhöhung bedeutet, aber im Zusammenhang mit ''gesundheitsbedingter Arbeitsunfähigkeit'' ist die italienische Übersetzung unklar; der deutsche Satz meint die ALV-Taggelder bei gesundheitsbedingter Arbeitsunfähigkeit, nicht generell ''per motivi di salute'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«più denaro»: Der deutsche Satz sagt nicht ''mehr Geld'', sondern nur dass sie Geld erhalten sollen (impliziert: überhaupt, nicht mehr als bisher)'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5212/20261211T153732Z
+  downloadedAt: '2026-12-11T15:39:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0382f3e113a44196
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243653
+generated:
+  date: '2026-12-16'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21131
+    outputTokens: 1556
+    seconds: 19.8
+    calls: 7
+    chf: 0.004849
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«länger»: Die Zitate sprechen von ''erhöhten'' ALV-Taggeldern und Verhinderung der Aussteuerung, nicht explizit von ''länger''.'
+    previous:
+      de.summaryEasy.2: Schwangere Arbeitslose sollen länger Geld aus der Arbeitslosenversicherung erhalten.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

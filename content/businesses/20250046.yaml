@@ -1,0 +1,365 @@
+# KI-Texte zu Geschäft 25.046, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250046
+number: '25.046'
+title:
+  de: Bundesgesetz über die Berufsbildung (Berufsbildungsgesetz, BBG). Änderung
+  fr: Loi fédérale sur la formation professionnelle (LFPr). Modification
+  it: Legge federale sulla formazione professionale (Legge sulla formazione professionale, LFPr) . Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Attraktivität der höheren Berufsbildung und der höheren Fachschulen steigern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, die Bezeichnung «Höhere Fachschule» nur noch für Anbieter eidgenössisch anerkannter Bildungsgänge zu erlauben.
+      facts: [f2]
+    - text: Die Titelzusätze «Professional Bachelor» und «Professional Master» sollen die höhere Berufsbildung auf Tertiärstufe sichtbarer machen und ihr gesellschaftliches Ansehen stärken.
+      facts: [f3]
+    - text: Zudem schlägt der Bundesrat vor, Englisch als zusätzliche Prüfungssprache bei eidgenössischen Berufs- und höheren Fachprüfungen zu ermöglichen.
+      facts: [f4]
+    - text: Nachdiplomstudiengänge der höheren Fachschulen sollen künftig nicht mehr vom Bund anerkannt werden.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will die höhere Berufsbildung attraktiver machen.
+      facts: [f1]
+    - text: Nur Anbieter mit anerkannten Bildungsgängen dürfen sich «Höhere Fachschule» nennen.
+      facts: [f2]
+    - text: Es soll neue Titel wie «Professional Bachelor» und «Professional Master» geben.
+      facts: [f3]
+    - text: Englisch soll eine weitere Sprache für Prüfungen werden.
+      facts: [f4]
+    - text: Nachdiplomstudiengänge der höheren Fachschulen werden künftig nicht mehr vom Bund anerkannt.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut renforcer l'attrait de la formation professionnelle supérieure et des écoles supérieures.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose que l'appellation « école supérieure » ne soit plus autorisée que pour les prestataires de filières de formation reconnues par la Confédération.
+      facts: [f2]
+    - text: Les compléments de titre « Professional Bachelor » et « Professional Master » doivent rendre la formation professionnelle supérieure plus visible au degré tertiaire et renforcer sa réputation auprès du grand public.
+      facts: [f3]
+    - text: De plus, le Conseil fédéral propose de permettre l'anglais comme langue d'examen supplémentaire pour les examens professionnels fédéraux et professionnels fédéraux supérieurs.
+      facts: [f4]
+    - text: Les filières d'études postdiplômes des écoles supérieures ne doivent plus être reconnues par la Confédération à l'avenir.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut rendre la formation professionnelle supérieure plus attractive.
+      facts: [f1]
+    - text: Seuls les prestataires avec des filières reconnues peuvent s'appeler « école supérieure ».
+      facts: [f2]
+    - text: Il doit y avoir de nouveaux titres comme « Professional Bachelor » et « Professional Master ».
+      facts: [f3]
+    - text: L'anglais doit devenir une langue supplémentaire pour les examens.
+      facts: [f4]
+    - text: Les filières d'études postdiplômes des écoles supérieures ne seront plus reconnues par la Confédération.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole aumentare l'attrattiva della formazione professionale superiore e delle scuole specializzate superiori.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di consentire la denominazione «scuola specializzata superiore» soltanto agli operatori che offrono cicli di formazione riconosciuti a livello federale.
+      facts: [f2]
+    - text: I titoli complementari «Professional Bachelor» e «Professional Master» mirano a rendere più visibile la formazione professionale superiore nel livello terziario e ad aumentarne il prestigio.
+      facts: [f3]
+    - text: Inoltre, il Consiglio federale propone di consentire l'inglese come ulteriore lingua d'esame per gli esami federali di professione e gli esami professionali federali superiori.
+      facts: [f4]
+    - text: Gli studi postdiploma delle scuole specializzate superiori non dovrebbero più essere riconosciuti dalla Confederazione.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole rendere più attrattiva la formazione professionale superiore.
+      facts: [f1]
+    - text: Solo chi offre cicli di formazione riconosciuti può chiamarsi «scuola specializzata superiore».
+      facts: [f2]
+    - text: Si vogliono introdurre nuovi titoli come «Professional Bachelor» e «Professional Master».
+      facts: [f3]
+    - text: L'inglese dovrebbe diventare un'ulteriore lingua per gli esami.
+      facts: [f4]
+    - text: Gli studi postdiploma delle scuole specializzate superiori non saranno più riconosciuti dalla Confederazione.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Attraktivität der höheren Berufsbildung sowie der höheren Fachschulen zu steigern.
+  quote: Der Bundesrat will die Attraktivität der höheren Fachschulen und der höheren Berufsbildung insgesamt stärken.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, dass die Bezeichnung «Höhere Fachschule» nur noch von Anbietern eidgenössisch anerkannter Bildungsgänge verwendet werden darf.
+  quote: Nur Anbieter eidgenössisch anerkannter Bildungsgänge dürfen künftig die Bezeichnung «Höhere Fachschule» führen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Zur Steigerung des gesellschaftlichen Ansehens sollen die Titelzusätze «Professional Bachelor» und «Professional Master» eingeführt werden.
+  quote: Diese Zusätze sollen die höhere Berufsbildung auf Tertiärstufe sichtbarer machen und ihr gesellschaftliches Ansehen stärken.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, Englisch als zusätzliche Prüfungssprache bei eidgenössischen Berufs- und höheren Fachprüfungen zu ermöglichen.
+  quote: Bei eidgenössischen Berufs- und höheren Fachprüfungen soll Englisch als zusätzliche Prüfungssprache möglich werden, wie es bei anderen Tertiärabschlüssen bereits der Fall ist.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Nachdiplomstudiengänge der höheren Fachschulen sollen künftig nicht mehr vom Bund anerkannt werden, um eine flexiblere Anpassung an den Arbeitsmarkt zu ermöglichen.
+  quote: Nachdiplomstudiengänge der höheren Fachschulen sollen künftig – wie Weiterbildungsangebote von Hochschulen und anderen Institutionen – nicht mehr vom Bund anerkannt werden und entsprechend kein Anerkennungsverfahren mehr durchlaufen müssen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat besteht das Risiko eines Mangels an berufspraktisch ausgebildeten Fachkrften für die Wirtschaft, insbesondere für KMU.
+  quote: Dies birgt das Risiko, dass der Wirtschaft – insbesondere den KMU – berufspraktisch ausgebildete Fachkräfte fehlen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 685 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 49.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 670 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 46.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 667aad294377
+    kindHashes:
+      teaser: 6f90b516c8ae
+      summary: 0e5c23b63e2b
+      summaryEasy: ac5a782f60d6
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11772
+      outputTokens: 2754
+      seconds: 15.9
+      calls: 6
+      chf: 0.015325
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«reconnues par la Confédération»: Der deutsche Satz sagt «eidgenössisch anerkannt», die Übersetzung sagt «reconnues par la Confédération» – dies ist zwar inhaltlich ähnlich, aber «eidgenössisch» bezieht sich auf den Bund als Staat, während «Confédération» die politische Organisation meint. Allerdings ist dies in der amtlichen Übersetzung akzeptabel. Nein, warte: Der Fehler ist, dass «écoles supérieures» im Deutschen «höheren Fachschulen» sind, nicht «Höhere Fachschule» als Bezeichnung. Die Übersetzung sagt «école supérieure», was der deutsche Text als «Höhere Fachschule» (als Bezeichnung) hat. Das ist ok. Aber: Die Übersetzung sagt «prestataires de filières de formation reconnues par la Confédération» – der deutsche Satz sagt «Anbieter eidgenössisch anerkannter Bildungsgänge». Das ist inhaltlich gleich. Aber: Die Übersetzung lässt «nur noch» weg? Nein, «ne soit plus autorisée que» = «nur noch erlaubt». Das ist ok. Warte, ich prüfe erneut: «die Bezeichnung «Höhere Fachschule» nur noch für Anbieter eidgenössisch anerkannter Bildungsgänge zu erlauben» vs «l''appellation « école supérieure » ne soit plus autorisée que pour les prestataires de filières de formation reconnues par la Confédération». Das ist ok. Nein, Moment: «filières de formation» vs «Bildungsgänge» – das ist ok. Ich sehe keinen Fehler mehr. Aber warte: «reconnues par la Confédération» vs «eidgenössisch anerkannt» – «eidgenössisch» ist «fédéral», nicht unbedingt «par la Confédération». Aber die Confédération ist der Bund. Das ist ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«doit devenir»: Der deutsche Satz sagt «soll eine weitere Sprache werden», die Übersetzung sagt «doit devenir» (muss werden), was eine stärkere Verpflichtung ausdrückt als das deutsche «soll»'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5211/20261211T153519Z
+  downloadedAt: '2026-12-11T15:37:08+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:8bb9f17546214125
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250046
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.18.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15454
+    outputTokens: 1807
+    seconds: 21.9
+    calls: 7
+    chf: 0.003814
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Zur Stärkung des gesellschaftlichen Ansehens»: Die Zitate nennen als Zweck die Sichtbarkeit auf Tertiärstufe und gesellschaftliches Ansehen, aber nicht, dass dies der Grund für die Einführung ist; der Satz behauptet eine kausale Zuordnung, die so nicht explizit steht.'
+    previous:
+      de.summary.2: Zur Stärkung des gesellschaftlichen Ansehens sollen die Titelzusätze «Professional Bachelor» und «Professional Master» eingeführt werden.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
