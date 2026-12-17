@@ -72,24 +72,6 @@ facts:
 checks:
   status: fail
   rules:
-  - check: number_not_in_quotes
-    level: fail
-    lang: de
-    text: teaser
-    sentence: 1
-    detail: 'Zahl ohne Beleg: 2035'
-  - check: number_not_in_quotes
-    level: fail
-    lang: de
-    text: summary
-    sentence: 1
-    detail: 'Zahl ohne Beleg: 100, 2035'
-  - check: number_not_in_quotes
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 2
-    detail: 'Zahl ohne Beleg: 100, 2035'
   - check: missing_text
     level: fail
     lang: fr

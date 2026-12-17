@@ -117,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -139,16 +139,6 @@ checks:
     lang: it
     text: summaryEasy
     detail: Lesbarkeit 58.3, Richtwert 60
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: fr
-    text: summary
-    detail: 'nur de: [''2''], nur fr: []'
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: it
-    text: summary
-    detail: 'nur de: [''2'', ''3''], nur it: []'
   ai:
     model:
       key: kimi-k2.6

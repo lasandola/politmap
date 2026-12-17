@@ -124,37 +124,13 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
     lang: de
     text: teaser
     detail: 126 Zeichen, Ziel 120
-  - check: number_not_in_quotes
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 2
-    detail: 'Zahl ohne Beleg: 2004427.7'
-  - check: unit_not_in_quotes
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 2
-    detail: 'Zahl mit Einheit ohne Beleg: 2004427.7 million'
-  - check: number_not_in_quotes
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 3
-    detail: 'Zahl ohne Beleg: 2024875.2'
-  - check: unit_not_in_quotes
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 3
-    detail: 'Zahl mit Einheit ohne Beleg: 2024875.2 million'
   - check: over_target
     level: warn
     lang: fr
@@ -165,16 +141,6 @@ checks:
     lang: it
     text: teaser
     detail: 133 Zeichen, Ziel 120
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: fr
-    text: summaryEasy
-    detail: 'nur de: [''2004427.7 million'', ''2024875.2 million''], nur fr: [''427.7 million'', ''875.2 million'']'
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: it
-    text: summaryEasy
-    detail: 'nur de: [''2004427.7 million'', ''2024875.2 million''], nur it: [''427.7 million'', ''875.2 million'']'
   - check: glossary_form
     level: warn
     lang: fr

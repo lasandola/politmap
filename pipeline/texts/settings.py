@@ -437,6 +437,41 @@ class TextSettings:
     def units(self) -> dict[str, str]:
         return dict(self.raw.get("units") or {})
 
+    @cached_property
+    def month_numbers(self) -> dict[str, dict[str, int]]:
+        """numbers.months: pro Sprache Monatsname (klein) -> Nummer 1 bis 12, in der Reihenfolge
+        der Liste. Jede Liste hat genau 12 Namen."""
+        out = {}
+        for lang, names in ((self.raw.get("numbers") or {}).get("months") or {}).items():
+            names = [str(n).casefold() for n in names or []]
+            if len(names) != 12 or len(set(names)) != 12:
+                raise SystemExit(f"numbers.months.{lang}: genau 12 verschiedene Monatsnamen")
+            out[str(lang)] = {n: i for i, n in enumerate(names, start=1)}
+        return out
+
+    @cached_property
+    def number_words(self) -> dict[str, dict[str, str]]:
+        """numbers.words: pro Sprache Zahlwort (klein) -> Zahl als Ziffern. Ein Wort steht pro
+        Sprache bei höchstens einer Zahl."""
+        out: dict[str, dict[str, str]] = {}
+        for lang, by_number in ((self.raw.get("numbers") or {}).get("words") or {}).items():
+            table: dict[str, str] = {}
+            for number, words in (by_number or {}).items():
+                if not str(number).isdigit():
+                    raise SystemExit(f"numbers.words.{lang}: «{number}» ist keine Zahl")
+                for w in words or []:
+                    w = str(w).casefold()
+                    if w in table and table[w] != str(int(number)):
+                        raise SystemExit(f"numbers.words.{lang}: «{w}» bei zwei Zahlen")
+                    table[w] = str(int(number))
+            out[str(lang)] = table
+        return out
+
+    @property
+    def number_names(self) -> list[str]:
+        """numbers.names: Namen mit Ziffern («COVID-19»), deren Ziffern keine Zahl sind."""
+        return [str(n) for n in (self.raw.get("numbers") or {}).get("names") or []]
+
 
 def load_text_settings(
     path: Path = CONFIG / "texts.yaml", prompts_dir: Path = PROMPTS

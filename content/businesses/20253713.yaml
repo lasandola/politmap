@@ -111,7 +111,7 @@ facts:
   statement: Der Bundesrat prüft sowohl einnahmeseitige als auch ausgabenseitige Massnahmen zur finanziellen Verbesserung der IV und zur Entschuldung.
   quote: Der Bundesrat prüft deshalb neben einnahmeseitigen auch ausgabenseitige Massnahmen für eine nachhaltige Verbesserung der finanziellen Lage der IV und damit auch für die Entschuldung.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -129,11 +129,6 @@ checks:
     text: summaryEasy
     sentence: 5
     detail: nécessaire
-  - check: numbers_differ_between_languages
-    level: fail
-    lang: fr
-    text: summary
-    detail: 'nur de: [''6.11.2024''], nur fr: [''2024'', ''6'']'
   - check: glossary_form
     level: warn
     lang: fr

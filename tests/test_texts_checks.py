@@ -82,7 +82,7 @@ def test_numbers_must_be_in_quotes_or_title():
 
 def test_number_formats():
     assert number_set("1'500 Franken, 1’500, 1 500 und 2,5 Mio.") == {"1500", "2.5"}
-    assert number_set("am 05.06.2026") == {"5.06.2026"}
+    assert number_set("am 05.06.2026") == {"5.6.2026"}  # seit 0.19.1 ohne führende Null
     assert number_set("Art. 5") == {"5"}
 
 
@@ -249,10 +249,14 @@ def test_language_of_needs_lead():
 
 
 def test_several_sentences():
-    assert several_sentences("Der Bund zahlt. Die Kantone auch.")
-    assert not several_sentences("Laut Art. 5 Abs. 2 zahlt der Bund z. B. mehr.")
-    assert not several_sentences("Am 5. Juni 2026 verabschiedet.")
-    assert not several_sentences("Es kostet 2,5 Mio. Franken.")
+    months = set().union(*SETTINGS.month_numbers.values())
+    assert several_sentences("Der Bund zahlt. Die Kantone auch.", months)
+    assert not several_sentences("Laut Art. 5 Abs. 2 zahlt der Bund z. B. mehr.", months)
+    assert not several_sentences("Am 5. Juni 2026 verabschiedet.", months)
+    assert not several_sentences("Am 15. Juni 2026 verabschiedet.", months)
+    assert not several_sentences("Es kostet 2,5 Mio. Franken.", months)
+    # Monatsnamen kommen aus numbers.months (config/texts.yaml), nicht aus dem Code
+    assert several_sentences("Am 15. Juni 2026 verabschiedet.")
 
 
 def test_readability_scores():
