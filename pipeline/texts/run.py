@@ -41,11 +41,15 @@ from .generate import (
     generate_record,
     lms_load,
     model_info,
+    resume_failed,
+    resume_translation,
     review_record,
     rewrite_kinds,
     rewrite_record,
     rule_fails,
+    too_few_facts,
     translate_after_edit,
+    translation_resumable,
 )
 from .llm import AnswerPending, EndpointError, ModelError, log_detail, make_client, redact
 from .settings import TEXT_KINDS, Model, SetupError, TextSettings, load_text_settings
@@ -223,6 +227,46 @@ def _late_check_only(record: dict, settings: TextSettings) -> bool:
     return bool(unchecked_translations(record, settings)) and _free_current(record, settings)
 
 
+def _resume_one(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    writer: Model,
+    client,
+    info: dict,
+    budget: Budget,
+    names,
+    content: Path,
+    label: str,
+) -> tuple[str, dict, list[Path]]:
+    """Ausgelassene Übersetzung nachholen (resume_translation, K43). Ergebnis: translated
+    (Datei mit Übersetzung, ohne KI-Prüfung), translate_failed (keine gültige Antwort: Texte
+    unverändert, der Fehlversuch steht in der Datei, resume_failed) oder pending (Ablauf
+    «chat», Datei unverändert). Der Verbrauch zählt zum Kostendeckel, auch bei einem Fehler."""
+    reason = record["generated"]["translation"]["skipped"]
+    try:
+        new = resume_translation(src, record, settings, writer, client, names, info)
+    except AnswerPending as e:
+        print(f"{label} {src.number}: Übersetzung wartet auf {len(e.paths)} Antwort(en)")
+        return "pending", record, list(e.paths)
+    except ModelError as e:
+        budget.add(writer, e.usage.as_dict(writer.price))
+        failed = resume_failed(record, settings, writer, e)
+        store.write(failed, content)
+        print(
+            f"{label} {src.number}: Übersetzung nicht nachgeholt ({e}), Fehlversuch "
+            "festgehalten, nächster Versuch erst mit anderen Prompts"
+        )
+        return "translate_failed", failed, []
+    path = store.write(new, content)
+    budget.add(writer, new["generated"]["translation"]["resumed"]["usage"])
+    print(
+        f"{label} {src.number}: Übersetzung nachgeholt (früher ausgelassen: {reason}), "
+        f"Status {new['checks']['status']} -> {path.name}"
+    )
+    return "translated", new, []
+
+
 def _usage_delta(after: dict | None, before: dict | None) -> dict:
     a, b = after or {}, before or {}
     keys = ("calls", "inputTokens", "outputTokens", "estimatedCalls")
@@ -394,8 +438,9 @@ def generate_many(
     content: Path | None = None,
     regenerate: bool = False,
 ) -> dict[int, str]:
-    """Texte für die Auswahl. Ergebnis pro Geschäft: generated, error, skipped,
-    source_changed, pending (Ablauf «chat») oder budget (Kosten- oder Zeitdeckel erreicht).
+    """Texte für die Auswahl. Ergebnis pro Geschäft: generated, error, skipped, thin_source
+    (zu wenig amtlicher Text, decide), source_changed, pending (Ablauf «chat») oder budget
+    (Kosten- oder Zeitdeckel erreicht).
     regenerate: jedes Geschäft von Grund auf neu (decide), Verlauf bleibt."""
     content = content or store.CONTENT
     out: dict[int, str] = {}
@@ -412,6 +457,8 @@ def generate_many(
             print(f"{src.number}: Quelle geändert, geprüfter Text bleibt (Status source_changed)")
         elif action == "generate":
             todo.append(src)
+        elif action == "thin_source":
+            out[bid] = "thin_source"
         else:
             out[bid] = "skipped"
     print(f"{len(todo)} von {len(selection.sources)} Geschäften zu erzeugen mit {writer.key}")
@@ -548,6 +595,9 @@ GENERATED_LABELS = {
     "generated": "erzeugt",
     "error": "ohne gültige Antwort",
     "skipped": "übersprungen (schon vorhanden)",
+    "thin_source": "zu wenig amtlicher Text (kein Auftrag bis zur nächsten Änderung der Quelle)",
+    "translated": "Übersetzung nachgeholt (Grund der Auslassung weg)",
+    "translate_failed": "Übersetzung nicht nachgeholt (ohne gültige Antwort, Fehlversuch vermerkt)",
     "source_changed": "Quelle geändert (geprüfter Text bleibt)",
     "pending": "wartet auf Antwort",
     "budget": "offen (Kostendeckel)",
@@ -844,6 +894,13 @@ def run(
     geprüft, nicht neu geschrieben. Texte anderer Modelle bleiben unverändert (ausser den
     Regelprüfungen), ihr Neuschreiben ist ein eigener Schritt.
 
+    Seit texts.yaml 0.20.3 (Entscheide der Redaktion vom 17.12.2026): Wurde die Übersetzung
+    ausgelassen (translation.skipped) und nennt untranslated_reason mit den heutigen Regeln
+    keinen Grund mehr, holt der Lauf sie nach (translation_resumable, K43, nur Geschäft für
+    Geschäft), danach KI-Prüfung wie bei jedem neuen Text. Ein Geschäft mit zu wenig amtlichem
+    Text (error «nur N geprüfte Fakten», too_few_facts) bekommt keinen Auftrag, bis sich seine
+    Quelle ändert (thin_source, K44).
+
     deadline (Unix-Sekunden): Zeitdeckel, kein neues Geschäft, wenn jetzt + Mittel der
     bisherigen Geschäftsdauern die Frist erreicht (budget.py). Ohne Frist kein Zeitdeckel.
 
@@ -960,10 +1017,20 @@ def _run_each(
                     result.rewritten[bid] = "skipped"
                 print(f"{src.number}: Quelle geändert, geprüfter Text bleibt (source_changed)")
                 continue
+            if action == "thin_source":
+                # K44: kein Auftrag, bis sich die Quelle ändert (decide)
+                result.generated[bid] = "thin_source"
+                result.checked[bid] = "no_text"
+                if forced is not None:
+                    result.rewritten[bid] = "skipped"
+                n = too_few_facts(existing, settings)
+                print(f"{src.number}: zu wenig amtlicher Text ({n} geprüfte Fakten), kein Auftrag")
+                continue
             write = action == "generate"
             # Nur neu schreiben: Text mit aktueller Prüfung oder nicht übersetzt (gesperrte
             # deutsche Fassung) und gesperrter Textart (rewrite_kinds)
             rewrite_only = False
+            resume = False
             state = None
             if not write:
                 result.generated[bid] = "skipped"
@@ -973,13 +1040,19 @@ def _run_each(
                     # Heutige Regeln, wie nach dem Neuschreiben (sonst entscheiden alte Befunde)
                     apply_rule_checks(existing, settings, src, names)
                     rewrite_only = bool(rewrite_kinds(existing, settings, forced))
-                if state and not rewrite_only:
+                if state == "untranslated" and not rewrite_only:
+                    # K43: Grund der Auslassung mit den heutigen Regeln neu bewerten; ist er
+                    # weg, Übersetzung nachholen, danach KI-Prüfung wie bei jedem neuen Text.
+                    # Steht ein Neuschreiben an, übersetzt dieses danach alles (rewrite_record).
+                    apply_rule_checks(existing, settings, src, names)
+                    resume = translation_resumable(existing, settings, writer.key)
+                if state and not rewrite_only and not resume:
                     result.checked[bid] = state
                     if forced is not None:
                         result.rewritten[bid] = "skipped"
                     continue
             if budget.exhausted():
-                if write:
+                if write or resume:
                     result.generated[bid] = "budget"
                 result.checked[bid] = state if rewrite_only else "budget"
                 if rewrite_only:
@@ -1000,6 +1073,13 @@ def _run_each(
                     content,
                     label,
                     existing if regenerate else None,
+                )
+                result.generated[bid] = outcome
+                waiting.extend(paths)
+            elif resume:
+                client, info = client_for(writer)
+                outcome, record, paths = _resume_one(
+                    src, existing, settings, writer, client, info, budget, names, content, label
                 )
                 result.generated[bid] = outcome
                 waiting.extend(paths)

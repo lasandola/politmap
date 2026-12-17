@@ -146,7 +146,10 @@ def test_mentions_rules():
     )
     assert gloss.mentions("selon l’OFSP", {"name": "x", "abbreviation": "OFSP"}, False, 3)
     dept = {"name": "Eidgenössisches Finanzdepartement (EFD)", "abbreviation": "EFD"}
-    assert gloss.mentions("Das Eidgenössische Finanzdepartement", dept, True, 3) is False
+    # Seit config/glossary.yaml 0.2.0 gebeugt (Kopfwörter, «Das Eidgenössische …»)
+    assert gloss.mentions("Das Eidgenössische Finanzdepartement", dept, True, 3)
+    assert gloss.mentions("des Eidgenössischen Finanzdepartements", dept, True, 3)
+    assert not gloss.mentions("Das Eidgenössische Finanzamt", dept, True, 3)
     assert gloss.mentions("Das Eidgenössisches Finanzdepartement prüft", dept, True, 3)
     assert gloss.mentions("Das EFD prüft", dept, True, 3)
     assert gloss.show(dept) == "Eidgenössisches Finanzdepartement (EFD)"

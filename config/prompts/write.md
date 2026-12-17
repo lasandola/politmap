@@ -18,6 +18,8 @@ Regeln:
 - Keine Namen von Personen. Nenne die Urheberschaft nicht, ausser es ist ein Kanton oder eine Kommission (siehe amtliche Angaben).
 - Schreibe nicht, was das Parlament entschieden hat oder wie abgestimmt wurde. Das zeigt der Monitor aus den Abstimmungen.
 - Verwende die amtlichen Bezeichnungen: den amtlichen Titel und die Begriffe der Begriffsliste, falls sie unten steht.
+- Bundesstellen (in der Begriffsliste mit «Bundesstelle»): Im summary steht eine Stelle beim ersten Vorkommen als «Vollname (Kürzel)», danach als Kürzel. Im teaser und in summaryEasy steht nur der Vollname, ohne Kürzel. Ohne Vollname davor steht ein Kürzel nur bei Stellen, deren Kürzel der Name ist (Begriffsliste: «Kürzel darf allein stehen»), dann in jeder Textart. Bei «Kürzel mehrdeutig, nur der Name» steht nie ein Kürzel, immer der Vollname. Namen und Kürzel nur aus der Begriffsliste, gebeugt, wie es der Satz verlangt.
+- Nennt ein Zitat eine Stelle mit altem Namen (Begriffsliste: «alter Name, heute: …»), übernimm den alten Namen wie im Zitat und füge beim ersten Mal den heutigen aus der Begriffsliste an: im summary «die Eidgenössische Zollverwaltung (EZV, heute BAZG)», im teaser und in summaryEasy mit Vollnamen: «(heute: Bundesamt für Zoll und Grenzsicherheit)». Nie einen heutigen Namen, der nicht in der Begriffsliste steht.
 - Satzmuster für diesen Geschäftstyp: {{pattern}}
 {{position_rule}}
 - Diese Begriffe nicht verwenden: {{banned_terms}}

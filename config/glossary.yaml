@@ -1,4 +1,5 @@
-# Begriffsliste mit amtlichen Übersetzungen für die KI-Texte (docs/texte.md, Begriffsliste).
+# Begriffsliste mit amtlichen Übersetzungen für die KI-Texte (docs/texte.md, Begriffsliste und
+# Bundesstellen).
 #
 # Eigene Datei mit eigener Version, weil sie keine Kennzahl des Monitors verändert. Jede
 # Änderung erhöht die Version; sie steht in jeder erzeugten Datei (generated.glossaryVersion).
@@ -6,16 +7,47 @@
 # Die meisten Einträge kommen nicht von hier, sondern aus den Rohdaten der Parlamentsdienste:
 # Geschäftstyp, Antrag des Bundesrats, zuständige Kommissionen, Räte, Departemente und Ämter,
 # Urheberschaft (Kanton, Kommission), pro Sprache mit amtlichem Namen und Abkürzung
-# (pipeline/texts/glossary.py). Hier stehen nur Einträge, die in den Rohdaten nicht als eigenes
-# Feld vorkommen, und nur gesicherte: Jeder Eintrag nennt unter «evidence», wo die drei Fassungen
-# in den Rohdaten stehen. Keine erfundenen oder geschätzten Übersetzungen.
+# (pipeline/texts/glossary.py). Hier stehen unter «entries» nur Einträge, die in den Rohdaten
+# nicht als eigenes Feld vorkommen, und nur gesicherte: Jeder Eintrag nennt unter «evidence», wo
+# die drei Fassungen in den Rohdaten stehen. Keine erfundenen oder geschätzten Übersetzungen;
+# was fehlt, fehlt (z. B. ein Kürzel, das die Rohdaten nicht belegen).
+#
+# Bundesstellen (Entscheid der Redaktion vom 17.12.2026, K40, Fehleranalyse vom 16.12.2026,
+# Liste der 66 Stellen, dazu 5 aus der Nachprüfung der Rohdaten): eine feste Liste. 21 Stellen,
+# die nur in amtlichen Texten vorkommen, stehen unter «entries» mit Namen und «kind». Die 50 Stellen aus den Feldern
+# drafts.competentAuthorities.authority und drafts.competentOffices.office stehen unter
+# «offices» nur mit Feld, Schlüssel und Merkmalen; ihre Namen kommen aus den Rohdaten und werden
+# hier nicht doppelt geführt. Nicht in der Liste (Name gleich Kürzel oder keine einzelne Stelle):
+# Parlament (1401004), Gruppe Verteidigung (1121076), Politische Direktion (1121090), das
+# allgemeine «Staatssekretariat» (1121101), Staatssekretariat EDA (1121102).
+# Merkmale einer Bundesstelle:
+# - kind: Departement, Bundeskanzlei, Staatssekretariat, Amt, Verwaltung, Direktion,
+#   Generalsekretariat, Aufsicht, Kommission, Institut, Behörde (Bundesanwaltschaft).
+# - abbreviation_as_name: true, wenn das Kürzel selbst der Name ist und allein stehen darf
+#   (fedpol, swisstopo, armasuisse, Swissmedic, MeteoSchweiz; Frage F3).
+# - ambiguous_abbreviation: Sprachen, in denen das Kürzel mehrdeutig ist; dann nie das Kürzel,
+#   nur der Vollname, und das Kürzel zählt beim Suchen in der Quelle nicht (BK, Caf, ARE, EPA,
+#   BIT, DV; Frage F5; nach demselben Massstab BA und BWL, «Betriebswirtschaftslehre»).
+# - former: Schlüssel des Nachfolgers (ein «key» unter entries oder offices), wenn der Name
+#   nicht mehr gilt. Ein Text nennt den alten Namen wie im Zitat, mit kurzem Hinweis auf den
+#   heutigen aus dieser Liste (Entscheid der Redaktion vom 17.12.2026, K41).
+# Ein Eintrag unter «offices» kann pro Sprache Name und Kürzel festlegen; dann gilt dieser statt
+# der Rohdaten (nur mit Beleg; heute nur die fr-Fassung der Eidgenössischen Zollverwaltung).
 #
 # Später: Ergänzung aus TERMDAT der Bundeskanzlei und dem Parlamentswörterbuch. Beide sind nur
 # aus GitHub Actions erreichbar, nicht aus der lokalen Umgebung; die Ergänzung ist ein eigener
 # Schritt mit Herkunft pro Eintrag.
 
 # 0.1.0: Struktur, Bundesrat, Nationalrat, Ständerat (12.12.2026).
-version: "0.1.0"
+# 0.2.0: Bundesstellen nach fester Liste (Entscheid der Redaktion vom 17.12.2026, K40 und K41):
+#        21 Stellen aus amtlichen Texten unter entries (16 aus der Fehleranalyse, dazu
+#        Bundesanwaltschaft, Preisüberwacher, Eidgenössische Postkommission, Eidgenössisches
+#        Nuklearsicherheitsinspektorat, Eidgenössische Revisionsaufsichtsbehörde, alle mit Namen
+#        in de, fr und it aus den Rohdaten), 50 aus den Feldern der Rohdaten unter offices,
+#        Merkmale kind, abbreviation_as_name, ambiguous_abbreviation (auch BWL), former. Deutsche
+#        Namen: letztes Wort auf «er» auch schwach gebeugt («des Eidgenössischen Datenschutz- und
+#        Öffentlichkeitsbeauftragten»).
+version: "0.2.0"
 
 match:
   # Abkürzungen kürzer als das zählen beim Suchen in der deutschen Quelle und im deutschen
@@ -38,3 +70,207 @@ entries:
     fr: {name: "Conseil des États", abbreviation: "CE"}
     it: {name: "Consiglio degli Stati", abbreviation: "CS"}
     evidence: "drafts.competentOrgans.organ.council 1311001"
+
+  # Bundesstellen aus amtlichen Texten (Liste der Fehleranalyse vom 16.12.2026, Beleg: Geschäft,
+  # in dem die Fassungen stehen; de oft gebeugt, z. B. «des Staatssekretariats für …»)
+  - key: sepos
+    kind: Staatssekretariat
+    de: {name: "Staatssekretariat für Sicherheitspolitik", abbreviation: "SEPOS"}
+    fr: {name: "Secrétariat d'État à la politique de sécurité", abbreviation: "SEPOS"}
+    it: {name: "Segreteria di Stato della politica di sicurezza", abbreviation: "SEPOS"}
+    evidence: "Text 24.4036 (de «Staatssekretariats für Sicherheitspolitik», fr «Secrétariat d'Etat à la politique de sécurité»)"
+  - key: bazg
+    kind: Amt
+    de: {name: "Bundesamt für Zoll und Grenzsicherheit", abbreviation: "BAZG"}
+    fr: {name: "Office fédéral de la douane et de la sécurité des frontières", abbreviation: "OFDF"}
+    it: {name: "Ufficio federale della dogana e della sicurezza dei confini", abbreviation: "UDSC"}
+    evidence: "Text 22.021"
+  - key: ebg
+    kind: Amt
+    de: {name: "Eidgenössisches Büro für die Gleichstellung von Frau und Mann", abbreviation: "EBG"}
+    fr: {name: "Bureau fédéral de l'égalité entre femmes et hommes", abbreviation: "BFEG"}
+    it: {name: "Ufficio federale per l'uguaglianza fra donna e uomo", abbreviation: "UFU"}
+    evidence: "Text 23.3136 (de «Eidgenössischen Büro für die Gleichstellung von Frau und Mann»), fr Kürzel in 22.4157"
+  - key: armasuisse
+    kind: Amt
+    abbreviation_as_name: true
+    de: {name: "Bundesamt für Rüstung", abbreviation: "armasuisse"}
+    fr: {name: "Office fédéral de l'armement", abbreviation: "armasuisse"}
+    it: {name: "Ufficio federale dell'armamento", abbreviation: "armasuisse"}
+    evidence: "Text 24.025 und 25.4629 (de «Bundesamts für Rüstung»)"
+  - key: bacs
+    kind: Amt
+    de: {name: "Bundesamt für Cybersicherheit", abbreviation: "BACS"}
+    fr: {name: "Office fédéral de la cybersécurité", abbreviation: "OFCS"}
+    it: {name: "Ufficio federale della cibersicurezza", abbreviation: "UFCS"}
+    evidence: "Text 24.3810, fr Kürzel in 25.3191"
+  - key: meteoschweiz
+    kind: Amt
+    abbreviation_as_name: true
+    de: {name: "Bundesamt für Meteorologie und Klimatologie", abbreviation: "MeteoSchweiz"}
+    fr: {name: "Office fédéral de météorologie et de climatologie", abbreviation: "MétéoSuisse"}
+    it: {name: "Ufficio federale di meteorologia e climatologia", abbreviation: "MeteoSvizzera"}
+    evidence: "Text 24.3820, de Kürzel in 22.4198"
+  - key: finma
+    kind: Aufsicht
+    de: {name: "Eidgenössische Finanzmarktaufsicht", abbreviation: "FINMA"}
+    fr: {name: "Autorité fédérale de surveillance des marchés financiers", abbreviation: "FINMA"}
+    it: {name: "Autorità federale di vigilanza sui mercati finanziari", abbreviation: "FINMA"}
+    evidence: "Text 23.3561"
+  - key: efk
+    kind: Aufsicht
+    de: {name: "Eidgenössische Finanzkontrolle", abbreviation: "EFK"}
+    fr: {name: "Contrôle fédéral des finances", abbreviation: "CDF"}
+    it: {name: "Controllo federale delle finanze", abbreviation: "CDF"}
+    evidence: "Text 22.498 (de «Eidgenössischen Finanzkontrolle»), de Grundform in 23.3594"
+  - key: weko
+    kind: Kommission
+    de: {name: "Wettbewerbskommission", abbreviation: "WEKO"}
+    fr: {name: "Commission de la concurrence", abbreviation: "COMCO"}
+    it: {name: "Commissione della concorrenza", abbreviation: "COMCO"}
+    evidence: "Text 22.3838"
+  - key: elcom
+    kind: Kommission
+    de: {name: "Eidgenössische Elektrizitätskommission", abbreviation: "ElCom"}
+    fr: {name: "Commission fédérale de l'électricité", abbreviation: "ElCom"}
+    it: {name: "Commissione federale dell'energia elettrica", abbreviation: "ElCom"}
+    evidence: "Text 22.3285 (de «Eidgenössischen Elektrizitätskommission»), de Grundform in 22.3130"
+  - key: eqk
+    kind: Kommission
+    de: {name: "Eidgenössische Qualitätskommission", abbreviation: "EQK"}
+    fr: {name: "Commission fédérale pour la qualité", abbreviation: "CFQ"}
+    it: {name: "Commissione federale per la qualità", abbreviation: "CFQ"}
+    evidence: "Text 23.3390 (de «eidgenössischen Qualitätskommission»), de Kürzel in 23.3394"
+  - key: ekm
+    kind: Kommission
+    de: {name: "Eidgenössische Migrationskommission", abbreviation: "EKM"}
+    fr: {name: "Commission fédérale des migrations", abbreviation: "CFM"}
+    it: {name: "Commissione federale della migrazione", abbreviation: "CFM"}
+    evidence: "Text 23.3096 (de «Eidgenössischen Migrationskommission»)"
+  - key: swissmedic
+    kind: Institut
+    abbreviation_as_name: true
+    de: {name: "Schweizerisches Heilmittelinstitut", abbreviation: "Swissmedic"}
+    fr: {name: "Institut suisse des produits thérapeutiques", abbreviation: "Swissmedic"}
+    it: {name: "Istituto svizzero per gli agenti terapeutici", abbreviation: "Swissmedic"}
+    evidence: "Text 24.3971 (de «Schweizerischen Heilmittelinstituts»), 23.3235"
+  - key: metas
+    kind: Institut
+    de: {name: "Eidgenössisches Institut für Metrologie", abbreviation: "METAS"}
+    fr: {name: "Institut fédéral de métrologie", abbreviation: "METAS"}
+    it: {name: "Istituto federale di metrologia", abbreviation: "METAS"}
+    evidence: "Text 23.040 (de «Eidgenössische Institut für Metrologie»)"
+  # Nachprüfung der Rohdaten vom 17.12.2026: nur Stellen, deren Name in de, fr und it belegt ist
+  - key: bundesanwaltschaft
+    kind: Behörde
+    # «BA» ist mehrdeutig: nie das Kürzel, nur der Name
+    ambiguous_abbreviation: [de]
+    de: {name: "Bundesanwaltschaft", abbreviation: "BA"}
+    fr: {name: "Ministère public de la Confédération", abbreviation: "MPC"}
+    it: {name: "Ministero pubblico della Confederazione", abbreviation: "MPC"}
+    evidence: "Text 25.4718 (eingereichter Text, alle drei mit Kürzel), 25.4728"
+  - key: preisueberwacher
+    kind: Aufsicht
+    # Kürzel nur für die Preisüberwachung belegt (22.3976: PUE, SPR, SPr), nicht für den
+    # Preisüberwacher
+    de: {name: "Preisüberwacher"}
+    fr: {name: "Surveillant des prix"}
+    it: {name: "Sorvegliante dei prezzi"}
+    evidence: "Titel 23.4242 (de «durch den Preisüberwacher»), Text 23.3924"
+  - key: postcom
+    kind: Kommission
+    de: {name: "Eidgenössische Postkommission", abbreviation: "PostCom"}
+    fr: {name: "Commission fédérale de la poste", abbreviation: "PostCom"}
+    it: {name: "Commissione federale delle poste", abbreviation: "PostCom"}
+    evidence: "Text 24.3684 (Stellungnahme des Bundesrats, alle drei mit Kürzel)"
+  - key: nuklearsicherheitsinspektorat
+    kind: Aufsicht
+    # Kürzel (de ENSI, fr und it IFSN) stehen in keinem amtlichen Text der Rohdaten
+    de: {name: "Eidgenössisches Nuklearsicherheitsinspektorat"}
+    fr: {name: "Inspection fédérale de la sécurité nucléaire"}
+    it: {name: "Ispettorato federale della sicurezza nucleare"}
+    evidence: "Text 25.450 (Begründung; de «das Eidgenössische Nuklearsicherheitsinspektorat»)"
+  - key: revisionsaufsichtsbehoerde
+    kind: Aufsicht
+    # Kürzel (de RAB, fr und it ASR) stehen in keinem amtlichen Text der Rohdaten
+    de: {name: "Eidgenössische Revisionsaufsichtsbehörde"}
+    fr: {name: "Autorité fédérale de surveillance en matière de révision"}
+    it: {name: "Autorità federale di sorveglianza dei revisori"}
+    evidence: "Text 25.450 (Begründung)"
+  # Alte Namen, nur in älteren Texten (former: Nachfolger)
+  - key: bfm
+    kind: Amt
+    former: "1121105"
+    # Kürzel de zu bestätigen: «BFM» steht in keinem amtlichen Text der Rohdaten
+    de: {name: "Bundesamt für Migration"}
+    fr: {name: "Office fédéral des migrations", abbreviation: "ODM"}
+    it: {name: "Ufficio federale della migrazione", abbreviation: "UFM"}
+    evidence: "Text 23.3838 (de «Bundesamts für Migration»); alter Name des SEM (bis 2014)"
+  - key: evd
+    kind: Departement
+    former: "1151005"
+    de: {name: "Eidgenössisches Volkswirtschaftsdepartement", abbreviation: "EVD"}
+    fr: {name: "Département fédéral de l'économie", abbreviation: "DFE"}
+    it: {name: "Dipartimento federale dell'economia", abbreviation: "DFE"}
+    evidence: "Text 24.3157, de Grundform in 25.3566, it mit Kürzel in 25.3566 («DFE [Dipartimento federale dell’economia]»); alter Name des WBF (bis 2012)"
+
+# Bundesstellen aus den Feldern der Rohdaten: nur Feld, Schlüssel und Merkmale, Namen aus den
+# Rohdaten. evidence: ein Geschäft, das die Stelle im Feld führt.
+offices:
+  - {field: drafts.competentAuthorities.authority, key: "1151000", kind: Bundeskanzlei, ambiguous_abbreviation: [de, it], evidence: "Feld 22.406 (BK, ChF, Caf)"}
+  - {field: drafts.competentAuthorities.authority, key: "1151001", kind: Departement, evidence: "Feld 09.528 (EDI)"}
+  - {field: drafts.competentAuthorities.authority, key: "1151002", kind: Departement, evidence: "Feld 20.496 (EDA)"}
+  - {field: drafts.competentAuthorities.authority, key: "1151003", kind: Departement, evidence: "Feld 19.409 (UVEK)"}
+  - {field: drafts.competentAuthorities.authority, key: "1151004", kind: Departement, evidence: "Feld 23.060 (VBS)"}
+  - {field: drafts.competentAuthorities.authority, key: "1151005", kind: Departement, evidence: "Feld 16.442 (WBF)"}
+  - {field: drafts.competentAuthorities.authority, key: "1151006", kind: Departement, evidence: "Feld 14.054 (EFD)"}
+  - {field: drafts.competentAuthorities.authority, key: "1151007", kind: Departement, evidence: "Feld 15.320 (EJPD)"}
+  - {field: drafts.competentOffices.office, key: "1121103", kind: Staatssekretariat, evidence: "Feld 22.4202 (SBFI)"}
+  - {field: drafts.competentOffices.office, key: "1121104", kind: Staatssekretariat, evidence: "Feld 23.077 (SIF)"}
+  - {field: drafts.competentOffices.office, key: "1121105", kind: Staatssekretariat, evidence: "Feld 23.059 (SEM)"}
+  - {field: drafts.competentOffices.office, key: "1121106", kind: Staatssekretariat, evidence: "Feld 23.066 (SECO)"}
+  - {field: drafts.competentOffices.office, key: "1121002", kind: Amt, evidence: "Feld 23.3621 (DTI)"}
+  - {field: drafts.competentOffices.office, key: "1121004", kind: Amt, evidence: "Feld 24.040 (BBL)"}
+  - {field: drafts.competentOffices.office, key: "1121005", kind: Amt, evidence: "Feld 24.043 (BABS)"}
+  - {field: drafts.competentOffices.office, key: "1121006", kind: Amt, evidence: "Feld 23.083 (BFE)"}
+  - {field: drafts.competentOffices.office, key: "1121007", kind: Amt, evidence: "Feld 22.3930 (BAG)"}
+  - {field: drafts.competentOffices.office, key: "1121008", kind: Amt, ambiguous_abbreviation: [de], evidence: "Feld 24.018 (BIT)"}
+  - {field: drafts.competentOffices.office, key: "1121009", kind: Amt, evidence: "Feld 22.479 (BJ)"}
+  - {field: drafts.competentOffices.office, key: "1121010", kind: Amt, evidence: "Feld 21.505 (BAKOM)"}
+  - {field: drafts.competentOffices.office, key: "1121011", kind: Amt, evidence: "Feld 23.041 (BAK)"}
+  - {field: drafts.competentOffices.office, key: "1121012", kind: Amt, abbreviation_as_name: true, evidence: "Feld 23.060 (swisstopo)"}
+  - {field: drafts.competentOffices.office, key: "1121013", kind: Amt, evidence: "Feld 22.477 (BLW)"}
+  - {field: drafts.competentOffices.office, key: "1121014", kind: Amt, evidence: "Feld 22.441 (BLV)"}
+  - {field: drafts.competentOffices.office, key: "1121016", kind: Amt, abbreviation_as_name: true, evidence: "Feld 23.079 (fedpol)"}
+  - {field: drafts.competentOffices.office, key: "1121017", kind: Amt, ambiguous_abbreviation: [de, fr, it], evidence: "Feld 25.4857 (ARE)"}
+  - {field: drafts.competentOffices.office, key: "1121020", kind: Amt, evidence: "Feld 21.403 (BSV)"}
+  - {field: drafts.competentOffices.office, key: "1121021", kind: Amt, evidence: "Feld 26.053 (BASPO)"}
+  - {field: drafts.competentOffices.office, key: "1121022", kind: Amt, evidence: "Feld 24.3212 (BFS)"}
+  - {field: drafts.competentOffices.office, key: "1121023", kind: Amt, evidence: "Feld 20.4339 (ASTRA)"}
+  - {field: drafts.competentOffices.office, key: "1121024", kind: Amt, evidence: "Feld 22.3971 (BAFU)"}
+  - {field: drafts.competentOffices.office, key: "1121025", kind: Amt, evidence: "Feld 23.055 (BAV)"}
+  - {field: drafts.competentOffices.office, key: "1121026", kind: Amt, ambiguous_abbreviation: [de], evidence: "Feld 23.056 (BWL; de auch «Betriebswirtschaftslehre»)"}
+  - {field: drafts.competentOffices.office, key: "1121027", kind: Amt, evidence: "Feld 25.065 (BWO)"}
+  - {field: drafts.competentOffices.office, key: "1121028", kind: Amt, evidence: "Feld 25.033 (ZIVI)"}
+  - {field: drafts.competentOffices.office, key: "1121029", kind: Amt, evidence: "Feld 25.086 (BAZL)"}
+  - {field: drafts.competentOffices.office, key: "1121054", kind: Amt, evidence: "Feld 23.039 (EDÖB)"}
+  - {field: drafts.competentOffices.office, key: "1121058", kind: Amt, evidence: "Feld 25.064 (IGE; fr und it in den Rohdaten gross geschrieben)"}
+  - {field: drafts.competentOffices.office, key: "1121061", kind: Amt, ambiguous_abbreviation: [de], evidence: "Feld 24.068 (EPA)"}
+  - {field: drafts.competentOffices.office, key: "1121084", kind: Amt, evidence: "Feld 26.021 (NDB)"}
+  - {field: drafts.competentOffices.office, key: "1121043", kind: Verwaltung, evidence: "Feld 23.041 (EFV)"}
+  - {field: drafts.competentOffices.office, key: "1121051", kind: Verwaltung, evidence: "Feld 22.454 (ESTV)"}
+  # Eidgenössische Zollverwaltung: alter Name des BAZG (bis 2021). Im Feld steht fr der neue Name
+  # des BAZG mit dem alten Kürzel AFD; fr darum aus Text 21.3680.
+  - field: drafts.competentOffices.office
+    key: "1121053"
+    kind: Verwaltung
+    former: bazg
+    fr: {name: "Administration fédérale des douanes", abbreviation: "AFD"}
+    evidence: "Feld 24.4229 (EZV), fr aus Text 21.3680"
+  - {field: drafts.competentOffices.office, key: "1121034", kind: Direktion, evidence: "Feld 24.049 (DEZA)"}
+  - {field: drafts.competentOffices.office, key: "1121037", kind: Direktion, ambiguous_abbreviation: [de], evidence: "Feld 24.092 (DV)"}
+  - {field: drafts.competentOffices.office, key: "1121068", kind: Generalsekretariat, evidence: "Feld 23.308 (GS-EDA)"}
+  - {field: drafts.competentOffices.office, key: "1121069", kind: Generalsekretariat, evidence: "Feld 26.029 (GS-EDI)"}
+  - {field: drafts.competentOffices.office, key: "1121071", kind: Generalsekretariat, evidence: "Feld 21.504 (GS-EJPD)"}
+  - {field: drafts.competentOffices.office, key: "1121072", kind: Generalsekretariat, evidence: "Feld 23.308 (GS-UVEK)"}
+  - {field: drafts.competentOffices.office, key: "1121073", kind: Generalsekretariat, evidence: "Feld 24.3811 (GS-VBS)"}

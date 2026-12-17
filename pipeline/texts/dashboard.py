@@ -41,6 +41,7 @@ from .checks import (
     TRANSLATION_STALE,
     KindRelease,
     ai_findings_as_rules,
+    facts_error_count,
     finding_overridden,
     full_name_kinds,
     hand_languages,
@@ -205,10 +206,9 @@ def legislatures_for(
 def _error_text(error: str | None, settings: TextSettings) -> str | None:
     if not error:
         return None
-    m = re.fullmatch(r"nur (\d+) geprüfte Fakten", error)
-    if not m:
+    n = facts_error_count(error)
+    if n is None:
         return error
-    n = int(m.group(1))
     key = "too_few_facts_one" if n == 1 else "too_few_facts"
     return settings.review_text("reasons", key).format(n=n, min=settings.raw["facts"]["min"])
 
