@@ -954,7 +954,8 @@ def check_texts(
         shown = [kind for kind in KINDS if kind not in withheld]
         # Von checks zurückgehalten (texts.yaml 0.20.0, docs/texte.md, Zurückgehalten von
         # checks): Form streng, Schlüssel unter checks.withheld, nie der Teaser, ohne Sätze. Ob
-        # dazu ein Befund vorlag, prüft diese Nachrechnung nicht (er lag im ersten Lauf vor).
+        # dazu ein Befund vorlag, prüft nur der Abgleich mit der Liste (--withhold-texts,
+        # withhold.check_withheld_covered); der Befund lag im ersten Lauf vor.
         by_checks: list[str] = []
         if "withheldByChecks" in checks:
             value = checks.get("withheldByChecks")

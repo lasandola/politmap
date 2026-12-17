@@ -31,7 +31,7 @@ from test_checks_texts import (
 
 from checks import __main__ as cli
 from checks.config import load_rules, load_tolerances, text_finding_codes
-from checks.findings import Findings, TextTarget
+from checks.findings import Findings, TextTarget, console_line
 from checks.invariants import check_report
 from checks.texts import (
     business_id,
@@ -42,6 +42,7 @@ from checks.texts import (
 )
 from checks.withhold import (
     ONLY_TEXTS_EXIT,
+    check_withheld_covered,
     check_withheld_list,
     collect_text_findings,
     read_withhold_list,
@@ -72,7 +73,7 @@ def test_text_finding_codes_from_config():
     assert {"person_name", "text_withheld"} <= CODES
     assert not CODES & {"mismatch", "totals_sum", "schema_type", "check_aborted",
                         "text_file_mismatch", "text_withheld_by_checks",
-                        "text_withheld_listed"}  # fmt: skip
+                        "text_withheld_listed", "text_withheld_unlisted"}  # fmt: skip
 
 
 # Schema ------------------------------------------------------------------------------------
@@ -508,7 +509,153 @@ def test_flow_first_run_list_second_export(tmp_path):
     f = run(second, file, tmp_path / "b")
     check_quotes(second, [snapshot(tmp_path / "b")], f)
     check_withheld_list({"nr-5216": second}, items, f, path.name)
+    check_withheld_covered({"nr-5216": second}, items, f, path.name)
     assert f.ok, [(x.code, x.where) for x in f.errors()]
+
+
+# Zweiter Lauf: jeder Vermerk ist durch die Liste gedeckt (--withhold-texts, Befund R11) -----
+
+VERMERK = "nr-5216: businesses[26.001].texts.checks.withheldByChecks"
+
+
+def _entry(kind: str, code: str, business: int = BID, lang: str | None = None) -> dict:
+    return {"business": business, "kind": kind, "lang": lang, "code": code}
+
+
+def _covered(reports: dict[str, dict], items: list[dict]) -> list[tuple]:
+    f = Findings()
+    check_withheld_covered(reports, items, f, "liste.json")
+    assert all(x.code == "text_withheld_unlisted" and x.target is None for x in f.errors())
+    return [(x.where, x.expected, x.actual) for x in f.errors()]
+
+
+def _summary_withheld(codes: list[str]) -> dict:
+    texts = export_texts(chat_file(), withheld=("summary",), ai=False)
+    return report(by_checks(texts, {"summary": codes}))
+
+
+def test_vermerk_covered_by_list():
+    """Codes der Liste zur Textart zusammengefasst, alphabetisch, ohne Wiederholung; die
+    Sprache spielt keine Rolle. Ein Eintrag der Liste ohne Vermerk ist kein Befund."""
+    rep = _summary_withheld(["person_name", "text_quote_not_found"])
+    items = [
+        _entry("summary", "text_quote_not_found", lang="de"),
+        _entry("summary", "text_quote_not_found", lang="fr"),
+        _entry("summary", "person_name"),
+        _entry("summaryEasy", "person_name"),  # schon von der Pipeline gesperrt
+        _entry("summary", "person_name", business=BID + 1),  # nicht im Bericht
+    ]
+    assert _covered({"nr-5216": rep}, items) == []
+
+
+def test_vermerk_without_list_entry_is_error():
+    """Mutationsprobe: Vermerk, den keine Liste deckt (andere Textart, anderes Geschäft, leer)."""
+    rep = _summary_withheld(["text_quote_not_found"])
+    expected = [(f"{VERMERK}.summary", f"Eintrag business {BID}, kind summary",
+                 ["text_quote_not_found"])]  # fmt: skip
+    assert _covered({"nr-5216": rep}, []) == expected
+    assert _covered({"nr-5216": rep}, [_entry("teaser", "text_quote_not_found")]) == expected
+    other = [_entry("summary", "text_quote_not_found", business=BID + 1)]
+    assert _covered({"nr-5216": rep}, other) == expected
+
+
+def test_vermerk_codes_must_match_list():
+    """Mutationsprobe: Codes des Vermerks nicht die der Liste (fehlend, zusätzlich, anders)."""
+    rep = _summary_withheld(["text_quote_not_found"])
+    items = [_entry("summary", "text_quote_not_found"), _entry("summary", "person_name")]
+    assert _covered({"nr-5216": rep}, items) == [
+        (f"{VERMERK}.summary", ["person_name", "text_quote_not_found"], ["text_quote_not_found"])
+    ]
+    assert _covered({"nr-5216": rep}, [_entry("summary", "person_name")]) == [
+        (f"{VERMERK}.summary", ["person_name"], ["text_quote_not_found"])
+    ]
+    # Folge und Wiederholung meldet die Form (text_withheld_by_checks), nicht dieser Abgleich
+    unsorted = _summary_withheld(["text_quote_not_found", "person_name"])
+    assert _covered({"nr-5216": unsorted}, items) == []
+
+
+def test_rule8_summary_easy_not_in_vermerk():
+    """Antragsregel (Schritt 8): Die Liste nennt nur die Zusammenfassung; die einfache Sprache
+    sperrt die Pipeline selbst, sie steht unter withheld, nicht unter withheldByChecks.
+    Mutationsprobe: die einfache Sprache doch vermerkt."""
+    items = [_entry("summary", "text_quote_not_found")]
+    texts = export_texts(rule8_file(), withheld=("summary", "summaryEasy"), ai=False)
+    good = report(by_checks(copy.deepcopy(texts), {"summary": ["text_quote_not_found"]}))
+    assert _covered({"nr-5216": good}, items) == []
+    bad = report(
+        by_checks(
+            texts, {"summary": ["text_quote_not_found"], "summaryEasy": ["text_quote_not_found"]}
+        )
+    )
+    f = Findings()
+    check_withheld_covered({"nr-5216": bad}, items, f, "liste.json")
+    assert [x.where for x in f.errors()] == [f"{VERMERK}.summaryEasy"]
+    assert "Regel 8" in f.errors()[0].message
+
+
+def test_texts_withheld_by_checks_covered():
+    """Teaser zurückgehalten (textsWithheldByChecks): jede Textart des Vermerks in der Liste.
+    Mutationsprobe: summary vermerkt, Liste nennt nur den Teaser."""
+    rep = texts_withheld_report({"teaser": ["person_name"], "summary": ["text_quote_not_found"]})
+    items = [_entry("teaser", "person_name"), _entry("summary", "text_quote_not_found")]
+    assert _covered({"nr-5216": rep}, items) == []
+    assert _covered({"nr-5216": rep}, items[:1]) == [
+        (
+            "nr-5216: businesses[26.001].textsWithheldByChecks.summary",
+            f"Eintrag business {BID}, kind summary",
+            ["text_quote_not_found"],
+        )
+    ]
+
+
+def test_vermerk_in_every_report():
+    """Jeder Bericht, der das Geschäft führt (Session, Legislatur, Sachbereich), wird geprüft.
+    Mutationsprobe: nur der Legislaturbericht vermerkt einen nicht gelisteten Code."""
+    items = [_entry("summary", "text_quote_not_found")]
+    session = _summary_withheld(["text_quote_not_found"])
+    texts = export_texts(chat_file(), withheld=("summary",), ai=False, facts=False)
+    leg = report(by_checks(texts, {"summary": ["person_name"]}), kind="legislature")
+    leg["id"] = "nr-leg52"
+    found = _covered({"nr-5216": session, "nr-leg52": leg}, items)
+    assert [w.split(":")[0] for w, _, _ in found] == ["nr-leg52"]
+
+
+def test_vermerk_with_unclear_business_id():
+    """Mutationsprobe: Schlüssel und id widersprechen sich, der Vermerk ist keiner ID zuzuordnen."""
+    rep = _summary_withheld(["text_quote_not_found"])
+    rep["businesses"][str(BID)]["id"] = BID + 1
+    found = _covered({"nr-5216": rep}, [_entry("summary", "text_quote_not_found")])
+    assert [(w, e.split(" ")[0]) for w, e, _ in found] == [(f"{VERMERK}.summary", "Schlüssel")]
+
+
+def test_run_checks_vermerke_only_with_list(tmp_path):
+    """verify.run: ohne --withhold-texts ist ein Vermerk ohne Befund kein Fehler (wie bisher);
+    mit Liste ohne passenden Eintrag text_withheld_unlisted; mit ungültiger Liste nur
+    text_withhold_list (kein Folgefehler)."""
+    from checks.verify import run as verify_run
+
+    doc = example("session")
+    b = doc["businesses"].pop("k1")
+    b["id"] = BID
+    b["texts"] = _example(("ref", "BusinessTexts"))
+    b["texts"]["checks"]["withheldByChecks"] = {"summary": ["text_quote_not_found"]}
+    doc["businesses"][str(BID)] = b
+    folder = tmp_path / "export"
+    folder.mkdir()
+    (folder / "nr-5216.json").write_text(json.dumps(doc), encoding="utf-8")
+    plain, _ = verify_run([folder], None, None)
+    assert "text_withheld_unlisted" not in plain.codes()
+    empty = tmp_path / "leer.json"
+    empty.write_text("[]", "utf-8")
+    listed, _ = verify_run([folder], None, None, withhold_texts=empty)
+    assert "text_withheld_unlisted" in listed.codes("error")
+    assert all("(erwartet" in console_line(x) for x in listed.errors()
+               if x.code == "text_withheld_unlisted")  # fmt: skip
+    bad = tmp_path / "kaputt.json"
+    bad.write_text("{}", "utf-8")
+    broken, _ = verify_run([folder], None, None, withhold_texts=bad)
+    assert "text_withhold_list" in broken.codes("error")
+    assert "text_withheld_unlisted" not in broken.codes()
 
 
 # Aufruf: checks verify --text-findings und --withhold-texts --------------------------------

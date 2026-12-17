@@ -72,7 +72,8 @@ def main() -> int:
         "--withhold-texts",
         type=Path,
         help="Liste, mit der der Export --withhold-texts lief (zweiter Lauf): keine genannte "
-        "Textart darf im Export Sätze haben",
+        "Textart darf im Export Sätze haben, jeder Vermerk withheldByChecks muss in der Liste "
+        "stehen",
     )
     t = sub.add_parser(
         "texts",
