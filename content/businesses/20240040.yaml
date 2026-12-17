@@ -118,7 +118,7 @@ facts:
   statement: Ein Verpflichtungskredit von 170 Millionen Franken wird für kleinere Vorhaben, dringliche Käufe und zukünftige Projektierungen beantragt.
   quote: Für nicht einzeln spezifizierte Vorhaben unter einem Betrag von 10 Millionen Franken, für nicht planbare oder dringliche Liegenschaftskäufe sowie für die Projektierung von zukünftigen Immobilienbotschaftsprojekten wird ein weiterer Verpflichtungskredit in Höhe von 170 Millionen Franken beantragt.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -135,12 +135,12 @@ checks:
     lang: fr
     text: summary
     detail: 892 Zeichen, höchstens 750 (Ziel 600)
-  - check: banned_term
-    level: fail
+  - check: caution_term
+    level: warn
     lang: fr
     text: summary
     sentence: 2
-    detail: urgents
+    detail: urgents (Wertungswort, deutscher Satz ohne Treffer)
   - check: sentence_over_target
     level: warn
     lang: fr
@@ -158,12 +158,12 @@ checks:
     lang: it
     text: summary
     detail: 784 Zeichen, höchstens 750 (Ziel 600)
-  - check: banned_term
-    level: fail
+  - check: caution_term
+    level: warn
     lang: it
     text: summary
     sentence: 2
-    detail: urgenti
+    detail: urgenti (Wertungswort, deutscher Satz ohne Treffer)
   - check: sentence_over_target
     level: warn
     lang: it
