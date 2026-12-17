@@ -248,7 +248,7 @@ Wunsch vom 17.12.2026, Entscheid E6 der Projektleitung vom 17.12.2026: verschieb
 
 Das Hosting sperrt immer wieder Verbindungen einzelner GitHub-Rechner auf den FTP-Port (17.12.2026, Klasse B «Hosting nicht erreichbar»). Darum holt das Hosting die Website künftig selbst bei GitHub ab, über HTTPS wie der Auslöser. Drei Etappen: 1. Paket als Release, FTP läuft weiter; 2. Abholskript auf dem Hosting im Probemodus; 3. Umschalten auf Versionsordner (der Dokumentstamm ist eine Verknüpfung auf den aktiven Ordner, Umschalten und Zurück in einem Schritt), FTP nach zwei Wochen ohne Störung entfernen.
 
-**Etappe 1, Job «paket» in `deploy.yml`:** Nach grünem Prüfbericht und nur auf `main` packt er das Artefakt `website` (`python3 -m deploy paket bauen`, `deploy/paket.py`) und legt den Release `website-<UTC>` an, nie als «Latest»:
+**Etappe 1, Job «paket» in `deploy.yml`:** Nach grünem Prüfbericht und nur auf `main` packt er das Artefakt `website` (`python3 -m deploy paket bauen`, `deploy/paket.py`) und legt den Release `website-<UTC>` an, als Vorabversion wie `daten-…`, damit er auf der Seite des Repos nie als «Latest» erscheint:
 
 | Datei | Inhalt |
 | --- | --- |

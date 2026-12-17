@@ -401,7 +401,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/paket"
           gh release create "$TAG" website.tar.gz manifest.json manifest.sig \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --latest=false \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --prerelease --latest=false \
             --notes "Website aus Lauf $GITHUB_RUN_ID für die Abholung durch das Hosting (Upload ohne FTP). Installiert wird sie nur mit gültiger Signatur."
           echo "Release $TAG angelegt." >> "$GITHUB_STEP_SUMMARY"
       - name: Alte Pakete löschen
@@ -410,12 +410,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           : > releases.txt
+          : > latest.txt
           for page in 1 2 3 4 5 6 7 8 9 10; do
-            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" \
-              --jq '.[] | "\(.id) \(.tag_name)"' > page.txt
-            [ -s page.txt ] || break
-            cat page.txt >> releases.txt
+            gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100&page=$page" > page.json
+            [ "$(jq length page.json)" -gt 0 ] || break
+            jq -r '.[] | "\(.id) \(.tag_name)"' page.json >> releases.txt
+            # Erstes Paket (17.12.2026) entstand ohne --prerelease und erschien als «Latest».
+            jq -r '.[] | select((.tag_name | test("^website-")) and (.prerelease | not)) | .id' \
+              page.json >> latest.txt
           done
+          while read -r rid; do
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$rid" -F prerelease=true \
+              -f make_latest=false >/dev/null \
+              || echo "::warning::Release $rid nicht als Vorabversion markiert."
+          done < latest.txt
           python3 -m deploy paket aufraeumen --releases releases.txt > delete.txt
           # shellcheck disable=SC2034  # id nur zum Lesen der Zeile
           while read -r id tag; do

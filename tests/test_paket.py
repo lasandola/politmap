@@ -222,6 +222,8 @@ def test_workflow_job_paket_is_isolated():
     assert job["needs"] == ["decide", "build"]
     assert "refs/heads/main" in job["if"] and "needs.build.result == 'success'" in job["if"]
     assert "vars.SITE_URL != ''" in job["if"]
+    create = next(s for s in job["steps"] if s.get("name") == "Release anlegen")["run"]
+    assert "--prerelease" in create and "--latest=false" in create
     # Das Secret steht nur als env im Schritt «Signieren», nie in einem Befehl.
     steps = [s for s in job["steps"] if "WEBSITE_SIGN_KEY" in json.dumps(s)]
     assert [s["name"] for s in steps] == ["Signieren"]
