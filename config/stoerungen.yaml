@@ -62,8 +62,10 @@
 # Wartung in einem festen Termin (workflows pruefen.yml).
 # 1.3.1 (17.12.2026): Hinweis zur Wartung nennt das Zeitfenster im Titel und die betroffenen
 # festen Termine im Text (Bereich «Wartung bei Metanet», Ursache metanet_termin neu formuliert).
+# 1.3.2 (17.12.2026): KI-Texte, Regeln oder Code der Befunde auf main während des Laufs geändert
+# (texte.yml, TEXTE_REGELN) ist main_bewegt (B) mit eigener Bezeichnung.
 {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -89,7 +91,7 @@
     },
     "main_bewegt": {
       "class": "B",
-      "text": "main hat sich während des Laufs geändert (dieselben Dateien)",
+      "text": "main hat sich während des Laufs geändert (dieselben Dateien, Regeln oder Code)",
       "action": "Lauf «KI-Texte» neu starten; er beginnt auf dem neusten Stand von main."
     },
     "abruf": {
@@ -206,6 +208,7 @@
       {"reason": "vorabprobe", "label": "Einrichtung", "patterns": ["SetupError"]}
     ],
     "push": [
+      {"reason": "main_bewegt", "label": "Regeln oder Code der Befunde auf main geändert", "patterns": ["Regeln oder Code der Befunde auf main seit dem Rechnen geändert"]},
       {"reason": "main_bewegt", "label": "dieselben Dateien auf main geändert", "patterns": ["passen nicht mehr auf main"]},
       {"reason": "github", "label": "Push oder API von GitHub", "patterns": ["HTTP 5\\d\\d", "returned error: 5\\d\\d", "Could not resolve host", "RPC failed", "unexpected disconnect", "Connection (timed out|reset)"]}
     ],

@@ -295,9 +295,12 @@ class Origin:
             rows.append(f"{name}\t- {Path(name).stem}: {what}, Prüfung pass\n")
         self._git(start, "add", "-A")
         diff = self._git(start, "diff", "--cached", "--binary")
+        # Ausgabe code von «erzeugen»: Stand, mit dessen Code die Befunde gerechnet sind
+        self.code = self._git(start, "rev-parse", "HEAD").strip()
         (self.temp / "texte" / "texte.patch").write_text(diff, "utf-8")
         (self.temp / "texte" / "aenderungen.tsv").write_text("".join(rows), "utf-8")
         (self.temp / "texte" / "zurueckgehalten.md").write_text("", "utf-8")
+        (self.temp / "texte" / "nachgerechnet.md").write_text("", "utf-8")
 
     def run(self, script: str, before=None, **env):
         """Ein Skript eines Schritts in einem frischen Klon von main ausführen."""
@@ -330,7 +333,7 @@ class Origin:
         self.output = output.read_text("utf-8") if output.exists() else ""
         return result
 
-    def take_over(self, before_push=None, force: str = ""):
+    def take_over(self, before_push=None, force: str = "", **env):
         """Schritt «Nach main übernehmen» aus texte.yml."""
         result = self.run(
             take_over_script(),
@@ -339,6 +342,9 @@ class Origin:
             SLUG="5216",
             FAILED="false",
             FORCE=force,
+            CODE=self.code,
+            TEXTE_REGELN=TEXTE["env"]["TEXTE_REGELN"],
+            **env,
         )
         return result, self.summary
 

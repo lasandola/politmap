@@ -68,6 +68,14 @@ name: KI-Texte
 #   damit nichts doppelt bezahlt wird; nie mode compare); erst dieser wird rot. Störungen pro
 #   Ursache als Issue «Störung: KI-Texte …» (M7). Scheitert «KI-Texte mit checks prüfen», fehlen
 #   Rohdaten oder Einzelstimmen (Klasse A, «nicht prüfbar»).
+# - Regeländerung während des Laufs (17.12.2026): «erzeugen» rechnet mit dem Code von main beim
+#   Start. Hat main bis zum Ende von «erzeugen» etwas unter TEXTE_REGELN geändert, rechnet der
+#   Schritt «Befunde mit dem Code des neusten main nachrechnen» die Befunde der geänderten
+#   Dateien mit diesem Code neu (`pipeline.texts check --files`, ohne Sprachmodell und Rohdaten)
+#   und prüft sie mit tests/test_texts_content.py. «uebernehmen» und «pull-request» bringen den
+#   Patch nur auf ein main, das unter TEXTE_REGELN gleich ist wie dieser Code (Ausgabe code),
+#   sonst Abbruch (Klasse B). Grund: Ein Lauf vor einer Regeländerung brachte Befunde nach den
+#   alten Regeln nach main, und tests/test_texts_content.py blieb dort rot.
 
 on:
   workflow_dispatch:
@@ -127,6 +135,11 @@ permissions:
 concurrency:
   group: ${{ inputs.force == 'translate' && format('texte-translate-{0}', github.run_id) || 'texte' }}
   cancel-in-progress: false
+
+env:
+  # Dateien, von denen die gespeicherten Befunde abhängen (Code, Regeln, Test der CI,
+  # Abhängigkeiten). Absichtlich breit: Ein Treffer kostet nur ein Nachrechnen ohne Wirkung.
+  TEXTE_REGELN: pipeline config tests/test_texts_content.py pyproject.toml uv.lock
 
 jobs:
   vorabprobe:
@@ -188,6 +201,7 @@ jobs:
       publish: ${{ steps.inputs.outputs.publish }}
       failed: ${{ steps.texte.outputs.failed }}
       retry: ${{ steps.k_lauf.outputs.retry }}
+      code: ${{ steps.stand.outputs.code }}
     steps:
       - name: Eingaben prüfen
         id: inputs
@@ -656,6 +670,80 @@ jobs:
           if held:
               print(f"::warning::{len(held)} Geschäfte zurückgehalten (K18), siehe Zusammenfassung")
           PY
+      # Regeländerung während des Laufs (17.12.2026): Befunde und Status in den Dateien kommen
+      # vom Code von main beim Start. Hat main seither unter TEXTE_REGELN etwas geändert, passen
+      # sie nicht mehr zu main, und tests/test_texts_content.py wird dort rot. Ausgabe code: der
+      # Stand von main, mit dessen Code die Befunde gerechnet sind; die Jobs danach übernehmen
+      # nur auf ein main, das unter TEXTE_REGELN gleich ist. Ist main nicht lesbar, bleibt es
+      # beim Stand beim Start (die Prüfung dort fängt eine Änderung ab).
+      - name: Stand von main holen
+        id: stand
+        if: inputs.mode == 'run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=$(git rev-parse HEAD)
+          echo "code=$base" >> "$GITHUB_OUTPUT"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          fetched=false
+          for attempt in 1 2 3; do
+            if git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth=1 origin main; then
+              fetched=true
+              break
+            fi
+            sleep $((attempt * 10))
+          done
+          if [ "$fetched" = false ]; then
+            echo "::warning::Stand von main nicht lesbar; die Übernahme prüft die Regeln noch einmal."
+            exit 0
+          fi
+          new=$(git rev-parse FETCH_HEAD)
+          read -r -a paths <<<"$TEXTE_REGELN"
+          [ ${#paths[@]} -gt 0 ] || { echo "::error::TEXTE_REGELN leer"; exit 1; }
+          if [ "$new" != "$base" ] && ! git diff --quiet "$base" "$new" -- "${paths[@]}"; then
+            echo "code=$new" >> "$GITHUB_OUTPUT"
+            echo "nachrechnen=true" >> "$GITHUB_OUTPUT"
+            echo "Regeln oder Code auf main seit dem Start geändert (${base:0:12} → ${new:0:12})."
+          fi
+      # Nur die geänderten Dateien, in einem eigenen Arbeitsbaum mit dem Code des neusten main
+      # (`pipeline.texts check --files`: Regelbefunde neu, ohne Sprachmodell und ohne Rohdaten,
+      # Befunde aus Zitaten, Namen und Begriffen bleiben aus dem Lauf). Danach derselbe Test wie
+      # die CI für genau diese Dateien; zurück kommen nur sie.
+      - name: Befunde mit dem Code des neusten main nachrechnen
+        if: inputs.mode == 'run' && steps.stand.outputs.nachrechnen == 'true'
+        env:
+          CODE: ${{ steps.stand.outputs.code }}
+        run: |
+          [[ "$CODE" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Stand von main fehlt"; exit 1; }
+          mapfile -t files < <(git status --porcelain --untracked-files=all -- content/businesses | sed -E 's/^.. //')
+          for f in "${files[@]}"; do
+            [[ "$f" =~ ^content/businesses/[0-9]+\.yaml$ ]] || { echo "::error::Unerwartete Datei: $f"; exit 1; }
+          done
+          if [ ${#files[@]} -eq 0 ]; then echo "Keine geänderten Texte, nichts nachzurechnen."; exit 0; fi
+          neu="$RUNNER_TEMP/neu"
+          git worktree add -q --detach "$neu" "$CODE"
+          for f in "${files[@]}"; do cp "$f" "$neu/$f"; done
+          (
+            cd "$neu"
+            uv sync --locked -q
+            uv run python -m pipeline.texts check --files "${files[@]}" \
+              --summary "$RUNNER_TEMP/nachgerechnet-liste.md"
+            extra=$(git status --porcelain --untracked-files=all | sed -E 's/^.. //' \
+              | grep -vxF -f <(printf '%s\n' "${files[@]}") || true)
+            [ -z "$extra" ] || { echo "::error::Nachrechnen ändert andere Dateien: $extra"; exit 1; }
+            nodes=()
+            for f in "${files[@]}"; do nodes+=("tests/test_texts_content.py::test_content_file[${f##*/}]"); done
+            uv run pytest -q -p no:cacheprovider "${nodes[@]}"
+          )
+          for f in "${files[@]}"; do cp "$neu/$f" "$f"; done
+          git worktree remove --force "$neu"
+          echo "Regeln oder Code auf main seit dem Start des Laufs geändert: Befunde mit dem Code von ${CODE:0:12} nachgerechnet (ohne Rohdaten, docs/texte.md)." \
+            > "$RUNNER_TEMP/nachgerechnet.md"
+          {
+            echo
+            echo "### Befunde nachgerechnet"
+            cat "$RUNNER_TEMP/nachgerechnet.md" "$RUNNER_TEMP/nachgerechnet-liste.md"
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Änderungen als Patch
         id: patch
         if: inputs.mode == 'run'
@@ -669,7 +757,7 @@ jobs:
             echo "Keine Änderungen unter content/businesses/: nichts zu übernehmen." >> "$GITHUB_STEP_SUMMARY"
           fi
           [ -s "$RUNNER_TEMP/zusammenfassung.md" ] || echo "Keine Zusammenfassung (technischer Fehler, siehe Log)." > "$RUNNER_TEMP/zusammenfassung.md"
-          touch "$RUNNER_TEMP/zurueckgehalten.md"
+          touch "$RUNNER_TEMP/zurueckgehalten.md" "$RUNNER_TEMP/nachgerechnet.md"
           # Von checks zurückgehalten (M1) gehört in den Commit wie die Liste K18
           if [ -s "$RUNNER_TEMP/zurueckgehalten-checks.md" ]; then
             cat "$RUNNER_TEMP/zurueckgehalten-checks.md" >> "$RUNNER_TEMP/zurueckgehalten.md"
@@ -703,6 +791,7 @@ jobs:
             ${{ runner.temp }}/aenderungen.md
             ${{ runner.temp }}/aenderungen.tsv
             ${{ runner.temp }}/zurueckgehalten.md
+            ${{ runner.temp }}/nachgerechnet.md
           retention-days: 1
       # Technischer Fehler (M6): beim Anbieter (EndpointError, ModelError) Klasse B, der erste
       # Versuch endet grün und «Nachversuch» startet den Lauf nach rund 30 Minuten noch einmal;
@@ -806,12 +895,16 @@ jobs:
           SLUG: ${{ needs.erzeugen.outputs.slug }}
           FAILED: ${{ needs.erzeugen.outputs.failed }}
           FORCE: ${{ inputs.force }}
+          CODE: ${{ needs.erzeugen.outputs.code }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -o pipefail
           {
           patch="$RUNNER_TEMP/texte/texte.patch"
           [[ "$SLUG" =~ ^[0-9]{4}(-[0-9]{4})*$ ]] || { echo "::error::Session fehlt"; exit 1; }
+          [[ "$CODE" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Stand der Befunde fehlt (Ausgabe code)"; exit 1; }
+          read -r -a rule_paths <<<"$TEXTE_REGELN"
+          [ ${#rule_paths[@]} -gt 0 ] || { echo "::error::TEXTE_REGELN leer"; exit 1; }
           # Jede Datei im Patch muss content/businesses/<id>.yaml sein, sonst Abbruch.
           bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^content/businesses/[0-9]+\.yaml$' || true)
           [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
@@ -860,6 +953,7 @@ jobs:
                 echo "Nur Geschäfte der Freigabeliste (K18, docs/texte.md, Direkte Veröffentlichung)."
               fi
               if [ "$FAILED" = true ]; then echo "Der Lauf endete mit einem Fehler; enthalten sind nur fertige Geschäfte."; fi
+              if [ -s "$RUNNER_TEMP/texte/nachgerechnet.md" ]; then head -n 5 "$RUNNER_TEMP/texte/nachgerechnet.md"; fi
               echo
               head -n 300 "$RUNNER_TEMP/uebernommen.md"
               if [ "${#skipped[@]}" -gt 0 ]; then
@@ -873,7 +967,22 @@ jobs:
               fi
             } > "$RUNNER_TEMP/message.txt"
           }
+          # Regeln und Code der Befunde (TEXTE_REGELN) wie beim Rechnen in «erzeugen» (Ausgabe
+          # code), auf jedem Stand von main, auf den der Patch kommt (17.12.2026). Sonst kämen
+          # Befunde nach den alten Regeln nach main, und tests/test_texts_content.py würde rot.
+          same_rules() {
+            [ "$(git rev-parse HEAD)" = "$CODE" ] && return 0
+            if ! git cat-file -e "$CODE^{commit}" 2>/dev/null; then
+              git_auth fetch -q --depth=1 origin "$CODE" \
+                || { echo "::error::Stand der Befunde (${CODE:0:12}) nicht lesbar"; exit 1; }
+            fi
+            git diff --quiet "$CODE" HEAD -- "${rule_paths[@]}"
+          }
           commit_all() {
+            if ! same_rules; then
+              echo "::error::Regeln oder Code der Befunde auf main seit dem Rechnen geändert (TEXTE_REGELN), nichts übernommen. Lauf neu starten."
+              exit 1
+            fi
             apply_each
             if [ "${#applied[@]}" -eq 0 ]; then
               echo "::error::Texte passen nicht mehr auf main (alle Dateien seit dem Start geändert). Lauf neu starten."
@@ -920,6 +1029,7 @@ jobs:
           {
             echo "## Übernommen nach main: $(git rev-parse --short HEAD)"
             echo "Online mit dem nächsten Zeitplan-Lauf, der Daten abruft (neuer Release mit den Texten)."
+            if [ -s "$RUNNER_TEMP/texte/nachgerechnet.md" ]; then cat "$RUNNER_TEMP/texte/nachgerechnet.md"; fi
             echo
             cat "$RUNNER_TEMP/uebernommen.md"
             echo
@@ -989,14 +1099,26 @@ jobs:
           LABEL: ${{ needs.erzeugen.outputs.label }}
           SLUG: ${{ needs.erzeugen.outputs.slug }}
           FAILED: ${{ needs.erzeugen.outputs.failed }}
+          CODE: ${{ needs.erzeugen.outputs.code }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           patch="$RUNNER_TEMP/texte/texte.patch"
           [[ "$SLUG" =~ ^[0-9]{4}(-[0-9]{4})*$ ]] || { echo "::error::Session fehlt"; exit 1; }
+          [[ "$CODE" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Stand der Befunde fehlt (Ausgabe code)"; exit 1; }
           # Jede Datei im Patch muss content/businesses/<id>.yaml sein, sonst Abbruch.
           bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^content/businesses/[0-9]+\.yaml$' || true)
           [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
           if grep -q '^deleted file mode' "$patch"; then echo "::error::Patch löscht Dateien"; exit 1; fi
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          # Regeln und Code der Befunde wie beim Rechnen in «erzeugen» (wie im Job «uebernehmen»).
+          # Pull Requests aus Actions haben keine CI: Vor dem Merge gilt docs/betrieb.md, KI-Texte.
+          if [ "$(git rev-parse HEAD)" != "$CODE" ]; then
+            read -r -a rule_paths <<<"$TEXTE_REGELN"
+            [ ${#rule_paths[@]} -gt 0 ] || { echo "::error::TEXTE_REGELN leer"; exit 1; }
+            git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth=1 origin "$CODE"
+            git diff --quiet "$CODE" HEAD -- "${rule_paths[@]}" \
+              || { echo "::error::Regeln oder Code der Befunde auf main seit dem Rechnen geändert (TEXTE_REGELN), kein Pull Request. Lauf neu starten."; exit 1; }
+          fi
           git apply --index "$patch" \
             || { echo "::error::Texte passen nicht mehr auf main (dieselben Dateien geändert). Lauf neu starten."; exit 1; }
           count=$(git diff --cached --name-only | wc -l)
@@ -1005,13 +1127,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           printf '%s\n\n%s Dateien, erzeugt und geprüft in %s\n' "$title" "$count" "$RUN_URL" > "$RUNNER_TEMP/message.txt"
+          if [ -s "$RUNNER_TEMP/texte/nachgerechnet.md" ]; then head -n 5 "$RUNNER_TEMP/texte/nachgerechnet.md" >> "$RUNNER_TEMP/message.txt"; fi
           git commit -q -F "$RUNNER_TEMP/message.txt"
-          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:refs/heads/$branch"
           {
             echo "**Merge nur mit Freigabe.** Menschliche Prüfung aller Fassungen in de, fr und it, auch der einfachen Sprache (docs/texte.md)."
             echo
-            echo "Erzeugt und geprüft im Lauf $RUN_URL (Regelprüfungen und \`tests/test_texts_content.py\`). Pull Requests aus Actions lösen keine CI aus; wer sie trotzdem will: Pull Request schliessen und wieder öffnen."
+            echo "Erzeugt und geprüft im Lauf $RUN_URL (Regelprüfungen und \`tests/test_texts_content.py\`). Pull Requests nur mit KI-Texten starten keine CI (ci.yml)."
+            echo
+            echo "**Vor dem Merge:** Hat main seit diesem Lauf Regeln oder Code der Befunde geändert (\`$TEXTE_REGELN\`), zuerst main in den Branch übernehmen und die Befunde der Dateien nachrechnen (\`uv run python -m pipeline.texts check --files <Dateien>\`, docs/texte.md), sonst wird \`tests/test_texts_content.py\` auf main rot."
+            if [ -s "$RUNNER_TEMP/texte/nachgerechnet.md" ]; then
+              echo
+              cat "$RUNNER_TEMP/texte/nachgerechnet.md"
+            fi
             if [ "$FAILED" = true ]; then
               echo
               echo "**Der Lauf endete mit einem technischen Fehler.** Enthalten sind nur die fertigen Geschäfte; ein neuer Lauf derselben Sessionen macht weiter."
