@@ -458,6 +458,8 @@ Eine Navigation für alle Ansichten des Editors (`web/src/editor/RedNav.tsx`, St
   Werkzeuge und Konto. Unter 720 px ohne «Jetzt veröffentlichen» (nach dem Speichern in der Leiste)
   und ohne «lokal». Tippflächen 44 px.
 - Weitere Navigation im Kopf gibt es nicht (keine Brotkrume, kein Logo-Link).
+- Vorschau der Seitentexte: Der Website-Kopf nimmt die Stufen seiner Breite um die Seitenleiste
+  (380 px) verschoben (`editor.css`), damit sich die Suche nicht über das Menü schiebt.
 
 ## Redaktion: Dashboard KI-Texte
 
