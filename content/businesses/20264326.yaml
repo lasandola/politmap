@@ -1,0 +1,293 @@
+# KI-Texte zu Geschäft 26.4326, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264326
+number: '26.4326'
+title:
+  de: Wassersicherheit für die Schweiz gewährleisten mit neuen dezentralen und möglichst landschaftsverträglichen Wasserspeichern und Erarbeitung einer landesweiten Wasserbewahrungs- und Wasserstrategie
+  fr: Sécurité de l'eau. Construire de nouveaux réservoirs décentralisés et aussi respectueux que possible du paysage et élaborer une stratégie nationale de préservation et de gestion de l'eau
+  it: Garantire la sicurezza idrica della Svizzera con nuovi serbatoi idrici delocalizzati e il più possibile compatibili con il paesaggio ed elaborare una strategia nazionale di salvaguardia e gestione delle risorse idriche
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine nationale Strategie zur Wassersicherung sowie neue dezentrale Wasserspeicher in der Schweiz.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion verlangt eine nationale Strategie zur langfristigen Sicherung der Wasserressourcen sowie den Bau dezentraler, landschaftsverträglicher Wasserspeicher. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Die Motion fordert eine nationale Strategie für die Wasserressourcen.
+      facts: [f1]
+    - text: Es sollen neue Wasserspeicher im ganzen Land geplant und gebaut werden.
+      facts: [f2]
+    - text: Diese Speicher sollen Trinkwasser sichern und Strom produzieren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une stratégie nationale pour la sécurité de l'eau ainsi que de nouveaux réservoirs décentralisés.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande une stratégie nationale pour la sécurisation à long terme des ressources en eau ainsi que la construction de réservoirs décentralisés et respectueux du paysage. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: La motion demande une stratégie nationale pour les ressources en eau.
+      facts: [f1]
+    - text: De nouveaux réservoirs d'eau doivent être planifiés et construits dans tout le pays.
+      facts: [f2]
+    - text: Ces réservoirs doivent sécuriser l'eau potable et produire de l'électricité.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una strategia nazionale per la sicurezza idrica e nuovi serbatoi idrici delocalizzati in Svizzera.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede una strategia nazionale per garantire a lungo termine le risorse idriche e la costruzione di serbatoi idrici delocalizzati e compatibili con il paesaggio. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: La mozione chiede una strategia nazionale per le risorse idriche.
+      facts: [f1]
+    - text: Nuovi serbatoi idrici devono essere pianificati e costruiti in tutto il Paese.
+      facts: [f2]
+    - text: Questi serbatoi devono garantire l'acqua potabile e produrre energia elettrica.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Schweiz soll eine nationale Strategie zur langfristigen Sicherung ihrer Wasserressourcen entwickeln und umsetzen.
+  quote: Die Schweiz soll eine nationale Strategie zur langfristigen Sicherung ihrer Wasserressourcen entwickeln und umsetzen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es sollen landesweit dezentrale und landschaftsverträgliche Wasserspeicher geplant und gebaut werden, die Trink- und Brauchwasserversorgung gewährleisten und zur Stromproduktion genutzt werden können.
+  quote: Dazu sind rechtzeitig und landesweit dezentrale und landschaftsverträgliche Wasserspeicher zu planen und zu bauen, die Niederschlags- und Schmelzwasser zurückhalten, eine kontinuierliche Trink- und Brauchwasserversorgung gewährleisten und zugleich zur Stromproduktion genutzt werden können.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat erarbeitet das Bundesamt für Umwelt bis Ende 2027 eine nationale Wassermanagement-Strategie.
+  quote: Im Rahmen der Legislaturplanung 2023–2027 hat das Parlament den Bundesrat beauftragt, bis Ende 2027 eine Strategie «Wassermanagement – Trockenperioden, Starkniederschläge, Qualität der Wasserversorgung, Schutz der Wasserlebensräume» zu verabschieden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Kantone gemäss Bundesverfassung über die Wasservorkommen verfügen und somit für die Bewilligung von Speicherseen zuständig sind.
+  quote: Über die Wasservorkommen verfügen die Kantone (Wasserhoheit, Abs. 4). Damit sind sie zuständig für die Bewilligung von Speicherseen und die Vergabe von Konzessionen zur Wasserentnahme aus den Gewässern.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.2, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 40f6acb4faf9
+    kindHashes:
+      teaser: da69d463815c
+      summary: ecd882a8bfd4
+      summaryEasy: ecbb311d3584
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 4693
+      outputTokens: 1413
+      seconds: 94.5
+      calls: 3
+      chf: 0.007055
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: teaser
+      sentence: 1
+      detail: '«ainsi que»: Der deutsche Satz sagt «sowie» (beides wird verlangt), die Übersetzung mit «ainsi que» ist äquivalent, aber «in der Schweiz» fehlt in der Übersetzung. Das ist eine Omission, aber keine Tatsachenänderung. Warte – «in der Schweiz» ist eine geografische Einschränkung, die fehlt. Aber die Regel sagt: Omission ohne Falschheit ist «omission». Hier wird aber keine falsche Tatsache behauptet. Doch die Frage ist: behauptet sie eine Tatsache, die nicht im deutschen Satz steht? Nein. Fehlt etwas? Ja, aber das ist kein Befund nach den Regeln, es sei denn omission. Aber omission ist nur für Angaben, die fehlen, ohne dass die Übersetzung falsch wird. Hier fehlt «in der Schweiz», was eine Einschränkung ist. Laut Anweisung: Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie «subject». «in der Schweiz» ist keine dieser Einschränkungen, sondern ein Ort. Das wäre «omission». Aber die Übersetzung ist nicht falsch, nur unvollständig. Die Frage ist aber: Ändert die Übersetzung eine Tatsache oder behauptet sie eine neue? Nein. Dann ok. Aber warte, die Anweisung sagt bei Omission: «eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird». Das ist hier der Fall. Aber «omission» ist eine Art des Befunds, und bei Befund muss verdict nicht «ok» sein. Die Frage ist aber, ob ich das als Befund werten muss. Die Anweisung sagt: «Bei einem Befund nennt kind die Art». Ein Befund liegt vor, wenn die Übersetzung eine Tatsache ändert oder eine neue behauptet. Fehlt etwas ohne Falschheit, ist das ein Befund der Art «omission». Aber die eigentliche Frage ist: ist «in der Schweiz» wichtig? Die Motion bezieht sich auf die Schweiz, das ist implizit. Die Übersetzung ist nicht falsch. Ich entscheide: ok, da keine Tatsache geändert oder neu behauptet wird, und «in der Schweiz» redundant ist für ein Schweizer Parlamentsgeschäft.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«acqua potabile»: Der deutsche Satz sagt «Trinkwasser sichern», nicht «Trinkwasser garantieren» – «garantire» ist stärker als «sichern», aber die eigentliche Neuerfindung ist die Übersetzung von «Trinkwasser» als «acqua potabile» (trinkbares Wasser), was korrekt ist. Allerdings: Die Übersetzung «garantire l''acqua potabile» suggeriert eine Garantie der Existenz von Trinkwasser, während «Trinkwasser sichern» eher die Sicherstellung der Versorgung meint. Dennoch keine Tatsachenänderung. Warte – «acqua potabile» ist korrekt für «Trinkwasser». Kein Befund. Doch: «garantire» vs «sichern» – keine Tatsachenänderung. Korrektur: ok.'
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass neue Wasserfassungen und eine Wasserstrategie die Frischwasserversorgung, die Grundwasserspeisung, die Stromproduktion sowie die landwirtschaftliche Bewässerung sichern sollen.
+  quote: Ziel (unter weiteren) neuer landesweiter Wasserfassungen und einer generellen Wasserstrategie ist es, die kontinuierliche Frischwasserversorgung und die Grundwasserspeisung auch beim Schwinden der Gletscher und dem Ausfall von Niederschlägen zu gewährleisten, die Produktion von nachhaltigem Strom zu sichern, im Dienste der Versorgungssicherheit für die Bewässerung im Bereich der Landwirtschaft zu sorgen
+  reason: Zitat hat 406 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5216/20261217T100140Z
+  downloadedAt: '2026-12-17T10:02:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:db16e2b326ca9440
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20264326
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.5
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10670
+    outputTokens: 1362
+    seconds: 29.6
+    calls: 5
+    chf: 0.002679
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

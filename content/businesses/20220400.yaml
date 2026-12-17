@@ -1,0 +1,341 @@
+# KI-Texte zu Geschäft 22.400, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220400
+number: '22.400'
+title:
+  de: Keine Jahresfrist für die Möglichkeit der Nichtbekanntgabe von Betreibungseinträgen
+  fr: Possibilité de ne pas communiquer les inscriptions dans le registre des poursuites au-delà d'une année
+  it: Possibilità di non comunicare le iscrizioni presenti nei registri delle esecuzioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will die Jahresfrist für Gesuche um Nichtbekanntgabe von Betreibungseinträgen aufheben.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, die rechtlichen Grundlagen so zu präzisieren, dass ein Gesuch um Nichtbekanntgabe von Betreibungen auch nach Ablauf eines Jahres gestellt werden kann.
+      facts: [f1]
+    - text: Laut Begründung der Kommission für Rechtsfragen Nationalrat hat das Bundesgericht eine Jahresfrist eingeführt, die das Parlament so nicht gewollt habe.
+      facts: [f2]
+    - text: Gemäss der Initiative soll so sichergestellt werden, dass eine betriebene Person in mehr Fällen verhindern kann, dass Dritte von einer Betreibung erfahren.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Regelung bei Betreibungen ändern.
+      facts: [f1]
+    - text: Man soll ein Gesuch um Nichtbekanntgabe auch nach einem Jahr stellen können.
+      facts: [f1]
+    - text: Laut Begründung wollte das Parlament diese Frist nicht.
+      facts: [f2]
+    - text: So können mehr Personen verhindern, dass andere von einer Betreibung erfahren.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut supprimer le délai d'un an pour les demandes de non-communication des inscriptions au registre des poursuites.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande de préciser les bases légales afin qu'une demande de non-communication des poursuites puisse être déposée même après l'échéance d'un an.
+      facts: [f1]
+    - text: Selon le développement de la Commission des affaires juridiques Conseil national, le Tribunal fédéral a instauré un délai d'un an que le Parlement n'avait pas souhaité.
+      facts: [f2]
+    - text: Selon l'initiative, cela doit garantir qu'une personne poursuivie puisse, dans davantage de cas, empêcher que des tiers soient informés d'une poursuite.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer une règle sur les poursuites.
+      facts: [f1]
+    - text: On devrait pouvoir demander la non-communication même après un an.
+      facts: [f1]
+    - text: Selon le développement, le Parlement ne voulait pas ce délai.
+      facts: [f2]
+    - text: Ainsi, plus de personnes peuvent empêcher que d'autres apprennent une poursuite.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole abolire il termine di un anno per le domande di non comunicazione delle esecuzioni.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede di precisare le basi legali affinché una domanda di non comunicazione delle esecuzioni possa essere presentata anche dopo la scadenza di un anno.
+      facts: [f1]
+    - text: Secondo la motivazione della Commissione degli affari giuridici Consiglio nazionale, il Tribunale federale ha introdotto un termine di un anno che il Parlamento non aveva voluto.
+      facts: [f2]
+    - text: Secondo l'iniziativa, ciò dovrebbe garantire che una persona oggetto di un'esecuzione possa impedire, in più casi, che terzi vengano a conoscenza dell'esecuzione.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una regola sulle esecuzioni.
+      facts: [f1]
+    - text: Si deve poter chiedere la non comunicazione anche dopo un anno.
+      facts: [f1]
+    - text: Secondo la motivazione, il Parlamento non voleva questo termine.
+      facts: [f2]
+    - text: Così più persone possono impedire che altri sappiano di un'esecuzione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Vorlage sieht vor, die rechtlichen Grundlagen zur Begrenzung der Bekanntgabe von Betreibungen so zu präzisieren, dass ein Gesuch um Nichtbekanntgabe auch nach Ablauf eines Jahres gestellt werden kann.
+  quote: Die rechtlichen Grundlagen der neu geschaffenen Möglichkeit, die Bekanntgabe einer Betreibung zu begrenzen (Artikel 8a Absatz 3 littera d SchKG) sollen dahingehend präzisiert werden, dass die betriebene Person das Gesuch um Nichtbekanntgabe auch erst nach Ablauf eines Jahres stellen kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Urheberschaft begründet die Initiative damit, dass das Bundesgericht eine Jahresfrist eingeführt habe, die das Parlament so nicht gewollt habe.
+  quote: Das Bundesgericht hat die Möglichkeit der Nichtbekanntgabe von Betreibungseinträgen gem. Art. 8a Abs. 3 Bst. d SchKG mit einer Jahresfrist versehen, die das Parlament so nicht diskutiert oder gewollt hat.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll durch die Anpassung sichergestellt werden, dass eine betriebene Person in mehr Fällen verhindern kann, dass Dritte von einer Betreibung erfahren.
+  quote: So soll sichergestellt werden, dass eine betriebene Person in mehr Fällen effektiv verhindern kann, dass Dritte von einer Betreibung erfahren.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat stimmt dem Vorschlag der Rechtskommission des Nationalrates inhaltlich zu.
+  quote: In seiner Stellungnahme vom 14. August 2024 stimmt der Bundesrat der Vorlage der RK-N zu.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 144 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 297ba45354bc
+    kindHashes:
+      teaser: 56294c3c9c59
+      summary: 70ba9a93a145
+      summaryEasy: 6165c408e401
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«das Bundesgericht»: Das Zitat sagt, das Bundesgericht hat die Jahresfrist eingeführt, nicht die Kommission für Rechtsfragen Nationalrat.'
+    usage:
+      inputTokens: 15760
+      outputTokens: 4708
+      seconds: 47.4
+      calls: 9
+      chf: 0.02358
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«Selon l''initiative»: Der deutsche Satz sagt «Gemäss der Initiative», was der Initiative selbst zugeschrieben wird. Die Übersetzung sagt «Selon l''initiative», was im Französischen ebenfalls «Gemäss der Initiative» bedeutet und keine Änderung darstellt – jedoch prüfe ich nochmals: beide formulieren die Zuschreibung identisch. Nein, das ist korrekt. Warte, ich prüfe erneut: «Gemäss der Initiative» = «Selon l''initiative». Das ist korrekt. Aber der deutsche Satz sagt «soll so sichergestellt werden», die französische Version sagt «cela doit garantir». «doit» für «soll» ist laut Anweisung kein Befund. Kein Befund.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«plus de personnes»: Der deutsche Satz sagt «mehr Personen» im Sinne von «in mehr Fällen» (mehr Situationen), die französische Übersetzung sagt «plus de personnes» im Sinne von «eine grössere Anzahl von Personen». Es geht um mehr Fälle/Situationen, nicht um mehr Personen.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«più persone»: Der deutsche Satz sagt, dass mehr Personen etwas verhindern können; die Übersetzung sagt, dass mehr Personen etwas verhindern können, was im Deutschen nicht als Zusatz ''mehr Personen'' steht, sondern ''mehr Personen'' ist bereits im Deutschen enthalten als ''mehr Personen''. Nein, warte: Der deutsche Satz sagt ''mehr Personen können verhindern'', die Übersetzung sagt auch ''più persone possono impedire''. Das ist korrekt. Aber warte, ich muss nochmals prüfen: ''So können mehr Personen verhindern, dass andere von einer Betreibung erfahren'' vs ''Così più persone possono impedire che altri sappiano di un''esecuzione''. Das ist identisch. Ich muss meine Analyse korrigieren.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:00+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:ff20d1690924a767
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220400
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25396
+    outputTokens: 2280
+    seconds: 34.8
+    calls: 11
+    chf: 0.005991
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Bundesrat»: Der Satz schreibt die Aussage dem Bundesrat zu, aber das Zitat stammt aus der initialSituation, die Teil der parlamentarischen Initiative ist. Der Urheber ist die Kommission für Rechtsfragen Nationalrat, nicht der Bundesrat.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Laut Bundesrat»: Der Satz schreibt die Aussage dem Bundesrat zu, aber das Zitat stammt aus der initialSituation der parlamentarischen Initiative der Kommission für Rechtsfragen Nationalrat, nicht vom Bundesrat.'
+    previous:
+      de.summary.3: Laut Bundesrat soll so sichergestellt werden, dass eine betriebene Person in mehr Fällen verhindern kann, dass Dritte von einer Betreibung erfahren.
+      de.summaryEasy.4: Laut Bundesrat können so mehr Personen verhindern, dass andere von einer Betreibung erfahren.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die parlamentarische Initiative verlangt, die rechtlichen Grundlagen so zu präzisieren, dass ein Gesuch um Nichtbekanntgabe von Betreibungen auch nach Ablauf eines Jahres gestellt werden kann.
+      - Laut Begründung der Kommission für Rechtsfragen Nationalrat hat das Bundesgericht eine Jahresfrist eingeführt, die das Parlament so nicht gewollt habe.
+      - Gemäss der Initiative soll so sichergestellt werden, dass eine betriebene Person in mehr Fällen verhindern kann, dass Dritte von einer Betreibung erfahren.
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7106
+        outputTokens: 585
+        seconds: 10.6
+        calls: 3
+        chf: 0.001655
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5216
+        outputTokens: 2241
+        seconds: 24.4
+        calls: 3
+        chf: 0.009853
+        structuredOutput: json_schema

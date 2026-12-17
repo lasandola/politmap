@@ -1,0 +1,330 @@
+# KI-Texte zu Geschäft 25.3012, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253012
+number: '25.3012'
+title:
+  de: Kapazitätserweiterung der Nitrochemie
+  fr: Augmentation de la capacité de Nitrochemie
+  it: Ampliamento delle capacità di Nitrochemie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Voraussetzungen für die Kapitalbereitstellung zur Kapazitätserweiterung der Nitrochemie schafft.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Voraussetzungen schafft, damit die RUAG MRO bis Mai 2025 das Kapital für die Kapazitätserweiterung der Nitrochemie bereitstellen kann.
+      facts: [f1]
+    - text: Laut Begründung fehlen der RUAG MRO die eigenen Mittel für umfangreiche Investitionen in die Nitrochemie.
+      facts: [f3]
+    - text: Ohne Beteiligung der RUAG MRO oder des Bundes würde der Anteil der RUAG MRO automatisch sinken, so die Begründung.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert Geld für die Nitrochemie.
+      facts: [f1]
+    - text: Die RUAG MRO soll bis Mai 2025 Kapital für mehr Kapazität erhalten.
+      facts: [f1]
+    - text: Laut Begründung hat die RUAG MRO nicht genug eigenes Geld.
+      facts: [f3]
+    - text: Laut Begründung sinkt sonst der Anteil der RUAG MRO automatisch.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion annehmen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral crée les conditions pour l'apport de capital visant à augmenter les capacités de Nitrochemie.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral crée les conditions permettant à RUAG MRO de mettre à disposition le capital nécessaire à la hausse des capacités de Nitrochemie d'ici mai 2025.
+      facts: [f1]
+    - text: Selon le développement, RUAG MRO ne dispose pas des moyens nécessaires pour effectuer elle-même des investissements dans Nitrochemie.
+      facts: [f3]
+    - text: Sans la participation de RUAG MRO ou de la Confédération, la part de RUAG MRO serait automatiquement réduite, selon le développement.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de l'argent pour Nitrochemie.
+      facts: [f1]
+    - text: RUAG MRO doit recevoir du capital pour plus de capacité d'ici mai 2025.
+      facts: [f1]
+    - text: Selon le développement, RUAG MRO n'a pas assez d'argent propre.
+      facts: [f3]
+    - text: Selon le développement, sinon la part de RUAG MRO baisse automatiquement.
+      facts: [f4]
+    - text: Le Conseil fédéral veut accepter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale crei i presupposti per l'apporto di capitale per l'ampliamento delle capacità di Nitrochemie.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale crei i presupposti affinché la RUAG MRO possa mettere a disposizione il capitale per l'ampliamento delle capacità di Nitrochemie entro maggio 2025.
+      facts: [f1]
+    - text: Secondo la motivazione, la RUAG MRO non dispone dei mezzi propri per investimenti di ampia portata in Nitrochemie.
+      facts: [f3]
+    - text: Senza la partecipazione della RUAG MRO o della Confederazione, la quota della RUAG MRO diminuirebbe automaticamente, secondo la motivazione.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede denaro per Nitrochemie.
+      facts: [f1]
+    - text: La RUAG MRO deve ricevere capitale per più capacità entro maggio 2025.
+      facts: [f1]
+    - text: Secondo la motivazione, la RUAG MRO non ha abbastanza denaro proprio.
+      facts: [f3]
+    - text: Secondo la motivazione, altrimenti la quota della RUAG MRO scende automaticamente.
+      facts: [f4]
+    - text: Il Consiglio federale vuole accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Voraussetzungen schaffen, damit die RUAG MRO bis Mai 2025 das Kapital für die Kapazitätserweiterung der Nitrochemie bereitstellen kann.
+  quote: Der Bundesrat wird beauftragt, zeitgerecht die Voraussetzungen dafür zu schaffen, dass der RUAG MRO das notwendige Kapital für die geplante Kapazitätserweiterung der Nitrochemie bis im Mai 2025 zur Verfügung gestellt werden kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung fehlen der RUAG MRO die eigenen Mittel für umfangreiche Investitionen in die Nitrochemie.
+  quote: Die RUAG MRO verfügt nicht über die Mittel, um umfangreiche Investitionen in die Nitrochemie aus eigener Kraft zu tätigen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt aus, dass ohne Beteiligung der RUAG MRO oder des Bundes der Anteil der RUAG MRO automatisch sinken würde.
+  quote: Beteiligt sich die RUAG MRO oder der Bund nicht an der Kapazitätserhöhung, würde der heutige Anteil der RUAG MRO automatisch reduziert.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 138 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f2e52fe534e5
+    kindHashes:
+      teaser: 30415185de19
+      summary: '032373264742'
+      summaryEasy: c4668ebf7524
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10861
+      outputTokens: 2007
+      seconds: 61.5
+      calls: 6
+      chf: 0.012538
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«ne dispose pas des moyens nécessaires pour effectuer elle-même des investissements»: Der deutsche Satz sagt ''die eigenen Mittel für umfangreiche Investitionen fehlen'', nicht dass sie gar keine Mittel hat für Investitionen'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve ricevere»: Die RUAG MRO soll Kapital bereitstellen, nicht erhalten'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die geplante Kapitalerhöhung zur Kapazitätserweiterung umfasst insgesamt über 200 Mio. CHF.
+  quote: Rheinmetall hat die RUAG MRO bereits angefragt, sich anteilsmässig an einer Kapitalerhöhung zur Kapazitätserweiterung im Umfang von insgesamt über 200 Mio. CHF zu beteiligen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:497d473169334f1b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253012
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15797
+    outputTokens: 1666
+    seconds: 36.2
+    calls: 8
+    chf: 0.003826
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«die Finanzierung einer Kapazitätserweiterung der Nitrochemie ermöglicht»: Der Zitat sagt, der Bundesrat soll Voraussetzungen schaffen, dass RUAG MRO Kapital zur Verfügung gestellt werden kann, nicht dass der Bundesrat selbst finanziert oder ermöglicht.'
+    previous:
+      de.teaser.1: Eine Motion verlangt, dass der Bundesrat die Finanzierung einer Kapazitätserweiterung der Nitrochemie ermöglicht.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]

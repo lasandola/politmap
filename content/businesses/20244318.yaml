@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 24.4318, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244318
+number: '24.4318'
+title:
+  de: Wer über sichere Drittstaaten einreist, wird an der Grenze zurückgewiesen
+  fr: Refouler à la frontière les personnes qui arrivent par des pays tiers sûrs
+  it: Chi entra in Svizzera passando da Paesi terzi sicuri è respinto alla frontiera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert die Zurückweisung von Personen an der Grenze, die über sichere Drittstaaten einreisen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass Personen, die über sichere Drittstaaten einreisen, ohne Asylverfahren an der Grenze zurückgewiesen werden und auf deren Asylgesuche nicht eingetreten wird.
+      facts: [f1, f2]
+    - text: Laut Begründung soll damit die Sekundärmigration im Asylbereich eingedämmt werden.
+      facts: [f3]
+    - text: Es wird die Ablehnung der Motion beantragt.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert die Zurückweisung von Personen an der Grenze.
+      facts: [f1]
+    - text: Das gilt für Personen, die über sichere Drittstaaten einreisen.
+      facts: [f1]
+    - text: Auf ihre Asylgesuche soll nicht eingetreten werden.
+      facts: [f2]
+    - text: Die Ablehnung der Motion wird beantragt.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande le refoulement à la frontière des personnes qui arrivent par des pays tiers sûrs.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les personnes qui arrivent par des pays tiers sûrs soient refoulées à la frontière sans procédure d’asile et que leurs demandes d’asile ne soient pas examinées.
+      facts: [f1, f2]
+    - text: Selon le développement, il s'agit ainsi d'endiguer la migration secondaire dans le domaine de l'asile.
+      facts: [f3]
+    - text: Le rejet de la motion est proposé.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande le refoulement de personnes à la frontière.
+      facts: [f1]
+    - text: Cela concerne les personnes arrivant par des pays tiers sûrs.
+      facts: [f1]
+    - text: Leurs demandes d'asile ne doivent pas être examinées.
+      facts: [f2]
+    - text: Le rejet de la motion est proposé.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede il respingimento alla frontiera delle persone che entrano passando da Paesi terzi sicuri.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le persone che entrano passando da Paesi terzi sicuri siano respinte alla frontiera senza procedura d'asilo e che non si entri nel merito delle loro domande d'asilo.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l'obiettivo è arginare la migrazione secondaria nel settore dell'asilo.
+      facts: [f3]
+    - text: Si propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede il respingimento di persone alla frontiera.
+      facts: [f1]
+    - text: Questo vale per chi entra passando da Paesi terzi sicuri.
+      facts: [f1]
+    - text: Non si deve entrare nel merito delle loro domande d'asilo.
+      facts: [f2]
+    - text: Si propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Personen, die über sichere Drittstaaten einreisen, ohne Asylverfahren an der Grenze zurückgewiesen werden.
+  quote: Personen, die über sichere Drittstaaten einreisen, an der Grenze ohne Asylverfahren zurückgewiesen werden können
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass auf Asylgesuche von Personen, die über sichere Drittstaaten eingereist sind, nicht eingetreten wird.
+  quote: auf Asylgesuche von Personen, die über sicherer Drittstaaten eingereist sind, nicht eingetreten wird.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Sekundärmigration im Asylbereich eingedämmt werden soll.
+  quote: Um dies zu korrigieren, ist die Sekundärmigration im Asylbereich einzudämmen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind Grenzkontrollen an den Binnengrenzen gemäss dem Schengener Grenzkodex grundsätzlich unzulässig.
+  quote: Grenzkontrollen an den Binnengrenzen sind gemäss dem Schengener Grenzkodex grundsätzlich unzulässig.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Zurückweisung ohne Prüfung der Non-Refoulement-Gefahren der EMRK und der Bundesverfassung widersprechen würde.
+  quote: Es widerspricht somit der EMRK und BV, wenn von einem entsprechenden Schutzbegehren - sei es nun an der Grenze oder im Inland gestellt worden - keine Notiz genommen würde und die Person ohne Prüfung der einschlägigen Non-Refoulement-Gefahren zurückgewiesen würde, auch wenn sie aus einem sicheren Drittstaat einreist.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f8eac349fbe2
+    kindHashes:
+      teaser: ee10ea2c1177
+      summary: db7d8214a361
+      summaryEasy: b6d264504e9f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 8995
+      outputTokens: 1658
+      seconds: 66.6
+      calls: 6
+      chf: 0.010371
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Non si deve entrare»: Der deutsche Satz sagt «soll nicht eingetreten werden» (Passiv/Modalverb), die Übersetzung macht daraus «Non si deve entrare» (aktive Verpflichtung mit «dovere»), was eine andere Nuance ist; zudem ist «Non si deve» eine Verneinung von «si deve» statt einer Darstellung des Passivs «soll nicht».'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5207/20261211T151853Z
+  downloadedAt: '2026-12-11T15:19:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:dcb42000ba3345e9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244318
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21272
+    outputTokens: 1542
+    seconds: 48.3
+    calls: 8
+    chf: 0.004871
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat»: Das Zitat ''Ablehnung'' nennt keinen Antragsteller; der Bundesrat als Antragsteller steht nur in den amtlichen Angaben, nicht in den Zitaten des Satzes.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«Der Bundesrat»: Das Zitat ''Ablehnung'' nennt keinen Antragsteller; der Bundesrat als Antragsteller steht nur in den amtlichen Angaben, nicht in den Zitaten des Satzes.'
+    previous:
+      de.summary.3: Der Bundesrat beantragt die Ablehnung der Motion.
+      de.summaryEasy.4: Der Bundesrat beantragt die Ablehnung der Motion.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]

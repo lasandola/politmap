@@ -1,0 +1,326 @@
+# KI-Texte zu Geschäft 24.3398, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243398
+number: '24.3398'
+title:
+  de: Versorgungssicherheit in der Kinder- und Jugendpsychiatrie
+  fr: Sécurité de l'offre de soins en matière de psychiatrie infanto-juvénile
+  it: Garantire l'offerta di assistenza psichiatrica infantile e adolescenziale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Bundesrat die Versorgung in der Kinder- und Jugendpsychiatrie schweizweit sicherstellt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Versorgung in der Kinder- und Jugendpsychiatrie schweizweit sicherzustellen.
+      facts: [f1]
+    - text: Die Tarifpartner sollen differenzierte und kostendeckende Tarife für diesen Bereich aushandeln.
+      facts: [f2]
+    - text: Laut Bundesrat ist die Sicherstellung der Gesundheitsversorgung grundsätzlich eine Kompetenz der Kantone.
+      facts: [f3]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will eine sichere Versorgung in der Kinder- und Jugendpsychiatrie.
+      facts: [f1]
+    - text: Die Tarifpartner sollen dafür passende Preise aushandeln.
+      facts: [f2]
+    - text: Laut Bundesrat entscheiden die Kantone über die Gesundheitsversorgung.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande que le Conseil fédéral garantisse la fourniture des soins en psychiatrie infanto-juvénile.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de garantir, dans toute la Suisse, la fourniture des soins dans le domaine de la psychiatrie infanto-juvénile.
+      facts: [f1]
+    - text: Les partenaires tarifaires devraient négocier des tarifs différenciés et qui couvrent les coûts pour ce domaine.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la garantie de la couverture médicale relève fondamentalement de la compétence des cantons.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion veut des soins sûrs en psychiatrie infanto-juvénile.
+      facts: [f1]
+    - text: Les partenaires tarifaires doivent négocier des prix adaptés.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les cantons décident des soins de santé.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede che il Consiglio federale garantisca l'assistenza psichiatrica infantile e adolescenziale in tutta la Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di garantire l'assistenza psichiatrica infantile e adolescenziale in tutta la Svizzera.
+      facts: [f1]
+    - text: I partner tariffali dovrebbero negoziare tariffe differenziate e a copertura dei costi per questo settore.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, garantire l'assistenza sanitaria è di principio una competenza dei Cantoni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole un'assistenza sicura in psichiatria infantile e adolescenziale.
+      facts: [f1]
+    - text: I partner tariffali devono concordare prezzi adeguati.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'assistenza sanitaria spetta ai Cantoni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Versorgung in der Kinder- und Jugendpsychiatrie schweizweit sicherzustellen.
+  quote: Der Bundesrat wird beauftragt, die notwendigen Schritte einzuleiten, um die Versorgung in der Kinder- und Jugendpsychiatrie schweizweit sicherzustellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Tarifpartner sollen beauftragt werden, differenzierte und kostendeckende Tarife für die Kinder- und Jugendpsychiatrie auszuhandeln.
+  quote: Insbesondere sollen die Tarifpartner vom Bundesrat beauftragt und legitimiert werden, für die relevanten aktuell geltenden Tarife und die zukünftig geltenden Tarife differenzierte, kostendeckende Tarife/Preise für die Patientinnen und Patienten in der Kinder- und Jugendpsychiatrie auszuhandeln
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Sicherstellung der Gesundheitsversorgung grundsätzlich eine Kompetenz der Kantone.
+  quote: Grundsätzlich ist die Sicherstellung der Gesundheitsversorgung eine Kompetenz der Kantone.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet, dass er die Tarifpartner nicht dazu legitimieren kann, gesetzliche Vorgaben zur Wirtschaftlichkeit und Billigkeit zu missachten.
+  quote: Es ist dem Bundesrat nicht möglich, die Tarifpartner in bestimmten Bereichen zu legitimieren, die gesetzlichen Vorgaben nicht einzuhalten.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 597a5a240995
+    kindHashes:
+      teaser: 7c9794d2a5cf
+      summary: 215c47c8085e
+      summaryEasy: da5ca91535c6
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5079
+      outputTokens: 1172
+      seconds: 47.2
+      calls: 3
+      chf: 0.006563
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«prix adaptés»: Der deutsche Satz sagt ''passende Preise'', was ''prix adaptés'' wiedergibt; aber ''dafür'' (''für diesen Bereich'') wurde zu nichts konkretem im Französischen.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les cantons décident des soins de santé»: Der deutsche Satz sagt, die Sicherstellung der Gesundheitsversorgung ist grundsätzlich eine Kompetenz der Kantone, nicht dass die Kantone über die Gesundheitsversorgung entscheiden.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«prezzi adeguati»: Der deutsche Satz sagt ''passende Preise'', nicht ''adeguati'' im Sinne von angemessen/adäquat; ''prezzi'' statt ''Tarife'' ist aber ok. ''Adeguati'' ist stärker als ''passende'', aber noch im Rahmen. Warte: ''devono'' statt ''sollen'' – Modus ist ok laut Anweisung. ''Prezzi'' statt ''Tarife'' ist Wortwahl. Eigentlich ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«spetta ai Cantoni»: Der deutsche Satz sagt, die Kantone ''entscheiden'' über die Gesundheitsversorgung, nicht dass sie ihnen ''spetta'' (zusteht/zufällt). ''Spettare'' bedeutet Zuständigkeit/Kompetenz, was näher an ''Kompetenz der Kantone'' aus summary.3 ist, aber hier ''entscheiden'' – die Übersetzung sagt, es sei Sache der Kantone, nicht dass sie entscheiden.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:23:01+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:7ebf7a7df64f1bb1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243398
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8298
+    outputTokens: 1268
+    seconds: 24.9
+    calls: 4
+    chf: 0.002167
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

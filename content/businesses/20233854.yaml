@@ -1,0 +1,392 @@
+# KI-Texte zu Geschäft 23.3854, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233854
+number: '23.3854'
+title:
+  de: Mangel an Ärztinnen und Ärzten in der Schweiz. Vorbeugen ist besser als Heilen!
+  fr: Pénurie de médecins en Suisse. Mieux vaut prévenir que guérir!
+  it: Mancanza di medici in Svizzera. Meglio prevenire che curare!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Gesetzesbestimmungen, um eine ausreichende Ausbildung von Ärztinnen und Ärzten in der Schweiz zu sichern.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Gesetzesbestimmungen entwirft, um eine ausreichende Ausbildung von Ärztinnen und Ärzten in der Schweiz sicherzustellen.
+      facts: [f1]
+    - text: Die Begründung regt an, die Abläufe so anzupassen, dass die administrativen Aufgaben der Ärztinnen und Ärzte verringert werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine ausreichende Ausbildung von Ärztinnen und Ärzten in der Schweiz.
+      facts: [f1]
+    - text: Der Bundesrat soll dafür neue Gesetze entwerfen.
+      facts: [f1]
+    - text: Laut Begründung soll das ärztliche Personal weniger administrative Aufgaben haben.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande des normes légales pour garantir une formation suffisante de médecins en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral présente un projet de normes légales permettant de garantir la formation en nombre suffisant de médecins en Suisse.
+      facts: [f1]
+    - text: Selon le développement, il convient d'adapter les processus afin de réduire les tâches administratives des médecins.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une formation suffisante de médecins en Suisse.
+      facts: [f1]
+    - text: Le Conseil fédéral doit créer de nouvelles lois pour cela.
+      facts: [f1]
+    - text: Selon le développement, le personnel médical doit avoir moins de tâches administratives.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede disposizioni legali per garantire una formazione sufficiente di medici in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori disposizioni legali per garantire una formazione sufficiente di medici in Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, i processi dovrebbero essere adattati in modo da ridurre i compiti amministrativi di medici e mediche.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede una formazione sufficiente di medici e mediche in Svizzera.
+      facts: [f1]
+    - text: Il Consiglio federale deve elaborare nuove leggi.
+      facts: [f1]
+    - text: Secondo la motivazione, i medici devono avere meno compiti amministrativi.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Gesetzesbestimmungen entwerfen, um eine ausreichende Ausbildung von Ärztinnen und Ärzten in der Schweiz sicherzustellen.
+  quote: Der Bundesrat wird beauftragt, zur Deckung des wachsenden Bedarfs an Ärztinnen und Ärzten, namentlich an Hausärztinnen und Hausärzten, einen Entwurf zu Gesetzesbestimmungen vorzulegen, mit denen sichergestellt werden kann, dass in der Schweiz genügend Ärztinnen und Ärzte ausgebildet werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung regt an, die Abläufe so anzupassen, dass administrative Aufgaben für das ärztliche Personal reduziert werden.
+  quote: mit denen die Abläufe so angepasst werden, dass die administrativen Aufgaben der Ärztinnen und Ärzte verringert werden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Verantwortung für die Sicherstellung der Versorgung grundsätzlich in der Kompetenz der Kantone.
+  quote: Grundsätzlich liegt die Verantwortung für die Sicherstellung der Versorgung in der Kompetenz der Kantone.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf einen Zusatzkredit von 100 Millionen Franken zur Erhöhung der Abschlüsse in Humanmedizin.
+  quote: Dank eines Zusatzkredits von 100 Millionen Franken für das «Sonderprogramm Erhöhung der Abschlüsse in Humanmedizin» zeigt die Anzahl Abschlüsse unter Berücksichtigung der Zahlen bis 2022 einen steigenden Trend und nähert sich dem Ziel von 1‘300 Abschlüssen an.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: a1729e53a9e2
+    kindHashes:
+      teaser: 33c14085c464
+      summary: 4eca8656252b
+      summaryEasy: ea6d87606be0
+    sentences: 24
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Die Begründung regt an»: Das Zitat stammt aus dem eigentlichen Motionstext (submittedText), nicht aus der Begründung (statementOfReasons). Die Begründung ist ein anderes Dokument.'
+    usage:
+      inputTokens: 10090
+      outputTokens: 2699
+      seconds: 35.9
+      calls: 6
+      chf: 0.014151
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dovrebbero essere adattati»: Der deutsche Satz sagt ''regt an'', die Übersetzung sagt ''sollten angepasst werden'' – das ist stärker als eine Aufforderung/Empfehlung und fügt eine Verpflichtungsnuance hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«i medici»: Der deutsche Satz sagt ''das ärztliche Personal'', die Übersetzung sagt ''i medici'' (die Ärzte), was enger ist und die Ärztinnen nicht explizit einschliesst; zudem fehlt ''Laut Begründung''/''Secondo la motivazione'' im Deutschen steht ''Laut Begründung'', im Italienischen steht ''Secondo la motivazione'' – das ist korrekt. Aber: Der deutsche Satz sagt ''soll...weniger...haben'', die Übersetzung ''devono avere'' – das ist falsch, ''devono'' ist ''müssen'', nicht ''soll''. Warte, ich muss nochmals prüfen: ''soll'' = ''dovrebbe'' oder ''deve'' im Sinne von Soll-Vorschrift? ''devono'' als Übersetzung von ''soll'' ist zu stark. Aber die Frage ist nur: ändert sie eine Tatsache oder behauptet sie eine neue? ''soll'' vs ''devono'' – das ist Modus, kein Faktenunterschied im engeren Sinne. Aber ''das ärztliche Personal'' vs ''i medici'' ist ein anderer Akteur? Nein, eher ''subject''. Lass mich prüfen: ''das ärztliche Personal'' ist breiter als nur Ärzte. Aber im Kontext ist es wahrscheinlich äquivalent. Die eigentliche Abweichung: Der deutsche Satz hat ''Laut Begründung'' am Anfang, das ist korrekt übersetzt. Die Hauptabweichung ist ''soll'' vs ''devono''. Aber das ist Modus. Ich ändere zu ok? Nein, ''devono'' ist ''müssen'', nicht ''sollen''. Das ist eine andere Tatsachenbehauptung. Aber laut Anweisung: ''doit'' oder ''devrait'' für ''soll'' ist kein Befund. ''devono'' entspricht ''doit'', also kein Befund. Dann bleibt nur ''das ärztliche Personal'' vs ''i medici''. Das ist ''subject''? ''ärztliche Personal'' könnte auch Pflegepersonal umfassen, ''i medici'' nicht. Das ist ein anderer Gegenstand/Bezug.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«i medici»: Der deutsche Satz sagt ''das ärztliche Personal'', was breiter ist als nur ''i medici'' (die Ärzte); zudem fehlt die explizite Einbeziehung des weiblichen Personals.'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fordert eine Erhöhung der Aus- und Weiterbildungsplätze an Universitäten und Spitälern sowie eine Förderung der Hausarztmedizin.
+  quote: Ich beauftrage daher den Bundesrat, eine wirklich ambitionierte Politik gegen den Ärztemangel umzusetzen und namentlich Wege und Mittel zu prüfen, mit denen die Anzahl der Aus- und Weiterbildungsplätze und -stellen signifikant erhöht werden kann – und zwar sowohl an den Universitäten, an denen ein Medizinstudium angeboten wird, als auch in den Spitälern –, mit denen die Hausarztmedizin aufgewertet und gefördert wird
+  reason: Zitat hat 419 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1646317c6ff6cfa3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233854
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661007'
+    business: 20200332
+    de:
+      name: Freiburg
+      abbreviation: FR
+    fr:
+      name: Fribourg
+      abbreviation: FR
+    it:
+      name: Friburgo
+      abbreviation: FR
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21838
+    outputTokens: 1857
+    seconds: 31.5
+    calls: 9
+    chf: 0.00511
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«administrative Aufgaben für das ärztliche Personal zu reduzieren»: Die Begründung regt an, die Abläufe so anzupassen, dass die administrativen Aufgaben verringert werden – nicht die Aufgaben selbst zu reduzieren, sondern deren Umfang durch geänderte Abläufe.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«mehr Ärztinnen und Ärzte»: Die Motion verlangt eine ausreichende Ausbildung von Ärztinnen und Ärzten, nicht mehr Ärztinnen und Ärzte an sich.'
+    previous:
+      de.summary.2: Die Begründung regt an, administrative Aufgaben für das ärztliche Personal zu reduzieren.
+      de.summaryEasy.1: Eine Motion fordert mehr Ärztinnen und Ärzte in der Schweiz.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.1, it.summary.2, it.summaryEasy.1]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat Gesetzesbestimmungen entwirft, um eine ausreichende Ausbildung von Ärztinnen und Ärzten in der Schweiz sicherzustellen.
+      - Die Begründung regt an, die Abläufe so anzupassen, dass die administrativen Aufgaben der Ärztinnen und Ärzte verringert werden.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1925
+        outputTokens: 246
+        seconds: 7.7
+        calls: 1
+        chf: 0.000483
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

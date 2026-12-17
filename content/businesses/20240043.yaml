@@ -1,0 +1,410 @@
+# KI-Texte zu Geschäft 24.043, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240043
+number: '24.043'
+title:
+  de: Bevölkerungs- und Zivilschutzgesetz. Änderung
+  fr: Loi sur la protection de la population et sur la protection civile. Modification
+  it: Legge federale sulla protezione della popolazione e sulla protezione civile. Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Personalbestand des Zivilschutzes durch eine Teilrevision des Bevölkerungs- und Zivilschutzgesetzes verbessern.
+      facts: [f1]
+    summary:
+    - text: Die Schutzdienstpflicht soll auf Militärdienstpflichtige ausgeweitet werden, die bis zum 25. Altersjahr keine Rekrutenschule absolviert haben und aus der Armee entlassen werden.
+      facts: [f2]
+    - text: Ehemalige Armeeangehörige, die nach der Rekrutenschule militärdienstuntauglich werden, sollen schutzdienstpflichtig werden, sofern noch mindestens 80 Diensttage ausstehen.
+      facts: [f3]
+    - text: Das Wohnsitzprinzip soll aufgehoben werden, um Personen aus Kantonen mit Überbestand in Kantonen mit Unterbestand einzuteilen.
+      facts: [f4]
+    - text: Zivildienstpflichtige könnten verpflichtet werden, maximal 80 Tage ihrer Pflicht in Zivilschutzorganisationen zu leisten, wenn alle anderen Mittel zur Behebung des Unterbestands ausgeschöpft sind.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will mehr Personal für den Zivilschutz.
+      facts: [f1]
+    - text: Bestimmte Personen aus der Armee sollen neu im Zivilschutz dienen.
+      facts: [f2, f3]
+    - text: Das Wohnsitzprinzip soll wegfallen.
+      facts: [f4]
+    - text: So können Personen in Kantonen mit zu wenig Personal eingeteilt werden.
+      facts: [f4]
+    - text: Zivildienstpflichtige können verpflichtet werden, maximal 80 Tage im Zivilschutz zu leisten.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer les effectifs de la protection civile par une révision partielle de la LPPCi.
+      facts: [f1]
+    summary:
+    - text: L'obligation de servir dans la protection civile serait étendue aux personnes astreintes au service militaire qui n'ont pas accompli l'école de recrues avant la fin de leur 25e année et qui sont libérées de leurs obligations militaires.
+      facts: [f2]
+    - text: Certains anciens militaires devenus inaptes au service militaire après l'école de recrues seraient astreints à la protection civile, pour autant qu'ils aient encore au moins 80 jours de service à accomplir.
+      facts: [f3]
+    - text: Le principe du domicile serait abrogé afin d'incorporer des personnes provenant de cantons en sureffectifs dans des cantons en sous-effectifs.
+      facts: [f4]
+    - text: Les personnes astreintes au service civil pourraient être tenues d’effectuer au maximum 80 jours de leur obligation de servir dans des organisations de protection civile, si tous les autres moyens pour combler le sous-effectif sont épuisés.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut plus de personnel pour la protection civile.
+      facts: [f1]
+    - text: Certaines personnes de l'armée devraient désormais servir dans la protection civile.
+      facts: [f2, f3]
+    - text: Le principe du domicile devrait être supprimé.
+      facts: [f4]
+    - text: Ainsi, des personnes peuvent être affectées dans des cantons avec trop peu de personnel.
+      facts: [f4]
+    - text: Les personnes astreintes au service civil peuvent être obligées de servir maximum 80 jours dans la protection civile.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare l'apporto di personale della protezione civile con una revisione parziale della LPPC.
+      facts: [f1]
+    summary:
+    - text: L'obbligo di prestare servizio di protezione civile dovrebbe essere esteso alle persone soggette all'obbligo di prestare servizio militare che entro il 25° anno di età non hanno ancora assolto la scuola reclute e sono state prosciolte dall'esercito.
+      facts: [f2]
+    - text: Gli ex militari che diventano inabili al servizio militare dopo la scuola reclute dovrebbero essere assoggettati all'obbligo di prestare servizio di protezione civile, a condizione che manchino ancora almeno 80 giorni di servizio.
+      facts: [f3]
+    - text: Il principio del domicilio dovrebbe essere abolito per poter assegnare persone di Cantoni con un'eccedenza di effettivi a Cantoni con un'insufficienza di effettivi.
+      facts: [f4]
+    - text: Le persone tenute a prestare servizio civile potrebbero essere obbligate ad assolvere al massimo 80 giorni del loro obbligo in organizzazioni di protezione civile, qualora tutti gli altri mezzi per eliminare l'insufficienza di effettivi fossero esauriti.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole più personale per la protezione civile.
+      facts: [f1]
+    - text: Alcune persone dell'esercito dovranno servire nella protezione civile.
+      facts: [f2, f3]
+    - text: Il principio del domicilio dovrebbe essere abolito.
+      facts: [f4]
+    - text: Così le persone possono essere assegnate a Cantoni con poco personale.
+      facts: [f4]
+    - text: Chi presta servizio civile può essere obbligato a lavorare al massimo 80 giorni nella protezione civile.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, den Personalbestand des Zivilschutzes durch eine Teilrevision des Bevölkerungs- und Zivilschutzgesetzes zu verbessern.
+  quote: Der Bundesrat will den Personalbestand des Zivilschutzes verbessern und hat dazu an seiner Sitzung vom 8. Mai 2024 die Botschaft zur Teilrevision des Bevölkerungs- und Zivilschutzgesetzes (BZG) zuhanden des Parlaments verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Schutzdienstpflicht soll auf Militärdienstpflichtige ausgeweitet werden, die bis zum 25. Altersjahr keine Rekrutenschule absolviert haben und aus der Armee entlassen werden.
+  quote: Militärdienstpflichtige, die bis zum 25. Altersjahr keine Rekrutenschule absolviert haben und aus der Armee entlassen werden, sollen neu schutzdienstpflichtig werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Ehemalige Armeeangehörige, die nach der Rekrutenschule militärdienstuntauglich werden, sollen schutzdienstpflichtig werden, sofern noch mindestens 80 Diensttage ausstehen.
+  quote: Auch ehemalige Armeeangehörige, die ihre Rekrutenschule vollständig absolviert haben und militärdienstuntauglich werden, sollen künftig schutzdienstpflichtig werden, sofern sie noch mindestens 80 Diensttage zu leisten hätten.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Wohnsitzprinzip im Zivilschutz soll aufgehoben werden, um Schutzdienstpflichtige aus Kantonen mit Überbestand in Kantonen mit Unterbestand einzuteilen.
+  quote: Weiter wird das Wohnsitzprinzip im Zivilschutz aufgehoben. So können Schutzdienstpflichtige aus Kantonen mit einem Überbestand in Kantonen mit einem Unterbestand eingeteilt werden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Zivildienstpflichtige könnten verpflichtet werden, maximal 80 Tage ihrer Pflicht in Zivilschutzorganisationen von Kantonen mit Unterbestand zu leisten.
+  quote: Sind sämtliche Mittel des Zivilschutzes zur Behebung des Unterbestands ausgeschöpft, können zivildienstpflichtige Personen verpflichtet werden, in einer solchen Zivilschutzorganisation vorrangig maximal 80 Tage ihrer Zivildienstpflicht zu leisten.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Aufgrund von potenziellem politischem Widerstand wird die Gesetzesrevision in eine Vorlage zu zivildienstpflichtigen Personen und eine Vorlage für die übrigen Neuerungen aufgeteilt.
+  quote: Die Gesetzesrevision wird daher auf eine Vorlage zu zivildienstpflichtigen Personen und eine Vorlage für die übrigen Neuerungen aufgeteilt, damit im Falle eines Referendums die nicht umstrittenen Teile der Revision nicht verzögert oder abgelehnt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 673 Zeichen, Ziel 600
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: too_long
+    level: warn
+    lang: fr
+    text: summary
+    detail: 827 Zeichen, höchstens 750 (Ziel 600)
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: too_long
+    level: warn
+    lang: it
+    text: summary
+    detail: 900 Zeichen, höchstens 750 (Ziel 600)
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 74c0a9ed2bcc
+    kindHashes:
+      teaser: 088b8114dec4
+      summary: c707916ba0e6
+      summaryEasy: 765acce49bae
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 13979
+      outputTokens: 4695
+      seconds: 59.7
+      calls: 7
+      chf: 0.022472
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«25e année»: Der deutsche Satz sagt ''bis zum 25. Altersjahr'', die Übersetzung sagt ''avant la fin de leur 25e année'' (vor Ende ihres 25. Lebensjahres), was ''bis zum 24. Altersjahr'' bedeuten würde'
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«prosciolte dall''esercito»: Die Übersetzung sagt ''aus der Armee entlassen'', der deutsche Satz sagt ''werden aus der Armee entlassen'' (Passiv/Prozess), aber der entscheidende Unterschied ist ''prosciolte'' (entlassen/freigesprochen) – der deutsche Satz sagt ''und aus der Armee entlassen werden'', was einen anderen Zeitpunkt/Ablauf impliziert als ''prosciolte'' (bereits entlassen). Genauer: ''prosciolte'' bedeutet eher ''freigesprochen/dimesso'', während der Deutsche ''entlassen werden'' als Prozess beschreibt. Wichtiger: Die italienische Version suggeriert, sie seien bereits entlassen, der Deutsche sagt sie ''werden entlassen'' (im Rahmen des Verfahrens). Der Hauptbefund ist jedoch: ''prosciolte dall''esercito'' vs. ''und aus der Armee entlassen werden'' – die italienische Version lässt den modalfuturistischen Charakter von ''sollen'' vermissen bei der Entlassung. Aber eigentlich: Der deutsche Satz sagt ''werden... entlassen'' (Passiv, Gegenwart/Futur), die italienische Version ''prosciolte'' (Partizip Perfekt, bereits geschehen). Das ist ein Zeit-/Ablaufunterschied.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dovranno»: Der deutsche Satz sagt ''sollen neu im Zivilschutz dienen'' (Modalverb, Vorschlag/Absicht), die Übersetzung sagt ''dovranno'' (müssen werden/futurisches müssen), was stärker und definitiver klingt als das deutsche ''sollen''. Aber eigentlich: Der deutsche Satz hat ''sollen'' (Vorschlag), ''dovranno'' ist Futur von dovere = ''werden müssen''. Das ist ein stilistischer Unterschied im Modus. Laut Anweisung: ''doit'' oder ''devrait'' für ''soll'' sind kein Befund. ''Dovranno'' ist ähnlich. Aber ''dovranno'' = ''werden müssen'' vs. ''sollen'' = ''sollen''. Das ist nicht ''doit''/''devrait'', sondern ''devront''. Nach Anweisung: ''doit'' oder ''devrait'' für ''soll'' sind kein Befund. ''Dovranno'' (futurisches müssen) ist ähnlich wie ''devront''. Kein Befund? Warte, ich prüfe nochmals: ''dovranno'' = ''dovranno servire'' = ''werden dienen müssen''. Das ist ein starker Modus als ''sollen''. Aber die Anweisung sagt ausdrücklich: ''doit'' oder ''devrait'' für ''soll'' sind kein Befund. ''Dovranno'' ist weder ''doit'' noch ''devrait'', sondern ''devront'' (Futur). Das ist ein anderer Modus. Aber die Anweisung nennt nur diese zwei als Beispiele, nicht als abschließende Liste. ''Dovranno'' impliziert Zwang/Müssen statt Sollen. Das ist eine Nuance. Aber ist es ein Befund? Ich denke, bei ''sollen'' vs. ''dovranno'' handelt es sich um denselben Typ Unterschied wie ''soll'' vs. ''doit'' – und das ist kein Befund. Ich ändere zu ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«può essere obbligato»: Der deutsche Satz sagt ''können verpflichtet werden'' (möglich, aber nicht zwingend), die Übersetzung sagt ''può essere obbligato'' (kann verpflichtet werden). Das ist eigentlich gleichbedeutend. Warte: ''können'' = ''possono'', ''può'' = ''kann'' (Singular). Der deutsche Satz hat Plural ''können'' bezogen auf ''Zivildienstpflichtige'' (Plural), die italienische Version hat Singular ''può'' bezogen auf ''Chi'' (Singular, aber generisch). Das ist grammatischer Unterschied, keine Tatsachenänderung. Aber: Der deutsche Satz sagt ''können verpflichtet werden'' (Passiv, sie können verpflichtet werden), die italienische Version ''può essere obbligato'' (er kann verpflichtet werden). Das ist dieselbe Bedeutung. Kein Befund? Ich prüfe nochmals: ''Chi presta servizio civile può essere obbligato'' – ''può'' = kann, ''essere obbligato'' = verpflichtet werden. Das entspricht ''können verpflichtet werden''. Aber der deutsche Satz hat ''können'' als Modalverb für Möglichkeit, ''può'' ebenfalls. Kein Befund. Warte, ich hatte ''negation'' geschrieben – das war falsch. Es gibt keine Negation. Ich ändere zu ok.'
+      kind: negation
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:12+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:45cc7c363b3cb527
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240043
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121005'
+    business: 20240043
+    de:
+      name: Bundesamt für Bevölkerungsschutz
+      abbreviation: BABS
+    fr:
+      name: Office fédéral de la protection de la population
+      abbreviation: OFPP
+    it:
+      name: Ufficio federale della protezione della popolazione
+      abbreviation: UFPP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18177
+    outputTokens: 2257
+    seconds: 30.5
+    calls: 7
+    chf: 0.004538
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«von Kantonen mit Unterbestand»: Die Zitate sagen ''in einer solchen Zivilschutzorganisation'', nicht explizit ''von Kantonen mit Unterbestand''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«können»: Die Zitate sagen ''können ... verpflichtet werden'' (können verpflichtet werden), der Satz sagt ''können ... leisten'' (können leisten). Es ist ein Unterschied, ob sie können verpflichtet werden zu leisten, oder ob sie können leisten.'
+    previous:
+      de.summary.4: Zivildienstpflichtige könnten verpflichtet werden, maximal 80 Tage ihrer Pflicht in Zivilschutzorganisationen von Kantonen mit Unterbestand zu leisten.
+      de.summaryEasy.5: Zivildienstpflichtige können maximal 80 Tage im Zivilschutz leisten.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.5, it.summary.4, it.summaryEasy.5]

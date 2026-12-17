@@ -21,9 +21,22 @@ from pathlib import Path
 from ..paths import ROOT
 from . import store
 from .budget import Budget
-from .checks import ai_current, apply_rule_checks, intervened_kinds, texts_hash
+from .checks import (
+    AI_OUTDATED,
+    ai_current,
+    ai_waived,
+    apply_rule_checks,
+    fail_findings,
+    intervened_kinds,
+    texts_hash,
+    translate_blocked,
+    translate_targets,
+    unchecked_translations,
+)
 from .checks import names_for as member_names_for
 from .generate import (
+    TranslationStopped,
+    check_unchecked,
     decide,
     generate_record,
     lms_load,
@@ -32,6 +45,7 @@ from .generate import (
     rewrite_kinds,
     rewrite_record,
     rule_fails,
+    translate_after_edit,
 )
 from .llm import AnswerPending, EndpointError, ModelError, log_detail, make_client, redact
 from .settings import TEXT_KINDS, Model, SetupError, TextSettings, load_text_settings
@@ -167,7 +181,10 @@ def _check_state(
     force: bool = False,
     settings: TextSettings | None = None,
 ) -> str | None:
-    """Warum keine KI-Prüfung nötig oder möglich ist, None = prüfen."""
+    """Warum keine KI-Prüfung nötig oder möglich ist, None = prüfen.
+
+    Seit 0.19.4 auch prüfen, wenn nach einer Übersetzung auf Klick die KI-Prüfung neu
+    übersetzter Sätze fehlt (unchecked_translations): _check_one prüft dann nur diese Sätze."""
     if not record or record.get("error") or not record.get("texts"):
         return "no_text"
     writer = (record.get("generated") or {}).get("writer") or {}
@@ -185,12 +202,25 @@ def _check_state(
     ai = (record.get("checks") or {}).get("ai")
     # Aktuell für jede Textart ohne Eingriff von Hand (kindHashes, sonst textsHash): Eine
     # Bearbeitung zählt als Prüfung ihrer Sprache, sie löst keine neue KI-Prüfung aus.
-    held = intervened_kinds(record)
-    free = [k for k in TEXT_KINDS if k not in held]
     settings = settings or load_text_settings()
-    if ai and all(ai_current(record, k, settings) for k in free) and not force:
+    late = _late_check_only(record, settings)
+    if ai and _free_current(record, settings) and not force and not late:
         return "current"
     return None
+
+
+def _free_current(record: dict, settings: TextSettings) -> bool:
+    """KI-Prüfung aktuell für jede Textart ohne Eingriff von Hand (intervened_kinds)."""
+    held = intervened_kinds(record)
+    return all(ai_current(record, k, settings) for k in TEXT_KINDS if k not in held)
+
+
+def _late_check_only(record: dict, settings: TextSettings) -> bool:
+    """Fehlt nur die KI-Prüfung neu übersetzter Sätze (Übersetzung auf Klick, checks.ai.unchecked)?
+    Dann holt der Lauf nur sie nach (check_unchecked), keine volle Prüfung."""
+    if not (record.get("checks") or {}).get("ai"):
+        return False
+    return bool(unchecked_translations(record, settings)) and _free_current(record, settings)
 
 
 def _usage_delta(after: dict | None, before: dict | None) -> dict:
@@ -212,10 +242,17 @@ def _check_one(
     label: str,
     writer: Model | None = None,
     writer_client=None,
+    force: bool = False,
 ) -> str:
     """KI-Prüfung eines Geschäfts und, falls writer angegeben, einer
     Korrektur der Befunde (review_record). Ergebnis: checked oder failed. Auch
-    gescheiterte Versuche zählen zum Kostendeckel, der Korrekturauftrag beim Schreiber."""
+    gescheiterte Versuche zählen zum Kostendeckel, der Korrekturauftrag beim Schreiber.
+    Fehlt nur die Prüfung neu übersetzter Sätze (_late_check_only) und ist sie nicht erzwungen,
+    prüft er nur diese Sätze (check_unchecked)."""
+    if not force and _late_check_only(record, settings):
+        return _late_check_one(
+            src, record, settings, checker, client, budget, names, content, label
+        )
     written = dict((record.get("generated") or {}).get("usage") or {})
     try:
         record = review_record(
@@ -238,6 +275,41 @@ def _check_one(
     print(
         f"{label} {src.number}: {len(ai['findings'])} Befunde{note}, "
         f"Status {record['checks']['status']}"
+    )
+    return "checked"
+
+
+def _pairs(items: dict[str, list[str]]) -> str:
+    return "; ".join(f"{k} {', '.join(v)}" for k, v in items.items())
+
+
+def _late_check_one(
+    src: BusinessSource,
+    record: dict,
+    settings: TextSettings,
+    checker: Model,
+    client,
+    budget: Budget,
+    names,
+    content: Path,
+    label: str,
+) -> str:
+    """KI-Prüfung nachholen, die nach einer Übersetzung auf Klick fehlt (check_unchecked).
+    Ergebnis: checked oder failed; der Verbrauch zählt zum Kostendeckel."""
+    wanted = unchecked_translations(record, settings)
+    try:
+        record, usage = check_unchecked(src, record, settings, checker, client, names)
+    except ModelError as e:
+        budget.add(checker, e.usage.as_dict(checker.price))
+        print(f"{label} {src.number}: keine Prüfung der neuen Übersetzung {_pairs(wanted)} ({e})")
+        return "failed"
+    store.write(record, content)
+    budget.add(checker, usage.as_dict(checker.price))
+    left = unchecked_translations(record, settings)
+    note = f", weiter ohne Prüfung: {_pairs(left)}" if left else ""
+    print(
+        f"{label} {src.number}: KI-Prüfung der neuen Übersetzung nachgeholt ({_pairs(wanted)})"
+        f"{note}, Status {record['checks']['status']}"
     )
     return "checked"
 
@@ -430,6 +502,7 @@ def check_ai_many(
                 names,
                 content,
                 f"[{i}/{len(todo)}]",
+                force=force,
             )
             budget.finish(start)
     finally:
@@ -462,6 +535,12 @@ class RunResult:
     generated: dict[int, str] = field(default_factory=dict)
     checked: dict[int, str] = field(default_factory=dict)
     rewritten: dict[int, str] = field(default_factory=dict)
+    translated: dict[int, str] = field(default_factory=dict)
+    # Übersetzung auf Klick (--translate): pro Geschäft Zeilen «<Nummer> <Textart>: <Ergebnis
+    # pro Sprache>» und die Aufträge, die nicht fertig wurden («<Nummer> <Textart> <Sprache>:
+    # <Ergebnis>»); nie Satztext. Nicht leer: Exit ungleich 0 (cli)
+    translate_lines: dict[int, list[str]] = field(default_factory=dict)
+    translate_failed: list[str] = field(default_factory=list)
     error: str | None = None
 
 
@@ -492,6 +571,32 @@ REWRITE_LABELS = {
     "budget": "offen (Kostendeckel)",
     "skipped": "nicht neu geschrieben (nicht gesperrt, mit Eingriff oder ohne aktuelle KI-Prüfung)",
 }
+TRANSLATE_LABELS = {
+    "translated": "neu übersetzt",
+    "unchecked": "neu übersetzt, KI-Prüfung fehlt (holt ein normaler Lauf nach)",
+    "partial": "teilweise neu übersetzt (Fehler in einer Sprache)",
+    "failed": "ohne gültige Antwort (Stand von vorher)",
+    "pending": "wartet auf Antwort",
+    "budget": "offen (Kostendeckel)",
+    "skipped": "nicht übersetzt (nichts fällig, de nicht von Hand freigegeben oder ohne Sätze)",
+    "no_text": "ohne Text",
+    "source_changed": "Quelle geändert",
+    "review_status": "Review abgelehnt oder Quelle geändert",
+    "same_family": "gleiche Modellfamilie",
+}
+# Ergebnis pro Auftrag (Geschäft, Textart, Sprache) in der Zusammenfassung
+TRANSLATE_LANG_LABELS = {
+    "checked": "neu übersetzt und geprüft",
+    "translated": "neu übersetzt (Datei ohne KI-Prüfung)",
+    "unchecked": "neu übersetzt, KI-Prüfung fehlt (holt ein normaler Lauf nach)",
+    "failed": "nicht neu übersetzt (Fehler, Stand von vorher)",
+    "kept": "bleibt (von Hand bearbeitet)",
+    "current": "schon aus der heutigen deutschen Fassung übersetzt",
+    "pending": "wartet auf Antwort",
+    "budget": "offen (Kostendeckel)",
+}
+# Kein Fehler (Exit 0): nichts fällig oder die Datei hat sich seit dem Auftrag geändert
+TRANSLATE_FAILED = ("unchecked", "failed", "pending", "budget")
 
 
 def _chf(value: float) -> str:
@@ -609,6 +714,15 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             if settings.rewrite_rounds or result.rewritten
             else []
         ),
+        *(
+            [
+                "- Neu übersetzt nach Bearbeitung in de (fr und it auf Klick): "
+                + _counts(result.translated, _stop_labels(TRANSLATE_LABELS, b))
+            ]
+            if result.translated
+            else []
+        ),
+        *(f"  - {line}" for _, lines in sorted(result.translate_lines.items()) for line in lines),
         "- Status der Texte in der Auswahl: "
         + (
             ", ".join(f"{k} {status[k]}" for k in ("ok", "warn", "fail", "kein Text") if status[k])
@@ -644,7 +758,7 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             "geschätzt (Zeichen der Anfrage, max_tokens)"
         )
     if b.reached:
-        outcomes = (result.generated, result.checked, result.rewritten)
+        outcomes = (result.generated, result.checked, result.rewritten, result.translated)
         open_n = len({k for d in outcomes for k, v in d.items() if v == "budget"})
         lines += [
             "",
@@ -654,6 +768,13 @@ def summary_markdown(result: RunResult, settings: TextSettings, content: Path | 
             "noch nicht KI-geprüfte Texte prüft er nur, ohne sie neu zu schreiben. Texte "
             "mit aktueller KI-Prüfung bleiben unverändert, ausser ihre gesperrten Textarten "
             "(einmal neu schreiben, docs/texte.md, Neuschreiben).",
+        ]
+    if result.translate_failed:
+        lines += [
+            "",
+            "**Übersetzung auf Klick nicht fertig:** "
+            + "; ".join(result.translate_failed)
+            + ". Was fertig ist, ist gespeichert.",
         ]
     if result.error:
         lines += ["", f"**Abbruch wegen eines technischen Fehlers:** {result.error}"]
@@ -702,6 +823,7 @@ def run(
     regenerate: bool = False,
     rewrite: tuple[str, ...] | None = None,
     deadline: float | None = None,
+    translate: tuple[str, ...] | None = None,
 ) -> RunResult:
     """Schreiben und KI-Prüfung pro Geschäft, dann Regelprüfung. Technische Fehler stehen
     in result.error.
@@ -709,7 +831,10 @@ def run(
     Erzwungene Läufe (Klick im Dashboard, docs/texte.md «Erzwungene Läufe»): regenerate
     schreibt jedes gewählte Geschäft von Grund auf neu (löscht review.kinds, review.status
     unreviewed, Verlauf bleibt); rewrite schreibt diese Textarten neu, soweit sie gesperrt und
-    ohne Eingriff sind, auch wenn das Neuschreiben schon lief.
+    ohne Eingriff sind, auch wenn das Neuschreiben schon lief; translate übersetzt fr und it
+    dieser Textarten aus der deutschen Fassung von Hand neu, soweit fällig, und prüft nur sie
+    (_translate_each), sonst nichts; nicht fertige Aufträge stehen unter
+    result.translate_failed.
 
     Pro Geschäft: Deckel mit Reserve prüfen, Texte schreiben, sofort mit dem zweiten Modell
     prüfen, bleibt eine Textart gesperrt, sie einmal neu schreiben (correction.rewrite, auch
@@ -733,13 +858,19 @@ def run(
         )
     if regenerate and rewrite is not None:
         raise SystemExit("--regenerate nicht zusammen mit --rewrite")
+    if translate is not None and (regenerate or rewrite is not None):
+        raise SystemExit("--translate nicht zusammen mit --rewrite oder --regenerate")
     both_lms = _uses_lms(writer, no_lms) and _uses_lms(checker, no_lms)
     if both_lms and rewrite is not None:
         raise SystemExit("--rewrite braucht den Ablauf Geschäft für Geschäft (--no-lms)")
+    if both_lms and translate is not None:
+        raise SystemExit("--translate braucht den Ablauf Geschäft für Geschäft (--no-lms)")
     result = RunResult(selection, writer, checker, settings.new_budget(deadline))
     names = names_for(selection.snapshots, settings)
     try:
-        if both_lms:
+        if translate is not None:
+            _translate_each(result, settings, no_lms, names, content, translate)
+        elif both_lms:
             result.generated = generate_many(
                 selection,
                 settings,
@@ -940,13 +1071,208 @@ def _run_each(
         )
 
 
+def translate_state(
+    record: dict | None,
+    src: BusinessSource,
+    settings: TextSettings,
+    checker: Model,
+    kinds: tuple[str, ...],
+) -> str | None:
+    """Warum --translate bei einem Geschäft nichts tut, None = übersetzen: die Gründe aus
+    checks.translate_blocked (no_text, source_changed, review_status, same_family) oder skipped
+    (keine Textart mit Ziel, translate_targets). Dieselbe Regel liefert dem Dashboard
+    kinds[K].translateDue (checks.translate_due): leer heisst kein Aufruf eines Modells."""
+    state = translate_blocked(record, settings, src.hash(), checker.family)
+    if state:
+        return state
+    if not translate_targets(record, settings, kinds)[0]:
+        return "skipped"
+    return None
+
+
+def _translate_report(
+    result: RunResult,
+    bid: int,
+    number: str,
+    settings: TextSettings,
+    kinds: tuple[str, ...],
+    plan: tuple[dict, dict, dict],
+    state: str,
+    log: dict | None = None,
+) -> None:
+    """Ergebnis pro Auftrag (Textart, Sprache) für Zusammenfassung und Exit-Code: Zeilen unter
+    result.translate_lines, nicht fertige Aufträge unter result.translate_failed. plan:
+    translate_targets vor dem Lauf, state: Ausgang des Geschäfts oder ein Grund aus
+    translate_state. Nur Nummer, Textart, Sprache und feste Bezeichnungen, nie Satztext."""
+    targets, kept, skipped = plan
+    base = settings.base_language
+    stop = _stop_labels(TRANSLATE_LANG_LABELS, result.budget)
+    lines = []
+    for kind in (k for k in TEXT_KINDS if k in kinds):
+        if state in ("no_text", "source_changed", "review_status", "same_family"):
+            lines.append(f"{number} {kind}: nicht übersetzt ({TRANSLATE_LABELS[state]})")
+            continue
+        if kind not in targets:
+            lines.append(f"{number} {kind}: nicht übersetzt ({skipped.get(kind, '–')})")
+            continue
+        taken = ((log or {}).get("languages") or {}).get(kind) or []
+        unchecked = ((log or {}).get("unchecked") or {}).get(kind) or []
+        parts = []
+        for lang in (x for x in settings.languages if x != base):
+            if state in ("budget", "pending") and lang in targets[kind]:
+                code = state
+            elif lang in taken:
+                if not (log or {}).get("checker"):
+                    code = "translated"
+                else:
+                    code = "unchecked" if lang in unchecked else "checked"
+            elif lang in targets[kind]:
+                code = "failed"
+            elif lang in kept.get(kind, []):
+                code = "kept"
+            else:
+                code = "current"
+            parts.append(f"{lang} {stop[code]}")
+            if code in TRANSLATE_FAILED:
+                result.translate_failed.append(f"{number} {kind} {lang}: {stop[code]}")
+        lines.append(f"{number} {kind}: {', '.join(parts)}")
+    result.translate_lines[bid] = lines
+
+
+def _translate_each(
+    result: RunResult,
+    settings: TextSettings,
+    no_lms: bool,
+    names,
+    content: Path | None,
+    kinds: tuple[str, ...],
+) -> None:
+    """Lauf mit --translate (Häkchen «fr und it danach neu übersetzen» im Dashboard): pro
+    Geschäft fr und it der Textarten kinds aus der deutschen Fassung neu übersetzen und nur
+    diese Sätze prüfen (generate.translate_after_edit). Kein Schreiben, kein Neuschreiben,
+    keine KI-Prüfung in de. Kosten- und Zeitdeckel wie üblich, vor jedem Geschäft. Ohne
+    fällige Sprache (translate_state) kein Aufruf eines Modells. Nach einem technischen Fehler
+    wird gespeichert, was fertig ist, dann bricht der Lauf ab (result.error)."""
+    content = content or store.CONTENT
+    writer, checker, budget = result.writer, result.checker, result.budget
+    sources = sorted(result.selection.sources.items())
+    clients: dict[str, tuple] = {}
+
+    def client_for(model: Model):
+        if model.key not in clients:
+            if _uses_lms(model, no_lms):
+                lms_load(model)
+            clients[model.key] = (make_client(model.endpoint), model_info(model))
+        return clients[model.key][0]
+
+    waiting: list[Path] = []
+    try:
+        for i, (bid, src) in enumerate(sources, start=1):
+            label = f"[{i}/{len(sources)}]"
+            number = src.number or str(bid)
+            record = store.load(bid, content)
+            result.generated[bid] = "skipped"
+            state = translate_state(record, src, settings, checker, kinds)
+            plan = translate_targets(record or {}, settings, kinds)
+            if state:
+                result.translated[bid] = state
+                _translate_report(result, bid, number, settings, kinds, plan, state)
+                why = TRANSLATE_LABELS[state]
+                if state == "skipped":
+                    why = "; ".join(f"{k}: {r}" for k, r in plan[2].items()) or why
+                print(f"{label} {number}: nicht neu übersetzt ({why})")
+                continue
+            if budget.exhausted():
+                result.translated[bid] = "budget"
+                _translate_report(result, bid, number, settings, kinds, plan, "budget")
+                continue
+            start = budget.start()
+            # Ohne bisherige KI-Prüfung (z. B. Texte aus dem Chat) prüft auch dieser Lauf nicht
+            checks_ai = bool((record.get("checks") or {}).get("ai"))
+            stop: EndpointError | None = None
+            try:
+                new, log = translate_after_edit(
+                    src,
+                    record,
+                    settings,
+                    writer,
+                    client_for(writer),
+                    checker,
+                    client_for(checker) if checks_ai else None,
+                    names,
+                    kinds,
+                )
+            except AnswerPending as e:
+                print(f"{label} {number}: Übersetzung wartet auf {len(e.paths)} Antwort(en)")
+                waiting.extend(e.paths)
+                result.translated[bid] = "pending"
+                _translate_report(result, bid, number, settings, kinds, plan, "pending")
+                budget.finish(start)
+                continue
+            except TranslationStopped as e:
+                # Technischer Fehler: Fertiges speichern (bezahlt), dann abbrechen
+                new, log, stop = e.record, e.log, e.cause
+            used = log["usage"]["writer"].get("calls") or log["usage"]["checker"].get("calls")
+            if log["languages"] or used:
+                store.write(new, content)
+            budget.add(writer, log["usage"]["writer"])
+            budget.add(checker, log["usage"]["checker"])
+            budget.finish(start)
+            taken = log["languages"]
+            unchecked = log.get("unchecked") or {}
+            if log["usage"]["checker"].get("calls"):
+                # KI-Prüfung der neuen Sätze lief (fr und it, nie de)
+                checked_any = any(
+                    lang not in unchecked.get(k, []) for k, langs in taken.items() for lang in langs
+                )
+                result.checked[bid] = "checked" if checked_any else "failed"
+            missing = any(
+                lang not in taken.get(k, []) for k, langs in plan[0].items() for lang in langs
+            )
+            if missing:
+                outcome = "partial" if taken else "failed"
+            else:
+                outcome = "unchecked" if unchecked else "translated"
+            result.translated[bid] = outcome
+            _translate_report(result, bid, number, settings, kinds, plan, outcome, log)
+            done = _pairs(taken) or "nichts"
+            notes = [f"bleibt von Hand: {_pairs(log['kept'])}"] if log.get("kept") else []
+            notes += [f"ohne KI-Prüfung: {_pairs(unchecked)}"] if unchecked else []
+            notes += [f"{k}: {r}" for k, r in log.get("skipped", {}).items()]
+            notes += [log["error"]] if log.get("error") else []
+            check = "" if log.get("checker") else ", ohne KI-Prüfung (Text ohne bisherige)"
+            print(
+                f"{label} {number}: neu übersetzt {done}{check}"
+                + (f" ({'; '.join(notes)})" if notes else "")
+                + f", Status {new['checks']['status']}"
+            )
+            if stop is not None:
+                raise stop
+    finally:
+        for client, _ in clients.values():
+            client.close()
+    n_open = sum(1 for v in result.translated.values() if v == "budget")
+    if n_open:
+        _stop_note(budget, n_open)
+    if waiting:
+        print(
+            f"{len(waiting)} Aufträge offen in {waiting[0].parent}. Antworten nach answers/ "
+            "legen und denselben Befehl wiederholen (Ablauf «chat», docs/texte-chat.md)."
+        )
+
+
 # Bedingungen für die direkte Veröffentlichung (K18), Reihenfolge der Gründe fest.
 PUBLISH_REVIEW = ("unreviewed", "reviewed")
 
 
 def publish_reasons(record: dict | None, src: BusinessSource, settings: TextSettings) -> list[str]:
     """Gründe, warum ein Text nicht direkt online darf; leer = darf (Regel: docs/texte.md,
-    Direkte Veröffentlichung)."""
+    Direkte Veröffentlichung).
+
+    Seit 0.19.5 (K37) hält ai_check_outdated nur zurück, wo die Freigabe pro Textart die
+    KI-Prüfung verlangt: Eine Textart, die keine braucht und keine fällige Übersetzung ohne
+    Freigabe von Hand hat (ai_waived), zählt weder für status_fail noch für
+    ai_check_outdated."""
     if record is None or not record.get("texts"):
         return ["no_text"]
     reasons = []
@@ -957,14 +1283,28 @@ def publish_reasons(record: dict | None, src: BusinessSource, settings: TextSett
     if (record.get("source") or {}).get("hash") != src.hash():
         reasons.append("source_changed")
     checks = record.get("checks") or {}
-    if checks.get("status") not in ("ok", "warn"):
+    waived = {k for k in TEXT_KINDS if ai_waived(record, k, settings)}
+
+    def waived_outdated(x: dict) -> bool:
+        # ai_check_outdated an K: K braucht keine Prüfung; ohne Textart: keine Textart braucht sie
+        if x.get("check") != AI_OUTDATED:
+            return False
+        kind = x.get("text")
+        return kind in waived if kind in TEXT_KINDS else waived >= set(TEXT_KINDS)
+
+    fails = fail_findings(record, settings)
+    lifted = checks.get("status") == "fail" and fails and all(waived_outdated(x) for x in fails)
+    if checks.get("status") not in ("ok", "warn") and not lifted:
         reasons.append("status_fail")
     ai = checks.get("ai")
     writer_family = ((record.get("generated") or {}).get("writer") or {}).get("family")
     if not ai:
         reasons.append("ai_check_missing")
     else:
-        if ai.get("textsHash") != texts_hash(record):
+        # Veraltet heisst: textsHash passt nicht, ausser die Prüfung ist nur für Textarten nicht
+        # aktuell, die keine brauchen (mindestens eine)
+        outdated = [k for k in TEXT_KINDS if not ai_current(record, k, settings)]
+        if ai.get("textsHash") != texts_hash(record) and not (outdated and set(outdated) <= waived):
             reasons.append("ai_check_outdated")
         if not writer_family or (ai.get("model") or {}).get("family") == writer_family:
             reasons.append("ai_check_same_family")

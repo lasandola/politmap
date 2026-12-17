@@ -1,0 +1,343 @@
+# KI-Texte zu Geschäft 25.3006, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20253006
+number: '25.3006'
+title:
+  de: Neubeurteilung von IV-Leistungsentscheiden bei von der EKQMB festgestellten gravierenden Mängeln bei der Begutachtung
+  fr: Réexamen des décisions d’octroi de prestations de l’AI en cas de graves insuffisances constatées par la Coqem dans les expertises
+  it: Riesame di decisioni concernenti le prestazioni AI in caso di gravi lacune riscontrate nelle perizie dalla COQPM
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Neubeurteilung von IV-Leistungsentscheiden bei gravierenden Mängeln in der Begutachtung.
+      facts: [f3, f4]
+    summary:
+    - text: Die Motion verlangt eine rechtliche Grundlage, um rechtskräftig beurteilte Fälle bei gravierenden Qualitätsmängeln neu aufrollen zu können. Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f4, f7]
+    summaryEasy:
+    - text: Die Motion fordert eine neue Prüfung von IV-Entscheiden.
+      facts: [f4]
+    - text: Laut Begründung soll dies bei schweren Fehlern in Gutachten geschehen.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Selon le développement, la motion demande un réexamen des décisions de prestations de l'AI en cas de graves lacunes dans les expertises.
+      facts: [f3, f4]
+    summary:
+    - text: Selon le développement, la motion demande une base légale permettant de réexaminer des cas entrés en force en cas de graves lacunes de qualité. Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f4, f7]
+    summaryEasy:
+    - text: La motion demande un nouvel examen des décisions de l'AI.
+      facts: [f4]
+    - text: Selon le développement, cela doit se produire en cas de graves erreurs dans les expertises.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Secondo la motivazione, la mozione chiede un riesame delle decisioni sulle prestazioni AI in caso di gravi lacune nelle perizie.
+      facts: [f3, f4]
+    summary:
+    - text: Secondo la motivazione, la mozione chiede una base legale per poter riaprire i casi passati in giudicato in caso di gravi lacune qualitative. Il Consiglio federale propone di accogliere la mozione.
+      facts: [f4, f7]
+    summaryEasy:
+    - text: La mozione chiede un nuovo esame delle decisioni AI.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò deve avvenire in caso di gravi errori nelle perizie.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+facts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die EKQMB 2023 feststellte, dass die Mehrheit der untersuchten Gutachten der PMEDA AG gravierende Mängel aufweist.
+  quote: 2023 stellte die Eidgenössische Kommission für Qualitätssicherung in der medizinischen Begutachtung (EKQMB) nach einer Evaluation einer Stichprobe von Gutachten der PMEDA AG aus den Jahren 2022/2023 und mehreren Beschwerdefällen ab 2013 fest, dass die überwiegende Mehrheit der untersuchten Gutachten gravierende Mängel aufweist.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist eine rechtliche Grundlage nötig, um rechtskräftig beurteilte Fälle bei gravierenden Qualitätsmängeln neu aufrollen zu können.
+  quote: Es braucht deshalb eine rechtliche Grundlage, um bei gravierenden Qualitätsmängeln rechtskräftig beurteilte Fälle neu aufrollen zu können.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte die Umsetzungsmöglichkeiten der Regelung im Rahmen der IV-Revision unter Berücksichtigung des Rückwirkungsverbots prüfen.
+  quote: Die Umsetzungsmöglichkeiten einer wie von der Motion geforderten Regelung werden im Rahmen der kommenden IV-Revision unter dem Gesichtspunkt des Rückwirkungsverbots von Gesetzen geprüft.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat müsste eine solche Regelung auf das ATSG ausgedehnt werden, da die Tätigkeit der EKQMB alle Sozialversicherungen betrifft.
+  quote: Insofern als die Tätigkeit der EKQMB sämtliche Sozialversicherungen betrifft, müsste diese Regelung auf das Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG; SR 830.1) ausgedehnt werden und nicht auf das Bundesgesetz über die Invalidenversicherung (IVG; SR 831.20) beschränkt sein.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: aa2fa6bd3f26
+    kindHashes:
+      teaser: 223efe51695c
+      summary: c0ae8090230a
+      summaryEasy: 09706d1510dc
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4659
+      outputTokens: 702
+      seconds: 27.3
+      calls: 3
+      chf: 0.004901
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «laut Begründung», nicht «laut Entwicklung»; «développement» ist zwar die amtliche französische Bezeichnung für die Begründung eines Vorstosses, aber hier wird «Selon le développement» als Zuschreibung verwendet, was dem deutschen «laut Begründung» entspricht – jedoch steht im Deutschen «laut Begründung», nicht «laut Entwicklung». Da «développement» die korrekte amtliche Übersetzung von «Begründung» bei Vorstössen ist, ist dies korrekt.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«in giudicato»: Der deutsche Satz sagt «rechtskräftig beurteilte Fälle», nicht «in giudicato» (rechtskräftig abgeschlossene Verfahren); die italienische Formulierung fügt eine zusätzliche Präzision hinzu, die im Deutschen nicht steht'
+      kind: addition
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll das IVG ändern und die IVV ergänzen, damit Versicherte ein Revisionsgesuch stellen können, wenn ihr Entscheid auf Gutachten basiert, bei denen die Zusammenarbeit aufgrund einer EKQMB-Empfehlung beendet wurde.
+  quote: dem Parlament eine Änderung des Bundesgesetzes über die Invalidenversicherung (IVG) vorzulegen und die Verordnung über die Invalidenversicherung (IVV) zu ergänzen, damit Versicherte ein Gesuch um Revision stellen können, wenn sich deren abgelehnter oder nur teilweise gutgeheissener IV-Entscheid auf ein medizinisches Gutachten einer Gutachterstelle oder von Ärztinnen und Ärzten stützt, mit welchen die Zusammenarbeit aufgrund einer Empfehlung der Eidgenössischen Kommission für Qualitätssicherung in der medizinischen Begutachtung (EKQMB) eingestellt wurde
+  reason: Zitat hat 558 Zeichen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die IV-Stellen sollen bei solchen Revisionsgesuchen die Arbeitsfähigkeit prüfen und Rentenleistungen unter bestimmten Bedingungen rückwirkend zusprechen.
+  quote: sicherzustellen, dass die IV-Stellen nach Eingang eines auf diese neue Bestimmung gestützten Revisionsgesuchs die Arbeitsfähigkeit prüfen, den Beginn einer allfälligen Arbeitsunfähigkeit festlegen, berufliche Massnahmen gewähren und allfällige Rentenleistungen unter Berücksichtigung des Wartejahres gemäss Art. 28 Abs. 1 IVG, aber in Abweichung von Art. 29 Abs. 1 IVG und Art. 24 Abs. 1 ATSG, rückwirkend zusprechen.
+  reason: Zitat hat 417 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ce3f11b9f9badbec
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20253006
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10006'
+    business: 20263002
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11514
+    outputTokens: 1553
+    seconds: 37.0
+    calls: 5
+    chf: 0.002924
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

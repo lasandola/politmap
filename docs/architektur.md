@@ -32,7 +32,8 @@ politmap/
     texts/             KI-Texte pro Geschäft und Prüfungen (docs/texte.md); Lauf pro Session
                        über Infomaniak auf dem Runner, ohne Polars: python -m pipeline.texts run;
                        Daten für das Dashboard KI-Texte (dashboard) und Entwürfe daraus
-                       übernehmen (apply-draft), ohne Sprachmodell
+                       übernehmen (apply-draft), ohne Sprachmodell; danach auf Wunsch fr und
+                       it neu übersetzen (run --translate, texte.yml force translate)
   config/
     rules.yaml         Schwellen und Gewichte des Monitors (vom Beirat änderbar)
     topics.yaml        Themenfelder aus den amtlichen Sachbereichen

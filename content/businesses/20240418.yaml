@@ -1,0 +1,260 @@
+# KI-Texte zu Geschäft 24.418, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240418
+number: '24.418'
+title:
+  de: Sondersessionen. Soweit diese dem Abbau der Geschäftslast dienen, sind sie unentgeltlich zu leisten
+  fr: Sessions spéciales. Pas de rémunération pour les sessions ayant pour but de traiter les objets qui n'ont pas pu être examinés lors des sessions ordinaires
+  it: Nessuna remunerazione se le sessioni speciali servono a trattare oggetti che non è stato possibile esaminare durante le sessioni ordinarie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Sondersessionen zum Abbau der Geschäftslast unentgeltlich zu leisten sind.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Sondersessionen des Nationalrates zum Abbau der Geschäftslast unentgeltlich zu leisten sind.
+      facts: [f1]
+    - text: Laut Begründung können die Räte solche Sessionen beschliessen, wenn die ordentlichen Sessionen nicht ausreichen.
+      facts: [f2]
+    - text: Die Begründung gibt an, dass Sondersessionen geschätzte Kosten von über 500 000 Franken verursachen.
+      facts: [f3]
+    - text: Eine fehlende Entschädigung würde laut Begründung zu einem disziplinierteren Verhalten der Parlamentarier führen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Regelung ändern.
+      facts: [f1]
+    - text: Sondersessionen des Nationalrates sollen unentgeltlich sein.
+      facts: [f1]
+    - text: Das gilt, wenn sie zum Abbau der Geschäftslast dienen.
+      facts: [f1]
+    - text: Sondersessionen kosten laut Begründung über 500 000 Franken.
+      facts: [f3]
+    - text: Laut Begründung würden sie sich ohne Bezahlung disziplinierter verhalten.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les sessions spéciales pour réduire la charge de travail soient gratuites.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les sessions spéciales du Conseil national pour réduire la charge de travail soient gratuites.
+      facts: [f1]
+    - text: Selon le développement, les conseils peuvent décider de telles sessions si les sessions ordinaires ne suffisent pas.
+      facts: [f2]
+    - text: Le développement indique que les sessions spéciales occasionnent des coûts estimés à plus de 500 000 francs.
+      facts: [f3]
+    - text: L'absence de rémunération conduirait, selon le développement, à un comportement plus discipliné des parlementaires.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer une règle.
+      facts: [f1]
+    - text: Les sessions spéciales du Conseil national doivent être gratuites.
+      facts: [f1]
+    - text: Cela vaut si elles servent à réduire la charge de travail.
+      facts: [f1]
+    - text: Les sessions spéciales coûtent plus de 500 000 francs selon le développement.
+      facts: [f3]
+    - text: Selon le développement, ils se comporteraient de manière plus disciplinée sans rémunération.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che le sessioni speciali per smaltire i lavori siano gratuite.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che le sessioni speciali del Consiglio nazionale per smaltire i lavori siano gratuite.
+      facts: [f1]
+    - text: Secondo la motivazione, le Camere possono decidere di indire tali sessioni se quelle ordinarie non sono sufficienti.
+      facts: [f2]
+    - text: Secondo la motivazione, le sessioni speciali comportano costi stimati in oltre 500 000 franchi.
+      facts: [f3]
+    - text: L'assenza di un'indennità porterebbe, secondo la motivazione, a un comportamento più disciplinato dei parlamentari.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una regola.
+      facts: [f1]
+    - text: Le sessioni speciali del Consiglio nazionale devono essere gratuite.
+      facts: [f1]
+    - text: Questo vale se servono a smaltire i lavori.
+      facts: [f1]
+    - text: Le sessioni speciali costano, secondo la motivazione, oltre 500 000 franchi.
+      facts: [f3]
+    - text: Secondo la motivazione, senza pagamento i parlamentari sarebbero più disciplinati.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Parlamentsrecht soll so geändert werden, dass Sondersessionen des Nationalrates zum Abbau der Geschäftslast unentgeltlich zu leisten sind.
+  quote: Das Parlamentsrecht ist so anzupassen, dass Sondersessionen des Nationalrates, soweit diese dem Abbau der Geschäftslast dienen, nicht mehr entschädigt werden, sondern durch die Mitglieder des Parlamentes unentgeltlich zu leisten sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung können die Räte Sondersessionen beschliessen, wenn die ordentlichen Sessionen nicht ausreichen, um die Geschäftslast abzubauen.
+  quote: Gemäss Artikel 2 Absatz 2 des Parlamentsgesetzes kann jeder Rat für sich Sondersessionen beschliessen, wenn die ordentlichen Sessionen zum Abbau der Geschäftslast nicht ausreichen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung gibt an, dass Sondersessionen für die Steuerzahler geschätzte Kosten von über 500 000 Franken verursachen.
+  quote: Für in der Regel lediglich drei Tage wird der gesamte Ratsbetrieb "hochgefahren", was für die Parlamentsdienste einen enormen Aufwand mit sich bringt und für die Steuerzahlerinnen und Steuerzahler geschätzte Kosten von über 500 000 Franken bedeutet.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt aus, dass eine fehlende Entschädigung der Überzeit zu einem disziplinierteren Verhalten der Parlamentarier führen würde.
+  quote: Wenn Parlamentarierinnen und Parlamentarier wissen, dass die durch sie verursachte "Überzeit" nicht mehr entschädigt wird, werden sich diese automatisch disziplinierter verhalten, und somit können den Steuerzahlerinnen und Steuerzahlern massive Kosten erspart werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 29d829b3388b
+    kindHashes:
+      teaser: a8676dac6d5b
+      summary: e5fc1eb20af3
+      summaryEasy: ceafd7c659aa
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5338
+      outputTokens: 979
+      seconds: 28.6
+      calls: 3
+      chf: 0.00614
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«ils»: Der deutsche Satz sagt ''sie'' (die Parlamentarier), die Übersetzung lässt durch ''ils'' offen, wer sich disziplinierter verhalten würde, und verfehlt somit den Bezug zu den Parlamentariern als konkrete Akteure.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:23+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:6ddf3f77c1ee6a72
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240418
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 9172
+    outputTokens: 1509
+    seconds: 30.1
+    calls: 5
+    chf: 0.002438
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -20,20 +20,20 @@ texts:
     summary:
     - text: Das Übereinkommen Nr. 190 führt eine internationale Definition von Gewalt und Belästigung in der Arbeitswelt ein und sieht Schutz- und Präventionsmassnahmen vor.
       facts: [f2, f3]
-    - text: Das Übereinkommen Nr. 191 will ein sicheres und gesundes Arbeitsumfeld als grundlegendes Prinzip in den IAO-Normen verankern.
+    - text: Das Übereinkommen Nr. 191 will die Anerkennung eines sicheren und gesunden Arbeitsumfelds als grundlegendes Prinzip in den IAO-Normen verankern.
       facts: [f4]
-    - text: Laut Bundesrat ist keine Anpassung des Schweizer Rechts nötig, da es sich um rein formelle Änderungen handelt.
+    - text: Laut Bundesrat ist für die Ratifikation des Übereinkommens Nr. 191 keine Anpassung des Schweizer Rechts nötig, da es sich um formelle Änderungen handelt.
       facts: [f5]
     summaryEasy:
-    - text: Der Bundesrat will zwei Übereinkommen der Internationalen Arbeitsorganisation (IAO) ratifizieren.
+    - text: Der Bundesrat will zwei Verträge der Internationalen Arbeitsorganisation ratifizieren.
       facts: [f1]
-    - text: Ein Vertrag befasst sich mit Gewalt und Belästigung bei der Arbeit.
+    - text: Ein Vertrag befasst sich mit Gewalt und Belästigung in der Arbeitswelt.
       facts: [f2]
-    - text: Er enthält eine Definition und Massnahmen zum Schutz.
+    - text: Er führt eine internationale Definition und Schutzmassnahmen ein.
       facts: [f3]
-    - text: Ein zweiter Vertrag will ein sicheres Arbeitsumfeld festschreiben.
+    - text: Ein anderer Vertrag will ein sicheres Arbeitsumfeld als Prinzip festlegen.
       facts: [f4]
-    - text: Laut Bundesrat ist keine Anpassung des Schweizer Rechts nötig.
+    - text: Laut Bundesrat muss das Schweizer Recht dafür nicht angepasst werden.
       facts: [f5]
   fr:
     teaser:
@@ -42,20 +42,20 @@ texts:
     summary:
     - text: La convention n° 190 établit une définition internationale de la violence et du harcèlement dans le monde du travail et prévoit des mesures de protection et de prévention.
       facts: [f2, f3]
-    - text: La convention n° 191 vise à ancrer un milieu de travail sûr et salubre comme principe fondamental dans les normes de l'OIT.
+    - text: La convention n° 191 vise à ancrer la reconnaissance d'un milieu de travail sûr et salubre comme principe fondamental dans les normes de l'OIT.
       facts: [f4]
-    - text: Selon le Conseil fédéral, aucune adaptation du droit suisse n'est nécessaire, car il s'agit de modifications purement formelles.
+    - text: Selon le Conseil fédéral, aucune adaptation du droit suisse n'est nécessaire pour la ratification de la convention n° 191, car il s'agit de modifications formelles.
       facts: [f5]
     summaryEasy:
-    - text: Le Conseil fédéral veut ratifier deux conventions de l'Organisation internationale du travail (OIT).
+    - text: Le Conseil fédéral veut ratifier deux conventions de l'Organisation internationale du travail.
       facts: [f1]
-    - text: Une convention traite de la violence et du harcèlement au travail.
+    - text: Une convention traite de la violence et du harcèlement dans le monde du travail.
       facts: [f2]
-    - text: Elle contient une définition et des mesures de protection.
+    - text: Elle introduit une définition internationale et des mesures de protection.
       facts: [f3]
-    - text: Une deuxième convention veut fixer un milieu de travail sûr.
+    - text: Une autre convention veut fixer un milieu de travail sûr comme principe.
       facts: [f4]
-    - text: Selon le Conseil fédéral, aucune adaptation du droit suisse n'est nécessaire.
+    - text: Selon le Conseil fédéral, le droit suisse ne doit pas être adapté pour cela.
       facts: [f5]
   it:
     teaser:
@@ -64,20 +64,20 @@ texts:
     summary:
     - text: La Convenzione n. 190 introduce una definizione internazionale di violenza e molestie nel mondo del lavoro e prevede misure di protezione e prevenzione.
       facts: [f2, f3]
-    - text: La Convenzione n. 191 mira a sancire un ambiente di lavoro sicuro e salubre come principio fondamentale nelle norme dell’OIL.
+    - text: La Convenzione n. 191 mira a consolidare nelle norme dell'OIL il riconoscimento di un ambiente di lavoro sicuro e salubre come principio fondamentale.
       facts: [f4]
-    - text: Secondo il Consiglio federale non è necessario alcun adeguamento del diritto svizzero, trattandosi di modifiche puramente formali.
+    - text: Secondo il Consiglio federale, per la ratifica della Convenzione n. 191 non è necessario alcun adeguamento del diritto svizzero, trattandosi di modifiche formali.
       facts: [f5]
     summaryEasy:
-    - text: Il Consiglio federale vuole ratificare due convenzioni dell’Organizzazione internazionale del lavoro (OIL).
+    - text: Il Consiglio federale vuole ratificare due convenzioni dell'Organizzazione internazionale del lavoro.
       facts: [f1]
-    - text: Un contratto riguarda la violenza e le molestie sul lavoro.
+    - text: Una convenzione riguarda la violenza e le molestie nel mondo del lavoro.
       facts: [f2]
-    - text: Contiene una definizione e misure di protezione.
+    - text: Introduce una definizione internazionale e misure di protezione.
       facts: [f3]
-    - text: Un secondo contratto vuole sancire un ambiente di lavoro sicuro.
+    - text: Un'altra convenzione vuole stabilire un ambiente di lavoro sicuro come principio.
       facts: [f4]
-    - text: Secondo il Consiglio federale non serve cambiare il diritto svizzero.
+    - text: Secondo il Consiglio federale, il diritto svizzero non deve essere adeguato.
       facts: [f5]
 facts:
 - id: f1
@@ -106,24 +106,18 @@ facts:
   statement: Laut Bundesrat ist für die Ratifikation des Übereinkommens Nr. 191 keine Anpassung des Schweizer Rechts nötig, da es sich um formelle Änderungen handelt.
   quote: Da es sich um rein formelle Änderungen handelt, ist keine Anpassung des Schweizer Rechts erforderlich.
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 47.4, Richtwert 60
+    detail: Lesbarkeit 42.4, Richtwert 60
   - check: caution_term
     level: warn
     lang: fr
     text: summary
     sentence: 3
-    detail: nécessaire
-  - check: caution_term
-    level: warn
-    lang: fr
-    text: summaryEasy
-    sentence: 5
     detail: nécessaire
   - check: caution_term
     level: warn
@@ -135,47 +129,29 @@ checks:
     level: warn
     lang: it
     text: summaryEasy
-    detail: Lesbarkeit 59.4, Richtwert 60
+    detail: Lesbarkeit 53.5, Richtwert 60
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
-    promptVersion: '9'
-    textsHash: 78ffbf57168d
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 60c89b2a10a4
+    kindHashes:
+      teaser: 86ede2aa52b0
+      summary: 3f3193c32644
+      summaryEasy: bef9d9361438
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Laut Bundesrat»: Die Zitate enthalten keine Zuschreibung an den Bundesrat, sondern formulieren die Aussage ohne Quellenangabe.'
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 5
-      detail: '«Laut Bundesrat»: Die Zitate enthalten keine Zuschreibung an den Bundesrat, sondern formulieren die Aussage ohne Quellenangabe.'
+    findings: []
     usage:
-      inputTokens: 19240
-      outputTokens: 8578
-      seconds: 53.8
-      calls: 11
-      chf: 0.037278
+      inputTokens: 25340
+      outputTokens: 9833
+      seconds: 95.5
+      calls: 14
+      chf: 0.044703
       structuredOutput: none
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
-    notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 3
-      detail: '«modifications purement formelles»: Der deutsche Satz sagt «rein formelle Änderungen», die Übersetzung sagt «modifications purement formelles» – aber der deutsche Satz bezieht sich auf die Änderungen selbst, nicht auf Modifikationen im Sinne von Anpassungen. Der Kernfehler ist jedoch: Der deutsche Satz sagt «da es sich um rein formelle Änderungen handelt», die französische Übersetzung übernimmt dies, aber prüfend: Es gibt keinen sachlichen Unterschied. Warte – nochmals prüfen: Der deutsche Satz sagt die Änderungen seien rein formell, die französische Version sagt «modifications purement formelles» – das ist korrekt. Aber Moment: Der deutsche Satz sagt «keine Anpassung des Schweizer Rechts nötig», die französische sagt «aucune adaptation du droit suisse n''est nécessaire» – korrekt. Kein Befund.'
-      kind: subject
 source:
   snapshot: parl_ws/sr/session_5216/20261213T060052Z
   downloadedAt: '2026-12-13T06:01:31+00:00'
@@ -183,13 +159,13 @@ source:
   hash: sha256:eda5c5890bf338fb
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260047
 generated:
-  date: '2026-12-13'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -297,11 +273,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 18412
-    outputTokens: 2761
-    seconds: 41.4
-    calls: 10
-    chf: 0.004787
+    inputTokens: 24760
+    outputTokens: 3685
+    seconds: 52.6
+    calls: 13
+    chf: 0.006426
     structuredOutput: json_schema
   translation:
     from: de
@@ -343,7 +319,8 @@ generated:
     changedSentences: 3
     retranslated: [fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.5, it.summary.3, it.summaryEasy.1, it.summaryEasy.5]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary, summaryEasy]
     before:
     - check: ai_new_fact
@@ -365,20 +342,21 @@ generated:
       - Er enthält eine Definition und Massnahmen zum Schutz.
       - Ein zweiter Vertrag will ein sicheres Arbeitsumfeld festschreiben.
       - Laut Bundesrat ist keine Anpassung des Schweizer Rechts nötig.
-    accepted: false
-    released: [teaser]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 5877
-        outputTokens: 1001
-        seconds: 19.2
+        inputTokens: 6348
+        outputTokens: 924
+        seconds: 11.2
         calls: 3
-        chf: 0.001576
+        chf: 0.001639
         structuredOutput: json_schema
       checker:
-        inputTokens: 5505
-        outputTokens: 1145
-        seconds: 7.5
+        inputTokens: 6100
+        outputTokens: 1255
+        seconds: 41.7
         calls: 3
-        chf: 0.006738
+        chf: 0.007425
         structuredOutput: json_schema
+  firstDate: '2026-12-13'

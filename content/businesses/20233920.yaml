@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 23.3920, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233920
+number: '23.3920'
+title:
+  de: Schluss mit den unsozialen Kopfprämien bei der Krankenversicherung
+  fr: Assurance-maladie. Mettre fin au système antisocial de la prime par tête
+  it: Assicurazione malattie. Basta con il sistema antisociale dei premi individuali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt die Einführung von einkommens- und vermögensabhängigen Krankenkassenprämien.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Vorlage für einkommens- und vermögensabhängige Krankenkassenprämien auszuarbeiten.
+      facts: [f1]
+    - text: Laut Begründung müssten die Lasten durch eine stärkere Finanzierung über Steuern und die Abschaffung der Kopfprämien fairer verteilt werden.
+      facts: [f2]
+    - text: Der Bundesrat erachtet einen solchen Systemwechsel als nicht angezeigt und beantragt die Ablehnung der Motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für die Krankenkassenprämien.
+      facts: [f1]
+    - text: Die Prämien sollen vom Einkommen und Vermögen abhängen.
+      facts: [f1]
+    - text: Laut Begründung sollen Steuern die Kosten stärker finanzieren.
+      facts: [f2]
+    - text: Laut Begründung sollen Kopfprämien abgeschafft werden.
+      facts: [f2]
+    - text: Der Bundesrat will diesen Wechsel nicht.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: La motion demande l'introduction de primes d'assurance-maladie dépendant du revenu et de la fortune.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'élaborer un projet pour des primes d'assurance-maladie dépendant du revenu et de la fortune.
+      facts: [f1]
+    - text: Selon le développement, les charges devraient être réparties plus équitablement par un financement accru via les impôts et la suppression des primes par tête.
+      facts: [f2]
+    - text: Le Conseil fédéral considère qu'un tel changement de système n'est pas opportun et propose le rejet de la motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour les primes d'assurance-maladie.
+      facts: [f1]
+    - text: Les primes doivent dépendre du revenu et de la fortune.
+      facts: [f1]
+    - text: Selon le développement, les impôts doivent financer davantage les coûts.
+      facts: [f2]
+    - text: Selon le développement, les primes par tête doivent être supprimées.
+      facts: [f2]
+    - text: Le Conseil fédéral ne veut pas ce changement.
+      facts: [f5]
+    - text: Il propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: La mozione chiede l'introduzione di premi di cassa malati calcolati in funzione del reddito e della sostanza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di elaborare un progetto per premi di cassa malati calcolati in funzione del reddito e della sostanza.
+      facts: [f1]
+    - text: Secondo la motivazione, gli oneri dovrebbero essere distribuiti più equamente attraverso un maggiore finanziamento tramite le imposte e l'abolizione dei premi individuali.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che un tale cambiamento di sistema non sia indicato e propone di respingere la mozione.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per i premi di cassa malati.
+      facts: [f1]
+    - text: I premi devono dipendere dal reddito e dalla sostanza.
+      facts: [f1]
+    - text: Secondo la motivazione, le imposte devono finanziare maggiormente i costi.
+      facts: [f2]
+    - text: Secondo la motivazione, i premi individuali devono essere aboliti.
+      facts: [f2]
+    - text: Il Consiglio federale non vuole questo cambiamento.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Vorlage zur Einführung von einkommens- und vermögensabhängigen Krankenkassenprämien auszuarbeiten.
+  quote: Der Bundesrat wird beauftragt, eine Vorlage bezüglich Änderung des Bundesgesetzes über die Krankenversicherung auszuarbeiten und dem Parlament zu unterbreiten, welche einkommens- und vermögensabhängige Krankenkassenprämien vorsieht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Lasten fairer verteilt werden müssten durch eine stärkere Finanzierung über Steuern und die Abschaffung der Kopfprämien.
+  quote: 'Die Mittel müssen sinnvoll eingesetzt und die Lasten fair über die Bevölkerung verteilt werden: Es braucht deshalb eine stärkere Finanzierung über die öffentliche Hand und die allgemeinen Steuern sowie ein Systemwechsel mit der Abschaffung der Kopfprämien.'
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht das aktuelle Gesetz vor, dass Versicherer von ihren Versicherten die gleichen Prämien erheben.
+  quote: Das Bundesgesetz über die Krankenversicherung (KVG; SR 832.10) sieht vor, dass der Versicherer von seinen Versicherten die gleichen Prämien erhebt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet einen Systemwechsel zu einkommens- und vermögensabhängigen Prämien als nicht angezeigt.
+  quote: er erachtet einen grundlegenden Systemwechsel zu einkommens- und vermögensabhängigen Prämien auch heute als nicht angezeigt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 92e60508438f
+    kindHashes:
+      teaser: f7465df6868e
+      summary: b374fe2ebeed
+      summaryEasy: a4abbf6cb15b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5189
+      outputTokens: 906
+      seconds: 10.2
+      calls: 3
+      chf: 0.005831
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:20+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0171ab2fd70ff50e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233920
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661011'
+    business: 20190320
+    de:
+      name: Jura
+      abbreviation: JU
+    fr:
+      name: Jura
+      abbreviation: JU
+    it:
+      name: Giura
+      abbreviation: JU
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11680
+    outputTokens: 1450
+    seconds: 24.0
+    calls: 5
+    chf: 0.002916
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

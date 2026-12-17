@@ -1,0 +1,428 @@
+# KI-Texte zu Geschäft 24.075, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240075
+number: '24.075'
+title:
+  de: Abkommen über Solidaritätsmassnahmen zur Gewährleistung der sicheren Gasversorgung zwischen der Schweiz, Deutschland und Italien. Genehmigung
+  fr: Accord entre la Suisse, l’Allemagne et l’Italie concernant des mesures de solidarité visant à assurer la sécurité de l’approvisionnement en gaz. Approbation
+  it: Accordo concernente misure di solidarietà volte a garantire la sicurezza dell’approvvigionamento di gas tra la Svizzera, la Germania e l’Italia. Approvazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will ein Gas-Solidaritätsabkommen zwischen der Schweiz, Deutschland und Italien genehmigen.
+      facts: [f1]
+    summary:
+    - text: Das Abkommen soll in schweren Gas-Mangellagen greifen, wenn alle nationalen Massnahmen zur Verbrauchsreduktion ausgeschöpft sind.
+      facts: [f2]
+    - text: Die Schweiz kann im Notfall Gaslieferungen aus Deutschland und Italien für geschützte Kunden erbitten und im Gegenzug selbst Lieferungen leisten.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt Verpflichtungskredite über 300 Millionen Franken für eine Staatsgarantie sowie über 1 Milliarde Franken für mögliche Entschädigungen.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Der Bundesrat will ein Abkommen mit Deutschland und Italien über Gas.
+      facts: [f1]
+    - text: Es gilt nur bei schwerem Gas-Mangel.
+      facts: [f2]
+    - text: Dann kann die Schweiz Gas für geschützte Kunden anfordern.
+      facts: [f3]
+    - text: Die Schweiz kann auch Gas an die anderen Länder liefern.
+      facts: [f4]
+    - text: Der Bundesrat beantragt Kredite über 300 Millionen Franken und 1 Milliarde Franken.
+      facts: [f5, f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut approuver un accord de solidarité sur le gaz entre la Suisse, l'Allemagne et l'Italie.
+      facts: [f1]
+    summary:
+    - text: L'accord devrait s'appliquer en cas de grave pénurie de gaz, lorsque toutes les mesures nationales de réduction de la consommation sont épuisées.
+      facts: [f2]
+    - text: En cas d'urgence, la Suisse peut solliciter des livraisons de gaz d'Allemagne et d'Italie pour des clients protégés et, en contrepartie, effectuer elle-même des livraisons.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose des crédits d'engagement de 300 millions de francs pour une garantie d'État ainsi que d'un milliard de francs pour d'éventuelles indemnisations.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut un accord sur le gaz avec l'Allemagne et l'Italie.
+      facts: [f1]
+    - text: Il ne s'applique qu'en cas de grave pénurie de gaz.
+      facts: [f2]
+    - text: La Suisse peut alors demander du gaz pour des clients protégés.
+      facts: [f3]
+    - text: La Suisse peut aussi livrer du gaz aux autres pays.
+      facts: [f4]
+    - text: Le Conseil fédéral demande des crédits de 300 millions et d'un milliard de francs.
+      facts: [f5, f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole approvare un accordo di solidarietà per l'approvvigionamento di gas tra Svizzera, Germania e Italia.
+      facts: [f1]
+    summary:
+    - text: L'accordo dovrebbe applicarsi in caso di grave penuria di gas, quando tutte le misure nazionali per ridurre il consumo sono state esaurite.
+      facts: [f2]
+    - text: In caso di emergenza, la Svizzera può richiedere forniture di gas dalla Germania e dall'Italia per i clienti protetti e, in cambio, effettuare a sua volta delle forniture.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di accogliere crediti d'impegno di 300 milioni di franchi per una garanzia statale e di 1 miliardo di franchi per eventuali compensazioni.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole un accordo sul gas con Germania e Italia.
+      facts: [f1]
+    - text: L'accordo vale solo in caso di grave penuria di gas.
+      facts: [f2]
+    - text: Allora la Svizzera può richiedere gas per i clienti protetti.
+      facts: [f3]
+    - text: La Svizzera può anche fornire gas agli altri Paesi.
+      facts: [f4]
+    - text: Il Consiglio federale propone crediti di 300 milioni e 1 miliardo di franchi.
+      facts: [f5, f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Botschaft zur Genehmigung eines Gas-Solidaritätsabkommens zwischen der Schweiz, Deutschland und Italien verabschiedet.
+  quote: Der Bundesrat hat an seiner Sitzung vom 28. August 2024 die Botschaft zur Genehmigung des Gas-Solidaritätsabkommens der Schweiz mit Deutschland und Italien zuhanden des Parlaments verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen soll in schweren Gas-Mangellagen greifen, sofern bereits alle nationalen Massnahmen zur Verbrauchsreduktion ausgeschöpft sind.
+  quote: Das Abkommen käme nur in einer schweren Gas-Mangellage zum Einsatz, nachdem alle im Inland möglichen Massnahmen zur Reduktion des Gasverbrauchs ergriffen wurden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen erlaubt es der Schweiz, im Notfall Solidarität von Deutschland und Italien zu erbitten, um geschützte Kunden wie Haushalte oder Spitäler zu versorgen.
+  quote: Das Abkommen ermöglicht es der Schweiz, bei Bedarf Deutschland und Italien um Solidarität zu ersuchen, damit geschützte Schweizer Kundinnen und Kunden im Notfall weiter mit Gas versorgt werden könnten.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Im Gegenzug kann die Schweiz von den anderen Vertragspartnern im Notfall ebenfalls um Gaslieferungen angefragt werden.
+  quote: Im Gegenzug können die zwei anderen Länder im Notfall auch die Schweiz um Gaslieferungen anfragen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt einen Verpflichtungskredit über 300 Millionen Franken für eine Staatsgarantie zur Absicherung von Gaskäufen.
+  quote: Der erste Kredit über 300 Millionen Franken würde für eine Staatsgarantie benötigt. Bei freiwilligen Solidaritätsmassnahmen könnte der Bund damit den Kauf von Gas absichern.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Ein weiterer beantragter Verpflichtungskredit über 1 Milliarde Franken ist für mögliche Entschädigungen bei hoheitlichen Massnahmen in Deutschland oder Italien vorgesehen.
+  quote: Der zweite Kredit über 1 Milliarde Franken dient insbesondere allfälligen Entschädigungen, die der Bund für hoheitliche Massnahme leisten müsste, die in Deutschland oder Italien zugunsten der Schweiz ergriffen würden.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [''1'', ''1 billion''], nur fr: []'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: 'nur de: [''1'', ''1 billion''], nur fr: []'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 43edad215f2e
+    kindHashes:
+      teaser: 92a84eeca019
+      summary: 453006fe7a2e
+      summaryEasy: 0a6c1054ae3d
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Gaslieferungen aus Deutschland und Italien»: Die Zitate sagen, dass die Schweiz Deutschland und Italien um Solidarität ersuchen kann, nicht dass sie Gaslieferungen aus diesen Ländern ''erbitten'' kann. Die Lieferrichtung ist nicht spezifiziert; es könnte auch Transit oder andere Solidaritätsformen sein.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«auch Gas an die anderen Länder liefern»: Die Zitate sagen, dass die anderen Länder die Schweiz um Gaslieferungen anfragen können, nicht dass die Schweiz selbst liefern kann oder will.'
+    usage:
+      inputTokens: 18026
+      outputTokens: 4130
+      seconds: 48.6
+      calls: 9
+      chf: 0.023206
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«accogliere crediti d''impegno»: Der deutsche Satz sagt ''beantragt Verpflichtungskredite'', die Übersetzung sagt ''propone di accogliere'' (vorschlagen anzunehmen) – der Bundesrat beantragt, nicht er schlägt vor anzunehmen'
+      kind: proposal
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«crediti di 300 milioni e 1 miliardo di franchi»: Der deutsche Satz sagt ''Kredite über 300 Millionen Franken und 1 Milliarde Franken'', die Übersetzung lässt ''über'' weg und suggeriert damit, dass es sich um genau diese Beträge handelt, nicht um Obergrenzen'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:17+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:235eb47e141879b2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240075
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121026'
+    business: 20250085
+    de:
+      name: Bundesamt für wirtschaftliche Landesversorgung
+      abbreviation: BWL
+    fr:
+      name: Office fédéral pour l'approvisionnement économique du pays
+      abbreviation: OFAE
+    it:
+      name: Ufficio federale dell’approvvigionamento economico
+      abbreviation: UFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 27876
+    outputTokens: 3725
+    seconds: 62.0
+    calls: 12
+    chf: 0.007065
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''1'', ''1 billion''], nur fr: []'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [''1'', ''1 billion''], nur fr: []'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Haushalte oder Spitäler»: Die Zitate sprechen von ''geschützte Schweizer Kundinnen und Kunden'', nicht explizit von Haushalten oder Spitäler.'
+    previous:
+      de.summaryEasy.3: Dann kann die Schweiz Gas für Haushalte oder Spitäler anfordern.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+    previous:
+      summary:
+      - Das Abkommen soll in schweren Gas-Mangellagen greifen, wenn alle nationalen Massnahmen zur Verbrauchsreduktion ausgeschöpft sind.
+      - Die Schweiz kann im Notfall Gaslieferungen aus Deutschland und Italien für geschützte Kunden erbitten und im Gegenzug selbst Lieferungen leisten.
+      - Der Bundesrat beantragt Verpflichtungskredite über 300 Millionen Franken für eine Staatsgarantie sowie über 1 Milliarde Franken für mögliche Entschädigungen.
+      summaryEasy:
+      - Der Bundesrat will ein Abkommen mit Deutschland und Italien über Gas.
+      - Es gilt nur bei schwerem Gas-Mangel.
+      - Dann kann die Schweiz Gas für geschützte Kunden anfordern.
+      - Die Schweiz kann auch Gas an die anderen Länder liefern.
+      - Der Bundesrat beantragt Kredite über 300 Millionen Franken und 1 Milliarde Franken.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''1'', ''1 billion''], nur fr: []'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [''1'', ''1 billion''], nur fr: []'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, fr.summaryEasy.7]
+      changedSentences: 2
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 10363
+        outputTokens: 1671
+        seconds: 25.2
+        calls: 4
+        chf: 0.002741
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6409
+        outputTokens: 1527
+        seconds: 14.8
+        calls: 3
+        chf: 0.008426
+        structuredOutput: json_schema

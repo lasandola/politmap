@@ -9,8 +9,10 @@ name: Prüfer messen
 #   zweiten Messlaufs am Prüfsatz). Gelesen wird nur content/businesses/ dieses Stands.
 # - configs: Einstellungen <produktion|eng|kandidat>:<Modell> mit Komma, parallel gerechnet.
 #   produktion ist die KI-Prüfung wie im Lauf (mit Nachfrage), eng nur die enge Frage; beide mit
-#   config/prompts/check.md und check_translation.md. kandidat wie eng, in de aber mit dem
-#   Kandidaten (config/prompts/messung/check.md). Kostendeckel max_chf über alle zusammen.
+#   config/prompts/check.md und check_translation.md. kandidat wie eng, in de aber mit einem
+#   Kandidaten unter config/prompts/messung/check.md (fehlt die Datei, wie eng; seit
+#   config/texts.yaml 0.19.6 ist der frühere Kandidat 2 die Prüfung de im Lauf). Kostendeckel
+#   max_chf über alle zusammen.
 # - languages: nur diese Sprachen mit Komma, de muss dabei sein und vorne stehen, z. B. de.
 # - per_language 0: keine eingebauten Fehler, nur nachprüfen (Meldungen zu den Texten selbst).
 # - dry_run: nur die eingebauten Fehler zeigen, ohne Aufruf eines Modells (ohne Kosten).

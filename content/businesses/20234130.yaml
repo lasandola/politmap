@@ -1,0 +1,356 @@
+# KI-Texte zu Geschäft 23.4130, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234130
+number: '23.4130'
+title:
+  de: Cashbacks bei der Krankenversicherung. Massnahmenkatalog
+  fr: Cashback dans l'assurance-maladie. Un catalogue de mesures
+  it: Cashback nell'assicurazione malattie. Un catalogo di misure
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt einen Massnahmenkatalog, um Rückerstattungen (Cashbacks) in der obligatorischen Krankenpflegeversicherung zu unterbinden.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert vom Bundesrat einen Massnahmenkatalog, um Rückerstattungen (Cashbacks) im Bereich der obligatorischen Krankenpflegeversicherung zu unterbinden.
+      facts: [f1]
+    - text: Laut Begründung führen diese Rückerstattungen zu einem Überkonsum medizinischer Leistungen, was dem Gesundheitssystem sehr schadet.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert vom Bundesrat einen Plan gegen Rückerstattungen.
+      facts: [f1]
+    - text: Diese Rückerstattungen werden auch Cashbacks genannt.
+      facts: [f1]
+    - text: Sie gelten in der obligatorischen Krankenpflegeversicherung.
+      facts: [f1]
+    - text: Laut Begründung führen sie zu einem zu hohen Konsum von medizinischen Leistungen.
+      facts: [f2]
+    - text: Laut Begründung schadet das dem Gesundheitssystem sehr.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande un catalogue de mesures pour mettre fin aux rétrocessions (cashback) dans l'assurance-maladie.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un catalogue de mesures pour mettre fin aux rétrocessions (cashback) dans le domaine de l'assurance obligatoire des soins.
+      facts: [f1]
+    - text: Selon le développement, ces rétrocessions entraînent une surconsommation de prestations médicales, ce qui nuit grandement au système de santé.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande au Conseil fédéral un plan contre les rétrocessions.
+      facts: [f1]
+    - text: Ces rétrocessions sont aussi appelées cashbacks.
+      facts: [f1]
+    - text: Elles concernent l'assurance obligatoire des soins.
+      facts: [f1]
+    - text: Selon le développement, elles mènent à une consommation trop élevée de soins.
+      facts: [f2]
+    - text: Selon le développement, cela nuit beaucoup au système de santé.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede un catalogo di misure per porre fine alle retrocessioni (cashback) nell'assicurazione cure.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un catalogo di misure per porre fine alle retrocessioni (cashback) nel settore dell'assicurazione obbligatoria delle cure medico-sanitarie.
+      facts: [f1]
+    - text: Secondo la motivazione, queste retrocessioni portano a un ricorso eccessivo alle prestazioni mediche, il che danneggia gravemente il sistema sanitario.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un piano contro le retrocessioni.
+      facts: [f1]
+    - text: Queste retrocessioni sono chiamate anche cashback.
+      facts: [f1]
+    - text: Riguardano l'assicurazione obbligatoria delle cure medico-sanitarie.
+      facts: [f1]
+    - text: Secondo la motivazione, portano a un consumo eccessivo di prestazioni mediche.
+      facts: [f2]
+    - text: Secondo la motivazione, questo danneggia molto il sistema sanitario.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, einen Massnahmenkatalog vorzulegen, um Rückerstattungen (Cashbacks) im Bereich der obligatorischen Krankenpflegeversicherung zu unterbinden.
+  quote: Der Bundesrat wird beauftragt, einen Katalog mit Massnahmen vorzulegen, die ergriffen werden könnten, um der Praxis der Rückerstattungen – oder Cashbacks – einen Riegel vorzuschieben
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Rückerstattungen zu einem Überkonsum medizinischer Leistungen führen, was zulasten der Prämienzahler geht.
+  quote: Die Rückerstattungen verleiten zu einem Überkonsum von medizinischen Leistungen, was dem Gesundheitssystem sehr schadet.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Es wird vorgeschlagen, dass der Bund gegebenenfalls für die Umsetzung von Massnahmen zur Überwachung und Repression zuständig sein könnte.
+  quote: Er könnte namentlich Massnahmen zur wirksamen Überwachung und Repression vorschlagen, für deren Umsetzung nötigenfalls der Bund zuständig wäre.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssen Leistungserbringer Vergünstigungen, die sie von anderen im Auftrag tätigen Leistungserbringern erhalten, an den Schuldner der Vergütung weitergeben.
+  quote: Gemäss Artikel 56 Absatz 3 Buchstabe a des Bundesgesetzes über die Krankenversicherung (KVG; SR 832.10) muss der Leistungserbringer dem Schuldner der Vergütung die (direkten oder indirekten) Vergünstigungen weitergeben
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass die Kantone für die Zulassung von Leistungserbringern zuständig sind und diese bei Vorschriftenverletzungen sanktionieren müssen.
+  quote: Die Kantone sind in ihren jeweiligen Bereichen zuständig, so auch für die Erteilung der Zulassung eines Leistungserbringers, und müssen diesen gegebenenfalls sanktionieren, wenn er die entsprechenden Vorschriften verletzt.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 015545617ef6
+    kindHashes:
+      teaser: ca6e1b7aaf8f
+      summary: f7e311c11d33
+      summaryEasy: 869ca48370f1
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Sie gelten in der obligatorischen Krankenpflegeversicherung»: Das Zitat erwähnt lediglich ''Rückerstattungen – oder Cashbacks'', nicht die obligatorische Krankenpflegeversicherung. Diese Information findet sich auch nicht in den amtlichen Angaben.'
+    usage:
+      inputTokens: 14631
+      outputTokens: 3462
+      seconds: 24.2
+      calls: 9
+      chf: 0.019165
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«assicurazione cure»: Der deutsche Satz sagt «obligatorische Krankenpflegeversicherung», die Übersetzung lässt «obbligatoria» weg.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«piano»: Der deutsche Satz sagt «Plan gegen Rückerstattungen», die Übersetzung sagt «piano contro le retrocessioni» – «Massnahmenkatalog» vs. «piano» ist akzeptabel, aber «Rückerstattungen» werden nur als «retrocessioni» übersetzt, nicht als «cashback». Der deutsche Satz sagt jedoch «Rückerstattungen» allgemein, was «retrocessioni» entspricht. Prüfung: Der deutsche Satz sagt «Plan gegen Rückerstattungen», die Übersetzung «piano contro le retrocessioni». Das ist inhaltlich gleich. Aber: Der deutsche Satz sagt nichts über «Cashback» als Zusatzbegriff. Die Übersetzung ist korrekt. Warte – der deutsche Satz lautet «Ein Postulat fordert vom Bundesrat einen Plan gegen Rückerstattungen.» Die Übersetzung sagt «Un postulato chiede al Consiglio federale un piano contro le retrocessioni.» Das ist korrekt. Aber: Im Deutschen steht «Rückerstattungen» ohne «Cashbacks», im Italienischen nur «retrocessioni». Das ist gleichbedeutend. Verdict ok.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:26+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:362fadabe7a7ab42
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234130
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26148
+    outputTokens: 2319
+    seconds: 40.9
+    calls: 11
+    chf: 0.006157
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«zulasten der Prämienzahler»: Das Zitat spricht davon, dass es dem Gesundheitssystem sehr schadet, nicht von Prämienzahlern.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«zu Lasten der Prämienzahler»: Das Zitat spricht davon, dass es dem Gesundheitssystem sehr schadet, nicht von Prämienzahlern.'
+    previous:
+      de.summary.2: Laut Begründung führen diese Rückerstattungen zu einem Überkonsum medizinischer Leistungen zulasten der Prämienzahler.
+      de.summaryEasy.5: Laut Begründung geht das zu Lasten der Prämienzahler.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.5, it.summary.2, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Ein Postulat fordert vom Bundesrat einen Plan gegen Rückerstattungen.
+      - Diese Rückerstattungen werden auch Cashbacks genannt.
+      - Sie gelten in der obligatorischen Krankenpflegeversicherung.
+      - Laut Begründung führen sie zu einem zu hohen Konsum von medizinischen Leistungen.
+      - Laut Begründung schadet das dem Gesundheitssystem sehr.
+      - Der Bundesrat beantragt die Ablehnung des Postulates.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7254
+        outputTokens: 496
+        seconds: 10.3
+        calls: 3
+        chf: 0.001649
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4618
+        outputTokens: 849
+        seconds: 4.9
+        calls: 3
+        chf: 0.005318
+        structuredOutput: json_schema

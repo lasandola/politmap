@@ -1,0 +1,202 @@
+# KI-Texte zu Geschäft 23.4018, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234018
+number: '23.4018'
+title:
+  de: Migrationskrise auf Lampedusa. Aussetzen des Sozialversicherungsabkommens mit Tunesien
+  fr: Crise migratoire de Lampedusa. Suspendre la convention de sécurité sociale avec la Tunisie
+  it: Crisi migratoria a Lampedusa. Sospendere la convenzione di sicurezza sociale con la Tunisia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat das Sozialversicherungsabkommen mit Tunesien aussetzt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat das Sozialversicherungsabkommen mit Tunesien aussetzt, bis das Land seine Migranten wieder zurücknimmt.
+      facts: [f1]
+    - text: Laut Begründung soll das Abkommen erst nach einem Rückübernahmeabkommen wieder in Kraft treten.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion fordert die Aussetzung des Sozialversicherungsabkommens mit Tunesien.
+      facts: [f1]
+    - text: Dies soll gelten, bis Tunesien seine Migranten wieder zurücknimmt.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral suspende la convention de sécurité sociale avec la Tunisie.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral suspende la convention de sécurité sociale avec la Tunisie jusqu'à ce que ce pays reprenne ses migrants.
+      facts: [f1]
+    - text: Selon le développement, la convention ne devrait entrer de nouveau en vigueur qu'après la signature d'un accord de réadmission.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande de suspendre la convention de sécurité sociale avec la Tunisie.
+      facts: [f1]
+    - text: Cela doit durer jusqu'à ce que la Tunisie reprenne ses migrants.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale sospenda la convenzione di sicurezza sociale con la Tunisia.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sospenda la convenzione di sicurezza sociale con la Tunisia fino a quando questo Paese non si riprenderà i suoi migranti.
+      facts: [f1]
+    - text: Secondo la motivazione, la convenzione potrà rientrare in vigore soltanto dopo la conclusione di un accordo di riammissione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede di sospendere la convenzione di sicurezza sociale con la Tunisia.
+      facts: [f1]
+    - text: Questo deve valere finché la Tunisia non riprende i suoi migranti.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll das Sozialversicherungsabkommen mit Tunesien aussetzen, bis das Land seine Migranten wieder zurücknimmt.
+  quote: Der Bundesrat wird beauftragt, das Sozialversicherungsabkommen mit Tunesien so lange auszusetzen, bis Tunesien ihre Migranten wieder zurück nimmt.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Sozialversicherungsabkommen erst nach einem Rückübernahmeabkommen wieder in Kraft treten soll.
+  quote: Erst mit einem Rückübernahmeabkommen soll das Sozialversicherungsabkommen wieder in Kraft treten.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es keinen sachlichen Zusammenhang zwischen dem Sozialversicherungsabkommen und der Rückübernahme von Migranten durch Tunesien.
+  quote: Es besteht kein sachlicher Zusammenhang zwischen dem Sozialversicherungsabkommen und der Rückübernahme von Migranten durch Tunesien.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Aussetzung des Abkommens die Bürgerrechte von tunesischen und schweizerischen Staatsangehörigen beeinträchtigen würde.
+  quote: Leidtragende wären tunesische und schweizerische Staatsangehörige, welche keinen Einfluss auf das Migrationsgeschehen haben. Ihr Zugang zu den Sozialversicherungen der Vertragsstaaten würde erheblich beeinträchtigt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 2a9653599499
+    kindHashes:
+      teaser: f1562330c00b
+      summary: 4e82ddf830fb
+      summaryEasy: 28994fe4cd3f
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4108
+      outputTokens: 726
+      seconds: 6.5
+      calls: 3
+      chf: 0.004643
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«la convenzione potrà rientrare in vigore soltanto dopo la conclusione di un accordo di riammissione»: Der deutsche Satz sagt «soll...wieder in Kraft treten», nicht «potrà» (könnte/wird können). Die Übersetzung fügt eine Möglichkeit/Fähigkeit hinzu, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d5295ea2b5c68770
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234018
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6911
+    outputTokens: 1088
+    seconds: 17.7
+    calls: 4
+    chf: 0.001817
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

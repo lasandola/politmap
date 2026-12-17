@@ -1,0 +1,378 @@
+# KI-Texte zu Geschäft 24.4038, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244038
+number: '24.4038'
+title:
+  de: Herausforderungen im Zusammenhang mit einer 10-Millionen-Schweiz
+  fr: Quels enjeux pour une Suisse figée à 10 millions d'habitants?
+  it: Implicazioni di una Svizzera limitata a 10 milioni di abitanti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über die Auswirkungen einer Begrenzung der Einwohnerzahl der Schweiz auf 10 Millionen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht, der die Auswirkungen einer Begrenzung der Einwohnerzahl auf 10 Millionen modelliert.
+      facts: [f1]
+    - text: Untersucht werden sollen die Altersstruktur, die Wirtschaft sowie die Kosten für das Gesundheitssystem und die Vorsorge.
+      facts: [f2, f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, was eine Begrenzung auf 10 Millionen Einwohner bewirken würde.
+      facts: [f1]
+    - text: Untersucht werden sollen die Altersstruktur und die Wirtschaft.
+      facts: [f2, f3]
+    - text: Auch die Kosten für die Gesundheit und die Vorsorge sollen geprüft werden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur les effets d'une limitation de la population de la Suisse à 10 millions d'habitants.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport modélisant les incidences d'une limitation de la population à 10 millions d'habitants.
+      facts: [f1]
+    - text: La pyramide des âges, l'économie ainsi que les coûts pour le système de santé et la prévoyance doivent être examinés.
+      facts: [f2, f3, f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Le rapport doit montrer les effets d'une limitation à 10 millions d'habitants.
+      facts: [f1]
+    - text: La pyramide des âges et l'économie doivent être examinées.
+      facts: [f2, f3]
+    - text: Les coûts pour la santé et la prévoyance doivent aussi être vérifiés.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sulle conseguenze di una limitazione della popolazione svizzera a 10 milioni.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto che modelli le incidenze di una limitazione della popolazione a 10 milioni.
+      facts: [f1]
+    - text: Dovrebbero essere analizzate la piramide delle età, l'economia e i costi per il sistema sanitario e previdenziale.
+      facts: [f2, f3, f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Il rapporto deve mostrare gli effetti di un limite di 10 milioni di abitanti.
+      facts: [f1]
+    - text: Devono essere analizzate la piramide delle età e l'economia.
+      facts: [f2, f3]
+    - text: Devono essere controllati anche i costi per la salute e la previdenza.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht untersuchen und modellieren, welche Auswirkungen eine Begrenzung der Einwohnerzahl der Schweiz auf 10 Millionen hätte.
+  quote: Der Bundesrat wird beauftragt, in einem eigens dafür erstellten Bericht zu untersuchen und zu modellieren, wie sich eine auf 10 Millionen Einwohnerinnen und Einwohner begrenzte Schweiz auswirken würde
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Untersuchung soll insbesondere die Altersstruktur in Zeiträumen von zehn, zwanzig und dreissig Jahren nach einer solchen Massnahme erfassen.
+  quote: die Altersstruktur zehn, zwanzig und dreissig Jahre nach der Annahme einer solchen Massnahme;
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Auswirkungen auf die Wirtschaft, speziell in Sektoren mit hoher Abhängigkeit von Arbeitskräften aus Drittstaaten oder dem freien Personenverkehr, sollen analysiert werden.
+  quote: unsere Wirtschaft, insbesondere in den Sektoren, in denen wir häufig auf Arbeitskräfte aus dem freien Personenverkehr oder aus Drittstaaten zurückgreifen;
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Kosten einer möglichen Bevölkerungsalterung, vor allem für das Gesundheitssystem und die Vorsorge, sollen untersucht werden.
+  quote: und schliesslich auf die Kosten einer möglichen Alterung der Bevölkerung, insbesondere für unser Vorsorge- und Gesundheitssystem.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass für die Umsetzung einer Begrenzung der Wohnbevölkerung drastische Massnahmen bei der Personenfreizügigkeit nötig wären.
+  quote: Zu dessen Umsetzung bräuchte es drastische Massnahmen im Zusammenhang mit der Personenfreizügigkeit.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat die Zuwanderung der letzten 20 Jahre Finanzierungsprobleme der ersten Säule durch eine Verjüngung der Bevölkerung entschärft.
+  quote: Die Zuwanderung – vor allem aus dem EU/EFTA-Raum – der letzten 20 Jahre hat die drohenden Finanzierungsprobleme bei der ersten Säule entschärft, indem das Verhältnis von Erwerbstätigen zu Rentnerinnen und Rentnern verbessert wurde (Verjüngung der Bevölkerung).
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b8d572d0db4a
+    kindHashes:
+      teaser: 6a4ac6fb7a6e
+      summary: 9f0daa3b7028
+      summaryEasy: 02d407fe39f3
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«und die Wirtschaft»: Die Zitate fügen der Wirtschaft einen wichtigen Zusatz hinzu: ''insbesondere in den Sektoren, in denen wir häufig auf Arbeitskräfte aus dem freien Personenverkehr oder aus Drittstaaten zurückgreifen''. Der Satz kürzt diesen wesentlichen Spezifizierung weg, was eine neue, vereinfachte Tatsache behauptet.'
+    usage:
+      inputTokens: 10254
+      outputTokens: 2166
+      seconds: 83.6
+      calls: 6
+      chf: 0.01265
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«modélisant les incidences»: Der deutsche Satz verlangt einen Bericht, der die Auswirkungen modelliert; die Übersetzung sagt ''modélisant les incidences'' (die Auswirkungen modellierend), was der deutschen Bedeutung entspricht, aber ''modelliert'' im Deutschen bedeutet, dass der Bericht selbst ein Modell darstellt/enthält, nicht nur ''modélisant''. Tatsächlich ist ''modélisant'' eine korrekte Übersetzung von ''modelliert'' im Sinne von ''darstellt/abbildet''. Nach genauer Prüfung: ''modélisant'' = ''modellierend'', was ''modelliert'' entspricht. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sistema sanitario e previdenziale»: Der deutsche Satz sagt ''Vorsorge'', nicht ''das Vorsorgesystem'' oder ''die Vorsorge'' als System; ''previdenziale'' suggeriert ein System, was stärker als ''Vorsorge'' ist. Zudem fehlt im Deutschen die explizite Nennung von ''sistema'' bei beiden Begriffen.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«anche»: Der deutsche Satz hat ''Auch'' am Satzanfang als Konnektor, nicht als ''auch'' im Sinne von ''zusätzlich noch''. Die Übersetzung mit ''anche'' suggeriert eine zusätzliche Prüfung, während ''Auch'' im Deutschen die Aufzählung fortsetzt.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5207/20261211T151853Z
+  downloadedAt: '2026-12-11T15:19:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:661f92b53750a549
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244038
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661023'
+    business: 20130308
+    de:
+      name: Waadt
+      abbreviation: VD
+    fr:
+      name: Vaud
+      abbreviation: VD
+    it:
+      name: Vaud
+      abbreviation: VD
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121020'
+    business: 20260068
+    de:
+      name: Bundesamt für Sozialversicherungen
+      abbreviation: BSV
+    fr:
+      name: Office fédéral des assurances sociales
+      abbreviation: OFAS
+    it:
+      name: Ufficio federale delle assicurazioni sociali
+      abbreviation: UFAS
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19431
+    outputTokens: 2128
+    seconds: 47.2
+    calls: 8
+    chf: 0.004737
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«nur 10 Millionen Einwohner hat»: Die Zitate sprechen von einer Begrenzung auf 10 Millionen, nicht davon, dass die Schweiz nur 10 Millionen Einwohner hat – es geht um eine Obergrenze, nicht um eine bestimmte Einwohnerzahl.'
+    previous:
+      de.summaryEasy.2: Der Bericht soll zeigen, was passiert, wenn die Schweiz nur 10 Millionen Einwohner hat.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Ein Postulat fordert einen Bericht vom Bundesrat.
+      - Der Bericht soll zeigen, was eine Begrenzung auf 10 Millionen Einwohner bewirken würde.
+      - Untersucht werden sollen die Altersstruktur und die Wirtschaft.
+      - Auch die Kosten für die Gesundheit und die Vorsorge sollen geprüft werden.
+      - Der Bundesrat beantragt die Ablehnung des Postulats.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 2047
+        outputTokens: 520
+        seconds: 9.6
+        calls: 1
+        chf: 0.000617
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

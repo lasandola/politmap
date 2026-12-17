@@ -1,0 +1,260 @@
+# KI-Texte zu Geschäft 24.4273, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244273
+number: '24.4273'
+title:
+  de: Überprüfung der Vergabe von Gutachten, Verträgen und Mandaten im VBS
+  fr: Examen de l'attribution d'expertises, de contrats et de mandats par le DDPS
+  it: Verifica dell'aggiudicazione di perizie, contratti e mandati nel DDPS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Überprüfung der Vergabe von Gutachten, Verträgen und Mandaten im VBS.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat prüft, nach welchen Kriterien und Bedingungen das VBS Dienstleistungsverträge, Gutachten und externe Beratermandate vergibt.
+      facts: [f1]
+    - text: Dabei sollen Transparenz, Effizienz, die Vermeidung von Interessenkonflikten sowie interne Alternativen berücksichtigt werden, um Befangenheiten und Gefälligkeitsdienstleistungen zu verhindern.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Prüfung im VBS.
+      facts: [f1]
+    - text: Es geht um die Vergabe von Verträgen und Beratern.
+      facts: [f1]
+    - text: Die Vergabe soll transparent und effizient sein.
+      facts: [f2]
+    - text: Interessenkonflikte und Gefälligkeiten sollen verhindert werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'examen de l'attribution d'expertises, de contrats et de mandats par le DDPS.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral examine selon quels critères et conditions le DDPS attribue des contrats de prestations, des expertises et des mandats de conseil externes.
+      facts: [f1]
+    - text: La transparence, l'efficacité, la prévention des conflits d'intérêts ainsi que les alternatives internes doivent être prises en compte afin d'éviter toute partialité et toute prestation de service de complaisance.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un examen au DDPS.
+      facts: [f1]
+    - text: Il s'agit de l'attribution de contrats et de consultants.
+      facts: [f1]
+    - text: L'attribution doit être transparente et efficace.
+      facts: [f2]
+    - text: Il faut éviter les conflits d'intérêts et les complaisances.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede la verifica dell'aggiudicazione di perizie, contratti e mandati nel DDPS.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale verifichi quali criteri e condizioni siano applicati dal DDPS nell'aggiudicazione di contratti di servizi, perizie e mandati di consulenza esterni.
+      facts: [f1]
+    - text: In questo contesto devono essere considerati la trasparenza, l'efficienza, l'evitare conflitti d'interesse e le alternative interne, al fine di prevenire pregiudizi e prestazioni di compiacimento.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un controllo nel DDPS.
+      facts: [f1]
+    - text: Riguarda l'aggiudicazione di contratti e consulenti.
+      facts: [f1]
+    - text: L'aggiudicazione deve essere trasparente ed efficiente.
+      facts: [f2]
+    - text: Bisogna evitare conflitti d'interesse e prestazioni di compiacimento.
+      facts: [f2, f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, nach welchen Kriterien und Bedingungen das VBS Dienstleistungsverträge, Gutachten und externe Beratermandate vergibt.
+  quote: Der Bundesrat wird beauftragt, zu überprüfen, unter welchen Bedingungen und nach welchen Kriterien das VBS externe Beratermandate, Gutachten und Dienstleistungsverträge vergibt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei der Vergabe sollen Transparenz, Effizienz, die Vermeidung von Interessenkonflikten sowie interne Alternativen berücksichtigt werden.
+  quote: Dabei sind Transparenz, Effizienz und die Vermeidung von Interessenkonflikten sicherzustellen sowie mögliche interne Alternativen zu prüfen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Vergabe von Mandaten, Verträgen und Gutachten soll so gestaltet sein, dass Befangenheiten und Gefälligkeitsdienstleistungen verhindert werden.
+  quote: Zudem soll gewährleistet sein, dass bei der Vergabe von Gutachten, Verträgen und Mandaten jegliche Gefälligkeitsdienstleistungen und sonstige Befangenheiten verhindert werden müssen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass externe Beratung nur dort eingesetzt werden sollte, wo keine wirtschaftlichen Alternativen bestehen und internes Wissen nicht ausreicht.
+  quote: Eine umfassende Analyse der Vergabepraxis ist daher angezeigt, um sicherzustellen, dass externe Beratung und Gutachten nur dort genutzt werden, wo internes Wissen nicht genügt und keine wirtschaftlichen Alternativen bestehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat erfolgt die Vergabe öffentlicher Aufträge gemäss den Vorgaben des öffentlichen Beschaffungsrechts.
+  quote: Die Bundesverwaltung vergibt öffentliche Aufträge nach den Vorgaben des öffentlichen Beschaffungsrechts.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 2729a74577df
+    kindHashes:
+      teaser: bdd54105da08
+      summary: 5ef57a80d7e6
+      summaryEasy: 9cc3518625fa
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5166
+      outputTokens: 816
+      seconds: 21.2
+      calls: 3
+      chf: 0.005548
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b495958696f07aab
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244273
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7935
+    outputTokens: 1394
+    seconds: 39.0
+    calls: 4
+    chf: 0.002145
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

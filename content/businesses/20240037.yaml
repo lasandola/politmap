@@ -1,0 +1,312 @@
+# KI-Texte zu Geschäft 24.037, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240037
+number: '24.037'
+title:
+  de: KVG (Tarife der Analysenliste). Änderung
+  fr: LAMal (tarifs de la liste des analyses). Modification
+  it: LAMal (tariffe dell’elenco delle analisi). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Festsetzung der Tarife für Laboranalysen zu Lasten der obligatorischen Krankenpflegeversicherung ändern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt, dass Tarife für Laboranalysen künftig nicht mehr vom Eidgenössischen Departement des Innern festgesetzt, sondern von den Tarifpartnern ausgehandelt werden.
+      facts: [f2]
+    summaryEasy:
+    - text: Es geht um die Preise für Laboranalysen.
+      facts: [f1]
+    - text: Diese zahlt die obligatorische Krankenpflegeversicherung.
+      facts: [f1]
+    - text: Bisher legt das Eidgenössische Departement des Innern die Preise fest.
+      facts: [f4]
+    - text: Der Bundesrat will das ändern.
+      facts: [f2]
+    - text: Die Tarifpartner sollen die Preise künftig selbst aushandeln.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut modifier la fixation des tarifs pour les analyses de laboratoire à la charge de l'AOS.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose que les tarifs pour les analyses de laboratoire ne soient plus fixés par le Département fédéral de l'intérieur, mais négociés entre les partenaires tarifaires.
+      facts: [f2]
+    summaryEasy:
+    - text: Il s'agit des prix pour les analyses de laboratoire.
+      facts: [f1]
+    - text: L'assurance obligatoire des soins les paie.
+      facts: [f1]
+    - text: Jusqu'ici, le Département fédéral de l'intérieur fixe les prix.
+      facts: [f4]
+    - text: Le Conseil fédéral veut changer cela.
+      facts: [f2]
+    - text: Les partenaires tarifaires doivent négocier les prix eux-mêmes.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole modificare la fissazione delle tariffe per le analisi di laboratorio a carico dell'AOMS.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone che le tariffe per le analisi di laboratorio non siano più fissate dal Dipartimento federale dell'interno, ma negoziate dai partner tariffali.
+      facts: [f2]
+    summaryEasy:
+    - text: Si tratta dei prezzi per le analisi di laboratorio.
+      facts: [f1]
+    - text: Questi sono pagati dall'assicurazione obbligatoria delle cure medico-sanitarie.
+      facts: [f1]
+    - text: Finora i prezzi sono fissati dal Dipartimento federale dell'interno.
+      facts: [f4]
+    - text: Il Consiglio federale vuole cambiare questo sistema.
+      facts: [f2]
+    - text: In futuro i partner tariffali devono negoziare i prezzi autonomamente.
+      facts: [f2]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Parlament hat den Bundesrat beauftragt, die Festsetzung der Tarife für Laboranalysen zu Lasten der obligatorischen Krankenpflegeversicherung anzupassen.
+  quote: Das Parlament hat den Bundesrat beauftragt, die Tariffestsetzung bei Laboranalysen zu Lasten der obligatorischen Krankenpflegeversicherung (OKP) anzupassen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, dass Tarife für Laboranalysen künftig nicht mehr vom EDI festgesetzt, sondern von den Tarifpartnern ausgehandelt werden.
+  quote: Künftig sollen die Tarife für Laboranalysen nicht mehr vom Eidgenössischen Departement des Innern (EDI) festgesetzt, sondern zwischen den Tarifpartnern ausgehandelt werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Motionäre begründen den Vorstoss damit, dass Tarifverhandlungen die Aufnahme innovativer Analysen beschleunigen und so die Gesundheitskosten bremsen könnten.
+  quote: Die Motionäre argumentieren, dass solche Tarifverhandlungen die Aufnahme von innovativen Analysen in die Analysenliste beschleunigen würden. Dies wiederum würde ihrer Meinung nach den Anstieg der Gesundheitskosten bremsen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Derzeit ist das EDI für den Erlass der Analysenliste mit Tarif zuständig, wobei die Eidgenössische Kommission für Analysen, Mittel und Gegenstände angehört wird.
+  quote: Aktuell ist das EDI zuständig für den Erlass der Analysenliste mit Tarif, auf welcher alle Laboranalysen aufgeführt sind, die bei ambulanten Behandlungen von der OKP übernommen werden. Bei Änderungen der Liste hört das EDI die Eidgenössische Kommission für Analysen, Mittel und Gegenstände (EAMGK) an.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat bezweifelt, dass die Kompetenzverschiebung zu schnelleren Anpassungen führt, und befürchtet stattdessen Blockaden in den Verhandlungen.
+  quote: Angesichts der Vielzahl von Tarifpartnern im Bereich der Laboranalysen hegt der Bundesrat Zweifel, ob die von der Kommission gewünschten Kompetenzverschiebung zu einer schnelleren Anpassung der Analysenliste und ihrer Tarife führen wird. Vielmehr ist zu erwarten, dass es zu Blockaden der Tarifverhandlungen kommt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 65c88db9411b
+    kindHashes:
+      teaser: b4fd28d73dfd
+      summary: 6be93f1a2921
+      summaryEasy: ed6dda21f153
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 4749
+      outputTokens: 791
+      seconds: 7.5
+      calls: 3
+      chf: 0.005222
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«a carico dell''AOMS»: Der deutsche Satz sagt ''zu Lasten der obligatorischen Krankenpflegeversicherung'', nicht ''a carico dell''AOMS'' (Krankenversicherung auf Beitragsbasis).'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Questi sono pagati»: Der deutsche Satz sagt ''Diese zahlt die obligatorische Krankenpflegeversicherung'' – die Versicherung zahlt, nicht die Analysen werden bezahlt. Die Übersetzung macht daraus ''Questi sono pagati'' (diese werden bezahlt), was den Bezug verschiebt und die Aussage verwässert.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:11+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:1e1306640cc82cd1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240037
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.organ
+    key: '10019'
+    business: 20264050
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8258
+    outputTokens: 1234
+    seconds: 15.8
+    calls: 4
+    chf: 0.002145
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

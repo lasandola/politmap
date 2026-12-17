@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 22.3133, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223133
+number: '22.3133'
+title:
+  de: Volle Transparenz beim Rohstoffhandel. Die Fehler vermeiden, die uns im Bankensektor teuer zu stehen gekommen sind
+  fr: Commerce des matières premières. Pleine transparence pour éviter de répéter les erreurs que nous avons payées cher dans le secteur bancaire
+  it: Commercio di materie prime. Piena trasparenza per non ripetere gli errori che abbiamo pagato a caro prezzo nel settore bancario
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Gesetz für mehr Transparenz und Aufsicht im Rohstoffhandel.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, eine Botschaft für ein Rohstoffhandelsgesetz vorzulegen.
+      facts: [f1]
+    - text: Das Gesetz soll die vollständige Rückverfolgbarkeit von Transaktionen, Lieferungen und Rohstoffen sicherstellen und die Finma mit der gesamten Aufsicht beauftragen.
+      facts: [f2, f3]
+    - text: Laut Begründung sei die Regulierung des Schweizer Rohstoffhandelsplatzes derzeit lückenhaft oder praktisch nicht vorhanden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert ein neues Gesetz für den Rohstoffhandel.
+      facts: [f1]
+    - text: Transaktionen und Lieferungen sollen vollständig rückverfolgbar sein.
+      facts: [f2]
+    - text: Die Finma soll die gesamte Aufsicht über diesen Bereich übernehmen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande une loi pour plus de transparence et de surveillance dans le commerce des matières premières.
+      facts: [f1, f2, f3]
+    summary:
+    - text: La motion demande au Conseil fédéral de présenter un message en vue d'une loi sur le commerce des matières premières.
+      facts: [f1]
+    - text: La loi doit assurer la traçabilité complète des transactions, des cargaisons et des matières premières et charger la Finma de la surveillance complète.
+      facts: [f2, f3]
+    - text: Selon le développement, la régulation de la place suisse de commerce des matières premières serait actuellement lacunaire ou pratiquement inexistante.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande une nouvelle loi pour le commerce des matières premières.
+      facts: [f1]
+    - text: Les transactions et les cargaisons doivent être entièrement traçables.
+      facts: [f2]
+    - text: La Finma doit assurer toute la surveillance de ce domaine.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede una legge per maggiore trasparenza e sorveglianza nel commercio di materie prime.
+      facts: [f1, f2, f3]
+    summary:
+    - text: La mozione chiede al Consiglio federale di presentare un messaggio concernente una legge sul commercio di materie prime.
+      facts: [f1]
+    - text: La legge deve garantire la tracciabilità completa delle transazioni, dei carichi e delle materie prime e incaricare la FINMA della sorveglianza completa.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, la regolamentazione della piazza svizzera del commercio di materie prime è attualmente lacunosa o praticamente inesistente.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede una nuova legge per il commercio di materie prime.
+      facts: [f1]
+    - text: Transazioni e carichi devono essere completamente tracciabili.
+      facts: [f2]
+    - text: La FINMA deve assumere l'intera sorveglianza di questo settore.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Botschaft für ein Rohstoffhandelsgesetz vorzulegen.
+  quote: Er soll eine Botschaft für ein Rohstoffhandelsgesetz vorlegen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das geforderte Gesetz soll die vollständige Rückverfolgbarkeit von Transaktionen, Lieferungen und Rohstoffen sicherstellen.
+  quote: Das Gesetz soll ein System vorsehen, das die komplette Rückverfolgbarkeit der Transaktionen, Lieferungen und Rohstoffe gewährleistet.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion sieht vor, dass die Finma mit der gesamten Aufsicht über den Sektor beauftragt wird.
+  quote: Das Gesetz soll die Kompetenzen der Finma dahingehend erweitern, dass sie mit der gesamten Aufsicht über den Sektor beauftragt ist und das Rohstoffhandelsgesetz anwendet.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Regulierung des Schweizer Rohstoffhandelsplatzes derzeit lückenhaft oder praktisch nicht vorhanden sei.
+  quote: Der Bund verfügt nicht einmal über einen Überblick darüber, was sich dort abspielt, und die Regulierung dieses Handelsplatzes ist höchst lückenhaft, ja praktisch inexistent.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits Bestimmungen über die Transparenz von Zahlungen von rohstoffgewinnenden Unternehmen.
+  quote: So sind im Januar 2021 die Bestimmungen über die Transparenz von Zahlungen von rohstoffgewinnenden Unternehmen in Kraft getreten (Art. 964d OR).
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf eine Berichterstattungspflicht über Nachhaltigkeit sowie Sorgfaltsprüfungen bei Konfliktmineralien und Kinderarbeit.
+  quote: Die neuen Bestimmungen sehen eine Pflicht zur Berichterstattung über die Nachhaltigkeit (Umwelt, Arbeitnehmerbelange, Menschenrechte und Korruptionsbekämpfung; Art. 964b OR) sowie zur Sorgfaltsprüfung und Transparenz betreffend "Konfliktmineralien" (Zinn, Tantal, Wolfram oder Gold) und Kinderarbeit vor (Art. 964j OR).
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: bd08b5cab7d3
+    kindHashes:
+      teaser: 12bac7a4ce45
+      summary: 78aea678d904
+      summaryEasy: a80f6d02e18d
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5311
+      outputTokens: 813
+      seconds: 17.6
+      calls: 3
+      chf: 0.005626
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5207/20261211T151853Z
+  downloadedAt: '2026-12-11T15:19:16+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:413c8020aef03b31
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223133
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20002'
+    business: 20263854
+    de:
+      name: Sozialdemokratische Fraktion
+      abbreviation: Fraktion S
+    fr:
+      name: Groupe socialiste
+      abbreviation: Groupe S
+    it:
+      name: Gruppo socialista
+      abbreviation: Gruppo S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11243
+    outputTokens: 1493
+    seconds: 28.8
+    calls: 4
+    chf: 0.002846
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

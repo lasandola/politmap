@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 23.4143, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234143
+number: '23.4143'
+title:
+  de: Anerkennung ausländischer Pacs in der Schweiz
+  fr: Reconnaissance des Pacs étrangers en Suisse
+  it: Riconoscimento dei Pacs esteri in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt die rechtliche Anerkennung ausländischer «Pactes civil de solidarité» (Pacs) in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Gesetzgebung, um ausländische «Pactes civil de solidarité» (Pacs) in der Schweiz rechtlich anzuerkennen.
+      facts: [f1]
+    - text: Laut Begründung führt die fehlende Anerkennung für Betroffene zu einer erheblichen Rechtsunsicherheit.
+      facts: [f2]
+    - text: Der Bundesrat weist darauf hin, dass derzeit Arbeiten zur Einführung eines PACS in das Schweizer Recht laufen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert die Anerkennung ausländischer «Pactes civil de solidarité» (Pacs) in der Schweiz.
+      facts: [f1]
+    - text: Laut Begründung gibt es für Betroffene sonst eine grosse Rechtsunsicherheit.
+      facts: [f2]
+    - text: Der Bundesrat arbeitet zurzeit an einem eigenen PACS für die Schweiz.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande la reconnaissance légale des PACS étrangers en Suisse.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'adapter la législation de manière à ce que les PACS étrangers puissent être légalement reconnus en Suisse.
+      facts: [f1]
+    - text: Selon le développement, l'absence de reconnaissance entraîne une insécurité juridique considérable pour les personnes concernées.
+      facts: [f2]
+    - text: Le Conseil fédéral indique que des travaux sont actuellement en cours pour l'introduction d'un PACS dans le droit suisse.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande la reconnaissance des Pacs étrangers en Suisse.
+      facts: [f1]
+    - text: Selon le développement, cela crée une grande insécurité juridique.
+      facts: [f2]
+    - text: Le Conseil fédéral travaille actuellement sur un PACS pour la Suisse.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede il riconoscimento legale dei Patti civili di solidarietà (PACS) esteri in Svizzera.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare la legislazione per riconoscere legalmente in Svizzera i Patti civili di solidarietà (PACS) esteri.
+      facts: [f1]
+    - text: Secondo la motivazione, la mancanza di riconoscimento crea una considerevole incertezza giuridica per le persone interessate.
+      facts: [f2]
+    - text: Il Consiglio federale fa presente che sono attualmente in corso dei lavori per l'introduzione di un PACS nel diritto svizzero.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede il riconoscimento dei Patti civili di solidarietà (PACS) esteri in Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, altrimenti c'è una grande incertezza giuridica.
+      facts: [f2]
+    - text: Il Consiglio federale lavora ora a un PACS per la Svizzera.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Gesetzgebung, um ausländische «Pactes civil de solidarité» (Pacs) in der Schweiz rechtlich anzuerkennen.
+  quote: Der Bundesrat wird beauftragt, die Gesetzgebung so anzupassen, dass ausländische «Pactes civil de solidarité» (Pacs) in der Schweiz rechtlich anerkannt werden können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass die fehlende Anerkennung des Pacs für Betroffene zu einer erheblichen Rechtsunsicherheit führt.
+  quote: Obwohl in Frankreich heute genauso viele Pacs abgeschlossen werden wie Ehen geschlossen werden, ist der Pacs in der Schweiz immer noch nicht rechtlich anerkannt. Dies führt für die vielen Betroffenen zu einer erheblichen Rechtsunsicherheit.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Lebensgemeinschaften wie der französische Pacs oder Regelungen aus Belgien und Luxemburg in der Schweiz nicht als Ehe oder eingetragene Partnerschaft anerkannt.
+  quote: Dagegen werden Lebensgemeinschaften, die weniger weit gehen und keine Zivilstandsänderung zur Folge haben (partenariats faibles) – wie der PACS nach französischem Recht oder die Lebensgemeinschaften nach belgischem und luxemburgischem Recht – in der Schweiz nicht als eingetragene Partnerschaft oder als Ehe anerkannt
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass derzeit gesetzgeberische Arbeiten zur Einführung eines PACS in das Schweizer Recht laufen.
+  quote: In diesem Zusammenhang von Bedeutung ist ausserdem, dass im Anschluss an den Bericht des Bundesrates «Übersicht über das Konkubinat im geltenden Recht – Ein PACS nach Schweizer Art?» vom 30. März 2022 zurzeit gesetzgeberische Arbeiten mit dem Ziel der Einführung eines PACS in das materielle Schweizer Recht laufen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: c98acc4a59e4
+    kindHashes:
+      teaser: 105fb5840ee9
+      summary: e9c4f30d6f46
+      summaryEasy: 9344c4935351
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5004
+      outputTokens: 1238
+      seconds: 9.5
+      calls: 3
+      chf: 0.006716
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement, cela crée»: Der deutsche Satz sagt nicht, dass die fehlende Anerkennung die Unsicherheit ''erzeugt'', sondern dass es ''sonst'' eine grosse Rechtsunsicherheit gibt; zudem fehlt ''für Betroffene''/''pour les personnes concernées'''
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le Conseil fédéral travaille»: Der deutsche Satz sagt, dass der Bundesrat ''an einem eigenen PACS für die Schweiz'' arbeitet, was impliziert, dass er selbst daran arbeitet; die französische Übersetzung lässt ''eigenen'' weg und könnte so verstanden werden, dass er nur allgemein daran arbeitet, aber der Hauptunterschied ist, dass ''eigenen'' fehlt – jedoch ist dies keine Tatsachenänderung. Korrektur: Die Übersetzung sagt ''sur un PACS pour la Suisse'', der Deutsche sagt ''an einem eigenen PACS für die Schweiz''. ''Eigenen'' ist eine wichtige Nuance, aber keine Tatsachenänderung. Neubewertung: ok'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«altrimenti»: Der deutsche Satz sagt ''für Betroffene'', die Übersetzung lässt diesen Bezug weg und setzt ''altrimenti'' (sonst/anderenfalls), was eine andere Bedeutung ergibt.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«lavora ora a un PACS»: Der deutsche Satz sagt ''arbeitet zurzeit an einem eigenen PACS'', die Übersetzung lässt ''eigenen'' weg und verändert damit den Bezug.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:28+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:9790187d71520d4b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234143
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12639
+    outputTokens: 1627
+    seconds: 23.2
+    calls: 6
+    chf: 0.003179
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: 'Deutsches Wort in der Übersetzung: Pactes'
+      - check: german_word
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: 'Deutsches Wort in der Übersetzung: Pactes'
+      - check: german_word
+        level: fail
+        lang: it
+        text: teaser
+        sentence: 1
+        detail: 'Deutsches Wort in der Übersetzung: Pactes'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summary
+        sentence: 1
+        detail: 'Deutsches Wort in der Übersetzung: Pactes'
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 1
+        detail: 'Deutsches Wort in der Übersetzung: Pactes'
+      sentences: [fr.teaser.1, fr.summary.1, it.teaser.1, it.summary.1, it.summaryEasy.1]
+      changedSentences: 5

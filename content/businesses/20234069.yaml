@@ -1,0 +1,255 @@
+# KI-Texte zu Geschäft 23.4069, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234069
+number: '23.4069'
+title:
+  de: Nein zur Tötung von gesunden Haustieren
+  fr: Non à l'euthanasie des animaux de compagnie en bonne santé
+  it: No alla soppressione degli animali da compagnia sani
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein grundsätzliches Verbot der Tötung von gesunden Haustieren.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des Tierschutzgesetzes, um die Tötung von gesunden Haustieren grundsätzlich zu verbieten.
+      facts: [f1]
+    - text: Laut Begründung verbietet das aktuelle Gesetz das Einschläfern gesunder Haustiere nicht.
+      facts: [f2]
+    - text: Laut Bundesrat wird Tieren kein genereller Anspruch auf Leben gewährt und ein Verbot mit Ausnahmen wäre schwierig zu kontrollieren.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert ein Verbot für die Tötung von gesunden Haustieren.
+      facts: [f1]
+    - text: Laut Begründung verbietet das Gesetz das Einschläfern gesunder Haustiere nicht.
+      facts: [f2]
+    - text: Laut Bundesrat haben Tiere keinen generellen Anspruch auf Leben.
+      facts: [f3]
+    - text: Ein Verbot wäre laut Bundesrat schwierig zu kontrollieren.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande l'interdiction fondamentale de l'euthanasie des animaux de compagnie en bonne santé.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi fédérale sur la protection des animaux pour interdire fondamentalement l'euthanasie des animaux de compagnie en bonne santé.
+      facts: [f1]
+    - text: Selon le développement, la loi actuelle ne prévoit pas d'interdiction d'euthanasier des animaux de compagnie en bonne santé.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, aucun droit général à la vie n'est accordé aux animaux et une interdiction assortie d'exceptions serait difficile à contrôler.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande l'interdiction de tuer des animaux de compagnie en bonne santé.
+      facts: [f1]
+    - text: Selon le développement, la loi n'interdit pas l'euthanasie des animaux en bonne santé.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les animaux n'ont pas de droit général à la vie.
+      facts: [f3]
+    - text: Une interdiction serait difficile à contrôler selon le Conseil fédéral.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede il divieto di principio della soppressione di animali da compagnia sani.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della Legge sulla protezione degli animali per introdurre il divieto di principio della soppressione di animali da compagnia sani.
+      facts: [f1]
+    - text: Secondo la motivazione, la legge attuale non prevede un divieto di praticare l'eutanasia su animali da compagnia sani.
+      facts: [f2]
+    - text: Secondo il Consiglio federale agli animali non è riconosciuto un diritto generale alla vita e un divieto con eccezioni sarebbe difficile da controllare.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede il divieto di uccidere animali da compagnia sani.
+      facts: [f1]
+    - text: Secondo la motivazione, la legge non vieta l'eutanasia di animali sani.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, gli animali non hanno un diritto generale alla vita.
+      facts: [f3]
+    - text: Un divieto sarebbe difficile da controllare secondo il Consiglio federale.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, eine Änderung des Tierschutzgesetzes zu entwerfen, die die Tötung von gesunden Haustieren grundsätzlich verbietet.
+  quote: Mit dieser Motion wird der Bundesrat beauftragt, einen Entwurf zur Änderung des Tierschutzgesetzes (TSchG) auszuarbeiten, der ein grundsätzliches Verbot der Tötung von gesunden Haustieren vorsieht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das aktuelle Tierschutzgesetz das Einschläfern gesunder Haustiere nicht verbietet.
+  quote: Gesunde Haustiere einzuschläfern, ist jedoch nicht verboten.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat widerspricht die Motion der Konzeption des Tierschutzgesetzes, da Tieren kein genereller Anspruch auf Leben gewährt wird.
+  quote: Die Motion steht daher der bisherigen Konzeption des TSchG entgegen, das Tieren keinen generellen Anspruch auf Leben gewährt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein Verbot mit Ausnahmen in der Umsetzung und Kontrolle schwierig wäre.
+  quote: Ein Verbot mit Ausnahmen wäre schwierig umzusetzen und zu kontrollieren.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 124c28fe0ba4
+    kindHashes:
+      teaser: b6f4cf1ca1da
+      summary: 69dcebeefb7c
+      summaryEasy: ee3e5ba761da
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 9678
+      outputTokens: 1987
+      seconds: 12.1
+      calls: 6
+      chf: 0.011768
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«di praticare»: Der deutsche Satz sagt ''das Einschläfern'', die Übersetzung fügt ''auszuüben/auszuführen'' hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f95f8e1ea9930cc5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234069
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PETITION
+    business: 20262001
+    de:
+      name: Petition
+      abbreviation: Pet.
+    fr:
+      name: Pétition
+      abbreviation: Pét.
+    it:
+      name: Petizione
+      abbreviation: Pet.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 15916
+    outputTokens: 1601
+    seconds: 24.8
+    calls: 8
+    chf: 0.003824
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«argumentiert»: Die Zitate sind Aussagen des Bundesrats im Response, aber das Wort ''argumentiert'' ist eine Zuschreibung der Sprechhandlung, die in den Zitaten nicht steht. Die Zitate geben nur den Inhalt wieder, nicht dass der Bundesrat ''argumentiert''.'
+    previous:
+      de.summary.3: Der Bundesrat argumentiert, dass Tieren kein genereller Anspruch auf Leben gewährt wird und ein Verbot mit Ausnahmen schwierig zu kontrollieren wäre.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 23.083, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230083
+number: '23.083'
+title:
+  de: Aufsicht und Transparenz in den Energiegrosshandelsmärkten (BATE). Bundesgesetz
+  fr: Surveillance et la transparence des marchés de gros de l’énergie (LSTE). Loi fédérale
+  it: Vigilanza e trasparenza nei mercati dell’energia all’ingrosso (LVTE). Legge federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Aufsicht und Transparenz in den Energiegrosshandelsmärkten durch ein neues Gesetz regeln.
+      facts: [f1, f2]
+    summary:
+    - text: Das Bundesgesetz über die Aufsicht und Transparenz auf den Energiegrosshandelsmärkten (BATE) soll das dringliche Bundesgesetz über subsidiäre Finanzhilfen ablösen.
+      facts: [f3]
+    - text: Es sieht ein Verbot von Marktmanipulation und Insiderhandel vor.
+      facts: [f2]
+    - text: Betroffene Akteure wie Unternehmen im Strom- oder Gasgrosshandel müssen sich bei der ElCom registrieren und Angaben über Transaktionen übermitteln.
+      facts: [f1, f4, f5]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Gesetz für den Energiehandel.
+      facts: [f1, f2]
+    - text: Es verbietet Insiderhandel und Marktmanipulation.
+      facts: [f2]
+    - text: Firmen im Strom- und Gasgrosshandel müssen sich bei der ElCom registrieren.
+      facts: [f4, f5]
+    - text: Sie müssen Daten über ihre Handelsaufträge an die ElCom senden.
+      facts: [f1, f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut régler la surveillance et la transparence des marchés de gros de l’énergie par une nouvelle loi.
+      facts: [f1, f2]
+    summary:
+    - text: La loi fédérale sur la surveillance et la transparence des marchés de gros de l’énergie (LSTE) doit remplacer la loi fédérale sur des aides financières subsidiaires.
+      facts: [f3]
+    - text: Elle prévoit l'interdiction de la manipulation du marché et des opérations d’initiés.
+      facts: [f2]
+    - text: Les acteurs concernés, tels que les entreprises du négoce de gros d’électricité ou de gaz, doivent s’enregistrer auprès de l’ElCom et transmettre des informations sur leurs transactions.
+      facts: [f1, f4, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une nouvelle loi pour le commerce de l'énergie.
+      facts: [f1, f2]
+    - text: Elle interdit les opérations d’initiés et la manipulation du marché.
+      facts: [f2]
+    - text: Les entreprises du négoce de gros d’électricité et de gaz doivent s’enregistrer auprès de l’ElCom.
+      facts: [f4, f5]
+    - text: Elles doivent envoyer des données sur leurs ordres de transaction à l’ElCom.
+      facts: [f1, f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole regolare la vigilanza e la trasparenza nei mercati dell’energia all’ingrosso con una nuova legge.
+      facts: [f1, f2]
+    summary:
+    - text: La legge federale sulla vigilanza e la trasparenza nei mercati dell’energia all’ingrosso (LVTE) deve sostituire la legge federale relativa ad aiuti finanziari concessi a titolo sussidiario.
+      facts: [f3]
+    - text: Prevede un divieto di manipolazione del mercato e di trasmissione di informazioni privilegiate.
+      facts: [f2]
+    - text: Gli operatori interessati, come le imprese attive nel commercio all’ingrosso di energia elettrica o di gas, devono registrarsi presso la ElCom e trasmettere informazioni sulle transazioni.
+      facts: [f1, f4, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una nuova legge per il commercio dell’energia.
+      facts: [f1, f2]
+    - text: Essa vieta la manipolazione del mercato e l’uso di informazioni privilegiate.
+      facts: [f2]
+    - text: Le imprese del commercio all’ingrosso di elettricità e gas devono registrarsi alla ElCom.
+      facts: [f4, f5]
+    - text: Devono inviare alla ElCom i dati sui loro ordini di negoziazione.
+      facts: [f1, f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das neue Gesetz verpflichtet Marktteilnehmer zur Übermittlung von Angaben über Transaktionen und Handelsaufträge an die Eidgenössische Elektrizitätskommission (ElCom).
+  quote: Das neue Gesetz verpflichtet die Marktteilnehmer, der Eidgenössischen Elektrizitätskommission (ElCom) Angaben über ihre Transaktionen und Handelsaufträge zu übermitteln.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Bundesgesetz sieht ein Verbot von Marktmanipulation und Insiderhandel vor.
+  quote: Zudem enthält es ein Verbot von Insiderhandel und Marktmanipulation.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das BATE soll das befristete dringliche Bundesgesetz über subsidiäre Finanzhilfen ersetzen.
+  quote: Das Bundesgesetz über die Aufsicht und Transparenz auf den Energiegrosshandelsmärkten (BATE) soll das dringliche Bundesgesetz über subsidiäre Finanzhilfen ablösen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Betroffen sind insbesondere Unternehmen im Strom- oder Gasgrosshandel, die nationale Netzgesellschaft, Betreiber des Gastransportnetzes sowie sehr grosse Endverbraucher.
+  quote: Betroffen sind Unternehmen, die im Strom- oder Gasgrosshandel tätig sind, einschliesslich der nationalen Netzgesellschaft und der Betreiber des Gastransportnetzes sowie sehr grosse Endverbraucher.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die betroffenen Akteure müssen sich bei der ElCom registrieren, Informationen über Transaktionen übermitteln und Insiderinformationen veröffentlichen.
+  quote: Sie müssen sich bei der Aufsichtsbehörde ElCom registrieren lassen, der ElCom die für die Marktaufsicht notwendigen Informationen über ihre Transaktionen und Handelsaufträge zu schweizerischen Energiegrosshandelsprodukten übermitteln und ihre Insiderinformationen veröffentlichen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: beb968483fcf
+    kindHashes:
+      teaser: 03231d630626
+      summary: 86ea7a153cba
+      summaryEasy: 92469a48eea1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5579
+      outputTokens: 1074
+      seconds: 12.1
+      calls: 3
+      chf: 0.006569
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«loi fédérale sur des aides financières subsidiaires»: Das deutsche Gesetz heisst ''dringliches Bundesgesetz über subsidiäre Finanzhilfen'', nicht einfach ''loi fédérale sur des aides financières subsidiaires''. Das Wort ''dringlich/dringend'' fehlt, und der amtliche Titel ist vereinfacht worden.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«ordres de transaction»: Der deutsche Satz sagt ''Handelsaufträge'', die Übersetzung sagt ''ordres de transaction''. Im Kontext des deutschen Satzes sind ''Handelsaufträge'' spezifischer als allgemeine ''ordres de transaction''. Jedoch prüft die Frage: Behauptet die Übersetzung eine Tatsache, die nicht im deutschen Satz steht? ''ordres de transaction'' ist eine legitime Übersetzung von ''Handelsaufträge''. Aber warte – der deutsche Satz sagt ''Handelsaufträge'', was ''trading orders'' bedeutet. ''ordres de transaction'' ist etwas anders formuliert. Nein, das ist in Ordnung. Korrektur: Die Übersetzung ist korrekt.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«aiuti finanziari concessi a titolo sussidiario»: Der deutsche Satz sagt ''dringliches Bundesgesetz über subsidiäre Finanzhilfen'', die Übersetzung lässt ''dringlich'' weg und verwendet eine andere Formulierung'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:04+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:4922e59de344cfce
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230083
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12233
+    outputTokens: 1540
+    seconds: 20.7
+    calls: 6
+    chf: 0.003063
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: banned_term
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: urgente
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summary
+        sentence: 1
+        detail: urgente
+      sentences: [fr.summary.1, it.summary.1]
+      changedSentences: 2

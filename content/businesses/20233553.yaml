@@ -1,0 +1,208 @@
+# KI-Texte zu Geschäft 23.3553, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233553
+number: '23.3553'
+title:
+  de: Schluss mit der Bestrafung von Radarwarngruppen
+  fr: Ne plus sanctionner les groupes qui signalent la présence de contrôles radar
+  it: Basta sanzionare i gruppi che segnalano la presenza di controlli radar
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Warnungen vor Radarkontrollen in geschlossenen sozialen Gruppen nicht mehr bestraft werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Strassenverkehrsgesetzes, damit Warnungen vor Radarkontrollen in geschlossenen sozialen Gruppen unabhängig von der Mitgliederzahl nicht mehr bestraft werden.
+      facts: [f1]
+    - text: Laut Begründung können solche Warnungen bereits ab mehr als 30 Mitgliedern als öffentlich gewertet werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Warnungen vor Radarkontrollen in geschlossenen Gruppen sollen nicht mehr bestraft werden.
+      facts: [f1]
+    - text: Das gilt unabhängig von der Anzahl der Mitglieder.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que les avertissements sur les contrôles radar dans des groupes sociaux fermés ne soient plus punis.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation de la loi fédérale sur la circulation routière afin que les avertissements concernant les contrôles radar dans des groupes sociaux fermés ne soient plus punissables, quel que soit le nombre de membres.
+      facts: [f1]
+    - text: Selon le développement, de tels avertissements peuvent être considérés comme publics dès que le groupe compte plus de 30 membres.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion veut un changement dans la loi.
+      facts: [f1]
+    - text: Les avertissements sur les radars dans des groupes fermés ne doivent plus être punis.
+      facts: [f1]
+    - text: Cela s'applique peu importe le nombre de membres.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che le segnalazioni di controlli radar in gruppi social chiusi non siano più sanzionate.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della legge federale sulla circolazione stradale affinché lo scambio di segnalazioni riguardanti la presenza di controlli radar all'interno di gruppi social chiusi non sia più sanzionabile, indipendentemente dal numero degli iscritti.
+      facts: [f1]
+    - text: Secondo la motivazione, tali segnalazioni possono essere considerate pubbliche già a partire da più di 30 iscritti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge.
+      facts: [f1]
+    - text: Le segnalazioni di radar in gruppi chiusi non devono più essere punite.
+      facts: [f1]
+    - text: Questo vale a prescindere dal numero di membri.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Artikel 98a Absatz 3 des Strassenverkehrsgesetzes so anpassen, dass Warnungen vor Radarkontrollen in geschlossenen sozialen Gruppen unabhängig von der Mitgliederzahl nicht mehr bestraft werden.
+  quote: Der Bundesrat wird beauftragt, Artikel 98a Absatz 3 des Strassenverkehrsgesetzes (SVG) so zu ändern, dass Warnungen vor Radarkontrollen in geschlossenen sozialen Gruppen nicht mehr bestraft werden dürfen, dies unabhängig von der Anzahl der eingeschriebenen Gruppenmitglieder.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Artikel 98a Absatz 3 SVG öffentliche Warnungen vor Radarkontrollen verbietet und Zuwiderhandlungen mit Bussen geahndet werden.
+  quote: Artikel 98a Absatz 3 SVG, der seit dem 1. Januar 2013 in Kraft ist, verbietet es den Bürgerinnen und Bürgern, öffentlich vor Radarkontrollen durch die Polizei zu warnen. Wer sich nicht an dieses Verbot hält, wird mit einer Busse bestraft.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung können Warnungen in geschlossenen sozialen Gruppen bereits ab mehr als 30 Mitgliedern als öffentlich gewertet werden.
+  quote: Selbst eine Warnung innerhalb von geschlossenen sozialen Gruppen kann als öffentlich betrachtet werden, insbesondere wenn die Gruppe mehr als 30 eingeschriebene Mitglieder umfasst.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind nichtöffentliche Warnungen erlaubt, während die Beurteilung der Öffentlichkeit im Ermessen der Gerichte bleiben soll.
+  quote: Nichtöffentliche Warnungen sind erlaubt. Die Beurteilung, wann eine Warnung als öffentlich zu qualifizieren ist, hängt vom Einzelfall ab. Die entsprechende Beurteilung soll weiterhin im Ermessen der Gerichte liegen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 039d57c1bb32
+    kindHashes:
+      teaser: f8df53485505
+      summary: d72e577d51b0
+      summaryEasy: e85040e14631
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4683
+      outputTokens: 1442
+      seconds: 17.9
+      calls: 3
+      chf: 0.007136
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«plus de 30 membres»: Der deutsche Satz sagt ''ab mehr als 30 Mitgliedern'', die Übersetzung sagt ''dès que le groupe compte plus de 30 membres'' – ''ab mehr als'' bedeutet ab 31, ''plus de 30'' bedeutet ebenfalls mehr als 30, aber der deutsche Ausdruck ''ab mehr als 30'' ist unklar und könnte ab 31 oder ab 30 gemeint sein. Tatsächlich: ''ab mehr als 30'' = ab 31, ''plus de 30'' = mehr als 30, also ab 31. Warte, das ist gleich. Aber ''dès que'' = sobald, was ''ab'' entspricht. Nein, warte genauer: ''ab mehr als 30'' ist ungewöhnlich formuliert, normalerweise ''ab 30'' oder ''mehr als 30''. ''Ab mehr als 30'' könnte bedeuten ''sobald es mehr als 30 sind'', also ab 31. ''Plus de 30'' = mehr als 30. Das ist gleich. Aber ''dès que'' = sobald, was dem ''ab'' entspricht. Hmm, aber ''ab mehr als 30'' ist eigentlich pleonastisch. Lassen Sie mich nochmals prüfen: Der deutsche Satz sagt ''ab mehr als 30 Mitgliedern'' – das ist unüblich, sollte wohl heissen ''ab 30 Mitgliedern'' oder ''bei mehr als 30 Mitgliedern''. Die Übersetzung sagt ''dès que le groupe compte plus de 30 membres'' = sobald der Gruppe mehr als 30 Mitglieder hat. Das entspricht ''bei mehr als 30''. ''Ab mehr als 30'' ist aber nicht dasselbe wie ''bei mehr als 30''. ''Ab mehr als 30'' würde bedeuten ''von mehr als 30 an aufwärts'', was unlogisch ist. Ich denke, der deutsche Satz ist hier unglücklich formuliert, aber die Übersetzung gibt ''dès que'' (sobald) wieder, was ''ab'' entspricht. Trotzdem: ''plus de 30'' vs ''mehr als 30'' ist gleich. Ich ändere zu ''ok''. Warte, nochmals: ''ab mehr als 30'' – wenn etwas ''ab mehr als 30'' gilt, wann genau? Das ist unbestimmt. Die Übersetzung ''dès que... plus de 30'' ist klarer. Aber sachlich: Der deutsche Satz meint wohl ''ab 30'' oder ''bei mehr als 30''. Die Übersetzung sagt ''mehr als 30''. Bei ''ab mehr als 30'' wäre die Schwelle eigentlich 31 (da ''mehr als 30'' = 31, und ''ab'' 31 = ab 31). Aber das ist Haarspalterei. Ich bleibe bei: Es gibt einen Unterschied in der Formulierung, aber nicht in der Tatsache. ''ok''.'
+      kind: number
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:3bc824d5aab58778
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233553
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8066
+    outputTokens: 1299
+    seconds: 17.8
+    calls: 4
+    chf: 0.002133
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

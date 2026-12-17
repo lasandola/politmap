@@ -1,0 +1,305 @@
+# KI-Texte zu Geschäft 23.072, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230072
+number: '23.072'
+title:
+  de: Movetiagesetz
+  fr: Loi sur Movetia
+  it: Legge Movetia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die nationale Agentur Movetia in eine selbständige öffentlich-rechtliche Anstalt umwandeln.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, die nationale Agentur Movetia in eine selbständige öffentlich-rechtliche Anstalt umzuwandeln.
+      facts: [f1]
+    - text: Damit sollen die Anforderungen an die Corporate Governance besser entsprochen werden.
+      facts: [f2]
+    - text: Movetia fördert nationale und internationale Aktivitäten für Austausch, Mobilität und Kooperation in allen Bildungsbereichen.
+      facts: [f3]
+    - text: Die Organisation soll künftig der Aufsicht des Bundesrates sowie der Oberaufsicht des Parlaments unterstehen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will die Agentur Movetia ändern.
+      facts: [f1]
+    - text: Sie soll eine selbständige öffentlich-rechtliche Anstalt werden.
+      facts: [f1]
+    - text: Movetia fördert den Austausch in allen Bildungsbereichen.
+      facts: [f3]
+    - text: Das Ziel ist eine bessere Organisation der Führung.
+      facts: [f2]
+    - text: Der Bundesrat und das Parlament sollen die Aufsicht haben.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut transformer l'agence nationale Movetia en établissement autonome de droit public.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention de transformer l'agence nationale Movetia en établissement autonome de droit public.
+      facts: [f1]
+    - text: L'objectif est de mieux répondre aux exigences du gouvernement d'entreprise.
+      facts: [f2]
+    - text: Movetia encourage les activités nationales et internationales en matière d'échanges, de mobilité et de coopération dans tous les domaines de la formation.
+      facts: [f3]
+    - text: L'organisation devrait désormais être soumise à la surveillance du Conseil fédéral ainsi qu'à la haute surveillance du Parlement.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier l'agence Movetia.
+      facts: [f1]
+    - text: Elle doit devenir un établissement autonome de droit public.
+      facts: [f1]
+    - text: Movetia encourage les échanges dans tous les domaines de la formation.
+      facts: [f3]
+    - text: Le but est une meilleure organisation de la direction.
+      facts: [f2]
+    - text: Le Conseil fédéral et le Parlement doivent assurer la surveillance.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole trasformare l'agenzia nazionale Movetia in un istituto indipendente di diritto pubblico.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende trasformare l'agenzia nazionale Movetia in un istituto indipendente di diritto pubblico.
+      facts: [f1]
+    - text: L'obiettivo è rispondere meglio ai requisiti del governo d'impresa.
+      facts: [f2]
+    - text: Movetia promuove attività nazionali e internazionali di scambio, mobilità e cooperazione in tutti gli ambiti formativi.
+      facts: [f3]
+    - text: L'organizzazione dovrà in futuro essere soggetta alla vigilanza del Consiglio federale e all'alta vigilanza del Parlamento.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole cambiare l'agenzia Movetia.
+      facts: [f1]
+    - text: Deve diventare un istituto indipendente di diritto pubblico.
+      facts: [f1]
+    - text: Movetia promuove lo scambio in tutti gli ambiti formativi.
+      facts: [f3]
+    - text: L'obiettivo è una migliore organizzazione della gestione.
+      facts: [f2]
+    - text: Il Consiglio federale e il Parlamento devono avere la vigilanza.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die nationale Agentur Movetia in eine selbständige öffentlich-rechtliche Anstalt umzuwandeln.
+  quote: Movetia soll in eine selbständige öffentlich-rechtliche Anstalt umgewandelt werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziel der Umwandlung ist eine bessere Entsprechung der Anforderungen an die Corporate Governance.
+  quote: Damit soll den Anforderungen der Corporate Governance besser entsprochen werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Movetia setzt Fördermassnahmen von Bund und Kantonen für Mobilität und Austausch in allen Bildungsbereichen um.
+  quote: Die Organisation fördert und unterstützt nationale und internationale Aktivitäten für Austausch, Mobilität und Kooperation in allen Bildungsbereichen, von der Primar- bis zur Tertiärstufe sowie in der Erwachsenenbildung und im ausserschulischen Bereich.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Als öffentlich-rechtliche Anstalt soll Movetia der Aufsicht des Bundesrates sowie der Oberaufsicht des Parlaments unterstehen.
+  quote: Als dezentrale Verwaltungseinheit soll sie künftig der direkten Aufsicht durch den Bundesrat und der Oberaufsicht des Parlaments unterstehen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das neue Gesetz soll voraussichtlich Anfang 2025 in Kraft treten.
+  quote: Das neue Movetiagesetz tritt voraussichtlich Anfang 2025 in Kraft.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 405e9f25c634
+    kindHashes:
+      teaser: 22781ef4fbeb
+      summary: 8596981bef42
+      summaryEasy: 68ff6182e1c4
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10251
+      outputTokens: 2620
+      seconds: 30.6
+      calls: 6
+      chf: 0.014011
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«modifier»: Der deutsche Satz sagt ''ändern'' im Sinne von umwandeln/verändern der Rechtsform, nicht nur ''modifier'' allgemein; der Kontext des ganzen Geschäfts macht klar, dass es um die Umwandlung in eine öffentlich-rechtliche Anstalt geht, was ''modifier'' als vageren Begriff nicht präzise genug wiedergibt. Allerdings: ''ändern'' und ''modifier'' sind auf dieser Abstraktionsebene äquivalent. Bei genauerer Prüfung: ''ändern'' im Deutschen ist im Kontext des Geschäfts ''umwandeln'', was im Französischen ''transformer'' wäre. ''Modifier'' ist ungenauer, aber keine Tatsachenänderung. Doch der deutsche Satz sagt ''ändern'', nicht ''umwandeln''. → ok'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«devono avere la vigilanza»: Der deutsche Satz sagt, Bundesrat und Parlament sollen die Aufsicht haben (Unterstellung), nicht dass sie die Aufsicht ausüben sollen (aktiv ''haben''). Die Übersetzung verdreht die Richtung: Movetia untersteht der Aufsicht, nicht Bundesrat und Parlament haben aktiv die Aufsicht.'
+      kind: direction
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:51+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:3b11b36dcfcc4bb5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230072
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13993
+    outputTokens: 1484
+    seconds: 24.1
+    calls: 7
+    chf: 0.003392
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«von Bund und Kantonen»: Die Zitate nennen keine Kantone als Auftraggeber oder Förderer; es geht um nationale und internationale Aktivitäten ohne Erwähnung von Kantonen.'
+    previous:
+      de.summary.3: Movetia setzt Fördermassnahmen von Bund und Kantonen für Mobilität und Austausch in allen Bildungsbereichen um.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]

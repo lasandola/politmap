@@ -1,0 +1,262 @@
+# KI-Texte zu Geschäft 23.480, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230480
+number: '23.480'
+title:
+  de: Gewalt gegen Frauen. Denken wir zuerst an die Opfer
+  fr: Violence contre les femmes. Penser aux victimes d'abord
+  it: Violenza contro le donne. Pensare innanzitutto alle vittime
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt höhere Strafen für bestimmte Straftaten gegen Frauen.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Die parlamentarische Initiative sieht Änderungen im Schweizerischen Strafgesetzbuch vor.
+      facts: [f1]
+    - text: Bestimmte Straftaten gegen Frauen sollen unter Bedingungen mit Freiheitsstrafen von sechs Monaten bis zu zehn Jahren bestraft werden.
+      facts: [f1]
+    - text: Bei schweren Körperverletzungen an weiblichen Opfern wird eine Freiheitsstrafe von einem Jahr bis zu zwanzig Jahren gefordert.
+      facts: [f2]
+    - text: Tätlichkeiten an weiblichen Opfern sollen von Amtes wegen verfolgt und mit mindestens sechs Monaten Freiheitsstrafe bestraft werden.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Strafgesetz ändern.
+      facts: [f1]
+    - text: Bestimmte Taten gegen Frauen sollen härter bestraft werden.
+      facts: [f1]
+    - text: Die Strafe soll sechs Monate bis zehn Jahre Gefängnis sein.
+      facts: [f1]
+    - text: Bei schweren Körperverletzungen soll die Strafe ein bis zwanzig Jahre sein.
+      facts: [f2]
+    - text: Tätlichkeiten gegen Frauen sollen mindestens sechs Monate Gefängnis bedeuten.
+      facts: [f3]
+    - text: Diese Taten sollen automatisch vom Staat verfolgt werden.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des peines plus élevées pour certains crimes contre les femmes.
+      facts: [f1, f2, f3]
+    summary:
+    - text: L'initiative parlementaire prévoit des modifications du Code pénal suisse.
+      facts: [f1]
+    - text: Certains crimes contre les femmes seraient, sous certaines conditions, punis de peines privatives de liberté de six mois à dix ans.
+      facts: [f1]
+    - text: En cas de lésions corporelles graves chez des victimes féminines, une peine privative de liberté d'un an à vingt ans est demandée.
+      facts: [f2]
+    - text: Les voies de fait contre des victimes féminines seraient poursuivies d'office et punies d'une peine privative de liberté d'au moins six mois.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer le Code pénal.
+      facts: [f1]
+    - text: Certains actes contre les femmes seraient punis plus sévèrement.
+      facts: [f1]
+    - text: La peine serait de six mois à dix ans de prison.
+      facts: [f1]
+    - text: Pour des lésions corporelles graves, la peine serait d'un à vingt ans.
+      facts: [f2]
+    - text: Les voies de fait contre les femmes signifieraient au moins six mois de prison.
+      facts: [f3]
+    - text: Ces actes seraient automatiquement poursuivis par l'État.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede pene più elevate per determinati reati contro le donne.
+      facts: [f1, f2, f3]
+    summary:
+    - text: L'iniziativa parlamentare prevede modifiche al Codice penale svizzero.
+      facts: [f1]
+    - text: Determinati reati contro le donne dovrebbero essere puniti, a certe condizioni, con pene detentive da sei mesi fino a dieci anni.
+      facts: [f1]
+    - text: In caso di lesioni personali gravi a vittime donne, viene richiesta una pena detentiva da un anno fino a vent'anni.
+      facts: [f2]
+    - text: Le vie di fatto contro vittime donne dovrebbero essere perseguite d'ufficio e punite con almeno sei mesi di pena detentiva.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare il codice penale.
+      facts: [f1]
+    - text: Certi reati contro le donne devono avere pene più severe.
+      facts: [f1]
+    - text: La pena deve essere da sei mesi a dieci anni di prigione.
+      facts: [f1]
+    - text: Per lesioni gravi la pena deve essere da un a vent'anni.
+      facts: [f2]
+    - text: Le vie di fatto contro le donne devono significare almeno sei mesi di prigione.
+      facts: [f3]
+    - text: Questi reati devono essere perseguiti automaticamente dallo Stato.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, das Schweizerische Strafgesetzbuch so zu ändern, dass Straftaten gegen Frauen unter bestimmten Bedingungen mit Freiheitsstrafen von sechs Monaten bis zu zehn Jahren bestraft werden.
+  quote: Wer eine Straftat nach Artikel 124 oder eine Straftat nach Artikel 125 Absatz 1, 127, 128, 129, 133 oder 134 an einer Frau begeht, sofern das Opfer einen Angriff von einer gewissen Schwere auf seine körperliche oder psychische Unversehrtheit erleidet, wird mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren bestraft.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei schweren Körperverletzungen an weiblichen Opfern soll eine Freiheitsstrafe von einem Jahr bis zu zwanzig Jahren vorgesehen sein.
+  quote: Hat das weibliche Opfer schwere Körperverletzungen im Sinne von Artikel 122 oder von Artikel 125 Absatz 2 erlitten, so wird der Täter mit Freiheitsstrafe von einem Jahr bis zu zwanzig Jahren bestraft.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Tätlichkeiten an weiblichen Opfern sollen von Amtes wegen verfolgt und mit einer Freiheitsstrafe von mindestens sechs Monaten bestraft werden.
+  quote: Hat das weibliche Opfer Tätlichkeiten im Sinne von Artikel 126 erlitten, so wird der Täter von Amtes wegen verfolgt und mit Freiheitsstrafe nicht unter sechs Monaten bestraft.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung kritisiert, dass die kurze Dauer einer Vergewaltigung laut Bundesgericht ein Grund für eine Strafmilderung sein kann.
+  quote: In einem Urteil vom 22. November 2023 hält das Bundesgericht fest, dass die «relativ kurze» Dauer einer Vergewaltigung ein Grund für eine Strafmilderung sein kann.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung werden gegen Ersttäter bei Vergewaltigungen oft Geldstrafen verhängt, wodurch sie einer Gefängnisstrafe entgehen können.
+  quote: Heute kann ein Täter, der der Vergewaltigung für schuldig befunden wurde, noch immer einer Gefängnisstrafe entkommen, da gegen Ersttäter oft Geldstrafen verhängt werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: de105d9d16ba
+    kindHashes:
+      teaser: 40598dfdd960
+      summary: 34221746b066
+      summaryEasy: 78aba66dcffa
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5867
+      outputTokens: 1179
+      seconds: 5.1
+      calls: 3
+      chf: 0.007057
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«par l''État»: Der deutsche Satz sagt ''vom Staat verfolgt'', die Übersetzung sagt ''par l''État'' (vom Staat). Im Kontext des Geschäfts geht es um ''von Amtes wegen'' (d''office), nicht um den Staat als Akteur im Gegensatz zu Privatklage. ''Automatisch vom Staat'' ist eine Vereinfachung, die den Akteur verschiebt: ''von Amtes wegen'' bedeutet, dass die Strafverfolgungsbehörden ohne Anzeige tätig werden, nicht dass der Staat als solcher handelt.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«dallo Stato»: Der deutsche Satz sagt ''automatisch verfolgt'', nicht spezifisch ''vom Staat'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:08+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:b6c82334930bd5bf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230480
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  usage:
+    inputTokens: 8128
+    outputTokens: 1652
+    seconds: 20.0
+    calls: 4
+    chf: 0.002286
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

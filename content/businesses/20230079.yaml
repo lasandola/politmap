@@ -1,0 +1,349 @@
+# KI-Texte zu Geschäft 23.079, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230079
+number: '23.079'
+title:
+  de: Flugpassagierdatengesetz
+  fr: Loi sur les données relatives aux passagers aériens
+  it: Legge sui dati dei passeggeri aerei
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will mit dem Flugpassagierdatengesetz ein nationales PNR-System zur Bekämpfung von Schwerstkriminalität einrichten.
+      facts: [f1]
+    summary:
+    - text: Das Gesetz regelt die Übermittlung von Flugpassagierdaten durch Fluggesellschaften an die Behörden sowie deren Bearbeitung.
+      facts: [f2]
+    - text: Die Daten gehen an eine neue Passenger Information Unit im Bundesamt für Polizei, die ab 2025 aufgebaut werden soll.
+      facts: [f3]
+    - text: Je nach Vorliegen von Anhaltspunkten für Schwerstkriminalität beträgt die Speicherdauer maximal sechs Monate oder fünf Jahre.
+      facts: [f4, f5]
+    - text: Der Eidgenössische Datenschutzbeauftragte beaufsichtigt die Einhaltung des Datenschutzes.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Gesetz für Flugpassagierdaten.
+      facts: [f1]
+    - text: Fluggesellschaften geben Daten an die Behörden weiter.
+      facts: [f2]
+    - text: Das Bundesamt für Polizei baut dafür ab 2025 eine neue Einheit auf.
+      facts: [f3]
+    - text: Daten ohne Anhaltspunkte für Verbrechen werden maximal sechs Monate gespeichert.
+      facts: [f4]
+    - text: Bei Anhaltspunkten für Schwerstkriminalität ist die Dauer maximal fünf Jahre.
+      facts: [f5]
+    - text: Der Eidgenössische Datenschutzbeauftragte kontrolliert den Datenschutz.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut créer un système PNR national pour lutter contre la grande criminalité.
+      facts: [f1]
+    summary:
+    - text: La loi régit la communication de données relatives aux passagers aériens par les compagnies aériennes aux autorités ainsi que leur traitement.
+      facts: [f2]
+    - text: Les données sont transmises à une nouvelle unité d'information passagers au sein de l'Office fédéral de la police (fedpol), qui doit être créée dès 2025.
+      facts: [f3]
+    - text: Selon la présence d'indices de grande criminalité, la durée de conservation est de six mois ou de cinq ans au maximum.
+      facts: [f4, f5]
+    - text: Le Préposé fédéral à la protection des données et à la transparence veille au respect de la protection des données.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une nouvelle loi sur les données des passagers aériens.
+      facts: [f1]
+    - text: Les compagnies aériennes transmettent des données aux autorités.
+      facts: [f2]
+    - text: L'Office fédéral de la police crée une nouvelle unité dès 2025.
+      facts: [f3]
+    - text: Les données sans indices de crimes sont gardées six mois maximum.
+      facts: [f4]
+    - text: En cas d'indices de grande criminalité, la durée est de cinq ans maximum.
+      facts: [f5]
+    - text: Le Préposé fédéral à la protection des données contrôle la protection des données.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole istituire un sistema PNR nazionale per combattere la criminalità grave con la Legge sui dati dei passeggeri aerei.
+      facts: [f1]
+    summary:
+    - text: La legge disciplina la comunicazione dei dati dei passeggeri aerei da parte delle compagnie aeree alle autorità e il loro trattamento.
+      facts: [f2]
+    - text: I dati saranno trasmessi a una nuova unità d'informazione sui passeggeri presso l'Ufficio federale di polizia, che dovrebbe essere istituita a partire dal 2025.
+      facts: [f3]
+    - text: A seconda della presenza di indizi di criminalità grave, la durata di conservazione è di massimo sei mesi o cinque anni.
+      facts: [f4, f5]
+    - text: L'Incaricato federale della protezione dei dati e della trasparenza vigila sul rispetto della protezione dei dati.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una nuova legge per i dati dei passeggeri aerei.
+      facts: [f1]
+    - text: Le compagnie aeree trasmettono i dati alle autorità.
+      facts: [f2]
+    - text: L'Ufficio federale di polizia crea per questo una nuova unità dal 2025.
+      facts: [f3]
+    - text: I dati senza indizi di reati sono conservati per massimo sei mesi.
+      facts: [f4]
+    - text: In caso di indizi di criminalità grave, la durata è di massimo cinque anni.
+      facts: [f5]
+    - text: L'Incaricato federale della protezione dei dati e della trasparenza controlla la protezione dei dati.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Flugpassagierdatengesetz ermöglicht der Schweiz die Einrichtung eines nationalen PNR-Systems zur Bekämpfung von Terrorismus und Schwerstkriminalität.
+  quote: Dank dieser Gesetzesgrundlage wird die Schweiz ein nationales PNR-System (Passenger Name Records) einrichten können. Das neue Gesetz wird dazu beitragen, Terrorismus und andere Schwerstkriminalität zu bekämpfen und den Wirtschaftsstandort Schweiz zu schützen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Gesetz regelt die Übermittlung von Flugpassagierdaten durch Fluggesellschaften an die Behörden sowie deren Bearbeitung.
+  quote: Das neue Gesetz regelt die Bekanntgabe von Flugpassagierdaten durch schweizerische und ausländische Fluggesellschaften an die Behörden, sowie die Bearbeitung dieser Daten zum Zweck der Bekämpfung von Terrorismus und anderer Schwerstkriminalität.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Daten werden an eine neue Passenger Information Unit (PIU) im Bundesamt für Polizei (fedpol) übermittelt, die ab 2025 aufgebaut werden soll.
+  quote: Die PNR-Daten sollen künftig an die neu zu schaffende Passenger Information Unit (PIU) im Bundesamt für Polizei (fedpol) gehen. Die Schweizer PIU soll ab 2025 aufgebaut werden und ab 2026 schrittweise in Betrieb gehen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Daten ohne objektive Anhaltspunkte für Schwerstkriminalität dürfen maximal sechs Monate gespeichert werden und werden nach einem Monat pseudonymisiert.
+  quote: So dürfen Daten, die keine objektiven Anhaltspunkte für Terrorismus oder andere Schwerstkriminalität aufweisen, nicht länger als sechs Monate gespeichert werden. Diese Daten werden zudem bereits nach einem Monat pseudonymisiert.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Bei Vorliegen objektiver Anhaltspunkte für Terrorismus oder Schwerstkriminalität beträgt die maximale Speicherdauer fünf Jahre.
+  quote: Weisen die Daten hingegen objektive Anhaltspunkte für Terrorismus oder andere Schwerstkriminalität auf, dürfen sie maximal fünf Jahre gespeichert werden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Eidgenössische Datenschutzbeauftragte (EDÖB) beaufsichtigt nach Inkrafttreten des Gesetzes die Einhaltung des Datenschutzes.
+  quote: Nach Inkrafttreten des Gesetzes wird die Einhaltung des Datenschutzes vom Eidgenössischen Datenschutzbeauftragten - EDÖB - beaufsichtigt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: aa4271237944
+    kindHashes:
+      teaser: f6a34c147b89
+      summary: b3bbf14ea39a
+      summaryEasy: a50b4c1825e6
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6002
+      outputTokens: 1702
+      seconds: 21.4
+      calls: 3
+      chf: 0.008707
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«dès 2025»: Der deutsche Satz sagt ''ab 2025'', nicht ''dès 2025'' im Sinne einer festen Deadline; ''dès'' kann als ''frühestens ab'' verstanden werden, was der deutschen Bedeutung entspricht. Aber ''dès'' impliziert stärker ''sobald wie möglich ab''. Prüfung: ''ab 2025'' = ''à partir de 2025'', ''dès 2025'' ist akzeptabel als Übersetzung. Tatsächlich ist ''dès 2025'' eine korrekte Übersetzung von ''ab 2025''. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«sans indices de crimes»: Der deutsche Satz sagt ''Daten ohne Anhaltspunkte für Verbrechen'', die Übersetzung sagt ''sans indices de crimes''. ''Verbrechen'' ist im Deutschen ein engerer Begriff als ''crimes'' im Französischen; im Kontext des Gesetzes geht es aber um ''Schwerstkriminalität'' bzw. die Gegenüberstellung im Gesamtzusammenhang. Die Übersetzung verwischt die Differenzierung zwischen allgemeinen Verbrechen und Schwerstkriminalität, die im deutschen Text durch ''Verbrechen'' vs. ''Schwerstkriminalität'' besteht. Allerdings: Im konkreten Satz steht nur ''Verbrechen'', nicht ''Schwerstkriminalität''. Prüfung: ''Verbrechen'' = ''crimes'' ist korrekt. Kein Befund.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«senza indizi di reati»: Der deutsche Satz sagt ''Daten ohne Anhaltspunkte für Verbrechen'', die Übersetzung sagt ''senza indizi di reati'' (ohne Hinweise auf Straftaten). ''Verbrechen'' ist im deutschen Recht ein schwereres Delikt als ''Straftaten'' allgemein, aber ''reati'' deckt beides ab. Allerdings: Der deutsche Satz sagt ''Verbrechen'', die Übersetzung sagt ''reati'' (Straftaten), was weiter ist. Doch der Kontext des Gesetzes ist ''Schwerstkriminalität''. Wichtiger: Der deutsche Satz in summaryEasy.4 ist verkürzt gegenüber summary.3, wo es um ''Anhaltspunkte für Schwerstkriminalität'' geht. Die Übersetzung ''reati'' (Straftaten) ist weiter als ''Verbrechen''. Aber eigentlich ist der deutsche summaryEasy-Satz selbst verkürzt. Prüfung: ''Verbrechen'' ≠ ''reati'' (Straftaten allgemein). Der deutsche Satz sagt ''Verbrechen'', die Übersetzung sagt ''reati''. Das ist eine andere Tatsache.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:04+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:898f50de0e7a5de5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230079
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: drafts.competentOffices.office
+    key: '1121054'
+    business: 20230039
+    de:
+      name: Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter
+      abbreviation: EDÖB
+    fr:
+      name: Préposé fédéral à la protection des données et à la transparence
+      abbreviation: PFPDT
+    it:
+      name: Incaricato federale della protezione dei dati e della trasparenza
+      abbreviation: IFPDT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11214
+    outputTokens: 1797
+    seconds: 26.3
+    calls: 4
+    chf: 0.002962
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,352 @@
+# KI-Texte zu Geschäft 23.066, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230066
+number: '23.066'
+title:
+  de: Foltergütergesetz
+  fr: Loi sur les biens utilisés pour la torture
+  it: Legge sugli strumenti di tortura
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Handel mit Gütern für Folter oder die Todesstrafe strenger kontrollieren.
+      facts: [f1]
+    summary:
+    - text: Das Foltergütergesetz soll eine Europaratsempfehlung vom 31. März 2021 umsetzen.
+      facts: [f2]
+    - text: Güter ohne andere praktische Verwendung als Folter oder Todesstrafe sollen in ihrer Einfuhr, Ausfuhr und Durchfuhr verboten werden.
+      facts: [f3]
+    - text: Güter mit Doppelausnutzung sollen bei der Ausfuhr aus der Schweiz neu einer Bewilligungspflicht unterliegen.
+      facts: [f5]
+    - text: Zudem will der Bundesrat die Bereitstellung technischer Hilfe und die Bewerbung solcher Güter untersagen sowie die Exportkontrolle von Arzneimitteln für Hinrichtungen überführen.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Der Bundesrat will den Handel mit Gütern für Folter oder Todesstrafe strenger kontrollieren.
+      facts: [f1]
+    - text: Es setzt eine Empfehlung vom Europarat vom 31. März 2021 um.
+      facts: [f2]
+    - text: Güter nur für Folter oder Todesstrafe sollen verboten werden.
+      facts: [f3]
+    - text: Das gilt für die Einfuhr, Ausfuhr und Durchfuhr.
+      facts: [f3]
+    - text: Technische Hilfe und Werbung für diese Güter sollen verboten werden.
+      facts: [f4]
+    - text: Güter mit zwei Nutzungen brauchen neu eine Bewilligung für den Export.
+      facts: [f5]
+    - text: Die Kontrolle von Medikamenten für Hinrichtungen soll in das neue Gesetz.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut contrôler plus strictement le commerce de biens destinés à la torture ou à la peine capitale.
+      facts: [f1]
+    summary:
+    - text: La loi sur les biens utilisés pour la torture doit mettre en œuvre la recommandation du Conseil de l'Europe du 31 mars 2021.
+      facts: [f2]
+    - text: L'importation, l'exportation et le transit de biens n'ayant aucune autre utilisation pratique que la torture ou la peine capitale doivent être interdits.
+      facts: [f3]
+    - text: Les biens à double usage doivent désormais être soumis à une obligation d'autorisation lors de l'exportation hors de Suisse.
+      facts: [f5]
+    - text: De plus, le Conseil fédéral veut interdire la fourniture d'une assistance technique et la promotion de tels biens, ainsi que transférer le contrôle de l'exportation de médicaments pour les exécutions.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut contrôler plus strictement le commerce de biens pour la torture ou la peine capitale.
+      facts: [f1]
+    - text: Elle met en œuvre une recommandation du Conseil de l'Europe du 31 mars 2021.
+      facts: [f2]
+    - text: Les biens servant uniquement à la torture ou à la peine capitale doivent être interdits.
+      facts: [f3]
+    - text: Cela concerne l'importation, l'exportation et le transit.
+      facts: [f3]
+    - text: L'assistance technique et la promotion de ces biens doivent être interdites.
+      facts: [f4]
+    - text: Les biens à double usage ont désormais besoin d'une autorisation pour l'exportation.
+      facts: [f5]
+    - text: Le contrôle des médicaments pour les exécutions doit être intégré à la nouvelle loi.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole controllare più severamente il commercio di merci per la tortura o la pena di morte.
+      facts: [f1]
+    summary:
+    - text: La legge sugli strumenti di tortura deve attuare una raccomandazione del Consiglio d'Europa del 31 marzo 2021.
+      facts: [f2]
+    - text: Le merci senza altro impiego pratico che non la tortura o la pena di morte devono essere vietate nell'importazione, nell'esportazione e nel transito.
+      facts: [f3]
+    - text: Le merci a doppio uso devono essere soggette a un nuovo obbligo di autorizzazione per l'esportazione dalla Svizzera.
+      facts: [f5]
+    - text: Inoltre, il Consiglio federale vuole vietare la fornitura di assistenza tecnica e la pubblicità di tali merci, nonché trasferire il controllo all'esportazione dei medicamenti per le esecuzioni capitali.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole controllare più severamente il commercio di merci per la tortura o la pena di morte.
+      facts: [f1]
+    - text: Attua una raccomandazione del Consiglio d'Europa del 31 marzo 2021.
+      facts: [f2]
+    - text: Le merci solo per tortura o pena di morte devono essere vietate.
+      facts: [f3]
+    - text: Questo vale per l'importazione, l'esportazione e il transito.
+      facts: [f3]
+    - text: L'assistenza tecnica e la pubblicità per queste merci devono essere vietate.
+      facts: [f4]
+    - text: Le merci con due utilizzi richiedono ora un'autorizzazione per l'export.
+      facts: [f5]
+    - text: Il controllo dei medicamenti per le esecuzioni deve entrare nella nuova legge.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, den grenzüberschreitenden Handel mit Gütern, die für Folter oder die Todesstrafe genutzt werden können, strenger zu kontrollieren.
+  quote: Der grenzüberschreitende Handel mit Gütern, die zur Vollstreckung der Todesstrafe oder zu Folter verwendet werden können, soll künftig strenger kontrolliert werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Foltergütergesetz dient der Umsetzung einer Europaratsempfehlung vom 31. März 2021.
+  quote: Mit dem Foltergütergesetz soll die Europaratsempfehlung vom 31. März 2021 zur Kontrolle von Gütern, die für Folter oder zur Vollstreckung der Todesstrafe verwendet werden können, umgesetzt werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Güter ohne andere praktische Verwendung als Folter oder Todesstrafe sollen in ihrer Einfuhr, Ausfuhr und Durchfuhr verboten werden.
+  quote: Mit dem neuen Gesetz sollen die Einfuhr, die Ausfuhr und die Durchfuhr von Gütern, die ausser zur Vollstreckung der Todesstrafe oder zum Zweck der Folter und anderer grausamer, unmenschlicher oder erniedrigender Behandlung oder Strafe keine praktische Verwendung haben, verboten werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Bereitstellung technischer Hilfe und die Bewerbung von Gütern, die ausschliesslich für Folter oder Todesstrafe genutzt werden, sollen untersagt werden.
+  quote: Auch die Bereitstellung von technischer Hilfe im Zusammenhang mit solchen Gütern sowie deren Bewerbung soll verboten sein.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Güter mit Doppelausnutzung sollen bei der Ausfuhr aus der Schweiz einer Bewilligungspflicht unterliegen.
+  quote: Demgegenüber sollen Güter, die sowohl zur Folter aber auch zu anderen Zwecken verwendet werden können, bei der Ausfuhr aus der Schweiz neu einer Bewilligungspflicht unterstellt werden.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Die Kontrolle des Exports von Arzneimitteln für Hinrichtungen soll vom Heilmittelgesetz in das neue Gesetz überführt werden.
+  quote: Schliesslich soll die bestehende Kontrolle des Exports von Arzneimitteln, die für die Hinrichtung von Menschen verwendet werden können, aus dem Heilmittelgesetz (HMG; SR 812.21) herausgelöst und ins neue Gesetz überführt werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 604 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 18 Wörter, Ziel 15
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: ab6ab192b0d8
+    kindHashes:
+      teaser: 780d9ac64b5f
+      summary: 836c8360727a
+      summaryEasy: d82e3b084e0d
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 12261
+      outputTokens: 3146
+      seconds: 34.8
+      calls: 6
+      chf: 0.016795
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Elle»: Der deutsche Satz sagt ''Es'', nicht ''Sie'' – das Gesetz (neutrum) ist gemeint, nicht die weibliche ''Loi''. Zudem fehlt ''Foltergütergesetz'' als Subjekt, der Satz behauptet implizit, das Subjekt sei aus dem Kontext klar als ''Loi'', was eine andere Bezugnahme ist.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«intégré à la nouvelle loi»: Der deutsche Satz sagt nur ''soll in das neue Gesetz'', ohne ''integriert werden''. Die Übersetzung fügt hinzu, dass es um Integration geht, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«vietare»: Der deutsche Satz sagt ''untersagen'', die Übersetzung sagt ''vietare'' (verbieten) – aber der entscheidende Unterschied ist ''überführen'' vs. ''trasferire il controllo'': Der deutsche Satz meint, die Exportkontrolle soll in das neue Gesetz überführt werden, die Übersetzung sagt, der Bundesrat will sie ''übertragen/trasferire'' (ohne Ziel), und ''untersagen'' wird mit ''vietare'' wiedergegeben, was stärker ist. Der Hauptbefund: ''überführen'' (in das neue Gesetz) vs. ''trasferire il controllo'' (ohne Zielangabe, und ''controllo all''esportazione'' ist unklar). Genauer: ''überführen'' bedeutet hier ''einbeziehen/übertragen in'', die Übersetzung suggeriert eine Verlagerung des Kontrolls.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«entrare nella nuova legge»: Der deutsche Satz sagt ''in das neue Gesetz'' ohne Verb, was unvollständig ist, aber ''entrare nella nuova legge'' suggeriert, die Kontrolle solle ''in das neue Gesetz eintreten'', was eine vollständigere, aber hinzugefügte Bedeutung ist. Genauer: Der deutsche Satz ist elliptisch ''soll in das neue Gesetz'', die Übersetzung ergänzt ''entrare'' (eintreten), was eine Interpretation darstellt. Allerdings: Der deutsche Satz ist selbst unvollständig. Prüfung: Der deutsche Satz ''Die Kontrolle... soll in das neue Gesetz'' ist ungrammatisch/elliptisch. Die Übersetzung ergänzt ''entrare'' – dies ist keine Änderung einer Tatsache, sondern eine grammatische Ergänzung. Bei genauerer Prüfung: Der deutsche Satz ist als Vorlage als ''richtig'' gekennzeichnet, auch wenn elliptisch. Die Übersetzung ergänzt ein Verb, was die Bedeutung nicht ändert. Korrektur: ''ok''.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:03+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:65f33f3f122c9d78
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230066
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13978
+    outputTokens: 2052
+    seconds: 35.9
+    calls: 7
+    chf: 0.003616
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«gegen Foltergüter»: Die amtlichen Angaben und Zitate sprechen von Kontrolle des Handels mit Gütern, die für Folter oder Todesstrafe verwendet werden können, nicht von ''Foltergütern'' als eigenständiger Kategorie; das Gesetz heisst zwar ''Foltergütergesetz'', aber der Bundesrat will den Handel kontrollieren, nicht ''gegen Foltergüter'' vorgehen.'
+    previous:
+      de.summaryEasy.1: Der Bundesrat will ein neues Gesetz gegen Foltergüter.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

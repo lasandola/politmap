@@ -1,0 +1,330 @@
+# KI-Texte zu Geschäft 24.055, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240055
+number: '24.055'
+title:
+  de: KVAG. Änderung (Teilnahme der Kantone am Prämiengenehmigungsverfahren, Ausgleich von zu hohen Prämieneinnahmen)
+  fr: LSAMal. Modification (Participation des cantons à la procédure d’approbation des primes, compensation des primes encaissées en trop)
+  it: LVAMal. Modifica (Partecipazione dei Cantoni alla procedura di approvazione dei premi, compensazione dei premi incassati in eccesso)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Kantonen mehr Kompetenzen bei der Genehmigung der Krankenversicherungsprämien einräumen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt eine Änderung des Krankenversicherungsaufsichtsgesetzes (KVAG).
+      facts: [f1]
+    - text: Die Kantone sollen künftig Stellung zu den Prämieneingaben der Versicherer für ihr Gebiet nehmen können.
+      facts: [f2]
+    - text: Zudem sollen Rückerstattungen bei zu hohen Prämieneinnahmen an die Kantone fliessen, wenn die Prämien vollständig durch öffentliche Mittel gedeckt sind.
+      facts: [f3]
+    - text: Dies betrifft Empfänger von Prämienverbilligungen sowie Bezüger von Ergänzungsleistungen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will ein Gesetz ändern.
+      facts: [f1]
+    - text: Es geht um die Prämien der Krankenversicherung.
+      facts: [f1]
+    - text: Die Kantone sollen mehr mitbestimmen dürfen.
+      facts: [f1]
+    - text: Sie sollen sich zu den Prämieneingaben der Versicherer äussern können.
+      facts: [f2]
+    - text: Es kann Rückerstattungen bei den Prämien geben.
+      facts: [f3]
+    - text: Das Geld soll dann an die Kantone zurückgehen.
+      facts: [f3]
+    - text: Das gilt, wenn der Staat die Prämien ganz bezahlt.
+      facts: [f3]
+    - text: Das betrifft Personen mit Prämienverbilligungen oder Ergänzungsleistungen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut accorder plus de compétences aux cantons pour l'approbation des primes-maladie.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose une modification de la loi sur la surveillance de l’assurance maladie (LSAMal).
+      facts: [f1]
+    - text: Les cantons devraient pouvoir, à l'avenir, se prononcer sur les propositions de primes faites par les assureurs pour leur territoire.
+      facts: [f2]
+    - text: En outre, les ristournes en cas de primes encaissées en trop devraient être versées aux cantons lorsque les primes sont entièrement couvertes par les finances publiques.
+      facts: [f3]
+    - text: Cela concerne les bénéficiaires de réductions de primes ainsi que les bénéficiaires de prestations complémentaires.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut modifier une loi.
+      facts: [f1]
+    - text: Il s'agit des primes de l'assurance-maladie.
+      facts: [f1]
+    - text: Les cantons devraient pouvoir participer davantage.
+      facts: [f1]
+    - text: Ils devraient pouvoir s'exprimer sur les propositions de primes des assureurs.
+      facts: [f2]
+    - text: Il peut y avoir des remboursements de primes.
+      facts: [f3]
+    - text: L'argent devrait alors revenir aux cantons.
+      facts: [f3]
+    - text: Cela s'applique si l'État paie entièrement les primes.
+      facts: [f3]
+    - text: Cela concerne les personnes avec des réductions de primes ou des prestations complémentaires.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole concedere ai Cantoni più competenze nell'approvazione dei premi dell'assicurazione malattie.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di modificare la legge sulla vigilanza sull’assicurazione malattie (LVAMal).
+      facts: [f1]
+    - text: In futuro i Cantoni dovrebbero poter esprimere il proprio parere sulle proposte di premi degli assicuratori per il loro territorio.
+      facts: [f2]
+    - text: Inoltre, i rimborsi in caso di premi incassati in eccesso dovrebbero andare ai Cantoni se i premi sono interamente coperti da fondi pubblici.
+      facts: [f3]
+    - text: Ciò riguarda i beneficiari di riduzioni di premi e i beneficiari di prestazioni complementari.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole modificare una legge.
+      facts: [f1]
+    - text: Riguarda i premi dell'assicurazione malattie.
+      facts: [f1]
+    - text: I Cantoni dovrebbero avere più potere decisionale.
+      facts: [f1]
+    - text: Dovrebbero poter esprimere un parere sulle proposte di premi degli assicuratori.
+      facts: [f2]
+    - text: Potrebbero esserci dei rimborsi sui premi.
+      facts: [f3]
+    - text: In tal caso, il denaro dovrebbe tornare ai Cantoni.
+      facts: [f3]
+    - text: Questo vale se lo Stato paga interamente i premi.
+      facts: [f3]
+    - text: Riguarda chi riceve riduzioni di premi o prestazioni complementari.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat eine Änderung des Krankenversicherungsaufsichtsgesetzes (KVAG) verabschiedet, die den Kantonen mehr Kompetenzen bei der Genehmigung der Krankenversicherungsprämien gibt.
+  quote: An seiner Sitzung vom 7. Juni 2024 hat der Bundesrat die Botschaft zu einer Änderung des Krankenversicherungsaufsichtsgesetzes (KVAG) verabschiedet. Diese räumt den Kantonen mehr Kompetenzen im Verfahren zur Genehmigung der Krankenversicherungsprämien ein.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Kantone sollen künftig die Möglichkeit erhalten, Stellung zu den Kostenschätzungen sowie zu den Prämieneingaben der Versicherer für ihr Gebiet zu nehmen.
+  quote: Die KVAG-Änderung sieht vor, dass sie sich auch zu den von den Versicherern für ihr Gebiet vorgelegten Prämieneingaben äussern können.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Änderung sieht vor, dass Rückerstattungen bei zu hohen Prämieneinnahmen an die Kantone fliessen, sofern die Prämien vollständig durch öffentliche Mittel gedeckt sind.
+  quote: Die KVAG-Änderung sieht vor, dass bei Versicherten, deren Prämie vollständig durch öffentliche Mittel gedeckt ist, die Rückerstattung künftig an die Kantone ausbezahlt wird.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Von der geänderten Auszahlung der Rückerstattungen an die Kantone sind Empfänger von Prämienverbilligungen sowie Bezüger von Ergänzungsleistungen betroffen.
+  quote: Das betrifft die Bezügerinnen und Bezüger von Ergänzungsleistungen sowie die Versicherten, die eine Prämienverbilligung erhalten.
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: f6fffcfc79b0
+    kindHashes:
+      teaser: 3abed2e9dc88
+      summary: b6841233a394
+      summaryEasy: 3a51e5024591
+    sentences: 39
+    findings: []
+    usage:
+      inputTokens: 12380
+      outputTokens: 2461
+      seconds: 22.6
+      calls: 6
+      chf: 0.014811
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:12+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:340f517cac827cb6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240055
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14024
+    outputTokens: 2022
+    seconds: 31.9
+    calls: 7
+    chf: 0.003614
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Kostenschätzungen»: Die Zitate erwähnen nur «Prämieneingaben», nicht «Kostenschätzungen».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«zu den Kosten»: Die Zitate erwähnen nur «Prämieneingaben», nicht «Kosten».'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Manchmal sind die Prämieneinnahmen zu hoch»: Die Zitate sagen nicht, dass die Prämieneinnahmen «zu hoch» sind, sondern regeln nur den Fall der Rückerstattung.'
+    previous:
+      de.summary.2: Die Kantone sollen künftig Stellung zu den Kostenschätzungen und Prämieneingaben der Versicherer für ihr Gebiet nehmen können.
+      de.summaryEasy.4: Sie sollen sich zu den Kosten und Prämien der Versicherer äussern können.
+      de.summaryEasy.5: Manchmal sind die Prämieneinnahmen zu hoch.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summaryEasy.4, it.summaryEasy.5]

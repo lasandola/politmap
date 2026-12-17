@@ -1,0 +1,234 @@
+# KI-Texte zu Geschäft 23.3463, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233463
+number: '23.3463'
+title:
+  de: Bewertung der Finanzrisiken im Zusammenhang mit der Klimaerwärmung und entsprechende Massnahmen der SNB und der Finma
+  fr: Evaluation des risques financiers liés au réchauffement climatique et mesures adéquates par la BNS et la Finma
+  it: Valutazione dei rischi connessi al cambiamento climatico con implicazioni di natura finanziaria. Misure adeguate secondo la BNS e la Finma
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine bessere Berücksichtigung von Klimarisiken in den Finanzflüssen und deren Messung.
+      facts: [f1, f2, f3]
+    summary:
+    - text: Die Motion verlangt eine Änderung des CO2-Gesetzes zur Berücksichtigung von Klimarisiken in den Finanzflüssen.
+      facts: [f1]
+    - text: Zudem sollen die SNB und die FINMA Finanzrisiken im Zusammenhang mit dem Klimawandel periodisch messen und darüber öffentlich berichten.
+      facts: [f2, f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will das CO2-Gesetz ändern.
+      facts: [f1]
+    - text: Klimarisiken in den Finanzflüssen sollen berücksichtigt werden.
+      facts: [f1]
+    - text: Die SNB und die FINMA sollen Finanzrisiken durch den Klimawandel messen.
+      facts: [f2, f3]
+    - text: Sie sollen regelmässig einen öffentlichen Bericht schreiben.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une meilleure prise en compte et la mesure des risques climatiques dans les flux financiers.
+      facts: [f1, f2, f3]
+    summary:
+    - text: La motion demande une modification de la loi CO2 afin de prendre en considération les risques climatiques dans les flux financiers.
+      facts: [f1]
+    - text: De plus, la BNS et la FINMA devraient mesurer périodiquement les risques financiers liés au changement climatique et en rendre compte publiquement.
+      facts: [f2, f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut modifier la loi CO2.
+      facts: [f1]
+    - text: Les risques climatiques dans les flux financiers doivent être pris en compte.
+      facts: [f1]
+    - text: La BNS et la FINMA doivent mesurer les risques financiers dus au climat.
+      facts: [f2, f3]
+    - text: Elles doivent rédiger régulièrement un rapport public.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una migliore considerazione e misurazione dei rischi climatici nei flussi finanziari.
+      facts: [f1, f2, f3]
+    summary:
+    - text: La mozione richiede una modifica della legge sul CO2 per tenere conto dei rischi derivanti dal cambiamento climatico nei flussi finanziari.
+      facts: [f1]
+    - text: Inoltre, la BNS e la FINMA dovrebbero misurare periodicamente i rischi finanziari legati al cambiamento climatico e riferirne pubblicamente.
+      facts: [f2, f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole modificare la legge sul CO2.
+      facts: [f1]
+    - text: I rischi climatici nei flussi finanziari devono essere considerati.
+      facts: [f1]
+    - text: La BNS e la FINMA devono misurare i rischi finanziari del cambiamento climatico.
+      facts: [f2, f3]
+    - text: Devono scrivere regolarmente un rapporto pubblico.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des CO2-Gesetzes, um Klimarisiken in den Finanzflüssen zu berücksichtigen.
+  quote: Der Bundesrat wird beauftragt, das CO2-Gesetz dahingehend zu ändern, dass die Klimarisiken in den Finanzflüssen berücksichtigt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die FINMA soll laut Motion periodisch die mikroprudenziellen Finanzrisiken im Zusammenhang mit dem Klimawandel messen.
+  quote: die Eidgenössische Finanzmarktaufsicht (FINMA) periodisch die mikroprudenziellen Finanzrisiken im Zusammenhang mit dem Klimawandel misst
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die SNB soll gemäss der Motion periodisch die makroprudenziellen Finanzrisiken im Zusammenhang mit dem Klimawandel messen.
+  quote: die Schweizerische Nationalbank (SNB) periodisch die makroprudenziellen Finanzrisiken im Zusammenhang mit dem Klimawandel misst
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die FINMA und die SNB sollen für den Bundesrat regelmässig einen öffentlichen Bericht über Ergebnisse und Massnahmen erstellen.
+  quote: die FINMA und die SNB für den Bundesrat regelmässig einen öffentlichen Bericht über die Ergebnisse und entsprechende Massnahmen erstellen
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat enthalten Publikationen der FINMA und der SNB bereits heute Einschätzungen zu klimabezogenen finanziellen Risiken für den Schweizer Finanzmarkt.
+  quote: Diverse Publikationen der FINMA (bspw. Jahresbericht 2020, "Risikomonitor" 2021, FINMA-Aufsichtsmitteilung 01/2023, usw.) sowie der SNB (Jahresberichte zur Finanzmarktstabilität) enthalten bereits heute Einschätzungen zu den klimabezogenen finanziellen Risiken für den Schweizer Finanzmarkt
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: fa3464e94cbd
+    kindHashes:
+      teaser: f052cc1e6ac2
+      summary: c96f71670b49
+      summaryEasy: 0ef0a64c7f80
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6139
+      outputTokens: 929
+      seconds: 7.4
+      calls: 4
+      chf: 0.00647
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:09+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:4fb6c6373174164b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233463
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7963
+    outputTokens: 1369
+    seconds: 19.7
+    calls: 4
+    chf: 0.00214
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 22.4544, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224544
+number: '22.4544'
+title:
+  de: Versteckte Quersubventionierungen beim Automobilleasing. Fehlende Kostentransparenz
+  fr: Leasing automobile et financements croisés cachés. Assurer la transparence des prix
+  it: 'Leasing nel settore delle automobili: sovvenzionamenti trasversali occulti e costi non trasparenti'
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert mehr Kostentransparenz bei Quersubventionierungen beim Automobilleasing.
+      facts: [f2, f3]
+    summary:
+    - text: Die Motion verlangt eine Offenlegungspflicht für Quersubventionen beim Automobilleasing, da diese laut Begründung zu Wettbewerbsverzerrungen führen und auf Konsumentinnen und Konsumenten abgewälzt werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat hält eine solche Pflicht aus Sicht des Konsumentenschutzes für nicht erforderlich und sieht Probleme beim Geschäftsgeheimnis der Anbieter.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Klarheit bei den Kosten für Autoleasing.
+      facts: [f2, f3]
+    - text: Laut Begründung schaden versteckte Zahlungen dem Wettbewerb und den Kunden.
+      facts: [f2, f3]
+    - text: Der Bundesrat hält eine Pflicht zur Offenlegung dieser Kosten nicht für nötig.
+      facts: [f4]
+    - text: Er sieht Probleme mit dem Geschäftsgeheimnis der Anbieter.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande plus de transparence sur les coûts des financements croisés dans le leasing automobile.
+      facts: [f2, f3]
+    summary:
+    - text: La motion demande une obligation de publier les financements croisés dans le leasing automobile car, selon le développement, ceux-ci entraînent des distorsions de la concurrence et sont répercutés sur les consommateurs.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral considère qu'une telle obligation n'est pas nécessaire du point de vue de la protection des consommateurs et voit des problèmes concernant le secret d'affaires des fournisseurs.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande plus de clarté sur les coûts du leasing automobile.
+      facts: [f2, f3]
+    - text: Selon le développement, des paiements cachés nuisent à la concurrence et aux clients.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral ne juge pas nécessaire d'obliger à publier ces coûts.
+      facts: [f4]
+    - text: Il voit des problèmes avec le secret d'affaires des fournisseurs.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede maggiore trasparenza dei costi per i sovvenzionamenti trasversali nel leasing di automobili.
+      facts: [f2, f3]
+    summary:
+    - text: La mozione richiede l'obbligo di divulgare i sovvenzionamenti trasversali nel leasing di automobili poiché, secondo la motivazione, questi portano a distorsioni della concorrenza e vengono trasferiti ai consumatori.
+      facts: [f2, f3]
+    - text: Il Consiglio federale ritiene che tale obbligo non sia necessario dal punto di vista della protezione dei consumatori e vede problemi relativi al segreto commerciale degli offerenti.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede più chiarezza sui costi del leasing per auto.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, i pagamenti occulti danneggiano la concorrenza e i clienti.
+      facts: [f2, f3]
+    - text: Il Consiglio federale non ritiene necessario l'obbligo di divulgare questi costi.
+      facts: [f4]
+    - text: Vede problemi con il segreto commerciale degli offerenti.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Quersubventionen durch Hersteller oder Generalimporteure zu einer Wettbewerbsverzerrung zwischen gebundenen und ungebundenen Leasinggebern führen.
+  quote: Solche Quersubventionen führen zu einer Wettbewerbsverzerrung zwischen gebundenen und ungebundenen Leasinggebern, da Erstere nicht verpflichtet sind, solche Quersubventionen auszuweisen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung werden versteckte Quersubventionen über den Fahrzeugpreis wieder auf die Konsumentinnen und Konsumenten abgewälzt.
+  quote: 'Mit negativen Folgen für Konsumentinnen und Konsumenten: versteckte Quersubventionen werden nämlich über den Fahrzeugpreis wieder auf die Konsumentinnen und Konsumenten abgewälzt.'
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Offenlegungspflicht für Finanzierungskosten oder Quersubventionen aus Sicht des Konsumentenschutzes nicht erforderlich.
+  quote: Eine Pflicht zur Offenlegung der Gestehungs- bzw. Finanzierungskosten oder allfälliger "Quersubventionen" ist aus Sicht des Konsumentenschutzes nicht erforderlich und ginge über den Sinn und Zweck von UWG, KKG und PBV hinaus.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht eine mögliche Problematik der Offenlegungspflicht im Hinblick auf das Geschäftsgeheimnis des Anbieters.
+  quote: Die vom Motionär beantragte Offenlegungspflicht könnte auch im Hinblick auf das Recht des Anbieters auf Wahrung seines Geschäftsgeheimnisses problematisch sein.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e19b47e8fd09
+    kindHashes:
+      teaser: 4d13b24a94c6
+      summary: 0b71791a825c
+      summaryEasy: 87467b0228a0
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5447
+      outputTokens: 1293
+      seconds: 18.4
+      calls: 3
+      chf: 0.007147
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«paiements cachés»: Der deutsche Satz spricht von ''Quersubventionierungen'' (versteckten Finanzierungen/Zahlungsflüssen), nicht von ''versteckten Zahlungen'' im Sinne von einzelnen Zahlungen. ''Paiements cachés'' suggeriert konkrete versteckte Zahlungen statt verschleierter Finanzierungsstrukturen.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«i pagamenti occulti»: Der deutsche Satz sagt ''versteckte Zahlungen'', die Übersetzung behauptet zusätzlich, dass es sich um ''pagamenti'' (Zahlungen/Bezahlungen) handelt, was im Deutschen nicht explizit steht – ''Zahlungen'' ist im Deutschen bereits enthalten, aber ''pagamenti occulti'' als feststehender Begriff für die Subventionen ist eine Interpretation. Nein, ''versteckte Zahlungen'' = ''pagamenti occulti'', das ist korrekt. Warte: Der deutsche Satz sagt ''versteckte Zahlungen'', die Übersetzung sagt ''i pagamenti occulti''. Das ist wörtlich. Aber im Kontext des vorherigen Satzes sind es ''Kosten'', nicht ''Zahlungen''. Prüfe: it.summaryEasy.2 bezieht sich auf ''i pagamenti occulti'' als Übersetzung von ''versteckte Zahlungen''. Der deutsche Originalsatz in summaryEasy.2 ist ''Laut Begründung schaden versteckte Zahlungen dem Wettbewerb und den Kunden.'' – das ist ok. Aber: In it.summaryEasy.1 ging es um ''Kosten'', und hier plötzlich ''pagamenti''. Das ist aber der deutsche Satz, nicht mein Vergleich. Der deutsche Satz von summaryEasy.2 sagt ausdrücklich ''versteckte Zahlungen'', also ist ''pagamenti occulti'' korrekt.'
+      kind: addition
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Gesetzgebung, um die Finanzierungskosten von Leasinggesellschaften, die mit Fahrzeugherstellern oder Generalimporten verbunden sind, offenzulegen.
+  quote: Die Gesetzgebung ist so anzupassen, dass bei Quersubventionen durch Fahrzeughersteller respektive Generalimporteure die Finanzierungskosten von Leasinggesellschaften, die mit Fahrzeugherstellern oder Generalimporteuren verbunden sind (sog. "Captives"), zwecks Preistransparenz und Verhinderung von Täuschungsangeboten ("0 Prozent-Leasing") für Leasingnehmerinnen und -nehmer offengelegt werden müssen.
+  reason: Zitat hat 401 Zeichen
+source:
+  snapshot: parl_ws/sr/session_5207/20261211T151853Z
+  downloadedAt: '2026-12-11T15:19:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b9a9b0396514f469
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224544
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11107
+    outputTokens: 1579
+    seconds: 29.5
+    calls: 4
+    chf: 0.002853
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

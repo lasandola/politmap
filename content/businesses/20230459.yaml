@@ -1,0 +1,288 @@
+# KI-Texte zu Geschäft 23.459, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230459
+number: '23.459'
+title:
+  de: Die Kaufkraft der Bevölkerung erhalten mit einem Krankenkassenprämien-Moratorium
+  fr: Sauvegarder le pouvoir d'achat de la population avec un moratoire sur les primes maladie
+  it: Salvaguardare il potere di acquisto della popolazione per mezzo di una moratoria sui premi di cassa malati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass die Krankenkassenprämien 2025 nicht höher ausfallen als im Jahr 2024.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine gesetzliche Anpassung, damit die Krankenkassenprämien 2025 die Prämien von 2024 nicht überschreiten.
+      facts: [f1]
+    - text: Die Akteure des Gesundheitssystems sollen laut Vorstoss mit den finanziellen Mitteln aus dem Jahr 2024 auskommen.
+      facts: [f2]
+    - text: In der Begründung wird auf die Belastung der Haushalte durch die Prämien und die Reserven der Krankenkassen verwiesen.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative verlangt eine Änderung im Gesetz.
+      facts: [f1]
+    - text: Die Krankenkassenprämien 2025 sollen nicht höher sein als im Jahr 2024.
+      facts: [f1]
+    - text: Die Akteure im Gesundheitssystem sollen mit dem Geld von 2024 auskommen.
+      facts: [f2]
+    - text: Laut Begründung haben die Krankenkassen genug Reserven für diese Finanzierung.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les primes maladie 2025 ne soient pas plus élevées qu'en 2024.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande une adaptation légale pour que les primes maladie 2025 n'excèdent pas les primes de 2024.
+      facts: [f1]
+    - text: Selon l'initiative, les acteurs du système de santé doivent se contenter des moyens financiers de l'année 2024.
+      facts: [f2]
+    - text: Selon le développement, la charge des primes pour les ménages et les réserves des caisses maladie sont mentionnées.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire demande une modification de la loi.
+      facts: [f1]
+    - text: Les primes maladie 2025 ne doivent pas être plus élevées qu'en 2024.
+      facts: [f1]
+    - text: Les acteurs du système de santé doivent se contenter des moyens de 2024.
+      facts: [f2]
+    - text: Selon le développement, les caisses maladie disposent de réserves suffisantes pour ce financement.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i premi di cassa malati 2025 non siano più alti di quelli del 2024.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede un adeguamento legislativo affinché i premi di cassa malati 2025 non superino i premi del 2024.
+      facts: [f1]
+    - text: Secondo l'iniziativa, gli attori del sistema sanitario dovrebbero cavarsela con i mezzi finanziari del 2024.
+      facts: [f2]
+    - text: Secondo la motivazione, si fa riferimento al carico dei premi sulle economie domestiche e alle riserve delle casse malati.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede una modifica della legge.
+      facts: [f1]
+    - text: I premi di cassa malati 2025 non devono essere più alti che nel 2024.
+      facts: [f1]
+    - text: Gli attori del sistema sanitario devono fare a meno di fondi extra rispetto al 2024.
+      facts: [f2]
+    - text: Secondo la motivazione, le casse malati hanno riserve sufficienti per questo finanziamento.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine gesetzliche Anpassung, damit die Krankenkassenprämien 2025 nicht höher ausfallen als im Jahr 2024.
+  quote: Die Bundesversammlung nimmt die dringliche Anpassung aller notwendigen gesetzlichen Grundlagen vor, damit die Krankenkassenprämien im Jahr 2025 die für das Jahr 2024 festgelegten Prämien nicht überschreiten können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Akteure des Gesundheitssystems sollen mit den finanziellen Mitteln aus dem Jahr 2024 auskommen.
+  quote: Die Akteure des Gesundheitssystems werden dazu angewiesen, mit denselben Mitteln auszukommen, die ihnen für das Jahr 2024 zur Verfügung stehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Krankenkassenprämien die Budgets der Haushalte aufgrund steigender Kosten immer stärker belasten.
+  quote: Das Einkommen der Haushalte steigt nicht im gleichen Mass wie die Krankenkassenprämien. Darum belasten diese Prämien das Budget immer stärker
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung stieg die Durchschnittsprämie 2023 um 6,6 Prozent und für 2024 wurde ein Anstieg von 8,7 Prozent angekündigt.
+  quote: Im Jahr 2023 stieg die Durchschnittsprämie im Vergleich zu 2022 um 6,6 Prozent, und für 2024 wurde gerade ein weiterer Anstieg um 8,7 Prozent angekündigt.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht ein Moratorium als notwendig an und gibt an, dass die Krankenkassen über die entsprechenden Reserven zur Finanzierung verfügen.
+  quote: In der Zwischenzeit ist ein Moratorium erforderlich. Die Krankenkassen verfügen über die nötigen Reserven, um es zu finanzieren.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: aa5d7c0d7052
+    kindHashes:
+      teaser: 42bd9a221857
+      summary: db3ee385eca6
+      summaryEasy: 70c1e3b6d971
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 14709
+      outputTokens: 2635
+      seconds: 24.0
+      calls: 9
+      chf: 0.01673
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«suffisantes»: Der deutsche Satz sagt ''genug Reserven'', nicht ''genug Reserven für dieses Finanzieren''. Die Übersetzung fügt hinzu, dass die Reserven ''suffisantes'' (ausreichend) sind für ''ce financement'' (diese Finanzierung), was im Deutschen nicht explizit steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«fondi extra»: Der deutsche Satz sagt nur ''mit dem Geld von 2024 auskommen'', nicht ''ohne Zusatzgelder'' oder ''extra Fonds'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:07+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:238e022749850cd0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230459
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 18499
+    outputTokens: 2124
+    seconds: 29.0
+    calls: 10
+    chf: 0.004549
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«steigende Kosten»: Die Zitate sprechen von steigenden Prämien, nicht von steigenden Kosten im Gesundheitssystem allgemein.'
+    previous:
+      de.summary.3: In der Begründung wird auf steigende Kosten und die Reserven der Krankenkassen verwiesen.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Eine parlamentarische Initiative will die Krankenkassenprämien stoppen.
+      - Die Prämien für 2025 sollen nicht höher sein als für 2024.
+      - Die Akteure im Gesundheitssystem sollen mit dem Geld von 2024 auskommen.
+      - Laut Begründung haben die Krankenkassen genug Reserven dafür.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5759
+        outputTokens: 585
+        seconds: 8.3
+        calls: 3
+        chf: 0.001386
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4940
+        outputTokens: 858
+        seconds: 6.8
+        calls: 3
+        chf: 0.005538
+        structuredOutput: json_schema

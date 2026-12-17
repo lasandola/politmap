@@ -20,10 +20,13 @@ Prüfaufträge:
 - eng: nur die enge Frage pro Satz (Widerspruch oder neue Tatsache?), ohne zweite Meinung,
   Nachfrage und Korrektur. Seit texts.yaml 0.12.0 ist das die Frage der KI-Prüfung im Lauf
   (config/prompts/check.md, check_translation.md); produktion rechnet zusätzlich wie der Lauf.
-- kandidat: wie eng, in de aber der Kandidat (Fehleranalyse vom 16.12.2026, M2):
-  config/prompts/messung/check.md, Zitate mit deutschem Feldnamen, Antrag des Bundesrats,
-  Begriffsliste, Begründung vor dem Urteil (generate.check_messages, candidate). fr und it
-  wie eng. Im Lauf gilt der Kandidat erst, wenn er freigegeben und nach check.md übernommen ist.
+  Seit 0.19.6 messen beide in de den übernommenen Kandidaten 2 (Zitate mit deutschem
+  Feldnamen, Antrag des Bundesrats, Begriffsliste, Begründung vor dem Urteil).
+- kandidat: wie eng, in de aber mit dem Auftrag config/prompts/messung/check.md statt
+  check.md (generate.check_messages, candidate); Nachricht und Schema wie im Lauf. Fehlt die
+  Datei (seit 0.19.6, nach der Übernahme), misst kandidat dasselbe wie eng, und der Bericht
+  sagt das. fr und it wie eng. Im Lauf gilt ein Kandidat erst, wenn er freigegeben und nach
+  check.md übernommen ist.
 
 languages: Die Messung kann sich auf Sprachen beschränken (z. B. nur de, wo die KI-Prüfung
 sperrt). Eingebaut, geprüft und gezählt wird dann nur in diesen Sprachen.
@@ -57,7 +60,9 @@ from .settings import TEXT_KINDS, Model, TextSettings
 
 MESSUNG = DATA / "texts" / "messung"
 MODES = ("produktion", "eng", "kandidat")
-# Aufträge der Messung, nicht Teil der Prompts der Texte (ändern prompt_version nicht)
+# Aufträge der Messung, nicht Teil der Prompts der Texte (ändern prompt_version nicht). Seit
+# 0.19.6 fehlt der Ordner: Der Kandidat 2 ist check.md; ein neuer Kandidat kommt als
+# messung/check.md.
 CANDIDATE_PROMPTS = CONFIG / "prompts" / "messung"
 
 # Eingebaute Fehler: pro Art und Sprache Paare (Muster, Ersatz). Ersetzt wird der erste Treffer
@@ -327,13 +332,16 @@ def load_prompts(
 ) -> dict[str, str]:
     """Aufträge der engen Prüfung: dieselben wie im Lauf (config/prompts/check*.md). candidate:
     dazu der Kandidat für de (config/prompts/messung/check.md, nur für die Einstellung
-    kandidat gelesen: Ohne Kandidat darf der Ordner fehlen)."""
+    kandidat gelesen). Fehlt die Datei, ist der Kandidat der Auftrag des Laufs (check.md)."""
     out = {
         "verify": settings.prompts["check"],
         "verify_translation": settings.prompts["check_translation"],
     }
     if candidate:
-        out["candidate"] = (candidate_dir / "check.md").read_text(encoding="utf-8")
+        path = candidate_dir / "check.md"
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        # Eine leere Datei gilt wie eine fehlende: der Auftrag des Laufs
+        out["candidate"] = text if text.strip() else settings.prompts["check"]
     return out
 
 
@@ -373,8 +381,8 @@ def verify_check(
     candidate: bool = False,
 ) -> tuple[dict[str, list[dict]], Usage, list[str]]:
     """Enger Prüfauftrag pro Sprache, eine Nachfrage für fehlende Urteile. candidate: in de der
-    Kandidat, mit Begründung vor dem Urteil. Ergebnis: Meldungen pro Satz, Verbrauch, Sätze
-    ohne Urteil."""
+    Kandidat (Schema wie im Lauf, Begründung vor dem Urteil). Ergebnis: Meldungen pro Satz,
+    Verbrauch, Sätze ohne Urteil."""
     where = sentence_ids(record, settings)
     flags: dict[str, list[dict]] = {}
     usage = Usage()
@@ -386,13 +394,12 @@ def verify_check(
                 break
             system, user = verify_messages(src, record, settings, prompts, lang, asked, candidate)
             kinds = lang != settings.base_language
-            reason_first = candidate and not kinds
             try:
                 data, u = client.complete_json(
                     model,
                     system,
                     user,
-                    check_schema(asked, kinds, reason_first),
+                    check_schema(asked, kinds),
                     "check",
                     _check_validator(asked, kinds),
                 )
@@ -823,7 +830,9 @@ def run(
             raise SystemExit(f"{c.name}: gleiche Modellfamilie wie ein schreibendes Modell")
     with_candidate = any(c.mode == "kandidat" for c in configs)
     prompts = prompts or load_prompts(settings, candidate=with_candidate)
-    if with_candidate:
+    if with_candidate and prompts["candidate"] == settings.prompts["check"]:
+        head += f", Kandidat wie im Lauf {prompt_label(prompts['candidate'])} (check.md)"
+    elif with_candidate:
         head += f", Kandidat {prompt_label(prompts['candidate'])} (config/prompts/messung/check.md)"
     lock = threading.Lock()
 

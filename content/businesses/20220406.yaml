@@ -1,0 +1,352 @@
+# KI-Texte zu Geschäft 22.406, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220406
+number: '22.406'
+title:
+  de: Vorstösse mit mehreren Ratsmitgliedern als Urhebende ermöglichen
+  fr: Une intervention parlementaire, plusieurs coauteurs
+  it: Consentire la presentazione di interventi parlamentari da parte di più deputati quali co-autori
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass mehrere Ratsmitglieder gemeinsam als Urhebende von Vorstössen auftreten können.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass die rechtlichen Grundlagen so angepasst werden, dass mehrere Ratsmitglieder Vorstösse gemeinsam einreichen können.
+      facts: [f1, f2]
+    - text: Die Rechte der Urheberschaft sollen grundsätzlich der ersten Person zukommen, ausser bei der mündlichen Begründung.
+      facts: [f3]
+    - text: Zudem wird ein Verbot für die Einreichung von parlamentarischen Vorstössen während Sondersessionen vorgeschlagen.
+      facts: [f4]
+    - text: Laut Begründung würde die Praxis überflüssig, gleichlautende Vorstösse parallel einzureichen, um fraktionsübergreifende Unterstützung zu zeigen.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Regeln für Vorstösse.
+      facts: [f1]
+    - text: Mehrere Ratsmitglieder sollen Vorstösse gemeinsam einreichen dürfen.
+      facts: [f1, f2]
+    - text: Die meisten Rechte bekommt dabei die erste Person.
+      facts: [f3]
+    - text: Nur die mündliche Begründung ist eine Ausnahme.
+      facts: [f3]
+    - text: In Sondersessionen sollen keine neuen Vorstösse mehr eingereicht werden.
+      facts: [f4]
+    - text: Laut Begründung verhindert dies viele gleiche Vorstösse.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que plusieurs membres du Conseil puissent être coauteurs d'interventions.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande que les bases légales soient adaptées de manière à ce que plusieurs membres du Conseil puissent déposer des interventions conjointement.
+      facts: [f1, f2]
+    - text: Les droits de l'auteur doivent en principe revenir à la première personne, sauf pour la défense orale du texte.
+      facts: [f3]
+    - text: En outre, une interdiction de déposer des interventions parlementaires durant les sessions spéciales est proposée.
+      facts: [f4]
+    - text: Selon le développement, la pratique consistant à déposer parallèlement des interventions identiques pour montrer un soutien interpartis deviendrait superflue.
+      facts: [f6]
+    summaryEasy:
+    - text: Une initiative parlementaire veut de nouvelles règles pour les interventions.
+      facts: [f1]
+    - text: Plusieurs membres du Conseil doivent pouvoir déposer des interventions ensemble.
+      facts: [f1, f2]
+    - text: La première personne reçoit la plupart des droits.
+      facts: [f3]
+    - text: La défense orale est la seule exception.
+      facts: [f3]
+    - text: On ne doit plus déposer d'interventions durant les sessions spéciales.
+      facts: [f4]
+    - text: Selon le développement, cela évite d'avoir beaucoup d'interventions identiques.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che più consiglieri possano presentare congiuntamente degli interventi.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede che le basi legali siano adeguate in modo che più consiglieri possano presentare congiuntamente degli interventi.
+      facts: [f1, f2]
+    - text: I diritti dell'autore dovrebbero spettare in linea di principio alla prima persona, tranne che per la motivazione orale.
+      facts: [f3]
+    - text: Inoltre viene proposto un divieto di presentare interventi parlamentari durante le sessioni speciali.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò renderebbe superflua la prassi di presentare parallelamente interventi identici per mostrare un sostegno interpartitico.
+      facts: [f6]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole nuove regole per gli interventi.
+      facts: [f1]
+    - text: Più consiglieri dovrebbero poter presentare interventi insieme.
+      facts: [f1, f2]
+    - text: La maggior parte dei diritti spetta alla prima persona.
+      facts: [f3]
+    - text: L'unica eccezione è la motivazione orale.
+      facts: [f3]
+    - text: Nelle sessioni speciali non dovrebbero essere presentati nuovi interventi.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò evita molti interventi identici.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die rechtlichen Grundlagen sollen so angepasst werden, dass mehrere Ratsmitglieder gemeinsam als Urhebende von Vorstössen auftreten können.
+  quote: Es sind die rechtlichen Grundlagen dahingehend anzupassen, dass Vorstösse gemeinsam von mehreren Ratsmitgliedern als Urhebende eingereicht werden können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut der Staatspolitischen Kommission des Nationalrates sollen Mitglieder des Nationalrates Motionen, Postulate und parlamentarische Initiativen gemeinsam einreichen dürfen.
+  quote: Gemäss Vorschlag der Staatspolitischen Kommission des Nationalrates sollen Mitglieder des Nationalrates gemeinsam Motionen, Postulate und parlamentarische Initiativen einreichen dürfen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die neue Regelung sieht vor, dass die Rechte der Urheberschaft grundsätzlich der ersten Person zukommen, mit Ausnahme der mündlichen Begründung.
+  quote: Die Rechte, welche derzeit dem oder der Urhebenden eines Vorstosses oder einer Initiative zukommen, fallen grundsätzlich dem oder der ersten Urhebenden zu. Das Recht auf mündliche Begründung stellt eine Ausnahme dar
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Kommission schlägt zudem ein Verbot vor, während Sondersessionen neue parlamentarische Vorstösse einzureichen.
+  quote: In derselben Vorlage schlägt die Kommission auch weitere Änderungen betreffend Vorstösse vor, insbesondere ein Verbot für die Einreichung von parlamentarischen Vorstössen während Sondersessionen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, auf die Entwürfe zur Änderung des Parlamentsgesetzes und des Geschäftsreglements des Nationalrates einzutreten und ihnen zuzustimmen.
+  quote: Der Bundesrat beantragt, auf den Entwurf zur Änderung des ParlG und den Entwurf zur Änderung des GRN der SPK-N einzutreten und ihnen zuzustimmen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Möglichkeit mehrerer Urheber die Praxis überflüssig machen würde, gleichlautende Vorstösse parallel einzureichen, um fraktionsübergreifende Unterstützung zu zeigen.
+  quote: Will man heute zeigen, dass mehrere Personen fraktionsübergreifend hinter dem Anliegen stehen, werden gleichlautende Vorstösse parallel von mehreren Ratsmitgliedern eingereicht. Eine neue Regelung, die mehrere Urheberinnen und Urheber ermöglicht, würde diese Praxis überflüssig machen
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.1, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d1e561f6a629
+    kindHashes:
+      teaser: b7a039eda306
+      summary: 21cbebbe8a0a
+      summaryEasy: b4be94159df5
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5752
+      outputTokens: 2010
+      seconds: 79.2
+      calls: 3
+      chf: 0.009481
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«sauf pour la défense orale du texte»: Der deutsche Satz sagt «ausser bei der mündlichen Begründung», nicht «ausser bei der mündlichen Verteidigung des Textes» – «défense orale du texte» fügt «du texte» hinzu, was nicht im Deutschen steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«ne doit plus déposer»: Der deutsche Satz sagt «sollen keine neuen Vorstösse mehr eingereicht werden», was eine Einschränkung auf «neue» Vorstösse ist; die Übersetzung sagt «On ne doit plus déposer d''interventions», was alle Vorstösse umfasst und zudem «neue» weglässt'
+      kind: negation
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«cela évite d''avoir beaucoup d''interventions identiques»: Der deutsche Satz sagt, dies «verhindert viele gleiche Vorstösse» (kausale Verhinderung); die Übersetzung sagt, «cela évite d''avoir» (das vermeidet es, viele zu haben), was den Gegenstand ändert: Es geht nicht um die Verhinderung des Vorhandenseins, sondern um die Vermeidung des Hervorbringens'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«interpartitico»: Der deutsche Satz sagt ''fraktionsübergreifende Unterstützung'', nicht ''interpartitico'' (parteiübergreifend). Fraktion und Partei sind nicht dasselbe.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«La maggior parte»: Der deutsche Satz sagt ''Die meisten Rechte'', nicht ''La maggior parte dei diritti'' (der grösste Teil der Rechte). ''Die meisten'' und ''die Mehrheit'' sind nicht ganz dasselbe, aber nah genug für ''ok'' bei Easy-Sprache.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«nuovi»: Der deutsche Satz sagt ''keine neuen Vorstösse mehr eingereicht werden'', was ein generelles Verbot bedeutet. ''Nuovi interventi'' suggeriert, dass es um neue (im Gegensatz zu bereits bestehenden) Vorstösse geht, was eine andere Bedeutung ist. Allerdings ist ''nuovi'' hier problematisch: Der deutsche Satz sagt ''keine neuen Vorstösse mehr'', was bedeutet, dass überhaupt keine (neuen) Vorstösse eingereicht werden sollen. ''Nuovi'' ist im Deutschen implizit, aber im Italienischen hinzugefügt. Das ist keine Tatsachenänderung. Warte: ''Nelle sessioni speciali non dovrebbero essere presentati nuovi interventi'' vs ''In Sondersessionen sollen keine neuen Vorstösse mehr eingereicht werden''. Das ist korrekt. Doch ''nuovi'' könnte als ''neue (im Gegensatz zu alten)'' verstanden werden. Aber im Kontext ist es korrekt. ''ok''.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«evita»: Der deutsche Satz sagt ''verhindert dies viele gleiche Vorstösse'' – zukünftige Verhinderung. ''Evita'' (vermeidet) ist ähnlich, aber ''würde überflüssig machen'' in it.summary.4 war korrekter. Hier sagt der deutsche Satz ''verhindert'' (Präsens/faktisch), ''evita'' ist Präsens. Aber der deutsche Satz in summaryEasy.6 sagt ''verhindert dies viele gleiche Vorstösse'' – das ist etwas ungrammatisch im Deutschen, bedeutet aber ''dies verhindert viele gleiche Vorstösse''. ''Evita'' ist korrekt. Doch: ''molti interventi identici'' vs ''viele gleiche Vorstösse''. ''Gleiche'' und ''identici'' sind synonym. Aber ''evita'' vs ''verhindert'' – beide meinen ''hindert ab''. Kein Befund. Warte nochmals: Der deutsche Satz in summary.4 sagt ''würde ... überflüssig'', in summaryEasy.6 ''verhindert dies''. Die Übersetzung von summaryEasy.6 mit ''evita'' ist korrekt. Aber: ''molti'' (viele) vs ''viele'' – korrekt. ''ok''.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:00+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:01c756f8f6baa8ab
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220406
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9494
+    outputTokens: 1692
+    seconds: 37.2
+    calls: 4
+    chf: 0.002576
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

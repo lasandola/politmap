@@ -1,0 +1,252 @@
+# KI-Texte zu Geschäft 24.426, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240426
+number: '24.426'
+title:
+  de: Die Ratspräsidien verzichten auf die Benutzung des Bundesratsjets bei internationalen Luftreisen
+  fr: Les présidents des conseils doivent renoncer à effectuer des vols internationaux avec l’avion du Conseil fédéral
+  it: Le presidenze delle Camere rinunciano a utilizzare l’aviogetto del Consiglio federale per i viaggi aerei internazionali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass die Ratspräsidien bei internationalen Luftreisen auf den Bundesratsjet verzichten.
+      facts: [f1, f2]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt Rechtsgrundlagen, die die Ratspräsidien bei internationalen Luftreisen zur Nutzung von Linienflügen verpflichten.
+      facts: [f1]
+    - text: Die Nutzung des Lufttransportdienstes des Bundes (Bundesratsjet) soll für die Ratspräsidien ausgeschlossen werden.
+      facts: [f2]
+    - text: Laut Begründung sollen dadurch Steuergelder eingespart und der CO2-Ausstoss reduziert werden.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative stellt Forderungen für die Ratspräsidien.
+      facts: [f1]
+    - text: Sie sollen bei Reisen ins Ausland Linienflüge nutzen.
+      facts: [f1]
+    - text: Den Bundesratsjet dürfen sie dann nicht mehr benutzen.
+      facts: [f2]
+    - text: Laut Begründung spart das Steuergelder und reduziert den CO2-Ausstoss.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les présidents des conseils renoncent à l'avion du Conseil fédéral pour leurs vols internationaux.
+      facts: [f1, f2]
+    summary:
+    - text: Une initiative parlementaire demande des bases légales obligeant les présidents des conseils à utiliser des vols de ligne pour leurs déplacements internationaux.
+      facts: [f1]
+    - text: L'utilisation du Service de transport aérien de la Confédération (avion du Conseil fédéral) doit être exclue pour les présidents des conseils.
+      facts: [f2]
+    - text: Selon le développement, cela permettrait d'économiser l'argent du contribuable et de réduire les émissions de CO2.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire pose des exigences pour les présidents des conseils.
+      facts: [f1]
+    - text: Ils doivent utiliser des vols de ligne pour voyager à l'étranger.
+      facts: [f1]
+    - text: Ils ne doivent plus utiliser l'avion du Conseil fédéral.
+      facts: [f2]
+    - text: Selon le développement, cela économise l'argent du contribuable et réduit le CO2.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che le presidenze delle Camere rinuncino all'aviogetto del Consiglio federale per i viaggi aerei internazionali.
+      facts: [f1, f2]
+    summary:
+    - text: Un'iniziativa parlamentare chiede basi legali che obblighino le presidenze delle Camere a utilizzare voli di linea per i loro viaggi aerei internazionali.
+      facts: [f1]
+    - text: L'uso del Servizio di trasporto aereo della Confederazione (aviogetto del Consiglio federale) deve essere escluso per le presidenze delle Camere.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe permettere di risparmiare denaro dei contribuenti e ridurre le emissioni di CO2.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare pone delle richieste per le presidenze delle Camere.
+      facts: [f1]
+    - text: Esse devono usare voli di linea per i viaggi all'estero.
+      facts: [f1]
+    - text: Non devono più usare l'aviogetto del Consiglio federale.
+      facts: [f2]
+    - text: Secondo la motivazione, questo risparmia denaro pubblico e riduce la CO2.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert Rechtsgrundlagen, die die Ratspräsidien bei internationalen Luftreisen zur Nutzung von Linienflügen verpflichten.
+  quote: Es sind die Rechtsgrundlage zu erarbeiten, damit die Ratspräsidien für ihre internationalen Luftreisen Linienflüge benützen müssen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Nutzung des Lufttransportdienstes des Bundes (Bundesratsjet) soll für die Ratspräsidien ausgeschlossen werden.
+  quote: die Benutzung des Lufttransportdienstes des Bundes LTDB («Bundesratsjet») ausgeschlossen ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch die Nutzung von Linienflügen Steuergelder eingespart und der CO2-Ausstoss reduziert werden sollen.
+  quote: Um Steuergelder einzusparen (und einen kleinen Beitrag zur Eindämmung des CO2-Ausstosses zu leisten), sollen die Ratspräsidien für ihre internationalen Luftreisen in Zukunft Linienflüge benutzen.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 3dd03237cc39
+    kindHashes:
+      teaser: 7718358c92c8
+      summary: 918031275b92
+      summaryEasy: d5192dfae585
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4780
+      outputTokens: 1122
+      seconds: 49.1
+      calls: 3
+      chf: 0.006234
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le développement, cela économise»: Der deutsche Satz sagt ''Laut Begründung spart das'' (Indikativ als Feststellung), die französische Übersetzung verwendet ''Selon le développement, cela économise'' – hier ist die Nuance problematisch: ''soll''/''doit'' fehlt, aber im Deutschen steht ebenfalls kein ''soll''. Allerdings: Der deutsche Originalsatz in summary.3 verwendet ''sollen'', während summaryEasy.4 im Deutschen den Indikativ ''spart'' verwendet. Die Übersetzung folgt dem deutschen Satz korrekt. Doch: ''Selon le développement'' ist korrekt für ''Laut Begründung''. Warte – nochmals prüfen: Der deutsche Satz sagt ''spart'' (Indikativ, beschreibt es als Tatsache), die Übersetzung sagt ''économise'' (Indikativ). Dies ist korrekt. Aber: Im Kontext der gesamten Zusammenfassung könnte dies als Ziel/Absicht missverstanden werden. Nein, die Übersetzung folgt dem deutschen Satz genau. Tatsächlich ist der Befund: Die Übersetzung ist korrekt. Doch nochmals genau prüfen: ''Laut Begründung spart das Steuergelder und reduziert den CO2-Ausstoss'' – dies ist im Deutschen eine Feststellung in der Begründung. ''Selon le développement, cela économise l''argent du contribuable et réduit le CO2'' – identisch. verdict: ok.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:24+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:a7680cbd2d170b77
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240426
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: drafts.competentOrgans.organ
+    key: '10014'
+    business: 20250414
+    de:
+      name: Büro Ständerat
+      abbreviation: Bü-S
+    fr:
+      name: Bureau Conseil des États
+      abbreviation: Bu-E
+    it:
+      name: Ufficio Consiglio degli Stati
+      abbreviation: Uf-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6778
+    outputTokens: 1125
+    seconds: 22.2
+    calls: 4
+    chf: 0.001806
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,304 @@
+# KI-Texte zu Geschäft 25.470, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250470
+number: '25.470'
+title:
+  de: Ausstandspflicht bei direktem persönlichem Interesse
+  fr: Obligation de se récuser en cas d'intérêt personnel direct
+  it: Obbligo di ricusa in caso di interessi personali diretti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Ausstandspflicht für Kommissionsmitglieder bei bestimmten Interessenbindungen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Änderung des Parlamentsgesetzes, wonach Kommissionsmitglieder bei einschlägigen Interessenbindungen und entsprechenden Vergütungen in Ausstand treten müssen.
+      facts: [f1]
+    - text: Dazu zählen auch finanzielle Unterstützungen für Wahlkampagnen.
+      facts: [f1]
+    - text: Laut Begründung soll die Pflicht ausschliesslich in den Kommissionen gelten, während die Vertretung politischer Interessen kein Ausstandsgrund sein soll.
+      facts: [f2, f5]
+    - text: Laut Begründung führen Sonderinteressen, besonders im Gesundheitssektor, sowie Wahlkampfunterstützungen zu Abhängigkeiten und potenziellen Interessenkonflikten.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Regel für Kommissionsmitglieder.
+      facts: [f1]
+    - text: Mitglieder müssen in Ausstand treten, wenn sie bestimmte Interessenbindungen haben.
+      facts: [f1]
+    - text: Das gilt auch bei Geld für Wahlkampagnen.
+      facts: [f1]
+    - text: Laut Begründung soll die Regel nur in den Kommissionen gelten.
+      facts: [f5]
+    - text: Die Vertretung von Parteien oder Verbänden ist kein Grund für den Ausstand.
+      facts: [f2]
+    - text: Laut Begründung gibt es im Gesundheitssektor zu viel Einfluss von Sonderinteressen.
+      facts: [f3]
+    - text: Geld für Wahlkämpfe kann laut Begründung zu Abhängigkeiten führen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une obligation de se récuser pour les membres des commissions.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une modification de la loi sur le Parlement, selon laquelle les membres des commissions doivent se récuser en cas de liens d'intérêt et de rémunérations correspondantes.
+      facts: [f1]
+    - text: Ceci inclut également les soutiens financiers pour les campagnes électorales.
+      facts: [f1]
+    - text: Selon le développement, l'obligation doit s'appliquer exclusivement dans les commissions, tandis que la défense d'intérêts politiques ne doit pas être un motif de récusation.
+      facts: [f2, f5]
+    - text: Selon le développement, les intérêts particuliers, notamment dans le secteur de la santé, ainsi que les soutiens lors des campagnes électorales, entraînent des dépendances et des conflits d'intérêt potentiels.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle règle pour les membres des commissions.
+      facts: [f1]
+    - text: Les membres doivent se récuser s'ils ont certains liens d'intérêt.
+      facts: [f1]
+    - text: Cela s'applique aussi pour l'argent des campagnes électorales.
+      facts: [f1]
+    - text: Selon le développement, la règle doit s'appliquer seulement dans les commissions.
+      facts: [f5]
+    - text: La défense de partis ou d'associations n'est pas un motif de récusation.
+      facts: [f2]
+    - text: Selon le développement, les intérêts particuliers ont trop d'influence dans la santé.
+      facts: [f3]
+    - text: L'argent pour les campagnes peut mener à des dépendances selon le développement.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'obbligo di ricusa per i membri delle commissioni in caso di determinati interessi.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede una modifica della Legge sul Parlamento, secondo cui i membri delle commissioni devono ricusarsi in caso di relazioni d'interesse pertinenti e relative remunerazioni.
+      facts: [f1]
+    - text: Vi rientra anche il sostegno finanziario ricevuto per campagne elettorali.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obbligo deve valere esclusivamente nelle commissioni, mentre la rappresentanza di interessi politici non deve costituire motivo di ricusa.
+      facts: [f2, f5]
+    - text: Secondo la motivazione, gli interessi particolari, specialmente nel settore sanitario, e i sostegni elettorali portano a situazioni di dipendenza e a potenziali conflitti d'interesse.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova regola per i membri delle commissioni.
+      facts: [f1]
+    - text: I membri devono ricusarsi se hanno determinate relazioni d'interesse.
+      facts: [f1]
+    - text: Questo vale anche per il denaro per le campagne elettorali.
+      facts: [f1]
+    - text: Secondo la motivazione, la regola deve valere solo nelle commissioni.
+      facts: [f5]
+    - text: La rappresentanza di partiti o associazioni non è motivo di ricusa.
+      facts: [f2]
+    - text: Secondo la motivazione, nel settore sanitario c'è troppa influenza di interessi particolari.
+      facts: [f3]
+    - text: Il denaro per le campagne elettorali può portare a dipendenze, secondo la motivazione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Änderung des Parlamentsgesetzes, wonach Kommissionsmitglieder bei einschlägigen Interessenbindungen und entsprechenden Vergütungen in Ausstand treten müssen.
+  quote: Das Parlamentsgesetz wird so geändert, dass Kommissionsmitglieder bei Debatten und Abstimmungen in Ausstand treten müssen, wenn sie einschlägige Interessenbindungen aufweisen und entsprechende Vergütungen beziehen, einschliesslich finanzieller Unterstützung für Wahlkampagnen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vertretung politischer Interessen, wie etwa von Parteien oder Verbänden, gilt nicht als Ausstandsgrund.
+  quote: Kein Ausstandsgrund stellt die Vertretung politischer Interessen, insbesondere öffentlicher Einrichtungen, Parteien oder Verbände dar.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass insbesondere im Gesundheitssektor der Einfluss von Sonderinteressen ein unverhältnismässiges Ausmass erreicht habe.
+  quote: Vor allem im Gesundheitssektor hat der Einfluss von Sonderinteressen ein Ausmass erreicht, das in keinem Verhältnis mehr zum Allgemeininteresse steht.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führen auch finanzielle Unterstützungen von Organisationen für Wahlkampagnen zu Abhängigkeiten und potenziellen Interessenkonflikten.
+  quote: Viele Organisationen vergüten keine Mandate, sondern unterstützen die Wahlkampagnen bestimmte Kandidatinnen und Kandidaten bei Wahlen finanziell. Auch dadurch entstehen Situationen der Abhängigkeit und potenzielle Interessenkonflikte.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die geforderte Ausstandspflicht soll ausschliesslich in den Kommissionen gelten.
+  quote: Diese Pflicht soll nur in den Kommissionen gelten.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 667 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 623 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4663286a4c61
+    kindHashes:
+      teaser: f7594b8ea739
+      summary: 30a4b4341ccb
+      summaryEasy: 72f2b5528448
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 5959
+      outputTokens: 1208
+      seconds: 37.6
+      calls: 3
+      chf: 0.007199
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«associations»: Der deutsche Satz nennt nur ''Parteien oder Verbände'', nicht ''associations'' als zusätzliche Kategorie'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«trop d''influence»: Der deutsche Satz sagt ''zu viel Einfluss von Sonderinteressen'', die Übersetzung fügt ''trop d''influence'' als Bewertung hinzu, die im Deutschen stärker impliziert ist als explizit ausgedrückt; jedoch ist ''zu viel'' = ''trop'' direkte Entsprechung'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5216/20261217T100213Z
+  downloadedAt: '2026-12-17T10:04:12+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:76ce639edd1d08e7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250470
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.5
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 9813
+    outputTokens: 1826
+    seconds: 40.1
+    calls: 5
+    chf: 0.002693
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

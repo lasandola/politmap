@@ -1,0 +1,301 @@
+# KI-Texte zu Geschäft 23.4067, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234067
+number: '23.4067'
+title:
+  de: Erneute Prüfung einer öffentlichen Krankenkasse
+  fr: Caisse-maladie publique. Réévaluation
+  it: Cassa malati pubblica da rivalutare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über eine öffentliche Einheitskrankenkasse und kantonale Kassen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht zur Schaffung einer nationalen öffentlichen Einheitskrankenkasse sowie kantonaler öffentlicher Krankenkassen.
+      facts: [f1]
+    - text: Laut Begründung seien die Kosten der obligatorischen Sozialversicherung wegen starker Prämienerhöhungen schwer zu stemmen und die Führungskosten der Versicherer zu hoch.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um eine nationale öffentliche Einheitskrankenkasse.
+      facts: [f1]
+    - text: Auch kantonale öffentliche Krankenkassen sollen geprüft werden.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur une caisse-maladie unique et publique et des caisses cantonales.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'élaborer un rapport sur la création d'une caisse-maladie unique et publique au niveau national ainsi que de caisses-maladie cantonales publiques.
+      facts: [f1]
+    - text: Selon le développement, les coûts de l'assurance sociale obligatoire seraient difficiles à assumer en raison de fortes augmentations de primes et les coûts de gestion des assureurs seraient trop élevés.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'une caisse-maladie unique et publique au niveau national.
+      facts: [f1]
+    - text: Des caisses-maladie cantonales publiques doivent aussi être examinées.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto su una cassa malati unica e pubblica e su casse cantonali.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla creazione di una cassa malati unica e pubblica a livello nazionale e di casse malati pubbliche cantonali.
+      facts: [f1]
+    - text: Secondo la motivazione, i costi dell'assicurazione sociale obbligatoria sarebbero difficili da sostenere a causa dei forti aumenti dei premi e i costi di gestione degli assicuratori sarebbero troppo elevati.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda una cassa malati unica e pubblica nazionale.
+      facts: [f1]
+    - text: Vanno valutate anche casse malati pubbliche cantonali.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Schaffung einer nationalen öffentlichen Einheitskrankenkasse sowie kantonaler öffentlicher Krankenkassen einschätzen.
+  quote: |-
+    Mit diesem Postulat wird der Bundesrat beauftragt, in einem Bericht eine Einschätzung zu folgenden Punkten zu geben:
+    die Schaffung einer nationalen öffentlichen Einheitskrankenkasse
+    die Schaffung kantonaler öffentlicher Krankenkassen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Kosten für die obligatorische Sozialversicherung aufgrund starker Prämienerhöhungen für die Bevölkerung immer schwieriger zu stemmen seien.
+  quote: Durch die aufeinanderfolgenden starken Prämienerhöhungen in der Krankenversicherung wird es für die Bevölkerung immer schwieriger, die Kosten für diese obligatorische Sozialversicherung zu stemmen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt eine hohe Anzahl an Führungspersonen bei den Krankenversicherern zu einer Vervielfachung der Kosten.
+  quote: Im derzeitigen System haben die Krankenversicherer ausserdem eine unverhältnismässig hohe Anzahl an Managerinnen, Managern, Verwaltungsrätinnen und Verwaltungsräten. Vielen Krankenversicherern sind darüber hinaus weitere Kassen angegliedert, die ihrerseits wieder eine eigene Hierarchie haben. So entsteht eine Vervielfachung der durch die Führungsgremien verursachten Kosten.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat stehen die jüngsten Prämienanstiege kaum in Verbindung mit der Organisation des Krankenversicherungssystems, sondern steigen mit den Kosten in diesem Bereich.
+  quote: Die jüngsten Prämienanstiege sind auf Faktoren zurückzuführen, die kaum in Verbindung mit der Organisation des Krankenversicherungssystems stehen. Vielmehr steigen die Prämien der obligatorischen Krankenpflegeversicherung (OKP) mit den Kosten in diesem Bereich.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 44.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 72b33c1bb8f3
+    kindHashes:
+      teaser: 1b12ae03fb50
+      summary: 5552f533a4bd
+      summaryEasy: 30fb3b9e34e1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4894
+      outputTokens: 900
+      seconds: 5.0
+      calls: 3
+      chf: 0.005636
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«difficiles à assumer»: Der deutsche Satz sagt die Kosten seien ''schwer zu stemmen'' (impliziert: nicht stemmbar/unzumutbar), die Übersetzung sagt ''difficiles à assumer'' (schwierig aber möglich). ''Schwer zu stemmen'' im Kontext der Begründung bedeutet untragbar, nicht nur schwierig.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«assicurazione sociale»: Der deutsche Satz sagt ''Sozialversicherung'', nicht ''assicurazione sociale'' (Sozialversicherung ist ein weiterer Begriff, aber hier liegt die Abweichung im italienischen ''sociale'' als Zusatz, der im Deutschen nicht steht).'
+      kind: addition
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8aa215d7f0f6398a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234067
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661013'
+    business: 20240320
+    de:
+      name: Neuenburg
+      abbreviation: NE
+    fr:
+      name: Neuchâtel
+      abbreviation: NE
+    it:
+      name: Neuchâtel
+      abbreviation: NE
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8600
+    outputTokens: 1429
+    seconds: 19.2
+    calls: 4
+    chf: 0.002292
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

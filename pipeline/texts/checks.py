@@ -23,6 +23,9 @@ from .source import BusinessSource, member_name_sets, normalize
 
 SOURCE_CHECKS = {"quote_not_found", "person_name", "german_word", "glossary_form"}
 PERSON_NAME = "person_name"
+AI_OUTDATED = "ai_check_outdated"
+# Grund einer Sperre (review.reasons): Übersetzung älter als die Bearbeitung in de (0.19.5)
+TRANSLATION_STALE = "translation_stale"
 
 # Tausendertrenner: Apostrophe, Leerzeichen und jede Art von festem oder schmalem
 # Leerzeichen (U+00A0, U+2000 bis U+200A, U+202F), wie sie in amtlichen Texten vorkommen.
@@ -314,7 +317,8 @@ def ai_current(record: dict, kind: str, settings: TextSettings) -> bool:
     if not ai:
         return False
     hashes = ai.get("kindHashes")
-    if hashes:
+    # Auch ein leeres kindHashes gilt pro Textart (wie die Nachrechnung in checks/)
+    if isinstance(hashes, dict):
         return hashes.get(kind) == kind_hash(record, kind, settings.languages)
     return ai.get("textsHash") == texts_hash(record)
 
@@ -344,6 +348,220 @@ def hand_languages(record: dict, kind: str, settings: TextSettings) -> list[str]
         for lang in settings.languages
         if lang in listed and hashes.get(lang) == lang_hash(record, kind, lang)
     ]
+
+
+def hand_edited_languages(record: dict, kind: str, settings: TextSettings) -> list[str]:
+    """Übersetzungen, die eine neue Übersetzung auf Klick (--translate, seit 0.19.4) stehen
+    lässt: Sprachen ausser der Ausgangssprache, in denen die Textart gültig von Hand
+    freigegeben ist (hand_languages) und die review.history nach der letzten Übersetzung
+    dieser Textart in dieser Sprache (Eintrag translated) als bearbeitet führt (Eintrag edited
+    mit dieser Textart und Sprache). Reihenfolge wie in der Konfiguration."""
+    base = settings.base_language
+    hand = set(hand_languages(record, kind, settings))
+    history = (record.get("review") or {}).get("history") or []
+    out = []
+    for lang in settings.languages:
+        if lang == base or lang not in hand:
+            continue
+        edited = False
+        for x in history:
+            if not isinstance(x, dict) or x.get("kind") != kind:
+                continue
+            if lang not in (x.get("languages") or []):
+                continue
+            if x.get("action") == "edited":
+                edited = True
+            elif x.get("action") == "translated":
+                edited = False
+        if edited:
+            out.append(lang)
+    return out
+
+
+def stale_languages(record: dict, kind: str, settings: TextSettings) -> list[str]:
+    """Übersetzungen der Textart, die älter sind als die letzte Bearbeitung der Ausgangssprache
+    (seit 0.19.4, Lauf mit --translate): Sprachen ausser der Ausgangssprache B, für die
+    review.history (in der Folge der Liste) nach dem letzten Eintrag edited mit dieser Textart
+    und B unter languages keinen Eintrag translated mit dieser Textart und dieser Sprache hat.
+    Ein Eintrag regenerated (Geschäft von Grund auf neu, mit neuer Übersetzung) setzt zurück.
+    Ohne Bearbeitung von B keine. Reihenfolge wie in der Konfiguration."""
+    base = settings.base_language
+    others = [lang for lang in settings.languages if lang != base]
+    stale: set[str] = set()
+    history = (record.get("review") or {}).get("history")
+    # Nur Listen zählen (wie die Nachrechnung in checks/): kein Teilwort aus einem Text
+    for x in history if isinstance(history, list) else []:
+        if not isinstance(x, dict):
+            continue
+        action = x.get("action")
+        if action == "regenerated":
+            stale = set()
+            continue
+        if x.get("kind") != kind:
+            continue
+        langs = x.get("languages")
+        langs = langs if isinstance(langs, list) else []
+        if action == "edited" and base in langs:
+            stale = set(others)
+        elif action == "translated":
+            stale -= {lang for lang in others if lang in langs}
+    return [lang for lang in others if lang in stale]
+
+
+def translate_targets(
+    record: dict, settings: TextSettings, kinds: Iterable[str]
+) -> tuple[dict[str, list[str]], dict[str, list[str]], dict[str, str]]:
+    """Was --translate neu übersetzt (seit 0.19.4), eine Quelle für Lauf und Dashboard
+    (translate_due). Ergebnis (targets, kept, skipped), je in der Folge von TEXT_KINDS:
+    targets Textart -> Sprachen ohne die Ausgangssprache, die aus der heutigen deutschen
+    Fassung neu übersetzt werden: älter als die letzte Bearbeitung in de (stale_languages) und
+    nicht von Hand behalten; kept Textart -> Sprachen, die als Bearbeitung von Hand stehen
+    bleiben (hand_edited_languages); skipped Textart -> Grund, warum die Textart nichts
+    übersetzt: de nicht gültig von Hand freigegeben (auch abgelehnt), ohne Sätze in de, jede
+    Übersetzung von Hand bearbeitet, oder nichts fällig (schon aus der heutigen Fassung
+    übersetzt)."""
+    base = settings.base_language
+    others = [lang for lang in settings.languages if lang != base]
+    texts = record.get("texts") or {}
+    targets: dict[str, list[str]] = {}
+    kept: dict[str, list[str]] = {}
+    skipped: dict[str, str] = {}
+    wanted = set(kinds)
+    for kind in TEXT_KINDS:
+        if kind not in wanted:
+            continue
+        if base not in hand_languages(record, kind, settings):
+            skipped[kind] = f"{base} nicht gültig von Hand freigegeben"
+            continue
+        if not (texts.get(base) or {}).get(kind):
+            skipped[kind] = f"ohne Sätze in {base}"
+            continue
+        stay = hand_edited_languages(record, kind, settings)
+        stale = stale_languages(record, kind, settings)
+        langs = [x for x in stale if x not in stay]
+        if stay:
+            kept[kind] = stay
+        if langs:
+            targets[kind] = langs
+        elif all(x in stay for x in others):
+            skipped[kind] = "jede Übersetzung von Hand bearbeitet"
+        elif stay:
+            skipped[kind] = (
+                "nichts fällig: von Hand bearbeitet oder schon aus der heutigen deutschen "
+                "Fassung übersetzt"
+            )
+        else:
+            skipped[kind] = "nichts fällig: schon aus der heutigen deutschen Fassung übersetzt"
+    return targets, kept, skipped
+
+
+def translate_blocked(
+    record: dict | None,
+    settings: TextSettings,
+    source_hash: str | None = None,
+    checker_family: str | None = None,
+) -> str | None:
+    """Warum --translate bei einem Geschäft gar nichts tut (seit 0.19.4), None = Textarten
+    prüfen (translate_targets): no_text (keine Datei, keine Texte oder error), source_changed
+    (mit source_hash: Quelle seit dem Text geändert), review_status (review.status weder
+    unreviewed noch reviewed), same_family (die Datei hat eine KI-Prüfung, und das schreibende
+    Modell der Datei gehört zur Familie checker_family des Prüfers)."""
+    if not record or record.get("error") or not record.get("texts"):
+        return "no_text"
+    if source_hash is not None and (record.get("source") or {}).get("hash") != source_hash:
+        return "source_changed"
+    if (record.get("review") or {}).get("status", "unreviewed") not in PUBLISHED_REVIEW:
+        return "review_status"
+    family = ((record.get("generated") or {}).get("writer") or {}).get("family")
+    if checker_family and (record.get("checks") or {}).get("ai") and family == checker_family:
+        return "same_family"
+    return None
+
+
+def translate_due(
+    record: dict | None,
+    settings: TextSettings,
+    kind: str,
+    source_hash: str | None = None,
+    checker_family: str | None = None,
+) -> list[str]:
+    """Sprachen, die ein Lauf `run --translate <kind>` für dieses Geschäft jetzt neu übersetzen
+    würde (Dashboard kinds[K].translateDue): leer, wenn translate_blocked einen Grund nennt,
+    sonst targets[kind] aus translate_targets. Leer heisst: Der Lauf ruft kein Modell auf."""
+    if translate_blocked(record, settings, source_hash, checker_family):
+        return []
+    return translate_targets(record, settings, (kind,))[0].get(kind, [])
+
+
+def unchecked_translations(record: dict, settings: TextSettings) -> dict[str, list[str]]:
+    """Übersetzungen auf Klick ohne KI-Prüfung (checks.ai.unchecked, seit 0.19.4): Textart ->
+    Sprachen, deren neu übersetzte Sätze die KI-Prüfung nicht bekamen (keine gültige Antwort
+    oder Abbruch). Nur Textarten, deren Prüfung nicht aktuell ist (ai_current), nur Sprachen
+    ausser der Ausgangssprache mit Sätzen, die nicht gültig von Hand freigegeben sind; Folge
+    von TEXT_KINDS und der Konfiguration. Ein normaler Lauf holt ihre Prüfung nach."""
+    ai = (record.get("checks") or {}).get("ai") or {}
+    stored = ai.get("unchecked")
+    if not isinstance(stored, dict):
+        return {}
+    base = settings.base_language
+    out = {}
+    for kind in TEXT_KINDS:
+        langs = stored.get(kind)
+        if not isinstance(langs, list) or ai_current(record, kind, settings):
+            continue
+        hand = hand_languages(record, kind, settings)
+        mine = [
+            lang
+            for lang in settings.languages
+            if lang != base
+            and lang in langs
+            and lang not in hand
+            and _sentences(record, lang, kind)
+        ]
+        if mine:
+            out[kind] = mine
+    return out
+
+
+def ai_check_needed(
+    record: dict, kind: str, settings: TextSettings, hand: list[str] | None = None
+) -> bool:
+    """Braucht die Textart eine KI-Prüfung, damit sie bei checks.status fail erscheint (seit
+    0.19.5, Entscheid der Redaktion vom 17.12.2026, K37)? Nein, wenn release.per_kind gilt und
+    jede Sprache aus ai_check.blocking_languages in der Textart gültig von Hand freigegeben ist
+    (hand_languages): Nur dort kann ein Befund der KI sperren, und eine Fassung von Hand prüft
+    keine KI. Ist die Liste leer, braucht keine Textart eine. Ohne release.per_kind immer ja."""
+    if not settings.release_per_kind:
+        return True
+    hand = hand_languages(record, kind, settings) if hand is None else hand
+    return not settings.check_blocking_languages <= set(hand)
+
+
+def stale_unapproved(
+    record: dict, kind: str, settings: TextSettings, hand: list[str] | None = None
+) -> list[str]:
+    """Zielsprachen der Textart, die älter sind als die letzte Bearbeitung in der
+    Ausgangssprache (stale_languages, «fällig» wie beim Lauf mit --translate) und nicht gültig
+    von Hand freigegeben (hand_languages), in der Folge der Konfiguration. Braucht die Textart
+    keine KI-Prüfung (ai_check_needed), sperren diese Sprachen sie an Stelle der fehlenden oder
+    veralteten Prüfung (release_state, seit 0.19.5): Eine Übersetzung der früheren deutschen
+    Fassung erscheint nie neben der Bearbeitung von Hand."""
+    hand = hand_languages(record, kind, settings) if hand is None else hand
+    return [lang for lang in stale_languages(record, kind, settings) if lang not in hand]
+
+
+def ai_waived(
+    record: dict, kind: str, settings: TextSettings, hand: list[str] | None = None
+) -> bool:
+    """Hält eine fehlende oder veraltete KI-Prüfung die Textart nicht zurück (seit 0.19.5)?
+    Wahr, wenn sie keine KI-Prüfung braucht (ai_check_needed) und keine fällige Zielsprache
+    ohne Freigabe von Hand hat (stale_unapproved). So rechnet release_state Schritt 5, und
+    die Freigabeliste K18 (run.publish_reasons) lässt ai_check_outdated einer solchen Textart
+    nicht mehr zurückhalten."""
+    hand = hand_languages(record, kind, settings) if hand is None else hand
+    return not ai_check_needed(record, kind, settings, hand) and not stale_unapproved(
+        record, kind, settings, hand
+    )
 
 
 def hand_overrides(
@@ -1123,7 +1341,8 @@ class KindRelease:
     """Ausgang einer Textart: state und langs (pro Sprache) wie oben. findings: die Befunde
     fail, die sie sperren (mit «hard»), auch solche ohne Textart. reasons: weitere Gründe
     (Codes aus review.reasons). hand: gültig von Hand freigegebene Sprachen. overrides: gültig
-    übersteuerte harte Regeln pro Sprache (hand_overrides)."""
+    übersteuerte harte Regeln pro Sprache (hand_overrides). stale: Zielsprachen, die mit dem
+    Grund translation_stale gesperrt sind (stale_unapproved, seit 0.19.5)."""
 
     state: str
     langs: dict[str, str]
@@ -1131,6 +1350,7 @@ class KindRelease:
     reasons: list[str] = field(default_factory=list)
     hand: list[str] = field(default_factory=list)
     overrides: dict[str, list[str]] = field(default_factory=dict)
+    stale: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -1141,7 +1361,8 @@ class Release:
 
 
 def _ai_problem(record: dict, kind: str, settings: TextSettings) -> str | None:
-    """Warum die KI-Prüfung für die Textart nicht genügt (wie K18), None = genügt."""
+    """Warum die KI-Prüfung für die Textart nicht genügt (wie K18), None = genügt. Ob die
+    Textart sie überhaupt braucht, entscheidet release_state (ai_check_needed)."""
     ai = (record.get("checks") or {}).get("ai") or {}
     if not ai:
         return "ai_check_missing"
@@ -1215,10 +1436,14 @@ def release_state(
     jede Textart, die nicht in allen Sprachen gültig von Hand freigegeben ist; ist er hart,
     auch eine voll freigegebene, ausser sie übersteuert seinen check in jeder Sprache. Ohne
     Satz in L hilft keine Freigabe (missing_text), und die Regeln unter review.not_overridable
-    hebt nichts auf (hand_overrides). Bei checks.status fail muss die KI-Prüfung
-    für K aktuell sein
-    (ai_current) und aus einer anderen, bekannten Modellfamilie stammen, ausser K ist in allen
-    Sprachen gültig von Hand freigegeben. K erscheint, wenn das für alle Sprachen gilt.
+    hebt nichts auf (hand_overrides). Bei checks.status fail muss die KI-Prüfung für K aktuell
+    sein (ai_current) und aus einer anderen, bekannten Modellfamilie stammen, ausser K ist in
+    allen Sprachen gültig von Hand freigegeben. Seit 0.19.5 (Entscheid der Redaktion vom
+    17.12.2026, K37) entfällt das auch, wenn K keine KI-Prüfung braucht (ai_check_needed: jede
+    Sprache aus ai_check.blocking_languages gültig von Hand freigegeben); dann sperrt auch ein
+    Befund ai_check_outdated (an K oder ohne Textart) K nicht, und an Stelle der Prüfung ist K
+    nur in jeder fälligen Zielsprache ohne Freigabe von Hand gesperrt (stale_unapproved, Grund
+    translation_stale). K erscheint, wenn das für alle Sprachen gilt.
     Danach: Ist der Teaser nicht frei, erscheint nichts; ist die Zusammenfassung nicht frei,
     erscheint die einfache Sprache nur, wenn sie den Antrag des Bundesrats in jeder Sprache
     nennt.
@@ -1258,7 +1483,6 @@ def release_state(
         # Ohne Freigabe pro Textart ganz oder gar nicht, wie bei einem Befund fail
         found = [_full_name_finding(k, lang) for k, lang in sorted(named)]
         return _nothing(settings, record, "Prüfung fail", None, found)
-    whole = [x for x in failing if x.get("text") not in TEXT_KINDS]
     kinds: dict[str, KindRelease] = {}
     for kind in TEXT_KINDS:
         if (entries.get(kind) or {}).get("status") == "rejected":
@@ -1269,16 +1493,33 @@ def release_state(
         hand = hand_languages(record, kind, settings) if per_kind else []
         over = hand_overrides(record, kind, settings, hand, names) if per_kind else {}
         full = set(hand) >= set(langs)
+        # Seit 0.19.5 (K37): Braucht K keine KI-Prüfung (jede Sprache aus
+        # ai_check.blocking_languages von Hand freigegeben), sperrt ai_check_outdated K nicht
+        needless = not ai_check_needed(record, kind, settings, hand)
+        counted = [x for x in failing if not (needless and x.get("check") == AI_OUTDATED)]
         # Befund ohne Textart: weich sperrt er jede Textart ohne volle Freigabe, hart auch eine
         # voll freigegebene, ausser sie übersteuert ihn in jeder Sprache
         whole_block = [
-            x for x in whole if not full or (x["hard"] and not _lifted(x, list(langs), over))
+            x
+            for x in counted
+            if x.get("text") not in TEXT_KINDS
+            and (not full or (x["hard"] and not _lifted(x, list(langs), over)))
         ]
         blocking = list(whole_block)
         reasons = []
+        stale: list[str] = []
+        ai_blocked: set[str] = set()
         if state == "fail" and not full and (code := _ai_problem(record, kind, settings)):
-            reasons.append(code)
-        own = [x for x in failing if x.get("text") == kind]
+            if needless:
+                # An Stelle der Prüfung: keine Übersetzung der früheren deutschen Fassung
+                stale = stale_unapproved(record, kind, settings, hand)
+                if stale:
+                    reasons.append(TRANSLATION_STALE)
+                ai_blocked = set(stale)
+            else:
+                reasons.append(code)
+                ai_blocked = set(langs)
+        own = [x for x in counted if x.get("text") == kind]
         lang_state = {}
         for lang in langs:
             # hart: gesperrt, ausser in L übersteuert (dann ist L auch gültig freigegeben);
@@ -1298,7 +1539,7 @@ def release_state(
             blocking += [x for x in mine if x not in blocking]
             if not _sentences(record, lang, kind):
                 lang_state[lang] = MISSING
-            elif mine or reasons or whole_block:
+            elif mine or whole_block or lang in ai_blocked:
                 lang_state[lang] = BLOCKED
             else:
                 lang_state[lang] = HAND if lang in hand else RELEASED
@@ -1308,7 +1549,7 @@ def release_state(
             kind_state = HAND if full else RELEASED
         else:
             kind_state = BLOCKED
-        kinds[kind] = KindRelease(kind_state, lang_state, blocking, reasons, hand, over)
+        kinds[kind] = KindRelease(kind_state, lang_state, blocking, reasons, hand, over, stale)
 
     def free(kind: str) -> bool:
         return kinds[kind].state in (RELEASED, HAND)
@@ -1351,6 +1592,11 @@ def release_state(
             reason = "Prüfung fail im Teaser"
         elif teaser.reasons and teaser.reasons[0] in _AI_REASONS:
             reason = _AI_REASONS[teaser.reasons[0]]
+        elif TRANSLATION_STALE in teaser.reasons:
+            reason = (
+                "Prüfung fail, Übersetzung älter als die Bearbeitung in "
+                f"{settings.base_language} ({', '.join(teaser.stale)})"
+            )
         elif teaser.state == REJECTED:
             reason = "Teaser abgelehnt"
         else:

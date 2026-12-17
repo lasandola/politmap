@@ -1,0 +1,379 @@
+# KI-Texte zu Geschäft 22.062, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220062
+number: '22.062'
+title:
+  de: KVG. Änderung (Massnahmen zur Kostendämpfung – Paket 2)
+  fr: LAMal. Modification (Mesures visant à freiner la hausse des coûts – 2e volet)
+  it: LAMal. Modifica (Misure di contenimento dei costi – Pacchetto 2)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Prämienbelastung durch ein zweites Massnahmenpaket zur Kostendämpfung senken.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beabsichtigt, die Prämienbelastung in der Schweiz durch ein zweites Massnahmenpaket zur Kostendämpfung zu senken.
+      facts: [f1]
+    - text: Leistungserbringer im stationären und ambulanten Bereich sollen verpflichtet werden, Rechnungen elektronisch zu übermitteln.
+      facts: [f4]
+    - text: Zudem sieht die Vorlage Anpassungen vor, damit Apotheker selbstständige Leistungen in Präventionsprogrammen oder Beratungsleistungen erbringen können.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will die Prämienbelastung in der Schweiz senken.
+      facts: [f1]
+    - text: Dafür gibt es ein zweites Massnahmenpaket zur Kostendämpfung.
+      facts: [f1]
+    - text: Leistungserbringer im stationären und ambulanten Bereich sollen Rechnungen elektronisch senden.
+      facts: [f4]
+    - text: Apotheker sollen neue Beratungsleistungen oder Leistungen in Präventionsprogrammen anbieten können.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut réduire la charge des primes grâce à un deuxième volet de mesures visant à maîtriser les coûts.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral a l'intention de réduire la charge des primes en Suisse grâce à un deuxième volet de mesures visant à maîtriser les coûts.
+      facts: [f1]
+    - text: Les fournisseurs de prestations stationnaires et ambulatoires devraient être obligés de transmettre leurs factures sous forme électronique.
+      facts: [f4]
+    - text: En outre, le projet prévoit des adaptations pour que les pharmaciens puissent fournir des prestations indépendantes dans le cadre de programmes de prévention ou des conseils pharmaceutiques.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut réduire la charge des primes en Suisse.
+      facts: [f1]
+    - text: Pour cela, il existe un deuxième volet de mesures visant à maîtriser les coûts.
+      facts: [f1]
+    - text: Les fournisseurs de prestations stationnaires et ambulatoires doivent envoyer les factures par voie électronique.
+      facts: [f4]
+    - text: Les pharmaciens doivent pouvoir proposer de nouveaux conseils ou des prestations dans des programmes de prévention.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole ridurre l'onere dei premi con un secondo pacchetto di misure per il contenimento dei costi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende ridurre l'onere dei premi in Svizzera attraverso un secondo pacchetto di misure per il contenimento dei costi.
+      facts: [f1]
+    - text: I fornitori di prestazioni dei settori stazionario e ambulatoriale dovrebbero essere tenuti a trasmettere le fatture in forma elettronica.
+      facts: [f4]
+    - text: Inoltre, il progetto prevede adeguamenti affinché i farmacisti possano fornire prestazioni a titolo indipendente nell'ambito di programmi di prevenzione o prestazioni di consulenza.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole ridurre l'onere dei premi in Svizzera.
+      facts: [f1]
+    - text: A tale scopo esiste un secondo pacchetto di misure per il contenimento dei costi.
+      facts: [f1]
+    - text: I fornitori di prestazioni stazionari e ambulatoriali devono inviare le fatture elettronicamente.
+      facts: [f4]
+    - text: I farmacisti devono poter offrire nuove prestazioni di consulenza o in programmi di prevenzione.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Prämienbelastung in der Schweiz durch ein zweites Massnahmenpaket zur Kostendämpfung zu senken.
+  quote: Der Bundesrat will die Prämienbelastung für die Menschen in der Schweiz dämpfen. Nach einem ersten Massnahmenpaket hat er an seiner Sitzung vom 7. September 2022 das zweite Massnahmenpaket zur Kostendämpfung zu Handen des Parlaments verabschiedet.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Leistungserbringer im stationären und ambulanten Bereich sollen verpflichtet werden, Rechnungen elektronisch zu übermitteln.
+  quote: Als weitere Massnahme werden sämtliche Leistungserbringer im stationären und im ambulanten Bereich verpflichtet, ihre Rechnungen künftig in elektronischer Form zu übermitteln, unabhängig davon, ob der Versicherer oder die versicherte Person die Vergütung der Leistung schuldet.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht Anpassungen für Apotheker vor, um selbstständige Leistungen in Präventionsprogrammen oder Beratungsleistungen zu ermöglichen.
+  quote: 'Des Weiteren wird die Regelung der von Apothekern und Apothekerinnen durchgeführten Leistungen angepasst: Sie erhalten die Möglichkeit, selbstständige Leistungen im Rahmen von Präventionsprogrammen oder pharmazeutische Beratungsleistungen zur Optimierung der Arzneimittelabgabe und Therapietreue zu erbringen.'
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 26.9, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 639e04076ecd
+    kindHashes:
+      teaser: cc905daa6dcb
+      summary: 231dc20e93c5
+      summaryEasy: 2436a11f47cc
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 16113
+      outputTokens: 4907
+      seconds: 45.3
+      calls: 9
+      chf: 0.024389
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«indépendantes»: Der deutsche Satz sagt nicht, dass die Leistungen ''selbstständig'' bzw. ''unabhängig'' sein sollen, sondern nur, dass Apotheker selbstständig Leistungen erbringen können sollen.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doivent»: Der deutsche Satz sagt ''sollen'' (Vorschrift/Vorschlag), die Übersetzung sagt ''doivent'' (müssen), was einen bestehenden Zwang statt eines geplanten/erwünschten impliziert.'
+      kind: negation
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«nouveaux»: Der deutsche Satz sagt ''neue Beratungsleistungen oder Leistungen'', die Übersetzung sagt ''nouveaux conseils ou des prestations'' – ''nouveaux'' bezieht sich nur auf ''conseils'', nicht auf ''prestations''. Allerdings: Der deutsche Satz hat ''neue Beratungsleistungen oder Leistungen'', was ''neue'' auf beides beziehen kann. Die Übersetzung ''nouveaux conseils ou des prestations'' ist anders strukturiert. Prüfung: Der deutsche Satz sagt ''neue Beratungsleistungen oder Leistungen'' – das ist ''neue (Beratungsleistungen oder Leistungen)''. Die französische Übersetzung ''nouveaux conseils ou des prestations'' ist ''neue Beratungen oder Leistungen'' – ''nouveaux'' passt grammatikalisch nur zu ''conseils'' (männlich plural), nicht zu ''prestations'' (feminin plural). Es ist also ''neue Beratungen oder Leistungen'' im Sinne von ''(neue Beratungen) oder (Leistungen)'', was ''neue'' nicht auf ''prestations'' bezieht. Aber semantisch ist es ähnlich. Allerdings: Der deutsche Satz sagt ''Beratungsleistungen'' (ein Begriff), die Übersetzung trennt in ''conseils'' und ''prestations''. Das ist eine andere Struktur. Warte – der deutsche Satz sagt ''neue Beratungsleistungen oder Leistungen in Präventionsprogrammen anbieten können''. Die Übersetzung sagt ''nouveaux conseils ou des prestations dans des programmes de prévention''. Der deutsche Satz hat ''Beratungsleistungen'' als einen Begriff, die Übersetzung macht daraus zwei getrennte Dinge: ''conseils'' und ''prestations''. Das ist ein ''subject''-Fehler? Nein, eher ''wording''. Aber ''nouveaux'' ist hinzugefügt? Nein, ''neue'' ist im Deutschen. Ich muss nochmals prüfen: ''nouveaux conseils ou des prestations'' – ''des prestations'' ohne ''nouvelles''. Das ist grammatikalisch korrekt im Französischen für ''ou'' mit verschiedenen Geschlechtern? Eigentlich nicht ganz, aber möglich. Der Punkt ist: Der deutsche Satz sagt ''neue Beratungsleistungen oder Leistungen'' – das kann heissen ''neue Beratungsleistungen oder neue Leistungen'' oder ''neue (Beratungsleistungen oder Leistungen)''. Die Übersetzung ''nouveaux conseils ou des prestations'' ist nicht exakt gleich. Aber ist das ein Befund? Eher ''wording'' oder ''ok''. Ich entscheide: ''ok'', da die Bedeutung im Kontext ähnlich genug ist und ''neue'' im Deutschen eher auf beides bezogen werden kann, aber die französische Konstruktion mit ''ou'' und verschiedenen Geschlechtern ''nouveaux... ou des prestations'' ist etwas ungeschickt. Aber kein sachlicher Fehler. Warte, ich muss genauer sein: Der deutsche Satz sagt ''Beratungsleistungen oder Leistungen in Präventionsprogrammen''. Die Übersetzung sagt ''conseils ou des prestations dans des programmes de prévention''. ''Beratungsleistungen'' ist ein spezifischer Begriff, ''conseils'' ist allgemeiner. Aber ''wording''. ''Leistungen in Präventionsprogrammen'' vs ''prestations dans des programmes de prévention'' – ok. Ich bleibe bei ''ok''. NEIN – warte: ''nouveaux'' ist im Deutschen ''neue'', das ist korrekt. Aber die Übersetzung hat ''proposer'' für ''anbieten können'' – ''proposer'' ist nicht ''können anbieten'', sondern ''anbieten''. Der deutsche Satz sagt ''anbieten können'', die Übersetzung ''proposer'' ohne ''können''/''pouvoir'' korrekt wiedergegeben? Doch, ''doivent pouvoir'' ist ''sollen können''. Ah, ''doivent pouvoir'' = ''müssen können'' ≈ ''sollen können''. Das ist ok. Also ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«a titolo indipendente»: Der deutsche Satz sagt ''selbstständige Leistungen'', die Übersetzung fügt ''a titolo indipendente'' (unabhängig) hinzu, was eine zusätzliche Nuance ist, die im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«devono»: Der deutsche Satz sagt ''sollen'' (sollen verpflichtet werden), die Übersetzung sagt ''devono'' (müssen), was einen stärkeren, bereits geltenden Zwang ausdrückt statt einer geplanten Verpflichtung.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«nuove»: Der deutsche Satz sagt ''neue Beratungsleistungen oder Leistungen in Präventionsprogrammen'', die Übersetzung fügt ''nuove'' (neu) nur bei ''prestazioni di consulenza'' hinzu, nicht bei den Präventionsprogrammen, was eine unterschiedliche Gewichtung suggeriert. Zudem fehlt ''selbstständig''/''indipendente'' aus dem deutschen Original.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Paket sieht vor, Netzwerke zur koordinierten Versorgung zu fördern, welche als ein einziger Leistungserbringer gegenüber Versicherern abrechnen.
+  quote: Das zweite Massnahmenpaket sieht vor, Netzwerke zur koordinierten Versorgung zu fördern und damit die Versorgungsqualität zu stärken. Ein Netzwerk rechnet die von seinen Mitgliedern erbrachten Leistungen als ein einziger Leistungserbringer gegenüber den Versicherern ab.
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die gesetzliche Grundlage für Preismodelle mit Pharmaunternehmen geschaffen werden, einschliesslich der Möglichkeit vertraulicher Modelle.
+  quote: Dazu soll die bereits bestehende Praxis von Vereinbarungen mit Pharmaunternehmen, sogenannte Preismodelle, auf Gesetzesstufe gefestigt werden. Deshalb soll auch in der Schweiz die Umsetzung von vertraulichen Preismodellen ermöglicht werden.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:00+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d7f25d13e33f04ed
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220062
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25049
+    outputTokens: 2155
+    seconds: 36.8
+    calls: 10
+    chf: 0.005872
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Ärzte und Spitäler»: Die Zitate nennen ''sämtliche Leistungserbringer im stationären und im ambulanten Bereich'', nicht spezifisch Ärzte und Spitäler.'
+    previous:
+      de.summaryEasy.2: Ärzte und Spitäler sollen Rechnungen nur noch elektronisch schicken.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Der Bundesrat will die Kosten für die Krankenversicherung senken.
+      - Leistungserbringer sollen Rechnungen elektronisch übermitteln.
+      - Apotheker sollen neue Beratungen und Präventionsprogramme anbieten dürfen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7701
+        outputTokens: 705
+        seconds: 12.2
+        calls: 3
+        chf: 0.001822
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5558
+        outputTokens: 2176
+        seconds: 28.5
+        calls: 3
+        chf: 0.009863
+        structuredOutput: json_schema

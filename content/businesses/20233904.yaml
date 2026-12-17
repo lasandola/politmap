@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 23.3904, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233904
+number: '23.3904'
+title:
+  de: Keine Bundesbeiträge für Lesungen von Dragqueens!
+  fr: Pas de subventions fédérales aux lectures par des drag-queens!
+  it: No a sussidi federali per le letture di drag queen
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Bibliomedia mitteilt, dass Lesungen durch Dragqueens nicht dem Auftrag entsprechen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Bibliomedia mitteilt, dass Lesungen durch Dragqueens nicht dem erteilten Auftrag entsprechen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine Mitteilung an Bibliomedia.
+      facts: [f1]
+    - text: Lesungen durch Dragqueens entsprächen laut Motion nicht dem Auftrag.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral communique à Bibliomedia que les lectures par des drag-queens ne correspondent pas au mandat.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral communique à Bibliomedia que la mise en place de lectures par des drag-queens ne correspond pas au mandat qui lui est confié. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Une motion demande une communication à Bibliomedia.
+      facts: [f1]
+    - text: Selon la motion, les lectures par des drag-queens ne correspondraient pas au mandat.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale comunichi a Bibliomedia che le letture di drag queen non sono conformi al mandato.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale comunichi a Bibliomedia che le letture svolte da drag queen non sono conformi al mandato affidatole. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Una mozione chiede di inviare una comunicazione a Bibliomedia.
+      facts: [f1]
+    - text: Secondo la mozione, le letture di drag queen non corrisponderebbero al mandato.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Bibliomedia mitteilen, dass Lesungen durch Dragqueens nicht dem erteilten Auftrag entsprechen.
+  quote: Der Bundesrat wird beauftragt, Bibliomedia mitzuteilen, dass die Durchführung von Lesungen durch Dragqueens nicht dem Auftrag entspricht, der der Stiftung erteilt wurde.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei einer weiterhin mangelhaften Erfüllung des Leistungsvertrags sollen Finanzhilfen gekürzt und Rückzahlungen gefordert werden.
+  quote: Falls Bibliomedia den Leistungsvertrag weiterhin mangelhaft erfüllt, müssen die Finanzhilfen deutlich gekürzt und Rückzahlungen gefordert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Lesungen von Dragqueens nichts mit Leseförderung zu tun hätten und die Kosten über dem Marktpreis lägen.
+  quote: Lesungen von Dragqueens haben mit Leseförderung eindeutig nichts zu tun. Ausserdem liegt der angegebene Tarif weit über dem Marktpreis für Lesungen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Bibliosuisse ermöglichen die Lesestunden Kindern, verschiedene Geschlechteridentitäten und Rollenvorbilder zu sehen.
+  quote: Die Lesestunden mit Drag Queens und Kings bieten Kindern die Möglichkeit, verschiedene Geschlechteridentitäten und Rollenvorbilder zu sehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat handelt es sich bei den Lesungen um ein Angebot der Leseförderung, das auf Nachfrage stösst.
+  quote: Bei den vom Motionär erwähnten Lesungen handelt es sich um ein Angebot der Leseförderung, das bei entsprechendem Interesse von Bibliotheken gebucht werden kann.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keinen Handlungsbedarf, da die Aktivität mit dem Mandat von Bibliomedia vereinbar sei.
+  quote: Der Bundesrat ist der Ansicht, dass diese Aktivität mit dem Mandat vereinbar ist, das Bibliomedia im Rahmen der Leistungsvereinbarung übertragen worden ist, und sieht darum keinen Handlungsbedarf.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: c4567d05aa63
+    kindHashes:
+      teaser: 196b6461de7b
+      summary: 6cb39cdbd3d1
+      summaryEasy: 201332a22115
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 11897
+      outputTokens: 1830
+      seconds: 13.6
+      calls: 9
+      chf: 0.012628
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«ne correspondraient pas»: Der deutsche Satz sagt ''entsprächen nicht'' (Indikativ in der indirekten Rede bei ''laut Motion''), die französische Übersetzung verwendet ''ne correspondraient pas'' (Conditionnel), was eine Vermutung oder unsichere Aussage suggeriert, während der deutsche Satz die Behauptung der Motion als Tatsache wiedergibt.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:19+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:39b39fd4afea3a3f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233904
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121011'
+    business: 20240027
+    de:
+      name: Bundesamt für Kultur
+      abbreviation: BAK
+    fr:
+      name: Office fédéral de la culture
+      abbreviation: OFC
+    it:
+      name: Ufficio federale della cultura
+      abbreviation: UFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21736
+    outputTokens: 1721
+    seconds: 25.0
+    calls: 11
+    chf: 0.005036
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«untersagt»: Die Motion verlangt nicht ein Verbot/Untersagung, sondern dass der Bundesrat Bibliomedia mitteilt, dass solche Lesungen nicht dem Auftrag entsprechen.'
+    previous:
+      de.teaser.1: Eine Motion verlangt, dass der Bundesrat Bibliomedia untersagt, Lesungen durch Dragqueens durchzuführen.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+    previous:
+      summaryEasy:
+      - Eine Motion fordert eine Änderung bei Bibliomedia.
+      - Bibliomedia soll keine Lesungen durch Dragqueens mehr machen.
+      - Sonst sollen die Finanzhilfen gekürzt werden.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6213
+        outputTokens: 347
+        seconds: 7.4
+        calls: 3
+        chf: 0.001381
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 3883
+        outputTokens: 562
+        seconds: 4.0
+        calls: 3
+        chf: 0.004016
+        structuredOutput: json_schema

@@ -223,9 +223,10 @@ und mit vereinheitlichten Anführungszeichen, Apostrophen, Strichen und Leerraum
 sein Zitat richtig wiedergibt, prüft das nicht: Das bleibt Aufgabe des Reviews durch Menschen.
 
 Freigabe pro Textart und Freigabe von Hand (`config/texts.yaml` ab 0.17.0, übersteuerte harte
-Regeln ab 0.19.0, `texts.py`): Grundlage ist allein `docs/texte.md`, Abschnitte «Für den
-Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von Hand» und «KI-Prüfung pro
-Textart», dazu `review.hard_checks`, `review.not_overridable`, `release.per_kind` und
+Regeln ab 0.19.0, A(K) und S(K) ab 0.19.5, `texts.py`): Grundlage ist allein `docs/texte.md`,
+Abschnitte «Für den Export», «Freigabe pro Textart» mit «Nachrechnung», «Freigabe von Hand»,
+«KI-Prüfung pro Textart» und «Erzwungene Läufe» («fällig»), dazu `review.hard_checks`,
+`review.not_overridable`, `release.per_kind`, `ai_check.blocking_languages`, `languages` und
 `checks.levels` aus der Konfiguration. An jedem Export: Eine gesperrte
 Textart (`checks.withheld`) ist nie der Teaser, ist in allen Sprachen leer, und der Status ist
 `warn`; `review.kinds` nennt nur erschienene Textarten, mit Datum und Sprachen in der
@@ -238,9 +239,11 @@ Bytes der Datei):
   erschienene Textart hat nur Befunde fail, die die Regel aufhebt (weich und in jeder Sprache,
   für die sie gelten, gültig von Hand freigegeben; hart und in jeder solchen Sprache übersteuert;
   ohne Textart: weich und die Textart voll freigegeben, oder hart, die Textart voll freigegeben
-  und in jeder Sprache übersteuert), sie ist nicht abgelehnt, bei Datei `fail` hat jede nicht voll freigegebene
-  Textart eine KI-Prüfung aus einer anderen Familie, mit
-  `kindHashes` für diese Textart aktuell, und mit gesperrter Zusammenfassung nennt eine
+  und in jeder Sprache übersteuert; `ai_check_outdated` an K oder ohne Textart, wenn A(K) gilt,
+  siehe unten), sie ist nicht abgelehnt, bei Datei `fail` hat jede nicht voll freigegebene
+  Textart eine KI-Prüfung aus einer anderen Familie, mit `kindHashes` für diese Textart aktuell
+  (ausser A(K) gilt; fehlt sie dann, ist sie veraltet oder aus derselben oder unbekannter
+  Familie, muss S(K) leer sein), und mit gesperrter Zusammenfassung nennt eine
   erschienene einfache Sprache bei einem Vorstoss mit `responseProposal` unter `source.fields` in
   jeder Sprache einen Fakt aus `responseProposal` oder `response` (Regel 8). `review.kinds` gleicht
   H(K) der Datei (Datum aus der Datei), `checks.status` ist `warn` mit gesperrter Textart oder
@@ -248,7 +251,7 @@ Bytes der Datei):
   gesperrte Textart ohne KI-Prüfung ist nur erlaubt, wenn jede gesperrte abgelehnt ist, die
   einfache Sprache ist, die Regel 8 sperrt, oder (mit Rohdaten) einen vollen Namen nennt (V(K),
   unten), oder unter `checks.withheldByChecks` steht (seit 0.20.0, oben), oder jede erschienene
-  voll von Hand freigegeben ist. Ohne Rohdaten ist V(K) nicht
+  voll von Hand freigegeben ist oder A(K) mit leerem S(K) erfüllt. Ohne Rohdaten ist V(K) nicht
   nachrechenbar: Eine solche Sperre ohne andere Ausnahme ist dann nur der Hinweis
   `text_withheld_unverified` (warning), mit Rohdaten ein Fehler.
 - **fehlt** (Export vor 0.17.0, eingeschränkt): Nur wenn die Sätze der erschienenen Textarten
@@ -274,6 +277,18 @@ hatte («Übersteuern nur mit Befund»), prüft die Nachrechnung nicht: Das betr
 Übernehmen, nicht gespeicherte Dateien. `overrides` stehen nicht im Export: `review.kinds` dort
 behält die Form `{date, languages}`.
 
+KI-Prüfung nur, wo sie sperren kann (seit 0.19.5, Entscheid K37, `texts.needs_no_ai`,
+`texts.stale_translations`): A(K) gilt mit `release.per_kind`, wenn jede Sprache aus
+`ai_check.blocking_languages` (heute de; fehlt der Eintrag, alle Sprachen; leer: jede Textart)
+in H(K) steht. Dann zählt `ai_check_outdated` an K und ohne Textart nicht (weich oder hart), und
+Schritt 5 verlangt keine KI-Prüfung; ist ihre Bedingung nicht erfüllt, sperrt jede Sprache aus
+S(K) (Grund `translation_stale` in der Meldung). S(K) rechnet die Prüfung aus `review.history`
+der Datei nach («fällig» wie unter «Erzwungene Läufe»: `regenerated` leert, `edited` an K mit
+der ersten Sprache setzt alle Zielsprachen, `translated` an K nimmt seine Sprachen weg), ohne
+die Sprachen aus H(K). Ohne `kindHashes` gilt die Prüfung als veraltet, wenn die Datei
+`ai_check_outdated` ohne Textart hat (wie oben). Ein Verlauf, der keine Liste ist, gilt wie
+ohne Verlauf (`tests/test_checks_texts_ai_needed.py`).
+
 Voller Name (seit 0.19.0, nur mit `--raw`, `texts.full_name_languages`): V(K) sind die
 Sprachen L, in denen ein Satz von K in L der Datei oder Zitat oder Aussage (`quote`,
 `statement`) eines Fakts aus `facts`, den ein Satz von K in L nennt, einen vollen Namen enthält.
@@ -291,8 +306,8 @@ Bildung von `textsHash` nicht beschreibt (`tests/test_checks_texts.py`, mit der 
 
 | Kennung | Befund |
 |---|---|
-| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, weich ohne gültige Freigabe oder hart und nicht übersteuert, abgelehnt, KI-Prüfung fehlt oder veraltet, Regel 8, voller Name mit Sprachen), nie mit Satztext oder Namen |
-| `text_withheld_unverified` | Hinweis (warning), nur ohne Rohdaten: gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 gesperrt, erschienene nicht voll freigegeben; ob ein voller Name (V(K)) sie sperrt, entscheidet erst die Prüfung mit `--raw` (erwartet Nachrechnung mit Rohdaten, im Export die offenen Textarten) |
+| `text_withheld` | Gesperrte Textart falsch (Teaser, mit Sätzen, ohne `warn`, ohne KI-Prüfung ohne Ausnahme) oder erschienene Textart nach Datei und Regel gesperrt, mit den Gründen (Regel, Sprache, weich ohne gültige Freigabe oder hart und nicht übersteuert, abgelehnt, KI-Prüfung fehlt oder veraltet, `translation_stale` mit den Sprachen aus S(K), Regel 8, voller Name mit Sprachen), nie mit Satztext oder Namen |
+| `text_withheld_unverified` | Hinweis (warning), nur ohne Rohdaten: gesperrte Textart ohne KI-Prüfung, weder abgelehnt noch nach Regel 8 gesperrt, erschienene nicht voll freigegeben und nicht A(K) mit leerem S(K); ob ein voller Name (V(K)) sie sperrt, entscheidet erst die Prüfung mit `--raw` (erwartet Nachrechnung mit Rohdaten, im Export die offenen Textarten) |
 | `text_review_kinds` | `review.kinds` im Export weicht von H(K) der Datei ab, oder ohne Datei: Textart nicht erschienen, Sprachen leer, unbekannt, doppelt oder in anderer Reihenfolge, Datum fehlt, Feld leer statt weggelassen |
 | `text_status` | `checks.status` im Export passt nicht zur Datei |
 | `text_file_mismatch` | Voller Vergleich: Sätze einer erschienenen Textart in einer Sprache geben die Datei nicht wieder (Text, Anzahl oder Folge), mit erstem abweichendem Satz (erwartet Anzahl der Datei, im Export Anzahl), nie mit Satztext |

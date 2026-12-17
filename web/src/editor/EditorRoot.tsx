@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { type Session, loadSession } from './api'
 import { Editor } from './Editor'
-import { KiTexte, type Sent } from './KiTexte'
+import { KiTexte, type Sent, type Translating } from './KiTexte'
 import type { Draft, UndoStep } from './kiModel'
 import { type View, viewOf, viewPath } from './view'
 
@@ -15,6 +15,8 @@ export function EditorRoot() {
   const [submitted, setSubmitted] = useState<Record<string, string>>({})
   // Gestartete Läufe (Schlüssel runKey, Zeit ISO): Knopf gesperrt bis fertig oder neu geladen
   const [started, setStarted] = useState<Record<string, string>>({})
+  // Gespeicherte Geschäfte mit «fr und it danach neu übersetzen» (Id): gesperrt bis zum Neuladen
+  const [translating, setTranslating] = useState<Record<string, Translating>>({})
   // Rückgängig-Stapel des Entwurfs und der zuletzt gesendete Entwurf (Fortschritt nach dem Speichern)
   const [undo, setUndo] = useState<UndoStep[]>([])
   const [sent, setSent] = useState<Sent | null>(null)
@@ -48,6 +50,8 @@ export function EditorRoot() {
       setSubmitted={setSubmitted}
       started={started}
       setStarted={setStarted}
+      translating={translating}
+      setTranslating={setTranslating}
       undo={undo}
       setUndo={setUndo}
       sent={sent}

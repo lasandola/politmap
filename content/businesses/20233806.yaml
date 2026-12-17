@@ -1,0 +1,270 @@
+# KI-Texte zu Geschäft 23.3806, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233806
+number: '23.3806'
+title:
+  de: Deklarationspflicht bei Anwendungen der künstlichen Intelligenz und automatisierten Entscheidungssystemen
+  fr: Obligation de déclarer les recours à l'intelligence artificielle et aux systèmes de décision automatisés
+  it: Obbligo di dichiarazione per le applicazioni dell'intelligenza artificiale e i sistemi decisionali automatizzati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Deklarationspflicht bei Anwendungen der künstlichen Intelligenz und automatisierten Entscheidungssystemen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert gesetzliche Grundlagen für eine Deklarationspflicht bei Anwendungen der künstlichen Intelligenz und automatisierten Entscheidungssystemen für den öffentlichen und privaten Sektor.
+      facts: [f1, f2]
+    - text: Die Offenlegungspflicht soll laut Begründung Informationen über Algorithmen, Datenquellen, Trainingsdaten und Evaluationsmethoden umfassen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Pflicht.
+      facts: [f1]
+    - text: Wer künstliche Intelligenz nutzt, soll dies angeben.
+      facts: [f1]
+    - text: Das gilt für den Staat und für private Firmen.
+      facts: [f2]
+    - text: Laut Begründung soll die Pflicht Infos über Algorithmen und Daten enthalten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: La motion demande une obligation de déclarer les recours à l'intelligence artificielle et aux systèmes de décision automatisés.
+      facts: [f1]
+    summary:
+    - text: La motion demande des bases légales pour l'instauration d'une obligation de déclarer les recours à l'intelligence artificielle et aux systèmes de décision automatisés pour les secteurs public et privé.
+      facts: [f1, f2]
+    - text: L'obligation de déclaration doit, selon le développement, comprendre des informations sur les algorithmes, les sources de données, les données d'entraînement et les méthodes d'évaluation.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande une nouvelle obligation.
+      facts: [f1]
+    - text: L'utilisation de l'intelligence artificielle doit être déclarée.
+      facts: [f1]
+    - text: Cela concerne l'État et les entreprises privées.
+      facts: [f2]
+    - text: Selon le développement, l'obligation doit inclure des infos sur les algorithmes et les données.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: La mozione chiede l'obbligo di dichiarazione per le applicazioni dell'intelligenza artificiale e i sistemi decisionali automatizzati.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede basi legali per un obbligo di dichiarazione per le applicazioni dell'intelligenza artificiale e i sistemi decisionali automatizzati per il settore pubblico e privato.
+      facts: [f1, f2]
+    - text: L'obbligo di dichiarazione dovrebbe comprendere, secondo la motivazione, informazioni sugli algoritmi, le fonti di dati, i dati di addestramento e i metodi di valutazione.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede un nuovo obbligo.
+      facts: [f1]
+    - text: Chi usa l'intelligenza artificiale deve dichiararlo.
+      facts: [f1]
+    - text: Questo vale per lo Stato e per le ditte private.
+      facts: [f2]
+    - text: Secondo la motivazione, l'obbligo deve includere informazioni su algoritmi e dati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Schaffung gesetzlicher Grundlagen für eine Deklarationspflicht bei Anwendungen der künstlichen Intelligenz und automatisierten Entscheidungssystemen.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen zu schaffen, dass eine Deklarationspflicht für Anwendungen der künstlichen Intelligenz und von automatisierten Entscheidungssystemen zu schaffen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die gewünschte Deklarationspflicht soll sowohl für den öffentlichen als auch für den privaten Sektor gelten.
+  quote: Diese Deklarationspflicht sollte sowohl für Anwendungen im öffentlichen wie auch im privaten Sektor gelten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass die Offenlegungspflicht Informationen über Algorithmen, Datenquellen, Trainingsdaten und Evaluationsmethoden umfassen soll.
+  quote: Dies umfasst Informationen über die verwendeten Algorithmen, die Datenquellen, die Trainingsdaten und die Evaluationsmethoden.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht das neue Datenschutzgesetz bereits eine Informationspflicht bei Entscheidungen vor, die ausschliesslich auf einer automatisierten Datenbearbeitung beruhen.
+  quote: Mit Inkrafttreten des neuen Datenschutzgesetzes (nDSG) am 1. September 2023 wird in der Schweiz bereits eine Informationspflicht bei Entscheidungen gelten, die ausschliesslich auf einer automatisierten Datenbearbeitung beruhen (Art. 21 nDSG).
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 128d7ced89f0
+    kindHashes:
+      teaser: 08c2aae037ff
+      summary: bac3da9fab94
+      summaryEasy: 5ca0e12cd764
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 4634
+      outputTokens: 1217
+      seconds: 7.2
+      calls: 3
+      chf: 0.006431
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«l''obligation de déclaration»: Der deutsche Satz sagt «Offenlegungspflicht», nicht «Deklarationspflicht»; es geht um Offenlegung, nicht nur um Deklaration'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«l''obligation»: Der deutsche Satz sagt «die Pflicht», nicht «l''obligation» im Sinne einer bestehenden; wichtiger: der deutsche Satz sagt «Infos über Algorithmen und Daten», die Übersetzung sagt «les algorithmes et les données» ohne «infos»/«Informations» – die Übersetzung lässt «Infos» weg und suggeriert, die Pflicht enthalte direkt Algorithmen und Daten'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», was eine Quellenangabe ist; «secondo la motivazione» suggeriert, die Motivierung sei die Quelle der Information, was im Deutschen nicht steht. Nein, warte: «laut Begründung» = «secondo la motivazione» ist korrekt. Aber: Der deutsche Satz sagt «die Offenlegungspflicht», die Übersetzung sagt «L''obbligo di dichiarazione» — das ist ok. Der deutsche Satz sagt «soll...umfassen», die Übersetzung «dovrebbe comprendere» — das ist ok (Modus). Prüfung: Kein Befund. Warte, nochmals: «secondo la motivazione» vs «laut Begründung» — das ist korrekt. verdict: ok.'
+      kind: addition
+rejectedFacts:
+- id: f6
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/nr/session_5208/20261211T152944Z
+  downloadedAt: '2026-12-11T15:30:18+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e1c20653f9d6c0e1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233806
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10425
+    outputTokens: 1448
+    seconds: 16.7
+    calls: 5
+    chf: 0.002664
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

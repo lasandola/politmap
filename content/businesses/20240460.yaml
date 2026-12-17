@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 24.460, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240460
+number: '24.460'
+title:
+  de: Alternativen für neue steuerliche Vergünstigungen
+  fr: Solutions autres que de nouveaux allègements fiscaux
+  it: Misure alternative alla concessione di nuove agevolazioni fiscali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will neue steuerliche Vergünstigungen erschweren.
+      facts: [f3]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass vor der Einführung einer neuen steuerlichen Vergünstigung obligatorisch alternative Förderungs- oder Lenkungsmethoden geprüft werden.
+      facts: [f4]
+    - text: Ausnahmen vom Verzicht auf steuerliche Vergünstigungen sollen nur zulässig sein, wenn alternative Finanzhilfen nicht zur Verfügung stehen oder nicht geeignet sind.
+      facts: [f1]
+    - text: Laut Begründung führen Steuerabzüge zu intransparenten Subventionierungen in grosser Höhe.
+      facts: [f2]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue steuerliche Vergünstigungen verhindern.
+      facts: [f3]
+    - text: Laut Begründung sollen andere Methoden geprüft werden.
+      facts: [f4]
+    - text: Ausnahmen sind nur zulässig, wenn es keine anderen Finanzhilfen gibt.
+      facts: [f1]
+    - text: Oder wenn andere Finanzhilfen nicht geeignet sind.
+      facts: [f1]
+    - text: Laut Begründung sind Steuerabzüge oft nicht transparent.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire veut rendre plus difficiles les nouveaux allégements fiscaux.
+      facts: [f3]
+    summary:
+    - text: Une initiative parlementaire demande que des méthodes de promotion ou d'incitation alternatives soient obligatoirement examinées avant l'introduction d'un nouvel allégement fiscal, selon le développement.
+      facts: [f4]
+    - text: Des exceptions au renoncement aux allégements fiscaux ne devraient être admises que si aucune aide financière alternative n'est disponible ou n'est appropriée.
+      facts: [f1]
+    - text: Selon le développement, les déductions fiscales entraînent des subventionnements opaques d'un montant élevé.
+      facts: [f2]
+    summaryEasy:
+    - text: Une initiative parlementaire veut empêcher les nouveaux allégements fiscaux.
+      facts: [f3]
+    - text: Selon le développement, d'autres méthodes doivent être examinées.
+      facts: [f4]
+    - text: Des exceptions sont possibles seulement s'il n'existe pas d'autres aides financières.
+      facts: [f1]
+    - text: Ou si d'autres aides financières ne sont pas appropriées.
+      facts: [f1]
+    - text: Selon le développement, les déductions fiscales ne sont souvent pas transparentes.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole rendere più difficile la concessione di nuove agevolazioni fiscali.
+      facts: [f3]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che, prima dell'introduzione di una nuova agevolazione fiscale, vengano obbligatoriamente esaminate misure alternative di promozione o di incentivazione.
+      facts: [f4]
+    - text: Le eccezioni al rinuncio di agevolazioni fiscali dovrebbero essere ammesse solo se non sono disponibili aiuti finanziari alternativi o se questi non sono adeguati.
+      facts: [f1]
+    - text: Secondo la motivazione, le detrazioni fiscali portano a sovvenzionamenti poco trasparenti di entità considerevole.
+      facts: [f2]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole evitare nuove agevolazioni fiscali.
+      facts: [f3]
+    - text: Secondo la motivazione, occorre esaminare altri metodi.
+      facts: [f4]
+    - text: Le eccezioni sono ammesse solo se non esistono altri aiuti finanziari.
+      facts: [f1]
+    - text: Oppure se altri aiuti finanziari non sono adeguati.
+      facts: [f1]
+    - text: Secondo la motivazione, le detrazioni fiscali spesso non sono trasparenti.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht eine Ergänzung von Art. 7 lit. g des Subventionsgesetzes vor, wonach Ausnahmen von dem Verzicht auf steuerliche Vergünstigungen nur zulässig sind, wenn alternative Finanzhilfen nicht zur Verfügung stehen oder nicht geeignet sind.
+  quote: Ausnahmen sind nur zulässig, wenn alternative Finanzhilfen zur Erfüllung des angestrebten Zwecks nicht zur Verfügung stehen oder nicht geeignet sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Steuerabzüge oft genutzt werden, weil sie scheinbar kostenneutral seien, was jedoch zu intransparenten Subventionierungen in grosser Höhe führe.
+  quote: Ungeachtet dessen, sind Steuerabzüge in der Politik ein beliebtes Instrument, da es scheinbar nichts kostet. Dies ist aber ein trügerischer Eindruck, denn so entgehen dem Fiskus Beträge in Millionen- bis Milliardenhöhe, die kaum auf einer Statistik erscheinen. Es findet eine höchst intransparente Subventionierung statt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Ziel der vorgeschlagenen Ergänzung ist es, eine Hürde einzubauen, um weitere steuerliche Vergünstigungen möglichst zu verhindern.
+  quote: Um weitere Finanzhilfen in Form von steuerlichen Vergünstigungen möglichst zu verhindern, soll mit der vorgeschlagenen Ergänzung von lit. g eine Hürde eingebaut werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen vor der Einführung einer neuen steuerlichen Vergünstigung obligatorisch alternative Förderungs- oder Lenkungsmethoden geprüft werden.
+  quote: Vor Einführung einer neuen steuerlichen Vergünstigung, sollen obligatorisch alternative Förderungs- oder Lenkungsmethode geprüft werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 5ca338bb540d
+    kindHashes:
+      teaser: f05873c07dd1
+      summary: 4ae7382921bb
+      summaryEasy: 4d79fa412395
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 15671
+      outputTokens: 4625
+      seconds: 143.3
+      calls: 9
+      chf: 0.023278
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«selon le développement»: Die Übersetzung fügt ''laut Begründung'' hinzu, was im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«s''il n''existe pas d''autres aides financières»: Der deutsche Satz sagt ''wenn es keine anderen Finanzhilfen gibt'', die Übersetzung sagt ''s''il n''existe pas'' (nicht existieren). ''Nicht zur Verfügung stehen'' und ''nicht existieren'' sind unterschiedlich.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«ne sont souvent pas transparentes»: Der deutsche Satz sagt ''oft nicht transparent'', die Übersetzung sagt ''ne sont souvent pas transparentes''. ''Oft'' und ''souvent'' sind gleich, aber im Deutschen steht ''intransparenter Subventionierungen in grosser Höhe'' als Tatsache, im Französischen nur ''pas transparentes''. Die Höhe fehlt.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«al rinuncio di agevolazioni fiscali»: Der deutsche Satz sagt ''vom Verzicht auf steuerliche Vergünstigungen'', die Übersetzung sagt ''zum Verzicht auf steuerliche Vergünstigungen'' – die Ausnahmen gelten vom Verzicht, nicht zum Verzicht hin'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«spesso»: Der deutsche Satz sagt ''sind Steuerabzüge nicht transparent'', die Übersetzung fügt ''oft'' hinzu, was im deutschen Satz nicht steht'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:27+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:184d7b350508fb74
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240460
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 19914
+    outputTokens: 2437
+    seconds: 42.1
+    calls: 11
+    chf: 0.004958
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Ergänzung des Subventionsgesetzes»: Die Zitate sprechen von einer Ergänzung von ''lit. g'', nicht vom Subventionsgesetz. Der genaue Gesetzesbezug ist in den Zitaten nicht erwähnt.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«nur erlaubt»: Das Zitat sagt ''Ausnahmen sind nur zulässig'', nicht dass steuerliche Vergünstigungen generell nur erlaubt sind. Es geht um Ausnahmeregelung, nicht um generelle Erlaubnis.'
+    previous:
+      de.summary.1: Die parlamentarische Initiative verlangt eine Ergänzung des Subventionsgesetzes, um weitere steuerliche Vergünstigungen möglichst zu verhindern.
+      de.summaryEasy.3: Steuerliche Vergünstigungen sind nur erlaubt, wenn es keine anderen Finanzhilfen gibt.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.3, it.summary.1, it.summaryEasy.3]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: number_not_in_quotes
+      lang: de
+      text: summary
+      sentence: 1
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 1
+    - check: number_not_in_quotes
+      lang: it
+      text: summary
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    previous:
+      summary:
+      - Die parlamentarische Initiative verlangt eine Ergänzung von Art. 7 lit. g des Subventionsgesetzes, um weitere steuerliche Vergünstigungen möglichst zu verhindern.
+      - Ausnahmen vom Verzicht auf solche Vergünstigungen sollen nur zulässig sein, wenn alternative Finanzhilfen nicht zur Verfügung stehen oder nicht geeignet sind.
+      - Laut Begründung sollen vor der Einführung einer neuen steuerlichen Vergünstigung obligatorisch alternative Förderungs- oder Lenkungsmethoden geprüft werden.
+      - Steuerabzüge führten laut Begründung zu intransparenten Subventionierungen in grosser Höhe.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 5628
+        outputTokens: 580
+        seconds: 11.6
+        calls: 3
+        chf: 0.001358
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4973
+        outputTokens: 1156
+        seconds: 41.5
+        calls: 3
+        chf: 0.006452
+        structuredOutput: json_schema

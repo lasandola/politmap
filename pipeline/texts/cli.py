@@ -102,6 +102,14 @@ def register(sub: argparse._SubParsersAction) -> None:
         help="nur mit --ids: Geschäfte von Grund auf neu schreiben (löscht review.kinds, "
         "review.status unreviewed, Verlauf bleibt)",
     )
+    forced.add_argument(
+        "--translate",
+        metavar="TEXTARTEN",
+        help="nur mit --ids: fr und it dieser Textarten aus der deutschen Fassung von Hand neu "
+        "übersetzen, soweit älter als die letzte Bearbeitung in de, und nur sie prüfen, z. B. "
+        "summary (de bleibt, von Hand bearbeitetes fr oder it bleibt; Exit ungleich 0, wenn "
+        "ein Auftrag nicht fertig wird)",
+    )
 
     actions.add_parser("status", help="Übersicht über content/businesses/")
 
@@ -131,6 +139,12 @@ def register(sub: argparse._SubParsersAction) -> None:
         "--raw", type=Path, default=RAW, help="Rohdaten (für Zitate und Namen), Standard data/raw"
     )
     draft.add_argument("--content", type=Path, default=store.CONTENT, help=argparse.SUPPRESS)
+    draft.add_argument(
+        "--translate-out",
+        type=Path,
+        help="Übersetzungsaufträge (JSON-Liste number, session, kinds) in diese Datei, leer [] "
+        "ohne Auftrag",
+    )
 
     topics = actions.add_parser("topics", help="Themenfelder der Geschäfte (regelbasiert)")
     selection(topics)
@@ -238,21 +252,27 @@ def _check(args, settings) -> None:
     print(dict(counts) or "Keine Dateien in content/businesses/")
 
 
-def _forced_kinds(args) -> tuple[str, ...] | None:
-    """--rewrite und --regenerate: nur mit --ids (ein Klick im Dashboard, ein Geschäft)."""
-    if (args.rewrite is not None or args.regenerate) and not args.ids:
-        raise SystemExit("--rewrite und --regenerate nur zusammen mit --ids")
-    if args.rewrite is None:
+def _kinds_option(value: str | None, flag: str) -> tuple[str, ...] | None:
+    """Textarten mit Komma, je einmal, in der Folge von TEXT_KINDS; None ohne Angabe."""
+    if value is None:
         return None
-    kinds = [x.strip() for x in args.rewrite.split(",") if x.strip()]
+    kinds = [x.strip() for x in value.split(",") if x.strip()]
     unknown = [k for k in kinds if k not in TEXT_KINDS]
     if not kinds or unknown or len(set(kinds)) != len(kinds):
-        raise SystemExit(f"--rewrite: Textarten mit Komma, je einmal aus {', '.join(TEXT_KINDS)}")
+        raise SystemExit(f"{flag}: Textarten mit Komma, je einmal aus {', '.join(TEXT_KINDS)}")
     return tuple(k for k in TEXT_KINDS if k in kinds)
 
 
+def _forced_kinds(args) -> tuple[tuple[str, ...] | None, tuple[str, ...] | None]:
+    """--rewrite, --regenerate und --translate: nur mit --ids (ein Klick im Dashboard, ein
+    Geschäft). Ergebnis: Textarten für --rewrite und für --translate."""
+    if (args.rewrite is not None or args.regenerate or args.translate is not None) and not args.ids:
+        raise SystemExit("--rewrite, --regenerate und --translate nur zusammen mit --ids")
+    return _kinds_option(args.rewrite, "--rewrite"), _kinds_option(args.translate, "--translate")
+
+
 def _run(args, settings) -> None:
-    rewrite = _forced_kinds(args)
+    rewrite, translate = _forced_kinds(args)
     sel = _selection(args, settings)
     writer = settings.model(args.writer or settings.default("writer"))
     checker = settings.model(args.checker or settings.default("checker"))
@@ -267,6 +287,7 @@ def _run(args, settings) -> None:
         regenerate=args.regenerate,
         rewrite=rewrite,
         deadline=args.deadline,
+        translate=translate,
     )
     summary = runner.summary_markdown(result, settings)
     if args.summary:
@@ -284,6 +305,12 @@ def _run(args, settings) -> None:
         print(f"Direkt veröffentlichbar: {len(data['publishable'])}, Liste: {args.publishable}")
     if result.error:
         raise SystemExit(f"Abbruch: {result.error}")
+    if result.translate_failed:
+        # --translate: Ein Auftrag scheiterte (keine gültige Antwort, Deckel, wartet); Fertiges
+        # ist gespeichert und wird übernommen. Nichts fällig ist kein Fehler.
+        raise SystemExit(
+            "Übersetzung auf Klick nicht fertig: " + "; ".join(result.translate_failed)
+        )
 
 
 def _dashboard(args, settings) -> None:
@@ -308,10 +335,18 @@ def _dashboard(args, settings) -> None:
 def _apply_draft(args, settings) -> None:
     from . import review
 
+    def jobs(items: list[dict]) -> None:
+        # Für inhalte.yml: [{"number": "24.472", "session": 5216, "kinds": ["summary"]}]
+        if args.translate_out:
+            args.translate_out.parent.mkdir(parents=True, exist_ok=True)
+            text = json.dumps(items, ensure_ascii=False) + "\n"
+            args.translate_out.write_text(text, encoding="utf-8")
+
     def fail(message: str) -> None:
         if args.summary:
             args.summary.parent.mkdir(parents=True, exist_ok=True)
             args.summary.write_text(review.summary_markdown(review.Result(), message), "utf-8")
+        jobs([])
         raise SystemExit(f"Entwurf nicht übernommen: {message}")
 
     try:
@@ -333,6 +368,7 @@ def _apply_draft(args, settings) -> None:
     if args.summary:
         args.summary.parent.mkdir(parents=True, exist_ok=True)
         args.summary.write_text(text, encoding="utf-8")
+    jobs(result.translate)
     for line in review.commit_lines(result):
         print(line)
     print(f"Entwurf übernommen: {len(result.changes)} Änderungen, {len(result.written)} Dateien")

@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 23.319, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230319
+number: '23.319'
+title:
+  de: Für eine öffentliche Einheitskrankenkasse im Kanton Genf
+  fr: Pour une caisse-maladie publique cantonale unique à Genève
+  it: Per cassa malattia unica e pubblica a Ginevra
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Genf fordert eine Rechtsgrundlage für kantonale Einheitskrankenkassen und alternative Gesundheitspolitik-Modelle.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Genf verlangt die Schaffung einer Rechtsgrundlage, damit Kantone Einheitskassen einführen und alternative Modelle zur Gesundheitspolitik testen können.
+      facts: [f1]
+    - text: Die Urheberschaft begründet dies unter anderem mit einem Prämienanstieg von über 9 Prozent in Genf für das Jahr 2024.
+      facts: [f2]
+    - text: Laut Begründung belasten Prämienerhöhungen den öffentlichen Haushalt durch steigende Kosten für Prämienverbilligungen.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Kanton Genf will eine neue Rechtsgrundlage.
+      facts: [f1]
+    - text: Kantone sollen so Einheitskassen einführen können.
+      facts: [f1]
+    - text: Sie sollen auch neue Modelle für die Gesundheitspolitik testen können.
+      facts: [f1]
+    - text: In Genf steigen die Prämien für 2024 um über 9 Prozent.
+      facts: [f2]
+    - text: Das belastet laut Begründung den öffentlichen Haushalt.
+      facts: [f4]
+    - text: Das liegt laut Begründung an steigenden Kosten für Prämienverbilligungen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Genève demande une base légale pour des caisses cantonales uniques et des modèles alternatifs de santé.
+      facts: [f1]
+    summary:
+    - text: Le canton de Genève demande la création d'une base légale permettant aux cantons d'introduire des caisses uniques et de tester des modèles alternatifs de pilotage de la politique de la santé.
+      facts: [f1]
+    - text: L'auteur justifie cela, entre autres, par une hausse des primes de plus de 9% à Genève pour l'année 2024.
+      facts: [f2]
+    - text: Selon le développement, les augmentations de primes pèsent sur les finances publiques en raison de la hausse des coûts des subsides.
+      facts: [f4]
+    summaryEasy:
+    - text: Le canton de Genève veut une nouvelle base légale.
+      facts: [f1]
+    - text: Les cantons pourraient ainsi introduire des caisses uniques.
+      facts: [f1]
+    - text: Ils pourraient aussi tester de nouveaux modèles de politique de santé.
+      facts: [f1]
+    - text: À Genève, les primes augmentent de plus de 9% pour 2024.
+      facts: [f2]
+    - text: Selon le développement, cela pèse sur les finances publiques.
+      facts: [f4]
+    - text: Selon le développement, cela est dû à la hausse des coûts des subsides.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Canton Ginevra chiede una base legale per casse malattia uniche cantonali e modelli alternativi di politica sanitaria.
+      facts: [f1]
+    summary:
+    - text: Il Canton Ginevra chiede la creazione di una base legale affinché i Cantoni possano istituire casse uniche e sperimentare modelli alternativi per la gestione della politica sanitaria.
+      facts: [f1]
+    - text: L'autore motiva la richiesta, tra l'altro, con un aumento dei premi di oltre il 9 per cento a Ginevra per l'anno 2024.
+      facts: [f2]
+    - text: Secondo la motivazione, l'aumento dei premi grava sulle finanze pubbliche a causa dell'incremento dei costi per i sussidi.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Canton Ginevra vuole una nuova base legale.
+      facts: [f1]
+    - text: I Cantoni dovrebbero poter istituire casse uniche.
+      facts: [f1]
+    - text: Dovrebbero poter testare anche nuovi modelli per la politica sanitaria.
+      facts: [f1]
+    - text: A Ginevra i premi per il 2024 aumentano di oltre il 9 per cento.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò grava sulle finanze pubbliche.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò è dovuto all'aumento dei costi per i sussidi per i premi.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Grosse Rat des Kantons Genf fordert die Schaffung einer Rechtsgrundlage, damit Kantone Einheitskassen einführen und alternative Modelle zur Gesundheitspolitik testen können.
+  quote: fordert der Grosse Rat des Kantons Genf die Bundesversammlung auf, eine Rechtsgrundlage dafür zu schaffen, dass die Kantone kantonale Einheitskassen schaffen und alternative Modelle zur Steuerung der Gesundheitspolitik testen können.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft begründet den Vorstoss unter anderem mit einem Prämienanstieg von über 9 Prozent in Genf für das Jahr 2024.
+  quote: die Krankenkassenprämien in Genf für 2024 um über 9 Prozent ansteigen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Prämienerhöhungen den öffentlichen Haushalt durch steigende Kosten für Prämienverbilligungen belasten.
+  quote: Eine solche Prämienerhöhung hat indirekt auch negative Auswirkungen auf den öffentlichen Haushalt, da dieser durch die Prämienverbilligungen für die einkommensschwächsten Haushalte (rund 30 %) zunehmend belastet wird.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 23661801f345
+    kindHashes:
+      teaser: a8889785b9b5
+      summary: b87c040d862b
+      summaryEasy: 446d436a8d66
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11042
+      outputTokens: 2013
+      seconds: 13.2
+      calls: 6
+      chf: 0.012664
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führen private Krankenkassen zu Problemen, da sie in Werbung statt in Prävention investieren und mit Reserven spekulieren.
+  quote: zahlreiche Probleme entstehen durch das aktuelle System mit einer Vielzahl von privaten Krankenkassen, die mit den Reserven der Versicherten spekulieren und in Werbung, jedoch nicht in Prävention und Gesundheitsförderung investieren
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:06+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:803a04c2d0b47c49
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230319
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18420
+    outputTokens: 1619
+    seconds: 24.4
+    calls: 8
+    chf: 0.004332
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«sind die Kosten für Prämienverbilligungen der Grund»: Die Begründung nennt Prämienerhöhungen als Ursache für die Belastung des öffentlichen Haushalts, nicht die Kosten für Prämienverbilligungen selbst. Die Prämienverbilligungen sind der Mechanismus, nicht der Grund.'
+    previous:
+      de.summaryEasy.6: Laut Begründung sind die Kosten für Prämienverbilligungen der Grund.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.6, it.summaryEasy.6]

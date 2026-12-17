@@ -1,0 +1,241 @@
+# KI-Texte zu Geschäft 24.411, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240411
+number: '24.411'
+title:
+  de: Mittelstandsfamilien entlasten. Familien- und Ausbildungszulagen von den Steuern befreien
+  fr: Alléger la charge des familles de la classe moyenne. Exonérer de l'impôt les allocations familiales et les allocations de formation
+  it: Sgravare le famiglie del ceto medio. Esonerare dall'imposta gli assegni familiari e di formazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, Familien- und Ausbildungszulagen von den Steuern zu befreien.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Familien- und Ausbildungszulagen steuerfrei werden.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Familien entlasten.
+      facts: [f1]
+    - text: Familien- und Ausbildungszulagen sollen steuerfrei werden.
+      facts: [f2]
+    - text: Laut Begründung leiden Mittelstandsfamilien immer mehr unter Geldsorgen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande d'exonérer les allocations familiales et les allocations de formation de l'impôt.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les allocations familiales et les allocations de formation deviennent exonérées de l'impôt.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Une initiative parlementaire veut soulager les familles.
+      facts: [f1]
+    - text: Les allocations familiales et de formation doivent être exonérées de l'impôt.
+      facts: [f2]
+    - text: Selon le développement, les familles de la classe moyenne souffrent de plus en plus de soucis d'argent.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di esonerare dall'imposta gli assegni familiari e di formazione.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che gli assegni familiari e di formazione diventino esenti dall'imposta.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole sgravare le famiglie.
+      facts: [f1]
+    - text: Gli assegni familiari e di formazione dovrebbero essere esenti dall'imposta.
+      facts: [f2]
+    - text: Secondo la motivazione, le famiglie del ceto medio soffrono sempre più di preoccupazioni finanziarie.
+      facts: [f3]
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Die Vorlage zielt darauf ab, Mittelstandsfamilien zu entlasten, indem Familien- und Ausbildungszulagen von den Steuern befreit werden.
+  quote: Mittelstandsfamilien entlasten. Familien- und Ausbildungszulagen von den Steuern befreien
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird vorgeschlagen, das Bundesgesetz über die Harmonisierung der direkten Steuern der Kantone und Gemeinden so zu ändern, dass Familien- und Ausbildungszulagen steuerfrei sind.
+  quote: Artikel 7 (Grundsatz), Absatz 4 (Steuerfrei sind nur), Buchstabe o. (neu) Familien- und Ausbildungszulagen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass laut Familienbarometer Mittelstandsfamilien zunehmend unter Geldsorgen leiden.
+  quote: Die Ergebnisse des Familienbarometers zeigen, dass Mittelstandsfamilien immer mehr unter Geldsorgen leiden.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 9.5, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e6786715abd8
+    kindHashes:
+      teaser: 43445cae1827
+      summary: 062eee7dc598
+      summaryEasy: c7aee7f76bd0
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4089
+      outputTokens: 462
+      seconds: 12.2
+      calls: 3
+      chf: 0.003839
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:22+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:1367102cd70a3c8e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240411
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  usage:
+    inputTokens: 5857
+    outputTokens: 765
+    seconds: 17.1
+    calls: 4
+    chf: 0.001477
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

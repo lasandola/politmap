@@ -92,6 +92,38 @@
 #        deutsche Feldnamen (source.field_labels), Antrag des Bundesrats, Begriffsliste und
 #        Begründung vor dem Urteil (config/prompts/messung/check.md, Einstellung kandidat).
 #        Prüfsatz fehleranalyse. Ändert im Lauf nichts, prompt_version bleibt.
+# 0.19.3 Kandidat 2 der KI-Prüfung de, nur in der Messung (Messung vom 17.12.2026): Feldname
+#        «Begründung», Zuschreibung an einen Akteur, den das Zitat nennt, und «laut Bundesrat»
+#        mit Zitat aus der Ausgangslage eines Geschäfts des Bundesrats sind richtig; die Regel
+#        «passt nicht, also Widerspruch» entfällt. Ändert im Lauf nichts.
+# 0.19.4 fr und it nach einer Bearbeitung in de neu übersetzen (Entscheid der Redaktion vom
+#        17.12.2026: «Häkchen beim Speichern, vorgewählt»): Entwurf mit translate {session,
+#        kinds}, apply-draft --translate-out, Lauf mit --translate (texte.yml force translate).
+#        de bleibt Wort für Wort und ohne KI-Prüfung, von Hand bearbeitetes fr oder it bleibt;
+#        die KI-Prüfung prüft nur die neuen Sätze in fr und it (Hinweise). Übersetzt wird nur,
+#        was älter ist als die letzte Bearbeitung in de; scheitert nur die Prüfung, bleibt die
+#        Übersetzung (checks.ai.unchecked, ein normaler Lauf prüft nach); Exit ungleich 0, wenn
+#        ein Auftrag nicht fertig wird. Keine KI-Prüfung prüft de einer Textart, die in de
+#        gültig von Hand freigegeben ist. Dashboard: kinds.handLanguages, kinds.translateDue.
+#        Prompts unverändert.
+# 0.19.5 KI-Prüfung nur, wo sie sperren kann (Entscheid der Redaktion vom 17.12.2026, K37: Was
+#        die Redaktion in de schreibt oder bearbeitet, prüft und sperrt keine KI; in fr und it
+#        gibt die KI nur Hinweise). Ist jede Sprache aus ai_check.blocking_languages einer
+#        Textart gültig von Hand freigegeben, braucht sie bei checks.status fail keine aktuelle
+#        KI-Prüfung mehr, und ai_check_outdated (an ihr oder ohne Textart) sperrt sie nicht; an
+#        Stelle der Prüfung sperrt eine fällige Übersetzung ohne Freigabe von Hand
+#        (translation_stale). K18 hält solche Textarten nicht mehr wegen ai_check_outdated
+#        zurück. Ändert keinen Text und keine Prompts.
+# 0.19.6 Kandidat 2 wird die KI-Prüfung de im Lauf (Entscheid der Redaktion vom 17.12.2026,
+#        Messung vom 17.12.2026, Kimi K2.6, nur de): Zitate mit deutschem Feldnamen
+#        (source.field_labels), Antrag des Bundesrats bei den amtlichen Angaben, Begriffsliste,
+#        Begründung vor dem Urteil (reason vor verdict). Prüfsatz: 60/60 eingebaute Fehler
+#        gefunden, 58/60 genau, 2/226 unveränderte Sätze gemeldet (bisher 58/60, 55/60, 5/226);
+#        Fehleranalyse (36 Geschäfte): von 31 falsch eingeteilten alten Befunden noch 1 (bisher
+#        9); etwa doppelt so viele Tokens (0.107 statt 0.060 CHF für 30 Geschäfte). Prompts 12,
+#        config/prompts/messung/ entfällt (Einstellung kandidat ohne Datei wie eng). fr und it
+#        unverändert. Bestand und bestehende KI-Prüfungen bleiben (regenerate.on_prompt_change
+#        false); den neuen Auftrag nutzen nur neue Prüfungen.
 # 0.20.0 Zurückgehalten von checks (17.12.2026, Entscheid E1: ein Textbefund sperrt nur den
 #        Text): Der Export lässt mit --withhold-texts die Textarten weg, die die unabhängige
 #        Prüfung beanstandet hat, und vermerkt sie (checks.withheldByChecks, beim Teaser
@@ -114,7 +146,9 @@ version: "0.20.0"
 # 10: Bezeichnungen ausgeschrieben und nach der Rechtschreibung der Zielsprache (translate),
 #     Einschränkungen, Forderungen und wer wem zahlt (write, correct).
 # 11: Antrag des Bundesrats als Verb in fr und it (translate).
-prompt_version: "11"
+# 12: KI-Prüfung de mit Feldnamen, Antrag des Bundesrats, Begriffsliste, Begründung vor dem
+#     Urteil (check).
+prompt_version: "12"
 
 # Kein Rätoromanisch: Das Parlament liefert nicht in dieser Sprache (Entscheid 7.12.2026).
 languages: [de, fr, it]
@@ -143,13 +177,14 @@ source:
     statementOfReasons: texts.statementOfReasons         # Begründung der Urheberschaft
     responseProposal: response.proposal.name             # Antrag des Bundesrats, z. B. «Ablehnung»
     response: response.text                              # Stellungnahme des Bundesrats
-  # Deutsche Bezeichnung der Felder in den Aufträgen. Heute nur im Kandidaten der KI-Prüfung
-  # de (0.19.2): «Zitat (Antrag des Bundesrats)» statt «Zitat (responseProposal)».
+  # Deutsche Bezeichnung der Felder in den Aufträgen. Heute nur in der KI-Prüfung de (seit
+  # 0.19.6, vorher nur im Kandidaten ab 0.19.2): «Zitat (Antrag des Bundesrats)» statt
+  # «Zitat (responseProposal)», dazu die Zeile «Antrag des Bundesrats (amtlich)».
   field_labels:
     title: amtlicher Titel
     initialSituation: Ausgangslage
     submittedText: eingereichter Text
-    statementOfReasons: Begründung der Urheberschaft
+    statementOfReasons: Begründung
     responseProposal: Antrag des Bundesrats
     response: Stellungnahme des Bundesrats
   # Schutz vor sehr langen Feldern (Zeichen pro Feld an das Modell). Die Zitate werden
@@ -368,7 +403,9 @@ correction:
 # 38 von 122 gefundenen eingebauten Fehlern. Kimi meldet wenig. Befunde gehen an die Korrektur.
 # Freigabe pro Textart (0.15.0, docs/texte.md): Hängt jeder Befund fail an einer Textart und
 # hat der Teaser keinen, erscheinen Teaser und die übrigen Textarten; die gesperrte fehlt in
-# allen Sprachen. Gilt nur mit aktueller KI-Prüfung aus einer anderen Modellfamilie (wie K18).
+# allen Sprachen. Gilt nur mit aktueller KI-Prüfung aus einer anderen Modellfamilie (wie K18),
+# ausser die Textart braucht keine (0.19.5: jede Sprache aus ai_check.blocking_languages gültig
+# von Hand freigegeben; dann sperrt stattdessen eine fällige Übersetzung ohne Freigabe von Hand).
 # Ein Befund ohne Textart (z. B. quote_not_found, person_name in den Fakten) oder im Teaser
 # sperrt weiter das ganze Geschäft. Wintersession 2026, Stand 15.12.: 28 von 60 Geschäften
 # gesperrt, bei allen 28 nur Zusammenfassung oder einfache Sprache.
@@ -458,6 +495,7 @@ review:
     teaser_blocked: weil der Kurztext gesperrt ist
     position_missing: Antrag des Bundesrats fehlt in der einfachen Sprache, solange die Zusammenfassung gesperrt ist
     translation_missing: "Übersetzung fehlt ({languages})"
+    translation_stale: "Übersetzung älter als die Bearbeitung in de ({languages})"
     ai_check_missing: ohne KI-Prüfung
     ai_check_outdated: KI-Prüfung veraltet
     ai_check_same_family: KI-Prüfung aus derselben oder unbekannter Modellfamilie

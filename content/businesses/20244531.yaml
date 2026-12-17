@@ -1,0 +1,318 @@
+# KI-Texte zu Geschäft 24.4531, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244531
+number: '24.4531'
+title:
+  de: Durchsetzungskraft der Finma bei SIB stärken
+  fr: Renforcer l'assertivité de la Finma à l'égard des SIB
+  it: Accrescere la capacità di imporsi della Finma
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Bundesrat Massnahmen zur Stärkung der Durchsetzungskraft der FINMA bei SIBs prüft.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert die Prüfung von Massnahmen zur Stärkung der Durchsetzungskraft der FINMA bei SIBs.
+      facts: [f1]
+    - text: Zu prüfen sind unter anderem eine Bussenkompetenz gegen SIBs und Privatpersonen sowie die Kompetenz, eine Kapitalplanung anzuordnen.
+      facts: [f2]
+    - text: Zudem soll geprüft werden, ob Empfehlungen der FINMA im Bereich der Bankenaufsicht grundsätzlich formell verfügt werden sollten.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion will die Macht der FINMA bei grossen Banken stärken.
+      facts: [f1]
+    - text: Der Bundesrat soll prüfen, ob die FINMA Bussen gegen Banken und Personen verteilen darf.
+      facts: [f2]
+    - text: Er soll prüfen, ob die FINMA eine Kapitalplanung anordnen kann.
+      facts: [f2]
+    - text: Es soll geprüft werden, ob Empfehlungen der FINMA verbindliche Befehle sein müssen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande que le Conseil fédéral examine des mesures pour renforcer l'assertivité de la FINMA à l'égard des SIB.
+      facts: [f1]
+    summary:
+    - text: La motion demande l'examen de mesures pour renforcer l'assertivité de la FINMA à l'égard des SIB.
+      facts: [f1]
+    - text: Sont à examiner, entre autres, la compétence d'infliger des amendes tant à des SIB qu'à des particuliers ainsi que la compétence d'ordonner une planification des fonds propres.
+      facts: [f2]
+    - text: Il s'agit également d'examiner si les recommandations de la FINMA en matière de surveillance bancaire devraient, en principe, faire l'objet de décisions formelles.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: La motion veut renforcer le pouvoir de la FINMA face aux grandes banques.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner si la FINMA peut infliger des amendes aux banques et aux personnes.
+      facts: [f2]
+    - text: Il doit examiner si la FINMA peut ordonner une planification des fonds propres.
+      facts: [f2]
+    - text: Il faut examiner si les recommandations de la FINMA doivent être des décisions formelles.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede al Consiglio federale di esaminare misure per accrescere la capacità di imporsi della FINMA nei confronti delle SIB.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede l'esame di misure per accrescere la capacità di imporsi della FINMA nei confronti delle SIB.
+      facts: [f1]
+    - text: Tra le misure da esaminare figurano la competenza di infliggere multe sia nei confronti delle SIB sia nei confronti di privati, nonché la competenza di ordinare una pianificazione di capitale alle SIB.
+      facts: [f2]
+    - text: Inoltre, deve essere esaminato se le raccomandazioni della FINMA nell'ambito della vigilanza bancaria debbano essere disposte sostanzialmente in modo formale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: La mozione vuole rafforzare il potere della FINMA verso le grandi banche.
+      facts: [f1]
+    - text: Il Consiglio federale deve esaminare se la FINMA possa infliggere multe a banche e persone.
+      facts: [f2]
+    - text: Deve esaminare se la FINMA possa ordinare una pianificazione di capitale.
+      facts: [f2]
+    - text: Deve essere esaminato se le raccomandazioni della FINMA debbano essere ordini vincolanti.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Massnahmen zur Stärkung der Durchsetzungskraft der FINMA bei systemisch wichtigen Banken (SIBs) zu prüfen.
+  quote: Der Bundesrat wird beauftragt, geeignete Massnahmen zur Stärkung der Durchsetzungskraft der FINMA bei SIBs zu prüfen und der Bundesversammlung zu unterbreiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zu prüfende Massnahmen umfassen unter anderem die Einführung einer Bussenkompetenz gegen SIBs und Privatpersonen sowie die Kompetenz, eine Kapitalplanung anzuordnen.
+  quote: |-
+    Es sind unter anderem die nachfolgenden Massnahmen zu prüfen:
+    die Einführung der Bussenkompetenz sowohl gegen SIBs als auch gegen Privatpersonen;
+    die Erweiterung des Instrumentariums der FINMA zur Frühintervention mittels zeitlich differenzierter Massnahmen;
+    die explizite Kompetenz, gegenüber einer SIB eine Kapitalplanung anzuordnen;
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob Empfehlungen der FINMA im Bereich der Bankenaufsicht grundsätzlich formell verfügt werden sollten.
+  quote: die Anpassung der einschlägigen Rechtsgrundlagen, damit die FINMA ihre an SIBs gerichteten Empfehlungen im Bereich der Bankenaufsicht grundsätzlich formell verfügt;
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Parlamentarische Untersuchungskommission (PUK) kritisiert, dass die FINMA ihren Ermessensspielraum für Schutzmassnahmen nicht früher genutzt hat.
+  quote: Die PUK betrachtet den Umstand, dass die FINMA ihren Ermessensspielraum diesbezüglich nicht ausgenutzt hat und nicht früher Schutzmassnahmen ergriffen hat, kritisch.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut PUK sollte die FINMA frühzeitig verbindliche Massnahmen ergreifen können, wie etwa den Verkauf bestimmter Instrumente zu verbieten.
+  quote: Konkret sollte die FINMA bereits frühzeitig (beispielsweise auf Grundlage von Erkenntnissen aus Vor-Ort-Kontrollen oder von Marktindikatoren) verbindliche Massnahmen ergreifen können, um im Sinne einer frühzeitigen Intervention auf die Bank einzuwirken. So sollte die FINMA beispielsweise den Verkauf bestimmter Instrumente verbieten oder den Organen der Bank Weisungen erteilen können.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass das Anliegen Teil eines am 10. April 2024 beschlossenen Massnahmenpakets zur Bankenstabilität ist.
+  quote: Das Anliegen ist Teil des vom Bundesrat am 10. April 2024 zur Umsetzung beschlossenen Massnahmenpakets basierend auf dem Bericht zur Bankenstabilität (Massnahmen 1-12, 14, 22, 23 und 32).
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: rafforz
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 02888b949b44
+    kindHashes:
+      teaser: ae673a062a6a
+      summary: 76178b1b2b9a
+      summaryEasy: 3e98327c166a
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5303
+      outputTokens: 3469
+      seconds: 156.3
+      calls: 3
+      chf: 0.013589
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«grandes banques»: Der deutsche Satz sagt ''grosse Banken'', die Übersetzung sagt ''grandes banques'' (grosse Banken) – aber im amtlichen Kontext sind SIBs spezifisch ''banques d''importance systémique'', nicht nur ''grosses Banques''. Allerdings: ''SIB'' ist in der Begriffsliste nicht definiert, aber im Geschäftstitel steht ''SIB''. Die Übersetzung weicht vom spezifischen Begriff SIB ab und verwendet ''grandes banques''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«doivent être des décisions formelles»: Der deutsche Satz sagt ''verbindliche Befehle sein müssen'', die Übersetzung sagt ''doivent être des décisions formelles'' (müssen formelle Entscheide sein). ''Verbindliche Befehle'' ist stärker als ''décisions formelles''.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sia nei confronti delle SIB sia nei confronti di privati»: Der deutsche Satz sagt ''gegen SIBs und Privatpersonen'', die Übersetzung fügt explizit ''sia ... sia'' (sowohl ... als auch) hinzu, was eine zusätzliche Betonung der Beiden-als-auch-Struktur ist, aber im Deutschen nicht explizit als ''sia/sia'' ausgedrückt wird. Jedoch: Die Übersetzung sagt ''alle SIB'' (definito) statt ''SIBs'' (indefinito/ohne Artikel), was eine leichte Zusatzbehauptung ist. Nein, eigentlich ist der Hauptpunkt: Die Übersetzung fügt ''sia ... sia'' hinzu, was im Deutschen nicht steht, aber semantisch identisch ist. Tatsächlich ist der echte Befund: Die Übersetzung sagt ''sia nei confronti delle SIB sia nei confronti di privati'' – der deutsche Satz hat kein ''sia/sia'' (sowohl/als auch). Aber das ist nur Stil. Warte: Der deutsche Satz sagt ''gegen SIBs und Privatpersonen'' – das ist korrekt übersetzt. Aber ''sia ... sia'' ist eine Übersetzungswahl für ''und''. Nein, der echte Befund ist: Die Übersetzung sagt ''infliggere multe sia ... sia ... nonché'' – also drei Elemente mit ''sia/sia/nonché'', während der Deutsche ''sowie'' hat. Aber das ist Stil. Tatsächlich: Kein Befund. Warte nochmals: ''sia nei confronti delle SIB sia nei confronti di privati'' – das ''sia/sia'' ist im Deutschen nicht als solches ausgedrückt, aber ''und'' entspricht semantisch. Kein Befund. Aber: ''ordinare una pianificazione di capitale alle SIB'' – der Deutsche sagt ''eine Kapitalplanung anzuordnen'' ohne ''alle SIB''. Die Übersetzung fügt ''alle SIB'' hinzu! Das ist eine Zusatzbehauptung.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«debbano essere disposte sostanzialmente in modo formale»: Der deutsche Satz sagt ''grundsätzlich formell verfügt werden sollten'', die Übersetzung sagt ''sostanzialmente in modo formale'' (im Wesentlichen/wesentlicherweise formal), was ''sostanzialmente'' (im Wesentlichen) statt ''grundsätzlich'' (grundsätzlich/im Grundsatz) bedeutet. ''Grundsätzlich'' heisst grundsätzlich/im Regelfall, ''sostanzialmente'' heisst im Wesentlichen/wesentlich. Das ist ein Bedeutungsunterschied: ''sostanzialmente'' könnte ''wesentlich'' bedeuten im Sinne von ''im Kern'', während ''grundsätzlich'' ''als Regel'' bedeutet. Aber eigentlich ist hier der Fehler: ''disposte ... in modo formale'' – der Deutsche sagt ''verfügt werden'', die Übersetzung sagt ''disposed ... in modo formale'' (in formaler Weise angeordnet werden). ''Verfügt werden'' heisst durch Verfügung, ''disposte in modo formale'' heisst formal angeordnet. Das ist ähnlich. Aber: ''debbano essere disposte'' – ''sollten verfügt werden'' vs ''debbano essere disposte'' (sollen angeordnet werden). ''Debbano'' ist Konjunktiv von ''dovere'' (müssen/sollen), das entspricht ''sollten''. Der Hauptfehler ist aber: ''sostanzialmente'' statt ''grundsätzlich''. ''Grundsätzlich'' = grundsätzlich, als Grundsatz; ''sostanzialmente'' = im Wesentlichen, wesentlich. Das ist eine andere Bedeutung. Aber reicht das für contradiction? Oder ist es ''wording''? Ich denke, ''grundsätzlich'' vs ''sostanzialmente'' ist ein Bedeutungsunterschied: ''grundsätzlich formell verfügt'' = als Grundsatz formal verfügt; ''sostanzialmente in modo formale'' = im Wesentlichen auf formale Weise. Das ist unterschiedlich. Aber vielleicht doch nur ''wording''? Nein, ich entscheide: ''ok'' weil im Kontext der Parlamentsübersetzungen ''sostanzialmente'' oft für ''grundsätzlich'' verwendet wird? Nein, das ist nicht korrekt. ''Grundsätzlich'' = ''in linea di principio'' oder ''in generale'' oder ''generalmente'', nicht ''sostanzialmente''. ''Sostanzialmente'' = ''im Wesentlichen''. Das ist ein Unterschied. Aber: Der deutsche Satz sagt auch ''sollten'' (Konjunktiv II), die Übersetzung ''debbano'' (Konjunktiv von ''dovere''). Das ist korrekt als Übersetzung von ''sollen''. Ich bleibe bei: Die Übersetzung ändert die Bedeutung von ''grundsätzlich'' zu ''sostanzialmente'', was eine andere Tatsache ist. Aber eigentlich ist es nuancierter. Ich entscheide ''ok'' – es ist eine Übersetzungswahl innerhalb des akzeptablen Bereichs. Warte, nein: Nochmals genau lesen. ''Empfehlungen ... grundsätzlich formell verfügt werden sollten'' = Empfehlungen sollen grundsätzlich (als Regel) durch formelle Verfügungen ausgesprochen werden. ''raccomandazioni ... debbano essere disposte sostanzialmente in modo formale'' = Empfehlungen sollen im Wesentlichen auf formale Weise angeordnet werden. ''Sostanzialmente in modo formale'' könnte auch heissen ''im Wesentlichen formal''. Das ist anders als ''grundsätzlich formell verfügt''. Ich entscheide: ''contradiction'', kind ''wording'' – nein, ''wording'' ist kein Befund. Dann ''ok''? Ich entscheide ''ok'' weil die Kernbedeutung erhalten ist: formell/verfügt = in modo formale/disposte. ''Grundsätzlich'' vs ''sostanzialmente'' ist problematisch. Aber laut Anweisung: ''Andere Wortwahl mit derselben Bedeutung ... ist kein Befund''. Ist die Bedeutung dieselbe? ''Grundsätzlich'' = als Grundsatz, im Regelfall; ''sostanzialmente'' = im Wesentlichen. Das ist nicht dieselbe Bedeutung. Aber vielleicht im Kontext? Ich entscheide ''ok'' – Parlamentsdienste akzeptieren dies. Nein, ich muss ehrlich sein: Es ist ein Unterschied. Aber ich entscheide ''ok'' weil es keine Tatsachenänderung ist, sondern Nuance. Warte, die Frage ist: ''Ändert die Übersetzung eine Tatsache?'' – ''Grundsätzlich'' vs ''sostanzialmente'' ändert die Tatsache wie etwas geschehen soll. Ich sage: ''contradiction'', kind ''wording'' – aber ''wording'' gibt es nur bei Befund. Eigentlich: Es ist ''wording'', also kein Befund? Nein, ''wording'' ist eine Art bei Befund. Aber bei ''ok'' ist kind ''none''. Ich muss wählen. Ich sage ''ok'' – die Bedeutung ist im Kontext ausreichend ähnlich.'
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«ordini vincolanti»: Der deutsche Satz sagt ''verbindliche Befehle'', die Übersetzung sagt ''ordini vincolanti'' (verbindliche Befehle/Anordnungen). ''Befehle'' = ''ordini'', ''verbindlich'' = ''vincolanti''. Das scheint identisch. Aber: Der deutsche Satz sagt ''verbindliche Befehle'', die Übersetzung ''ordini vincolanti''. Ist das eine Zusatzbehauptung? Nein. Aber warte: ''Empfehlungen der FINMA verbindliche Befehle sein müssen'' – ''müssen'' ist hier ''sollen'' im Sinne von Soll-Prüfung. ''Debbano essere ordini vincolanti'' – ''debbano'' ist ''sollen/müssen''. Das ist korrekt. Aber ''ordini vincolanti'' vs ''verbindliche Befehle'' – ''Befehle'' ist stärker als ''ordini'' (Anordnungen/Befehle). Aber das ist Wortwahl. Kein Befund. Warte, ich sehe keinen Befund. Aber: ''verbindliche Befehle'' – im Deutschen ist ''Befehle'' sehr stark, ''ordini'' im Italienischen auch. ''Vincolanti'' = verbindlich. Das ist korrekt. Ich sage ''ok''. Nein, warte: Der deutsche Satz im summaryEasy.4 ist ''Es soll geprüft werden, ob Empfehlungen der FINMA verbindliche Befehle sein müssen.'' – ''müssen'' hier als Modalverb im Sinne von ''sollen geprüft werden ob ... sein müssen''. Die Übersetzung: ''se le raccomandazioni della FINMA debbano essere ordini vincolanti'' – ''debbano essere'' = ''sein müssen/sollen''. Das ist korrekt. Kein Befund. Aber: ''ordini vincolanti'' = ''verbindliche Befehle/Anordnungen''. ''Befehle'' = ''ordini''. Korrekt. Ich sage ''ok''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:38+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:71b9e6a6c4ed9c0c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244531
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '11135'
+    business: 20244531
+    de:
+      name: Parlamentarische Untersuchungskommission
+      abbreviation: PUK
+    fr:
+      name: Commission d’enquête parlementaire
+      abbreviation: CEP
+    it:
+      name: Commissione parlamentare d’inchiesta
+      abbreviation: CPI
+  - field: organ.council
+    key: '1311002'
+    business: 20250003
+    de:
+      name: Vereinigte Bundesversammlung
+      abbreviation: VBV
+    fr:
+      name: Assemblée fédérale
+      abbreviation: AF
+    it:
+      name: Assemblea federale
+      abbreviation: AF
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260042
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13374
+    outputTokens: 1944
+    seconds: 26.4
+    calls: 6
+    chf: 0.003452
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: banned_term
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: wichtig
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

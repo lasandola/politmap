@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 24.061, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240061
+number: '24.061'
+title:
+  de: Finanzielle Mittel für die Landwirtschaft in den Jahren 2026–2029. Bundesbeschluss
+  fr: Moyens financiers destinés à l’agriculture pour les années 2026-2029. Arrêté fédéral
+  it: Mezzi finanziari a favore dell’agricoltura per gli anni 2026–2029. Decreto federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat plant, in den Jahren 2026 bis 2029 insgesamt 13'817 Millionen Franken für die Landwirtschaft einzusetzen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt Zahlungsrahmen für die Jahre 2026 bis 2029 in der Gesamthöhe von 13'817 Millionen Franken.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Bundesrat will Geld für die Landwirtschaft ausgeben.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral prévoit d'engager un total de 13 817 millions de francs pour l'agriculture entre 2026 et 2029.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose des plafonds des dépenses pour les années 2026 à 2029 d'un montant total de 13 817 millions de francs.
+      facts: [f1]
+    summaryEasy:
+    - text: Le Conseil fédéral veut dépenser de l'argent pour l'agriculture.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale intende stanziare in totale 13 817 milioni di franchi per l'agricoltura per gli anni 2026-2029.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone limiti di spesa per gli anni 2026-2029 per un importo totale di 13 817 milioni di franchi.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Consiglio federale vuole spendere denaro per l'agricoltura.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant, in den Jahren 2026 bis 2029 insgesamt 13'817 Millionen Franken für die Landwirtschaft einzusetzen.
+  quote: In diesen vier Jahren will er eine Gesamtsumme von 13’817 Millionen Franken zu Gunsten der Landwirtschaft einsetzen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die geplanten Mittel verteilen sich auf Direktzahlungen, Produktion und Absatz sowie die Produktionsgrundlagen.
+  quote: Der Grossteil dieser Mittel entfällt mit 10'988 Millionen weiterhin auf die Direktzahlungen. Für Produktion und Absatz sind 2'139 Millionen und für die Produktionsgrundlagen 690 Millionen vorgesehen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen mehr Mittel für Strukturverbesserungen sowie für die Züchtung krankheitsresistenter Kulturen und den nachhaltigen Pflanzenschutz aufgewendet werden.
+  quote: Zu diesem Zweck sollen mehr Mittel für landwirtschaftliche Strukturverbesserungen (+86 Mio. CHF) und die Züchtung von krankheitsresistenten Kulturen und Sorten wie auch für den nachhaltigen Pflanzenschutz (+24 Mio. CHF) eingesetzt werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Gesamtsumme der Zahlungsrahmen ist im Vergleich zur Periode 2022 bis 2025 um 230 Millionen Franken niedriger.
+  quote: Die Gesamtsumme liegt um 230 Millionen Franken oder 1,6 Prozent tiefer als in der laufenden Periode (2022 bis 2025).
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat sieht vor, die Zahlungsrahmen ohne eine Revision des Landwirtschaftsgesetzes festzulegen.
+  quote: Er unterbreitet deshalb dem Parlament eine Botschaft zu den drei landwirtschaftlichen Zahlungsrahmen 2026 bis 2029 ohne Revision des Landwirtschaftsgesetzes.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d7bf53a4071c
+    kindHashes:
+      teaser: 24730a5eaa87
+      summary: f259e8e33d45
+      summaryEasy: ca75a8f4dea4
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 4129
+      outputTokens: 282
+      seconds: 5.3
+      calls: 3
+      chf: 0.003323
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:42+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:588f10808c70d433
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240061
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8185
+    outputTokens: 905
+    seconds: 14.3
+    calls: 4
+    chf: 0.001999
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

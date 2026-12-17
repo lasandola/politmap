@@ -1,0 +1,367 @@
+# KI-Texte zu Geschäft 23.317, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230317
+number: '23.317'
+title:
+  de: Für eine kohärente Bundespolitik im Bereich der sexuellen und reproduktiven Gesundheit
+  fr: Pour une politique fédérale cohérente en matière de santé sexuelle et de santé reproductive
+  it: Per una politica federale coerente in materia di salute sessuale e salute riproduttiva
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Genf fordert eine kohärente Bundespolitik im Bereich der sexuellen und reproduktiven Gesundheit.
+      facts: [f1, f2, f3, f4, f5]
+    summary:
+    - text: Der Kanton Genf verlangt, dass wirksame Verhütungsmittel in den Leistungskatalog der Grundversicherung der Krankenkassen aufgenommen werden.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Kanton Genf fordert mehr Leistungen von der Krankenversicherung.
+      facts: [f1, f2]
+  fr:
+    teaser:
+    - text: Le canton de Genève demande une politique fédérale cohérente en matière de santé sexuelle et de santé reproductive.
+      facts: [f1, f2, f3, f4, f5]
+    summary:
+    - text: Le canton de Genève demande que les moyens de contraception efficaces soient inscrits dans le catalogue des prestations de l'assurance-maladie de base.
+      facts: [f1]
+    summaryEasy:
+    - text: Selon le développement, Genève (GE) demande plus de prestations de l'assurance-maladie.
+      facts: [f1, f2]
+  it:
+    teaser:
+    - text: Il Canton Ginevra chiede una politica federale coerente in materia di salute sessuale e salute riproduttiva.
+      facts: [f1, f2, f3, f4, f5]
+    summary:
+    - text: Il Canton Ginevra chiede che i metodi contraccettivi di comprovata efficacia siano inclusi nell'elenco delle prestazioni a carico dell'assicurazione malattie di base.
+      facts: [f1]
+    summaryEasy:
+    - text: Secondo la motivazione, il Canton Ginevra chiede più prestazioni dall'assicurazione malattie.
+      facts: [f1, f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Grosse Rat des Kantons Genf fordert, dass wirksame Verhütungsmittel für Frauen und Männer in den Leistungskatalog der Grundversicherung der Krankenkassen aufgenommen werden.
+  quote: fordert der Grosse Rat des Kantons Genf die Bundesversammlung und den Bundesrat dazu auf, Verhütungsmittel für Frauen und Männer, deren Wirksamkeit nachgewiesen ist, insbesondere die Pille, Spiralen, Verhütungspflaster, Kondome, Vasektomie und die Pille danach, ob mit oder ohne Rezept, in den Leistungskatalog der Grundversicherung der Krankenkassen aufzunehmen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Initianten fordern, dass Kosten für Monatshygiene, Verhütungsmittel, gynäkologische Beratung, Schwangerschaft oder Abtreibung vollständig von der Krankenversicherung erstattet werden.
+  quote: fordern die Initiantinnen und Initianten, dass sämtliche Kosten für Monatshygiene, Verhütungsmittel, gynäkologischer Beratung, Schwangerschaft oder Abtreibung gänzlich von der Krankenversicherung erstattet werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative verlangt eine Revision der Gesundheitspolitik des Bundes, um die Verantwortung für die sexuelle Gesundheit gleichmässig zwischen Männern und Frauen aufzuteilen.
+  quote: Des Weiteren verlangt die Initiative vom Bund, seine Gesundheitspolitik dahingehend zu revidieren, dass die Verantwortung für die sexuelle Gesundheit gleichmässig zwischen Männern und Frauen aufgeteilt wird.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Initiative fordert die Durchführung grossangelegter Studien zu den spezifischen gesundheitlichen Bedürfnissen von lesbischen Frauen, Bisexuellen und Transmenschen.
+  quote: Es ist höchste Zeit, grossangelegte Studien durchzuführen, welche die spezifischen Bedürfnisse dieser Bevölkerungsgruppen im Bereich Gesundheit feststellen, und eine Gesundheitspolitik umzusetzen, die diesen Bedürfnissen Rechnung trägt.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Es wird verlangt, eine Kampagne für Gesundheitsfachpersonen für systematische Screenings von sexuell übertragbaren Krankheiten sowie bestimmten Krankheiten bei Frauen durchzuführen.
+  quote: Schliesslich verlangt diese Initiative auch, dass bei den Gesundheitsfachpersonen eine Kampagne durchgeführt wird für systematische Screenings von sexuell übertragbaren Krankheiten sowie von gewissen sexuellen Krankheiten bei Frauen, die oft übersehen werden (so beispielsweise Endometriose).
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 28.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 1 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 43.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 32680d0adea2
+    kindHashes:
+      teaser: 4150ef76517f
+      summary: d597288f5ceb
+      summaryEasy: 31d16883d963
+    sentences: 9
+    findings: []
+    usage:
+      inputTokens: 16636
+      outputTokens: 2682
+      seconds: 33.4
+      calls: 9
+      chf: 0.018028
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung (développement), sondern stellt die Forderung des Kantons Genf als solche dar.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keinen Hinweis, dass dies laut Motivierung/Begründung gefordert wird; es ist eine zusätzliche Tatsachenbehauptung.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:06+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:efb2129f126cfcc2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230317
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25486
+    outputTokens: 2026
+    seconds: 35.2
+    calls: 11
+    chf: 0.005908
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Transmenschen und Bisexuellen»: Die Zitate sprechen von «dieser Bevölkerungsgruppen» ohne nähere Spezifizierung; «Transmenschen und Bisexuellen» ist eine konkrete Zuordnung, die nicht in den Zitaten steht.'
+    previous:
+      de.summaryEasy.5: Laut Begründung soll der Bund Studien zu Bedürfnissen von Transmenschen und Bisexuellen machen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.5, it.summaryEasy.5]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Laut Begründung will Genf neue Regeln für die Gesundheit.
+      - Die Krankenkassen sollen wirksame Verhütungsmittel bezahlen.
+      - Laut Begründung sollen auch Kosten für Monatshygiene oder Abtreibungen erstattet werden.
+      - Laut Begründung sollen Männer und Frauen die Verantwortung für sexuelle Gesundheit teilen.
+      - Laut Begründung soll der Bund Studien zu spezifischen gesundheitlichen Bedürfnissen bestimmter Bevölkerungsgruppen machen.
+      - Laut Begründung sollen Fachpersonen öfter auf sexuelle Krankheiten prüfen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 6933
+        outputTokens: 212
+        seconds: 6.2
+        calls: 3
+        chf: 0.001471
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 4528
+        outputTokens: 384
+        seconds: 5.3
+        calls: 3
+        chf: 0.003869
+        structuredOutput: json_schema

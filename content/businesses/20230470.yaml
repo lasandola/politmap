@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 23.470, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230470
+number: '23.470'
+title:
+  de: Eine PUK zur Krankenversicherung
+  fr: Une CEP pour l'assurance-maladie
+  it: Una commissione parlamentare d'inchiesta per l'assicurazione malattie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Einsetzung einer PUK zur Krankenversicherung.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt die Einsetzung einer Parlamentarischen Untersuchungskommission (PUK).
+      facts: [f1]
+    - text: Die PUK soll die Gründe für den ständigen und untragbaren Anstieg der Krankenversicherungsprämien untersuchen und Instrumente für eine solidarische sowie finanziell tragbare Krankenversicherung festlegen.
+      facts: [f2, f3]
+    - text: Laut Begründung sei das schweizerische Krankenversicherungssystem am Ende und seien Gesetzgebungsverfahren durch Interessengruppen blockiert.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative verlangt eine Parlamentarische Untersuchungskommission (PUK).
+      facts: [f1]
+    - text: Die PUK soll prüfen, warum die Krankenversicherungsprämien ständig steigen.
+      facts: [f2]
+    - text: Sie soll Wege für eine solidarische und bezahlbare Krankenversicherung finden.
+      facts: [f3]
+    - text: Laut Begründung ist das System der Krankenversicherung am Ende.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'institution d'une CEP pour l'assurance-maladie.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande l'institution d'une Commission d’enquête parlementaire (CEP).
+      facts: [f1]
+    - text: La CEP doit examiner les causes de l'augmentation continue et insupportable des primes d'assurance maladie et déterminer les moyens permettant d'aboutir à une assurance maladie solidaire et supportable financièrement.
+      facts: [f2, f3]
+    - text: Selon le développement, le système suisse de l'assurance maladie est au bout et des processus législatifs seraient bloqués par des groupes d'intérêts.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une initiative parlementaire demande une Commission d’enquête parlementaire (CEP).
+      facts: [f1]
+    - text: La CEP doit examiner pourquoi les primes d'assurance maladie augmentent sans cesse.
+      facts: [f2]
+    - text: Elle doit trouver des solutions pour une assurance maladie solidaire et abordable.
+      facts: [f3]
+    - text: Selon le développement, le système de l'assurance maladie est au bout.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'istituzione di una CPI per l'assicurazione malattie.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede l'istituzione di una commissione parlamentare d’inchiesta (CPI).
+      facts: [f1]
+    - text: La Commissione parlamentare d’inchiesta deve fare luce sulle cause del continuo e insostenibile aumento dei premi dell’assicurazione malattie e determinare i mezzi per un'assicurazione malattie che sia al contempo solidale e finanziariamente sostenibile.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, il sistema svizzero dell’assicurazione malattie è giunto al capolinea e gli iter legislativi sono bloccati da gruppi d’interesse.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede una commissione parlamentare d’inchiesta (CPI).
+      facts: [f1]
+    - text: La Commissione parlamentare d’inchiesta deve fare luce sulle cause del continuo aumento dei premi dell’assicurazione malattie.
+      facts: [f2]
+    - text: Deve trovare soluzioni per un’assicurazione malattie solidale e accessibile.
+      facts: [f3]
+    - text: Secondo la motivazione, il sistema dell’assicurazione malattie è alla fine.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Es soll eine parlamentarische Untersuchungskommission eingesetzt werden.
+  quote: Eine parlamentarische Untersuchungskommission wird eingesetzt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Kommission soll die Gründe für den kontinuierlichen Anstieg der Krankenversicherungsprämien untersuchen.
+  quote: Sie soll die Ursachen für den ständigen und untragbaren Anstieg der Krankenversicherungsprämien ergründen
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Ziel ist die Festlegung von Instrumenten für eine solidarische und finanziell tragbare Krankenversicherung.
+  quote: und die Instrumente festlegen, dank denen die Einwohnerinnen und Einwohner unseres Landes in Zukunft auf eine solidarische und finanziell tragbare Krankenversicherung hoffen können.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das schweizerische Krankenversicherungssystem am Ende sei.
+  quote: Das schweizerische Krankenversicherungssystem ist am Ende.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sind laufende Gesetzgebungsverfahren in parlamentarischen Kommissionen durch Interessengruppen blockiert.
+  quote: die Arbeiten an laufenden Gesetzgebungsverfahren in parlamentarischen Kommissionen sind schon zu lange blockiert durch den Einfluss von Interessengruppen, die die Interessen der Versicherten in den Hintergrund gedrängt haben.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 18.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 45.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 04ba10b21e6a
+    kindHashes:
+      teaser: 00a667320a8c
+      summary: 9f3e1fb1d659
+      summaryEasy: d3d6bee2005a
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 9568
+      outputTokens: 1821
+      seconds: 16.1
+      calls: 6
+      chf: 0.011204
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«seraient bloqués»: Der deutsche Satz sagt ''seien blockiert'' (Konjunktiv II als Indirekte Rede, tatsächlicher Zustand), die Übersetzung sagt ''seraient bloqués'' (Konditional, würden blockiert sein), was eine Irrealis/Nicht-Gewissheit ausdrückt statt der behaupteten Tatsache im Original.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz hat «sei» (Konjunktiv/indirekte Rede), die Übersetzung «Secondo» stellt es als direkte Behauptung des Initiativtexts dar, nicht als wiedergegebene Meinung mit subjektivem Charakter'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:07+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:2e24a7100f7958d3
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230470
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '11135'
+    business: 20244531
+    de:
+      name: Parlamentarische Untersuchungskommission
+      abbreviation: PUK
+    fr:
+      name: Commission d’enquête parlementaire
+      abbreviation: CEP
+    it:
+      name: Commissione parlamentare d’inchiesta
+      abbreviation: CPI
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20264038
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: drafts.competentOrgans.organ
+    key: '10014'
+    business: 20250414
+    de:
+      name: Büro Ständerat
+      abbreviation: Bü-S
+    fr:
+      name: Bureau Conseil des États
+      abbreviation: Bu-E
+    it:
+      name: Ufficio Consiglio degli Stati
+      abbreviation: Uf-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 14051
+    outputTokens: 1516
+    seconds: 21.8
+    calls: 8
+    chf: 0.003417
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.2]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«kontinuierlichen Anstieg»: Die Zitate sprechen vom ''ständigen und untragbaren Anstieg'', nicht von ''kontinuierlichen Anstieg''.'
+    previous:
+      de.summary.2: Die PUK soll die Gründe für den kontinuierlichen Anstieg der Krankenversicherungsprämien untersuchen und Instrumente für eine solidarische sowie finanziell tragbare Krankenversicherung festlegen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

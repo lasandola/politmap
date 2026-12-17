@@ -17,7 +17,7 @@ facts:
 - id: f1
   field: title
   lang: de
-  statement: Die Petition befasst sich mit dem Tausch von Mietobjekten, um Rechtssicherheit zu schaffen und Wohnraum besser zu nutzen.
+  statement: Die Petition befasst sich mit dem Tausch von Mietobjekten zur Schaffung von Rechtssicherheit und einer besseren Nutzung von Wohnraum.
   quote: 'Tausch von Mietobjekten: Rechtssicherheit schaffen, Wohnraum besser nutzen'
 checks:
   status: fail
@@ -161,8 +161,8 @@ generated:
       abbreviation: DEFR
   usage:
     inputTokens: 597
-    outputTokens: 70
-    seconds: 0.8
+    outputTokens: 72
+    seconds: 0.9
     calls: 1
-    chf: 0.000147
+    chf: 0.000148
     structuredOutput: json_schema

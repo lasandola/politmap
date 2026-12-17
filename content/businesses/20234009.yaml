@@ -1,0 +1,275 @@
+# KI-Texte zu Geschäft 23.4009, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234009
+number: '23.4009'
+title:
+  de: Ausweitung der Unverjährbarkeit von sexuellem Missbrauch von Minderjährigen
+  fr: Abus sexuels sur des mineurs. Étendre l'imprescriptibilité
+  it: Estendere l'imprescrittibilità per gli abusi sessuali su minorenni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, die Unverjährbarkeit bei sexuellem Missbrauch auf Opfer bis 16 Jahre auszuweiten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Ergänzung des Strafgesetzbuchs, um die Unverjährbarkeit bei sexuellem Missbrauch auf Opfer bis 16 Jahre auszuweiten.
+      facts: [f1]
+    - text: Derzeit gilt diese Regelung laut Begründung für Kinder unter 12 Jahren.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass eine Ausweitung nicht zielführend ist, und beantragt die Ablehnung der Motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: Die Motion will eine Änderung im Strafgesetzbuch.
+      facts: [f1]
+    - text: Sexueller Missbrauch an Opfern bis 16 Jahre soll nicht mehr verjähren.
+      facts: [f1]
+    - text: Aktuell gilt dies nur für Kinder unter 12 Jahren.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande d'étendre l'imprescriptibilité des abus sexuels aux victimes âgées de 16 ans au plus.
+      facts: [f1]
+    summary:
+    - text: La motion demande de compléter le code pénal afin d'étendre l'imprescriptibilité des abus sexuels aux victimes âgées de 16 ans au plus.
+      facts: [f1]
+    - text: Selon le développement, cette règle s'applique actuellement aux enfants de moins de 12 ans.
+      facts: [f2]
+    - text: Le Conseil fédéral estime qu'une extension n'est pas pertinente et propose le rejet de la motion.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: La motion veut un changement du code pénal.
+      facts: [f1]
+    - text: Les abus sexuels sur des victimes jusqu'à 16 ans ne doivent plus se prescrire.
+      facts: [f1]
+    - text: Actuellement, cela ne concerne que les enfants de moins de 12 ans.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede di estendere l'imprescrittibilità per gli abusi sessuali su vittime fino ai 16 anni.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di integrare il Codice penale per estendere l'imprescrittibilità degli abusi sessuali anche ai reati commessi su vittime fino ai 16 anni.
+      facts: [f1]
+    - text: Secondo la motivazione, attualmente questa regolamentazione vale per i fanciulli minori di 12 anni.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che un'estensione non sia opportuna e propone di respingere la mozione.
+      facts: [f3, f5]
+    summaryEasy:
+    - text: La mozione vuole una modifica del Codice penale.
+      facts: [f1]
+    - text: L'abuso sessuale su vittime fino ai 16 anni non deve più cadere in prescrizione.
+      facts: [f1]
+    - text: Attualmente questo vale solo per i bambini sotto i 12 anni.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Ergänzung des Strafgesetzbuchs, um die Unverjährbarkeit bei sexuellem Missbrauch auf Opfer bis 16 Jahre auszuweiten.
+  quote: Deshalb lade ich den Bundesrat ein, das Strafgesetzbuch mit einer Bestimmung zu ergänzen, um die Unverjährbarkeit für sexuellen Missbrauch auch auf Straftaten gegen Opfer von bis zu 16 Jahren auszuweiten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Laut der Begründung gilt die Unverjährbarkeit derzeit für sexuellen Missbrauch von Kindern unter 12 Jahren.
+  quote: Gemäss dem Strafgesetzbuch gilt die Unverjährbarkeit für sexuellen Missbrauch von Kindern unter 12 Jahren.
+- id: f3
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass eine Ausweitung der Unverjährbarkeit nicht zielführend ist.
+  quote: Er ist allerdings der Auffassung, dass eine Ausweitung der Unverjährbarkeit nicht zielführend ist, und zwar aus folgenden Gründen
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Erhöhung der Altersgrenze auf 16 Jahre dazu führen, dass auch einvernehmliche Handlungen zwischen Personen im Alter von knapp unter 16 und 20 Jahren erfasst würden.
+  quote: Es würden beispielsweise auch Paare erfasst, bei denen die ältere Person 20-jährig und die jüngere knapp unter 16-jährig ist, die völlig einvernehmlich sexuelle Handlungen vornehmen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 31b18588af66
+    kindHashes:
+      teaser: 626fe17feb03
+      summary: 7ef64b483503
+      summaryEasy: e31025c0bcf2
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4772
+      outputTokens: 1241
+      seconds: 19.8
+      calls: 3
+      chf: 0.006586
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «laut Begründung», nicht «secondo la motivazione». Die Begründung ist die «motivazione» eines Vorstosses, aber die Zuschreibung «laut»/«secondo» geht an den falschen Akteur: Die Begründung ist Teil der Motion selbst, nicht eine externe Quelle. Genauer: «laut Begründung» bedeutet, dass die Information aus der Begründung der Motion stammt, was korrekt wiedergegeben wäre mit «secondo la motivazione» nur, wenn es um die Herkunft der Information geht. Aber «laut» impliziert «gemäss der Begründung», was inhaltlich passt. Warte – eigentlich ist «laut Begründung» = «secondo la motivazione» korrekt. Lassen Sie mich neu prüfen: Der deutsche Satz sagt «laut Begründung», die Übersetzung sagt «Secondo la motivazione». Das ist korrekt. Aber warte – «fanciulli» statt «Kinder»? Nein, das ist inhaltlich gleich. Tatsächlich: Der deutsche Satz hat «laut Begründung», die Übersetzung hat «Secondo la motivazione» – das ist korrekt. Aber der deutsche Satz sagt «Kinder unter 12 Jahren», die Übersetzung sagt «fanciulli minori di 12 anni» – «fanciulli» ist etwas veraltet für «Kinder», aber inhaltlich gleich. Hmm, aber ist da ein Problem? Nein, eigentlich ok. Warte – ich muss genauer lesen. Der deutsche Satz: «Derzeit gilt diese Regelung laut Begründung für Kinder unter 12 Jahren.» Die Übersetzung: «Secondo la motivazione, attualmente questa regolamentazione vale per i fanciulli minori di 12 anni.» Das ist inhaltlich identisch. Ok.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:21+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:b20578556456ddc7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234009
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260061
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9077
+    outputTokens: 1274
+    seconds: 24.7
+    calls: 4
+    chf: 0.002325
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

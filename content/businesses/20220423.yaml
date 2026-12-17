@@ -1,0 +1,323 @@
+# KI-Texte zu Geschäft 22.423, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220423
+number: '22.423'
+title:
+  de: Für eine unabhängige Presse sind die Beträge zur indirekten Förderung anzupassen
+  fr: Pour une presse écrite indépendante, il faut adapter les montants de l'aide indirecte
+  it: Per una stampa scritta indipendente è necessario adeguare gli importi del sostegno indiretto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Erhöhung der indirekten Presseförderung.
+      facts: [f1, f2]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, die indirekte Presseförderung für Zeitungen und Zeitschriften für eine Übergangsphase von sieben Jahren jährlich um 15 Millionen Franken zu erhöhen.
+      facts: [f1]
+    - text: Zudem soll der Beitrag an die Ermässigung der Zustellung von Mitgliedschafts- und Stiftungspresse befristet um jährlich 10 Millionen Franken steigen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt dem Parlament, auf den Entwurf der Kommission nicht einzutreten.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will mehr Geld für die Presseförderung.
+      facts: [f1, f2]
+    - text: Zeitungen und Zeitschriften sollen sieben Jahre lang jährlich 15 Millionen Franken mehr erhalten.
+      facts: [f1]
+    - text: Die Zustellung von Mitgliedschafts- und Stiftungspresse soll befristet jährlich 10 Millionen Franken mehr kosten.
+      facts: [f2]
+    - text: Der Bundesrat will diesen Plan nicht unterstützen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une augmentation de l'aide indirecte à la presse.
+      facts: [f1, f2]
+    summary:
+    - text: L'initiative parlementaire demande d'augmenter l'aide indirecte à la presse pour les journaux et les magazines de 15 millions de francs par an pendant une phase transitoire de sept ans.
+      facts: [f1]
+    - text: De plus, la contribution à la réduction de la distribution de la presse associative et des fondations devrait augmenter de 10 millions de francs par an pour une durée limitée.
+      facts: [f2]
+    - text: Le Conseil fédéral demande au Parlement de ne pas entrer en matière sur le projet de la commission.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut plus d'argent pour l'aide à la presse.
+      facts: [f1, f2]
+    - text: Les journaux et magazines devraient recevoir 15 millions de francs de plus par an pendant sept ans.
+      facts: [f1]
+    - text: La distribution de la presse associative et des fondations devrait coûter 10 millions de francs de plus par an.
+      facts: [f2]
+    - text: Le Conseil fédéral ne veut pas soutenir ce plan.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un aumento del sostegno indiretto alla stampa.
+      facts: [f1, f2]
+    summary:
+    - text: L'iniziativa parlamentare chiede di aumentare annualmente di 15 milioni di franchi il sostegno indiretto alla stampa per i giornali e i periodici per una fase transitoria di sette anni.
+      facts: [f1]
+    - text: Inoltre, il contributo per la riduzione della distribuzione della stampa associativa e delle fondazioni dovrebbe aumentare temporaneamente di 10 milioni di franchi all'anno.
+      facts: [f2]
+    - text: Il Consiglio federale chiede al Parlamento di non entrare nel merito del progetto della Commissione.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole più soldi per il sostegno alla stampa.
+      facts: [f1, f2]
+    - text: Giornali e periodici dovrebbero ricevere 15 milioni di franchi in più all'anno per sette anni.
+      facts: [f1]
+    - text: La distribuzione della stampa associativa e delle fondazioni dovrebbe costare 10 milioni di franchi in più all'anno.
+      facts: [f2]
+    - text: Il Consiglio federale non vuole sostenere questo piano.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die indirekte Presseförderung für Zeitungen und Zeitschriften soll für eine Übergangsphase von sieben Jahren jährlich um 15 Millionen Franken erhöht werden.
+  quote: Zu ändern ist insbesondere Artikel 16 Absatz 7, und zwar so, dass die indirekte Presseförderung für Zeitungen und Zeitschriften um jährlich 15 Millionen erhöht wird, damit die Ermässigung für deren Zustellung während einer Übergangsphase von sieben Jahren garantiert ist.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Beitrag an die Ermässigung der Zustellung von Mitgliedschafts- und Stiftungspresse soll befristet um jährlich 10 Millionen Franken steigen.
+  quote: Gleichzeitig und ebenfalls für einen befristeten Zeitraum ist der Beitrag an die Ermässigung der Zustellung von Mitgliedschafts- und Stiftungspresse um jährlich 10 Millionen zu erhöhen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Verkehr und Fernmeldewesen des Nationalrates sieht den Ausbau der indirekten Presseförderung als temporäre Übergangsmassnahme zur Sicherstellung der Medienvielfalt.
+  quote: Die Kommission ist der Ansicht, dass der Ausbau der indirekten Presseförderung als temporäre Übergangsmassnahme zur Sicherstellung der Medienvielfalt notwendig ist.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament, auf den Entwurf der Kommission nicht einzutreten.
+  quote: Aus medienpolitischen und finanzpolitischen Gründen beantragt er dem Parlament auf den Entwurf der Kommission nicht einzutreten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 17 Wörter, Ziel 15
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: b426df3e3098
+    kindHashes:
+      teaser: 53bc0719f210
+      summary: 59c95f9062f8
+      summaryEasy: 47c253a11527
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5438
+      outputTokens: 959
+      seconds: 32.9
+      calls: 3
+      chf: 0.00614
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«pour une durée limitée»: Der deutsche Satz sagt ''befristet'', die Übersetzung sagt ''pour une durée limitée'' – dies ist eine korrekte Übersetzung. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«riduzione della distribuzione»: Der deutsche Satz sagt ''Ermässigung der Zustellung'' (Ermäßigung der Zustellung), nicht ''riduzione della distribuzione'' (Reduktion der Verteilung). Es geht um eine Preisermäßigung, nicht um eine Mengenreduktion.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«costare»: Der deutsche Satz sagt, die Zustellung soll ''mehr kosten'' (kosten = Kosten verursachen), aber gemeint ist, der Beitrag/der Preis soll steigen. ''Costare'' impliziert, die Zustellung selbst werde teurer, während es um den Beitrag an die Ermässigung geht. Zudem fehlt ''befristet''.'
+      kind: direction
+rejectedFacts:
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Für die Einführung eines Beitrags an die Frühzustellung während der Woche für Lokal- und Regionalzeitungen stellt der Bund jährlich 30 Millionen Franken bereit.
+  quote: Zudem soll im Postgesetz neu ein Beitrag an die Frühzustellung während der Woche eingeführt werden. [...] Dafür stellt der Bund jährlich 30 Millionen Franken bereit.
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Alternativ beantragt der Bundesrat, die indirekte Presseförderung für die Regional- und Lokalpresse um 7,5 Millionen Franken auf 37,5 Millionen Franken pro Jahr zu erhöhen und nach sieben Jahren wieder auf das heutige Niveau zurückzuführen.
+  quote: Sollte das Parlament dennoch auf die Gesetzesvorlage eintreten, beantragt der Bundesrat, die indirekte Presseförderung für die Regional- und Lokalpresse um 7,5 Millionen Franken auf 37,5 Millionen Franken pro Jahr zu erhöhen und auf die Ausweitung auf die Frühzustellung zu verzichten. Zudem beantragt der Bundesrat, die Erhöhung der Presseförderung zu befristen, so dass die indirekte Presseförderung nach sieben Jahren wieder auf das heutige Niveau zurückgeführt wird.
+  reason: Zitat hat 470 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:01+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:4553159cb5e6e158
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220423
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11555
+    outputTokens: 1575
+    seconds: 28.3
+    calls: 4
+    chf: 0.002941
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

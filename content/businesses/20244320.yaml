@@ -1,0 +1,285 @@
+# KI-Texte zu Geschäft 24.4320, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244320
+number: '24.4320'
+title:
+  de: Von Dänemark und Schweden lernen. Familiennachzug auf die Interessen der Schweiz ausrichten
+  fr: S'inspirer du Danemark et de la Suède pour gérer le regroupement familial dans l'intérêt de la Suisse
+  it: Imparare dalla Danimarca e dalla Svezia. Impostare il ricongiungimento familiare in funzione degli interessi della Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion will das Mindestalter beim Familiennachzug erhöhen und die Kostenregelung ändern.
+      facts: [f2, f3, f4]
+    summary:
+    - text: Die Motion verlangt ein Mindestalter von 24 Jahren für die nachziehende Person und den Ehegatten sowie eine Altersgrenze von maximal 15 Jahren für Kinder.
+      facts: [f2, f3]
+    - text: Zudem sollen alle Kosten beim Nachzug ohne staatliche Unterstützung selbst getragen werden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will neue Regeln für den Familiennachzug.
+      facts: [f2, f3, f4]
+    - text: Die Personen sollen mindestens 24 Jahre alt sein.
+      facts: [f2]
+    - text: Kinder dürfen maximal 15 Jahre alt sein.
+      facts: [f3]
+    - text: Die Kosten müssen ohne Hilfe vom Staat selbst bezahlt werden.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion veut augmenter l'âge minimal pour le regroupement familial et modifier la réglementation des frais.
+      facts: [f2, f3, f4]
+    summary:
+    - text: La motion demande un âge minimal de 24 ans pour la personne demandant le regroupement et le conjoint, ainsi qu'une limite d'âge maximale de 15 ans pour les enfants.
+      facts: [f2, f3]
+    - text: En outre, tous les frais liés au regroupement doivent être assumés soi-même, sans aide de l'État.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut de nouvelles règles pour le regroupement familial.
+      facts: [f2, f3, f4]
+    - text: Les personnes doivent avoir au moins 24 ans.
+      facts: [f2]
+    - text: Les enfants doivent avoir au maximum 15 ans.
+      facts: [f3]
+    - text: Les frais doivent être payés soi-même sans aide de l'État.
+      facts: [f4]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione vuole innalzare l'età minima per il ricongiungimento familiare e modificare la disciplina dei costi.
+      facts: [f2, f3, f4]
+    summary:
+    - text: La mozione richiede un'età minima di 24 anni per la persona che si ricongiunge e per il coniuge, nonché un limite di età massimo di 15 anni per i figli.
+      facts: [f2, f3]
+    - text: Inoltre, tutti i costi del ricongiungimento dovrebbero essere sostenuti autonomamente, senza sostegno statale.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole nuove regole per il ricongiungimento familiare.
+      facts: [f2, f3, f4]
+    - text: Le persone devono avere almeno 24 anni.
+      facts: [f2]
+    - text: I figli devono avere al massimo 15 anni.
+      facts: [f3]
+    - text: I costi devono essere pagati senza l'aiuto dello Stato.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion sieht ein Mindestalter von 24 Jahren für die nachziehende Person sowie den nachziehenden Ehegatten vor.
+  quote: die nachziehende Person, d.h. jene Person, welche den Antrag auf einen Familiennachzug stellt, ist mindestens 24 Jahre alt; - der nachzuziehende Ehegatte ist mindestens 24 Jahre alt und die Ehe wurde nicht zum Zweck des Familiennachzugs geschlossen
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Nachziehende Kinder sollen laut Motion maximal 15 Jahre alt sein.
+  quote: nachzuziehende Kinder sind nicht älter als 15 Jahre
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass sämtliche Kosten beim Nachzug ohne staatliche Unterstützung selbst getragen werden.
+  quote: die nachziehende respektive die nachzuziehende(n) Person(en) tragen sämtliche beim Nachzug anfallenden Kosten selbst, d.h. ohne staatliche Unterstützung (Dokumentenbeschaffung, Reisekosten etc.).
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Familiennachzug einer der Hauptgründe für das Bevölkerungswachstum in der Schweiz sei.
+  quote: 'Er ist einer der Hauptgründe für das Bevölkerungswachstum in der Schweiz: Ein Viertel der dauerhaften Einwanderung im Jahr 2023 erfolgte auf diesem Weg: total 46’281 Personen.'
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre ein Mindestalter von 24 Jahren problematisch im Hinblick auf das Rechtsgleichheitsgebots und das Prinzip der Verhältnismässigkeit.
+  quote: Die Einführung eines Mindestalters von 24 Jahren wäre vor dem Hintergrund des Rechtsgleichheitsgebots (Art. 8 Bundesverfassung; BV) problematisch und könnte das Prinzip der Verhältnismässigkeit verletzen
+- id: f8
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine Altersgrenze von 15 Jahren für Kinder die Kinderrechtskonvention und die EMRK verletzen würde.
+  quote: Die Einführung einer Altersgrenze von 15 Jahren für nachzuziehende Kinder wäre ausserdem nicht kohärent mit den übrigen nationalen Regelungen betreffend die Volljährigkeit und würde unter anderem die Kinderrechtskonvention (SR 0.107) und die EMRK verletzen
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: c1f7b77db3f8
+    kindHashes:
+      teaser: 4fe059dc50cf
+      summary: c783de3fd37b
+      summaryEasy: 6ec7ec8ddb24
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5187
+      outputTokens: 816
+      seconds: 27.0
+      calls: 3
+      chf: 0.00556
+      structuredOutput: json_schema
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Gesetzesänderungen, um Mindestvoraussetzungen für den Familiennachzug festzulegen, darunter die finanzielle Eigenständigkeit der nachziehenden Person.
+  quote: 'Der Bundesrat wird beauftragt, die erforderlichen Gesetzesänderungen zu unterbreiten, damit die Ausübung des Rechts auf Familiennachzug in jedem Fall, sofern nicht staatsvertragliche Regelungen vorgehen, folgende Mindestvoraussetzungen erfüllt: - die nachziehende Person, d.h. jene Person, welche den Antrag auf einen Familiennachzug stellt, verfügt über genügende finanzielle Mittel, um den Lebensunterhalt für sich und die nachzuziehenden Personen ohne jede staatliche Unterstützung nachhaltig zu sichern'
+  reason: Zitat hat 506 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:29:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:08857d734733062e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244320
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264550
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260045
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260045
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12221
+    outputTokens: 1664
+    seconds: 50.8
+    calls: 4
+    chf: 0.00311
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

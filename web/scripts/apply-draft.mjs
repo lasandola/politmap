@@ -6,7 +6,9 @@
 // Satztext auflisten (Commit-Text, mit übersteuerten harten Regeln); die Dateien ändert danach
 // `python -m pipeline.texts apply-draft`. Namen von Ratsmitgliedern (neue Namen in einer
 // Bearbeitung, ein voller Name bei override person_name) prüft erst die Pipeline: Die Namen
-// kommen aus den Rohdaten, und die lädt der Workflow erst nach diesem Schritt.
+// kommen aus den Rohdaten, und die lädt der Workflow erst nach diesem Schritt. `translate` (fr und
+// it nach einer Bearbeitung in de neu übersetzen) steht in der Liste als Auftrag; welche Aufträge
+// gelten, schreibt danach `pipeline.texts apply-draft --translate-out`.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -83,6 +85,23 @@ for (const [id, item] of Object.entries(businesses)) {
     if (e.delete !== true && typeof e.text !== 'string') fail(`Geschäft ${number}: Bearbeitung ohne Text`)
     // Nie den Satztext: Der Commit nennt nur Nummer, Textart, Sprache und Satz
     kiLines.push(`- ${number}: ${KINDS[e.kind]} ${e.lang}, Satz ${e.sentence} ${e.delete === true ? 'gelöscht' : 'bearbeitet'}`)
+  }
+  // fr und it danach neu übersetzen: Form wie im Zugang (deploy/redaktion/lib.php, translate_order)
+  const tr = item.translate
+  if (tr !== undefined) {
+    const deKinds = new Set(edits.filter((e) => e.lang === 'de').map((e) => e.kind))
+    const kinds = isObj(tr) && Array.isArray(tr.kinds) ? tr.kinds : []
+    const ok =
+      isObj(tr) &&
+      Object.keys(tr).every((k) => k === 'session' || k === 'kinds') &&
+      Number.isInteger(tr.session) &&
+      tr.session >= 1000 &&
+      tr.session <= 9999 &&
+      kinds.length > 0 &&
+      new Set(kinds).size === kinds.length &&
+      kinds.every((k) => typeof k === 'string' && Object.hasOwn(KINDS, k) && deKinds.has(k) && !actions.some((a) => a.kind === k && a.action !== 'approve'))
+    if (!ok) fail(`Geschäft ${number}: Übersetzen ungültig`)
+    for (const k of Object.keys(KINDS)) if (kinds.includes(k)) kiLines.push(`- ${number}: ${KINDS[k]} de bearbeitet, fr und it danach neu übersetzen`)
   }
 }
 

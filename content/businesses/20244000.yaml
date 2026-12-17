@@ -1,0 +1,323 @@
+# KI-Texte zu Geschäft 24.4000, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244000
+number: '24.4000'
+title:
+  de: Für das Wohl aller müssen wir unseren Wohnraum besser nutzen!
+  fr: Nous devons chercher à optimiser nos espaces habitables pour le confort de toutes et tous!
+  it: Dobbiamo cercare di ottimizzare i nostri spazi abitativi per il comfort di tutti!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat Massnahmen oder einen Bericht zur Förderung der optimalen Wohnraumnutzung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert Massnahmen oder einen Bericht zur Förderung der optimalen Wohnraumnutzung, einschliesslich einer Analyse der Unternutzung und des Eigenmietwerts.
+      facts: [f1, f2]
+    - text: Laut Begründung wird ein grosser Teil des vorhandenen Wohnraums nicht voll genutzt, da sich die Grösse der Haushalte verändert.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert vom Bundesrat eine bessere Nutzung von Wohnraum.
+      facts: [f1]
+    - text: Der Bundesrat soll Massnahmen prüfen oder einen Bericht schreiben.
+      facts: [f1]
+    - text: Der Bericht soll untersuchen, warum Wohnraum nicht voll genutzt wird.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral des mesures ou un rapport pour favoriser l'optimisation des espaces habitables.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande des mesures ou un rapport pour favoriser l'optimisation des espaces habitables, y compris une analyse de la sous-utilisation et de la valeur locative.
+      facts: [f1, f2]
+    - text: Selon le développement, une grande partie de l’espace habitable existant n’est pas pleinement exploitée en raison d’une modification de la taille des ménages.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande une meilleure utilisation du logement.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner des mesures ou écrire un rapport.
+      facts: [f1]
+    - text: Le rapport doit analyser pourquoi le logement n'est pas pleinement utilisé.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale misure o un rapporto per promuovere l'uso ottimale dello spazio abitativo.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede misure o un rapporto per promuovere l'uso ottimale dello spazio abitativo, inclusa un'analisi della sottoutilizzazione e del valore locativo.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, gran parte dello spazio abitativo esistente non viene sfruttato pienamente a seguito di cambiamenti di dimensioni delle economie domestiche.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un uso migliore dello spazio abitativo.
+      facts: [f1]
+    - text: Il Consiglio federale deve valutare delle misure o scrivere un rapporto.
+      facts: [f1]
+    - text: Il rapporto deve analizzare perché lo spazio abitativo non è usato appieno.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen zur Förderung der optimalen Wohnraumnutzung prüfen oder einen Gesetzesentwurf sowie einen Bericht vorlegen.
+  quote: Der Bundesrat wird beauftragt, entweder dem Parlament einen Gesetzesentwurf zu unterbreiten oder eine oder mehrere Massnahmen vorzusehen und einen Bericht vorzulegen, um die optimale Nutzung unseres Wohnraums zu fördern und zu erleichtern.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll die Analyse der Unternutzung, den Einfluss des Unternutzungsabzugs beim Eigenmietwert und fehlende Anreize für kleinere Wohnungen untersuchen.
+  quote: 'Der Bericht soll insbesondere folgende Aspekte beinhalten: Analyse der derzeitigen Unternutzung des Wohnraums und der Mechanismen, die zu einer ungenügenden Nutzung führen. Einfluss des Unternutzungsabzugs bei der Berechnung des Eigenmietwerts auf die Belegung des Wohnraums. Untersuchung des fehlenden Anreizes, in eine kleinere Wohnung zu ziehen, da oft eine höhere Miete bezahlt werden muss.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass sich die Haushaltsgrösse verändert und Wohnraum dadurch für Suchende knapp wird.
+  quote: Ein grosser Teil des vorhandenen Wohnraums wird nicht voll genutzt, da sich die Grösse der Haushalte von Mieterinnen und Mietern oder Wohneigentümerinnen und Wohneigentümern verändert.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sinkt die Umzugsbereitschaft von Mietern aufgrund der Diskrepanz zwischen Angebots- und Bestandesmieten.
+  quote: Bezüglich mangelnder oder sogar fehlender Anreize für eine Verkleinerung des Wohnraums ist im Bereich Miete auf die Diskrepanz zwischen Angebots- und Bestandesmieten hinzuweisen. Diese hat sich in letzter Zeit wieder vergrössert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass der Unternutzungsabzug bei einer Abschaffung des Eigenmietwerts hinfällig würde.
+  quote: Die Vorlage zur Abschaffung des Eigenmietwerts, die derzeit im Parlament beraten wird, hätte zur Folge, dass der Unternutzungsabzug obsolet würde.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d486dac6132b
+    kindHashes:
+      teaser: 1b1cffa00c44
+      summary: 5be3f96c405d
+      summaryEasy: fe5f32003103
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13134
+      outputTokens: 7190
+      seconds: 437.6
+      calls: 8
+      chf: 0.02945
+      structuredOutput: none
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«valeur locative»: Der deutsche Satz sagt ''Eigenmietwert'', nicht ''valeur locative'' (Mietwert allgemein).'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Une meilleure utilisation du logement»: Der deutsche Satz sagt ''eine bessere Nutzung von Wohnraum'', nicht ''bessere Nutzung des Logements''; wesentlicher ist aber, dass der deutsche Satz explizit ''vom Bundesrat'' fordert, was in der Übersetzung fehlt. Zudem suggeriert ''du logement'' (bestimmt) etwas anderes als ''von Wohnraum'' (unbestimmt).'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«valore locativo»: Der deutsche Satz sagt ''Eigenmietwert'', nicht ''Locativo'' (Mietwert).'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«a seguito di»: Der deutsche Satz sagt ''da sich die Grösse der Haushalte verändert'', nicht ''a seguito di'' (aufgrund von) – die italienische Übersetzung macht die Veränderung zur Ursache, während der deutsche Satz lediglich eine zeitliche Gleichzeitigkeit oder Korrelation ausdrückt (''da'' im Sinne von ''weil'' vs. ''da'' als ''weil'' – aber ''a seguito di'' ist stärker als ''da sich... verändert'').'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5207/20261211T151853Z
+  downloadedAt: '2026-12-11T15:19:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4b34ea80dad7f7e8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244000
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.1
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264550
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20264038
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19480
+    outputTokens: 1726
+    seconds: 38.7
+    calls: 8
+    chf: 0.004586
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 2
+        detail: 'Deutsches Wort in der Übersetzung: prüfen'
+      sentences: [it.summaryEasy.2]
+      changedSentences: 1
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Wohnraum knapp»: Das Zitat spricht von Unternutzung des Wohnraums, nicht von Knappheit von Wohnraum.'
+    previous:
+      de.summary.2: Laut Begründung wird Wohnraum knapp, da sich die Haushaltsgrösse verändert.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]
