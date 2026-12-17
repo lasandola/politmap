@@ -122,6 +122,13 @@ def load_tolerances(path: Path = CONFIG / "checks.yaml") -> Tolerances:
     )
 
 
+def text_finding_codes(path: Path = CONFIG / "checks.yaml") -> frozenset[str]:
+    """Codes der Textbefunde (config/checks.yaml text_findings, ab 1.1.0): Sie sperren nur den
+    KI-Text, dem checks sie zuordnet. Fehlt der Eintrag, ist kein Fehler ein Textbefund."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return frozenset(str(x) for x in data.get("text_findings") or [])
+
+
 def council_seats(council: str, path: Path = CONFIG / "councils.yaml") -> int:
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     return int(data[council]["seats"])
