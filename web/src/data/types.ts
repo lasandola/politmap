@@ -390,6 +390,10 @@ export interface Business {
   // KI-Texte aus content/businesses/ (docs/texte.md). Fehlt, wenn es keinen Text gibt oder er
   // nicht exportiert wird (Prüfung fail, verworfen, Quelle geändert). Immer kennzeichnen.
   texts?: BusinessTexts
+  // Von der unabhängigen Prüfung zurückgehalten, samt Teaser (config/texts.yaml 0.20.0, docs/texte.md,
+  // «Zurückgehalten von checks»): Textart -> Befundcodes, nennt immer den Teaser, nur ohne texts.
+  // Die Seite zeigt dann keinen KI-Text, wie ohne texts; die Codes erscheinen nie. Ältere Exporte ohne Feld.
+  textsWithheldByChecks?: WithheldByChecks
   // Entwürfe mit Erstrat und amtlichen Ratsbeschlüssen, Folge der Rohdaten (ab Regeln 0.15.0,
   // fehlt in älteren Exporten). Texte unverändert, auch Leerzeichen am Ende.
   drafts?: BusinessDraft[]
@@ -425,6 +429,9 @@ export interface AiSentence {
 
 export type AiTextKind = 'teaser' | 'summary' | 'summaryEasy'
 
+// Textarten, die checks verify beanstandet hat, mit den Codes der Befunde (alphabetisch, ohne Wiederholung)
+export type WithheldByChecks = Partial<Record<AiTextKind, string[]>>
+
 export interface BusinessTexts {
   teaser: Record<TextLang, AiSentence[]>
   summary: Record<TextLang, AiSentence[]>
@@ -443,6 +450,10 @@ export interface BusinessTexts {
     warnings: string[] // Prüfungen mit Warnung, z. B. 'ai_check_missing'
     // Gesperrte Textarten (Freigabe pro Textart, config/texts.yaml 0.15.0): in allen Sprachen leer
     withheld?: ('summary' | 'summaryEasy')[]
+    // Davon von der unabhängigen Prüfung zurückgehalten (config/texts.yaml 0.20.0): Textart ->
+    // Befundcodes, Schlüssel eine Teilmenge von withheld. Gesperrt wie jede andere Textart, die Codes
+    // erscheinen nie auf der Seite. Ältere Exporte ohne Feld.
+    withheldByChecks?: WithheldByChecks
   }
   generated: {
     date: string

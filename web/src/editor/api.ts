@@ -1,7 +1,8 @@
 // Verbindung des Editors zum Server. Auf dem Hosting (/redaktion/) beantwortet der PHP-Teil diese
 // Adressen nur nach der Anmeldung mit App-Code; lokal (npm run editor) schreibt Vite die Seitentexte
 // direkt in src/content/seiten/ und nimmt KI-Entwürfe und Läufe nur als Trockenlauf an.
-import type { BizDraft, RunInfo, RunRequest } from './kiModel'
+import type { BusinessesDraft, PagesDraft } from './draft'
+import type { RunInfo, RunRequest } from './kiModel'
 
 export interface Session {
   mode: 'local' | 'server'
@@ -33,9 +34,9 @@ export async function loadSession(): Promise<Session> {
   return (await res.json()) as Session
 }
 
-export async function publish(session: Session | null, files: Record<string, unknown>, fileHashes: Record<string, string>): Promise<{ message: string }> {
-  // base: Hash der Datei, auf der die Änderung beruht (pro Seite)
-  const res = await call<{ message?: string }>('publish', session, { files, base: fileHashes })
+// Seitentexte: Entwurf aus pagesDraft (draft.ts), unverändert als Rumpf
+export async function publish(session: Session | null, body: PagesDraft): Promise<{ message: string }> {
+  const res = await call<{ message?: string }>('publish', session, body)
   return { message: res.message ?? 'Gespeichert.' }
 }
 
@@ -75,9 +76,9 @@ export function loadSource(session: number): Promise<SourceResult> {
   return p
 }
 
-// Freigaben, Ablehnungen und Bearbeitungen: Teil `businesses` des Entwurfs, Basis = fileHash
-export async function publishBusinesses(session: Session | null, businesses: Record<string, BizDraft>): Promise<{ message: string }> {
-  const res = await call<{ message?: string }>('publish', session, { businesses })
+// Freigaben, Ablehnungen und Bearbeitungen: Entwurf aus businessesDraft (draft.ts), Basis = fileHash
+export async function publishBusinesses(session: Session | null, body: BusinessesDraft): Promise<{ message: string }> {
+  const res = await call<{ message?: string }>('publish', session, body)
   return { message: res.message ?? 'Übermittelt.' }
 }
 
@@ -96,4 +97,15 @@ export interface RunsResponse {
 export async function loadRuns(): Promise<RunsResponse> {
   const res = await call<RunsResponse>('laeufe', null)
   return { runs: Array.isArray(res.runs) ? res.runs : [], errors: res.errors ?? [], local: res.local }
+}
+
+// Seite Status (M18): alles in einer Antwort, höchstens eine Minute alt (deploy/redaktion/index.php)
+export async function loadStatus(): Promise<unknown> {
+  return call<unknown>('status', null)
+}
+
+// Aktionen der Seite Status: Eingaben fest, Rerun und Rollback mit der Run-ID aus api/status
+export async function startAction(session: Session | null, body: { type: 'veroeffentlichen' | 'upload' } | { type: 'rerun' | 'rollback'; run: number }): Promise<{ message: string }> {
+  const res = await call<{ message?: string }>('aktion', session, body)
+  return { message: res.message ?? 'Gestartet.' }
 }

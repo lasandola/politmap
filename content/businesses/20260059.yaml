@@ -152,11 +152,11 @@ checks:
       sentence: 7
       detail: '«Innerhalb von vier Jahren ab dem 1. Januar 2026 prüfen sie weitere Steuerforderungen»: Die Zitate sagen, dass Möglichkeiten der gegenseitigen Amtshilfe bei der Einziehung anderer Steuerforderungen geprüft werden, nicht die Steuerforderungen selbst.'
     usage:
-      inputTokens: 18106
-      outputTokens: 4243
-      seconds: 19.7
-      calls: 9
-      chf: 0.023593
+      inputTokens: 24762
+      outputTokens: 7961
+      seconds: 217.8
+      calls: 12
+      chf: 0.03874
       structuredOutput: json_schema
     rounds: 2
     notes:
@@ -299,11 +299,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 20513
-    outputTokens: 2925
-    seconds: 45.8
-    calls: 10
-    chf: 0.005273
+    inputTokens: 27331
+    outputTokens: 3851
+    seconds: 58.5
+    calls: 13
+    chf: 0.007007
     structuredOutput: json_schema
   translation:
     from: de
@@ -341,7 +341,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.2, fr.summaryEasy.4, fr.summaryEasy.7, it.summaryEasy.7]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: ai_contradiction
@@ -365,16 +366,16 @@ generated:
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 6281
-        outputTokens: 930
-        seconds: 15.6
+        inputTokens: 6818
+        outputTokens: 926
+        seconds: 12.7
         calls: 3
-        chf: 0.001628
+        chf: 0.001734
         structuredOutput: json_schema
       checker:
-        inputTokens: 5880
-        outputTokens: 1394
-        seconds: 7.0
+        inputTokens: 6656
+        outputTokens: 3718
+        seconds: 198.1
         calls: 3
-        chf: 0.00771
+        chf: 0.015148
         structuredOutput: json_schema

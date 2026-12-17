@@ -5,7 +5,8 @@
 //
 // Braucht Playwright (Apache-2.0); der Workflow installiert es. Prüft /de/ und /fr/ und die
 // Bilanz, auf die sie verlinken oder weiterleiten. Bricht ab, wenn Kennzahlen nach 30 Sekunden
-// fehlen, ein Programmfehler auftritt oder die Content-Security-Policy etwas blockiert.
+// fehlen, ein Programmfehler auftritt oder die Content-Security-Policy etwas blockiert, auch
+// die Besucherstatistik (die CSP erlaubt von Matomo nur matomo.js und matomo.php, M15).
 //
 // Vorgerenderte Seiten (web/scripts/prerender.mjs) zeigen Kennzahlen schon ohne Programm. Darum
 // zählt erst die gestartete App: #root trägt data-ready und kein data-prerendered mehr. Die

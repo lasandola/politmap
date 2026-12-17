@@ -1,0 +1,90 @@
+name: Nachversuch
+
+# Zweiter Versuch nach einem Fehler der Klasse B (M6, Entscheid E3 vom 17.12.2026): Hosting nicht
+# erreichbar, Anbieter der KI-Texte, GitHub. Gestartet nur vom Baustein «Störungen»
+# (stoerung.yml, deploy/stoerung.py) mit GITHUB_TOKEN; workflow_dispatch startet auch dann.
+#
+# - Wartet retry_minutes (config/stoerungen.yaml, 30) und startet dann den Workflow mit
+#   attempt=2 und den Eingaben des ersten Laufs (nur die unter workflows.<Datei>.retry erlaubten).
+#   Website (deploy.yml): mit force und upload; nicht bei DEPLOY_PAUSED.
+# - Die Überwachung (ueberwachung.yml) läuft hier als Job mit attempt 2, danach meldet dieser Lauf
+#   selbst die Störung. So braucht ueberwachung.yml kein Recht auf Issues.
+# - Ein zweiter Versuch plant nie einen weiteren: höchstens ein Nachversuch pro Fehler.
+# - Eigene Warteschlange pro Ziel: Der wartende Lauf blockiert weder Zeitplan noch Website.
+
+run-name: Nachversuch ${{ inputs.workflow }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      workflow:
+        description: "Ziel des Nachversuchs"
+        type: choice
+        options: [deploy.yml, ueberwachung.yml, texte.yml, nachkontrolle.yml]
+      eingaben:
+        description: "Eingaben des ersten Laufs als JSON (vom Baustein Störungen)"
+        required: false
+        default: "{}"
+      failed_run:
+        description: "Run-ID des ersten Fehlversuchs"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nachversuch-${{ inputs.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  warten:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: write  # Ziel-Workflow starten
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            deploy
+            config
+      - name: Warten und zweiten Versuch starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: ${{ inputs.workflow }}
+          EINGABEN: ${{ inputs.eingaben }}
+          FAILED_RUN: ${{ inputs.failed_run }}
+          DEPLOY_PAUSED: ${{ vars.DEPLOY_PAUSED }}
+        run: |
+          [[ "$FAILED_RUN" =~ ^[0-9]*$ ]] || { echo "::error::failed_run ist keine Zahl"; exit 1; }
+          echo "Erster Fehlversuch: ${FAILED_RUN:+$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$FAILED_RUN}" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -m deploy nachversuch --workflow "$WORKFLOW" --inputs "$EINGABEN"
+
+  ueberwachung:
+    needs: warten
+    if: inputs.workflow == 'ueberwachung.yml'
+    permissions:
+      contents: read
+      actions: read  # Läufe des Zeitplans lesen (Frische pro Rat)
+    uses: ./.github/workflows/ueberwachung.yml
+    with:
+      attempt: "2"
+
+  stoerung:
+    name: Störungen
+    needs: [warten, ueberwachung]
+    if: >-
+      !cancelled() && inputs.workflow == 'ueberwachung.yml'
+      && github.ref == 'refs/heads/main' && needs.warten.result == 'success'
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    uses: ./.github/workflows/stoerung.yml
+    with:
+      workflow: nachversuch.yml
+      attempt: "2"

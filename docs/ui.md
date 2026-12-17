@@ -29,7 +29,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Status mit Wort, nie nur Farbe: entschieden Cornflower 10 mit Haarlinie, unterwegs weiss mit
   gestrichelter Linie, Hinweis Cardinal 10 mit Sienna. Kein Grün, kein Orange. Einzige Ausnahme: der Zustand
   der Prüfung auf der Seite Daten (aktiv Grün, Nachlauf Orange, pausiert Grau, verzögert Cardinal, `--st-*`,
-  immer mit Wort; Tafel DSDaten, 16.12.2026).
+  immer mit Wort; Tafel DSDaten, 16.12.2026) und dieselben Werte auf der Seite Status der Redaktion
+  (Tafel DSStatus, 17.12.2026).
 - Knöpfe als Pille, mindestens 44 px: auf Weiss Cornflower gefüllt bzw. weiss mit Linie; auf Rot weiss
   mit Schrift Cornflower, Zweitknopf weiss umrandet. Schalter (`.segmented`) auf Rot weiss umrandet; in
   weissen Karten, auch im roten Kopf, normale Farben (gewählt `--primary` mit `--on-primary`).
@@ -456,3 +457,28 @@ KI-Texte»). Tokens der Website, Präfix `ki-`, hell und dunkel.
 - Unter 720 px: Kopf ohne Umschalter und ohne «Jetzt veröffentlichen» (nach dem Speichern in der
   Leiste), Filter als seitwärts scrollbare Zeile, «Ganzes Geschäft ablehnen» unter dem Titel, Leiste
   mit Kurzform. Tippflächen 44 px, kleine Knöpfe 36 px (mit `pointer: coarse` 44 px).
+
+## Redaktion: Status
+
+Nur im Editor (`web/src/editor/status.css`, Bedienung in [inhalte.md](inhalte.md), «Seite Status»).
+Nach der Tafel DSStatus (17.12.2026). Tokens der Website, Präfix `sd-`, hell und dunkel.
+
+- Roter Verlauf nur im Kopf: Glas-Pille (Logo, Umschalter «Seitentexte | KI-Texte | Status»,
+  «Redaktion», Konto), Satz zur Lage, Knöpfe, darunter die Glas-Leiste mit Gesamt, beiden Räten und
+  Hosting. Danach Abschnitte abwechselnd Weiss und Grau 20 mit weissen Karten, 1120 px breit.
+- Zustände Grün (gut), Orange (Klasse B, im Rückstand), Rot (Cardinal), Grau (ohne Wert), Cornflower
+  (läuft), immer mit Wort. Punkte der Zeitleiste zusätzlich mit Form: rot gefüllt mit weissem ×,
+  abgelöst oder abgebrochen als Ring, laufend als dicker Ring, geplant gestrichelt.
+- Zeitleiste ab 900 px als Grafik (SVG, Breite gemessen, Achse 0 bis 24 Uhr in `--sec`, Linie
+  «jetzt»), nur als Bild (`aria-hidden`, ohne Links und Fokus: die Punkte lägen zu dicht für
+  WCAG 2.5.8). Bedienbar ist in jeder Breite die Liste darunter: pro Workflow eine Zeile mit
+  Uhrzeit-Chips (44 px, Link auf den Lauf, Name und Zustand für Screenreader), die für sich
+  seitwärts scrollen (neuste zuerst, danach geplante aufsteigend); die Seite scrollt nie seitwärts.
+- Unter 720 px alles untereinander, Knöpfe volle Breite; Tippflächen 44 px in jeder Eingabeart, auch
+  die Links «Lauf ansehen» und «In den Einstellungen prüfen».
+- Chip «Behoben, Bestätigung offen» wie der offene Status der Website: weiss, gestrichelter Rand
+  `--open-line`, Schrift `--done`.
+- Rückfrage «Früheren Stand holen» als `<dialog>` mit Auswahl als Radioknöpfe, Fokus beim Öffnen
+  auf der gewählten Zeile; Esc bricht ab.
+- Wortlaut ohne Fachjargon, wo möglich: Schritte statt Jobs, früherer Stand statt Rollback,
+  Hauptstand statt main.

@@ -118,6 +118,17 @@ Unter `https://politmap.ch/redaktion/` läuft derselbe Editor mit Anmeldung. Ein
   Nummer (128 Bit) zwei Stunden abrufbar; er enthält nur Text, der danach öffentlich ist.
 - **Nach dem Veröffentlichen** zeigt der Editor bis zum nächsten Upload noch den alten Stand, weil er
   die Texte aus dem Build liest. Erst nach dem Upload neu laden und weiterarbeiten.
+- **Vertragstest** (Konzept M4, nach den drei Fehlläufen vom 16.12.2026, «unbekannte Angabe
+  created»): `tests/test_inhalte_vertrag.py` in der CI (Python, mit Node 22, PHP, jq). Er baut
+  Entwürfe für Seitentexte und KI-Texte mit dem Code des Editors (`tests/inhalte_editor.mjs` ruft
+  `model.ts`, `kiModel.ts` und `draft.ts`, den Rumpf von POST api/publish), reicht sie im
+  Zugang (PHP-Server) ein, holt sie über `api/entwurf/<id>` und führt die `run`-Skripte des Jobs
+  «pruefen» aus `inhalte.yml` unverändert in einer Kopie des Repos aus. Ohne Netz: Rohdaten aus
+  Testdaten statt «Rohdaten der KI-Texte laden», von «Prüfen wie die CI» nur `check-content`.
+  Rot, wenn der Editor ein Feld dazunimmt oder weglässt (Liste `FORMS` im Test), der Zugang etwas
+  ändert oder dazugibt (ausser `created`), die Prüfung ablehnt oder `inhalte.yml` einen Schritt
+  bekommt, den der Test nicht kennt. Wer das Entwurfsformat ändert, führt Editor, `lib.php`,
+  `apply-draft.mjs`, `pipeline/texts/review.py` und `FORMS` zusammen nach.
 
 ## Dashboard KI-Texte
 
@@ -510,3 +521,52 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   und den Datenlauf. Nach main kommen KI-Texte nur über «Inhalte» mit denselben Prüfungen. «Inhalte»
   startet `texte.yml` nur mit geprüften Werten aus der Pipeline, höchstens 20 Mal pro Entwurf
   (etwa 0.2 Rappen pro Textart; Kostendeckel wie bei jedem Lauf).
+
+## Seite Status
+
+Dritte Ansicht des Editors (M18, Tafel DSStatus vom 17.12.2026): Umschalter «Seitentexte | KI-Texte |
+Status», Adresse `/redaktion/de/status/` (lokal `/de/status/` mit Testdaten aus
+`web/scripts/fixtures/status.json`, Aktionen nur als Trockenlauf). Code: `web/src/editor/Status.tsx`,
+Aufbereitung in `statusModel.ts` (Probe `web/scripts/status-model.test.mjs`), Gestaltung in
+[ui.md](ui.md), «Redaktion: Status». Nur Deutsch, Wortlaut nach der Tafel; nichts davon steht in
+`web/src/content/`.
+
+- **Daten:** `GET api/status` (nur angemeldet). `index.php` holt alles auf dem Server und hält es
+  höchstens 60 Sekunden in `redaktion-daten/status-cache.json` (Rechte 600), mit 6 Sekunden pro
+  Abfrage und 20 Sekunden für alle zusammen (`STATUS_*` in `lib.php`). Quellen: `data/status.json`,
+  `data/abruf.json` und `pruefung.json` der Website (gleicher Ordner), auf GitHub die Läufe von heute
+  (Zürcher Zeit) und die letzten pro Workflow auf main mit ihren Jobs, offene Issues mit dem Label
+  «Störung» (Marke aus `deploy/stoerung.py`) mit dem zuletzt gemergten Pull Request aus ihrem
+  Verlauf, `config/stoerungen.yaml` (Bereiche, Nachversuch), `checks/reference/cases.yaml` und die
+  Artefakte `website`. Von den Läufen nur Nummer, Workflow, Titel, Zeiten, Ergebnis und Repo des
+  Codes, keine Commits und keine Personen. Fällt ein Teil aus, zeigt nur er «nicht abrufbar».
+  Ist der Zwischenspeicher nicht schreibbar, antwortet die Seite ohne ihn.
+- **Abschnitte:** Kopf mit einem Satz zur Lage und der Leiste Gesamt, Nationalrat, Ständerat,
+  Hosting; Offene Störungen (eine Karte pro Issue mit Klasse, seit wann, Fehlversuchen, Zuletzt
+  (Zeit des letzten Fehlversuchs), Nächster Versuch, Kommentaren, Links und passender Aktion);
+  Räte (online, letzter Lauf, letzte Prüfung, nächster Termin; «Zeitplan, Planung» hält beide Räte
+  im Rückstand); Läufe heute (Grafik ab 900 px nur als Bild, darunter in jeder Breite die Liste mit
+  einem Link pro Lauf); Korrekte Daten (Nachrechnung pro Rat, Rauchtest,
+  Nachkontrolle, zurückgehaltene KI-Texte, Referenzfälle); Hosting (Statusseite noch nicht
+  verbunden); Sicherheit (letzter Lauf «Sicherheit», die Einstellungen auf GitHub nur als «Von Hand
+  prüfen» mit Link, Tokens ohne Ablauf «laut Einrichtung»); Aktionen. Die Seite lädt jede Minute
+  neu, solange sie sichtbar ist.
+- **Störungen:** «Upload wiederholen» und «Rote Schritte neu starten» bietet eine Karte (und der
+  Hauptknopf im Kopf) nur in Klasse B an, wenn ihr Bereich in `config/stoerungen.yaml` einen
+  Nachversuch (`retry`) hat und der rote Lauf zu diesem Workflow oder zur Störung gehört; ein
+  Datenfehler (Klasse A) wird durch einen Neustart nicht besser. «Nächster Versuch»: ein wartender
+  Nachversuch (Start plus `retry_minutes`) oder für Zeitplan und zurückgehaltene KI-Texte der
+  nächste feste Termin, an Sessionstagen «oder früher». «Behoben, Bestätigung offen»: Ein Pull
+  Request aus dem Repo, der auf das Issue verweist, wurde nach dem letzten Fehlversuch gemergt.
+  «Dazwischen gelungen» (Tafel) entfällt: Der erste grüne Lauf eines Bereichs schliesst sein Issue
+  ([betrieb.md](betrieb.md), Fehlerklassen und Störungen).
+- **Aktionen:** `POST api/aktion` mit CSRF-Token und Prüfung der Herkunft, Eingaben fest im Code
+  (`validate_action`): «Jetzt veröffentlichen» (Datenlauf wie im Dashboard KI-Texte), «Upload
+  wiederholen» (Website aus dem aktuellen Stand mit `upload` und `force`), «Rote Schritte neu
+  starten» (nur der neuste Lauf eines Workflows auf main, wenn er rot oder abgelaufen ist, nie aus
+  Pull Requests oder mit Code aus einem Fork) und «Früheren Stand holen» (Rückfrage mit Fokus auf
+  der gewählten Zeile, dann Website mit `rollback_run`; nur die zwei neusten grünen Website-Läufe
+  mit sauberem Upload und gültigem Artefakt, ohne den Build online: den bestimmt `deployedAt` in
+  `data/status.json`). Der Zugang prüft die Kandidaten vor dem Start noch einmal bei GitHub; wartet in
+  der Gruppe schon ein Lauf, startet er nichts (409). Danach verwirft er den Zwischenspeicher, die
+  Seite lädt nach 4 Sekunden neu.

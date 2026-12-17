@@ -426,7 +426,7 @@ class TextSettings:
     @property
     def max_new_facts(self) -> int:
         """Höchstzahl neuer Belege pro Geschäft in einem Entwurf aus dem Dashboard
-        (review.max_new_facts, seit 0.19.7): Verweise n1 bis n<Zahl>."""
+        (review.max_new_facts, seit 0.20.1): Verweise n1 bis n<Zahl>."""
         return int((self.raw.get("review") or {}).get("max_new_facts") or 30)
 
     def field_label(self, name: str) -> str:

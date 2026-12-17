@@ -21,6 +21,17 @@ SEVERITIES = ("error", "warning", "info")
 STRUCTURE_ERRORS = (TypeError, KeyError, AttributeError, ValueError, IndexError, ArithmeticError)
 
 
+@dataclass(frozen=True)
+class TextTarget:
+    """Der KI-Text, den ein Befund betrifft (docs/texte.md, Zurückgehalten von checks):
+    Geschäft als ID (ganze Zahl > 0, Schlüssel unter businesses, nicht die Geschäftsnummer),
+    Textart und Sprache (None: alle oder unbekannt). Grundlage von --text-findings."""
+
+    business: int
+    kind: str
+    lang: str | None = None
+
+
 @dataclass
 class Finding:
     check: str
@@ -30,6 +41,9 @@ class Finding:
     message: str
     expected: object = None
     actual: object = None
+    # Nur an Befunden, die checks einem KI-Text zuordnet (Geschäft und Textart); ob sie als
+    # Textbefund gelten, entscheidet zusätzlich config/checks.yaml text_findings (text_targets.py)
+    target: TextTarget | None = None
 
     def __post_init__(self) -> None:
         if self.check not in CHECKS:
@@ -95,12 +109,13 @@ def _short(value: object) -> str:
     return text if len(text) <= CONSOLE_VALUE_CHARS else text[: CONSOLE_VALUE_CHARS - 1] + "…"
 
 
-def console_line(f: Finding) -> str:
-    """Eine Zeile fürs Log, mit Soll und Ist, damit ein Fehler ohne Artefakt lesbar ist."""
+def console_line(f: Finding, actual_in: str = "im Export") -> str:
+    """Eine Zeile fürs Log, mit Soll und Ist, damit ein Fehler ohne Artefakt lesbar ist.
+    actual_in: wo das Ist steht (`checks texts` prüft Dateien: «in der Datei»)."""
     line = f"{f.severity:7} {f.check} {f.code}: {f.where}: {f.message}"
     if f.expected is None and f.actual is None:
         return line
-    return f"{line} (erwartet {_short(f.expected)}, im Export {_short(f.actual)})"
+    return f"{line} (erwartet {_short(f.expected)}, {actual_in} {_short(f.actual)})"
 
 
 def combined_line(c: dict) -> str:
@@ -113,6 +128,14 @@ def combined_line(c: dict) -> str:
     )
 
 
+def _finding_dict(f: Finding) -> dict:
+    """Befund für pruefbericht.json; target nur, wenn der Befund einem KI-Text gilt."""
+    out = asdict(f)
+    if out["target"] is None:
+        del out["target"]
+    return out
+
+
 def write_report(findings: Findings, meta: dict, out_dir: Path) -> tuple[Path, Path]:
     """Prüfbericht als JSON (maschinenlesbar) und Markdown (für Menschen) schreiben."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -120,7 +143,7 @@ def write_report(findings: Findings, meta: dict, out_dir: Path) -> tuple[Path, P
         **meta,
         "ok": findings.ok,
         "counts": {s: sum(f.severity == s for f in findings.items) for s in SEVERITIES},
-        "findings": [asdict(f) for f in findings.items],
+        "findings": [_finding_dict(f) for f in findings.items],
     }
     json_path = out_dir / "pruefbericht.json"
     json_path.write_text(
@@ -160,6 +183,18 @@ def render_markdown(data: dict) -> str:
             lines.append(f"- {label}: {data[key]}")
     if data.get("latest_session"):
         lines.append("- Schneller Modus: nur der neuste Sessionsbericht pro Rat")
+    tf = data.get("text_findings") or {}
+    if tf.get("items") or tf.get("onlyTexts"):
+        items = tf.get("items") or []
+        lines.append(
+            f"- Textbefunde (config/checks.yaml text_findings): {len(items)} Einträge in "
+            f"{len({x['business'] for x in items})} Geschäften; "
+            + (
+                "alle Fehler sind Textbefunde (zweiter Export mit --withhold-texts möglich)"
+                if tf.get("onlyTexts")
+                else f"{tf.get('hardErrors')} Fehler ausserhalb der Texte (harte Sperre)"
+            )
+        )
     for c in data.get("combined", []):
         lines.append(f"- {combined_line(c)}")
     for rep in data.get("reports", []):

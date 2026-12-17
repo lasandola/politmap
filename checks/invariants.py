@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from .config import Rules, Tolerances
 from .findings import Findings
 from .raw import NO_GROUP
+from .texts import target_for_path
 
 ZURICH = ZoneInfo("Europe/Zurich")
 # Schlüssel, die auf Einzelpersonen hinweisen (Teilwort, ohne Gross-/Kleinschreibung), z. B.
@@ -523,7 +524,15 @@ def check_report(
                 "Name eines Ratsmitglieds in amtlichem Text (zitiert, nicht ausgewertet)",
             )
         else:
-            err("person_name", field, "Name eines Ratsmitglieds im Export")
+            # Ziel für --text-findings nur in einem Satz oder Beleg einer Textart
+            err(
+                "person_name",
+                field,
+                "Name eines Ratsmitglieds im Export",
+                expected="kein voller Name",
+                actual="voller Name (nicht im Log)",
+                target=target_for_path(rep, field),
+            )
 
 
 CLOCK_TIME = re.compile(r"([01][0-9]|2[0-3]):[0-5][0-9]")

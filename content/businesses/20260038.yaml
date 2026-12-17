@@ -18,14 +18,8 @@ texts:
     - text: Der Bundesrat will die Schweizer Seeschifffahrt stärken und die Registrierung von Schiffen vereinfachen.
       facts: [f1]
     summary:
-    - text: Der Bundesrat schlägt vor, obsolete Bestimmungen im Seeschifffahrtsgesetz aufzuheben, die bisher der Landesversorgung und dem Schutz finanzieller Interessen des Bundes dienten.
-      facts: [f2]
-    - text: Laut Bundesrat sind diese Sonderregelungen ohne die bisherigen Bundesbürgschaften nicht mehr gerechtfertigt.
-      facts: [f3]
-    - text: Zudem soll es Schweizer Reedereien ermöglichen, die Schweizer Flagge zu führen, auch wenn die Eigentümergesellschaft im Ausland ansässig ist.
-      facts: [f4]
-    - text: Die Seeschifffahrtsverordnung soll zudem die elektronische Führung des Konnossements erlauben.
-      facts: [f5]
+    - text: Der Bundesrat will die Schweizer Flagge attraktiver machen und die Registrierung von Schiffen vereinfachen.
+      facts: [f1]
     summaryEasy:
     - text: Der Bundesrat will die Schweizer Flagge zur See attraktiver machen.
       facts: [f1]
@@ -42,14 +36,8 @@ texts:
     - text: Le Conseil fédéral veut renforcer la navigation maritime suisse et simplifier l'immatriculation des navires.
       facts: [f1]
     summary:
-    - text: Le Conseil fédéral propose d'abroger des dispositions obsolètes de la loi fédérale sur la navigation maritime sous pavillon suisse, qui servaient jusqu'à présent à l'approvisionnement du pays et à la protection des intérêts financiers de la Confédération.
-      facts: [f2]
-    - text: Selon le Conseil fédéral, ces dispositions spécifiques ne se justifient plus en l'absence des cautionnements de la Confédération.
-      facts: [f3]
-    - text: En outre, il s'agirait de permettre à des compagnies maritimes suisses de battre le pavillon suisse même si la société propriétaire a son siège à l'étranger.
-      facts: [f4]
-    - text: L'ordonnance sur la navigation maritime devrait également permettre l'administration électronique du connaissement.
-      facts: [f5]
+    - text: Le Conseil fédéral veut rendre le pavillon suisse plus attractif et simplifier l’immatriculation des navires.
+      facts: [f1]
     summaryEasy:
     - text: Le Conseil fédéral veut rendre le pavillon suisse plus attractif.
       facts: [f1]
@@ -66,14 +54,8 @@ texts:
     - text: Il Consiglio federale vuole rafforzare la navigazione marittima svizzera e semplificare la registrazione delle navi.
       facts: [f1]
     summary:
-    - text: Il Consiglio federale propone l'abrogazione di disposizioni obsolete della legge federale sulla navigazione marittima sotto bandiera svizzera che finora servivano all'approvvigionamento del Paese e alla tutela degli interessi finanziari della Confederazione.
-      facts: [f2]
-    - text: Secondo il Consiglio federale, queste regolamentazioni speciali non sono più giustificate in assenza delle fideiussioni federali finora concesse.
-      facts: [f3]
-    - text: Inoltre, si vuole consentire agli armatori svizzeri di battere bandiera svizzera anche se la società proprietaria ha sede all'estero.
-      facts: [f4]
-    - text: L'ordinanza sulla navigazione marittima dovrebbe inoltre permettere la polizza di carico in formato elettronico.
-      facts: [f5]
+    - text: Il Consiglio federale vuole rendere la bandiera svizzera più attraente e semplificare la registrazione delle navi.
+      facts: [f1]
     summaryEasy:
     - text: Il Consiglio federale vuole rendere più attrattiva la bandiera svizzera in mare.
       facts: [f1]
@@ -117,8 +99,13 @@ facts:
   statement: Die Anpassungen der Seeschifffahrtsverordnung treten am 1. Juli 2026 in Kraft.
   quote: Die Änderung der Seeschifffahrtsverordnung tritt am 1. Juli 2026 in Kraft.
 checks:
-  status: fail
+  status: warn
   rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
   - check: readability
     level: warn
     lang: de
@@ -130,11 +117,11 @@ checks:
     text: teaser
     sentence: 1
     detail: renforc
-  - check: over_target
+  - check: sentence_count
     level: warn
     lang: fr
     text: summary
-    detail: 659 Zeichen, Ziel 600
+    detail: 1 Sätze, erlaubt 2 bis 4
   - check: readability
     level: warn
     lang: fr
@@ -146,11 +133,11 @@ checks:
     text: teaser
     sentence: 1
     detail: rafforz
-  - check: over_target
+  - check: sentence_count
     level: warn
     lang: it
     text: summary
-    detail: 651 Zeichen, Ziel 600
+    detail: 1 Sätze, erlaubt 2 bis 4
   - check: readability
     level: warn
     lang: it
@@ -162,37 +149,47 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: b59c44d9bcfc
-    sentences: 30
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 4
-      detail: '«Die Seeschifffahrtsverordnung»: Das Zitat spricht von einer Klarstellung im Gesetz (Seeschifffahrtsgesetz), nicht von einer Änderung der Seeschifffahrtsverordnung.'
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 5be0bf9d4d8e
+    kindHashes:
+      teaser: ce2a05b61235
+      summary: c4e3bd6bcda1
+      summaryEasy: 6c79a1d8b254
+    sentences: 21
+    findings: []
     usage:
-      inputTokens: 19681
-      outputTokens: 7773
-      seconds: 70.7
-      calls: 12
-      chf: 0.035128
+      inputTokens: 25060
+      outputTokens: 8942
+      seconds: 100.9
+      calls: 15
+      chf: 0.041862
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
+      sentence: 1
+      detail: '«Le Conseil fédéral veut rendre le pavillon suisse plus attractif»: Der deutsche Satz sagt «zur See» (en mer), die Übersetzung lässt diesen Zusatz weg und behauptet nicht explizit, dass es um die Seefahrt geht'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
       sentence: 5
-      detail: '«Un connaissement»: Der deutsche Satz sagt ''Ein Schiffsfrachtbrief'', die Übersetzung lässt den Artikel unbestimmt, was im Kontext bedeutet, dass ein beliebiges Konnossement gemeint sein könnte; streng genommen ist ''Un'' eine Hinzufügung gegenüber dem bestimmten deutschen Satz, aber die wesentliche neue Tatsache ist die fehlende Spezifizierung. Genauer: Der deutsche Satz verwendet den unbestimmten Artikel ''Ein'', die französische Übersetzung ebenfalls ''Un''. Prüfung: Beide haben unbestimmten Artikel. Kein Befund.'
+      detail: '«Un connaissement pourra être administré sous format électronique»: Der deutsche Satz sagt «künftig» (künftig/zukünftig), die Übersetzung lässt diesen Zeitbezug weg'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
+      sentence: 4
+      detail: '«anche con sede all''estero»: Der deutsche Satz sagt «mit einem Sitz im Ausland», nicht «auch mit einem Sitz im Ausland» – die Übersetzung fügt ein «auch» hinzu, das im Deutschen nicht steht und eine zusätzliche Tatsache behauptet (dass sie sie auch mit Sitz im Inland führen dürfen).'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
       sentence: 5
-      detail: '«polizza di carico»: Der deutsche Satz sagt ''Schiffsfrachtbrief'' (elektronisch geführt), die Übersetzung sagt ''polizza di carico'' (Konnossement/Ladeschein). Im Deutschen sind Frachtbrief und Konnossement unterschiedliche Dokumente; ''polizza di carico'' entspricht eher dem Konnossement in it.summary.4, nicht dem Frachtbrief.'
+      detail: '«polizza di carico»: Der deutsche Satz sagt «Schiffsfrachtbrief», die Übersetzung sagt «polizza di carico» (Konnossement/Ladeschein), was ein anderes Dokument ist.'
       kind: subject
-    rounds: 2
 source:
   snapshot: parl_ws/sr/session_5215/20261211T152612Z
   downloadedAt: '2026-12-11T15:27:04+00:00'
@@ -200,13 +197,13 @@ source:
   hash: sha256:43d086ec9715d180
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260038
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -326,11 +323,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 21177
-    outputTokens: 2565
-    seconds: 39.8
-    calls: 10
-    chf: 0.005261
+    inputTokens: 27938
+    outputTokens: 2758
+    seconds: 44.2
+    calls: 13
+    chf: 0.006691
     structuredOutput: json_schema
   translation:
     from: de
@@ -348,7 +345,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.1, it.summary.1]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_contradiction
@@ -361,20 +359,21 @@ generated:
       - Laut Bundesrat sind diese Sonderregelungen ohne die bisherigen Bundesbürgschaften nicht mehr gerechtfertigt.
       - Zudem soll es Schweizer Reedereien ermöglichen, die Schweizer Flagge zu führen, auch wenn die Eigentümergesellschaft im Ausland ansässig ist.
       - Die Seeschifffahrtsverordnung soll zudem die elektronische Führung des Konnossements erlauben.
-    accepted: false
-    released: [teaser, summaryEasy]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 6474
-        outputTokens: 726
-        seconds: 10.6
+        inputTokens: 6761
+        outputTokens: 193
+        seconds: 4.4
         calls: 3
-        chf: 0.001585
+        chf: 0.001429
         structuredOutput: json_schema
       checker:
-        inputTokens: 6341
-        outputTokens: 5123
-        seconds: 49.3
-        calls: 4
-        chf: 0.019174
+        inputTokens: 5379
+        outputTokens: 1169
+        seconds: 30.2
+        calls: 3
+        chf: 0.006734
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

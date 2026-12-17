@@ -194,11 +194,11 @@ checks:
       sentence: 1
       detail: '«in der nationalen Wassermanagementstrategie»: Die Zitate erwähnen keine „nationale Wassermanagementstrategie“, sondern nur die Stärkung von Massnahmen zur Wasserspeicherung allgemein.'
     usage:
-      inputTokens: 15024
-      outputTokens: 2654
-      seconds: 29.4
-      calls: 9
-      chf: 0.016976
+      inputTokens: 20644
+      outputTokens: 4009
+      seconds: 71.5
+      calls: 12
+      chf: 0.024413
       structuredOutput: json_schema
     rounds: 2
 rejectedFacts:
@@ -293,11 +293,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 21715
-    outputTokens: 2356
-    seconds: 50.6
-    calls: 11
-    chf: 0.005285
+    inputTokens: 28276
+    outputTokens: 2855
+    seconds: 58.4
+    calls: 14
+    chf: 0.006797
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -325,7 +325,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.1, it.summary.1]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -341,16 +342,16 @@ generated:
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 6028
-        outputTokens: 501
-        seconds: 9.8
+        inputTokens: 6561
+        outputTokens: 499
+        seconds: 7.8
         calls: 3
-        chf: 0.001406
+        chf: 0.001512
         structuredOutput: json_schema
       checker:
-        inputTokens: 4882
-        outputTokens: 928
-        seconds: 8.1
+        inputTokens: 5620
+        outputTokens: 1355
+        seconds: 42.1
         calls: 3
-        chf: 0.005713
+        chf: 0.007437
         structuredOutput: json_schema

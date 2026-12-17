@@ -276,11 +276,11 @@ generated:
       name: Dipartimento federale di giustizia e polizia (DFGP)
       abbreviation: DFGP
   usage:
-    inputTokens: 16316
-    outputTokens: 1983
-    seconds: 29.9
-    calls: 9
-    chf: 0.004056
+    inputTokens: 18147
+    outputTokens: 2334
+    seconds: 35.4
+    calls: 10
+    chf: 0.004563
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -337,36 +337,30 @@ generated:
     changedSentences: 1
     retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summaryEasy]
     before:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 1
     - check: ai_contradiction
       lang: de
       text: summaryEasy
       sentence: 4
     previous:
-      summary:
-      - Eine parlamentarische Initiative verlangt eine Änderung des Zivilgesetzbuches, damit die elterliche Sorge dem Vater und der Mutter gemeinsam zusteht, bis eine entsprechende Erklärung vorliegt.
-      - Laut Begründung soll die gemeinsame elterliche Sorge ab der Geburt unabhängig vom Familienstand der Eltern anerkannt werden.
       summaryEasy:
       - Eine parlamentarische Initiative will eine Änderung im Gesetz.
       - Laut Begründung sollen unverheiratete Eltern ab der Geburt die gemeinsame Sorge haben.
       - Laut Begründung steht die Sorge aktuell zuerst allein der Mutter zu.
       - Laut Begründung darf die KESB die alleinige Sorge in Ausnahmen einführen.
-    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
     accepted: false
-    released: [teaser]
+    released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 1760
-        outputTokens: 382
-        seconds: 6.1
+        inputTokens: 1831
+        outputTokens: 351
+        seconds: 5.5
         calls: 1
-        chf: 0.000505
+        chf: 0.000507
         structuredOutput: json_schema
       checker:
         inputTokens: 0

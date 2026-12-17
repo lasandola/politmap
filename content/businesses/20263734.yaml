@@ -344,11 +344,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 24629
-    outputTokens: 2536
-    seconds: 39.3
-    calls: 8
-    chf: 0.00594
+    inputTokens: 26526
+    outputTokens: 2829
+    seconds: 46.2
+    calls: 9
+    chf: 0.006437
     structuredOutput: json_schema
   translation:
     from: de
@@ -372,7 +372,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: ai_new_fact
@@ -392,11 +393,11 @@ generated:
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 1722
-        outputTokens: 287
-        seconds: 3.9
+        inputTokens: 1897
+        outputTokens: 293
+        seconds: 6.9
         calls: 1
-        chf: 0.000459
+        chf: 0.000497
         structuredOutput: json_schema
       checker:
         inputTokens: 0

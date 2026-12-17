@@ -1,0 +1,66 @@
+name: Störungen
+
+# Baustein für das Ende jedes Betriebs-Workflows (M6, M7; Entscheid E3 vom 17.12.2026):
+# Zeitplan, Website, KI-Texte, Inhalte, Nachkontrolle und Nachversuch rufen ihn als letzten Job
+# auf (`if: !cancelled()`, nur auf main). Er liest die Jobs dieses Laufs über die API und die
+# Befunde der Schritte (Artefakte stoerung-*, geschrieben von `python3 -m deploy klasse` und
+# `deploy textbefunde zurueckgehalten`) und führt pro Ursache ein Issue «Störung: …»:
+# erster Fehler öffnet, weitere ergänzen, der erste grüne Lauf schliesst (deploy/stoerung.py,
+# Regeln und Texte in config/stoerungen.yaml). Klasse B im ersten Versuch startet den Workflow
+# «Nachversuch» (nachversuch.yml), der nach rund 30 Minuten den zweiten Versuch startet.
+#
+# Einziger Job mit issues: write. continue-on-error: Eine Störung bei GitHub beim Melden färbt
+# keinen Lauf rot (die Redaktion liest «Inhalte» am Ergebnis des Laufs). Scheitert der Start
+# eines Nachversuchs, öffnet der Job sofort das Issue statt zu warten. Keine Secrets.
+
+on:
+  workflow_call:
+    inputs:
+      workflow:
+        description: "Datei des aufrufenden Workflows, z. B. deploy.yml (config/stoerungen.yaml)"
+        type: string
+        required: true
+      attempt:
+        description: "Versuch des Laufs (1; 2 = Nachversuch, plant keinen weiteren)"
+        type: string
+        default: "1"
+      retry_inputs:
+        description: "Eingaben des Laufs als JSON (toJSON(inputs)) für den Nachversuch"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read  # deploy/ und config/
+      issues: write   # Issues «Störung: …» und das Label
+      actions: write  # Jobs dieses Laufs lesen, Workflow «Nachversuch» starten
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            deploy
+            config
+      # Befunde der Jobs dieses Laufs; ohne Befund (alles grün) gibt es keine Artefakte.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: stoerung-*
+          merge-multiple: true
+          path: stoerung-befunde
+      - name: Störungen melden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW: ${{ inputs.workflow }}
+          ATTEMPT: ${{ inputs.attempt }}
+          RETRY_INPUTS: ${{ inputs.retry_inputs }}
+        run: >
+          python3 -m deploy stoerung --workflow "$WORKFLOW" --attempt "$ATTEMPT"
+          --befunde stoerung-befunde --retry-inputs "$RETRY_INPUTS"

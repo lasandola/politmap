@@ -299,3 +299,22 @@ def check_one_session_per_vote(snapshots: list[Snapshot], council: str, findings
                     actual=snap.session_id,
                 )
             owner[v.id] = snap.session_id
+
+
+def snapshot_folders(root: Path) -> list[Path]:
+    """Alle Snapshot-Ordner (mit session.json) unter root, sortiert: Pipeline-Ablage
+    (<rat>/session_<id>/<snapshot>) oder entpacktes Release-Archiv."""
+    return sorted(f.parent for f in root.rglob("session.json"))
+
+
+def member_names(folder: Path) -> set[str]:
+    """Volle Namen (full_names) aus allen Einzelstimmen eines Snapshots (votings/*_p*.json, je
+    Eintrag unter payload.content das Objekt assemblyMember), ohne die übrigen Prüfungen von
+    load_snapshot. Für `checks texts`: dieselben Namen wie member_names des Snapshots (dort nur
+    aus den Einzelstimmen der Abstimmungen unter votes_de, hier aus allen). Nur im Speicher."""
+    names: set[str] = set()
+    for f in sorted((folder / "votings").glob("*_p*.json")):
+        for b in (_read(f).get("payload") or {}).get("content") or []:
+            if isinstance(b, dict) and isinstance(b.get("assemblyMember"), dict):
+                names.update(full_names(b["assemblyMember"]))
+    return names

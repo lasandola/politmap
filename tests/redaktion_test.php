@@ -1,5 +1,6 @@
 <?php
-// Probe für deploy/redaktion/lib.php (Einmalcodes, Notfallcodes, Sperre, Entwürfe, Passkeys).
+// Probe für deploy/redaktion/lib.php (Einmalcodes, Notfallcodes, Sperre, Entwürfe, Passkeys,
+// Statusseite).
 // Aufruf: php tests/redaktion_test.php (läuft in pytest über tests/test_redaktion.py)
 
 declare(strict_types=1);
@@ -463,6 +464,142 @@ try {
     $threw = true;
 }
 check($threw, 'Bibliothek: ungültige Anmeldung wirft');
+
+// Statusseite (M18): Zuschneiden, Issues, Referenzfälle, Auswahl für Rerun und Rollback
+check(zurich_day_start(strtotime('2026-12-17T08:10:00Z')) === '2026-12-16T23:00:00Z', 'Zürcher Tag im Winter');
+check(zurich_day_start(strtotime('2026-07-01T21:59:00Z')) === '2026-06-30T22:00:00Z'
+    && zurich_day_start(strtotime('2026-07-01T22:00:00Z')) === '2026-07-01T22:00:00Z', 'Zürcher Tag im Sommer, um Mitternacht');
+check(run_workflow(['path' => '.github/workflows/deploy.yml']) === 'deploy.yml'
+    && run_workflow(['path' => '.github/workflows/stoerung.yml@refs/heads/main']) === 'stoerung.yml'
+    && run_workflow(['path' => 'dynamic/pages/pages-build-deployment']) === null && run_workflow([]) === null, 'Workflow eines Laufs');
+$raw = ['id' => 7, 'name' => 'Website', 'display_title' => 'Website', 'event' => 'push', 'head_branch' => 'main',
+    'status' => 'completed', 'conclusion' => 'failure', 'created_at' => '2026-12-17T07:16:00Z', 'run_started_at' => '2026-12-17T07:16:05Z',
+    'updated_at' => '2026-12-17T07:30:00Z', 'run_attempt' => 2, 'path' => '.github/workflows/deploy.yml',
+    'html_url' => 'https://github.com/lasandola/politmap/actions/runs/7', 'head_commit' => ['message' => 'geheim', 'author' => ['email' => 'x@y']],
+    'head_repository' => ['full_name' => 'lasandola/politmap', 'owner' => ['login' => 'geheim']]];
+$r = status_run($raw);
+check($r['workflow'] === 'deploy.yml' && $r['attempt'] === 2 && $r['created'] === '2026-12-17T07:16:00Z' && $r['repo'] === 'lasandola/politmap'
+    && status_run(['id' => 9])['repo'] === null
+    && !str_contains(json_encode($r), 'geheim') && !str_contains(json_encode($r), 'x@y'), 'Lauf zugeschnitten, ohne Commit und Personen');
+check(status_run(['id' => '7']) === null && status_run('x') === null
+    && status_run(['id' => 8, 'html_url' => 'https://evil.example/'])['url'] === null, 'Lauf: Form und nur Links auf GitHub');
+$job = status_job(['name' => 'upload', 'conclusion' => 'success', 'status' => 'completed', 'completed_at' => '2026-12-17T07:22:00Z',
+    'steps' => [['name' => 'Rauchtest', 'conclusion' => 'success', 'number' => 9]]]);
+check($job['steps'] === [['name' => 'Rauchtest', 'conclusion' => 'success']]
+    && !isset(status_job(['name' => 'build', 'steps' => [['name' => 'x']]])['steps']), 'Job: Schritte nur beim Upload');
+
+$state = ['key' => 'website-upload:B', 'since' => '2026-12-17T03:41:00Z', 'count' => 5, 'last_run' => 2010,
+    'commented' => '2026-12-17T04:12:00Z', 'digest' => 'abc'];
+$body = "**Was:** Hosting nicht erreichbar (keine Verbindung). Klasse B (Betrieb).\n**Seit:** 17.12.2026 04:41 (Zürcher Zeit)\n"
+    . "**Zuletzt:** 17.12.2026 08:16, [Lauf 2010](https://github.com/x/y/actions/runs/2010); Fehlläufe bisher: 5\n"
+    . "**Nächste Aktion:** Status des Hostings prüfen, danach den Lauf neu starten (`docs/betrieb.md`).\n\n"
+    . '<!-- stoerung ' . json_encode($state, JSON_UNESCAPED_UNICODE) . ' -->';
+$i = status_issue(['number' => 81, 'title' => 'Störung: Website, Upload (Hosting nicht erreichbar)', 'body' => $body,
+    'html_url' => 'https://github.com/lasandola/politmap/issues/81', 'comments' => 3, 'created_at' => '2026-12-17T04:12:00Z',
+    'updated_at' => '2026-12-17T07:31:00Z', 'user' => ['login' => 'github-actions[bot]']]);
+check($i['scope'] === 'website-upload' && $i['klass'] === 'B' && $i['count'] === 5 && $i['lastRun'] === 2010
+    && $i['since'] === '2026-12-17T03:41:00Z' && $i['comments'] === 3, 'Issue: Marker gelesen');
+check($i['what'] === 'Hosting nicht erreichbar (keine Verbindung). Klasse B (Betrieb).'
+    && $i['action'] === 'Status des Hostings prüfen, danach den Lauf neu starten (docs/betrieb.md).', 'Issue: Was und Nächste Aktion ohne Markdown');
+check(!str_contains(json_encode($i), 'login'), 'Issue ohne Konto');
+check(status_issue(['number' => 2, 'pull_request' => [], 'body' => $body]) === null, 'Pull Request zählt nicht');
+$hand = status_issue(['number' => 3, 'title' => 'Störung: von Hand', 'body' => 'Text <!-- stoerung {kaputt} -->']);
+check($hand['scope'] === null && $hand['klass'] === null && $hand['what'] === null, 'Issue ohne gültigen Marker');
+check(status_issue(['number' => 4, 'body' => '<!-- stoerung {"key": "../x:A"} -->'])['scope'] === null, 'Bereich nur aus Kleinbuchstaben');
+
+$cases = "version: \"1.2.0\"\ncases:\n  - id: R1\n    what: x\n    checked_by: null\n  - id: R2\n    checked_by: \"Redaktion, 2026-12-18\"\n  - id: R3\n    checked_by: ~\n";
+check(reference_count($cases) === ['total' => 3, 'confirmed' => 1], 'Referenzfälle zählen');
+check(reference_count("cases:\n  - id: R1\n") === null && reference_count('') === null, 'Referenzfälle: Form unbekannt');
+check(reference_count((string) file_get_contents(__DIR__ . '/../checks/reference/cases.yaml')) !== null, 'Referenzfälle: Datei im Repo lesbar');
+
+check(site_status(['releases' => ['daten-nr-leg52-20261217T062800Z', 'x', 5], 'deployedAt' => 'nie'])
+    === ['deployedAt' => null, 'checkedAt' => null, 'trigger' => null, 'releases' => ['daten-nr-leg52-20261217T062800Z']], 'status.json zugeschnitten');
+check(site_abruf(['sessionTimes' => ['07:00', '7 Uhr'], 'weekly' => ['isoWeekday' => 1, 'time' => '07:00'],
+    'sessions' => [['council' => 'nr', 'id' => '5216', 'start' => '2026-11-30', 'end' => '2026-12-18', 'lastVote' => 'x'], ['council' => 'xx']]])
+    === ['sessionTimes' => ['07:00'], 'weekly' => ['isoWeekday' => 1, 'time' => '07:00'],
+        'sessions' => [['council' => 'nr', 'id' => '5216', 'start' => '2026-11-30', 'end' => '2026-12-18']]], 'abruf.json zugeschnitten');
+check(site_pruefung(null) === null && site_pruefung(['runAt' => '2026-12-17T09:00:00+01:00', 'lastCheckOk' => 'ja'])['lastCheckOk'] === null
+    && site_pruefung(['runAt' => '2026-12-17T09:00:00+01:00'])['runAt'] === '2026-12-17T08:00:00Z', 'pruefung.json zugeschnitten');
+
+$R = 'lasandola/politmap';
+$mk = fn (int $id, string $wf, string $concl, string $created, string $status = 'completed', string $branch = 'main',
+    string $event = 'workflow_dispatch', ?string $repo = 'lasandola/politmap') => [
+    'id' => $id, 'workflow' => $wf, 'branch' => $branch, 'event' => $event, 'status' => $status,
+    'conclusion' => $status === 'completed' ? $concl : null, 'created' => $created, 'url' => null, 'name' => $wf, 'repo' => $repo];
+$runs = [$mk(1, 'deploy.yml', 'failure', '2026-12-17T07:00:00Z'), $mk(2, 'deploy.yml', 'success', '2026-12-17T08:00:00Z'),
+    $mk(3, 'zeitplan.yml', 'failure', '2026-12-17T06:00:00Z'), $mk(4, 'ci.yml', 'failure', '2026-12-17T09:00:00Z', 'completed', 'feature'),
+    $mk(5, 'texte.yml', 'cancelled', '2026-12-17T09:30:00Z')];
+check(rerun_candidate($runs, $R)['id'] === 3, 'Rerun: neuster roter Lauf seines Workflows auf main');
+// Pull Requests (auch pull_request_target) und Code aus einem Fork zählen nie, auch nicht auf main
+$foreign = [...$runs, $mk(11, 'stoerung.yml', 'failure', '2026-12-17T09:40:00Z', 'completed', 'main', 'pull_request_target'),
+    $mk(12, 'ci.yml', 'failure', '2026-12-17T09:41:00Z', 'completed', 'main', 'push', 'fremd/politmap'),
+    $mk(13, 'ci-web.yml', 'failure', '2026-12-17T09:42:00Z', 'completed', 'main', 'push', null),
+    $mk(14, 'checks.yml', 'failure', '2026-12-17T09:43:00Z', 'completed', 'main', 'pull_request')];
+check(rerun_candidate($foreign, $R)['id'] === 3, 'Rerun: ohne Pull Requests und fremde Repos');
+$runs[] = $mk(6, 'zeitplan.yml', '', '2026-12-17T08:30:00Z', 'in_progress');
+check(rerun_candidate($runs, $R) === null, 'Rerun: kein Kandidat, wenn ein neuerer Lauf läuft');
+$runs[] = $mk(7, 'pruefen.yml', 'timed_out', '2026-12-17T07:45:00Z');
+check(rerun_candidate($runs, $R)['id'] === 7 && rerun_candidate([], $R) === null, 'Rerun: Zeitlimit zählt als rot');
+
+$deploy = [$mk(10, 'deploy.yml', 'success', '2026-12-17T08:00:00Z'), $mk(9, 'deploy.yml', 'failure', '2026-12-17T07:00:00Z'),
+    $mk(8, 'deploy.yml', 'success', '2026-12-17T06:00:00Z'), $mk(7, 'deploy.yml', 'success', '2026-12-17T05:00:00Z'),
+    $mk(6, 'deploy.yml', 'success', '2026-12-17T04:00:00Z'), $mk(5, 'deploy.yml', 'success', '2026-12-17T03:00:00Z', 'completed', 'test')];
+$art = fn (int $run, string $created, bool $expired = false, string $branch = 'main', string $name = 'website') => [
+    'name' => $name, 'expired' => $expired, 'created_at' => $created, 'workflow_run' => ['id' => $run, 'head_branch' => $branch]];
+$artifacts = [$art(8, '2026-12-17T06:05:00Z'), $art(10, '2026-12-17T08:05:00Z'), $art(9, '2026-12-17T07:05:00Z'),
+    $art(7, '2026-12-17T05:05:00Z'), $art(6, '2026-12-17T04:05:00Z', true), $art(5, '2026-12-17T03:05:00Z', false, 'test'),
+    $art(4, '2026-12-17T02:05:00Z', false, 'main', 'status')];
+$step = fn (string $name, ?string $c) => ['name' => $name, 'conclusion' => $c];
+$clean = [['name' => 'build', 'conclusion' => 'success'], ['name' => 'upload', 'conclusion' => 'success', 'steps' => [
+    $step('Hochladen', 'success'), $step('Upload einordnen', 'skipped'), $step('Rauchtest', 'success'), $step('Rauchtest einordnen', 'skipped')]]];
+$retried = [['name' => 'upload', 'conclusion' => 'success', 'steps' => [$step('Hochladen', 'failure'), $step('Upload einordnen', 'success')]]];
+$smokeHint = [['name' => 'upload', 'conclusion' => 'success', 'steps' => [$step('Hochladen', 'success'), $step('Rauchtest einordnen', 'success')]]];
+$noUpload = [['name' => 'build', 'conclusion' => 'success'], ['name' => 'upload', 'conclusion' => 'skipped', 'steps' => []]];
+check(upload_clean($clean) && !upload_clean($retried) && !upload_clean($smokeHint) && !upload_clean($noUpload)
+    && !upload_clean([]) && !upload_clean(null), 'Upload sauber: nur grün, hochgeladen und ohne Einordnung (Klasse B)');
+$jobs = ['10' => $clean, '9' => $clean, '8' => $clean, '7' => $clean, '6' => $clean, '5' => $clean];
+$builds = website_builds($artifacts);
+check(array_keys($builds) === [10, 9, 8, 7], 'Builds: nur website, main, nicht abgelaufen, neuste zuerst');
+// Stand online aus deployedAt der status.json: erstes Artefakt danach, Lauf begann davor
+check(online_build($builds, $deploy, '2026-12-17T08:03:00Z') === 10 && online_build($builds, $deploy, '2026-12-17T06:02:00Z') === 8
+    && online_build($builds, $deploy, null) === null && online_build($builds, $deploy, '2026-12-17T09:00:00Z') === null
+    && online_build($builds, [], '2026-12-17T08:03:00Z') === null, 'Stand online: Build zu deployedAt');
+check(array_column(rollback_candidates($artifacts, $deploy, $jobs, 10), 'id') === [8, 7], 'Rollback: ohne den Stand online, nur erfolgreich, main, nicht abgelaufen');
+// Nach einem Rollback auf 8 ist der neuste Build (10) wieder wählbar
+check(array_column(rollback_candidates($artifacts, $deploy, $jobs, 8), 'id') === [10, 7], 'Rollback: nach Rollback der neuere wählbar');
+// Lauf ohne sauberen Upload (nur gebaut, Upload mit Hinweis) zählt nicht; Stand online unbekannt: alle
+check(array_column(rollback_candidates($artifacts, $deploy, ['10' => $clean, '8' => $noUpload, '7' => $retried], null), 'id') === [10],
+    'Rollback: nur Läufe mit sauberem Upload');
+check(rollback_candidates([], $deploy, $jobs, null) === [] && rollback_candidates($artifacts, [], $jobs, null) === []
+    && rollback_candidates($artifacts, $deploy, [], null) === [], 'Rollback: ohne Artefakte, Läufe oder Jobs nichts');
+
+// config/stoerungen.yaml: Bereiche mit Nachversuch, wie deploy/stoerung.py sie liest
+$cfg = stoerungen_config((string) file_get_contents(__DIR__ . '/../config/stoerungen.yaml'));
+check($cfg !== null && $cfg['retryMinutes'] > 0 && $cfg['scopes']['website-upload']['retry'] === 'deploy.yml'
+    && $cfg['scopes']['ueberwachung']['retry'] === 'ueberwachung.yml' && $cfg['scopes']['zeitplan-sr']['retry'] === null
+    && $cfg['scopes']['zeitplan-plan']['title'] !== '', 'Störungen: Datei im Repo lesbar, retry pro Bereich');
+check(stoerungen_config("# nur Kommentar\n") === null && stoerungen_config('{"scopes": {}}') === null
+    && stoerungen_config("{\n  \"retry_minutes\": 30,\n  # Kommentar\n  \"scopes\": {\"x\": {\"retry\": \"../a.yml\"}, \"../y\": {}}\n}")
+    === ['version' => '', 'retryMinutes' => 30, 'scopes' => ['x' => ['title' => '', 'retry' => null]]], 'Störungen: Form unbekannt, fremde Werte weg');
+
+// Verlauf eines Issues: gemergter Pull Request aus dem Repo, ohne Personen
+$ref = fn (int $n, ?string $merged, string $repo = 'lasandola/politmap', string $event = 'cross-referenced') => ['event' => $event,
+    'actor' => ['login' => 'jemand'], 'source' => ['issue' => ['number' => $n, 'html_url' => "https://github.com/$repo/pull/$n",
+    'user' => ['login' => 'jemand'], 'repository' => ['full_name' => $repo], 'pull_request' => ['merged_at' => $merged]]]];
+$fix = issue_fix([$ref(70, '2026-12-17T06:00:00Z'), $ref(76, '2026-12-17T07:40:00Z'), $ref(77, null), $ref(78, '2026-12-17T09:00:00Z', 'fremd/politmap'),
+    $ref(79, '2026-12-17T09:30:00Z', 'lasandola/politmap', 'labeled'), ['event' => 'commented']], $R);
+check($fix === ['number' => 76, 'merged' => '2026-12-17T07:40:00Z', 'url' => 'https://github.com/lasandola/politmap/pull/76'], 'Behoben: neuster gemergter Pull Request');
+check(issue_fix([], $R) === null && issue_fix([$ref(77, null)], $R) === null, 'Behoben: ohne Merge nichts');
+
+check(validate_action(['type' => 'upload']) === [['type' => 'upload'], null]
+    && validate_action(['type' => 'veroeffentlichen']) === [['type' => 'veroeffentlichen'], null], 'Aktion ohne Angaben');
+check(validate_action(['type' => 'rerun', 'run' => 12]) === [['type' => 'rerun', 'run' => 12], null]
+    && validate_action(['type' => 'rollback', 'run' => 3])[1] === null, 'Aktion mit Lauf');
+check(validate_action(['type' => 'upload', 'force' => false])[1] !== null && validate_action(['type' => 'rerun'])[1] !== null
+    && validate_action(['type' => 'rerun', 'run' => '12'])[1] !== null && validate_action(['type' => 'rollback', 'run' => 0])[1] !== null
+    && validate_action(['type' => 'rollback', 'run' => 3, 'releases' => 'x'])[1] !== null
+    && validate_action(['type' => 'ziel_leeren'])[1] !== null && validate_action('upload')[1] !== null, 'Aktion: Eingaben fest');
+check(UPLOAD_RUN === ['workflow' => 'deploy.yml', 'inputs' => ['upload' => true, 'force' => true]], 'Upload wie der Nachversuch');
 
 echo $failed === 0 ? "alle Proben bestanden\n" : "$failed Proben fehlgeschlagen\n";
 exit($failed === 0 ? 0 : 1);

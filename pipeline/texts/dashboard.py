@@ -15,7 +15,7 @@ Seit 0.19.4 nennt kinds[K].handLanguages die gültig von Hand freigegebenen Spra
 (checks.hand_languages) und kinds[K].translateDue die Sprachen, die ein Lauf mit
 --translate K jetzt neu übersetzen würde (checks.translate_due, dieselbe Regel wie der Lauf).
 
-Seit 0.19.7 schreibt --sources <Ordner> (nur mit --raw) zusätzlich den amtlichen Text zum
+Seit 0.20.1 schreibt --sources <Ordner> (nur mit --raw) zusätzlich den amtlichen Text zum
 Markieren von Belegen: pro Session <session>.json mit generatedAt, fieldLabels und businesses
 (ID -> Feld -> Text aus source.fields["de"], wie ihn quote_not_found prüft). Nur Geschäfte mit
 Datei, jedes einmal in seiner neusten Session (max(sessions) des Eintrags), Felder in der Folge
@@ -340,7 +340,7 @@ def _history(record: dict, settings: TextSettings) -> list[dict]:
             detail += f": {', '.join(x['languages'])}"
         if x.get("sentences"):
             detail += f", Satz {', '.join(str(n) for n in x['sentences'])}"
-        # Neue Belege einer Bearbeitung (seit 0.19.7, Stelle im amtlichen Text markiert)
+        # Neue Belege einer Bearbeitung (seit 0.20.1, Stelle im amtlichen Text markiert)
         new_facts = x.get("facts")
         if isinstance(new_facts, list) and new_facts:
             n = len(new_facts)
@@ -554,7 +554,7 @@ def build(
 def source_files(
     businesses: list[dict], sources: dict[int, BusinessSource], settings: TextSettings, stamp: str
 ) -> dict[int, dict]:
-    """Amtlicher Text für das Markieren von Belegen (seit 0.19.7, --sources): Session -> Inhalt
+    """Amtlicher Text für das Markieren von Belegen (seit 0.20.1, --sources): Session -> Inhalt
     von <session>.json. Nur Einträge mit Datei (file) und Quelle aus den Rohdaten, jeder in
     seiner neusten Session (max(sessions)), nach ID; pro Geschäft die Felder aus
     source.fields["de"] in der Folge title und source.fields, unverändert (das ganze Feld), leere

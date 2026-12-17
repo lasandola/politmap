@@ -163,11 +163,11 @@ checks:
       sentence: 3
       detail: '«vom Bund geleiteten»: Die Zitate sagen, der runde Tisch soll ''unter der Leitung und auf Kosten des Bundes'' sein, nicht ''vom Bund geleitet''. ''Leitung'' und ''Geleitung'' sind unterschiedliche Begriffe; die Leitung kann auch eine neutrale Person/Institution meinen, während der Bund die Kosten trägt.'
     usage:
-      inputTokens: 21016
-      outputTokens: 9597
-      seconds: 196.3
-      calls: 10
-      chf: 0.041401
+      inputTokens: 28243
+      outputTokens: 12349
+      seconds: 250.0
+      calls: 13
+      chf: 0.053993
       structuredOutput: none
     notes:
     - check: ai_new_fact
@@ -357,11 +357,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 24357
-    outputTokens: 3234
-    seconds: 42.4
-    calls: 10
-    chf: 0.006165
+    inputTokens: 32149
+    outputTokens: 4113
+    seconds: 53.3
+    calls: 13
+    chf: 0.008075
     structuredOutput: json_schema
   translation:
     from: de
@@ -380,44 +380,34 @@ generated:
     retranslated: [fr.summary.3, it.summary.3]
   firstDate: '2026-12-15'
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summary]
     before:
-    - check: ai_new_fact
+    - check: ai_contradiction
       lang: de
       text: summary
-      sentence: 4
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 6
+      sentence: 3
     previous:
       summary:
       - Der Bundesrat beabsichtigt, schwerverletzten Opfern und Angehörigen Verstorbener einen einmaligen Solidaritätsbeitrag von 50 000 Franken zu gewähren.
-      - Anspruchsberechtigt sollen Personen sein, die auch den Soforthilfebeitrag des Kantons Wallis erhalten.
-      - Zudem schlägt der Bundesrat einen unter der Leitung und auf Kosten des Bundes stehenden runden Tisch sowie eine Beteiligung an aussergerichtlichen Vergleichslösungen von maximal 20 Millionen Franken vor.
-      - Zur Unterstützung der betroffenen Kantone sieht er eine Beteiligung des Bundes von 8,5 Millionen Franken vor.
-      summaryEasy:
-      - Der Bundesrat will Opfer der Brandkatastrophe von Crans-Montana unterstützen.
-      - Schwerverletzte und Angehörige von Toten sollen einmalig 50 000 Franken erhalten.
-      - Das Geld bekommen Personen, die auch Hilfe vom Kanton Wallis erhalten.
-      - Der Bund will einen runden Tisch für Lösungen ohne Gericht finanzieren.
-      - Dafür will der Bundesrat maximal 20 Millionen Franken zahlen.
-      - Zudem will der Bund den Kantonen 8,5 Millionen Franken geben.
-    accepted: true
+      - Anspruchsberechtigt sollen laut Bundesrat Personen sein, die auch den Soforthilfebeitrag des Kantons Wallis erhalten.
+      - Zudem schlägt er einen vom Bund geleiteten runden Tisch sowie eine Beteiligung des Bundes an aussergerichtlichen Vergleichslösungen von maximal 20 Millionen Franken vor.
+      - Aus Solidarität mit den Kantonen schlägt der Bundesrat eine Beteiligung des Bundes von 8,5 Millionen Franken an ausserordentlichen Ausgaben vor.
+    accepted: false
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 7765
-        outputTokens: 1240
-        seconds: 18.8
+        inputTokens: 7792
+        outputTokens: 879
+        seconds: 10.9
         calls: 3
-        chf: 0.002049
+        chf: 0.00191
         structuredOutput: json_schema
       checker:
-        inputTokens: 8588
-        outputTokens: 6338
-        seconds: 150.2
-        calls: 4
-        chf: 0.024167
-        structuredOutput: none
+        inputTokens: 7227
+        outputTokens: 2752
+        seconds: 53.7
+        calls: 3
+        chf: 0.012592
+        structuredOutput: json_schema

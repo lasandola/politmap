@@ -9,9 +9,24 @@ export function aiTextsOf(business: Business | undefined): BusinessTexts | undef
   return business?.texts
 }
 
+// Gesperrte Textarten: von der Pipeline (checks.withheld) oder von der unabhängigen Prüfung
+// zurückgehalten (checks.withheldByChecks, config/texts.yaml 0.20.0). Der Export lässt sie in allen
+// Sprachen leer; die Seite zeigt sie auch dann nicht, wenn doch Sätze darin stünden. Fehlen die
+// Felder (ältere Exporte) oder haben sie eine andere Form, ist nichts gesperrt, wie bisher.
+export function withheldKinds(texts: BusinessTexts): Set<AiField> {
+  const checks: Partial<BusinessTexts['checks']> = texts.checks ?? {}
+  const kinds = new Set<AiField>(Array.isArray(checks.withheld) ? checks.withheld : [])
+  const byChecks = checks.withheldByChecks
+  if (byChecks && typeof byChecks === 'object' && !Array.isArray(byChecks)) {
+    for (const k of Object.keys(byChecks)) kinds.add(k as AiField)
+  }
+  return kinds
+}
+
 // Sätze in der Sprache der Seite, bei fehlender Übersetzung Deutsch. lang sagt, in welcher
-// Sprache der Text tatsächlich ist.
+// Sprache der Text tatsächlich ist. Gesperrte Textarten (oben) gibt es in keiner Sprache.
 export function aiSentences(texts: BusinessTexts, field: AiField, lang: Lang): { sentences: AiSentence[]; lang: TextLang } | null {
+  if (withheldKinds(texts).has(field)) return null
   const byLang: Partial<Record<TextLang, AiSentence[]>> = texts[field]
   for (const l of [lang, 'de'] as TextLang[]) {
     const s = byLang[l]

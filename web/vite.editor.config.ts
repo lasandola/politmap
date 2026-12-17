@@ -9,6 +9,7 @@ import { type Plugin, defineConfig } from 'vite'
 // Build nach dist-editor/; die Website (vite.config.ts) bleibt davon unberührt.
 //   npm run editor        lokal: http://localhost:5174/de/ , Speichern schreibt nach src/content/seiten/
 //                         KI-Texte: http://localhost:5174/de/ki-texte/ (Daten siehe kiTexteFile)
+//                         Status: http://localhost:5174/de/status/ (erfundene Testdaten, auf heute verschoben)
 //   npm run build:editor  für den Zugang auf dem Hosting (deploy/redaktion/)
 // Modus «editor»: content/index.ts liest die Texte live und markiert sie (nur hier).
 
@@ -44,6 +45,17 @@ function readBody(req: IncomingMessage): Promise<string> {
     req.on('data', (c) => (body += c))
     req.on('end', () => ok(body))
     req.on('error', fail)
+  })
+}
+
+// Seite Status lokal: die Testdaten scripts/fixtures/status.json (17.12.2026), alle Zeiten um so viele
+// ganze Tage verschoben, dass sie heute spielen. Nichts kommt von GitHub.
+function localStatus(): string {
+  const text = readFileSync(join(import.meta.dirname, 'scripts', 'fixtures', 'status.json'), 'utf8')
+  const days = Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse('2026-12-17')) / 86400000)
+  return text.replace(/"(\d{4}-\d\d-\d\d)(T[\d:]+Z)?"/g, (_m, day: string, time?: string) => {
+    const t = new Date(Date.parse(day) + days * 86400000).toISOString().slice(0, 10)
+    return `"${t}${time ?? ''}"`
   })
 }
 
@@ -83,11 +95,16 @@ function localApi(): Plugin {
           res.end(readFileSync(file))
           return
         }
+        if (url === '/api/status' && req.method === 'GET') {
+          res.setHeader('Content-Type', 'application/json')
+          res.end(localStatus())
+          return
+        }
         if (url === '/api/laeufe' && req.method === 'GET') {
           sendJson(res, 200, { runs: [...localRuns].reverse(), errors: [], local: true })
           return
         }
-        if ((url === '/api/publish' || url === '/api/lauf') && req.method === 'POST') {
+        if ((url === '/api/publish' || url === '/api/lauf' || url === '/api/aktion') && req.method === 'POST') {
           // Nur der Editor selbst darf speichern (Supervision CG2): JSON und Herkunft localhost:5174,
           // sonst könnte eine andere offene Website per einfachem POST Inhaltsdateien überschreiben
           const origin = req.headers.origin ?? ''
@@ -106,6 +123,11 @@ function localApi(): Plugin {
                 ids?: string[]
                 force?: string
                 kinds?: string[]
+              }
+              if (url === '/api/aktion') {
+                // Trockenlauf der Seite Status: nichts geht an GitHub
+                sendJson(res, 200, { message: `Trockenlauf: ${draft.type ?? 'Aktion'} wäre jetzt gestartet. Lokal startet nichts.` })
+                return
               }
               if (url === '/api/lauf') {
                 // Trockenlauf: nichts geht an GitHub, keine Kosten

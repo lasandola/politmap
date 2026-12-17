@@ -36,7 +36,7 @@ const MAX_EDITS = 60;               // bearbeitete Sätze pro Geschäft
 const MAX_SENTENCE_NO = 50;         // höchste Satznummer (ab 1, wie in den Befunden)
 const MAX_SENTENCE_CHARS = 1000;    // technische Obergrenze pro Satz
 const MAX_FACTS = 30;               // Belege pro Satz
-// Neue Belege, im amtlichen Text markiert (facts im Entwurf, seit config/texts.yaml 0.19.7):
+// Neue Belege, im amtlichen Text markiert (facts im Entwurf, seit config/texts.yaml 0.20.1):
 // ref n1 bis n<MAX_NEW_FACTS> (review.max_new_facts), Feld aus source.fields oder title, Zitat
 // höchstens facts.quote_max_chars Zeichen (Probe tests/test_redaktion.py und
 // tests/test_texts_hand_facts.py, wie QUOTE_MAX und MAX_NEW_FACTS in web/src/editor/kiModel.ts).
@@ -880,4 +880,384 @@ function read_json(string $path): ?array
     }
     $data = json_decode((string) file_get_contents($path), true);
     return is_array($data) ? $data : null;
+}
+
+// ---------------------------------------------------------------- Statusseite (M18)
+// Seite «Status» (/redaktion/de/status/, docs/inhalte.md): index.php holt die Daten nach der
+// Anmeldung über api/status von GitHub (Läufe, Jobs, Issues «Störung», Artefakte, Referenzfälle)
+// und aus den Dateien der Website (data/status.json, data/abruf.json, pruefung.json), höchstens
+// STATUS_TTL Sekunden zwischengespeichert. Hier nur das Zuschneiden auf das Nötige und die
+// Auswahl für die Aktionen; was die Seite daraus macht, rechnet web/src/editor/statusModel.ts.
+
+const STATUS_TTL = 60;           // Sekunden im Zwischenspeicher (redaktion-daten/status-cache.json)
+const STATUS_BUDGET = 20;        // Sekunden für alle Abfragen bei GitHub zusammen
+const STATUS_TIMEOUT = 6;        // Sekunden pro Abfrage
+const STATUS_TODAY_PAGES = 3;    // Seiten zu 100 Läufen für «Läufe heute»
+// Letzte Läufe auf main pro Workflow (Räte, Korrekte Daten, Sicherheit, Rollback)
+const STATUS_RECENT = ['zeitplan.yml' => 10, 'deploy.yml' => 10, 'pruefen.yml' => 3, 'texte.yml' => 3,
+    'inhalte.yml' => 3, 'nachkontrolle.yml' => 2, 'audit.yml' => 2];
+const STATUS_LABEL = 'Störung';  // Label der Issues aus deploy/stoerung.py (config/stoerungen.yaml)
+const STATUS_TEXT_MAX = 400;     // Zeichen aus dem Text eines Issues (Was, Nächste Aktion)
+// «Upload wiederholen»: Website mit upload und force, wie der Nachversuch (config/stoerungen.yaml)
+const UPLOAD_RUN = ['workflow' => 'deploy.yml', 'inputs' => ['upload' => true, 'force' => true]];
+// «Rote Schritte neu starten»: nur Läufe mit diesem Ergebnis (GitHub startet sonst nichts neu),
+// nie Läufe aus Pull Requests (auch pull_request_target) oder mit Code aus einem anderen Repo
+const RERUN_CONCLUSIONS = ['failure', 'timed_out'];
+const RERUN_EVENTS_NEVER = ['pull_request', 'pull_request_target'];
+// «Früheren Stand holen»: Artefakt «website» eines erfolgreichen Website-Laufs auf main mit
+// sauberem Upload, ohne den Stand online. deploy.yml behält die drei neusten höchstens 3 Tage
+// (docs/betrieb.md).
+const ROLLBACK_MAX = 2;
+const STATUS_ISSUES_MAX = 10;    // offene Störungen, deren Verlauf gelesen wird (Behoben mit PR)
+// Störungen: Bereiche und Nachversuch (config/stoerungen.yaml auf main, JSON-Schreibweise)
+const STOERUNGEN_PATH = 'config/stoerungen.yaml';
+
+// Zeitpunkt ISO (UTC, mit Z) oder null
+function iso_or_null(mixed $value): ?string
+{
+    if (!is_string($value) || $value === '') {
+        return null;
+    }
+    $t = strtotime($value);
+    return $t === false ? null : gmdate('Y-m-d\TH:i:s\Z', $t);
+}
+
+// Beginn des Zürcher Tags von $time als ISO in UTC (Filter created der API)
+function zurich_day_start(int $time): string
+{
+    $day = (new DateTimeImmutable('@' . $time))->setTimezone(new DateTimeZone('Europe/Zurich'))->setTime(0, 0);
+    return $day->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
+}
+
+function github_url(mixed $url): ?string
+{
+    return is_string($url) && str_starts_with($url, 'https://github.com/') ? $url : null;
+}
+
+// Workflow-Datei eines Laufs (path «.github/workflows/<datei>»), sonst null (z. B. dynamische
+// Läufe von GitHub)
+function run_workflow(array $run): ?string
+{
+    return preg_match('#^\.github/workflows/([A-Za-z0-9_.-]+\.ya?ml)(@|$)#', (string) ($run['path'] ?? ''), $m) ? $m[1] : null;
+}
+
+// Ein Lauf für die Statusseite: nur, was die Seite zeigt
+function status_run(mixed $run): ?array
+{
+    if (!is_array($run) || !is_int($run['id'] ?? null)) {
+        return null;
+    }
+    return [
+        'id' => $run['id'],
+        'workflow' => run_workflow($run),
+        'name' => mb_substr((string) ($run['name'] ?? ''), 0, 80),
+        'title' => mb_substr((string) ($run['display_title'] ?? ''), 0, 120),
+        'event' => (string) ($run['event'] ?? ''),
+        'branch' => (string) ($run['head_branch'] ?? ''),
+        'status' => (string) ($run['status'] ?? ''),
+        'conclusion' => is_string($run['conclusion'] ?? null) ? $run['conclusion'] : null,
+        'created' => iso_or_null($run['created_at'] ?? null),
+        'started' => iso_or_null($run['run_started_at'] ?? null),
+        'updated' => iso_or_null($run['updated_at'] ?? null),
+        'attempt' => (int) ($run['run_attempt'] ?? 1),
+        'url' => github_url($run['html_url'] ?? null),
+        // Repo, aus dem der Code des Laufs kommt (bei Pull Requests aus Forks ein fremdes)
+        'repo' => is_string($run['head_repository']['full_name'] ?? null) ? mb_substr($run['head_repository']['full_name'], 0, 100) : null,
+    ];
+}
+
+function status_runs(mixed $runs): array
+{
+    return is_array($runs) ? array_values(array_filter(array_map('status_run', $runs))) : [];
+}
+
+// Ein Job: Name, Zustand; Schritte nur für den Upload (Rauchtest)
+function status_job(mixed $job): ?array
+{
+    if (!is_array($job) || !is_string($job['name'] ?? null)) {
+        return null;
+    }
+    $out = [
+        'name' => mb_substr($job['name'], 0, 120),
+        'status' => (string) ($job['status'] ?? ''),
+        'conclusion' => is_string($job['conclusion'] ?? null) ? $job['conclusion'] : null,
+        'completed' => iso_or_null($job['completed_at'] ?? null),
+    ];
+    if ($job['name'] === 'upload' && is_array($job['steps'] ?? null)) {
+        $out['steps'] = array_values(array_filter(array_map(
+            fn ($s) => is_array($s) && is_string($s['name'] ?? null)
+                ? ['name' => mb_substr($s['name'], 0, 80), 'conclusion' => is_string($s['conclusion'] ?? null) ? $s['conclusion'] : null]
+                : null,
+            $job['steps']
+        )));
+    }
+    return $out;
+}
+
+// Zeile «**<Feld>:** …» aus dem Text eines Issues von deploy/stoerung.py, ohne Markdown-Links
+function issue_field(string $body, string $field): ?string
+{
+    if (!preg_match('/^\*\*' . preg_quote($field, '/') . ':\*\*\s*(.+)$/mu', $body, $m)) {
+        return null;
+    }
+    $text = preg_replace(['/\[([^\]]*)\]\([^)]*\)/u', '/[*_`<>]/u'], ['$1', ''], trim($m[1])) ?? '';
+    return mb_substr(trim($text), 0, STATUS_TEXT_MAX);
+}
+
+// Issue «Störung: …»: Marker <!-- stoerung {...} --> (key «<Bereich>:<Klasse>», since, count,
+// last_run) und die Zeilen «Was» und «Nächste Aktion». Pull Requests und Issues ohne Marker zählen
+// trotzdem (von Hand angelegt), dann ohne Bereich und Klasse.
+function status_issue(mixed $issue): ?array
+{
+    if (!is_array($issue) || isset($issue['pull_request']) || !is_int($issue['number'] ?? null)) {
+        return null;
+    }
+    $body = (string) ($issue['body'] ?? '');
+    $mark = preg_match('/<!-- stoerung (\{.*?\}) -->/s', $body, $m) ? json_decode($m[1], true) : null;
+    $mark = is_array($mark) && is_string($mark['key'] ?? null) ? $mark : [];
+    [$scope, $klass] = array_pad(explode(':', (string) ($mark['key'] ?? ''), 2), 2, null);
+    return [
+        'number' => $issue['number'],
+        'title' => mb_substr((string) ($issue['title'] ?? ''), 0, 200),
+        'url' => github_url($issue['html_url'] ?? null),
+        'created' => iso_or_null($issue['created_at'] ?? null),
+        'updated' => iso_or_null($issue['updated_at'] ?? null),
+        'comments' => (int) ($issue['comments'] ?? 0),
+        'scope' => is_string($scope) && preg_match('/^[a-z0-9-]{1,60}$/', $scope) ? $scope : null,
+        'klass' => in_array($klass, ['A', 'B', 'C'], true) ? $klass : null,
+        'since' => iso_or_null($mark['since'] ?? null),
+        'count' => is_int($mark['count'] ?? null) ? $mark['count'] : null,
+        'lastRun' => is_int($mark['last_run'] ?? null) ? $mark['last_run'] : null,
+        'what' => issue_field($body, 'Was'),
+        'action' => issue_field($body, 'Nächste Aktion'),
+        'fix' => null, // issue_fix, aus dem Verlauf (index.php)
+    ];
+}
+
+// Referenzfälle (checks/reference/cases.yaml): Fälle und wie viele von Hand bestätigt sind
+// (checked_by nicht null). Ohne YAML-Bibliothek: nur Zeilen «- id:» und «checked_by:».
+function reference_count(string $yaml): ?array
+{
+    $total = preg_match_all('/^\s*-\s+id:\s*\S+/m', $yaml);
+    preg_match_all('/^\s*checked_by:\s*(.*?)\s*$/m', $yaml, $m);
+    if ($total === 0 || count($m[1]) !== $total) {
+        return null;
+    }
+    $open = count(array_filter($m[1], fn ($v) => in_array(strtolower(trim($v, " \"'")), ['', 'null', '~'], true)));
+    return ['total' => $total, 'confirmed' => $total - $open];
+}
+
+// Kleinste Form der Dateien der Website (nur bekannte Felder)
+function site_status(?array $s): ?array
+{
+    if ($s === null || !is_array($s['releases'] ?? null)) {
+        return null;
+    }
+    return [
+        'deployedAt' => iso_or_null($s['deployedAt'] ?? null),
+        'checkedAt' => iso_or_null($s['checkedAt'] ?? null),
+        'trigger' => is_string($s['trigger'] ?? null) ? mb_substr($s['trigger'], 0, 40) : null,
+        'releases' => array_values(array_filter($s['releases'], fn ($t) => is_string($t) && preg_match('/^daten-(nr|sr)-leg\d+-\d{8}T\d{6}Z$/', $t))),
+    ];
+}
+
+function site_abruf(?array $a): ?array
+{
+    if ($a === null) {
+        return null;
+    }
+    $times = array_values(array_filter(is_array($a['sessionTimes'] ?? null) ? $a['sessionTimes'] : [], fn ($t) => is_string($t) && preg_match('/^\d\d:\d\d$/', $t)));
+    $weekly = $a['weekly'] ?? null;
+    $sessions = [];
+    foreach (is_array($a['sessions'] ?? null) ? $a['sessions'] : [] as $s) {
+        if (is_array($s) && in_array($s['council'] ?? null, ['nr', 'sr'], true)
+            && preg_match('/^\d{4}-\d\d-\d\d$/', (string) ($s['start'] ?? '')) && preg_match('/^\d{4}-\d\d-\d\d$/', (string) ($s['end'] ?? ''))) {
+            $sessions[] = ['council' => $s['council'], 'id' => (string) ($s['id'] ?? ''), 'start' => $s['start'], 'end' => $s['end']];
+        }
+    }
+    return [
+        'sessionTimes' => $times,
+        'weekly' => is_array($weekly) && is_int($weekly['isoWeekday'] ?? null) && preg_match('/^\d\d:\d\d$/', (string) ($weekly['time'] ?? ''))
+            ? ['isoWeekday' => $weekly['isoWeekday'], 'time' => $weekly['time']] : null,
+        'sessions' => $sessions,
+    ];
+}
+
+function site_pruefung(?array $p): ?array
+{
+    if ($p === null || !is_string($p['runAt'] ?? null)) {
+        return null;
+    }
+    return [
+        'runAt' => iso_or_null($p['runAt']),
+        'lastCheckAt' => iso_or_null($p['lastCheckAt'] ?? null),
+        'lastCheckOk' => is_bool($p['lastCheckOk'] ?? null) ? $p['lastCheckOk'] : null,
+        'lastFullAt' => iso_or_null($p['lastFullAt'] ?? null),
+    ];
+}
+
+// Letzter roter Lauf, der sich neu starten lässt: der neuste Lauf seines Workflows auf main ist
+// fertig und rot (failure, timed_out). Ein neuerer Lauf desselben Workflows (auch grün oder
+// laufend) schliesst ihn aus: Ein Neustart brächte sonst einen älteren Stand zurück. Läufe aus
+// Pull Requests oder mit Code aus einem anderen Repo als $repo zählen nie.
+function rerun_candidate(array $runs, string $repo): ?array
+{
+    $newest = [];
+    foreach ($runs as $r) {
+        if (!is_array($r) || ($r['branch'] ?? '') !== 'main' || ($r['workflow'] ?? null) === null
+            || in_array($r['event'] ?? '', RERUN_EVENTS_NEVER, true) || ($r['repo'] ?? null) !== $repo) {
+            continue;
+        }
+        $wf = $r['workflow'];
+        if (!isset($newest[$wf]) || strcmp((string) $r['created'], (string) $newest[$wf]['created']) > 0
+            || ($r['created'] === $newest[$wf]['created'] && $r['id'] > $newest[$wf]['id'])) {
+            $newest[$wf] = $r;
+        }
+    }
+    $red = array_filter($newest, fn ($r) => ($r['status'] ?? '') === 'completed' && in_array($r['conclusion'] ?? '', RERUN_CONCLUSIONS, true));
+    usort($red, fn ($a, $b) => strcmp((string) $b['created'], (string) $a['created']));
+    return $red[0] ?? null;
+}
+
+// Sauberer Upload: Job «upload» grün, Schritt «Hochladen» grün und weder «Upload einordnen» noch
+// «Rauchtest einordnen» gelaufen (sonst endete ein Fehler der Klasse B grün mit Hinweis, und die
+// Dateien sind nicht oder nicht geprüft online). $jobs: status_job eines Website-Laufs.
+function upload_clean(?array $jobs): bool
+{
+    foreach ($jobs ?? [] as $job) {
+        if (($job['name'] ?? '') !== 'upload' || ($job['conclusion'] ?? null) !== 'success') {
+            continue;
+        }
+        $step = [];
+        foreach ($job['steps'] ?? [] as $s) {
+            $step[$s['name']] = $s['conclusion'];
+        }
+        $ran = fn (string $name) => !in_array($step[$name] ?? null, [null, 'skipped'], true);
+        return ($step['Hochladen'] ?? null) === 'success' && !$ran('Upload einordnen') && !$ran('Rauchtest einordnen');
+    }
+    return false;
+}
+
+// Artefakte «website» von main, nicht abgelaufen: Run-ID => Zeitpunkt (ISO), neuste zuerst
+function website_builds(array $artifacts): array
+{
+    $builds = [];
+    foreach ($artifacts as $a) {
+        $run = is_array($a) ? ($a['workflow_run'] ?? null) : null;
+        if (!is_array($a) || ($a['name'] ?? '') !== 'website' || ($a['expired'] ?? true) !== false
+            || !is_array($run) || !is_int($run['id'] ?? null) || ($run['head_branch'] ?? '') !== 'main') {
+            continue;
+        }
+        $builds[$run['id']] = iso_or_null($a['created_at'] ?? null) ?? '';
+    }
+    arsort($builds, SORT_STRING);
+    return $builds;
+}
+
+// Welcher Build online ist: deployedAt aus data/status.json der Website (Zeitpunkt des Baus;
+// ein Rollback lädt die status.json des früheren Baus mit hoch, ein Lauf ohne neue Daten ändert
+// nur checkedAt). Online ist der Build, dessen Artefakt als erstes nach deployedAt entstand,
+// wenn sein Lauf vor deployedAt begann. null: nicht bestimmbar (status.json fehlt, Artefakt
+// abgelaufen oder Lauf nicht unter den gelesenen).
+function online_build(array $builds, array $deployRuns, ?string $deployedAt): ?int
+{
+    if ($deployedAt === null) {
+        return null;
+    }
+    $after = array_filter($builds, fn ($t) => $t !== '' && strcmp($t, $deployedAt) >= 0);
+    if ($after === []) {
+        return null;
+    }
+    asort($after, SORT_STRING);
+    $id = array_key_first($after);
+    foreach ($deployRuns as $r) {
+        if (($r['id'] ?? null) === $id && is_string($r['created'] ?? null) && strcmp($r['created'], $deployedAt) <= 0) {
+            return $id;
+        }
+    }
+    return null;
+}
+
+// Frühere Stände für den Rollback: Artefakte «website» (nicht abgelaufen) erfolgreicher
+// Website-Läufe auf main mit sauberem Upload, neuste zuerst, ohne den Build online ($online,
+// online_build), höchstens ROLLBACK_MAX. $deployRuns: status_runs der letzten Läufe von
+// deploy.yml, $jobs: Run-ID (Text) => status_job dieser Läufe.
+function rollback_candidates(array $artifacts, array $deployRuns, array $jobs, ?int $online): array
+{
+    $ok = [];
+    foreach ($deployRuns as $r) {
+        if (($r['workflow'] ?? null) === 'deploy.yml' && ($r['branch'] ?? '') === 'main'
+            && ($r['status'] ?? '') === 'completed' && ($r['conclusion'] ?? '') === 'success'
+            && upload_clean($jobs[(string) $r['id']] ?? null)) {
+            $ok[$r['id']] = $r;
+        }
+    }
+    $out = [];
+    foreach (array_keys(website_builds($artifacts)) as $id) {
+        if ($id !== $online && isset($ok[$id]) && count($out) < ROLLBACK_MAX) {
+            $out[] = ['id' => $id, 'created' => $ok[$id]['created'], 'url' => $ok[$id]['url']];
+        }
+    }
+    return $out;
+}
+
+// config/stoerungen.yaml (JSON-Schreibweise, Kommentare nur als ganze Zeilen mit #, wie
+// deploy/stoerung.py sie liest): Bereiche mit Titel und Workflow des Nachversuchs (retry, nur
+// Klasse B) und die Wartezeit des Nachversuchs. null: Form unbekannt.
+function stoerungen_config(string $text): ?array
+{
+    $lines = array_filter(explode("\n", $text), fn ($l) => !str_starts_with(ltrim($l), '#'));
+    $cfg = json_decode(implode("\n", $lines), true);
+    if (!is_array($cfg) || !is_array($cfg['scopes'] ?? null) || !is_int($cfg['retry_minutes'] ?? null)) {
+        return null;
+    }
+    $scopes = [];
+    foreach ($cfg['scopes'] as $name => $scope) {
+        if (is_string($name) && preg_match('/^[a-z0-9-]{1,60}$/', $name) && is_array($scope)) {
+            $retry = $scope['retry'] ?? null;
+            $scopes[$name] = [
+                'title' => mb_substr((string) ($scope['title'] ?? ''), 0, 80),
+                'retry' => is_string($retry) && preg_match('/^[a-z0-9_-]+\.ya?ml$/', $retry) ? $retry : null,
+            ];
+        }
+    }
+    return ['version' => mb_substr((string) ($cfg['version'] ?? ''), 0, 20), 'retryMinutes' => $cfg['retry_minutes'], 'scopes' => $scopes];
+}
+
+// Verlauf eines Issues (API timeline): der zuletzt gemergte Pull Request aus $repo, der auf das
+// Issue verweist («Behoben, Bestätigung offen», solange der nächste Lauf aussteht). Nur Nummer,
+// Zeitpunkt und Link, keine Personen.
+function issue_fix(array $timeline, string $repo): ?array
+{
+    $best = null;
+    foreach ($timeline as $e) {
+        $src = is_array($e) && ($e['event'] ?? '') === 'cross-referenced' ? ($e['source']['issue'] ?? null) : null;
+        $merged = is_array($src) ? iso_or_null($src['pull_request']['merged_at'] ?? null) : null;
+        if ($merged === null || !is_int($src['number'] ?? null) || ($src['repository']['full_name'] ?? null) !== $repo) {
+            continue;
+        }
+        if ($best === null || strcmp($merged, $best['merged']) > 0) {
+            $best = ['number' => $src['number'], 'merged' => $merged, 'url' => github_url($src['html_url'] ?? null)];
+        }
+    }
+    return $best;
+}
+
+// Aktion der Statusseite (POST api/aktion). Eingaben fest verdrahtet: veroeffentlichen (wie das
+// Dashboard KI-Texte), upload (Website mit upload und force), rerun (rote Jobs eines Laufs) und
+// rollback (früherer Website-Stand) mit Run-ID; welche Run-ID gilt, prüft index.php bei GitHub.
+function validate_action(mixed $body): array
+{
+    $type = is_array($body) ? ($body['type'] ?? null) : null;
+    if (!in_array($type, ['veroeffentlichen', 'upload', 'rerun', 'rollback'], true)) {
+        return [null, 'Unbekannte Aktion'];
+    }
+    if (in_array($type, ['veroeffentlichen', 'upload'], true)) {
+        return only_keys($body, ['type']) ? [['type' => $type], null] : [null, 'Aktion ohne weitere Angaben'];
+    }
+    $run = $body['run'] ?? null;
+    if (!only_keys($body, ['type', 'run']) || !is_int($run) || $run < 1) {
+        return [null, 'Aktion: Lauf fehlt'];
+    }
+    return [['type' => $type, 'run' => $run], null];
 }

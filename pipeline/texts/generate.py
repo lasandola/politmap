@@ -361,7 +361,7 @@ def _facts_problems(
 
 
 def _belegliste(facts: list[dict]) -> str:
-    """Belegliste für einen Auftrag. Ein Beleg von Hand (seit 0.19.7, Stelle im amtlichen Text
+    """Belegliste für einen Auftrag. Ein Beleg von Hand (seit 0.20.1, Stelle im amtlichen Text
     markiert) hat keine Aussage: dann nur Feld und Zitat."""
     return "\n".join(
         f"- {x['id']} (Feld {x['field']}): {x['statement']} (Zitat: «{x['quote']}»)"

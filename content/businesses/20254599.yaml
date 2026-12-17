@@ -27,17 +27,15 @@ texts:
     - text: Der Bundesrat beantragt Annahme.
       facts: [f6]
     summaryEasy:
-    - text: Ein Postulat fordert eine Prüfung der Zuständigkeiten.
+    - text: Das Postulat verlangt eine Prüfung der Aufgaben von Bund und Kantonen.
       facts: [f1]
     - text: Es geht um die Bekämpfung der organisierten Kriminalität.
       facts: [f1]
-    - text: Der Bund und die Kantone sollen besser zusammenarbeiten.
-      facts: [f3]
     - text: Eine teilweise Zentralisierung der Strafverfolgung soll geprüft werden.
       facts: [f2]
-    - text: Laut Begründung sind die Zuständigkeiten aktuell zu stark verteilt.
-      facts: [f4]
-    - text: Der Bundesrat beantragt Annahme.
+    - text: Die Zusammenarbeit von BKP, kantonalen Polizeikorps, NDB, Zoll und Bundesanwaltschaft soll geprüft werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
       facts: [f6]
   fr:
     teaser:
@@ -53,17 +51,15 @@ texts:
     - text: Le Conseil fédéral propose l'Adoption.
       facts: [f6]
     summaryEasy:
-    - text: Un Postulat demande un examen des compétences.
+    - text: Le postulat demande un examen des tâches de la Confédération et des cantons.
       facts: [f1]
     - text: Il s'agit de la lutte contre le crime organisé.
       facts: [f1]
-    - text: La Confédération et les cantons doivent mieux collaborer.
-      facts: [f3]
     - text: Une centralisation partielle de la poursuite pénale doit être examinée.
       facts: [f2]
-    - text: Selon le développement, les compétences sont actuellement trop fragmentées.
-      facts: [f4]
-    - text: Le Conseil fédéral propose l'Adoption.
+    - text: La collaboration entre la Police judiciaire fédérale, les corps de police cantonaux, le Service de renseignement de la Confédération, les douanes et le Ministère public de la Confédération doit être examinée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
       facts: [f6]
   it:
     teaser:
@@ -79,16 +75,14 @@ texts:
     - text: Il Consiglio federale propone di accogliere il postulato.
       facts: [f6]
     summaryEasy:
-    - text: Un Postulato chiede di esaminare le competenze.
+    - text: Il postulato chiede un esame dei compiti di Confederazione e Cantoni.
       facts: [f1]
     - text: Riguarda la lotta alla criminalità organizzata.
       facts: [f1]
-    - text: Confederazione e Cantoni devono collaborare meglio.
-      facts: [f3]
-    - text: Va esaminata una centralizzazione parziale del perseguimento penale.
+    - text: Deve essere esaminata una centralizzazione parziale del perseguimento penale.
       facts: [f2]
-    - text: Secondo la motivazione, le competenze sono attualmente troppo frammentate.
-      facts: [f4]
+    - text: Deve essere esaminata la collaborazione tra Polizia giudiziaria federale, corpi di polizia cantonali, Servizio delle attività informative della Confederazione, dogana e Ministero pubblico della Confederazione.
+      facts: [f3]
     - text: Il Consiglio federale propone di accogliere il postulato.
       facts: [f6]
 facts:
@@ -123,7 +117,7 @@ facts:
   statement: Der Bundesrat beantragt die Annahme des Postulates.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: over_target
     level: warn
@@ -134,66 +128,106 @@ checks:
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 43.7, Richtwert 60
+    detail: Lesbarkeit 43.6, Richtwert 60
   - check: caution_term
     level: warn
     lang: fr
     text: summary
     sentence: 2
     detail: amélior
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 31 Wörter, höchstens 18 (Ziel 15)
   - check: readability
     level: warn
     lang: fr
     text: summaryEasy
-    detail: Lesbarkeit 59.3, Richtwert 60
+    detail: Lesbarkeit 57.2, Richtwert 60
   - check: caution_term
     level: warn
     lang: it
     text: summary
     sentence: 2
     detail: miglior
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 25 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 47.1, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulat»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Adoption»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: e2ad654f3bf5
-    sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summaryEasy
-      sentence: 3
-      detail: '«Der Bund und die Kantone»: Das Zitat nennt spezifische Behörden (BKP, kantonalen Polizeikorps, NDB, Zoll, Bundesanwaltschaft), nicht pauschal ''Bund und Kantone'' als Akteure der Zusammenarbeit.'
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: e86d52833117
+    kindHashes:
+      teaser: f50f9591e859
+      summary: 035728c5fc06
+      summaryEasy: dc93795a97bd
+    sentences: 30
+    findings: []
     usage:
-      inputTokens: 15741
-      outputTokens: 5187
-      seconds: 46.0
-      calls: 9
-      chf: 0.025006
+      inputTokens: 21700
+      outputTokens: 6815
+      seconds: 74.1
+      calls: 12
+      chf: 0.033465
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 3
-      detail: '«mieux»: Der deutsche Satz sagt nur ''besser zusammenarbeiten'', nicht ''mieux collaborer'' im Sinne einer Verbesserung gegenüber dem Status quo; ''mieux'' ist eine Verstärkung, die im Deutschen nicht explizit als Vergleich zum Ist-Zustand formuliert ist'
-      kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«trop»: Der deutsche Satz sagt ''zu stark verteilt'', was ''trop fragmentées'' entspricht – aber ''trop'' als ''zu'' ist ok; jedoch sagt der deutsche Satz ''verteilt'', nicht ''fragmentiert''. Das ist aber Wortwahl. Warte: Der deutsche Satz sagt ''zu stark verteilt'', die Übersetzung sagt ''trop fragmentées''. ''Fragmentiert'' vs ''verteilt'' – das ist ''wording''. Aber ''trop'' für ''zu stark'' ist ok. Nein, der Befund ist: ''actuellement'' fehlt im Deutschen nicht, ''aktuell'' ist da. ''trop'' für ''zu stark'' ist ok. Aber ''fragmentées'' statt ''verteilt'' ist wording. Korrektur: ok. Warte nochmals: ''zu stark verteilt'' = ''trop fragmentées''? ''Fragmentiert'' ist stärker als ''verteilt''. Aber das ist Nuance/wording. verdict: ok.'
+      sentence: 4
+      detail: '«la Police judiciaire fédérale, les corps de police cantonaux, le Service de renseignement de la Confédération, les douanes et le Ministère public de la Confédération»: Der deutsche Satz nennt die konkreten Behörden BKP, kantonale Polizeikorps, NDB, Zoll und Bundesanwaltschaft nicht explizit, sondern sagt nur ''Sicherheitsbehörden'' bzw. lässt die Aufzählung offen. Die Übersetzung ergänzt eine konkrete Aufzählung, die im deutschen Satz nicht steht.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 5
-      detail: '«troppo frammentate»: Der deutsche Satz sagt ''zu stark verteilt'', was nicht dasselbe ist wie ''troppo frammentate'' (zu fragmentiert); ''verteilt'' impliziert eine gewollte Aufteilung, ''frammentate'' impliziert eher ein unerwünschtes Zersplittertsein'
-      kind: wording
+      sentence: 4
+      detail: '«Polizia giudiziaria federale, corpi di polizia cantonali, Servizio delle attività informative della Confederazione, dogana e Ministero pubblico della Confederazione»: Der deutsche Satz nennt nur BKP, kantonale Polizeikorps, NDB, Zoll und Bundesanwaltschaft, ohne dass die Übersetzung diese konkreten Behörden explizit aufzählt; stattdessen werden andere/umfassendere Bezeichnungen verwendet, die über das Deutsche hinausgehen oder abweichen. Genauer: Die italienische Übersetzung konkretisiert die Behörden mit teilweise anderen Bezeichnungen als im Deutschen, was eine zusätzliche Spezifizierung darstellt.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:19+00:00'
@@ -201,13 +235,13 @@ source:
   hash: sha256:6c03ed3c8ddb56f1
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254599
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -276,11 +310,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 20299
-    outputTokens: 2965
-    seconds: 80.3
-    calls: 11
-    chf: 0.005246
+    inputTokens: 26329
+    outputTokens: 3852
+    seconds: 90.3
+    calls: 14
+    chf: 0.006807
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -315,44 +349,36 @@ generated:
     retranslated: [fr.summary.3, it.summary.3]
   firstDate: '2026-12-15'
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summaryEasy]
     before:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 4
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summaryEasy
-      sentence: 6
+      sentence: 3
     previous:
-      summary:
-      - Das Postulat verlangt vom Bundesrat eine Prüfung, ob die Kompetenzverteilung zwischen Bund und Kantonen bei der Bekämpfung der organisierten Kriminalität noch zweckmässig ist.
-      - Geprüft werden soll zudem eine teilweise Zentralisierung der Strafverfolgung bei schweren Formen der organisierten Kriminalität sowie die Verbesserung der Zusammenarbeit der Sicherheitsbehörden.
-      - Laut Bundesrat wurde festgestellt, dass kein Reformbedarf besteht.
-      - Der Bundesrat beantragt die Annahme des Postulates.
       summaryEasy:
-      - Ein Postulat fordert eine Prüfung der Zusammenarbeit gegen organisierte Kriminalität.
-      - Es geht um die Aufgaben von Bund und Kantonen.
-      - Die Strafverfolgung bei schweren Fällen soll eventuell zentraler organisiert werden.
-      - Die Zusammenarbeit der Sicherheitsbehörden soll verbessert werden.
-      - Der Bundesrat sah keinen Bedarf für Reformen.
-      - Der Bundesrat beantragt die Annahme des Postulates.
+      - Ein Postulat fordert eine Prüfung der Zuständigkeiten.
+      - Es geht um die Bekämpfung der organisierten Kriminalität.
+      - Der Bund und die Kantone sollen besser zusammenarbeiten.
+      - Eine teilweise Zentralisierung der Strafverfolgung soll geprüft werden.
+      - Laut Begründung sind die Zuständigkeiten aktuell zu stark verteilt.
+      - Der Bundesrat beantragt Annahme.
     accepted: true
-    released: [teaser, summary]
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 5989
-        outputTokens: 1184
-        seconds: 30.8
+        inputTokens: 6030
+        outputTokens: 887
+        seconds: 10.0
         calls: 3
-        chf: 0.001671
+        chf: 0.001561
         structuredOutput: json_schema
       checker:
-        inputTokens: 5221
-        outputTokens: 1443
-        seconds: 13.5
+        inputTokens: 5959
+        outputTokens: 1628
+        seconds: 28.1
         calls: 3
-        chf: 0.007462
+        chf: 0.008459
         structuredOutput: json_schema

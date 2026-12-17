@@ -18,14 +18,12 @@ texts:
     - text: Der Bundesrat will das Luftfahrtgesetz ändern, um unter anderem parlamentarische Motionen umzusetzen.
       facts: [f1]
     summary:
-    - text: Der Bundesrat will gewerbsmässig tätigen Helikopterpilotinnen und -piloten mit einer nationalen Lizenz das Fliegen bis zum 65. Altersjahr ermöglichen.
+    - text: Der Bundesrat will gewerbsmässigen Helikopterpilotinnen und -piloten mit einer nationalen Lizenz das Fliegen bis zum 65. Altersjahr ermöglichen.
       facts: [f3]
-    - text: Die Revision sieht vor, die Gesichtserkennung für Passagiere zu gestatten, EU-Vorgaben zu Personenzuverlässigkeitsüberprüfungen umzusetzen und die Redlichkeitskultur zu verankern.
+    - text: Die Revision sieht vor, biometrische Passagierdaten zur Gesichtserkennung zu gestatten, EU-Vorgaben zu Personen-Zuverlässigkeitsüberprüfungen umzusetzen und die Grundsätze der Redlichkeitskultur zu verankern.
       facts: [f6, f9, f10]
-    - text: Zudem soll der betriebliche Umfang der Flughäfen Zürich und Genf gesetzlich geschützt bleiben und die Übertragung von Flugsicherungsdienstleistungen an ausländische Anbieter erweitert werden.
+    - text: Zudem sollen die Betriebszeiten der Flughäfen Zürich und Genf gesetzlich geschützt bleiben und die Übertragung von Flugsicherungsdienstleistungen an ausländische Anbieter erweitert werden.
       facts: [f5, f8]
-    - text: Laut einer Motion der KVF-N soll zudem der Sektorenmarkt der Flughäfen von der öffentlichen Ausschreibungspflicht ausgenommen werden.
-      facts: [f4]
     summaryEasy:
     - text: Der Bundesrat will das Luftfahrtgesetz ändern.
       facts: [f1]
@@ -44,14 +42,12 @@ texts:
     - text: Le Conseil fédéral veut modifier la loi sur l’aviation, notamment pour mettre en œuvre des motions parlementaires.
       facts: [f1]
     summary:
-    - text: Le Conseil fédéral veut permettre aux pilotes d’hélicoptère en exploitation commerciale détenteurs d’une licence nationale de voler jusqu’à l’âge de 65 ans.
+    - text: Le Conseil fédéral veut permettre aux pilotes d'hélicoptère professionnels détenteurs d'une licence nationale de voler jusqu'à l'âge de 65 ans.
       facts: [f3]
-    - text: La révision prévoit d’autoriser la reconnaissance faciale pour les passagers, de mettre en œuvre les prescriptions de l’UE sur la vérification des antécédents et d’inscrire le principe de la culture juste dans la loi.
+    - text: La révision prévoit d'autoriser l'exploitation des données biométriques des passagers pour la reconnaissance faciale, de mettre en œuvre les prescriptions de l'UE concernant la vérification des antécédents et d'ancrer les principes de la culture juste.
       facts: [f6, f9, f10]
-    - text: De plus, le périmètre d'exploitation des aéroports de Zurich et de Genève doit rester protégé par la loi et la délégation de prestations de navigation aérienne à des prestataires étrangers doit être élargie.
+    - text: En outre, les horaires d'exploitation des aéroports de Zurich et de Genève doivent rester protégés par la loi et la délégation de prestations de navigation aérienne à des prestataires étrangers doit être élargie.
       facts: [f5, f8]
-    - text: Selon une motion de la CTT-N, le marché sectoriel des aéroports doit également être exempté de l’obligation d’effectuer des appels d’offres publics.
-      facts: [f4]
     summaryEasy:
     - text: Le Conseil fédéral veut modifier la loi sur l’aviation.
       facts: [f1]
@@ -70,14 +66,12 @@ texts:
     - text: Il Consiglio federale vuole modificare la legge sulla navigazione aerea per attuare, tra l'altro, mozioni parlamentari.
       facts: [f1]
     summary:
-    - text: Il Consiglio federale vuole consentire ai piloti commerciali di elicottero con una licenza nazionale di volare fino ai 65 anni.
+    - text: Il Consiglio federale vuole consentire ai piloti professionisti di elicottero con una licenza nazionale di volare fino ai 65 anni.
       facts: [f3]
-    - text: La revisione prevede di consentire il riconoscimento facciale per i passeggeri, di attuare le norme UE sui controlli dei precedenti personali e di sancire la «cultura giusta».
+    - text: La revisione prevede di consentire l'uso di dati biometrici dei passeggeri per il riconoscimento facciale, di attuare i requisiti dell'UE per i controlli dei precedenti personali e di sancire i principi della «cultura giusta» (just culture).
       facts: [f6, f9, f10]
-    - text: Inoltre, la portata operativa degli aeroporti di Zurigo e Ginevra deve rimanere protetta per legge e deve essere estesa la possibilità di delegare i servizi della sicurezza aerea a fornitori esteri.
+    - text: Inoltre, gli orari di esercizio degli aeroporti di Zurigo e Ginevra devono rimanere protetti per legge e deve essere estesa la possibilità di delegare i servizi della sicurezza aerea a fornitori esteri.
       facts: [f5, f8]
-    - text: Secondo una mozione della CTT-N, il mercato settoriale degli aeroporti deve essere esentato dall'obbligo di indire bandi di gara pubblici.
-      facts: [f4]
     summaryEasy:
     - text: Il Consiglio federale vuole cambiare la legge sulla navigazione aerea.
       facts: [f1]
@@ -138,13 +132,8 @@ facts:
   statement: Flughäfen und Fluggesellschaften sollen die Verwendung biometrischer Passagierdaten zur Gesichtserkennung gestattet werden.
   quote: Um Abläufe zu vereinfachen, sollen Flughäfen und Fluggesellschaften neu biometrische Passagierdaten (Gesichtserkennung) unter Wahrung des Daten- und Persönlichkeitsschutzes verwenden dürfen.
 checks:
-  status: fail
+  status: warn
   rules:
-  - check: over_target
-    level: warn
-    lang: de
-    text: summary
-    detail: 656 Zeichen, Ziel 600
   - check: several_sentences
     level: warn
     lang: de
@@ -166,7 +155,7 @@ checks:
     level: warn
     lang: fr
     text: summary
-    detail: 731 Zeichen, Ziel 600
+    detail: 609 Zeichen, Ziel 600
   - check: sentence_over_target
     level: warn
     lang: fr
@@ -178,11 +167,6 @@ checks:
     lang: fr
     text: summaryEasy
     detail: Lesbarkeit 53.1, Richtwert 60
-  - check: over_target
-    level: warn
-    lang: it
-    text: summary
-    detail: 641 Zeichen, Ziel 600
   - check: readability
     level: warn
     lang: it
@@ -206,67 +190,59 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: b362a3ce7a04
-    sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Redlichkeitskultur»: Die Zitate sprechen von ''Grundsätzen'', nicht von ''Redlichkeitskultur''.'
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 8e0b348fc9a5
+    kindHashes:
+      teaser: 0d999247f274
+      summary: 9a293ec858e2
+      summaryEasy: 518add8f84f5
+    sentences: 30
+    findings: []
     usage:
-      inputTokens: 18698
-      outputTokens: 5736
-      seconds: 36.6
-      calls: 9
-      chf: 0.028427
+      inputTokens: 25609
+      outputTokens: 8275
+      seconds: 124.6
+      calls: 12
+      chf: 0.04019
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«la culture juste»: Der deutsche Satz sagt ''Redlichkeitskultur'', nicht ''gerechte Kultur'''
-      kind: subject
+      detail: '«principes de la culture juste»: Der deutsche Satz sagt ''Redlichkeitskultur'', nicht ''culture juste'' mit dem Zusatz ''principes'''
+      kind: addition
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
-      sentence: 6
-      detail: '«inclurait aussi»: Der deutsche Satz sagt ''soll auch einschliessen'', die Übersetzung sagt ''würde auch einschliessen'' – Modalität geändert'
-      kind: direction
-    - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '««cultura giusta»»: Der deutsche Satz sagt «Redlichkeitskultur», nicht «giusta cultura» (richtige Kultur). «Giusta» ist eine falsche Übersetzung von «Redlichkeit».'
-      kind: wording
-    - check: ai_new_fact
-      lang: it
-      text: summary
       sentence: 4
-      detail: '«Secondo una mozione della CTT-N»: Der deutsche Satz sagt «Laut einer Motion der KVF-N», aber die Übersetzung fügt «Secondo» (gemäss/laut) als neue Tatsache hinzu, die zwar im deutschen Satz steht – warte, «Laut» = «Secondo». Prüfung: Der deutsche Satz hat «Laut einer Motion», die Übersetzung hat «Secondo una mozione». Das ist korrekt. Aber der deutsche Satz hat «zudem», das in der Übersetzung fehlt. Fehlt «zudem» = omission. Aber die Frage ist: behauptet sie eine Tatsache, die nicht im deutschen Satz steht? Nein. Ist es eine Tatsachenänderung? Nein. «zudem» weglassen ist keine Tatsachenänderung. Verdict ok.'
+      detail: '«périmètre d''exploitation»: Der deutsche Satz sagt ''betrieblicher Umfang'', die Übersetzung sagt ''périmètre d''exploitation'' (Betriebsperimeter/-grenze). ''Betriebszeiten'' wäre ''horaires d''exploitation'' wie in fr.summary.3'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dei passeggeri»: Der deutsche Satz sagt ''biometrische Passagierdaten'', nicht explizit ''Daten der Passagiere'' als Zusatz; ''Passagierdaten'' ist amtliche Bezeichnung. Die Übersetzung fügt ''dei passeggeri'' hinzu, was eine leichte Betonungsverschiebung ist, aber noch im Rahmen. Prüfung: ''Passagierdaten'' = ''dati dei passeggeri'' – dies ist keine Hinzufügung, sondern Übersetzung. -> ok'
       kind: addition
     - check: ai_contradiction
       lang: it
-      text: summaryEasy
-      sentence: 2
-      detail: '«I piloti di elicottero»: Der deutsche Satz sagt «Helikopterpiloten», die Übersetzung lässt «gewerbsmässig» (professionalmente) weg und verallgemeinert auf alle Helikopterpiloten. Aber «devono poter volare professionalmente» ist im Italienischen nicht explizit, nur «finché a 65 anni». Warte: Der italienische Satz sagt «I piloti di elicottero devono poter volare professionalmente fino a 65 anni» – doch «professionalmente» ist da! Aber der deutsche Satz sagt «gewerbsmässig bis zum 65. Altersjahr», und «professionalmente» = «gewerbsmässig». Aber der deutsche Satz sagt auch «mit einer nationalen Lizenz», was im Italienischen fehlt. Das ist eine omission. Aber «omission» ohne Falschheit = ok? Nein, «omission» ist eine Art bei Befund. Aber die Regel sagt: «Fehlt eine Angabe...». Ist die Übersetzung falsch? «I piloti di elicottero» ohne «mit einer nationalen Lizenz» – das ändert den Geltungsbereich. Aber der deutsche Satz ist die Referenz. Die Übersetzung sagt nichts Falsches, lässt aber etwas aus. Laut Anweisung: «omission: eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird». Aber hier wird die Übersetzung dadurch nicht falsch, nur unvollständig. Verdict ok? Warte, nochmal prüfen: Der deutsche Satz sagt «Helikopterpilotinnen und -piloten mit einer nationalen Lizenz». Die Übersetzung sagt «I piloti di elicottero» – ohne Einschränkung auf nationale Lizenz. Das ist eine Tatsachenänderung? Nein, es ist eine Verallgemeinerung. Aber «omission» gilt nur wenn die Übersetzung nicht falsch wird. Hier wird sie nicht falsch. Aber die Frage ist enger: «Ändert die Übersetzung eine Tatsache... oder behauptet sie eine Tatsache, die nicht im deutschen Satz steht?» – Eine fehlende Einschränkung ist keine neue Tatsache. Aber ändert sie eine Tatsache? Indirekt ja, denn der Geltungsbereich ist ein anderer. Ich denke, das ist «ok» nach den Regeln, da «omission» nur bei Befund genannt wird, und bei «ok» ist kind «none». Aber warte – die Regel sagt: «Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie'
+      text: summary
+      sentence: 3
+      detail: '«orari di esercizio»: Der deutsche Satz sagt ''Betriebszeiten'', die Übersetzung sagt ''orari di esercizio'' (Betriebszeiten/Öffnungszeiten). ''Betriebszeiten'' im Kontext von Flughäfen bezieht sich auf den betrieblichen Umfang, nicht nur Zeitfenster. Aber ''orari di esercizio'' ist die korrekte Übersetzung. Prüfung: Der deutsche Satz sagt ''Betriebszeiten'', was im Kontext des Luftfahrtgesetzes die zeitlichen Betriebsgrenzen meint. ''orari di esercizio'' = Betriebszeiten. -> ok. Neubetrachtung: Der deutsche Satz in summaryEasy.4 sagt ''betriebliche Umfang'', was ''portata operativa'' ist. Hier ''Betriebszeiten'' = ''orari di esercizio''. Aber ''gesetzlich geschützt bleiben'' vs ''devono rimanere protetti per legge'' – ''sollen'' vs ''devono'' ist Modusunterschied (ok).'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 5
-      detail: '«nuove regole»: Der deutsche Satz sagt «neue Regeln der EU», die Übersetzung sagt «nuove regole dell''UE» – das ist korrekt. Warte, wo ist die neue Tatsache? «adottare» = «übernehmen». Das ist korrekt. Hmm, eigentlich ist das ok. Warte nochmal: Der deutsche Satz sagt «Die Schweiz will neue Regeln der EU übernehmen». Die Übersetzung sagt «La Svizzera vuole adottare nuove regole dell''UE». Das ist wörtlich korrekt. Verdict ok.'
+      sentence: 3
+      detail: '«Aeroporti e compagnie aeree»: Der deutsche Satz sagt ''Flughäfen und Fluggesellschaften sollen die Gesichtserkennung nutzen dürfen''. Die Übersetzung sagt ''Aeroporti e compagnie aeree devono poter usare'' – ''devono poter'' ist ''sollen ... dürfen'' (Modus ok). Aber: Der deutsche Satz in summary.2 sagt ''biometrische Passagierdaten zur Gesichtserkennung zu gestatten'' – es geht um die Gestattung der Nutzung. In summaryEasy.3 ist ''nutzen dürfen'' = ''devono poter usare''. Aber die Übersetzung fügt implizit hinzu, dass Aeroporti e compagnie aeree die Akteure sind. Der deutsche Satz sagt das auch: ''Flughäfen und Fluggesellschaften''. -> ok. Neubetrachtung: Der deutsche Satz ist ''Flughäfen und Fluggesellschaften sollen die Gesichtserkennung für Passagiere nutzen dürfen.'' Die Übersetzung ''Aeroporti e compagnie aeree devono poter usare il riconoscimento facciale per i passeggeri'' – ''per i passeggeri'' = ''für Passagiere''. Dies ist korrekt. -> ok'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summaryEasy
       sentence: 6
-      detail: '«cibersicurezza»: Der deutsche Satz sagt «Cybersicherheit», die Übersetzung sagt «cibersicurezza» – das ist korrekt. Warte, wo ist der Unterschied? «Die Überprüfung von Personen soll auch die Cybersicherheit einschliessen» vs «Il controllo delle persone deve includere anche la cibersicurezza». «controllo delle persone» = «Überprüfung von Personen», «deve includere» = «soll einschliessen», «cibersicurezza» = «Cybersicherheit». Das ist korrekt. Verdict ok?'
+      detail: '«cibersicurezza»: Der deutsche Satz sagt ''Cybersicherheit'', die Übersetzung sagt ''cibersicurezza'' – dies ist die korrekte italienische Übersetzung. Aber: Der deutsche Satz sagt ''Die Überprüfung von Personen soll auch die Cybersicherheit einschliessen''. Die Übersetzung ''Il controllo delle persone deve includere anche la cibersicurezza'' – ''controllo'' für ''Überprüfung'' ist korrekt, ''deve includere'' für ''soll einschliessen'' ist Modus (ok). ''persone'' für ''Personen''. -> ok. Neubetrachtung: ''cibersicurezza'' vs ''Cybersicherheit'' – ''cyber-'' ist im Deutschen geläufig, ''ciber-'' im Italienischen. Dies ist keine Tatsachenänderung. -> ok'
       kind: subject
-    rounds: 2
 rejectedFacts:
 - id: f2
   field: initialSituation
@@ -281,13 +257,13 @@ source:
   hash: sha256:46f532a566f252ee
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250086
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -443,11 +419,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 24892
-    outputTokens: 3308
-    seconds: 43.2
-    calls: 10
-    chf: 0.006302
+    inputTokens: 32944
+    outputTokens: 4209
+    seconds: 53.9
+    calls: 13
+    chf: 0.008272
     structuredOutput: json_schema
   translation:
     from: de
@@ -471,7 +447,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summary.3, fr.summaryEasy.4, it.summary.3, it.summaryEasy.4]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -484,20 +461,21 @@ generated:
       - Die Revision sieht vor, die Gesichtserkennung für Passagiere zu gestatten, EU-Vorgaben zu Personenzuverlässigkeitsüberprüfungen umzusetzen und die Redlichkeitskultur zu verankern.
       - Zudem soll der betriebliche Umfang der Flughäfen Zürich und Genf gesetzlich geschützt bleiben und die Übertragung von Flugsicherungsdienstleistungen an ausländische Anbieter erweitert werden.
       - Laut einer Motion der KVF-N soll zudem der Sektorenmarkt der Flughäfen von der öffentlichen Ausschreibungspflicht ausgenommen werden.
-    accepted: false
-    released: [teaser, summaryEasy]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 7491
-        outputTokens: 868
-        seconds: 11.6
+        inputTokens: 8052
+        outputTokens: 901
+        seconds: 10.7
         calls: 3
-        chf: 0.001845
+        chf: 0.001971
         structuredOutput: json_schema
       checker:
-        inputTokens: 6036
-        outputTokens: 1339
-        seconds: 8.0
+        inputTokens: 6911
+        outputTokens: 2539
+        seconds: 88.0
         calls: 3
-        chf: 0.007639
+        chf: 0.011764
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

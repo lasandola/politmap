@@ -124,7 +124,12 @@
 #        config/prompts/messung/ entfällt (Einstellung kandidat ohne Datei wie eng). fr und it
 #        unverändert. Bestand und bestehende KI-Prüfungen bleiben (regenerate.on_prompt_change
 #        false); den neuen Auftrag nutzen nur neue Prüfungen.
-# 0.19.7 Handtext mit markierten Belegen (Entscheid der Redaktion vom 17.12.2026: «Stelle im
+# 0.20.0 Zurückgehalten von checks (17.12.2026, Entscheid E1: ein Textbefund sperrt nur den
+#        Text): Der Export lässt mit --withhold-texts die Textarten weg, die die unabhängige
+#        Prüfung beanstandet hat, und vermerkt sie (checks.withheldByChecks, beim Teaser
+#        businesses[<id>].textsWithheldByChecks). Grund checks_withheld unter review.reasons.
+#        Ändert ohne die Option nichts, keinen Text, keine Prompts, keine Kennzahl.
+# 0.20.1 Handtext mit markierten Belegen (Entscheid der Redaktion vom 17.12.2026: «Stelle im
 #        amtlichen Text markieren»): Ein Entwurf aus dem Dashboard bringt pro Geschäft neue Belege
 #        mit (facts, Verweise n1 bis n30, review.max_new_facts), je eine Stelle aus dem amtlichen
 #        Text (Feld und Zitat). apply-draft prüft sie wörtlich gegen die Rohdaten (dieselbe Regel
@@ -134,7 +139,7 @@
 #        Fakten») und danach einen Satz in de mit gültiger Freigabe von Hand, fällt error weg
 #        (Verlauf hand_text). dashboard --sources schreibt den amtlichen Text pro Session für das
 #        Markieren. Werte unverändert, neu nur review.max_new_facts; Prompts unverändert.
-version: "0.19.7"
+version: "0.20.1"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -447,7 +452,7 @@ review:
   # Höchstlänge eines Satzes, den das Dashboard schickt (Zeichen nach Entfernen von Leerraum am
   # Rand). Kein Prüfwert der Texte: Längenbefunde kommen wie immer aus limits.
   max_sentence_chars: 1000
-  # Höchstzahl neuer Belege pro Geschäft in einem Entwurf (seit 0.19.7, Stelle im amtlichen Text
+  # Höchstzahl neuer Belege pro Geschäft in einem Entwurf (seit 0.20.1, Stelle im amtlichen Text
   # markiert, Verweise n1 bis n30). Kein Prüfwert der Texte: Länge eines Zitats wie bei jedem
   # Beleg aus facts (quote_min_chars, quote_max_chars).
   max_new_facts: 30
@@ -514,6 +519,7 @@ review:
     status_fail: Prüfung fail ohne Befund
     too_few_facts: "zu wenig amtlicher Text: {n} belegte Fakten, mindestens {min} nötig"
     too_few_facts_one: "zu wenig amtlicher Text: {n} belegter Fakt, mindestens {min} nötig"
+    checks_withheld: von der unabhängigen Prüfung zurückgehalten
 ai_check:
   follow_up_rounds: 1
   # fr und it: Diese Arten einer Abweichung vom deutschen Satz sperren (0.13.0). Auslassungen

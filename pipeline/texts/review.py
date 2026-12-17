@@ -24,7 +24,7 @@ Entwurf eine Bearbeitung in der Ausgangssprache hat. apply_draft gibt die Auftr�
 (Result.translate), nur für Textarten, deren deutsche Sätze sich geändert haben, in einer
 geschriebenen Datei; die Übersetzung macht danach texte.yml (run --translate).
 
-Handtext mit markierten Belegen (seit 0.19.7, Entscheid der Redaktion vom 17.12.2026): Pro
+Handtext mit markierten Belegen (seit 0.20.1, Entscheid der Redaktion vom 17.12.2026): Pro
 Geschäft optional facts = [{ref, field, quote}], neue Belege aus einer Stelle im amtlichen Text
 (ref n1 bis n<review.max_new_facts>, je einmal; jeder von einer Bearbeitung im selben Entwurf
 genannt; eine Bearbeitung nennt n… nur, wenn er unter facts steht). Vor den Bearbeitungen prüft
@@ -97,12 +97,12 @@ class Change:
 
     number: str
     kind: str  # leer bei hand_text (ganzes Geschäft)
-    action: str  # approve, reject, reset, edit, hand_text (error fällt weg, seit 0.19.7)
+    action: str  # approve, reject, reset, edit, hand_text (error fällt weg, seit 0.20.1)
     languages: list[str]
     sentences: list[int] = field(default_factory=list)
     # approve: übersteuerte harte Regeln pro Sprache (nur Sprachen mit Regeln)
     overridden: dict[str, list[str]] = field(default_factory=dict)
-    # edit: IDs der neuen Belege, die diese Bearbeitung zuerst nennt (seit 0.19.7, nie Zitat)
+    # edit: IDs der neuen Belege, die diese Bearbeitung zuerst nennt (seit 0.20.1, nie Zitat)
     facts: list[str] = field(default_factory=list)
 
 
@@ -232,7 +232,7 @@ def parse(data, settings: TextSettings) -> dict[int, dict]:
 
 
 def _check_facts(value, edits: list[dict], settings: TextSettings, where: str) -> list[dict]:
-    """Neue Belege eines Geschäfts (seit 0.19.7): Liste von {ref, field, quote}, höchstens
+    """Neue Belege eines Geschäfts (seit 0.20.1): Liste von {ref, field, quote}, höchstens
     review.max_new_facts. ref n1 bis n<max>, je einmal; field «title» oder ein Schlüssel aus
     source.fields; quote ein Text, ohne Leerraum am Rand nicht leer und höchstens
     facts.quote_max_chars Zeichen, ohne Steuerzeichen. Jeder neue Beleg muss von einer
@@ -435,7 +435,7 @@ def _add_facts(
     names,
     number: str,
 ) -> tuple[dict[str, str], list[str]]:
-    """Neue Belege des Entwurfs in die Belegliste (seit 0.19.7, vor den Bearbeitungen).
+    """Neue Belege des Entwurfs in die Belegliste (seit 0.20.1, vor den Bearbeitungen).
     Ergebnis: ref -> Beleg-ID und die IDs der neu angelegten Belege, in der Folge des Entwurfs.
 
     Pro Beleg in der Folge des Entwurfs: Das Feld muss in source.fields["de"] Text haben und
@@ -585,7 +585,7 @@ def apply_business(
         return (a.get("override") or {}) if a.get("action") == "approve" else {}
 
     # Bearbeitungen: Satznummern nach dem Stand der Datei; erst ersetzen, dann löschen, dann
-    # neue Sätze hinten anhängen (seit 0.19.7: Nummern Anzahl + 1 … lückenlos, nie delete)
+    # neue Sätze hinten anhängen (seit 0.20.1: Nummern Anzahl + 1 … lückenlos, nie delete)
     changes: list[Change] = []
     edited: dict[str, set[str]] = {}
     groups: dict[tuple[str, str], list[dict]] = {}
@@ -806,7 +806,7 @@ def apply_business(
             review.setdefault("history", []).append(item)
     if not kinds:
         review.pop("kinds", None)
-    # Text von Hand statt Fehler (seit 0.19.7): Hat die Datei error (kein Text des Modells,
+    # Text von Hand statt Fehler (seit 0.20.1): Hat die Datei error (kein Text des Modells,
     # z. B. «nur 1 geprüfte Fakten») und danach mindestens eine Textart mit Satz in der
     # Ausgangssprache, die dort gültig von Hand freigegeben ist, fällt error weg
     if record.get("error") and any(
@@ -919,7 +919,7 @@ def translate_lines(result: Result) -> list[str]:
 
 
 def marked_lines(result: Result) -> list[str]:
-    """Pro Geschäft mit neuen Belegen (seit 0.19.7) «<Nummer>: <n> neue Belege von Hand
+    """Pro Geschäft mit neuen Belegen (seit 0.20.1) «<Nummer>: <n> neue Belege von Hand
     markiert», in der Folge der Änderungen. Nur die Anzahl, nie Zitat oder Feldtext."""
     counts: dict[str, int] = {}
     for c in result.changes:
@@ -932,7 +932,7 @@ def marked_lines(result: Result) -> list[str]:
 
 
 def hand_text_lines(result: Result) -> list[str]:
-    """Pro Geschäft, dessen error wegfällt (seit 0.19.7): «<Nummer>: Text von Hand statt
+    """Pro Geschäft, dessen error wegfällt (seit 0.20.1): «<Nummer>: Text von Hand statt
     Fehler». Der Fehlertext selbst steht nicht darin."""
     return [f"{c.number}: {HAND_TEXT}" for c in result.changes if c.action == "hand_text"]
 

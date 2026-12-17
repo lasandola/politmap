@@ -212,11 +212,11 @@ checks:
       sentence: 7
       detail: '«langfristig»: Das Zitat sagt ''langfristig zu sichern'', der Satz lässt ''institutionelle Unabhängigkeit der Schweiz'' weg. Das ist keine neue Tatsache, aber ''langfristig'' steht im Zitat als Adverb zum Sichern, nicht als Adjektiv. Kein Widerspruch, aber ''langfristig'' als Eigenschaft des Sollens ist ok. Prüfung: Der Satz sagt ''langfristig Stabilität und Wettbewerbsfähigkeit sichern'' statt ''Stabilität, Wettbewerbsfähigkeit und institutionelle Unabhängigkeit langfristig zu sichern''. Das Weglassen von ''institutionelle Unabhängigkeit'' ist eine Kürzung, keine neue Tatsache. Verdict: ok.'
     usage:
-      inputTokens: 26209
-      outputTokens: 6732
-      seconds: 42.8
-      calls: 10
-      chf: 0.035921
+      inputTokens: 35501
+      outputTokens: 8746
+      seconds: 136.8
+      calls: 13
+      chf: 0.047539
       structuredOutput: json_schema
     rounds: 2
     notes:
@@ -587,11 +587,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 25810
-    outputTokens: 3369
-    seconds: 45.5
-    calls: 10
-    chf: 0.00651
+    inputTokens: 34220
+    outputTokens: 4537
+    seconds: 62.2
+    calls: 13
+    chf: 0.008659
     structuredOutput: json_schema
   translation:
     from: de
@@ -654,7 +654,8 @@ generated:
     changedSentences: 3
     retranslated: [fr.summary.1, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.7, it.summary.1, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.6, it.summaryEasy.7]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: ai_new_fact
@@ -674,16 +675,16 @@ generated:
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 7865
-        outputTokens: 950
-        seconds: 13.7
+        inputTokens: 8410
+        outputTokens: 1168
+        seconds: 16.7
         calls: 3
-        chf: 0.001953
+        chf: 0.002149
         structuredOutput: json_schema
       checker:
-        inputTokens: 10414
-        outputTokens: 1868
-        seconds: 17.8
-        calls: 4
-        chf: 0.011852
+        inputTokens: 9292
+        outputTokens: 2014
+        seconds: 94.0
+        calls: 3
+        chf: 0.011617
         structuredOutput: json_schema

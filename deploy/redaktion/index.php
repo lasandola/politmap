@@ -26,6 +26,13 @@
 //   der Website-Lauf ab, nur angemeldet über api/ki-texte), Läufe über api/lauf und api/laeufe.
 //   Der amtliche Text zum Markieren neuer Belege liegt pro Session in quellen/<session>.json
 //   (ebenfalls vom Website-Lauf, nur angemeldet über api/quelle/<session>).
+// - Seite Status (/redaktion/de/status/, M18): api/status sammelt Läufe, Jobs, Issues «Störung»,
+//   Artefakte und Referenzfälle bei GitHub (lesen genügt, öffentliches Repo) und die Dateien
+//   data/status.json, data/abruf.json und pruefung.json der Website, höchstens eine Minute
+//   zwischengespeichert in redaktion-daten/status-cache.json, dazu config/stoerungen.yaml
+//   (Bereiche, Nachversuch) und der Verlauf der offenen Störungen (gemergte Pull Requests).
+//   api/aktion startet mit demselben Token einen der vier Läufe der Seite (Eingaben fest,
+//   früherer Stand und Neustart nur für Läufe, die api/status gerade anbietet).
 
 declare(strict_types=1);
 
@@ -44,6 +51,7 @@ $STATE_FILE = "$DATA/zustand.json";
 $TOKEN_FILE = "$DATA/github-token";
 $SETUP_FILE = "$DATA/einrichtung.txt";
 $DRAFTS = "$DATA/entwuerfe";
+$STATUS_CACHE = "$DATA/status-cache.json";
 
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
@@ -229,7 +237,7 @@ function fresh_problem(): string
         : 'Bitte zuerst unter «Konto» mit Passwort und App-Code bestätigen (gilt 5 Minuten).';
 }
 
-function github(string $method, string $path, string $token, ?array $body = null): array
+function github(string $method, string $path, string $token, ?array $body = null, int $timeout = 20): array
 {
     $headers = [
         'Accept: application/vnd.github+json',
@@ -245,7 +253,7 @@ function github(string $method, string $path, string $token, ?array $body = null
         'header' => implode("\r\n", $headers),
         'content' => $body === null ? '' : json_encode($body),
         'ignore_errors' => true,
-        'timeout' => 20,
+        'timeout' => $timeout,
     ]]);
     $response = @file_get_contents($GLOBALS['API'] . '/repos/' . REPO . $path, false, $context);
     $lines = function_exists('http_get_last_response_headers')
@@ -695,9 +703,42 @@ if ($route === 'api/publish') {
     json_out(200, ['message' => publish_message($draft, $busy)]);
 }
 
+// Lauf eines Workflows auf main starten (Laufknöpfe des Dashboards, Aktionen der Statusseite).
+// Wartet in derselben concurrency-Gruppe schon ein Lauf, startet nichts: Ein neuer Start verdrängte
+// den wartenden (GitHub bricht ihn ab). $where: wo die Seite den Lauf zeigt.
+function dispatch_guarded(string $token, string $workflow, array $inputs, string $label, string $what, string $where): never
+{
+    [$code, $body] = github('GET', '/actions/workflows/' . $workflow . '/runs?per_page=20', $token);
+    $runs = $code === 200 ? (json_decode($body, true)['workflow_runs'] ?? null) : null;
+    if (!is_array($runs)) {
+        json_out(502, ['error' => "Läufe auf GitHub nicht lesbar ($code), darum nichts gestartet." . token_hint($code)]);
+    }
+    if (waiting_run($runs) !== null) {
+        json_out(409, ['error' => 'Es wartet schon ein Lauf «' . $label . '». Ein neuer Start würde ihn verdrängen; '
+            . 'darum nichts gestartet. Bitte warten, bis er läuft, und dann noch einmal.']);
+    }
+    $busy = array_filter($runs, fn ($r) => is_array($r) && ($r['status'] ?? '') === 'in_progress') !== [];
+    [$code] = github('POST', '/actions/workflows/' . $workflow . '/dispatches', $token, [
+        'ref' => 'main',
+        'inputs' => $inputs,
+    ]);
+    if ($code !== 204) {
+        json_out(502, ['error' => "GitHub hat den Lauf nicht angenommen ($code)." . token_hint($code)]);
+    }
+    forget_status();
+    json_out(200, ['message' => 'Gestartet: ' . $what . '.'
+        . ($busy ? ' Er beginnt, sobald der laufende «' . $label . '» fertig ist.' : '')
+        . ' Stand unter «' . $where . '».']);
+}
+
+// Nach einem Start soll die Statusseite den neuen Lauf gleich zeigen, nicht erst nach einer Minute
+function forget_status(): void
+{
+    @unlink($GLOBALS['STATUS_CACHE']);
+}
+
 // Laufknöpfe des Dashboards: KI-Texte für ein Geschäft schreiben oder neu schreiben, Datenlauf
-// starten. Jeder Klick ist ein Auftrag für genau diesen Lauf. Wartet in derselben concurrency-Gruppe
-// schon ein Lauf, startet nichts: Ein neuer Start verdrängte den wartenden (GitHub bricht ihn ab).
+// starten. Jeder Klick ist ein Auftrag für genau diesen Lauf.
 if ($route === 'api/lauf') {
     api_post();
     $raw = (string) file_get_contents('php://input', false, null, 0, 4097);
@@ -726,6 +767,7 @@ if ($route === 'api/lauf') {
     if ($code !== 204) {
         json_out(502, ['error' => "GitHub hat den Lauf nicht angenommen ($code)." . token_hint($code)]);
     }
+    forget_status();
     json_out(200, ['message' => 'Gestartet: ' . $run['what'] . '.'
         . ($busy ? ' Er beginnt, sobald der laufende «' . $run['label'] . '» fertig ist.' : '')
         . ' Stand unter «Letzte Läufe».']);
@@ -754,6 +796,285 @@ if ($route === 'api/laeufe') {
     }
     usort($list, fn ($a, $b) => strcmp((string) $b['created'], (string) $a['created']));
     json_out(200, ['runs' => $list, 'errors' => $errors]);
+}
+
+// ---------------------------------------------------------------- Angemeldet: Statusseite (M18)
+
+// GET bei GitHub für api/status: höchstens STATUS_TIMEOUT Sekunden und nur, solange das Budget
+// aller Abfragen reicht. Gibt Code und JSON (oder null) zurück; Code 0 heisst nicht erreichbar
+// oder Zeitlimit.
+function status_get(string $path, string $token, float $deadline): array
+{
+    $left = $deadline - microtime(true);
+    if ($left < 1) {
+        return [0, null];
+    }
+    [$code, $body] = github('GET', $path, $token, null, (int) min(STATUS_TIMEOUT, ceil($left)));
+    $json = $code === 200 ? json_decode($body, true) : null;
+    return [$code, is_array($json) ? $json : null];
+}
+
+function status_problem(int $code): string
+{
+    return ($code === 0 ? 'GitHub nicht erreichbar oder Zeitlimit.' : "GitHub antwortet nicht wie erwartet ($code).") . token_hint($code);
+}
+
+// Alles für die Statusseite. Jeder Teil für sich: Scheitert einer, steht er als null da und
+// unter errors, die übrigen kommen trotzdem.
+function collect_status(string $token, int $now): array
+{
+    $deadline = microtime(true) + STATUS_BUDGET;
+    $errors = [];
+    $fail = function (string $part, int $code) use (&$errors): void {
+        $errors[$part] ??= status_problem($code);
+    };
+    $site = dirname(__DIR__);
+    $out = [
+        'version' => 2,
+        'fetchedAt' => gmdate('Y-m-d\TH:i:s\Z', $now),
+        'repo' => REPO,
+        'site' => [
+            'status' => site_status(read_json("$site/data/status.json")),
+            'abruf' => site_abruf(read_json("$site/data/abruf.json")),
+            'pruefung' => site_pruefung(read_json("$site/pruefung.json")),
+        ],
+    ];
+
+    // Läufe heute (Zürcher Tag), alle Workflows
+    $today = [];
+    $since = rawurlencode('>=' . zurich_day_start($now));
+    for ($page = 1; $page <= STATUS_TODAY_PAGES; $page++) {
+        [$code, $json] = status_get("/actions/runs?per_page=100&page=$page&created=$since", $token, $deadline);
+        $list = $json['workflow_runs'] ?? null;
+        if (!is_array($list)) {
+            $fail('runs', $code);
+            $today = null;
+            break;
+        }
+        $today = array_merge($today, status_runs($list));
+        if (count($list) < 100) {
+            break;
+        }
+    }
+    $out['runs'] = $today;
+
+    // Letzte Läufe auf main pro Workflow
+    $recent = [];
+    foreach (STATUS_RECENT as $workflow => $n) {
+        [$code, $json] = status_get("/actions/workflows/$workflow/runs?branch=main&per_page=$n", $token, $deadline);
+        $list = $json['workflow_runs'] ?? null;
+        if (!is_array($list)) {
+            $fail('recent', $code);
+            $recent[$workflow] = null;
+            continue;
+        }
+        $recent[$workflow] = status_runs($list);
+    }
+    $out['recent'] = $recent;
+
+    // Jobs: Zeitplan bis beide Räte einen Lauf haben; Website alle fertigen der letzten Läufe
+    // (Rauchtest, sauberer Upload für die früheren Stände)
+    $jobs = [];
+    $loadJobs = function (array $run) use (&$jobs, $token, $deadline, $fail): array {
+        [$code, $json] = status_get('/actions/runs/' . $run['id'] . '/jobs?per_page=100&filter=latest', $token, $deadline);
+        if (!is_array($json['jobs'] ?? null)) {
+            $fail('jobs', $code);
+            return [];
+        }
+        return $jobs[(string) $run['id']] = array_values(array_filter(array_map('status_job', $json['jobs'])));
+    };
+    $done = fn (?string $c) => in_array($c, ['success', 'failure', 'timed_out', 'cancelled'], true);
+    $found = [];
+    foreach (array_slice(array_values(array_filter($recent['zeitplan.yml'] ?? [], fn ($r) => $r['status'] === 'completed')), 0, 4) as $run) {
+        foreach ($loadJobs($run) as $job) {
+            if (preg_match('#^(nr|sr) Legislatur \d+ / run$#', $job['name'], $m) && $done($job['conclusion'])) {
+                $found[$m[1]] = true;
+            }
+        }
+        if (count($found) === 2) {
+            break;
+        }
+    }
+    foreach (array_filter($recent['deploy.yml'] ?? [], fn ($r) => $r['status'] === 'completed') as $run) {
+        $loadJobs($run);
+    }
+    $out['jobs'] = $jobs;
+
+    // Bereiche der Störungen und Nachversuch (config/stoerungen.yaml auf main)
+    [$code, $json] = status_get('/contents/' . STOERUNGEN_PATH . '?ref=main', $token, $deadline);
+    $text = is_string($json['content'] ?? null) ? base64_decode(str_replace(["\n", "\r"], '', $json['content']), true) : false;
+    $out['stoerungen'] = is_string($text) ? stoerungen_config($text) : null;
+    if ($out['stoerungen'] === null) {
+        $errors['stoerungen'] ??= $code === 200 ? 'config/stoerungen.yaml nicht lesbar.' : status_problem($code);
+    }
+
+    // Offene Störungen
+    [$code, $json] = status_get('/issues?state=open&per_page=50&labels=' . rawurlencode(STATUS_LABEL), $token, $deadline);
+    if (is_array($json) && array_is_list($json)) {
+        $out['issues'] = array_values(array_filter(array_map('status_issue', $json)));
+        // Gemergter Pull Request mit Verweis auf die Störung (Behoben, Bestätigung offen)
+        foreach (array_slice(array_keys($out['issues']), 0, STATUS_ISSUES_MAX) as $k) {
+            [$code, $timeline] = status_get('/issues/' . $out['issues'][$k]['number'] . '/timeline?per_page=100', $token, $deadline);
+            if (is_array($timeline) && array_is_list($timeline)) {
+                $out['issues'][$k]['fix'] = issue_fix($timeline, REPO);
+            } else {
+                $fail('fixes', $code);
+            }
+        }
+    } else {
+        $out['issues'] = null;
+        $fail('issues', $code);
+    }
+
+    // Referenzfälle von Hand bestätigt (checks/reference/cases.yaml auf main)
+    [$code, $json] = status_get('/contents/checks/reference/cases.yaml?ref=main', $token, $deadline);
+    $yaml = is_string($json['content'] ?? null) ? base64_decode(str_replace(["\n", "\r"], '', $json['content']), true) : false;
+    $out['reference'] = is_string($yaml) ? reference_count($yaml) : null;
+    if ($out['reference'] === null) {
+        $errors['reference'] ??= $code === 200 ? 'Referenzfälle nicht lesbar.' : status_problem($code);
+    }
+
+    // Stand online und frühere Stände für den Rollback
+    [$code, $json] = status_get('/actions/artifacts?name=website&per_page=20', $token, $deadline);
+    $out['online'] = null;
+    if (is_array($json['artifacts'] ?? null) && is_array($recent['deploy.yml'] ?? null)) {
+        $online = online_build(website_builds($json['artifacts']), $recent['deploy.yml'], $out['site']['status']['deployedAt'] ?? null);
+        $out['online'] = $online;
+        $out['rollback'] = rollback_candidates($json['artifacts'], $recent['deploy.yml'], $jobs, $online);
+    } else {
+        $out['rollback'] = null;
+        $fail('rollback', $code);
+    }
+
+    // Letzter roter Lauf (aus allen gelesenen Läufen)
+    $all = array_merge($today ?? [], ...array_values(array_filter($recent, 'is_array')));
+    $out['rerun'] = $today === null && $all === [] ? null : rerun_candidate($all, REPO);
+    $out['errors'] = $errors;
+    return $out;
+}
+
+// Zwischenspeicher: höchstens STATUS_TTL Sekunden alt. Unter einer Sperre, damit gleichzeitige
+// Aufrufe GitHub nur einmal fragen; wer wartet, nimmt danach den frischen Stand.
+function status_payload(string $file, int $now): array
+{
+    $fresh = function () use ($file, $now): ?array {
+        $cached = read_json($file);
+        $at = (int) ($cached['at'] ?? 0);
+        return is_array($cached['payload'] ?? null) && $at <= $now && $at > $now - STATUS_TTL ? $cached['payload'] : null;
+    };
+    $payload = $fresh();
+    if ($payload !== null) {
+        return $payload;
+    }
+    $lock = @fopen("$file.lock", 'c');
+    if ($lock !== false) {
+        @chmod("$file.lock", 0600);
+        flock($lock, LOCK_EX);
+    }
+    $payload = $fresh();
+    if ($payload === null) {
+        $payload = collect_status(read_token(), $now);
+        // Zwischenspeicher nicht schreibbar (Platte voll, Rechte): ohne ihn antworten
+        try {
+            write_json($file, ['at' => $now, 'payload' => $payload]);
+        } catch (RuntimeException) {
+            @unlink($file);
+        }
+    }
+    if ($lock !== false) {
+        flock($lock, LOCK_UN);
+    }
+    return $payload;
+}
+
+if ($route === 'api/status') {
+    if ($method !== 'GET') {
+        json_out(405, ['error' => 'nur GET']);
+    }
+    $payload = status_payload($STATUS_CACHE, $now);
+    // Leere Zuordnungen als Objekt (JSON {}), nicht als Liste
+    foreach (['jobs', 'errors'] as $key) {
+        $payload[$key] = ($payload[$key] ?? []) ?: new stdClass();
+    }
+    json_out(200, $payload);
+}
+
+// Aktionen der Statusseite. Rerun und Rollback nur für Läufe, die GitHub gerade so meldet, wie
+// api/status sie anbietet (frisch gelesen, nicht aus dem Zwischenspeicher).
+if ($route === 'api/aktion') {
+    api_post();
+    $raw = (string) file_get_contents('php://input', false, null, 0, 1025);
+    [$action, $error] = validate_action(json_decode($raw, true));
+    if ($error !== null) {
+        json_out(400, ['error' => $error]);
+    }
+    $token = read_token();
+    if ($action['type'] === 'veroeffentlichen') {
+        dispatch_guarded($token, PUBLISH_RUN['workflow'], PUBLISH_RUN['inputs'], 'Datenlauf', 'Datenlauf mit Veröffentlichung', 'Läufe heute');
+    }
+    if ($action['type'] === 'upload') {
+        dispatch_guarded($token, UPLOAD_RUN['workflow'], UPLOAD_RUN['inputs'], 'Website', 'Website aus dem aktuellen Stand neu bauen und hochladen', 'Läufe heute');
+    }
+    $id = $action['run'];
+    if ($action['type'] === 'rollback') {
+        // Wie api/status, frisch gelesen: Läufe, Artefakte, Jobs des gewählten Laufs, Stand online
+        $read = function (string $path, string $key) use ($token): array {
+            [$code, $body] = github('GET', $path, $token);
+            $json = $code === 200 ? json_decode($body, true) : null;
+            return [$code, $key === '' ? (is_array($json) ? $json : null) : ($json[$key] ?? null)];
+        };
+        [$code, $runs] = $read('/actions/workflows/deploy.yml/runs?branch=main&per_page=' . STATUS_RECENT['deploy.yml'], 'workflow_runs');
+        if (is_array($runs)) {
+            [$code, $artifacts] = $read('/actions/artifacts?name=website&per_page=20', 'artifacts');
+        }
+        if (is_array($runs) && is_array($artifacts ?? null)) {
+            [$code, $jobs] = $read('/actions/runs/' . $id . '/jobs?per_page=100&filter=latest', 'jobs');
+        }
+        if (!is_array($runs) || !is_array($artifacts ?? null) || !is_array($jobs ?? null)) {
+            json_out(502, ['error' => "Frühere Stände auf GitHub nicht lesbar ($code), darum nichts gestartet." . token_hint($code)]);
+        }
+        $runs = status_runs($runs);
+        $deployedAt = site_status(read_json(dirname(__DIR__) . '/data/status.json'))['deployedAt'] ?? null;
+        $online = online_build(website_builds($artifacts), $runs, $deployedAt);
+        $jobs = [(string) $id => array_values(array_filter(array_map('status_job', $jobs)))];
+        if (!in_array($id, array_column(rollback_candidates($artifacts, $runs, $jobs, $online), 'id'), true)) {
+            json_out(409, ['error' => 'Diesen Stand gibt es nicht als früheren Stand (abgelaufen, gelöscht, ohne sauberen Upload '
+                . 'oder gerade online). Bitte die Seite neu laden und einen anderen wählen.']);
+        }
+        dispatch_guarded($token, 'deploy.yml', ['rollback_run' => (string) $id], 'Website',
+            "früherer Stand der Website aus Lauf $id", 'Läufe heute');
+    }
+    // rerun: nur der neuste Lauf seines Workflows auf main, fertig und rot, Code aus diesem Repo
+    [$code, $body] = github('GET', '/actions/runs/' . $id, $token);
+    $run = $code === 200 ? status_run(json_decode($body, true)) : null;
+    if ($run === null || $run['workflow'] === null) {
+        json_out($code === 404 ? 404 : 502, ['error' => "Lauf $id auf GitHub nicht lesbar ($code), darum nichts gestartet." . token_hint($code)]);
+    }
+    $notRed = 'Dieser Lauf ist nicht der letzte rote seines Workflows auf dem Hauptstand (inzwischen neu gestartet, '
+        . 'grün, von einem neueren abgelöst oder aus einem Pull Request). Bitte die Seite neu laden.';
+    if (rerun_candidate([$run], REPO) === null) {
+        json_out(409, ['error' => $notRed]);
+    }
+    [$code, $body] = github('GET', '/actions/workflows/' . $run['workflow'] . '/runs?branch=main&per_page=20', $token);
+    $runs = $code === 200 ? (json_decode($body, true)['workflow_runs'] ?? null) : null;
+    if (!is_array($runs)) {
+        json_out(502, ['error' => "Läufe auf GitHub nicht lesbar ($code), darum nichts gestartet." . token_hint($code)]);
+    }
+    $candidate = rerun_candidate(status_runs($runs), REPO);
+    if ($candidate === null || $candidate['id'] !== $id) {
+        json_out(409, ['error' => $notRed]);
+    }
+    if (waiting_run($runs) !== null) {
+        json_out(409, ['error' => 'Es wartet schon ein Lauf «' . $run['name'] . '». Ein Neustart würde ihn verdrängen; '
+            . 'darum nichts gestartet. Bitte warten, bis er läuft, und dann noch einmal.']);
+    }
+    [$code] = github('POST', '/actions/runs/' . $id . '/rerun-failed-jobs', $token, ['enable_debug_logging' => false]);
+    if ($code !== 201) {
+        json_out(502, ['error' => "GitHub hat den Neustart nicht angenommen ($code)." . token_hint($code)
+            . ($code === 403 ? ' Läufe lassen sich nur bis 30 Tage danach neu starten.' : '')]);
+    }
+    forget_status();
+    json_out(200, ['message' => 'Neu gestartet: die roten Schritte von «' . $run['name'] . '» (Lauf ' . $id . '). Stand unter «Läufe heute».']);
 }
 
 // Passkey hinzufügen (Seite «Konto», passkey.js): nur angemeldet und nach frischer Bestätigung

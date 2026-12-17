@@ -1,5 +1,6 @@
 import { type ReactNode, type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { type RunsResponse, type Session, type SourceResult, loadKiTexte, loadRuns, loadSource, publishBusinesses, startRun } from './api'
+import { businessesDraft } from './draft'
 import {
   type ApproveOption,
   type BizDraft,
@@ -89,7 +90,6 @@ import {
   openKey,
   overrideText,
   overriddenIn,
-  payload,
   percent,
   quoteProblem,
   reasonOptions,
@@ -602,14 +602,14 @@ export function KiTexte(props: KiTexteProps) {
     setConfirmSave(false)
     setStatus({ kind: 'busy', text: 'Wird übermittelt …' })
     try {
-      const body = payload(draft)
+      const body = businessesDraft(draft)
       const res = await publishBusinesses(session, body)
       const at = new Date()
-      const ids = Object.keys(body)
+      const ids = Object.keys(body.businesses)
       const local = session?.mode !== 'server'
-      const trIds = ids.filter((id) => body[id].translate)
+      const trIds = ids.filter((id) => body.businesses[id].translate)
       setSubmitted((s) => ({ ...s, ...Object.fromEntries(ids.map((id) => [id, clock.format(at)])) }))
-      if (trIds.length) setTranslating((t) => ({ ...t, ...Object.fromEntries(trIds.map((id) => [id, { at: at.toISOString(), kinds: body[id].translate?.kinds ?? [], local }])) }))
+      if (trIds.length) setTranslating((t) => ({ ...t, ...Object.fromEntries(trIds.map((id) => [id, { at: at.toISOString(), kinds: body.businesses[id].translate?.kinds ?? [], local }])) }))
       setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => !ids.includes(String(x.id)))))
       setOverOpen(null)
       setDraft(() => ({}))

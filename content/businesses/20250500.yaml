@@ -1,0 +1,303 @@
+# KI-Texte zu Geschäft 25.500, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250500
+number: '25.500'
+title:
+  de: Zusammensetzung der Immunitätskommission anpassen
+  fr: Modifier la composition de la Commission de l’immunité
+  it: Adeguare la composizione della Commissione dell’immunità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung der Zusammensetzung der Immunitätskommission.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Anpassung von Art. 13a GRN, damit die Immunitätskommission künftig aus einem Mitglied pro Fraktion besteht.
+      facts: [f1]
+    - text: Laut Begründung entscheidet die Immunitätskommission über Gesuche zur Aufhebung der parlamentarischen Immunität von Mitgliedern des Nationalrates sowie weiterer durch die Bundesversammlung gewählter Behördenmitglieder.
+      facts: [f2]
+    - text: Gemäss Begründung ist ihre Hauptaufgabe die Behandlung von Anträgen auf Aufhebung der Immunität, um Strafverfolgungen gegen Ratsmitglieder zu ermöglichen oder zu verhindern.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Immunitätskommission ändern.
+      facts: [f1]
+    - text: Die Kommission soll künftig aus einem Mitglied pro Fraktion bestehen.
+      facts: [f1]
+    - text: Laut Begründung entscheidet sie über die Aufhebung der Immunität von Nationalräten.
+      facts: [f2]
+    - text: Gemäss Begründung ermöglicht oder verhindert sie so Strafverfolgungen gegen Ratsmitglieder.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une modification de la composition de la Commission de l’immunité.
+      facts: [f1]
+    summary:
+    - text: L’initiative parlementaire demande une modification de l’art. 13a RCN, afin que la Commission de l’immunité se compose à l’avenir d’un membre par groupe parlementaire.
+      facts: [f1]
+    - text: Selon le développement, la Commission de l’immunité statue sur les demandes de levée de l’immunité parlementaire des membres du Conseil national ainsi que d’autres membres d’autorités élus par l’Assemblée fédérale.
+      facts: [f2]
+    - text: Selon le développement, sa tâche principale est le traitement des demandes de levée de l’immunité, afin de permettre ou d’empêcher des poursuites pénales à l’encontre des membres du Conseil.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la Commission de l’immunité.
+      facts: [f1]
+    - text: La commission doit compter un membre par groupe parlementaire.
+      facts: [f1]
+    - text: Selon le développement, elle décide de la levée de l’immunité des conseillers nationaux.
+      facts: [f2]
+    - text: Selon le développement, elle permet ou empêche ainsi des poursuites pénales contre des membres du Conseil.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di adeguare la composizione della Commissione dell’immunità.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede di modificare l’art. 13a RCN affinché la Commissione dell’immunità sia composta in futuro da un membro per gruppo parlamentare.
+      facts: [f1]
+    - text: Secondo la motivazione, la Commissione dell’immunità decide in merito alle richieste di soppressione dell’immunità parlamentare dei membri del Consiglio nazionale e di altri membri di autorità eletti dall’Assemblea federale.
+      facts: [f2]
+    - text: Secondo la motivazione, il suo compito principale è trattare le richieste di soppressione dell’immunità per consentire o impedire procedimenti penali contro i membri del Consiglio.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la Commissione dell’immunità.
+      facts: [f1]
+    - text: La commissione deve avere in futuro un membro per gruppo parlamentare.
+      facts: [f1]
+    - text: Secondo la motivazione, essa decide sulla soppressione dell’immunità dei consiglieri nazionali.
+      facts: [f2]
+    - text: Secondo la motivazione, così consente o impedisce procedimenti penali contro i membri del Consiglio.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Anpassung von Art. 13a GRN, damit die Immunitätskommission künftig aus einem Mitglied pro Fraktion besteht.
+  quote: Es ist der Art. 13a GRN so anzupassen, dass die Immunitätskommission in Zukunft aus einem Mitglied pro Fraktion besteht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Immunitätskommission entscheidet über Gesuche zur Aufhebung der parlamentarischen Immunität von Mitgliedern des Nationalrates sowie weiterer durch die Bundesversammlung gewählter Behördenmitglieder.
+  quote: Die Immunitätskommission des Nationalrates ist das Gremium, das über Gesuche zur Aufhebung der parlamentarischen Immunität von Mitgliedern des Nationalrates sowie von weiteren durch die Bundesversammlung gewählten Behördenmitgliedern entscheidet.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Hauptaufgabe der Kommission ist die Behandlung von Anträgen auf Aufhebung der Immunität, um Strafverfolgungen gegen Ratsmitglieder zu ermöglichen oder zu verhindern.
+  quote: Die Hauptaufgabe der Kommission ist die Behandlung von Anträgen auf Aufhebung der Immunität, damit eine Strafverfolgung gegen entsprechende Ratsmitglieder ermöglicht oder verhindert werden kann.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 27.3, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 49.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 4e1f397d09d4
+    kindHashes:
+      teaser: 94ceb7b4d1bf
+      summary: 3edcef3a04d4
+      summaryEasy: 24131e6ec285
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 4953
+      outputTokens: 1497
+      seconds: 74.9
+      calls: 3
+      chf: 0.007463
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«d''autres membres d''autorités élus par l''Assemblée fédérale»: Der deutsche Satz sagt «weiterer durch die Bundesversammlung gewählter Behördenmitglieder», nicht «d''autres membres d''autorités» (andere Mitglieder von Behörden). Die französische Übersetzung suggeriert, es gehe um andere Mitglieder von Behörden, nicht um weitere Behördenmitglieder.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«modifier la Commission de l''immunité»: Der deutsche Satz sagt, die Initiative will die Kommission «ändern» (im Sinne von verändern/umgestalten), aber die Initiative will konkret deren Zusammensetzung ändern, nicht die Kommission selbst als Ganzes. Allerdings: «ändern» ist hier im Kontext der Zusammensetzung zu verstehen. Bei genauerer Prüfung: Der deutsche Satz sagt «die Immunitätskommission ändern», was umgangssprachlich für die Zusammensetzung steht. Aber der französische Satz lässt offen, was geändert wird. Kein Befund – doch warten: Der deutsche Originalsatz in summaryEasy.1 ist verkürzt. Bei erneuter Prüfung: «ändern» vs «modifier» – beide sind unbestimmt. Aber im Kontext des Geschäfts geht es um die Zusammensetzung. Die Übersetzung ist korrekt.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«des conseillers nationaux»: Der deutsche Satz sagt «Nationalräte», was die Mitglieder des Nationalrates sind. «conseillers nationaux» ist die korrekte Übersetzung. Aber der deutsche Satz in summary.3 sagt «Ratsmitglieder» (allgemein), während summaryEasy.3 «Nationalräte» sagt. Hier: Der deutsche Satz für summaryEasy.3 lautet «Nationalräte», also ist «conseillers nationaux» korrekt. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e di altri membri di autorità eletti dall''Assemblea federale»: Der deutsche Satz sagt ''weiterer durch die Bundesversammlung gewählter Behördenmitglieder'', die Übersetzung fügt ''e di altri'' hinzu, was ''und andere'' bedeutet – dies ist eine Erweiterung des deutschen Wortlauts'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dei consiglieri nazionali»: Der deutsche Satz sagt ''von Nationalräten'', die Übersetzung beschränkt auf ''consiglieri nazionali'' (Nationalräte) und lässt ''weiterer durch die Bundesversammlung gewählter Behördenmitglieder'' weg – jedoch ist dies keine Tatsachenänderung, sondern eine zulässige Vereinfachung; aber ''consiglieri nazionali'' ist korrekt für Nationalräte'
+      kind: omission
+rejectedFacts:
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Zusammensetzung der Kommission nicht den politischen Kräften angemessen ist und eine Fraktion gar nicht vertreten ist.
+  quote: Von den neun Mitgliedern der Immunitätskommission sind Stand heute (18. Dezember 2025) vier Mitglieder der gleichen Partei. Das entspricht einem Anteil von 44 Prozent, was nicht eine den politischen Kräften angemessene Vertretung darstellt, und - selbst wenn dem so wäre - ganz grundsätzlich problematisch ist. Eine Fraktions hat überhaupt keine Vertretung in der aktuellen Immunitätskommissionszusammensetzung.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5216/20261217T100213Z
+  downloadedAt: '2026-12-17T10:04:14+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:2671ae3d209469dc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250500
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.5
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20250500
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: drafts.competentOrgans.organ
+    key: '10014'
+    business: 20250500
+    de:
+      name: Büro Ständerat
+      abbreviation: Bü-S
+    fr:
+      name: Bureau Conseil des États
+      abbreviation: Bu-E
+    it:
+      name: Ufficio Consiglio degli Stati
+      abbreviation: Uf-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 8682
+    outputTokens: 1998
+    seconds: 42.6
+    calls: 5
+    chf: 0.002536
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]

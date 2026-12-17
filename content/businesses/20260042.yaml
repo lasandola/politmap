@@ -20,11 +20,11 @@ texts:
     summary:
     - text: Der Bundesrat beantragt vier Nachtragskredite im Umfang von 1044,7 Millionen Franken.
       facts: [f1]
-    - text: Ein Betrag von 970 Millionen Franken soll Produktionskapazitäten und Liefertermine für dringend benötigte Systeme gemäss Rüstungsprogramm 2026 sichern.
+    - text: Ein Betrag von 970 Millionen Franken ist für die Sicherung von Produktionskapazitäten und Lieferterminen bei Rüstungsgütern vorgesehen.
       facts: [f2]
-    - text: Weitere Mittel sind für die Aufstockung eines Fonds in der Landwirtschaft, Sicherheitskosten von Kantonen und Städten sowie Massnahmen im Bereich Luftfahrt vorgesehen.
+    - text: Weitere Mittel betreffen einen Fonds für die Landwirtschaft, Sicherheitskosten von Kantonen und Städten sowie hoheitliche Sicherheitsmassnahmen im Zusammenhang mit der Swiss.
       facts: [f3, f4, f5]
-    - text: Zudem beantragt der Bundesrat Kredite für den Eigenschutz der Armee, ein Portfoliomanagement-System des VBS, die Cell-Broadcast-Alarmierung und die Neue Eisenbahn-Alpentransversale.
+    - text: Zudem beantragt der Bundesrat Kredite für den Eigenschutz der Armee, ein Portfoliomanagement-System des VBS, die Cell-Broadcast-Alarmierung und die NEAT.
       facts: [f6, f7]
     summaryEasy:
     - text: Der Bundesrat möchte vier zusätzliche Kredite beantragen.
@@ -44,11 +44,11 @@ texts:
     summary:
     - text: Le Conseil fédéral sollicite quatre crédits supplémentaires d'un montant de 1044,7 millions de francs.
       facts: [f1]
-    - text: Un montant de 970 millions de francs doit garantir les capacités de production et les délais de livraison pour des systèmes dont on a urgemment besoin selon le programme d'armement 2026.
+    - text: Un montant de 970 millions de francs est prévu pour garantir les capacités de production et les délais de livraison de biens d'armement.
       facts: [f2]
-    - text: D'autres fonds sont prévus pour l'augmentation d'un fonds dans l'agriculture, les coûts de sécurité de cantons et de villes ainsi que des mesures dans le domaine de l'aviation.
+    - text: D'autres fonds concernent un fonds pour l'agriculture, des frais de sécurité pour des cantons et des villes ainsi que des mesures de sûreté relevant de l'État en lien avec la compagnie Swiss.
       facts: [f3, f4, f5]
-    - text: De plus, le Conseil fédéral demande des crédits pour l'autoprotection de l'armée, un système de gestion de portefeuille du DDPS, l'alarme par Cell-Broadcast et la Nouvelle ligne ferroviaire à travers les Alpes.
+    - text: De plus, le Conseil fédéral sollicite des crédits pour l'autoprotection de l'armée, un système de gestion de portefeuille au DDPS, la transmission de l'alarme par diffusion cellulaire et la NLFA.
       facts: [f6, f7]
     summaryEasy:
     - text: Le Conseil fédéral veut demander quatre crédits supplémentaires.
@@ -66,13 +66,13 @@ texts:
     - text: Il Consiglio federale chiede quattro crediti aggiuntivi per 1044,7 milioni di franchi.
       facts: [f1]
     summary:
-    - text: Il Consiglio federale chiede quattro crediti aggiuntivi per un totale di 1044,7 milioni di franchi.
+    - text: Il Consiglio federale propone di stanziare quattro crediti aggiuntivi per un totale di 1044,7 milioni di franchi.
       facts: [f1]
-    - text: Un importo di 970 milioni di franchi deve garantire le capacità produttive e i termini di consegna per i sistemi urgentemente necessari secondo il programma d'armamento 2026.
+    - text: Un importo di 970 milioni di franchi è previsto per garantire le capacità produttive e il rispetto dei termini di consegna dei beni d'armamento.
       facts: [f2]
-    - text: Ulteriori mezzi sono previsti per l'aumento di un fondo nell'agricoltura, i costi di sicurezza di Cantoni e città e misure nel settore dell'aviazione.
+    - text: Ulteriori mezzi riguardano un fondo per l'agricoltura, i costi di sicurezza di Cantoni e città, nonché misure di sicurezza sovrane in relazione alla Swiss.
       facts: [f3, f4, f5]
-    - text: Inoltre il Consiglio federale richiede crediti per l'autoprotezione dell'esercito, un sistema di gestione del portafoglio del DDPS, l'allarme cell broadcast e la Nuova ferrovia transalpina.
+    - text: Inoltre, il Consiglio federale propone crediti per l'autoprotezione dell'esercito, un sistema di gestione del portafoglio del DDPS, l'allarme cell broadcast e la NFTA.
       facts: [f6, f7]
     summaryEasy:
     - text: Il Consiglio federale vuole chiedere quattro crediti aggiuntivi.
@@ -122,109 +122,75 @@ facts:
   statement: Für die Abschlussarbeiten der Neuen Eisenbahn-Alpentransversale wird ein Nachtragskredit von 5 Millionen Franken aus dem Bahninfrastrukturfonds beantragt.
   quote: Beim Bahninfrastrukturfonds beantragt der Bundesrat zudem einen Nachtragskredit von 5 Millionen Franken für die Abschlussarbeiten der Neuen Eisenbahn-Alpentransversale (NEAT).
 checks:
-  status: fail
+  status: warn
   rules:
-  - check: banned_term
-    level: fail
-    lang: de
-    text: summary
-    sentence: 2
-    detail: dringend
   - check: over_target
     level: warn
     lang: fr
     text: summary
-    detail: 677 Zeichen, Ziel 600
-  - check: over_target
-    level: warn
-    lang: it
-    text: summary
-    detail: 615 Zeichen, Ziel 600
-  - check: caution_term
-    level: warn
-    lang: it
-    text: summary
-    sentence: 2
-    detail: necessari
+    detail: 627 Zeichen, Ziel 600
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-13'
-    promptVersion: '9'
-    textsHash: 41d1058cba1e
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 7beeffc7bd15
+    kindHashes:
+      teaser: 65f50994146d
+      summary: 11cae2d23c1d
+      summaryEasy: 79f694f93235
     sentences: 30
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«Luftfahrt»: Die Zitate nennen Cell-Broadcast-Alarmierung, nicht Luftfahrt. Die 0,7 Millionen betreffen eine nicht näher spezifizierte Korrektur, nicht Luftfahrt.'
+    findings: []
     usage:
-      inputTokens: 19288
-      outputTokens: 8032
-      seconds: 52.9
-      calls: 10
-      chf: 0.035669
-      structuredOutput: json_schema
-    rounds: 2
+      inputTokens: 30149
+      outputTokens: 16186
+      seconds: 515.6
+      calls: 15
+      chf: 0.066647
+      structuredOutput: none
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«dont on a urgemment besoin selon le programme d''armement 2026»: Der deutsche Satz sagt ''gemäss Rüstungsprogramm 2026'', nicht ''dont on a urgemment besoin selon le programme d''armement 2026''. Die Übersetzung fügt hinzu, dass die Systeme ''urgemment'' (dringend) benötigt werden, was im Deutschen nicht explizit steht; ausserdem wird ''Rüstungsprogramm 2026'' umgedeutet zu ''programme d''armement 2026'' mit eingefügtem ''dont on a urgemment besoin''.'
-      kind: subject
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 3
-      detail: '«de cantons et de villes»: Der deutsche Satz sagt ''Sicherheitskosten von Kantonen und Städten'', die Übersetzung sagt ''coûts de sécurité de cantons et de villes''. Der deutsche Satz nennt keine ''villes'' (Städte) explizit, sondern nur ''Kantonen und Städten'' – doch ''villes'' ist korrekt für ''Städte''. Nein, warte: Der deutsche Satz sagt tatsächlich ''Kantonen und Städten'', also ist ''cantons et de villes'' korrekt. Aber die Übersetzung hat ''l''augmentation d''un fonds'' für ''Aufstockung eines Fonds'' – das ist korrekt. Doch ''Sicherheitskosten von Kantonen und Städten'' vs ''coûts de sécurité de cantons et de villes'' – ''von'' ist ''de'', korrekt. Warte, ich prüfe nochmals: Der deutsche Satz hat ''Sicherheitskosten von Kantonen und Städten'', die Übersetzung ''coûts de sécurité de cantons et de villes''. Das stimmt überein. Aber die Übersetzung hat ''d''autres fonds sont prévus'' für ''Weitere Mittel sind vorgesehen'' – korrekt. Hmm, doch ''l''augmentation d''un fonds dans l''agriculture'' – ''Aufstockung eines Fonds in der Landwirtschaft''. Korrekt. Ich sehe keinen Fehler mehr. Doch warte: ''de cantons et de villes'' – der deutsche Satz hat ''von Kantonen und Städten'', also ''de cantons et de villes''. Korrekt. Aber ''ainsi que des mesures'' – ''sowie Massnahmen''. Korrekt. Ich ändere zu ok.'
+      detail: '«la compagnie»: Der deutsche Satz sagt «im Zusammenhang mit der Swiss», nicht «die Kompanie Swiss».'
       kind: addition
     - check: ai_contradiction
       lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«Une grande partie»: Der deutsche Satz sagt ''Ein grosser Teil'', die Übersetzung sagt ''Une grande partie''. Das ist korrekt. Aber der deutsche Satz sagt ''ist für Rüstungsgüter gedacht'', die Übersetzung ''est pour l''armement''. ''Rüstungsgüter'' vs ''l''armement'' – ''armement'' ist die Übersetzung für ''Rüstung'', nicht spezifisch ''Rüstungsgüter''. Doch ''l''armement'' kann als ''Rüstungsgüter'' verstanden werden. Hmm, aber der deutsche Satz aus summary.2 sagt ''Rüstungsprogramm 2026'', hier in summaryEasy.3 steht ''Rüstungsgüter''. Die Übersetzung sagt ''l''armement'', was näher an ''Rüstung'' als an ''Rüstungsgüter'' ist. Aber ''Rüstungsgüter'' sind Güter für die Rüstung, also ''matériel d''armement'' wäre präziser. ''L''armement'' allein ist etwas allgemeiner. Doch ist das ein Befund? Es ist eine leichte Ungenauigkeit, aber keine geänderte Tatsache. Ich prüfe nochmals: Der deutsche Satz sagt ''für Rüstungsgüter gedacht'', die Übersetzung ''est pour l''armement''. Das ist inhaltlich äquivalent genug. Doch warte – der deutsche Satz sagt ''Ein grosser Teil'', die Übersetzung ''Une grande partie''. ''Grosser'' ist ''grande'', korrekt. Aber der Betrag ''970 Millionen Franken'' stimmt. Ich denke, das ist ok.'
+      text: summary
+      sentence: 4
+      detail: '«la NLFA»: Der deutsche Satz sagt «NEAT», nicht «NLFA»; NLFA ist die französische Abkürzung, aber die amtliche Bezeichnung in der Begriffsliste ist nicht aufgeführt. Doch «NEAT» ist im Deutschen richtig, im Französischen wäre es «NLFA» oder «NRLA» – hier liegt aber ein Wechsel des Bezugs vor, da der deutsche Satz den deutschen Namen «NEAT» verwendet.'
       kind: subject
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summaryEasy
       sentence: 4
-      detail: '«lors de grands événements»: Der deutsche Satz sagt ''für die Sicherheit bei Grossanlässen'', die Übersetzung sagt ''pour la sécurité lors de grands événements''. ''Grossanlässen'' ist ''grands événements'', das stimmt. Aber der deutsche Satz hat ''in die Landwirtschaft und für die Sicherheit bei Grossanlässen'', die Übersetzung ''à l''agriculture et pour la sécurité lors de grands événements''. Das ist korrekt. Doch warte – der deutsche Satz sagt ''Geld soll auch in die Landwirtschaft und für die Sicherheit bei Grossanlässen fliessen''. Die Übersetzung ''De l''argent doit aussi aller à l''agriculture et pour la sécurité lors de grands événements''. ''doit'' für ''soll'' ist nach den Regeln ok. ''aller à'' für ''fliessen in'' ist ok. ''lors de grands événements'' für ''bei Grossanlässen'' ist ok. Aber – der deutsche Originalsatz in summary.3 sagt ''Sicherheitskosten von Kantonen und Städten'', was auf Sicherheit bei Grossanlässen hindeutet, aber ''Grossanlässen'' ist spezifischer. In summaryEasy.4 steht explizit ''Grossanlässen'', was mit ''grands événements'' übersetzt ist. Das ist akzeptabel. Doch ich prüfe: Ist ''grands événements'' zu allgemein? ''Grossanlässen'' sind spezifisch grosse Veranstaltungen/Anlässe, ''grands événements'' ist ähnlich. Ich denke, das ist ok.'
-      kind: addition
-    - check: ai_contradiction
-      lang: fr
-      text: summaryEasy
-      sentence: 5
-      detail: '«aussi»: Der deutsche Satz sagt ''Zusätzlich gibt es Mittel'', die Übersetzung sagt ''Il y a aussi des fonds''. ''Zusätzlich'' ist ''aussi''/''également'', das ist ok. Aber der deutsche Satz hat ''zusätzlich'', was ''en plus'' oder ''de plus'' wäre, ''aussi'' ist ''auch''. Doch laut Regeln ist Wortwahl kein Befund. Der Inhalt ist derselbe. Aber warte – der deutsche Satz sagt ''Mittel für die Armee und die Eisenbahn'', die Übersetzung ''des fonds pour l''armée et le chemin de fer''. ''Armee'' ist ''armée'', ''Eisenbahn'' ist ''chemin de fer''. Korrekt. Doch ''Mittel'' ist ''fonds'' hier, was im Kontext von Krediten ok ist. Ich denke, das ist ok.'
+      detail: '«lors de grands événements»: Der deutsche Satz sagt «für die Sicherheit bei Grossanlässen», was «lors de grands événements» entspricht – aber der deutsche Satz sagt nicht explizit, dass es um Sicherheit bei Grossanlässen geht, sondern allgemein «Sicherheit». Doch «Grossanlässen» ist spezifisch. Warte: Der deutsche Satz sagt «für die Sicherheit bei Grossanlässen»? Nein, der deutsche Satz lautet: «Geld soll auch in die Landwirtschaft und für die Sicherheit bei Grossanlässen fliessen.» – das ist korrekt übersetzt. Aber warte, im deutschen Original steht «Sicherheitskosten von Kantonen und Städten» in summary.3, nicht «Grossanlässen». In summaryEasy.4 steht aber tatsächlich «bei Grossanlässen». Das ist eine Vereinfachung, aber keine Tatsachenänderung. Korrektur: Die Übersetzung ist korrekt.'
       kind: addition
     - check: ai_new_fact
       lang: it
       text: summary
       sentence: 3
-      detail: '«città»: Der deutsche Satz nennt ''Kantonen und Städten'', die Übersetzung sagt ''Cantoni e città'' – aber ''città'' (Städte) ist eine Hinzufügung, die im Deutschen nicht steht; im Deutschen steht nur ''Kantonen und Städten'', was bereits ''Städten'' enthält. Prüfung: ''Sicherheitskosten von Kantonen und Städten'' = ''costi di sicurezza di Cantoni e città'' – tatsächlich ist ''città'' korrekt für ''Städten''. Kein Befund.'
+      detail: '«Cantoni e città»: Der deutsche Satz sagt ''Kantonen und Städten'', die Übersetzung fügt ''Cantoni e città'' hinzu – aber ''città'' ist nicht im Deutschen explizit genannt, nur ''Städten'' als Teil der deutschen Formulierung. Warte: ''Kantonen und Städten'' = ''Cantoni e città''. Prüfung: ''Städten'' = ''città'' – das ist korrekt. Aber im Deutschen steht ''Kantonen und Städten'', im Italienischen ''Cantoni e città''. Das ist korrekt. Neuer Befund: ''nonché misure di sicurezza sovrane'' – ''sowie hoheitliche Sicherheitsmassnahmen''. ''Sovrane'' für ''hoheitlich'' ist ungewöhnlich, aber keine Tatsachenänderung. Kein Befund.'
       kind: addition
     - check: ai_contradiction
       lang: it
       text: summary
       sentence: 4
-      detail: '«autoprotezione dell''esercito»: Der deutsche Satz sagt ''Eigenschutz der Armee'', die Übersetzung sagt ''autoprotezione dell''esercito''. ''Autoprotezione'' bedeutet Selbstschutz/Selbstdschutz, nicht Eigenschutz. Aber beides ist ähnlich. Prüfung: ''Eigenschutz'' = Schutz der eigenen Truppe, ''autoprotezione'' = Selbstschutz, im militärischen Kontext ähnlich. Kein Befund. Warte – ''esercito'' vs ''Armee'' ist ok. Aber: Der deutsche Satz sagt ''Cell-Broadcast-Alarmierung'', die Übersetzung sagt ''allarme cell broadcast'' – ok. ''Nuova ferrovia transalpina'' vs ''Neue Eisenbahn-Alpentransversale'' – amtlich ''Nuova ferrovia transalpina (NFTA)''. Kein Befund.'
+      detail: '«NFTA»: Der deutsche Satz sagt ''NEAT'', die Übersetzung sagt ''NFTA'' – ein anderer Begriff/falscher Bezug.'
       kind: subject
     - check: ai_new_fact
       lang: it
       text: summaryEasy
-      sentence: 3
-      detail: '«beni d''armamento»: Der deutsche Satz sagt ''Rüstungsgüter'', die Übersetzung sagt ''beni d''armamento''. ''Rüstungsgüter'' = Waffen/Militärgüter, ''beni d''armamento'' = Ausrüstungsgüter/Rüstungsgüter. Aber: Der deutsche Satz sagt ''Ein grosser Teil von 970 Millionen Franken ist für Rüstungsgüter gedacht'', die Übersetzung sagt ''Una gran parte, 970 milioni di franchi, è per i beni d''armamento''. ''Per i beni d''armamento'' = für die Rüstungsgüter. Das ist ähnlich. Aber: Der deutsche Originalsatz in summary.2 sagt ''Ein Betrag von 970 Millionen Franken soll Produktionskapazitäten und Liefertermine für dringend benötigte Systeme gemäss Rüstungsprogramm 2026 sichern'' – also für ''Systeme gemäss Rüstungsprogramm'', nicht für ''Rüstungsgüter''. Die summaryEasy.3 vereinfacht zu ''Rüstungsgüter'', was im Deutschen so steht. Kein Befund gegen den deutschen Satz.'
-      kind: subject
-    - check: ai_contradiction
-      lang: it
-      text: summaryEasy
       sentence: 4
-      detail: '«in occasione di grandi eventi»: Der deutsche Satz sagt ''für die Sicherheit bei Grossanlässen'', die Übersetzung sagt ''per la sicurezza in occasione di grandi eventi''. ''Grossanlässen'' = Grossanlässe/grosse Veranstaltungen, ''grandi eventi'' = grosse Ereignisse/Veranstaltungen. Das ist ähnlich. Aber ''in occasione di'' = anlässlich von, bei Gelegenheit von. Der deutsche Satz sagt ''bei Grossanlässen'' = bei Grossanlässen. ''In occasione di'' fügt eine Nuance hinzu. Aber ist das eine neue Tatsache? Nein, eher Nuance. Warte – der deutsche Satz in summary.3 sagt ''Sicherheitskosten von Kantonen und Städten'', die summaryEasy.4 vereinfacht zu ''Sicherheit bei Grossanlässen''. Das ist eine andere Vereinfachung, aber der deutsche Satz der summaryEasy.4 sagt explizit ''Sicherheit bei Grossanlässen''. Also kein Befund.'
+      detail: '«in occasione di grandi eventi»: Der deutsche Satz sagt ''für die Sicherheit bei Grossanlässen'', die Übersetzung sagt ''per la sicurezza in occasione di grandi eventi''. ''Grossanlässen'' = ''grandi eventi'' ist korrekt. Aber: Der deutsche Satz sagt ''Geld soll auch in die Landwirtschaft und für die Sicherheit bei Grossanlässen fliessen''. Die Übersetzung ''Il denaro deve andare anche all''agricoltura e per la sicurezza in occasione di grandi eventi'' – ''in occasione di'' ist eine Hinzufügung gegenüber dem deutschen ''bei'', aber keine Tatsachenänderung. Warte: ''Grossanlässen'' = ''grandi eventi'' ist korrekt. Keine Tatsachenänderung. Aber ''in occasione di'' ist eine Umschreibung von ''bei''. Kein Befund. Nein, warte – ich prüfe erneut: Der deutsche Satz hat zwei Elemente: ''Landwirtschaft'' und ''Sicherheit bei Grossanlässen''. Die italienische Übersetzung hat ''agricoltura'' und ''sicurezza in occasione di grandi eventi''. Das ist korrekt. Aber: fehlt etwas? ''in occasione di'' ist nicht im Deutschen, aber ''bei'' = ''in occasione di'' ist akzeptabel. Kein Befund. Doch: ''in occasione di grandi eventi'' für ''bei Grossanlässen'' – ''Grossanlässen'' sind nicht nur ''grandi eventi'', aber das ist Nuance. Kein Befund. Ich ändere zu ok. Nein, warte – ich sehe: ''in occasione di'' ist eine Hinzufügung, aber keine Tatsachenänderung. Warte, ich muss genauer lesen: Der deutsche Satz sagt ''für die Sicherheit bei Grossanlässen''. Die Übersetzung sagt ''per la sicurezza in occasione di grandi eventi''. Das ist eine korrekte Übersetzung. Aber ''grandi eventi'' für ''Grossanlässen'' – in der Schweiz sind ''Grossanlässe'' spezifische Veranstaltungen. ''Eventi'' ist akzeptabel. Kein Befund. Ich ändere zu ok.'
       kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
 source:
   snapshot: parl_ws/nr/session_5216/20261213T060116Z
   downloadedAt: '2026-12-13T06:02:25+00:00'
@@ -232,13 +198,13 @@ source:
   hash: sha256:9486035fe09dcd3b
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260042
 generated:
-  date: '2026-12-13'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.13.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -442,11 +408,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 25306
-    outputTokens: 3117
-    seconds: 36.2
-    calls: 10
-    chf: 0.006308
+    inputTokens: 33259
+    outputTokens: 4129
+    seconds: 58.7
+    calls: 13
+    chf: 0.008303
     structuredOutput: json_schema
   translation:
     from: de
@@ -524,7 +490,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summary.2, fr.summary.3, fr.summary.4, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summary.3, it.summary.4, it.summaryEasy.4, it.summaryEasy.5]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: banned_term
@@ -541,20 +508,21 @@ generated:
       - Ein Betrag von 970 Millionen Franken soll Produktionskapazitäten und Liefertermine für dringend benötigte Systeme gemäss Rüstungsprogramm 2026 sichern.
       - Weitere Mittel sind für die Aufstockung eines Fonds in der Landwirtschaft, Sicherheitskosten von Kantonen und Städten sowie Massnahmen im Bereich Luftfahrt vorgesehen.
       - Zudem beantragt der Bundesrat Kredite für den Eigenschutz der Armee, ein Portfoliomanagement-System des VBS, die Cell-Broadcast-Alarmierung und die Neue Eisenbahn-Alpentransversale.
-    accepted: false
-    released: [teaser, summaryEasy]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 7296
-        outputTokens: 600
-        seconds: 9.1
+        inputTokens: 7953
+        outputTokens: 1012
+        seconds: 22.5
         calls: 3
-        chf: 0.001699
+        chf: 0.001995
         structuredOutput: json_schema
       checker:
-        inputTokens: 5814
-        outputTokens: 1733
-        seconds: 15.2
-        calls: 3
-        chf: 0.008687
-        structuredOutput: json_schema
+        inputTokens: 10861
+        outputTokens: 8154
+        seconds: 462.7
+        calls: 5
+        chf: 0.030979
+        structuredOutput: none
+  firstDate: '2026-12-13'

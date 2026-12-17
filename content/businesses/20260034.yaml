@@ -188,11 +188,11 @@ checks:
       sentence: 3
       detail: '«um die Verteidigungsfähigkeit zu stärken»: Das Zitat nennt als Grund die Erfahrungssammlung und Stärkung der Verteidigungsfähigkeit durch die Mission, nicht dass die Verstärkung selbst der Zweck ist, um die Verteidigungsfähigkeit zu stärken.'
     usage:
-      inputTokens: 18081
-      outputTokens: 3677
-      seconds: 30.6
-      calls: 9
-      chf: 0.02188
+      inputTokens: 26301
+      outputTokens: 5247
+      seconds: 69.0
+      calls: 13
+      chf: 0.031522
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
@@ -335,11 +335,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 22827
-    outputTokens: 3117
-    seconds: 51.0
-    calls: 10
-    chf: 0.005812
+    inputTokens: 30315
+    outputTokens: 4031
+    seconds: 65.2
+    calls: 13
+    chf: 0.007675
     structuredOutput: json_schema
   translation:
     from: de
@@ -357,7 +357,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summary.3, it.summary.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -374,16 +375,16 @@ generated:
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 6947
-        outputTokens: 920
-        seconds: 16.1
+        inputTokens: 7488
+        outputTokens: 914
+        seconds: 14.2
         calls: 3
-        chf: 0.001757
+        chf: 0.001863
         structuredOutput: json_schema
       checker:
-        inputTokens: 6022
-        outputTokens: 1047
-        seconds: 10.2
-        calls: 3
-        chf: 0.006754
+        inputTokens: 8220
+        outputTokens: 1570
+        seconds: 38.4
+        calls: 4
+        chf: 0.009642
         structuredOutput: json_schema

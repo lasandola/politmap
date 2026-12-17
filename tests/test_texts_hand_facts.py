@@ -1,4 +1,4 @@
-"""Handtext mit markierten Belegen (config/texts.yaml 0.19.7, docs/texte.md «Entwurf übernehmen»):
+"""Handtext mit markierten Belegen (config/texts.yaml 0.20.1, docs/texte.md «Entwurf übernehmen»):
 neue Belege im Entwurf (facts), Sätze anhängen, error fällt mit Handtext weg, amtlicher Text pro
 Session für das Dashboard (dashboard --sources) und der Ablauf «de von Hand schreiben, fr und it
 per Häkchen übersetzen» für ein Geschäft ohne Text. Nur erfundene Texte und Attrappen, keine

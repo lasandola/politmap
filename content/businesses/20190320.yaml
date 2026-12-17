@@ -164,6 +164,18 @@ checks:
     text: summaryEasy
     sentence: 5
     detail: necessari
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «OFSP»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «OFSP»'
   ai:
     model:
       key: kimi-k2.6
@@ -378,11 +390,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 19463
-    outputTokens: 2713
-    seconds: 35.7
-    calls: 9
-    chf: 0.004978
+    inputTokens: 21573
+    outputTokens: 3219
+    seconds: 41.7
+    calls: 10
+    chf: 0.005602
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -434,7 +446,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -456,11 +469,11 @@ generated:
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 1935
-        outputTokens: 555
-        seconds: 8.9
+        inputTokens: 2110
+        outputTokens: 506
+        seconds: 6.0
         calls: 1
-        chf: 0.000609
+        chf: 0.000624
         structuredOutput: json_schema
       checker:
         inputTokens: 0

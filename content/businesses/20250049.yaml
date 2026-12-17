@@ -171,11 +171,11 @@ checks:
       sentence: 5
       detail: '«in zwölf Jahren auf 33 Millionen Franken»: Die Zitate sagen, der Bedarf beträgt zunächst 17 Millionen und steigt in den ersten zwölf Jahren auf 33 Millionen an, nicht dass er erst nach zwölf Jahren auf 33 Millionen steigt.'
     usage:
-      inputTokens: 19123
-      outputTokens: 6299
-      seconds: 74.4
-      calls: 10
-      chf: 0.030371
+      inputTokens: 26051
+      outputTokens: 10176
+      seconds: 236.1
+      calls: 13
+      chf: 0.046159
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
@@ -361,11 +361,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 23227
-    outputTokens: 3814
-    seconds: 47.9
-    calls: 10
-    chf: 0.006171
+    inputTokens: 30966
+    outputTokens: 5097
+    seconds: 66.4
+    calls: 13
+    chf: 0.008232
     structuredOutput: json_schema
   translation:
     from: de
@@ -407,7 +407,8 @@ generated:
     changedSentences: 5
     retranslated: [fr.summary.2, fr.summary.3, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summary.3, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary, summaryEasy]
     before:
     - check: ai_contradiction
@@ -434,16 +435,16 @@ generated:
     released: [teaser]
     usage:
       writer:
-        inputTokens: 7248
-        outputTokens: 1349
-        seconds: 16.8
+        inputTokens: 7739
+        outputTokens: 1283
+        seconds: 18.5
         calls: 3
-        chf: 0.001989
+        chf: 0.002061
         structuredOutput: json_schema
       checker:
-        inputTokens: 7233
-        outputTokens: 3037
-        seconds: 34.2
-        calls: 4
-        chf: 0.013451
+        inputTokens: 6928
+        outputTokens: 3877
+        seconds: 161.7
+        calls: 3
+        chf: 0.015788
         structuredOutput: json_schema

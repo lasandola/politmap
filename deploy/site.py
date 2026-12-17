@@ -130,9 +130,10 @@ def abruf(reports: list[dict], now: datetime | None = None) -> dict:
     reports: Berichte aus den Releases der Website. Aufgeführt sind nur Sessionen mit Status
     provisional (laufend oder noch ohne Schlusslauf). lastVote ist der späteste Beginn einer
     Abstimmung der Session (Zürcher Ortszeit wie im Export), null ohne Abstimmungen.
-    sessionTimes, checks und timezone stammen aus dem Export-Feld updates (config/schedule.yaml),
-    nicht aus diesem Code; fehlt checks (Release mit älterem Code), steht null, und der Auslöser
-    prüft nicht. Öffentlich lesbar: keine weiteren Angaben.
+    sessionTimes, weekly, checks und timezone stammen aus dem Export-Feld updates
+    (config/schedule.yaml), nicht aus diesem Code; fehlt checks (Release mit älterem Code), steht
+    null, und der Auslöser prüft nicht. weekly (Wochenlauf ausserhalb der Sessionen) braucht nur
+    die Statusseite der Redaktion. Öffentlich lesbar: keine weiteren Angaben.
     """
     now = now or datetime.now(UTC)
     updates: dict = {}
@@ -158,6 +159,7 @@ def abruf(reports: list[dict], now: datetime | None = None) -> dict:
         "generated": now.astimezone(UTC).replace(microsecond=0).isoformat(),
         "timezone": updates.get("timezone"),
         "sessionTimes": updates.get("duringSession"),
+        "weekly": updates.get("outsideSession"),
         "checks": updates.get("checks"),
         "sessions": sorted(sessions, key=lambda s: (s["council"], s["id"])),
     }

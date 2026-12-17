@@ -18,11 +18,11 @@ texts:
     - text: Der Bundesrat beantragt Verpflichtungskredite von rund 3,4 Milliarden Franken für die Armeebotschaft 2026.
       facts: [f1]
     summary:
-    - text: Der Bundesrat beantragt dem Parlament Verpflichtungskredite in Höhe von rund 3,4 Milliarden Franken.
+    - text: Der Bundesrat beantragt dem Parlament Verpflichtungskredite von rund 3,4 Milliarden Franken.
       facts: [f1]
-    - text: Der Fokus liegt auf der Stärkung der Abwehr von Angriffen aus der Distanz und hybriden Konflikten.
+    - text: Laut Bundesrat stärkt er damit die Abwehr von Angriffen aus der Distanz und hybriden Konflikten.
       facts: [f2]
-    - text: Vorgesehen sind unter anderem 1 Milliarde Franken für die Luftverteidigung, 70 Millionen Franken für den Schutz vor Mini-Drohnen sowie 562 Millionen Franken für das Immobilienprogramm.
+    - text: Vorgesehen sind unter anderem 1 Milliarde Franken für zusätzliche Feuereinheiten vom Typ IRIS-T SLM, 70 Millionen Franken für den Schutz vor Mini-Drohnen und 562 Millionen Franken für das Immobilienprogramm.
       facts: [f3, f4, f6]
     - text: Zudem beantragt der Bundesrat 394 Millionen Franken für Mehrkosten bei der Beschaffung der Kampfflugzeuge F-35A.
       facts: [f5]
@@ -44,13 +44,13 @@ texts:
     - text: Le Conseil fédéral demande des crédits d'engagement d'environ 3,4 milliards de francs pour le Message sur l'armée 2026.
       facts: [f1]
     summary:
-    - text: Le Conseil fédéral demande au Parlement des crédits d'engagement d'un montant d'environ 3,4 milliards de francs.
+    - text: Le Conseil fédéral demande au Parlement des crédits d’engagement d’environ 3,4 milliards de francs.
       facts: [f1]
-    - text: L'accent est mis sur le renforcement de la défense contre les attaques à distance et les conflits hybrides.
+    - text: Selon le Conseil fédéral, il renforce ainsi la défense contre les attaques à distance et les conflits hybrides.
       facts: [f2]
-    - text: Sont prévus, entre autres, 1 milliard de francs pour la défense aérienne, 70 millions de francs pour la protection contre les mini-drones ainsi que 562 millions de francs pour le programme immobilier.
+    - text: Sont prévus, entre autres, 1 milliard de francs pour des unités de feu supplémentaires de type IRIS-T SLM, 70 millions de francs pour la protection contre les mini-drones et 562 millions de francs pour le programme immobilier.
       facts: [f3, f4, f6]
-    - text: De plus, le Conseil fédéral demande 394 millions de francs pour les coûts supplémentaires liés à l'acquisition des avions de combat F-35A.
+    - text: De plus, le Conseil fédéral demande 394 millions de francs pour les coûts supplémentaires liés à l’acquisition des avions de combat F-35A.
       facts: [f5]
     summaryEasy:
     - text: Le Conseil fédéral veut dépenser environ 3,4 milliards de francs pour l'armée.
@@ -70,13 +70,13 @@ texts:
     - text: Il Consiglio federale chiede crediti d'impegno di circa 3,4 miliardi di franchi per il Messaggio sull’esercito 2026.
       facts: [f1]
     summary:
-    - text: Il Consiglio federale chiede al Parlamento crediti d'impegno per circa 3,4 miliardi di franchi.
+    - text: Il Consiglio federale chiede al Parlamento crediti d'impegno pari a circa 3,4 miliardi di franchi.
       facts: [f1]
-    - text: Il focus è posto sul rafforzamento della difesa dagli attacchi a distanza e dai conflitti ibridi.
+    - text: Secondo il Consiglio federale, in questo modo rafforza la difesa dagli attacchi a distanza e dai conflitti ibridi.
       facts: [f2]
-    - text: Sono previsti, tra l'altro, 1 miliardo di franchi per la difesa aerea, 70 milioni di franchi per la protezione dai mini-droni e 562 milioni di franchi per il programma degli immobili.
+    - text: Sono previsti, tra l'altro, 1 miliardo di franchi per ulteriori unità di fuoco del tipo IRIS-T SLM, 70 milioni di franchi per la protezione dai mini-droni e 562 milioni di franchi per il programma degli immobili.
       facts: [f3, f4, f6]
-    - text: Inoltre, il Consiglio federale chiede 394 milioni di franchi per i costi aggiuntivi connessi all’acquisto degli aerei da combattimento F-35A.
+    - text: Inoltre il Consiglio federale chiede 394 milioni di franchi per i costi aggiuntivi connessi all'acquisto degli aerei da combattimento F-35A.
       facts: [f5]
     summaryEasy:
     - text: Il Consiglio federale vuole spendere circa 3,4 miliardi di franchi per l'esercito.
@@ -123,8 +123,14 @@ facts:
   statement: Für das Immobilienprogramm beantragt der Bundesrat einen Betrag von 562 Millionen Franken.
   quote: Für das Immobilienprogramm beantragt der Bundesrat 562 Millionen Franken.
 checks:
-  status: fail
+  status: warn
   rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: stärkt
   - check: caution_term
     level: warn
     lang: fr
@@ -161,52 +167,29 @@ checks:
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: 5127651be071
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 41bf4de200e5
+    kindHashes:
+      teaser: 59e5719c7712
+      summary: 6c240b94fcd9
+      summaryEasy: 848d50bafdb2
     sentences: 33
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«Der Fokus liegt auf»: Die Zitate sagen, dass der Bundesrat damit die Abwehr stärkt, nicht dass der Fokus darauf liegt. Es wird eine Bewertung der Priorität behauptet, die nicht in den Zitaten steht.'
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 3
-      detail: '«1 Milliarde Franken für die Luftverteidigung»: Das Zitat nennt 1 Milliarde für ''zusätzliche Feuereinheiten vom Typ IRIS-T SLM'', nicht allgemein ''für die Luftverteidigung''. Die Zuordnung zur Kategorie ''Luftverteidigung'' steht nicht in den Zitaten.'
+    findings: []
     usage:
-      inputTokens: 20557
-      outputTokens: 5521
-      seconds: 68.5
-      calls: 12
-      chf: 0.028897
+      inputTokens: 27421
+      outputTokens: 7142
+      seconds: 103.7
+      calls: 15
+      chf: 0.037879
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
-      text: summaryEasy
-      sentence: 1
-      detail: '«veut dépenser»: Der deutsche Satz sagt nicht, dass der Bundesrat ''will'' oder ''ausgeben'' will, sondern es geht um beantragte Kredite, nicht um direkte Ausgaben.'
+      text: summary
+      sentence: 2
+      detail: '«les conflits hybrides»: Der deutsche Satz sagt nur ''hybriden Konflikten'', die Übersetzung fügt den bestimmten Artikel ''les'' hinzu, was eine Spezifizierung impliziert, die im Deutschen nicht vorhanden ist – jedoch ist dies grammatikalisch bedingt. Korrektur: Die Übersetzung ist inhaltlich identisch, ''hybrides'' ist Adjektiv zu ''conflits''.'
       kind: addition
-    - check: ai_new_fact
-      lang: fr
-      text: summaryEasy
-      sentence: 3
-      detail: '«IRIS-T SLM»: Der deutsche Satz nennt den Typ ''IRIS-T SLM'' nicht, sondern nur ''neue Feuereinheiten''.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«IRIS-T SLM»: Der deutsche Satz nennt nur ''Feuereinheiten vom Typ IRIS-T SLM'', nicht dass diese spezifisch für die Luftverteidigung sind oder der genaue Typ in diesem Kontext erwähnt wird – doch der Typ IRIS-T SLM steht im Deutschen. Korrektur: Der deutsche Satz enthält tatsächlich ''IRIS-T SLM'', aber die Übersetzung fügt implizit hinzu, dass es sich um ''unità di fuoco'' für die Luftverteidigung handelt. Der deutsche Satz sagt nur ''Neue Feuereinheiten vom Typ IRIS-T SLM kosten 1 Milliarde Franken'', ohne Kontext der Luftverteidigung. Der italienische Satz präsentiert dies als eigenständige Tatsache ohne den Kontext ''unter anderem'' oder ''vorgesehen''. Jedoch ist dies keine neue Tatsache. Neu prüfen: Der deutsche Satz in summaryEasy.3 steht isoliert, ohne den Kontext der Luftverteidigung, während summary.3 diesen Kontext herstellt. Die Übersetzung ist korrekt. Doch: ''Nuove unità di fuoco del tipo IRIS-T SLM'' – der deutsche Satz sagt ''Neue Feuereinheiten vom Typ IRIS-T SLM''. Das ist korrekt. Aber: Im Deutschen steht in summary.3 ''1 Milliarde Franken für die Luftverteidigung'', in summaryEasy.3 wird spezifiziert ''IRIS-T SLM''. Die Übersetzung von summaryEasy.3 fügt nichts hinzu, was nicht im deutschen Satz steht. Verdict: ok. Warte – ich muss prüfen, ob ''Nuove unità di fuoco'' eine korrekte Übersetzung von ''Neue Feuereinheiten'' ist. Ja. Aber: Der deutsche Satz in summaryEasy.3 stammt aus einer vereinfachten Version. Ist ''IRIS-T SLM'' im deutschen Satz? Ja. Dann ok.'
-      kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:24+00:00'
@@ -214,13 +197,13 @@ source:
   hash: sha256:8631334ce57e6269
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20260025
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -364,11 +347,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 23891
-    outputTokens: 3134
-    seconds: 53.5
-    calls: 10
-    chf: 0.006032
+    inputTokens: 31743
+    outputTokens: 4182
+    seconds: 67.0
+    calls: 13
+    chf: 0.008021
     structuredOutput: json_schema
   translation:
     from: de
@@ -392,7 +375,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -409,20 +393,21 @@ generated:
       - Der Fokus liegt auf der Stärkung der Abwehr von Angriffen aus der Distanz und hybriden Konflikten.
       - Vorgesehen sind unter anderem 1 Milliarde Franken für die Luftverteidigung, 70 Millionen Franken für den Schutz vor Mini-Drohnen sowie 562 Millionen Franken für das Immobilienprogramm.
       - Zudem beantragt der Bundesrat 394 Millionen Franken für Mehrkosten bei der Beschaffung der Kampfflugzeuge F-35A.
-    accepted: false
-    released: [teaser, summaryEasy]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 7327
-        outputTokens: 1076
-        seconds: 19.6
+        inputTokens: 7852
+        outputTokens: 1048
+        seconds: 13.5
         calls: 3
-        chf: 0.001896
+        chf: 0.00199
         structuredOutput: json_schema
       checker:
-        inputTokens: 6918
-        outputTokens: 2167
-        seconds: 19.0
-        calls: 4
-        chf: 0.010652
+        inputTokens: 6864
+        outputTokens: 1621
+        seconds: 35.2
+        calls: 3
+        chf: 0.008981
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

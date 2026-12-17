@@ -140,6 +140,36 @@ checks:
     text: summaryEasy
     sentence: 4
     detail: 16 Wörter, Ziel 15
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
   ai:
     model:
       key: kimi-k2.6
@@ -286,11 +316,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 23872
-    outputTokens: 2429
-    seconds: 37.8
-    calls: 11
-    chf: 0.005746
+    inputTokens: 25854
+    outputTokens: 2719
+    seconds: 45.4
+    calls: 12
+    chf: 0.006258
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -336,7 +366,8 @@ generated:
     changedSentences: 3
     retranslated: [fr.summary.2, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.2, it.summaryEasy.4, it.summaryEasy.5]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: ai_contradiction
@@ -351,20 +382,20 @@ generated:
       - Laut Begründung entstehen dem Bund jährliche Ausgaben von 124 Millionen Franken.
       - Der Bundesrat lehnt einen weiteren Ausbau der Nutzerfinanzierung ab.
       - Der Bundesrat beantragt die Ablehnung der Motion.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
     accepted: false
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 6413
-        outputTokens: 323
-        seconds: 4.8
-        calls: 3
-        chf: 0.001412
+        inputTokens: 1982
+        outputTokens: 290
+        seconds: 7.6
+        calls: 1
+        chf: 0.000512
         structuredOutput: json_schema
       checker:
-        inputTokens: 4699
-        outputTokens: 939
-        seconds: 11.4
-        calls: 3
-        chf: 0.005636
-        structuredOutput: json_schema
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

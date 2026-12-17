@@ -80,13 +80,33 @@ def totp(secret: str, at: float | None = None) -> str:
     return f"{value % 1_000_000:06d}"
 
 
-WORKFLOWS = ("inhalte.yml", "texte.yml", "zeitplan.yml")
+WORKFLOWS = (
+    "inhalte.yml",
+    "texte.yml",
+    "zeitplan.yml",
+    "deploy.yml",
+    "pruefen.yml",
+    "nachkontrolle.yml",
+    "audit.yml",
+)
 WORKFLOW = re.compile(r"/actions/workflows/([a-z]+\.yml)(/runs|/dispatches)?(\?.*)?$")
+RUN = re.compile(r"/actions/runs/(\d+)(/jobs|/rerun-failed-jobs)?(\?.*)?$")
 
 
 class FakeGitHub(BaseHTTPRequestHandler):
     dispatches: list[dict] = []  # Rumpf plus «workflow»
     runs: dict[str, list[dict]] = {}  # Läufe pro Workflow
+    # Seite Status: alle Läufe (api/actions/runs), Jobs pro Lauf, Issues, Artefakte, Referenzfälle
+    all_runs: list[dict] = []
+    jobs: dict[int, list[dict]] = {}
+    issues: list[dict] = []
+    artifacts: list[dict] = []
+    cases = ""
+    stoerungen = ""  # Inhalt von config/stoerungen.yaml
+    timelines: dict[int, list[dict]] = {}  # Verlauf pro Issue
+    broken: set[str] = set()  # Teile, die mit 500 antworten («issues», «artifacts» …)
+    reruns: list[int] = []
+    gets: list[str] = []  # alle GET-Pfade (Zwischenspeicher)
     token = "gut"
 
     def log_message(self, *args):
@@ -99,29 +119,72 @@ class FakeGitHub(BaseHTTPRequestHandler):
         m = WORKFLOW.search(self.path)
         return (m.group(1), m.group(2) or "") if m and m.group(1) in WORKFLOWS else (None, None)
 
+    def _send(self, status: int, body: bytes = b""):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
+        FakeGitHub.gets.append(self.path)
         if not self._ok_token():
             self.send_response(401)
             self.end_headers()
             return
         workflow, rest = self._workflow()
+        path = urllib.parse.urlsplit(self.path).path
+        run = RUN.search(path)
+        part = next((p for p in FakeGitHub.broken if f"/{p}" in path), None)
+        if part:
+            self._send(500)
+            return
         if workflow and rest == "":
             body = b'{"state":"active"}'
         elif workflow and rest == "/runs":
             body = json.dumps({"workflow_runs": FakeGitHub.runs.get(workflow, [])}).encode()
+        elif path.endswith("/actions/runs"):
+            body = json.dumps({"workflow_runs": FakeGitHub.all_runs}).encode()
+        elif run and run.group(2) == "/jobs":
+            body = json.dumps({"jobs": FakeGitHub.jobs.get(int(run.group(1)), [])}).encode()
+        elif run and not run.group(2):
+            found = [
+                r
+                for r in [*FakeGitHub.all_runs, *sum(FakeGitHub.runs.values(), [])]
+                if r.get("id") == int(run.group(1))
+            ]
+            if not found:
+                self._send(404, b"{}")
+                return
+            body = json.dumps(found[0]).encode()
+        elif path.endswith("/issues"):
+            body = json.dumps(FakeGitHub.issues).encode()
+        elif m := re.search(r"/issues/(\d+)/timeline$", path):
+            body = json.dumps(FakeGitHub.timelines.get(int(m.group(1)), [])).encode()
+        elif path.endswith("/actions/artifacts"):
+            body = json.dumps({"artifacts": FakeGitHub.artifacts}).encode()
+        elif path.endswith(
+            ("/contents/checks/reference/cases.yaml", "/contents/config/stoerungen.yaml")
+        ):
+            text = FakeGitHub.cases if path.endswith("cases.yaml") else FakeGitHub.stoerungen
+            content = base64.b64encode(text.encode()).decode()
+            body = json.dumps(
+                {"content": "\n".join(content[i : i + 60] for i in range(0, len(content), 60))}
+            ).encode()
         else:
             self.send_response(404)
             self.end_headers()
             return
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.end_headers()
-        self.wfile.write(body)
+        self._send(200, body)
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(length) or b"{}")
         workflow, rest = self._workflow()
+        run = RUN.search(self.path)
+        if self._ok_token() and run and run.group(2) == "/rerun-failed-jobs":
+            FakeGitHub.reruns.append(int(run.group(1)))
+            self._send(201, b"{}")
+            return
         if not self._ok_token() or rest != "/dispatches":
             self.send_response(401)
             self.end_headers()
@@ -143,6 +206,9 @@ def site(tmp_path):
     threading.Thread(target=github.serve_forever, daemon=True).start()
     FakeGitHub.dispatches = []
     FakeGitHub.runs = {}
+    FakeGitHub.all_runs, FakeGitHub.jobs, FakeGitHub.issues, FakeGitHub.artifacts = [], {}, [], []
+    FakeGitHub.cases, FakeGitHub.broken, FakeGitHub.reruns, FakeGitHub.gets = "", set(), [], []
+    FakeGitHub.stoerungen, FakeGitHub.timelines = "", {}
     web = tmp_path / "httpdocs"
     shutil.copytree(ROOT / "deploy" / "redaktion", web / "redaktion")
     (web / "redaktion" / "editor.html").write_text("<!doctype html><title>Editor</title>", "utf-8")
@@ -582,6 +648,339 @@ def test_ki_dashboard(site):
         ("KI-Texte", "läuft"),
     ]
     assert Client(base).request("/redaktion/api/laeufe")[0] == 401
+
+
+def gh_run(run_id, workflow, conclusion="success", created="2026-12-17T07:00:00Z", **extra):
+    """Lauf im Format der API: Felder, die der Zugang liest, und Fremdes zum Wegschneiden."""
+    status = extra.pop("status", "completed")
+    return {
+        "id": run_id,
+        "name": extra.pop("name", workflow.removesuffix(".yml").capitalize()),
+        "display_title": extra.pop("title", "Lauf"),
+        "path": f".github/workflows/{workflow}",
+        "event": extra.pop("event", "workflow_dispatch"),
+        "head_branch": extra.pop("branch", "main"),
+        "status": status,
+        "conclusion": conclusion if status == "completed" else None,
+        "created_at": created,
+        "run_started_at": created,
+        "updated_at": created,
+        "run_attempt": 1,
+        "html_url": f"https://github.com/lasandola/politmap/actions/runs/{run_id}",
+        "head_repository": extra.pop("head_repository", {"full_name": "lasandola/politmap"}),
+        "head_commit": {"message": "Commit-Text", "author": {"name": "Jemand", "email": "a@b"}},
+        "actor": {"login": "jemand"},
+        **extra,
+    }
+
+
+def clean_upload() -> list[dict]:
+    """Jobs eines Website-Laufs mit sauberem Upload (hochgeladen, Rauchtest ohne Einordnung)."""
+    steps = [
+        ("Hochladen", "success"),
+        ("Upload einordnen", "skipped"),
+        ("Rauchtest", "success"),
+        ("Rauchtest einordnen", "skipped"),
+    ]
+    return [
+        {"name": "build", "status": "completed", "conclusion": "success"},
+        {
+            "name": "upload",
+            "status": "completed",
+            "conclusion": "success",
+            "steps": [{"name": n, "conclusion": c} for n, c in steps],
+        },
+    ]
+
+
+def status_fixture(web: Path) -> None:
+    """Dateien der Website und GitHub für die Statusseite (erfundene Werte)."""
+    (web / "data").mkdir(exist_ok=True)
+    status = {
+        "deployedAt": "2026-12-17T07:14:00+00:00",  # Build von Lauf 2009 (Artefakt 07:15)
+        "checkedAt": "2026-12-17T06:00:05+00:00",
+        "trigger": "workflow_run",
+        "commit": "abc",
+        "fingerprint": "f",
+        "releases": ["daten-nr-leg52-20261217T062800Z", "daten-sr-leg52-20261216T193100Z"],
+    }
+    abruf = {
+        "generated": "2026-12-17T07:25:00+00:00",
+        "timezone": "Europe/Zurich",
+        "sessionTimes": ["07:00", "13:30", "20:30"],
+        "weekly": {"isoWeekday": 1, "time": "07:00"},
+        "checks": None,
+        "sessions": [
+            {
+                "council": "nr",
+                "id": "5216",
+                "start": "2026-11-30",
+                "end": "2026-12-18",
+                "lastVote": None,
+            }
+        ],
+    }
+    pruefung = {"version": 1, "runAt": "2026-12-17T09:00:02+01:00", "lastCheckAt": None}
+    (web / "data" / "status.json").write_text(json.dumps(status), "utf-8")
+    (web / "data" / "abruf.json").write_text(json.dumps(abruf), "utf-8")
+    (web / "pruefung.json").write_text(json.dumps(pruefung), "utf-8")
+    zeitplan = [
+        gh_run(1002, "zeitplan.yml", "failure", "2026-12-17T07:00:40Z", title="Zeitplan (Prüfen)"),
+        gh_run(1001, "zeitplan.yml", "success", "2026-12-17T06:00:05Z"),
+    ]
+    deploy = [
+        gh_run(2010, "deploy.yml", "failure", "2026-12-17T07:16:00Z", name="Website"),
+        gh_run(2009, "deploy.yml", "success", "2026-12-17T07:09:00Z", name="Website"),
+        gh_run(2007, "deploy.yml", "success", "2026-12-17T06:12:00Z", name="Website"),
+        gh_run(2001, "deploy.yml", "success", "2026-12-17T00:56:00Z", name="Website"),
+    ]
+    FakeGitHub.runs = {
+        "zeitplan.yml": zeitplan,
+        "deploy.yml": deploy,
+        "audit.yml": [],
+        "texte.yml": [],
+    }
+    FakeGitHub.all_runs = [*zeitplan, *deploy, gh_run(5001, "ci.yml", "failure", branch="feature")]
+    FakeGitHub.jobs = {
+        1002: [{"name": "sr Legislatur 52 / run", "status": "completed", "conclusion": "failure"}],
+        1001: [
+            {"name": "nr Legislatur 52 / run", "status": "completed", "conclusion": "success"},
+            {"name": "sr Legislatur 52 / run", "status": "completed", "conclusion": "success"},
+        ],
+        2010: [
+            {
+                "name": "upload",
+                "status": "completed",
+                "conclusion": "failure",
+                "steps": [{"name": "Hochladen", "conclusion": "failure", "number": 7}],
+            }
+        ],
+        **{run_id: clean_upload() for run_id in (2009, 2007, 2001)},
+    }
+    FakeGitHub.stoerungen = (ROOT / "config" / "stoerungen.yaml").read_text("utf-8")
+    FakeGitHub.timelines = {
+        80: [
+            {"event": "commented", "actor": {"login": "jemand"}},
+            {
+                "event": "cross-referenced",
+                "actor": {"login": "jemand"},
+                "source": {
+                    "issue": {
+                        "number": 76,
+                        "html_url": "https://github.com/lasandola/politmap/pull/76",
+                        "user": {"login": "jemand"},
+                        "repository": {"full_name": "lasandola/politmap"},
+                        "pull_request": {"merged_at": "2026-12-17T07:40:00Z"},
+                    }
+                },
+            },
+        ]
+    }
+    marker = {"key": "zeitplan-sr:A", "since": "2026-12-17T07:20:00Z", "count": 2, "last_run": 1002}
+    FakeGitHub.issues = [
+        {
+            "number": 80,
+            "title": "Störung: Zeitplan, Ständerat (Prüfbericht rot, nichts veröffentlicht)",
+            "body": "**Was:** Prüfbericht rot, nichts veröffentlicht. Klasse A (Datenfehler oder "
+            "unbekannt).\n**Nächste Aktion:** Prüfbericht lesen.\n"
+            f"<!-- stoerung {json.dumps(marker)} -->",
+            "html_url": "https://github.com/lasandola/politmap/issues/80",
+            "comments": 1,
+            "created_at": "2026-12-17T07:21:00Z",
+            "updated_at": "2026-12-17T07:21:00Z",
+            "user": {"login": "github-actions[bot]"},
+        },
+        {"number": 79, "title": "PR", "pull_request": {}, "body": ""},
+    ]
+    FakeGitHub.artifacts = [
+        {
+            "name": "website",
+            "expired": False,
+            "created_at": created,
+            "workflow_run": {"id": run_id, "head_branch": "main"},
+        }
+        for run_id, created in (
+            (2009, "2026-12-17T07:15:00Z"),
+            (2007, "2026-12-17T06:18:00Z"),
+            (2001, "2026-12-17T01:02:00Z"),
+        )
+    ]
+    FakeGitHub.cases = "cases:\n  - id: R1\n    checked_by: null\n  - id: R2\n    checked_by: x\n"
+
+
+def test_status_page(site):
+    """Seite Status (M18): ein Endpunkt, eine Minute zwischengespeichert, Teile einzeln
+    «nicht abrufbar»; Aktionen nur als POST mit CSRF und fest verdrahteten Eingaben."""
+    base, data = site
+    web = data.parent / "httpdocs"
+    c, _, _ = set_up(base, data)
+    session = json.loads(c.request("/redaktion/api/session")[2])
+
+    # Adresse der Ansicht liefert den Editor, ohne Anmeldung die Anmeldung mit Ziel
+    status, _, html = c.request("/redaktion/de/status/")
+    assert status == 200 and "<title>Editor</title>" in html
+    assert (
+        'name="next" value="/redaktion/de/status/"'
+        in Client(base).request("/redaktion/de/status/")[2]
+    )
+    assert Client(base).request("/redaktion/api/status")[0] == 401
+
+    status_fixture(web)
+    FakeGitHub.gets = []
+    status, body = api(c, session, "/redaktion/api/status")
+    assert status == 200, body
+    assert body["errors"] == {} and body["repo"] == "lasandola/politmap"
+    assert body["site"]["status"]["releases"][1] == "daten-sr-leg52-20261216T193100Z"
+    assert body["site"]["abruf"]["weekly"] == {"isoWeekday": 1, "time": "07:00"}
+    assert body["site"]["pruefung"]["runAt"] == "2026-12-17T08:00:02Z"
+    # Läufe heute mit Filter auf den Zürcher Tag; nur zugeschnittene Felder, keine Personen
+    today = [p for p in FakeGitHub.gets if urllib.parse.urlsplit(p).path.endswith("/actions/runs")]
+    assert today and "created=%3E%3D" in today[0]
+    assert [r["id"] for r in body["runs"]][:2] == [1002, 1001]
+    text = json.dumps(body, ensure_ascii=False)
+    for secret in ("Commit-Text", "Jemand", "a@b", "jemand", "github-actions"):
+        assert secret not in text
+    assert body["recent"]["texte.yml"] == [] and "pruefen.yml" in body["recent"]
+    # Jobs: Zeitplan bis beide Räte, Website alle fertigen der letzten Läufe
+    assert set(body["jobs"]) == {"1002", "1001", "2010", "2009", "2007", "2001"}
+    assert body["jobs"]["2010"][0]["steps"] == [{"name": "Hochladen", "conclusion": "failure"}]
+    [issue] = body["issues"]
+    assert (issue["scope"], issue["klass"], issue["count"], issue["lastRun"]) == (
+        "zeitplan-sr",
+        "A",
+        2,
+        1002,
+    )
+    assert issue["what"].startswith("Prüfbericht rot") and issue["action"] == "Prüfbericht lesen."
+    # Gemergter Pull Request aus dem Verlauf, ohne Konto
+    assert issue["fix"] == {
+        "number": 76,
+        "merged": "2026-12-17T07:40:00Z",
+        "url": "https://github.com/lasandola/politmap/pull/76",
+    }
+    # Bereiche und Nachversuch aus config/stoerungen.yaml auf main
+    scopes = body["stoerungen"]["scopes"]
+    assert scopes["website-upload"] == {"title": "Website, Upload", "retry": "deploy.yml"}
+    assert scopes["zeitplan-sr"]["retry"] is None and body["stoerungen"]["retryMinutes"] > 0
+    assert body["reference"] == {"total": 2, "confirmed": 1}
+    # Stand online aus deployedAt der status.json; frühere Stände ohne ihn
+    assert body["online"] == 2009
+    assert [r["id"] for r in body["rollback"]] == [2007, 2001]
+    assert body["rerun"]["id"] == 2010  # neuster roter Lauf auf main (CI auf feature zählt nicht)
+
+    # Zwischenspeicher: eine Minute lang keine Abfrage bei GitHub
+    calls = len(FakeGitHub.gets)
+    assert api(c, session, "/redaktion/api/status")[1] == body
+    assert len(FakeGitHub.gets) == calls
+    cache = data / "status-cache.json"
+    stored = json.loads(cache.read_text("utf-8"))
+    assert cache.stat().st_mode & 0o777 == 0o600
+    assert (data / "status-cache.json.lock").stat().st_mode & 0o777 == 0o600
+    # Älter als eine Minute: neu fragen; ein Teil fällt aus, nur er fehlt
+    stored["at"] -= 61
+    cache.write_text(json.dumps(stored), "utf-8")
+    FakeGitHub.broken = {"issues"}
+    status, body = api(c, session, "/redaktion/api/status")
+    assert status == 200 and len(FakeGitHub.gets) > calls
+    assert body["issues"] is None and "500" in body["errors"]["issues"]
+    assert body["runs"] and body["reference"] and set(body["errors"]) == {"issues"}
+    FakeGitHub.broken = set()
+    cache.unlink()
+    # Zwischenspeicher nicht schreibbar: Antwort trotzdem, ohne Speicher
+    cache.mkdir()
+    status, body = api(c, session, "/redaktion/api/status")
+    assert status == 200 and body["errors"] == {} and body["online"] == 2009
+    cache.rmdir()
+
+    # Aktionen: nur POST mit JSON, CSRF und eigener Herkunft
+    assert api(c, session, "/redaktion/api/aktion", {"type": "upload"}, csrf=False)[0] == 403
+    status, _, _ = c.request(
+        "/redaktion/api/aktion",
+        json.dumps({"type": "upload"}).encode(),
+        {
+            "Content-Type": "application/json",
+            "X-CSRF-Token": session["csrf"],
+            "Origin": "https://fremd.example",
+        },
+    )
+    assert status == 403
+    assert c.request("/redaktion/api/aktion", method="GET")[0] == 405
+    for bad in ({"type": "ziel_leeren"}, {"type": "upload", "force": False}, {"type": "rerun"}):
+        assert api(c, session, "/redaktion/api/aktion", bad)[0] == 400
+    assert FakeGitHub.dispatches == [] and FakeGitHub.reruns == []
+    assert (
+        Client(base).request("/redaktion/api/aktion", b"{}", {"Content-Type": "application/json"})[
+            0
+        ]
+        == 401
+    )
+
+    # Upload wiederholen und Jetzt veröffentlichen: feste Eingaben, Zwischenspeicher geleert
+    api(c, session, "/redaktion/api/status")
+    assert cache.exists()
+    status, body = api(c, session, "/redaktion/api/aktion", {"type": "upload"})
+    assert status == 200 and "Läufe heute" in body["message"], body
+    assert FakeGitHub.dispatches[-1] == {
+        "workflow": "deploy.yml",
+        "ref": "main",
+        "inputs": {"upload": True, "force": True},
+    }
+    assert not cache.exists()
+    status, body = api(c, session, "/redaktion/api/aktion", {"type": "veroeffentlichen"})
+    assert status == 200
+    assert FakeGitHub.dispatches[-1] == {
+        "workflow": "zeitplan.yml",
+        "ref": "main",
+        "inputs": {"publish": True, "texte": False},
+    }
+
+    # Früheren Stand holen: nur ein früherer Stand aus den Artefakten, nicht der Stand online
+    FakeGitHub.dispatches = []
+    for wrong in (2009, 2010, 1234):
+        status, body = api(c, session, "/redaktion/api/aktion", {"type": "rollback", "run": wrong})
+        assert status == 409, (wrong, body)
+    # Lauf ohne sauberen Upload (nur gebaut) ist kein früherer Stand
+    FakeGitHub.jobs[2001] = [{"name": "upload", "status": "completed", "conclusion": "skipped"}]
+    assert api(c, session, "/redaktion/api/aktion", {"type": "rollback", "run": 2001})[0] == 409
+    FakeGitHub.jobs[2001] = clean_upload()
+    assert FakeGitHub.dispatches == []
+    status, body = api(c, session, "/redaktion/api/aktion", {"type": "rollback", "run": 2007})
+    assert status == 200 and "2007" in body["message"]
+    assert FakeGitHub.dispatches == [
+        {"workflow": "deploy.yml", "ref": "main", "inputs": {"rollback_run": "2007"}}
+    ]
+
+    # Rote Schritte neu starten: nur der neuste Lauf seines Workflows, fertig und rot, nie aus
+    # Pull Requests (pull_request_target) oder mit Code aus einem Fork
+    FakeGitHub.runs["texte.yml"] = [
+        gh_run(3002, "texte.yml", "failure", "2026-12-17T07:30:00Z", event="pull_request_target"),
+    ]
+    FakeGitHub.runs["inhalte.yml"] = [
+        gh_run(
+            3003,
+            "inhalte.yml",
+            "failure",
+            "2026-12-17T07:31:00Z",
+            event="push",
+            head_repository={"full_name": "fremd/politmap"},
+        ),
+    ]
+    for wrong in (1001, 5001, 999, 3002, 3003):
+        status, body = api(c, session, "/redaktion/api/aktion", {"type": "rerun", "run": wrong})
+        assert status in (404, 409), (wrong, body)
+    status, body = api(c, session, "/redaktion/api/aktion", {"type": "rerun", "run": 1002})
+    assert status == 200 and "Zeitplan" in body["message"], body
+    assert FakeGitHub.reruns == [1002]
+    # Wartet schon ein Lauf derselben Gruppe, startet nichts
+    FakeGitHub.runs["zeitplan.yml"].insert(0, gh_run(1003, "zeitplan.yml", status="queued"))
+    status, body = api(c, session, "/redaktion/api/aktion", {"type": "veroeffentlichen"})
+    assert status == 409 and "wartet schon" in body["error"]
+    FakeGitHub.runs["deploy.yml"].insert(0, gh_run(2011, "deploy.yml", status="queued"))
+    for action in ({"type": "upload"}, {"type": "rollback", "run": 2007}):
+        assert api(c, session, "/redaktion/api/aktion", action)[0] == 409
+    status, body = api(c, session, "/redaktion/api/aktion", {"type": "rerun", "run": 2010})
+    assert status == 409  # nicht mehr der neuste Lauf
+    assert FakeGitHub.reruns == [1002] and len(FakeGitHub.dispatches) == 1
 
 
 def test_login_totp_recovery_and_lock(site):

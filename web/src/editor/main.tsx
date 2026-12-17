@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '../styles.css'
 import './editor.css'
 import './kiTexte.css'
+import './status.css'
 import { EditorRoot } from './EditorRoot'
 
 // Einstieg des Editors (editor.html), getrennt von der Website: eigener Build nach dist-editor/,
