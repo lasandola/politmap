@@ -458,6 +458,12 @@ Eine Navigation für alle Ansichten des Editors (`web/src/editor/RedNav.tsx`, St
   Werkzeuge und Konto. Unter 720 px ohne «Jetzt veröffentlichen» (nach dem Speichern in der Leiste)
   und ohne «lokal». Tippflächen 44 px.
 - Weitere Navigation im Kopf gibt es nicht (keine Brotkrume, kein Logo-Link).
+- Seitenraster für KI-Texte und Status gleich (`editor.css`, Präfix `rs-`): Inhalt 1120 px, Rand wie
+  die Website (80 px bei 1280 px, am Handy 16 px), Kopf 16 px über der Pille, Hero 32 px darunter
+  und 48 px bis zum Ende des roten Kopfs (Handy 24 und 32 px), dann 64 px bis zum Inhalt und
+  zwischen Abschnitten (Handy 40 px). Im Hero immer Kapsel mit Bereich und Stand, Titel (48 px,
+  Handy 34 px), Satz (20 px), dann die Bedienung. Kopf als `header` nur mit der Navigation, Hero als
+  `section` mit dem h1.
 - Vorschau der Seitentexte: Der Website-Kopf nimmt die Stufen seiner Breite um die Seitenleiste
   (380 px) verschoben (`editor.css`), damit sich die Suche nicht über das Menü schiebt.
 
@@ -491,7 +497,7 @@ Nach der Tafel DSStatus (17.12.2026). Tokens der Website, Präfix `sd-`, hell un
 
 - Roter Verlauf nur im Kopf: Navigation (siehe «Redaktion: Navigation»), Satz zur Lage, Knöpfe,
   darunter die Glas-Leiste mit Gesamt, beiden Räten und Hosting. Danach Abschnitte abwechselnd Weiss
-  und Grau 20 mit weissen Karten, 1120 px breit.
+  und Grau 20 mit weissen Karten, Raster wie KI-Texte.
 - Zustände Grün (gut), Orange (Klasse B, im Rückstand), Rot (Cardinal), Grau (ohne Wert), Cornflower
   (läuft), immer mit Wort. Punkte der Zeitleiste zusätzlich mit Form: rot gefüllt mit weissem ×,
   abgelöst oder abgebrochen als Ring, laufend als dicker Ring, geplant gestrichelt.

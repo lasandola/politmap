@@ -147,3 +147,30 @@ button.ed-link { border: 0; background: none; padding: 0; text-decoration: under
   .ed-preview .site-header .site-nav a { padding: 6px 7px; font-size: 14px; }
   .ed-preview .site-header .header-tools { gap: 4px; }
 }
+
+/* --- Seitenraster der Redaktion: KI-Texte und Status gleich (17.12.2026) ---------------------------
+   Wie die Website (styles.css, Tafeln DS*): Inhalt 1120 px, Rand 80 px bei 1280 px, darunter
+   schmaler, am Handy 16 px. Kopf 16 px über der Pille, Hero 32 px darunter und 48 px bis zum Inhalt,
+   Abschnitte darunter 64 px (Handy 40 px). Im Hero: Kapsel mit Bereich und Stand, Titel, Satz, Bedienung. */
+:root { --rs-page: 1120px; --rs-gutter: clamp(32px, 6.25vw, 80px); --rs-sec: 64px; }
+@media (max-width: 640px) { :root { --rs-gutter: 16px; } }
+@media (max-width: 719px) { :root { --rs-sec: 40px; } }
+.rs-head { padding: 16px var(--rs-gutter) 0; }
+.rs-head .rn-pill { max-width: var(--rs-page); margin: 0 auto; }
+.rs-hero { padding: 32px var(--rs-gutter) 48px; }
+.rs-hero-in { max-width: var(--rs-page); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.rs-hero-in > * { min-width: 0; }
+.rs-kaps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rs-kap { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--r-pill); border: 1.5px solid rgb(255 255 255 / 85%); font: 700 14px/1.2 var(--font); }
+.rs-upd { font-size: 14px; opacity: 0.85; }
+.rs-title { display: flex; flex-direction: column; gap: 14px; max-width: 820px; }
+.rs-h1 { margin: 0; font: 800 48px/1.1 var(--font); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.rs-lead { margin: 0; font-size: 20px; line-height: 1.4; }
+@media (max-width: 719px) {
+  .rs-hero { padding: 24px var(--rs-gutter) 32px; }
+  .rs-h1 { font-size: 34px; }
+  .rs-lead { font-size: 18px; }
+}
+@media (max-width: 640px) {
+  .rs-head { padding-top: 12px; }
+}

@@ -137,20 +137,20 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
         Zum Inhalt
       </a>
       <div className="sd-brand on-brand">
-        <header className="sd-header">
+        <header className="rs-head">
           <RedNav view="status" onSwitch={onSwitch} session={session} />
         </header>
-        <section className="sd-hero" aria-labelledby="sd-h1">
-          <div className="sd-wrap sd-hero-in">
-            <div className="sd-kaps">
-              <span className="sd-kap">Status</span>
-              <span className="sd-upd">{data ? `${fetchedText(data, now)} · jede Minute neu` : 'wird geladen'}</span>
+        <section className="rs-hero" aria-labelledby="sd-h1">
+          <div className="rs-hero-in">
+            <div className="rs-kaps">
+              <span className="rs-kap">Status</span>
+              <span className="rs-upd">{data ? `${fetchedText(data, now)} · jede Minute neu` : 'wird geladen'}</span>
             </div>
-            <div className="sd-title">
-              <h1 id="sd-h1" className="sd-h1">
+            <div className="rs-title">
+              <h1 id="sd-h1" className="rs-h1">
                 {head ? head.title : error ? 'Status nicht abrufbar' : 'Status wird geladen'}
               </h1>
-              <p className="sd-leadline">{head ? head.lead : error ?? 'Einen Moment, die Angaben kommen von GitHub und der Website.'}</p>
+              <p className="rs-lead">{head ? head.lead : error ?? 'Einen Moment, die Angaben kommen von GitHub und der Website.'}</p>
             </div>
             {error && (
               <div className="sd-hero-btns">
