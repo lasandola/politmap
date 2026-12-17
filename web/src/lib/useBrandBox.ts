@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 
-// Ein Verlauf für Kopf, Statusleiste und roten Seitenkopf (Tafeln DS*, 16.12.2026): Alle drei malen
-// denselben Verlauf (--brand) über eine gemeinsame Fläche, jede ihren Ausschnitt. Dafür misst dieses
-// Skript die Höhe von Kopf (--hdr-h) und Statusleiste (--top-h) und die Unterkante des roten
-// Seitenkopfs direkt darunter (--brand-box); dieser trägt data-brand-top. Ohne roten Seitenkopf reicht
-// die Fläche bis unter die Statusleiste. Vor dem Messen gelten die Werte aus styles.css.
+// Ein Verlauf für Kopf und roten Seitenkopf (Tafeln DS*, 16.12.2026): Beide malen denselben Verlauf
+// (--brand) über eine gemeinsame Fläche, jede ihren Ausschnitt. Dafür misst dieses Skript die Höhe des
+// Kopfs samt Statusleiste (--top-h; die Leiste steht seit 17.12.2026 im Kopf und klebt mit) und die
+// Unterkante des roten Seitenkopfs direkt darunter (--brand-box); dieser trägt data-brand-top. Ohne
+// roten Seitenkopf reicht die Fläche bis unter die Statusleiste. Vor dem Messen gelten die Werte aus
+// styles.css.
 export function useBrandBox() {
   useEffect(() => {
     const root = document.documentElement
@@ -13,10 +14,8 @@ export function useBrandBox() {
     const measure = () => {
       frame = 0
       const header = document.querySelector<HTMLElement>('.site-header')
-      const bar = document.querySelector<HTMLElement>('.stand-bar')
       if (!header) return
-      const hdr = header.offsetHeight
-      const top = hdr + (bar?.offsetHeight ?? 0)
+      const top = header.offsetHeight
       // Erster roter Block im Inhalt, der direkt unter der Leiste beginnt
       const body = document.querySelector('.app-body')
       const bodyTop = body ? body.getBoundingClientRect().top : 0
@@ -24,7 +23,6 @@ export function useBrandBox() {
       if (marked && marked !== hero) marked.removeAttribute('data-brand-top')
       if (hero && !hero.hasAttribute('data-brand-top')) hero.setAttribute('data-brand-top', '')
       marked = hero
-      root.style.setProperty('--hdr-h', `${hdr}px`)
       root.style.setProperty('--top-h', `${top}px`)
       root.style.setProperty('--brand-box', `${top + (hero?.offsetHeight ?? 0)}px`)
     }
@@ -34,7 +32,7 @@ export function useBrandBox() {
     measure()
     const ro = new ResizeObserver(schedule)
     const mo = new MutationObserver(schedule)
-    for (const sel of ['.site-header', '.stand-bar', '.app-body']) {
+    for (const sel of ['.site-header', '.app-body']) {
       const el = document.querySelector(sel)
       if (el) ro.observe(el)
     }

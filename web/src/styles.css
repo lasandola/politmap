@@ -224,7 +224,7 @@ button { font: inherit; color: inherit; }
    und Statusleiste»). Farben nur an den Teilen selbst, nicht vererbt: das Suchfeld klappt eine weisse
    Trefferliste auf, die ihre eigenen Farben trägt. */
 .site-header { background: var(--brand-from) var(--brand); position: sticky; top: 0; z-index: 20; }
-.site-header .wrap { padding-block: 12px; }
+.site-header > .wrap { padding-block: 12px; }
 .site-pill { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
 .site-header :focus-visible { outline-color: var(--on-brand); }
 .brand { --mark-accent: var(--logo-accent-light); display: flex; align-items: baseline; gap: 0.28em; text-decoration: none; color: var(--ink); font-size: 24px; line-height: 1; }
@@ -256,14 +256,24 @@ button { font: inherit; color: inherit; }
 .theme-toggle:hover { background: rgb(255 255 255 / 14%); }
 .lang-switch a[aria-current='true'] { font-weight: 700; color: var(--on-brand); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 /* Auswahlbereich */
-/* Scrollt mit der Seite: oben klebt nur der Kopf (Sar, 17.12.2026). Offen höchstens so hoch wie
+/* Scrollt mit der Seite: oben klebt nur der Kopf (Entscheid 17.12.2026). Offen höchstens so hoch wie
    das Fenster unter Kopf und Band (--scope-h, layout/ScopePanel.tsx), mit eigenem Scrollbalken. */
 /* Sprungziele und Tastaturfokus landen unter dem klebenden Kopf, nicht darunter verdeckt
    (WCAG 2.4.11, Konzeptprüfung PR 79, F3), auf allen Breiten. */
 html { scroll-padding-top: calc(var(--header-h, 64px) + 16px); }
 /* Teile des klebenden Kopfs selbst nicht verschieben: Sonst scrollt der Fokus im Kopf (Tab) die Seite
-   wegen des Abstands oben jedes Mal ein Stück zurück. Der negative Rand hebt ihn für sie auf. */
-.site-header * { scroll-margin-top: calc(-1 * var(--header-h, 64px) - 16px); }
+   wegen des Abstands oben jedes Mal ein Stück zurück. Der negative Rand hebt ihn für sie auf. Nicht
+   für die Trefferliste der Suche: Sie scrollt in sich selbst, mit dem Rand läge der aktive Treffer
+   beim Blättern nach oben unsichtbar über der Liste. */
+.site-header *:not(.s-panel, .s-panel *) { scroll-margin-top: calc(-1 * var(--header-h, 64px) - 16px); }
+/* Suchfeld im Kopf: Chrome rückt Eingabefelder beim Fokus und die Schreibmarke bei jedem Tastendruck
+   ohne Rücksicht auf scroll-margin unter den Abstand oben; im klebenden Kopf scrollte die Seite so
+   bei jedem Zeichen zurück. Solange es den Fokus hat, darum kein Abstand oben (Rückfall für andere
+   Browser: layout/Header.tsx, onFocusIn). */
+html:has(.site-header input:focus) { scroll-padding-top: 0; }
+/* Handy: Fokus und Sprungziele nicht unter der schwebenden Tab-Leiste (WCAG 2.4.11); Höhe und Abstand
+   wie dort (Block «Kopf und Statusleiste»), plus 12 px Luft */
+@media (max-width: 640px) { html { scroll-padding-bottom: calc(92px + env(safe-area-inset-bottom)); } }
 /* Schmales Band (neue Vision): Rat | Zeitraum | Thema, Felder darunter auf Abruf */
 .scope { position: relative; z-index: 15; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .scope-wait { position: static; height: 63px; }
@@ -4468,7 +4478,7 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
   :root { --gutter: clamp(32px, 6.25vw, 80px); }
 }
 .wrap { max-width: calc(var(--page) + 2 * var(--gutter)); }
-.site-header .wrap { padding-block: 16px 0; }
+.site-header > .wrap { padding-block: 16px 0; }
 .site-pill { gap: 24px 36px; }
 .site-header .brand { font-size: 28px; }
 .site-header .brand-group { min-height: 52px; }
@@ -4486,7 +4496,7 @@ a:hover > .rd-sq { stroke: var(--focus); stroke-width: 2; }
   .site-header .site-nav a { padding: 10px 14px; }
 }
 @media (max-width: 640px) {
-  .site-header .wrap { padding-block: 12px 0; }
+  .site-header > .wrap { padding-block: 12px 0; }
   .site-pill { gap: 12px; }
   .site-header .brand { font-size: 24px; }
   .site-header .brand-group { min-height: 44px; }
@@ -5182,10 +5192,10 @@ main.page.home { background: var(--surface); }
    Kopf, Statusleiste und roter Seitenkopf malen einen gemeinsamen Verlauf: jede Fläche ihren
    Ausschnitt einer Fläche von --brand-box Höhe (lib/useBrandBox.ts misst sie). Die Navigation steht
    ohne eigene Fläche direkt auf dem Rot, bündig mit dem Inhalt, und schwebt gescrollt als Glas-Pille
-   (Sar, 17.12.2026); darunter der Datenstand als kleine Glas-Kapsel. Ohne backdrop-filter oder mit reduzierter Transparenz: volle
-   Fläche statt Glas. */
+   (Entscheid 17.12.2026); darunter der Datenstand als kleine Glas-Kapsel, die mit der Navigation klebt.
+   Ohne backdrop-filter oder mit reduzierter Transparenz: volle Fläche statt Glas. */
 :root {
-  --hdr-h: 92px; --top-h: 140px; --brand-box: 640px;
+  --top-h: 140px; --brand-box: 640px;
   --glass-bg: rgb(255 255 255 / 10%);
   --glass-line: rgb(255 255 255 / 22%);
   --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 8px 24px rgb(40 0 6 / 16%);
@@ -5216,12 +5226,14 @@ main.page.home { background: var(--surface); }
   --st-now: #f07a85;
   --tabbar-glass: rgb(28 28 28 / 78%);
 }
-/* Kopf klebt auf allen Breiten oben (Sar, 17.12.2026). Ganz oben wie bisher: Navigation ohne Fläche
+/* Kopf klebt auf allen Breiten oben (Entscheid 17.12.2026). Ganz oben wie bisher: Navigation ohne Fläche
    auf dem Rot. Gescrollt (.is-stuck, layout/Header.tsx) malt der Kopf kein Rot mehr, nur die
    Navigation schwebt als Glas-Pille, rot getönt, damit Weiss über weissem wie dunklem Inhalt lesbar
    bleibt (Weiss zur Pille über Weiss: hell 8.0:1, dunkel 9.2:1). Die Pille wächst nach aussen
    (--pill-x, Rand eingerechnet): Ihr Inhalt springt beim Wechsel nicht. Neben der Pille gehen Klicks
-   auf den Inhalt durch. Sonst klebt nichts oben: Statusleiste und Auswahlband scrollen weg. */
+   auf den Inhalt durch. Die Statusleiste steht im Kopf und klebt mit (Entscheid 17.12.2026): gescrollt
+   schwebt die Kapsel Datenstand im selben roten Glas unter der Pille. Sonst klebt nichts oben, das
+   Auswahlband scrollt weg. */
 .site-header { --pill-x-start: 22px; --pill-x-end: 10px; background: var(--brand-from) var(--brand) 0 0 / 100% var(--brand-box) no-repeat; }
 .site-pill {
   flex-wrap: nowrap; min-height: 60px; padding: 0 calc(var(--pill-x-end) - 1px) 0 calc(var(--pill-x-start) - 1px);
@@ -5231,27 +5243,56 @@ main.page.home { background: var(--surface); }
     box-shadow var(--motion-feedback) var(--ease-out);
 }
 .site-header.is-stuck { background: transparent; pointer-events: none; }
-.site-header.is-stuck :is(.site-pill, .tabbar, .skip-link) { pointer-events: auto; }
-.site-header.is-stuck .site-pill {
+.site-header.is-stuck :is(.site-pill, .stand-cap, .tabbar, .skip-link) { pointer-events: auto; }
+.site-header.is-stuck :is(.site-pill, .stand-bar .stand-cap) {
   background: var(--brand-from); border-color: var(--glass-line); box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
 }
 @supports (background: color-mix(in srgb, red 50%, transparent)) {
-  .site-header.is-stuck .site-pill { background: color-mix(in srgb, var(--brand-from) 82%, transparent); }
+  .site-header.is-stuck :is(.site-pill, .stand-bar .stand-cap) { background: color-mix(in srgb, var(--brand-from) 82%, transparent); }
 }
 /* Suchfeld auf der Glas-Pille dunkler, Platzhalter heller: über Weiss mindestens 4.5:1 (hell 4.9:1) */
 .site-header.is-stuck .site-search { background: rgb(255 255 255 / 12%); }
 .site-header.is-stuck .site-search input::placeholder { color: rgb(255 255 255 / 85%); }
 .site-pill > .site-nav { flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; }
-.stand-bar { background: var(--brand-from) var(--brand) 0 calc(-1 * var(--hdr-h)) / 100% var(--brand-box) no-repeat; }
+/* Statusleiste im Kopf: ohne eigene Fläche (der Kopf malt das Rot), ohne Kapsel ohne Höhe */
 .stand-bar > .wrap { display: flex; padding-top: 14px; }
 .stand-bar:not(:has(.stand-cap)) > .wrap { padding-top: 0; }
 .stand-bar .stand-cap {
   gap: 8px; padding: 6px 14px 6px 12px; font: 500 13px/1.3 var(--font); color: rgb(255 255 255 / 92%);
   border: 1px solid var(--glass-line); background: var(--glass-bg); box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  transition: background-color var(--motion-feedback) var(--ease-out), color var(--motion-feedback) var(--ease-out);
 }
 .stand-bar .stand-cap .status-icon { width: 12px; height: 12px; }
+/* Kapsel als Knopf (layout/StandCapsule.tsx): zugeklappt nur Symbol und Zustandswort. Der Rest des Satzes
+   bleibt im Baum und wird nur abgeschnitten (Spalte 0fr, für Leseprogramme ganz da); auf- und zuklappen
+   in --motion-switch, bei reduzierter Bewegung sofort. Ausnahme zu «Bedienelemente bewegen sich nie»
+   (Entscheid 17.12.2026). Fokus als weisser Ring innen: über weissem Inhalt (gescrollt) bliebe er aussen
+   unsichtbar. */
+.stand-bar button.stand-cap { cursor: pointer; text-align: start; }
+.stand-bar .stand-cap:focus-visible { outline: 2px solid var(--on-brand); outline-offset: -5px; }
+@media (hover: hover) {
+  .site-header:not(.is-stuck) .stand-bar button.stand-cap:hover { background: rgb(255 255 255 / 16%); }
+}
+.stand-cap-text { display: inline-flex; align-items: baseline; min-width: 0; white-space: nowrap; }
+.stand-cap-fold {
+  display: grid; grid-template-columns: 0fr; opacity: 0;
+  transition: grid-template-columns var(--motion-switch) var(--ease-move), opacity var(--motion-switch) var(--ease-out);
+}
+/* pre: Die Leerzeichen um «·» stehen am Anfang des abgeschnittenen Teils und fielen sonst weg */
+.stand-cap-fold > span { min-width: 0; overflow: hidden; white-space: pre; }
+.stand-cap.is-open .stand-cap-fold { grid-template-columns: 1fr; opacity: 1; }
+@starting-style {
+  .stand-cap.is-open .stand-cap-fold-new { grid-template-columns: 0fr; opacity: 0; }
+}
+/* Neue Daten: kreisende Pfeile neben dem Zustandssymbol, drei Umdrehungen beim Erscheinen, dann still
+   (unter 5 s, WCAG 2.2.2); bei reduzierter Bewegung gleich still (Sammelblock am Ende) */
+.stand-cap-update { flex: none; width: 12px; height: 12px; margin-inline-start: -3px; animation: stand-spin 1.2s var(--ease-move) 3; }
+@keyframes stand-spin { to { rotate: 360deg; } }
+/* Gescrollt: dasselbe rote Glas wie die Pille (Regel oben bei .is-stuck), Schrift ganz weiss. Weiss
+   darauf über weissem Inhalt hell 8.0:1, dunkel 9.2:1, über dunklem Inhalt höher. */
+.site-header.is-stuck .stand-bar .stand-cap { color: var(--on-brand); }
 [data-brand-top] { background: var(--brand-to) var(--brand) 0 calc(-1 * var(--top-h)) / 100% var(--brand-box) no-repeat; }
 .rd-hero-tags:empty { display: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -5259,13 +5300,13 @@ main.page.home { background: var(--surface); }
 }
 /* Glas-Pille ohne backdrop-filter: fast deckend (ohne color-mix ganz deckend, siehe oben) */
 @supports (not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))) and (background: color-mix(in srgb, red 50%, transparent)) {
-  .site-header.is-stuck .site-pill { background: color-mix(in srgb, var(--brand-from) 95%, transparent); }
+  .site-header.is-stuck :is(.site-pill, .stand-bar .stand-cap) { background: color-mix(in srgb, var(--brand-from) 95%, transparent); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li {
     background: var(--brand-from); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-color: var(--on-brand-faint);
   }
-  .site-header.is-stuck .site-pill { background: var(--brand-from); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header.is-stuck :is(.site-pill, .stand-bar .stand-cap) { background: var(--brand-from); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .tabbar { background: var(--surface) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 /* Mittlere Breiten: Kopf bleibt einzeilig; Pilot-Plakette nur am breiten Desktop ab 1201 px, auch
@@ -5289,7 +5330,17 @@ main.page.home { background: var(--surface); }
   .site-pill { min-height: 56px; gap: 8px; }
   .site-pill .pilot-badge { display: none; }
   .stand-bar > .wrap { padding-top: 12px; padding-inline: 16px; }
-  .stand-bar .stand-cap { font-size: 12.5px; }
+  .stand-bar .stand-cap { font-size: 12.5px; padding: 5px 12px 5px 10px; }
+  /* Neue Daten am Handy: statt des alten Stands nur der Hinweis, damit die Kapsel einzeilig bleibt
+     (vorgelesen wird weiter alles) */
+  .stand-cap.has-update .stand-cap-fold-line { grid-template-columns: 0fr; opacity: 0; }
+}
+/* Unter 340 px passt «Neue Daten · neu laden» nicht in jeder Sprache (fr): sichtbar nur «Neue Daten», der
+   Klick lädt trotzdem neu, vorgelesen wird der ganze Name (wie .visually-hidden) */
+@media (max-width: 339px) {
+  .stand-cap-reload { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 640px) {
   /* Tab-Leiste als schwebendes Glas, 12 px vom Rand */
   .tabbar {
     left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); height: 68px; padding: 0 6px; align-items: center;
@@ -5301,6 +5352,15 @@ main.page.home { background: var(--surface); }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   @media (max-width: 640px) { .tabbar { background: var(--surface); } }
+}
+/* Sehr niedrige Fenster (Handy quer, 400 % Zoom): Der Kopf klebt nicht, sonst bleibt neben ihm und der
+   Tab-Leiste kaum Platz für den Inhalt (WCAG 1.4.10). Ohne klebenden Kopf auch kein Abstand oben für
+   Sprungziele und kein Ausgleich im Kopf; layout/Header.tsx setzt dann kein is-stuck. */
+@media (max-height: 500px) {
+  .site-header { position: relative; }
+  html { scroll-padding-top: 16px; }
+  .site-header *:not(.s-panel, .s-panel *) { scroll-margin-top: 0; }
+  .doc-toc, .ws-toc { top: 16px; }
 }
 @media (max-width: 359px) {
   .site-pill { gap: 6px; }
@@ -5558,5 +5618,5 @@ a.foot-link-card:hover .foot-h4 { text-decoration: underline; text-underline-off
 
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-feedback: 0ms; --motion-switch: 0ms; --motion-data: 0ms; --motion-build: 0ms; --motion-stagger: 0ms; }
-  .di.open > .di-body, .tip, .chart-tip, .guide-stage, .live-dot { animation: none; }
+  .di.open > .di-body, .tip, .chart-tip, .guide-stage, .live-dot, .stand-cap-update { animation: none; }
 }

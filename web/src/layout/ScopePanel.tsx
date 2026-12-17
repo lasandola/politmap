@@ -85,7 +85,7 @@ export function ScopePanel({ sessions, council, scope, report, page = 'report', 
     touched.current = performance.now()
   }
 
-  // Das Band scrollt mit der Seite (nur der Kopf klebt oben, Sar 17.12.2026). --scope-h hält seine
+  // Das Band scrollt mit der Seite (nur der Kopf klebt oben, Entscheid 17.12.2026). --scope-h hält seine
   // Höhe fest (ohne offenes Feld), damit die offene Karte darunter ins Fenster passt.
   useEffect(() => {
     const bar = barRef.current

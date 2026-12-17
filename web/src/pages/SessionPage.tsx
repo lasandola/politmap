@@ -117,7 +117,7 @@ export function SessionPage({ session, sessions = [] }: { session: SessionBoth; 
   const standHeads: StandHead[] = councils.flatMap((c) => {
     const head = c === 'nr' ? nrHead : srHead
     const x = session.councils[c]
-    if (head?.state === 'ready') return [{ council: COUNCIL[c], status: head.data.status, source: head.data.source, sittingDays: head.data.sittingDays, lastSittingDay: head.data.lastSittingDay, lastVoteAt: head.data.lastVoteAt, end: head.data.end }]
+    if (head?.state === 'ready') return [{ council: COUNCIL[c], status: head.data.status, source: head.data.source, sittingDays: head.data.sittingDays, lastSittingDay: head.data.lastSittingDay, lastVoteAt: head.data.lastVoteAt, end: head.data.end, id: head.data.id }]
     return x && fetched ? [{ council: COUNCIL[c], status: x.status, source: { downloadedAt: fetched }, end: x.end }] : []
   })
   // Marke «neu»: Schlussabstimmungen je Rat seit dem letzten Besuch dieses Rats und dieser

@@ -22,7 +22,7 @@
 .sd-skip:focus { top: 8px; }
 #sd-main:focus { outline: none; }
 /* Fokus nie unter der klebenden Pille der Navigation (--rn-clear, editor.css) */
-html:has(.sd-page) { scroll-padding-top: calc(var(--rn-clear) + 4px); }
+html:has(.sd-page) { --rs-spt: calc(var(--rn-clear) + 4px); scroll-padding-top: var(--rs-spt); }
 
 /* --- Kopf: Verlauf, Glas-Pille --------------------------------------------------------------------- */
 .sd-brand { background: var(--brand-from) var(--brand); color: var(--on-brand); }

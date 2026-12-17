@@ -90,6 +90,11 @@ const de = {
     final: 'Abgeschlossen',
     // Name der Statusleiste unter dem Kopf (Landmarke)
     standRegion: 'Datenstand',
+    // Kapsel Datenstand: neue Daten auf dem Server (lib/useStandUpdate.ts), sichtbar «Neue Daten · neu laden»,
+    // vorgelesen einmal der ganze Satz
+    update: 'Neue Daten',
+    reload: 'neu laden',
+    updateSaid: 'Neue Daten verfügbar. Ein Klick auf den Datenstand oben lädt die Seite neu.',
     // Datenstand im Kopf (Kurzform 12.12.2026): bis wann die Daten reichen und wann sie
     // abgerufen wurden. Abruf am letzten Sitzungstag: mit der Zeit der letzten Abstimmung (Supervision AL1)
     stand: (date: string) => `Stand ${date}`,

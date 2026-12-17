@@ -44,6 +44,15 @@ async function fetchHead(id: string): Promise<unknown> {
   return res.json()
 }
 
+// Kopfdatei frisch vom Server für den Hinweis auf neue Daten (lib/useStandUpdate.ts): am Zwischenspeicher
+// vorbei nachfragen (no-cache, meist 304), nicht als offene Anfrage zählen (läuft nach dem Laden) und
+// ohne Rückfall auf die volle Datei. Ohne JSON-Antwort null.
+export async function loadFreshHead(id: string, signal?: AbortSignal): Promise<Pick<SessionHead, 'lastVoteAt' | 'source' | 'status'> | null> {
+  const res = await fetch(`${base}/${id}.head.json`, { cache: 'no-cache', signal })
+  if (!res.ok || !res.headers.get('content-type')?.includes('json')) return null
+  return res.json()
+}
+
 // Kopf einer Session: Startseite (Sitze, Sätze, Kennzahlen) und Fuss der Begleitseiten, einmal pro ID
 const sessionHeads = new Map<string, Promise<SessionHead>>()
 

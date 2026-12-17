@@ -30,8 +30,10 @@
 /* Fokus nie verdeckt (WCAG 2.4.11): oben die klebende Pille der Navigation (--rn-clear, editor.css),
    der klebende Geschäftskopf (--ki-bh) und der Kopf der Karte, unten die Entwurfsleiste (--ki-draft-h)
    und, solange sie steht, die Meldung (--ki-toast-h); die Höhen messen RedNav.tsx und KiTexte.tsx */
-html { scroll-padding-top: calc(var(--rn-clear) + var(--ki-bh, 64px) + 104px); scroll-padding-bottom: calc(var(--ki-draft-h, 72px) + var(--ki-toast-h, 0px) + 8px); }
-@media (max-width: 719px) { html { scroll-padding-top: calc(var(--rn-clear) + var(--ki-bh, 56px) + 8px); } }
+html { --rs-spt: calc(var(--rn-clear) + var(--ki-bh, 64px) + 104px); scroll-padding-top: var(--rs-spt); scroll-padding-bottom: calc(var(--ki-draft-h, 72px) + var(--ki-toast-h, 0px) + 8px); }
+@media (max-width: 719px) { html { --rs-spt: calc(var(--rn-clear) + var(--ki-bh, 56px) + 8px); } }
+/* Sehr niedrige Fenster: Pille (editor.css) und Kartenköpfe kleben nicht, nur der Geschäftskopf */
+@media (max-height: 500px) { html { --rs-spt: calc(var(--ki-bh, 56px) + 8px); } }
 .ki-wrap { max-width: calc(var(--rs-page) + 2 * var(--rs-gutter)); margin: 0 auto; padding-inline: var(--rs-gutter); }
 .ki-wrap > * { min-width: 0; }
 .ki-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -572,3 +574,5 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
   }
   .ki-pen { transition: opacity var(--motion-feedback); }
 }
+/* Sehr niedrige Fenster (siehe oben bei scroll-padding): Kartenköpfe scrollen mit */
+@media (max-height: 500px) { .ki-kcard-h { position: relative; top: auto; } }

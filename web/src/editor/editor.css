@@ -178,6 +178,17 @@ button.ed-link { border: 0; background: none; padding: 0; text-decoration: under
 }
 .rs-head .rn-pill, .rs-head .ki-pop { pointer-events: auto; }
 .rs-head .rn-pill { max-width: var(--rs-page); margin: 0 auto; }
+/* Fokus auf Teile der klebenden Pille scrollt die Seite nicht zurück: Der negative Rand hebt den Abstand
+   oben (scroll-padding-top = --rs-spt, kiTexte.css und status.css) für sie auf. Nicht für das
+   Aufklappfeld .ki-pop: Es hängt unter der Pille und muss beim Fokus ganz sichtbar werden. */
+.rs-head *:not(.ki-pop, .ki-pop *) { scroll-margin-top: calc(-1 * var(--rs-spt, 0px)); }
+/* Sehr niedrige Fenster (Handy quer, 400 % Zoom): Die Pille klebt nicht, wie der Kopf der Website
+   (WCAG 1.4.10); was sonst unter ihr klebt, beginnt am Fensterrand */
+@media (max-height: 500px) {
+  :root { --rn-clear: 0px; }
+  .rs-head { position: relative; top: auto; }
+  .rs-head *:not(.ki-pop, .ki-pop *) { scroll-margin-top: 0; }
+}
 .rs-band { margin-top: calc(-1 * (var(--rs-head-pt) + var(--rn-h, 62px))); padding-top: calc(var(--rs-head-pt) + var(--rn-h, 62px)); }
 .rs-hero { padding: 32px var(--rs-gutter) 48px; }
 .rs-hero-in { max-width: var(--rs-page); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
