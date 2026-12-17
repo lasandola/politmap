@@ -14,12 +14,26 @@ name: Inhalte
 #   Regeln und Status neu), danach tests/test_texts_content.py.
 #   Erlaubt sind danach nur web/src/content/seiten/*.json und content/businesses/<id>.yaml der
 #   Geschäfte im Entwurf, nur geändert, nichts neu.
+# - fr und it neu übersetzen (Häkchen «fr und it danach neu übersetzen» im Dashboard, Entscheid
+#   der Redaktion vom 17.12.2026): apply-draft schreibt mit --translate-out die Aufträge
+#   [{"number", "session", "kinds"}], nur für Geschäfte, deren Bearbeitung in de übernommen ist.
+#   «pruefen» prüft die Liste (höchstens MAX_TRANSLATE) und gibt sie als Output `translate`
+#   weiter, kompakt und ohne Satztext.
 # - Job «uebernehmen» wendet nur diesen Patch an, wenn er ausschliesslich diese Dateien
 #   betrifft, committet nach main (Änderungsliste im Commit und in der Zusammenfassung,
 #   Supervision CE3; bei KI-Texten nur Nummer, Textart, Aktion, Sprache und Satznummer, nie
 #   Satztext) und startet deploy.yml, ausser DEPLOY_PAUSED ist true. KI-Texte erscheinen auf
 #   der Website erst mit dem nächsten Datenlauf (Export); der Website-Lauf frischt das
 #   Dashboard auf.
+# - Nach dem Commit startet «uebernehmen» texte.yml einmal pro Session und Textarten
+#   (workflow_dispatch mit GITHUB_TOKEN: session, ids=<Nummern mit Komma>, mode run, publish
+#   direct, force translate, kinds), jeden Wert vorher geprüft und nur für Geschäfte dieses
+#   Commits. Ohne Commit nichts; DEPLOY_PAUSED gilt hier nicht (die Übersetzung braucht keinen
+#   Upload, texte.yml prüft die Pause vor seinem eigenen Website-Lauf). Jeder Lauf mit force
+#   translate hat in texte.yml eine eigene Warteschlange (concurrency): Er verdrängt keinen
+#   Lauf des Zeitplans und wird von keinem verdrängt. Was nicht gestartet ist, nennt die
+#   Zusammenfassung, und der Lauf endet rot (die Texte sind auf main); nachholen mit dem Knopf
+#   «fr und it neu übersetzen» im Dashboard.
 # - Textänderungen gehen ohne Pull Request und ohne Review online (Entscheid 7.12.2026).
 
 on:
@@ -36,6 +50,11 @@ concurrency:
   group: inhalte
   cancel-in-progress: false
 
+env:
+  # Höchstens so viele Übersetzungen pro Entwurf (wie MAX_TRANSLATE in deploy/redaktion/lib.php
+  # und web/src/editor/kiModel.ts)
+  MAX_TRANSLATE: 20
+
 jobs:
   pruefen:
     if: github.ref == 'refs/heads/main'
@@ -43,6 +62,7 @@ jobs:
     timeout-minutes: 30
     outputs:
       changed: ${{ steps.patch.outputs.changed }}
+      translate: ${{ steps.ki.outputs.translate || '[]' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -90,6 +110,7 @@ jobs:
       # vorher; Namen dürfen nie ins öffentliche Repo). Andere neue harte Befunde sind erlaubt,
       # sperren die Textart und stehen in der Zusammenfassung (docs/texte.md, Entwurf übernehmen).
       - name: KI-Texte übernehmen und prüfen
+        id: ki
         if: steps.apply.outputs.ids != ''
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -119,7 +140,8 @@ jobs:
           done
           status=0
           uv run python -m pipeline.texts apply-draft "$RUNNER_TEMP/entwurf.json" \
-            --summary "$RUNNER_TEMP/aenderungen-ki.md" || status=$?
+            --summary "$RUNNER_TEMP/aenderungen-ki.md" \
+            --translate-out "$RUNNER_TEMP/uebersetzen.json" || status=$?
           if [ -s "$RUNNER_TEMP/aenderungen-ki.md" ]; then
             {
               echo "## KI-Texte"
@@ -128,6 +150,26 @@ jobs:
           fi
           [ "$status" -eq 0 ] || { echo "::error::KI-Texte nicht übernommen (Grund in der Zusammenfassung)"; exit "$status"; }
           uv run pytest -q -p no:cacheprovider tests/test_texts_content.py
+          # Übersetzungsaufträge (fr und it nach einer Bearbeitung in de): streng geprüft, sonst
+          # Abbruch vor dem Commit. Nummer wie 24.472 oder ID, Session vierstellig, Textarten je
+          # einmal, jedes Geschäft einmal, höchstens MAX_TRANSLATE. Nur Codes, nie Satztext.
+          translate='[]'
+          if [ -s "$RUNNER_TEMP/uebersetzen.json" ]; then
+            translate=$(jq -c --argjson max "$MAX_TRANSLATE" '
+              if type == "array" and length <= $max
+                and all(.[];
+                  type == "object" and (keys - ["kinds", "number", "session"]) == []
+                  and (.number | type == "string" and test("\\A[0-9]{1,12}([.][0-9]{1,6})?\\z"))
+                  and (.session | type == "number" and . >= 1000 and . <= 9999 and floor == .)
+                  and (.kinds | type == "array" and length > 0 and (unique | length) == length
+                    and all(.[]; . == "teaser" or . == "summary" or . == "summaryEasy")))
+                and (map(.number) | unique | length) == length
+              then . else error("ungültig") end' "$RUNNER_TEMP/uebersetzen.json") \
+              || { echo "::error::Liste der Übersetzungen ungültig (pipeline.texts apply-draft --translate-out)"; exit 1; }
+          fi
+          echo "translate=$translate" >> "$GITHUB_OUTPUT"
+          n=$(jq length <<<"$translate")
+          [ "$n" -eq 0 ] || echo "Wird danach neu übersetzt (fr und it): $(jq -r 'map("\(.number) (\(.kinds | join(", ")))") | join("; ")' <<<"$translate")" >> "$GITHUB_STEP_SUMMARY"
       # Erlaubt: geänderte Seitentexte und die Dateien der Geschäfte im Entwurf, nichts Neues
       - name: Nur erlaubte Dateien
         id: patch
@@ -165,10 +207,10 @@ jobs:
     needs: pruefen
     if: needs.pruefen.outputs.changed == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write  # Commit nach main
-      actions: write   # deploy.yml starten (Pushes mit GITHUB_TOKEN lösen keine Workflows aus)
+      actions: write   # deploy.yml und texte.yml starten (Pushes mit GITHUB_TOKEN lösen keine Workflows aus)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -178,6 +220,7 @@ jobs:
           name: inhalte
           path: ${{ runner.temp }}/inhalte
       - name: Nur Inhaltsdateien übernehmen
+        id: commit
         env:
           GH_TOKEN: ${{ github.token }}
           ENTWURF: ${{ inputs.entwurf }}
@@ -201,6 +244,11 @@ jobs:
           pages=$(git diff --name-only -- web/src/content/seiten | xargs -r -n1 basename | sed 's/\.json$//' | paste -sd, - | sed 's/,/, /g')
           biz=$(git diff --name-only -- content/businesses)
           numbers=$(for f in $biz; do sed -n -E "s/^number: *'?([0-9][0-9.]*)'? *\$/\1/p" "$f" | head -n 1; done | paste -sd, - | sed 's/,/, /g')
+          # Geschäfte dieses Commits (ID und Nummer): nur für sie startet die Übersetzung
+          for f in $biz; do
+            basename "$f" .yaml
+            sed -n -E "s/^number: *'?([0-9][0-9.]*)'? *\$/\1/p" "$f" | head -n 1
+          done > "$RUNNER_TEMP/uebernommen.txt"
           count=$(wc -w <<<"$biz")
           [ "$count" -le 5 ] || numbers="$count Geschäfte"
           if [ -n "$pages" ] && [ -n "$numbers" ]; then title="Texte: $pages; KI-Texte $numbers (Redaktion)"
@@ -218,7 +266,29 @@ jobs:
           } > "$RUNNER_TEMP/message.txt"
           git commit -q -a -F "$RUNNER_TEMP/message.txt"
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main
+          git_auth() { git -c "http.extraheader=AUTHORIZATION: basic $auth" "$@"; }
+          # main hat sich seit dem Start bewegt (z. B. eine Übersetzung auf Klick oder ein Lauf des
+          # Zeitplans hat andere Geschäfte geändert): Hat main keine Datei dieses Entwurfs
+          # geändert, den Patch auf dem neusten Stand neu anwenden, bis zu fünf Versuche mit
+          # zufälliger Pause. Sonst Abbruch, der Entwurf kommt ganz oder gar nicht.
+          start=$(git rev-parse HEAD^)
+          files=$(git apply --numstat "$patch" | awk '{print $3}')
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git_auth push -q origin HEAD:main; then pushed=true; break; fi
+            [ "$attempt" -lt 5 ] || break
+            echo "::warning::main hat sich bewegt, Versuch $((attempt + 1)) auf dem neusten Stand"
+            sleep $((RANDOM % 16 + 5))
+            git_auth fetch -q --depth=1 origin main
+            for f in $files; do
+              [ "$(git rev-parse -q --verify "$start:$f")" = "$(git rev-parse -q --verify "FETCH_HEAD:$f")" ] \
+                || { echo "::error::main hat eine Datei dieses Entwurfs inzwischen geändert; bitte noch einmal veröffentlichen"; exit 1; }
+            done
+            git reset -q --hard FETCH_HEAD
+            git apply "$patch"
+            git commit -q -a -F "$RUNNER_TEMP/message.txt"
+          done
+          [ "$pushed" = true ] || { echo "::error::Push nach main fünfmal abgelehnt; bitte noch einmal veröffentlichen"; exit 1; }
           {
             echo "## Übernommen nach main: $(git rev-parse --short HEAD)"
             cat "$RUNNER_TEMP/inhalte/aenderungen.md"
@@ -235,3 +305,66 @@ jobs:
           fi
           gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
           echo "Website-Lauf gestartet." | tee -a "$GITHUB_STEP_SUMMARY"
+      # fr und it nach einer Bearbeitung in de neu übersetzen: ein Lauf «KI-Texte» pro Session
+      # und Textarten mit allen Nummern dazu, erst nach dem Commit (texte.yml beginnt auf main und
+      # muss die neue deutsche Fassung sehen), auch wenn der Upload oben nicht startet
+      # (DEPLOY_PAUSED, Fehler). Jeder Wert wird vor dem Start geprüft und geht über env an gh,
+      # nie als Ausdruck ins Skript. force translate hat in texte.yml für jeden Lauf eine eigene
+      # Warteschlange: kein Warten nötig, kein Lauf verdrängt einen anderen.
+      - name: fr und it neu übersetzen
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && needs.pruefen.outputs.translate != '' && needs.pruefen.outputs.translate != '[]' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSLATE: ${{ needs.pruefen.outputs.translate }}
+        run: |
+          say() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          echo "## fr und it neu übersetzen" >> "$GITHUB_STEP_SUMMARY"
+          n=$(jq 'if type == "array" then length else error("keine Liste") end' <<<"$TRANSLATE") \
+            || { echo "::error::Liste der Übersetzungen unlesbar"; exit 1; }
+          [ "$n" -le "$MAX_TRANSLATE" ] || { echo "::error::Mehr als $MAX_TRANSLATE Übersetzungen, keine gestartet"; exit 1; }
+          kind='(teaser|summary|summaryEasy)'
+          failed=0
+          seen=" "
+          valid="$RUNNER_TEMP/auftraege.tsv"
+          : > "$valid"
+          while IFS=$'\t' read -r number session kinds; do
+            # Nur Werte in fester Form; ein ungültiger Auftrag wird nicht gestartet
+            if ! [[ "$number" =~ ^[0-9]{1,12}(\.[0-9]{1,6})?$ && "$session" =~ ^[1-9][0-9]{3}$ && "$kinds" =~ ^$kind(,$kind){0,2}$ ]] \
+              || [ -n "$(tr ',' '\n' <<<"$kinds" | sort | uniq -d)" ]; then
+              say "- ein Auftrag ungültig, nicht gestartet"
+              failed=1
+              continue
+            fi
+            label="$number (Session $session, $kinds)"
+            if [[ "$seen" == *" $number "* ]]; then say "- $label: doppelt, nicht noch einmal gestartet"; continue; fi
+            seen="$seen$number "
+            if ! grep -qxF -- "$number" "$RUNNER_TEMP/uebernommen.txt"; then
+              say "- $label: nicht in diesem Commit, nicht gestartet"
+              failed=1
+              continue
+            fi
+            # Textarten sortiert, damit gleiche Aufträge einen Lauf teilen
+            printf '%s\t%s\t%s\n' "$session" "$(tr ',' '\n' <<<"$kinds" | sort | paste -sd, -)" "$number" >> "$valid"
+          done < <(jq -r '.[] | [(.number | tostring), (.session | tostring),
+            (.kinds | if type == "array" then map(tostring) | join(",") else "" end)] | @tsv' <<<"$TRANSLATE")
+          # Ein Lauf pro Session und Textarten, mit allen Nummern (höchstens MAX_TRANSLATE)
+          while IFS=$'\t' read -r session kinds ids; do
+            label="Session $session, $kinds: ${ids//,/, }"
+            if ! gh workflow run texte.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              -f mode=run -f publish=direct -f force=translate \
+              -f session="$session" -f ids="$ids" -f kinds="$kinds"; then
+              say "- $label: Start fehlgeschlagen"
+              failed=1
+              continue
+            fi
+            say "- $label: Lauf «KI-Texte» gestartet"
+          done < <(sort -t $'\t' -k1,1 -k2,2 "$valid" | awk -F'\t' '
+            { key = $1 "\t" $2 }
+            key != prev && NR > 1 { print prev "\t" ids; ids = "" }
+            { ids = ids (ids == "" ? "" : ",") $3; prev = key }
+            END { if (NR > 0) print prev "\t" ids }')
+          if [ "$failed" -ne 0 ]; then
+            say "Nicht gestartete Übersetzungen nachholen: im Dashboard «fr und it neu übersetzen» bei der Textart, oder Workflow «KI-Texte» mit session, ids, mode run, publish direct, force translate und kinds wie oben. Die Texte sind auf main."
+            echo "::error::Nicht jede Übersetzung gestartet (Liste in der Zusammenfassung)"
+            exit 1
+          fi

@@ -96,7 +96,17 @@
 #        «Begründung», Zuschreibung an einen Akteur, den das Zitat nennt, und «laut Bundesrat»
 #        mit Zitat aus der Ausgangslage eines Geschäfts des Bundesrats sind richtig; die Regel
 #        «passt nicht, also Widerspruch» entfällt. Ändert im Lauf nichts.
-version: "0.19.3"
+# 0.19.4 fr und it nach einer Bearbeitung in de neu übersetzen (Entscheid der Redaktion vom
+#        17.12.2026: «Häkchen beim Speichern, vorgewählt»): Entwurf mit translate {session,
+#        kinds}, apply-draft --translate-out, Lauf mit --translate (texte.yml force translate).
+#        de bleibt Wort für Wort und ohne KI-Prüfung, von Hand bearbeitetes fr oder it bleibt;
+#        die KI-Prüfung prüft nur die neuen Sätze in fr und it (Hinweise). Übersetzt wird nur,
+#        was älter ist als die letzte Bearbeitung in de; scheitert nur die Prüfung, bleibt die
+#        Übersetzung (checks.ai.unchecked, ein normaler Lauf prüft nach); Exit ungleich 0, wenn
+#        ein Auftrag nicht fertig wird. Keine KI-Prüfung prüft de einer Textart, die in de
+#        gültig von Hand freigegeben ist. Dashboard: kinds.handLanguages, kinds.translateDue.
+#        Prompts unverändert.
+version: "0.19.4"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).

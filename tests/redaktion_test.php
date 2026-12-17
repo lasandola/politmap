@@ -177,6 +177,51 @@ for ($i = 1; $i <= MAX_BUSINESSES + 1; $i++) {
 }
 check(validate_draft(['businesses' => $many])[1] !== null, 'zu viele Geschäfte abgelehnt');
 
+// fr und it nach einer Bearbeitung in de neu übersetzen (translate, Dashboard-Häkchen): nur
+// Session und Textarten, jede mit Bearbeitung in de im selben Entwurf, bereinigt in der Folge von KINDS
+$deEdit = fn (string $kind, bool $delete = false) => ['kind' => $kind, 'lang' => 'de', 'sentence' => 1]
+    + ($delete ? ['delete' => true] : ['text' => 'Ein neuer Satz.', 'facts' => ['f1']]);
+$tr = fn (mixed $translate, ?array $edits = null, array $actions = []) => $biz(['actions' => $actions,
+    'edits' => $edits ?? [$deEdit('summary'), $deEdit('teaser', true)], 'translate' => $translate]);
+$good = $tr(['kinds' => ['summary', 'teaser'], 'session' => 5216]);
+check($good[1] === null && $good[0]['businesses']['20254111']['translate'] === ['session' => 5216, 'kinds' => ['teaser', 'summary']],
+    'Übersetzen gültig, bereinigt (auch nach Löschen in de)');
+check(!array_key_exists('translate', $biz(['edits' => [$deEdit('summary')]])[0]['businesses']['20254111']), 'ohne Übersetzen kein Feld translate');
+check($tr(['session' => 5216, 'kinds' => ['summary']], [$deEdit('summary')],
+    [['kind' => 'summary', 'action' => 'approve', 'languages' => ['fr']]])[1] === null, 'Übersetzen neben Freigabe derselben Textart');
+$badTranslate = [
+    'leer' => $tr([]),
+    'Liste' => $tr([5216, ['summary']]),
+    'Text' => $tr('summary'),
+    'fremdes Feld' => $tr(['session' => 5216, 'kinds' => ['summary'], 'languages' => ['fr']]),
+    'ohne Session' => $tr(['kinds' => ['summary']]),
+    'Session als Text' => $tr(['session' => '5216', 'kinds' => ['summary']]),
+    'Session dreistellig' => $tr(['session' => 999, 'kinds' => ['summary']]),
+    'Session fünfstellig' => $tr(['session' => 10000, 'kinds' => ['summary']]),
+    'Session mit Komma' => $tr(['session' => 5216.0, 'kinds' => ['summary']]),
+    'ohne Textarten' => $tr(['session' => 5216, 'kinds' => []]),
+    'Textarten als Text' => $tr(['session' => 5216, 'kinds' => 'summary']),
+    'Textarten als Objekt' => $tr(['session' => 5216, 'kinds' => ['a' => 'summary']]),
+    'unbekannte Textart' => $tr(['session' => 5216, 'kinds' => ['title']]),
+    'Textart doppelt' => $tr(['session' => 5216, 'kinds' => ['summary', 'summary']]),
+    'ohne Bearbeitung in de' => $tr(['session' => 5216, 'kinds' => ['summaryEasy']]),
+    'nur Bearbeitung in fr' => $tr(['session' => 5216, 'kinds' => ['summary']], [['kind' => 'summary', 'lang' => 'fr', 'sentence' => 1, 'delete' => true]]),
+    'ohne Bearbeitung' => $tr(['session' => 5216, 'kinds' => ['summary']], [], [['kind' => 'summary', 'action' => 'approve', 'languages' => ['de']]]),
+    'abgelehnt' => $tr(['session' => 5216, 'kinds' => ['summary']], [$deEdit('summary')], [['kind' => 'summary', 'action' => 'reject']]),
+    'aufgehoben' => $tr(['session' => 5216, 'kinds' => ['summary']], [$deEdit('summary')], [['kind' => 'summary', 'action' => 'reset']]),
+];
+foreach ($badTranslate as $name => $result) {
+    check($result[1] !== null && str_contains($result[1], 'Übersetzen'), "Übersetzen abgelehnt: $name");
+}
+check(!str_contains((string) $tr(['session' => 5216, 'kinds' => ['<script>']])[1], '<script>'), 'Übersetzen: Meldung ohne unbekannten Wert');
+$manyTr = [];
+for ($i = 1; $i <= MAX_TRANSLATE + 1; $i++) {
+    $manyTr[(string) (20250000 + $i)] = ['base' => $h, 'edits' => [$deEdit('summary')], 'translate' => ['session' => 5216, 'kinds' => ['summary']]];
+}
+check(str_contains((string) validate_draft(['businesses' => $manyTr])[1], 'höchstens ' . MAX_TRANSLATE . ' Geschäfte mit Übersetzung'), 'zu viele Übersetzungen abgelehnt');
+array_pop($manyTr);
+check(validate_draft(['businesses' => $manyTr])[1] === null, 'Übersetzungen bis zur Grenze gültig');
+
 // Läufe aus dem Dashboard
 [$run, $e] = validate_run(['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'kinds' => ['summary', 'summaryEasy'], 'force' => 'rewrite']);
 check($e === null && $run['workflow'] === 'texte.yml' && $run['inputs'] === ['session' => '5215', 'ids' => '25.4111',
@@ -185,6 +230,12 @@ check($e === null && $run['workflow'] === 'texte.yml' && $run['inputs'] === ['se
 check($e === null && $run['inputs'] === ['session' => '5215', 'ids' => '20254111', 'mode' => 'run', 'publish' => 'direct'], 'Lauf Text schreiben');
 [$run, $e] = validate_run(['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'force' => 'regenerate']);
 check($e === null && $run['inputs']['force'] === 'regenerate' && !isset($run['inputs']['kinds']), 'Lauf von Grund auf neu');
+check($run['own_queue'] === false, 'von Grund auf neu: Warteschlange von texte.yml');
+// fr und it neu übersetzen (Knopf pro Textart): wie rewrite mit kinds, nur ein Geschäft, eigene Warteschlange
+[$run, $e] = validate_run(['type' => 'texte', 'session' => 5216, 'ids' => ['24.472'], 'kinds' => ['summary'], 'force' => 'translate']);
+check($e === null && $run['workflow'] === 'texte.yml' && $run['inputs'] === ['session' => '5216', 'ids' => '24.472',
+    'mode' => 'run', 'publish' => 'direct', 'force' => 'translate', 'kinds' => 'summary'], 'Lauf fr und it neu übersetzen');
+check($run['own_queue'] === true && str_contains($run['what'], 'fr und it neu übersetzen') && $run['label'] === 'KI-Texte', 'Übersetzung: eigene Warteschlange, Beschreibung');
 [$run, $e] = validate_run(['type' => 'veroeffentlichen']);
 check($e === null && $run['workflow'] === PUBLISH_RUN['workflow'] && $run['inputs'] === PUBLISH_RUN['inputs'], 'Datenlauf');
 $badRuns = [
@@ -195,6 +246,15 @@ $badRuns = [
     'Nummer mit Befehl' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111;rm']],
     'Textarten ohne force' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'kinds' => ['summary']],
     'rewrite ohne Textarten' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'force' => 'rewrite'],
+    'translate ohne Textarten' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'force' => 'translate'],
+    'translate mit leeren Textarten' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'kinds' => [], 'force' => 'translate'],
+    'translate ohne Geschäft' => ['type' => 'texte', 'session' => 5215, 'kinds' => ['summary'], 'force' => 'translate'],
+    'translate ohne Session' => ['type' => 'texte', 'ids' => ['25.4111'], 'kinds' => ['summary'], 'force' => 'translate'],
+    'translate mit zwei Geschäften' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111', '25.4112'], 'kinds' => ['summary'], 'force' => 'translate'],
+    'translate Textart doppelt' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'kinds' => ['summary', 'summary'], 'force' => 'translate'],
+    'translate Textart unbekannt' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'kinds' => ['title'], 'force' => 'translate'],
+    'regenerate mit Textarten' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'kinds' => ['summary'], 'force' => 'regenerate'],
+    'force gross geschrieben' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'kinds' => ['summary'], 'force' => 'Translate'],
     'force unbekannt' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'force' => 'all'],
     'Textart unbekannt' => ['type' => 'texte', 'session' => 5215, 'ids' => ['25.4111'], 'kinds' => ['title'], 'force' => 'rewrite'],
     'Datenlauf mit Eingaben' => ['type' => 'veroeffentlichen', 'inputs' => ['ziel_leeren' => 'true']],
@@ -220,12 +280,15 @@ check(str_contains($onlyKi, 'KI-Texte von 2 Geschäften') && str_contains($onlyK
 $both = publish_message(['files' => ['data' => []], 'base' => [], 'businesses' => ['1' => []]], true);
 check(str_contains($both, 'Seitentexte (data); KI-Texte von 1 Geschäft') && str_contains($both, 'Die Seitentexte sind danach online')
     && str_contains($both, 'die KI-Texte erscheinen') && str_contains($both, 'diese beginnt danach'), 'Rückmeldung beide Teile, laufende Übernahme');
+$withTr = publish_message(['files' => [], 'base' => [], 'businesses' => ['1' => ['translate' => ['session' => 5216, 'kinds' => ['summary']]], '2' => []]], false);
+check(str_contains($withTr, 'Danach übersetzt die KI fr und it von 1 Geschäft neu') && !str_contains($onlyKi, 'übersetzt'), 'Rückmeldung nennt die Übersetzung');
 check(array_keys(run_sources()) === ['texte.yml', 'inhalte.yml', PUBLISH_RUN['workflow']], 'Liste der Läufe');
 // Textarten und Sprachen wie config/texts.yaml und das Dashboard (web/src/editor/kiModel.ts)
 $model = (string) file_get_contents(__DIR__ . '/../web/src/editor/kiModel.ts');
 check(str_contains($model, "KINDS = ['teaser', 'summary', 'summaryEasy'] as const") && str_contains($model, "LANGS = ['de', 'fr', 'it'] as const"), 'Textarten wie im Dashboard');
 $never = "NO_OVERRIDE: readonly string[] = ['" . implode("', '", NOT_OVERRIDABLE) . "']";
 check(str_contains($model, $never), 'Nie übersteuerbare Regeln wie im Dashboard');
+check(str_contains($model, 'export const MAX_TRANSLATE = ' . MAX_TRANSLATE . "\n"), 'Grenze der Übersetzungen wie im Dashboard');
 // Harte Regeln wie die Testdaten des Dashboards (gegen config/texts.yaml prüft tests/test_redaktion.py):
 // dort alle harten Regeln (review.hard_checks), hier die übersteuerbaren und die nie übersteuerbaren
 $fixture = json_decode((string) file_get_contents(__DIR__ . '/../web/scripts/fixtures/ki-texte.json'), true);

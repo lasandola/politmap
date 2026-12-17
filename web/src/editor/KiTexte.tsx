@@ -23,10 +23,15 @@ import {
   KINDS,
   KIND_LABEL,
   LANGS,
+  MAX_TRANSLATE,
   NAME_CHECK,
   NO_OVERRIDE,
   RUN_COST,
   STATE_LABEL,
+  TRANSLATE_DRAFT,
+  TRANSLATE_HINT,
+  TRANSLATE_LABEL,
+  TRANSLATE_SHORT,
   adoptRun,
   allDeleted,
   approveAll,
@@ -51,6 +56,7 @@ import {
   fullNameHint,
   fullNameIn,
   handLangs,
+  handValid,
   inSession,
   intervention,
   kindDraftText,
@@ -71,6 +77,8 @@ import {
   rejectWhole,
   resetWhole,
   resetWholeInDraft,
+  retranslateLabel,
+  retranslateLangs,
   rewriteOption,
   runFinished,
   runKey,
@@ -85,7 +93,12 @@ import {
   setEdit,
   setEditOverride,
   setLang,
+  setTranslate,
   shownSentences,
+  translateCount,
+  translateKeeps,
+  translateOffered,
+  translateOn,
   undoResetWhole,
   undoWhole,
   wholeInDraft,
@@ -168,6 +181,16 @@ export interface Sent {
   local: boolean
   message: string
   loaded: string | null
+  translate: string[] // Nummern der Geschäfte mit «fr und it danach neu übersetzen»
+}
+
+// Gespeichert mit «fr und it danach neu übersetzen»: Zeit (ISO), Textarten, Trockenlauf. Das
+// Geschäft bleibt bis zum Neuladen der Seite gesperrt wie nach einem KI-Lauf: Die Übersetzung
+// ändert die Datei, ein Entwurf auf dem Stand dazwischen schlüge fehl.
+export interface Translating {
+  at: string
+  kinds: Kind[]
+  local: boolean
 }
 
 export interface KiTexteProps {
@@ -182,6 +205,8 @@ export interface KiTexteProps {
   setSent: (fn: (s: Sent | null) => Sent | null) => void
   started: Record<string, string>
   setStarted: (fn: (s: Record<string, string>) => Record<string, string>) => void
+  translating: Record<string, Translating>
+  setTranslating: (fn: (s: Record<string, Translating>) => Record<string, Translating>) => void
   onSwitch: (v: View) => void
 }
 
@@ -243,7 +268,7 @@ function DraftPill({ children, reject }: { children: ReactNode; reject?: boolean
 // --- Seite --------------------------------------------------------------------------------------
 
 export function KiTexte(props: KiTexteProps) {
-  const { session, draft, setDraft, undo, setUndo, submitted, setSubmitted, sent, setSent, started, setStarted, onSwitch } = props
+  const { session, draft, setDraft, undo, setUndo, submitted, setSubmitted, sent, setSent, started, setStarted, translating, setTranslating, onSwitch } = props
   const [data, setData] = useState<KiData | null>(cache)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [filter, setFilter] = useState<Filter>({ session: 'alle', sub: '', group: '', why: '', q: '' })
@@ -519,7 +544,7 @@ export function KiTexte(props: KiTexteProps) {
     // ganzen Entwurf ab (Hash). Nicht speichern, die Geschäfte nennen
     const running = Object.keys(draft).filter((id) => {
       const b = byId(id)
-      return !!b && !!started[runKey(runRequest(b, 'write'))]
+      return !!b && (!!started[runKey(runRequest(b, 'write'))] || id in translating)
     })
     if (running.length) {
       const names = running.map((id) => byId(id)?.number ?? id).join(', ')
@@ -528,6 +553,16 @@ export function KiTexte(props: KiTexteProps) {
       setStatus({
         kind: 'error',
         text: `Nicht gespeichert: Für ${names} ist ein KI-Lauf gestartet. Ändert er die Datei, lehnte der Workflow den ganzen Entwurf ab. ${running.length === 1 ? 'Dieses Geschäft' : 'Diese Geschäfte'} zuerst aus dem Entwurf nehmen (Liste «Im Entwurf»).`,
+      })
+      return
+    }
+    // Höchstens MAX_TRANSLATE Übersetzungen pro Entwurf (so viele Läufe startet «Inhalte»)
+    const nTr = translateCount(draft)
+    if (nTr > MAX_TRANSLATE) {
+      setConfirmSave(false)
+      setStatus({
+        kind: 'error',
+        text: `Nicht gespeichert: «${TRANSLATE_LABEL}» ist bei ${nTr} Geschäften gesetzt, höchstens ${MAX_TRANSLATE} pro Entwurf. Bei einigen das Häkchen abwählen oder in zwei Schritten speichern.`,
       })
       return
     }
@@ -542,16 +577,22 @@ export function KiTexte(props: KiTexteProps) {
       const res = await publishBusinesses(session, body)
       const at = new Date()
       const ids = Object.keys(body)
+      const local = session?.mode !== 'server'
+      const trIds = ids.filter((id) => body[id].translate)
       setSubmitted((s) => ({ ...s, ...Object.fromEntries(ids.map((id) => [id, clock.format(at)])) }))
+      if (trIds.length) setTranslating((t) => ({ ...t, ...Object.fromEntries(trIds.map((id) => [id, { at: at.toISOString(), kinds: body[id].translate?.kinds ?? [], local }])) }))
       setEditing((e) => Object.fromEntries(Object.entries(e).filter(([, x]) => !ids.includes(String(x.id)))))
       setOverOpen(null)
       setDraft(() => ({}))
       setUndo(() => [])
       setWholeBefore({})
       setShowDraft(false)
-      setSent(() => ({ at: at.toISOString(), ids, changes: size.changes, local: session?.mode !== 'server', message: res.message, loaded: null }))
+      setSent(() => ({ at: at.toISOString(), ids, changes: size.changes, local, message: res.message, loaded: null, translate: trIds.map((id) => byId(id)?.number ?? id) }))
       setStatus(null)
-      say(`Gespeichert: ${plural(size.changes, 'Änderung', 'Änderungen')} übermittelt. Der Stand steht unten in der Leiste.`, false)
+      say(
+        `Gespeichert: ${plural(size.changes, 'Änderung', 'Änderungen')} übermittelt.${trIds.length ? ` fr und it werden danach neu übersetzt (${plural(trIds.length, 'Geschäft', 'Geschäfte')}).` : ''} Der Stand steht unten in der Leiste.`,
+        false,
+      )
       refreshRuns()
     } catch (e) {
       setStatus({ kind: 'error', text: e instanceof Error ? e.message : String(e) })
@@ -664,6 +705,12 @@ export function KiTexte(props: KiTexteProps) {
   const hard = data?.hard ?? []
   const labels = data?.labels ?? {}
   const ruleNames = (checks: readonly string[]) => checks.map((x) => labels[x] || x).join(', ')
+  // Meldung, wenn eine Bearbeitung in de die Übersetzung auslöst oder wegfallen lässt
+  const trNote = (after: Draft, b: Business, k: Kind) => {
+    const was = translateOn(draft, b, k)
+    const now = translateOn(after, b, k)
+    return now && !was ? ` · ${TRANSLATE_SHORT} (Häkchen bei de)` : was && !now ? ' · fr und it werden nicht mehr neu übersetzt' : ''
+  }
   const ctl: Ctl = {
     data: data as KiData,
     draft,
@@ -674,6 +721,7 @@ export function KiTexte(props: KiTexteProps) {
     lock,
     session,
     titleRef,
+    translating,
     onRun: refreshRuns,
     setLang: (b, k, l, on) => change(`${KIND_LABEL[k]} · ${l} ${on ? 'freigegeben (im Entwurf)' : 'aus dem Entwurf genommen'}`, (d) => setLang(d, b, k, l, on, false, hard)),
     askOverride: (b, k, l) => {
@@ -713,6 +761,7 @@ export function KiTexte(props: KiTexteProps) {
     },
     editOverride: (b, k, l, checks, on, name) =>
       change(`${KIND_LABEL[k]} · ${l}: ${name ? 'Namensregel' : 'harte Regel'} ${on ? 'übersteuert' : 'nicht mehr übersteuert'} (im Entwurf)`, (d) => setEditOverride(d, b, k, l, checks, on, hard)),
+    setTranslate: (b, k, on) => change(`${KIND_LABEL[k]}: ${on ? TRANSLATE_SHORT : 'fr und it werden nicht neu übersetzt'} (im Entwurf)`, (d) => setTranslate(d, b, k, on)),
     startEdit: (b, k, l, s) => {
       const e: OpenEdit = { id: b.id, kind: k, lang: l, n: s.n, text: s.text, facts: [...s.facts] }
       setEditing((x) => ({ ...x, [openKey(e)]: x[openKey(e)] ?? e }))
@@ -725,7 +774,10 @@ export function KiTexte(props: KiTexteProps) {
     commitEdit: (b, e) => {
       const text = e.text.replace(/\s+/g, ' ').trim()
       setEditing((x) => without(x, openKey(e)))
-      if (text) change(`Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} bearbeitet, ${e.lang} damit freigegeben (im Entwurf)`, (d) => setEdit(d, b, { kind: e.kind, lang: e.lang, sentence: e.n, text, facts: e.facts }))
+      if (text) {
+        const next = setEdit(draft, b, { kind: e.kind, lang: e.lang, sentence: e.n, text, facts: e.facts })
+        change(`Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} bearbeitet, ${e.lang} damit freigegeben (im Entwurf)${trNote(next, b, e.kind)}`, () => next)
+      }
       focusLater(`ki-s-${openKey(e)}`)
     },
     deleteSentence: (b, e) => {
@@ -735,13 +787,14 @@ export function KiTexte(props: KiTexteProps) {
       const empty = allDeleted(next, b, e.kind, e.lang)
       const out = empty && langOn(draft, b, e.kind, e.lang) ? ', aus der Freigabe genommen' : ''
       change(
-        `Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} wird gelöscht (im Entwurf)${empty ? ` · ${e.lang} ohne Satz${out}: «${KIND_LABEL[e.kind]}» erscheint in keiner Sprache` : ''}`,
+        `Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} wird gelöscht (im Entwurf)${empty ? ` · ${e.lang} ohne Satz${out}: «${KIND_LABEL[e.kind]}» erscheint in keiner Sprache` : ''}${trNote(next, b, e.kind)}`,
         () => next,
       )
       focusLater(`ki-s-${openKey(e)}`)
     },
     clearEdit: (b, k, l, n) => {
-      change(`Bearbeitung von Satz ${n} (${l}) ${KIND_GEN[k]} zurückgenommen`, (d) => clearEdit(d, b, { kind: k, lang: l, sentence: n }))
+      const next = clearEdit(draft, b, { kind: k, lang: l, sentence: n })
+      change(`Bearbeitung von Satz ${n} (${l}) ${KIND_GEN[k]} zurückgenommen${trNote(next, b, k)}`, () => next)
       focusLater(`ki-s-${openKey({ id: b.id, kind: k, lang: l, n })}`)
     },
     toggleFacts: (b, k) => setShowFacts((x) => ({ ...x, [`${b.id}:${k}`]: !x[`${b.id}:${k}`] })),
@@ -995,7 +1048,11 @@ export function KiTexte(props: KiTexteProps) {
           if (what.type === 'biz') change(`${b.number ?? b.id}: ganz aus dem Entwurf genommen`, (d) => without(d, String(b.id)))
           else if (what.type === 'whole') change(`${b.number ?? b.id}: ganze Ablehnung zurückgenommen`, (d) => undoWhole(d, b, String(b.id) in wholeBefore ? wholeBefore[String(b.id)] : undefined))
           else if (what.type === 'action') change(`${b.number ?? b.id} · ${KIND_LABEL[what.kind]} aus dem Entwurf genommen`, (d) => clearAction(d, b, what.kind))
-          else change(`${b.number ?? b.id} · ${KIND_LABEL[what.kind]} ${what.lang}, Satz ${what.sentence}: Bearbeitung entfernt`, (d) => clearEdit(d, b, what))
+          else if (what.type === 'translate') change(`${b.number ?? b.id} · ${KIND_LABEL[what.kind]}: fr und it werden nicht neu übersetzt`, (d) => setTranslate(d, b, what.kind, false))
+          else {
+            const next = clearEdit(draft, b, what)
+            change(`${b.number ?? b.id} · ${KIND_LABEL[what.kind]} ${what.lang}, Satz ${what.sentence}: Bearbeitung entfernt${trNote(next, b, what.kind)}`, () => next)
+          }
         }}
         onOpen={(b, kind, target) => {
           setConfirmSave(false)
@@ -1006,7 +1063,7 @@ export function KiTexte(props: KiTexteProps) {
         saveWait={saveWait}
         loose={confirmSave ? loose : []}
         onKeep={() => setConfirmSave(false)}
-        running={(b) => !!started[runKey(runRequest(b, 'write'))]}
+        running={(b) => !!started[runKey(runRequest(b, 'write'))] || String(b.id) in translating}
         progress={
           sent ? (
             <Progress
@@ -1078,6 +1135,7 @@ interface Ctl {
   lock: RunLock
   session: Session | null
   titleRef: RefObject<HTMLHeadingElement | null>
+  translating: Record<string, Translating>
   onRun: () => void
   setLang: (b: Business, k: Kind, l: Lang, on: boolean) => void
   askOverride: (b: Business, k: Kind, l: Lang) => void
@@ -1088,6 +1146,7 @@ interface Ctl {
   reset: (b: Business, k: Kind) => void
   clearKind: (b: Business, k: Kind) => void
   editOverride: (b: Business, k: Kind, l: Lang, checks: string[], on: boolean, name: boolean) => void
+  setTranslate: (b: Business, k: Kind, on: boolean) => void
   startEdit: (b: Business, k: Kind, l: Lang, s: ShownSentence) => void
   changeEdit: (e: OpenEdit) => void
   cancelEdit: (e: OpenEdit) => void
@@ -1246,6 +1305,7 @@ function Rail({
 function RunButton({
   kind,
   label,
+  srLabel,
   what,
   warn,
   req,
@@ -1259,6 +1319,8 @@ function RunButton({
 }: {
   kind: RunKind
   label: string
+  // nur für Screenreader angehängt, z. B. die Textart: «fr und it neu übersetzen (Zusammenfassung)»
+  srLabel?: string
   what: string
   warn?: string
   req: RunRequest
@@ -1306,6 +1368,7 @@ function RunButton({
           onClick={() => (setOpen(!open), setSt(null))}
         >
           {label}
+          {srLabel ? <span className="ki-sr"> ({srLabel})</span> : null}
         </button>
       )}
       {since && (
@@ -1407,7 +1470,12 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
   // KI-Lauf für dieses Geschäft gestartet: Ändert er die Datei, lehnte der Workflow einen Entwurf
   // auf dem alten Stand ab; darum bis zum Neuladen nichts freigeben oder bearbeiten
   const runAt = lock.started[runKey(runRequest(b, 'write'))] ?? null
-  const acting = canAct(b) && !submittedAt && !runAt
+  // Gespeichert mit «fr und it danach neu übersetzen»: Die Übersetzung ändert die Datei danach,
+  // darum ebenso bis zum Neuladen gesperrt, auch ohne Laufknöpfe
+  const tr = ctl.translating[String(b.id)] ?? null
+  const trKinds = tr ? tr.kinds.map((k) => `«${KIND_LABEL[k]}»`).join(', ') : ''
+  const frozen = !!submittedAt || !!tr
+  const acting = canAct(b) && !frozen && !runAt
   const inDraft = String(b.id) in draft
   const whole = wholeInDraft(draft, b)
   const fileRejected = kindsRejected(b)
@@ -1502,6 +1570,28 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
             <p>
               <Icon name="draft" /> Übermittelt um {submittedAt}. Gesperrt, bis der neue Stand da ist (Leiste unten, «Neuen Stand laden»); so lehnt der Workflow nichts ab, weil sich die Datei
               inzwischen geändert hat.
+              {tr && !tr.local ? (
+                <>
+                  {' '}
+                  <b>fr und it werden danach neu übersetzt</b> ({trKinds}): Sobald «Inhalte» den Entwurf übernommen hat, startet ein Lauf «KI-Texte» für dieses Geschäft, Stand unter «Letzte
+                  Läufe». Bis zum Neuladen der Seite gesperrt.
+                </>
+              ) : null}
+              {tr?.local ? (
+                <>
+                  {' '}
+                  <b>{TRANSLATE_LABEL}</b> ({trKinds}): Auf dem Hosting startete «Inhalte» danach einen Lauf «KI-Texte»; lokal Trockenlauf, keine Übersetzung.
+                </>
+              ) : null}
+            </p>
+          </div>
+        )}
+        {tr && !submittedAt && (
+          <div className="ki-strip is-info">
+            <p>
+              <Icon name="draft" /> <b>{tr.local ? TRANSLATE_LABEL : 'fr und it werden neu übersetzt'}</b> ({trKinds}), gespeichert um {clock.format(new Date(tr.at))}
+              {tr.local ? ' (lokal: Trockenlauf, keine Übersetzung)' : ': Lauf «KI-Texte» nach der Übernahme «Inhalte», Stand unter «Letzte Läufe»'}. Freigeben und Bearbeiten erst wieder nach
+              dem Website-Lauf danach und Neuladen der Seite: Ändert die Übersetzung die Datei, lehnte der Workflow einen Entwurf auf dem alten Stand ab.
             </p>
           </div>
         )}
@@ -1610,7 +1700,7 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
           />
         </div>
       ) : (
-        textual && KINDS.map((k) => <KindCard key={k} b={b} kind={k} ctl={ctl} acting={acting} collapsed={collapsed} submittedAt={submittedAt} />)
+        textual && KINDS.map((k) => <KindCard key={k} b={b} kind={k} ctl={ctl} acting={acting} collapsed={collapsed} frozen={frozen} />)
       )}
 
       {next && (
@@ -1626,10 +1716,10 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
         <h3 id="ki-bf-h" className="ki-h3">
           Läufe und Verlauf
         </h3>
-        {!submittedAt && regen && inDraft && (
+        {!frozen && regen && inDraft && (
           <p className="ki-small">Laufknöpfe erst, wenn der Entwurf dieses Geschäfts gespeichert oder verworfen ist: Ein Lauf ändert die Datei, danach lehnte der Workflow den Entwurf ab.</p>
         )}
-        {!submittedAt && regen && !inDraft && (
+        {!frozen && regen && !inDraft && (
           <RunButton
             kind="regenerate"
             label="Von Grund auf neu schreiben lassen"
@@ -1671,7 +1761,7 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
 
 // --- Karte pro Textart ----------------------------------------------------------------------------
 
-function KindCard({ b, kind, ctl, acting, collapsed, submittedAt }: { b: Business; kind: Kind; ctl: Ctl; acting: boolean; collapsed: boolean; submittedAt: string | null }) {
+function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; kind: Kind; ctl: Ctl; acting: boolean; collapsed: boolean; frozen: boolean }) {
   const { data, draft, labels } = ctl
   const k = b.kinds[kind]
   const label = KIND_LABEL[kind]
@@ -1699,8 +1789,12 @@ function KindCard({ b, kind, ctl, acting, collapsed, submittedAt }: { b: Busines
   const editable = acting && rk?.status !== 'rejected' && mode !== 'reject' && mode !== 'reset'
   const factsOpen = !!ctl.showFacts[`${b.id}:${kind}`]
   const rw = rewriteOption(b, kind, labels)
+  // fr bzw. it stehen noch auf einer älteren deutschen Fassung (kinds[K].translateDue), etwa nach
+  // einer gescheiterten Übersetzung: Knopf «fr und it neu übersetzen» (force translate)
+  const due = retranslateLangs(b, kind)
   const inDraft = String(b.id) in draft
   const prev = b.previous?.[kind]
+  const laterRuns = [rw?.allowed ? '«Neu schreiben lassen»' : '', due.length ? `«${retranslateLabel(due)}»` : ''].filter(Boolean)
   const named = fullNameHint(opts)
   const blocked = blockedHint(opts, labels)
   const kindBlocked = blocked && LANGS.some((l) => opts[l].hard.some((f) => f.check === 'quote_not_found' && f.kind != null)) ? blocked : null
@@ -1821,9 +1915,9 @@ function KindCard({ b, kind, ctl, acting, collapsed, submittedAt }: { b: Busines
         </div>
       )}
 
-      {!collapsed && !submittedAt && (rw || (prev && prev.length > 0)) && (
+      {!collapsed && !frozen && (rw || due.length > 0 || (prev && prev.length > 0)) && (
         <div className="ki-kcard-f">
-          {rw?.allowed && inDraft && <p className="ki-small">«Neu schreiben lassen» erst, wenn der Entwurf dieses Geschäfts gespeichert oder verworfen ist.</p>}
+          {inDraft && laterRuns.length > 0 && <p className="ki-small">{laterRuns.join(' und ')} erst, wenn der Entwurf dieses Geschäfts gespeichert oder verworfen ist.</p>}
           {rw?.allowed && !inDraft && (
             <RunButton
               kind="rewrite"
@@ -1837,6 +1931,19 @@ function KindCard({ b, kind, ctl, acting, collapsed, submittedAt }: { b: Busines
             />
           )}
           {rw && !rw.allowed && <p className="ki-small">«Neu schreiben lassen» geht hier nicht: {rw.reason}</p>}
+          {due.length > 0 && !inDraft && (
+            <RunButton
+              kind="translate"
+              label={retranslateLabel(due)}
+              srLabel={label}
+              small
+              what={`In ${due.join(' und ')} fehlt noch die Übersetzung der heutigen deutschen Fassung. Läuft die Übersetzung nach dem Speichern noch (unter «Letzte Läufe»), warte sie ab und lade die Seite danach neu. Sonst hat sie nicht geklappt: Die KI übersetzt «${label}» in ${due.join(' und ')} neu, Satz für Satz aus de, nur für dieses Geschäft. Die deutsche Fassung bleibt, wie sie ist. Von Hand bearbeitetes fr oder it bleibt auch. Eine Freigabe von Hand in einer neu übersetzten Sprache verfällt. Danach laufen die Regeln neu; die KI-Prüfung gibt in fr und it nur Hinweise.`}
+              req={runRequest(b, 'translate', [kind])}
+              session={ctl.session}
+              lock={ctl.lock}
+              onDone={ctl.onRun}
+            />
+          )}
           {prev && prev.length > 0 && (
             <details className="ki-prev">
               <summary>Wortlaut vor dem Neuschreiben (de)</summary>
@@ -1882,6 +1989,20 @@ function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: 
     ) : (
       <>
         <p className="ki-hint">freigegeben durch die Bearbeitung</p>
+        {lang === 'de' && translateOffered(draft, b, kind) && (
+          <div className="ki-translate">
+            <label className="ki-check">
+              <input type="checkbox" checked={translateOn(draft, b, kind)} aria-describedby={`ki-tr-${b.id}-${kind}`} onChange={(e) => ctl.setTranslate(b, kind, e.target.checked)} />
+              <span>
+                {TRANSLATE_LABEL}
+                <span className="ki-sr"> ({KIND_LABEL[kind]})</span>
+              </span>
+            </label>
+            <p className="ki-hint" id={`ki-tr-${b.id}-${kind}`}>
+              {TRANSLATE_HINT}
+            </p>
+          </div>
+        )}
         {canOverride(o) && (
           <label className="ki-check">
             <input type="checkbox" checked={o.checks.some((c) => rules.includes(c))} onChange={(e) => ctl.editOverride(b, kind, lang, o.checks, e.target.checked, false)} />
@@ -1967,6 +2088,13 @@ function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: 
     )
   }
   const draftLabel = dr ? (dr.state === 'reset' ? 'automatisch' : dr.state === 'abgelehnt' ? 'abgelehnt' : dr.state === 'fehlt' ? 'fehlt (ohne Satz)' : 'von Hand freigegeben') : null
+  // fr und it bei «fr und it danach neu übersetzen»: was mit dieser Sprache geschieht
+  const trHint =
+    acting && lang !== 'de' && translateOn(draft, b, kind)
+      ? translateKeeps(draft, b, kind, lang)
+        ? 'bleibt: von Hand bearbeitet, wird nicht neu übersetzt'
+        : `wird danach aus de neu übersetzt${on || handValid(b, kind, lang) ? '; die Freigabe von Hand verfällt dabei' : ''}`
+      : null
   return (
     <div className={`ki-lhead${dr?.state === 'hand' ? ' is-draft' : ''}`} lang="de">
       <div className="ki-lname">
@@ -1982,7 +2110,10 @@ function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: 
           </>
         )}
       </div>
-      <div className="ki-lctl">{ctl0}</div>
+      <div className="ki-lctl">
+        {ctl0}
+        {trHint && <p className="ki-hint ki-tr-hint">{trHint}</p>}
+      </div>
       {own.length > 0 && (
         <ul className="ki-chips" aria-label={`Befunde ohne Satz (${lang})`}>
           {own.map((x, i) => (
@@ -2353,19 +2484,23 @@ function Progress({
   // Schritt 2 aus GET api/laeufe (Lauf «Inhalte» seit dem Speichern); lokal nur Trockenlauf
   let s2: StepState = 'run'
   let t2 = 'Workflow «Inhalte», meist 5 bis 10 Min.'
+  const trText = sent.translate.length ? ` · danach übersetzt «KI-Texte» fr und it neu (${sent.translate.join(', ')}), Stand unter «Letzte Läufe»` : ''
   if (sent.local) {
     s2 = 'skip'
-    t2 = 'lokal: Trockenlauf, kein Workflow'
+    t2 = `lokal: Trockenlauf, kein Workflow${sent.translate.length ? ', keine Übersetzung' : ''}`
   } else if (!adopt) {
     t2 = runsError ? 'Stand unter «Letzte Läufe» nicht lesbar' : age < 3 * MIN ? 'wartet auf den Start …' : 'noch nicht unter «Letzte Läufe»; dort nachsehen'
   } else if (adopt.state === 'wartet') t2 = 'wartet auf den Start …'
   else if (adopt.state === 'läuft') t2 = 'läuft … meist 5 bis 10 Min.'
   else if (adopt.state === 'erfolgreich') {
     s2 = 'done'
-    t2 = 'nach main übernommen'
+    t2 = `nach main übernommen${trText}`
   } else {
     s2 = 'fail'
-    t2 = `${adopt.state}: nichts übernommen, Grund in der Zusammenfassung auf GitHub`
+    // Mit Übersetzung kann «Inhalte» auch nach dem Commit rot enden (Übersetzung nicht gestartet)
+    t2 = sent.translate.length
+      ? `${adopt.state}: Grund in der Zusammenfassung auf GitHub (nichts übernommen, oder übernommen und eine Übersetzung nicht gestartet)`
+      : `${adopt.state}: nichts übernommen, Grund in der Zusammenfassung auf GitHub`
   }
   const ready = s2 === 'done' || s2 === 'skip'
   // Schritt 3: Den Website-Lauf nach «Inhalte» zeigt api/laeufe nicht; erst «Neuen Stand laden» sieht ihn
@@ -2426,7 +2561,7 @@ function Progress({
   )
 }
 
-type DraftItem = { type: 'action'; kind: Kind } | { type: 'edit'; kind: Kind; lang: Lang; sentence: number } | { type: 'whole' } | { type: 'biz' }
+type DraftItem = { type: 'action'; kind: Kind } | { type: 'edit'; kind: Kind; lang: Lang; sentence: number } | { type: 'translate'; kind: Kind } | { type: 'whole' } | { type: 'biz' }
 
 function DraftBar({
   size,
@@ -2559,6 +2694,16 @@ function DraftBar({
                               </span>
                               <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'edit', kind: e.kind, lang: e.lang, sentence: e.sentence })}>
                                 Entfernen<span className="ki-sr"> ({b.number ?? id}, {KIND_LABEL[e.kind]} {e.lang}, Satz {e.sentence})</span>
+                              </button>
+                            </li>
+                          ))}
+                          {(d.translate?.kinds ?? []).map((k) => (
+                            <li key={`tr-${k}`}>
+                              <span>
+                                {KIND_LABEL[k]}: <b>{TRANSLATE_DRAFT}</b>
+                              </span>
+                              <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'translate', kind: k })}>
+                                Entfernen<span className="ki-sr"> ({b.number ?? id}, {KIND_LABEL[k]}: fr und it nicht neu übersetzen)</span>
                               </button>
                             </li>
                           ))}

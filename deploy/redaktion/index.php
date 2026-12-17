@@ -697,7 +697,9 @@ if ($route === 'api/lauf') {
         json_out(409, ['error' => 'Es wartet schon ein Lauf «' . $run['label'] . '». Ein neuer Start würde ihn verdrängen; '
             . 'darum nichts gestartet. Bitte warten, bis er läuft, und dann noch einmal.']);
     }
-    $busy = array_filter($runs, fn ($r) => is_array($r) && ($r['status'] ?? '') === 'in_progress') !== [];
+    // force translate hat in texte.yml eine eigene Warteschlange: wartet nicht hinter laufenden
+    $busy = !($run['own_queue'] ?? false)
+        && array_filter($runs, fn ($r) => is_array($r) && ($r['status'] ?? '') === 'in_progress') !== [];
     [$code] = github('POST', '/actions/workflows/' . $run['workflow'] . '/dispatches', $token, [
         'ref' => 'main',
         'inputs' => $run['inputs'],

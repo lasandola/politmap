@@ -335,6 +335,12 @@ html { scroll-padding-top: calc(var(--ki-bh, 64px) + 104px); scroll-padding-bott
 .ki-check { display: flex; gap: 8px; align-items: flex-start; min-height: 44px; margin-top: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
 .ki-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primary); }
 .ki-check small { display: block; font-size: 13px; font-weight: 400; color: var(--sec); }
+/* «fr und it danach neu übersetzen» (Spalte de, bei Bearbeitung): Hinweis unter dem Häkchen, eingerückt
+   auf den Text; in fr und it sagt ein Hinweis, was mit der Sprache geschieht */
+.ki-translate .ki-check { align-items: center; }
+.ki-translate .ki-check input { margin: 0; }
+.ki-translate .ki-hint { margin: 0 0 0 28px; }
+.ki-tr-hint { color: var(--open); }
 
 .ki-cell { min-width: 0; }
 .ki-ltag { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

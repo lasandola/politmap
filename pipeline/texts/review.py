@@ -17,6 +17,12 @@ Sätze nennen, ein voller Name (Vor- und Nachname), ist der ganze Entwurf ungül
 review.not_overridable (missing_text, quote_not_found) machen ein override ungültig. Übernommen
 wird nur Übersteuern mit einem Befund nach den Bearbeitungen; der Rest fällt weg und steht in
 der Zusammenfassung («Übersteuern ohne Befund, nicht übernommen»).
+
+Übersetzung auf Klick (seit 0.19.4, Häkchen «fr und it danach neu übersetzen»): Pro Geschäft
+optional translate = {session, kinds}. Gültig nur, wenn jede Textart unter kinds im selben
+Entwurf eine Bearbeitung in der Ausgangssprache hat. apply_draft gibt die Aufträge zurück
+(Result.translate), nur für Textarten, deren deutsche Sätze sich geändert haben, in einer
+geschriebenen Datei; die Übersetzung macht danach texte.yml (run --translate).
 """
 
 import copy
@@ -52,6 +58,8 @@ ACTION_WORDS = {
     "edit": "bearbeitet",
 }
 _ID = re.compile(r"[0-9]{1,12}")
+# Session-ID im Auftrag zur Übersetzung: vierstellig wie in texte.yml
+SESSION_MIN, SESSION_MAX = 1000, 9999
 _HASH = re.compile(r"[0-9a-f]{64}")
 # Teile des Entwurfs für Seitentexte (inhalte.yml) und der Zeitpunkt, den der Redaktionszugang
 # mitliefert (GET api/entwurf/<id>: created, files, base, businesses); hier ohne Bedeutung
@@ -82,6 +90,10 @@ class Result:
     written: list[Path] = field(default_factory=list)
     # Übersteuern ohne Befund, weggefallen: «<Nummer> <Textart> <Sprache>: <Regeln>»
     dropped: list[str] = field(default_factory=list)
+    # Aufträge zur Übersetzung (seit 0.19.4): [{"number", "session", "kinds"}], nach ID
+    translate: list[dict] = field(default_factory=list)
+    # Sprachen, die eine Übersetzung neu schreibt (Konfiguration ohne Ausgangssprache)
+    targets: list[str] = field(default_factory=list)
 
 
 def _keys(obj: dict, allowed: set[str], where: str) -> None:
@@ -91,7 +103,8 @@ def _keys(obj: dict, allowed: set[str], where: str) -> None:
 
 
 def parse(data, settings: TextSettings) -> dict[int, dict]:
-    """Form des Entwurfs prüfen. Ergebnis: Geschäft -> {base, actions, edits}."""
+    """Form des Entwurfs prüfen. Ergebnis: Geschäft -> {base, actions, edits, translate}
+    (translate None oder {session, kinds}, kinds in der Folge von TEXT_KINDS)."""
     if not isinstance(data, dict):
         raise DraftError("Entwurf: JSON-Objekt erwartet")
     _keys(data, {"businesses"} | IGNORED, "Entwurf")
@@ -106,7 +119,7 @@ def parse(data, settings: TextSettings) -> dict[int, dict]:
         where = f"Geschäft {key}"
         if not isinstance(item, dict):
             raise DraftError(f"{where}: Objekt erwartet")
-        _keys(item, {"base", "actions", "edits"}, where)
+        _keys(item, {"base", "actions", "edits", "translate"}, where)
         base = item.get("base")
         if not isinstance(base, str) or not _HASH.fullmatch(base):
             raise DraftError(f"{where}: base muss der SHA-256 der Datei sein (64 Hex-Zeichen)")
@@ -182,8 +195,43 @@ def parse(data, settings: TextSettings) -> dict[int, dict]:
                 or len(set(facts)) != len(facts)
             ):
                 raise DraftError(f"{at}: facts muss eine Liste von Beleg-IDs sein, je einmal")
-        out[int(key)] = {"base": base, "actions": actions, "edits": edits}
+        translate = _check_translate(item.get("translate"), edits, settings, where)
+        out[int(key)] = {"base": base, "actions": actions, "edits": edits, "translate": translate}
     return out
+
+
+def _check_translate(value, edits: list[dict], settings: TextSettings, where: str) -> dict | None:
+    """translate eines Geschäfts: {"session": vierstellige Session-ID als Zahl, "kinds":
+    [Textarten, je einmal]}; jede Textart braucht im selben Entwurf eine Bearbeitung in der
+    Ausgangssprache (Ersetzen oder Löschen eines Satzes). Ohne Angabe oder null: None."""
+    if value is None:
+        return None
+    base = settings.base_language
+    if not isinstance(value, dict):
+        raise DraftError(f"{where}: translate muss ein Objekt {{session, kinds}} sein")
+    _keys(value, {"session", "kinds"}, f"{where}, translate")
+    session, kinds = value.get("session"), value.get("kinds")
+    if (
+        not isinstance(session, int)
+        or isinstance(session, bool)
+        or not SESSION_MIN <= session <= SESSION_MAX
+    ):
+        raise DraftError(f"{where}: translate braucht session, eine vierstellige Session-ID")
+    if (
+        not isinstance(kinds, list)
+        or not kinds
+        or not all(isinstance(k, str) and k in TEXT_KINDS for k in kinds)
+        or len(set(kinds)) != len(kinds)
+    ):
+        raise DraftError(
+            f"{where}: translate braucht kinds, Textarten je einmal aus {', '.join(TEXT_KINDS)}"
+        )
+    edited = {e["kind"] for e in edits if e["lang"] == base}
+    if missing := [k for k in TEXT_KINDS if k in kinds and k not in edited]:
+        raise DraftError(
+            f"{where}: translate {', '.join(missing)} ohne Bearbeitung in {base} im selben Entwurf"
+        )
+    return {"session": session, "kinds": [k for k in TEXT_KINDS if k in kinds]}
 
 
 def _hard_list(settings: TextSettings) -> list[str]:
@@ -590,9 +638,41 @@ def apply_draft(
         result.dropped += dropped
         if changes:
             pending.append(new)
+            job = _translate_job(new, item.get("translate"), changes, settings)
+            if job:
+                result.translate.append(job)
+    result.targets = [x for x in settings.languages if x != settings.base_language]
     for record in pending:
         result.written.append(store.write(record, content))
     return result
+
+
+def _translate_job(
+    record: dict, asked: dict | None, changes: list[Change], settings: TextSettings
+) -> dict | None:
+    """Auftrag zur Übersetzung für ein geändertes Geschäft: nur Textarten aus asked, deren
+    Sätze in der Ausgangssprache sich mit diesem Entwurf geändert haben (Änderung edit)."""
+    if not asked:
+        return None
+    base = settings.base_language
+    edited = {c.kind for c in changes if c.action == "edit" and base in c.languages}
+    kinds = [k for k in asked["kinds"] if k in edited]
+    if not kinds:
+        return None
+    number = str(record.get("number") or record["id"])
+    return {"number": number, "session": asked["session"], "kinds": kinds}
+
+
+def translate_lines(result: Result) -> list[str]:
+    """Eine Zeile pro Auftrag und Textart: «<Nummer> <Textart>: fr und it werden neu
+    übersetzt». Nie Satztext."""
+    langs = " und ".join(result.targets) or "die Übersetzungen"
+    verb = "wird" if len(result.targets) == 1 else "werden"
+    return [
+        f"{job['number']} {kind}: {langs} {verb} neu übersetzt"
+        for job in result.translate
+        for kind in job["kinds"]
+    ]
 
 
 def summary_markdown(result: Result, error: str | None = None) -> str:
@@ -627,6 +707,12 @@ def summary_markdown(result: Result, error: str | None = None) -> str:
             "",
         ]
     lines += gone
+    if result.translate:
+        lines += [
+            "Neu übersetzen nach der Bearbeitung in de (Lauf KI-Texte, nach der Übernahme):",
+            *[f"- {x}" for x in translate_lines(result)],
+            "",
+        ]
     if result.hard:
         lines += [
             "Neue harte Befunde (sperren auch nach der Freigabe, ausser von Hand übersteuert, "
@@ -646,7 +732,8 @@ def dropped_line(result: Result) -> str:
 
 def commit_lines(result: Result) -> list[str]:
     """Kurzform pro Änderung, z. B. für den Commit-Text: Nummer, Textart, Aktion, Sprachen,
-    übersteuerte Regeln (nur die behaltenen); danach, falls etwas wegfiel, dropped_line."""
+    übersteuerte Regeln (nur die behaltenen); danach, falls etwas wegfiel, dropped_line, und
+    die Aufträge zur Übersetzung (translate_lines)."""
     out = []
     for c in result.changes:
         langs = f" ({', '.join(c.languages)})" if c.languages else ""
@@ -655,7 +742,7 @@ def commit_lines(result: Result) -> list[str]:
         out.append(f"{c.number} {c.kind}: {ACTION_WORDS[c.action]}{langs}{over}")
     if result.dropped:
         out.append(dropped_line(result))
-    return out
+    return out + translate_lines(result)
 
 
 def load(path: Path) -> object:

@@ -117,3 +117,33 @@ test('KI-Texte: alter Stand, fremde Ids und ungültige Aktionen brechen ab, bevo
   assert.equal(approve({ de: ['person_name'] }).code, 0)
   assert.notEqual(run({ files: {}, businesses: {} }).code, 0)
 })
+
+test('KI-Texte: fr und it danach neu übersetzen als Auftrag in der Liste, Form wie im Zugang', () => {
+  const edit = (kind, lang) => ({ kind, lang, sentence: 1, text: 'Neuer geheimer Satz.', facts: ['f1'] })
+  const draft = (translate, edits = [edit('summary', 'de'), edit('teaser', 'de')], actions = []) => ({ businesses: { 20264901: { base: yamlHash, actions, edits, translate } } })
+  const r = run(draft({ session: 5216, kinds: ['summary', 'teaser'] }))
+  assert.equal(r.code, 0, r.err)
+  assert.match(r.report, /26\.4901: Kurztext de bearbeitet, fr und it danach neu übersetzen\n- 26\.4901: Zusammenfassung de bearbeitet, fr und it danach neu übersetzen\n/)
+  assert.equal(r.yaml, YAML)
+  assert.ok(!r.report.includes('geheim'), r.report)
+  for (const bad of [
+    {},
+    [],
+    'summary',
+    { session: 5216 },
+    { session: '5216', kinds: ['summary'] },
+    { session: 999, kinds: ['summary'] },
+    { session: 5216, kinds: [] },
+    { session: 5216, kinds: ['summary', 'summary'] },
+    { session: 5216, kinds: ['title'] },
+    { session: 5216, kinds: ['summaryEasy'] },
+    { session: 5216, kinds: ['summary'], text: 'x' },
+  ]) {
+    const b = run(draft(bad))
+    assert.notEqual(b.code, 0, JSON.stringify(bad))
+    assert.match(b.err, /Übersetzen ungültig/)
+  }
+  // Nur mit Bearbeitung in de, nicht bei Ablehnen derselben Textart
+  assert.notEqual(run(draft({ session: 5216, kinds: ['summary'] }, [edit('summary', 'fr')])).code, 0)
+  assert.notEqual(run(draft({ session: 5216, kinds: ['summary'] }, [edit('summary', 'de')], [{ kind: 'summary', action: 'reject' }])).code, 0)
+})

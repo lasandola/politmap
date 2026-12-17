@@ -38,7 +38,11 @@ name: KI-Texte
 #   mode run, ids und einer Session. force rewrite schreibt die gesperrten Textarten unter kinds
 #   jetzt neu (`--rewrite`), auch wenn das Neuschreiben schon lief, nie Textarten mit Eingriff
 #   von Hand. force regenerate schreibt die Geschäfte von Grund auf neu (`--regenerate`, löscht
-#   review.kinds). Leer: wie immer.
+#   review.kinds). force translate (seit config/texts.yaml 0.19.4, Häkchen «fr und it danach
+#   neu übersetzen» beim Speichern; inhalte.yml startet den Lauf nach der Übernahme des
+#   Entwurfs) übersetzt fr und it der Textarten unter kinds aus der deutschen Fassung von Hand
+#   neu und prüft nur diese Sätze (`--translate`); de und von Hand bearbeitetes fr oder it
+#   bleiben. rewrite und translate brauchen kinds. Leer: wie immer.
 # - mode compare: Blindvergleich (Bewertungsseite und Schlüssel) als Artefakt für 7 Tage,
 #   kein Commit, kein Pull Request.
 # - In Commit, Pull Request und Zusammenfassung kommen nur eigene Meldungen des Workflows und
@@ -65,10 +69,10 @@ on:
         description: "run ohne ids: höchstens so viele Geschäfte ohne Text im ganzen Lauf (optional, Zeitplan: TEXTE_MAX_NEW)"
         required: false
       kinds:
-        description: "run mit force rewrite: Textarten mit Komma, z. B. summary,summaryEasy (nur mit ids und einer Session)"
+        description: "run mit force rewrite oder translate: Textarten mit Komma, z. B. summary,summaryEasy (nur mit ids und einer Session)"
         required: false
       force:
-        description: "run, nur mit ids und einer Session: leer = wie immer; rewrite = gesperrte kinds jetzt neu schreiben; regenerate = von Grund auf neu (löscht Freigaben von Hand)"
+        description: "run, nur mit ids und einer Session: leer = wie immer; rewrite = gesperrte kinds jetzt neu schreiben; regenerate = von Grund auf neu (löscht Freigaben von Hand); translate = fr und it der kinds aus de von Hand neu übersetzen"
         required: false
       mode:
         description: "run: Texte schreiben und übernehmen; compare: Blindvergleich"
@@ -92,8 +96,13 @@ permissions:
   contents: read
 
 # Ein Lauf zur Zeit, höchstens einer wartet; ein weiterer Start verdrängt den wartenden.
+# force translate (Übersetzung nach einer Bearbeitung im Dashboard) hat für jeden Lauf eine
+# eigene Gruppe: Er wartet nicht hinter langen Läufen, verdrängt keinen wartenden Lauf und wird
+# von keinem verdrängt (eine gemeinsame Gruppe hielte nur einen wartenden und verwürfe bezahlte
+# Übersetzungen). Gleichzeitige Läufe übernehmen nach main Datei für Datei, nur Dateien, die
+# main seit ihrem Start nicht geändert hat, mit mehreren Versuchen (Job «uebernehmen»).
 concurrency:
-  group: texte
+  group: ${{ inputs.force == 'translate' && format('texte-translate-{0}', github.run_id) || 'texte' }}
   cancel-in-progress: false
 
 jobs:
@@ -155,7 +164,7 @@ jobs:
           [ -z "$LIMIT" ] || [[ "$LIMIT" =~ ^[1-9][0-9]{0,3}$ ]] || fail "limit: Zahl von 1 bis 9999"
           [ -z "$MAX_NEW" ] || [[ "$MAX_NEW" =~ ^[1-9][0-9]{0,3}$ ]] || fail "max_new: Zahl von 1 bis 9999"
           # Erzwungene Läufe (Dashboard KI-Texte): nur für einzelne Geschäfte einer Session
-          case "$FORCE" in ""|rewrite|regenerate) ;; *) fail "force: leer, rewrite oder regenerate" ;; esac
+          case "$FORCE" in ""|rewrite|regenerate|translate) ;; *) fail "force: leer, rewrite, regenerate oder translate" ;; esac
           kind='(teaser|summary|summaryEasy)'
           [ -z "$KINDS" ] || [[ "$KINDS" =~ ^$kind(,$kind)*$ ]] || fail "kinds: Textarten mit Komma aus teaser, summary, summaryEasy"
           if [ -n "$FORCE$KINDS" ]; then
@@ -163,8 +172,8 @@ jobs:
             [ -n "$IDS" ] && [ "$count" -eq 1 ] || fail "kinds und force nur mit ids und einer Session"
             [ -z "$SET$MAX_NEW" ] || fail "kinds und force nicht zusammen mit set oder max_new"
           fi
-          [ "$FORCE" != rewrite ] || [ -n "$KINDS" ] || fail "force rewrite braucht kinds"
-          [ -z "$KINDS" ] || [ "$FORCE" = rewrite ] || fail "kinds nur mit force rewrite"
+          case "$FORCE" in rewrite|translate) [ -n "$KINDS" ] || fail "force $FORCE braucht kinds" ;; esac
+          [ -z "$KINDS" ] || [ "$FORCE" = rewrite ] || [ "$FORCE" = translate ] || fail "kinds nur mit force rewrite oder translate"
           if [ "$MODE" = compare ]; then
             key='[a-z0-9][a-z0-9._-]*'
             [[ "$MODELS" =~ ^$key(:$key)?(,$key(:$key)?)+$ ]] || fail "models: mindestens zwei Schlüssel aus config/texts.yaml, z. B. gemma-4-31b:mistral-small-4,qwen-27b-api:apertus-70b"
@@ -398,6 +407,7 @@ jobs:
               # Erzwungen (geprüft in «Eingaben prüfen»: nur mit ids und einer Session)
               [ "$FORCE" != rewrite ] || args+=(--rewrite "$KINDS")
               [ "$FORCE" != regenerate ] || args+=(--regenerate)
+              [ "$FORCE" != translate ] || args+=(--translate "$KINDS")
               check=(check --session "$session")
               what="Session $session"
             fi
@@ -418,6 +428,10 @@ jobs:
             if [ "$rc" -ne 0 ]; then
               failed=true
               stop="technischer Fehler"
+              # force translate endet auch rot, wenn eine Übersetzung nicht fertig wurde
+              if [ "$FORCE" = translate ] && [ -f "$summary" ] && grep -q 'Übersetzung auf Klick nicht fertig' "$summary"; then
+                stop="Übersetzung nicht fertig"
+              fi
             elif [ -f "$summary" ] && grep -q 'Kostendeckel erreicht' "$summary"; then
               stop="Kostendeckel erreicht"
             elif [ -f "$summary" ] && grep -q 'Zeitdeckel erreicht' "$summary"; then
@@ -454,8 +468,14 @@ jobs:
       # Session) und changed_after_list (Datei nach der Liste noch geändert, z. B. durch check).
       # Ausnahme: Dateien mit checks.status fail gehen nach main (erscheinen nie), damit der
       # nächste Lauf sie nicht neu schreibt. Zurückgehaltene ohne Datei schreibt er neu (Kosten).
+      # Ausnahme force translate: Die Redaktion hat de von Hand bearbeitet und freigegeben, der
+      # Lauf übersetzt nur fr und it dieses Geschäfts. Seine Datei geht nach main, auch wenn die
+      # Liste sie zurückhält (z. B. ai_check_outdated nach der Bearbeitung); was erscheint,
+      # entscheidet die Freigabe pro Textart und Sprache (release_state).
       - name: Direkt nur Geschäfte der Freigabeliste (K18)
         if: inputs.mode == 'run' && steps.inputs.outputs.publish == 'direct'
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
           uv run python - "$RUNNER_TEMP/direkt.json" "$RUNNER_TEMP/zurueckgehalten.md" <<'PY'
           import hashlib
@@ -479,6 +499,9 @@ jobs:
               item = by_path.get(path)
               if item is None:
                   reasons = ["not_in_list"]
+              elif os.environ.get("FORCE") == "translate":
+                  kept += 1
+                  continue
               elif item["reasons"]:
                   reasons = item["reasons"]
                   # Ein Text mit checks.status fail erscheint nie ganz (pipeline/export/texts.py):
@@ -537,17 +560,23 @@ jobs:
           [ -s "$RUNNER_TEMP/zusammenfassung.md" ] || echo "Keine Zusammenfassung (technischer Fehler, siehe Log)." > "$RUNNER_TEMP/zusammenfassung.md"
           touch "$RUNNER_TEMP/zurueckgehalten.md"
           # Änderungsliste für den Commit (publish direct): Nummer, neu oder geändert, Prüfung.
+          # Dazu dieselben Zeilen pro Datei (aenderungen.tsv: Pfad, Zeile), damit der Commit nur die
+          # Dateien nennt, die «uebernehmen» wirklich nach main bringt.
           git diff --cached --name-status -- content/businesses > "$RUNNER_TEMP/dateien.txt"
-          uv run python - "$RUNNER_TEMP/dateien.txt" > "$RUNNER_TEMP/aenderungen.md" <<'PY'
+          uv run python - "$RUNNER_TEMP/dateien.txt" "$RUNNER_TEMP/aenderungen.tsv" > "$RUNNER_TEMP/aenderungen.md" <<'PY'
           import sys
           from pathlib import Path
           import yaml
+          rows = []
           for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
               code, path = line.split("\t", 1)
               record = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
               what = "neu" if code == "A" else "geändert"
               status = (record.get("checks") or {}).get("status", "?")
-              print(f"- {record.get('number', path)}: {what}, Prüfung {status}")
+              row = f"- {record.get('number', path)}: {what}, Prüfung {status}"
+              print(row)
+              rows.append(f"{path}\t{row}\n")
+          Path(sys.argv[2]).write_text("".join(rows), encoding="utf-8")
           PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.patch.outputs.changed == 'true'
@@ -557,6 +586,7 @@ jobs:
             ${{ runner.temp }}/texte.patch
             ${{ runner.temp }}/zusammenfassung.md
             ${{ runner.temp }}/aenderungen.md
+            ${{ runner.temp }}/aenderungen.tsv
             ${{ runner.temp }}/zurueckgehalten.md
           retention-days: 1
       - name: Lauf-Fehler melden
@@ -636,11 +666,13 @@ jobs:
           name: texte
           path: ${{ runner.temp }}/texte
       - name: Nach main übernehmen
+        id: take
         env:
           GH_TOKEN: ${{ github.token }}
           LABEL: ${{ needs.erzeugen.outputs.label }}
           SLUG: ${{ needs.erzeugen.outputs.slug }}
           FAILED: ${{ needs.erzeugen.outputs.failed }}
+          FORCE: ${{ inputs.force }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           patch="$RUNNER_TEMP/texte/texte.patch"
@@ -649,49 +681,122 @@ jobs:
           bad=$(git apply --numstat "$patch" | awk '{print $3}' | grep -v -E '^content/businesses/[0-9]+\.yaml$' || true)
           [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
           if grep -q '^deleted file mode' "$patch"; then echo "::error::Patch löscht Dateien"; exit 1; fi
-          git apply --index "$patch" \
-            || { echo "::error::Texte passen nicht mehr auf main (dieselben Dateien geändert). Lauf neu starten."; exit 1; }
-          count=$(git diff --cached --name-only | wc -l)
-          {
-            echo "Inhalte: KI-Texte $LABEL"
-            echo
-            echo "$count Dateien, erzeugt und geprüft in $RUN_URL"
-            echo "Nur Geschäfte der Freigabeliste (K18, docs/texte.md, Direkte Veröffentlichung)."
-            if [ "$FAILED" = true ]; then echo "Der Lauf endete mit einem technischen Fehler; enthalten sind nur fertige Geschäfte."; fi
-            echo
-            head -n 300 "$RUNNER_TEMP/texte/aenderungen.md"
-            if [ -s "$RUNNER_TEMP/texte/zurueckgehalten.md" ]; then
+          # Ausgangsstand jeder Datei im Patch (Zeile «index <alt>..<neu>», volle Hashes wegen
+          # --binary; neue Dateien 000…). Fehlt er für eine Datei, Abbruch.
+          awk '/^diff --git /{f=substr($4,3)} /^index /{split($2,a,"[.][.]"); print f "\t" a[1]}' \
+            "$patch" > "$RUNNER_TEMP/basis.tsv"
+          [ "$(wc -l < "$RUNNER_TEMP/basis.tsv")" -eq "$(git apply --numstat "$patch" | wc -l)" ] \
+            || { echo "::error::Patch ohne Ausgangsstand für jede Datei"; exit 1; }
+          # Datei für Datei anwenden, nur wenn main die Datei seit dem Start des Laufs nicht
+          # geändert hat (Entwurf aus dem Dashboard, andere Übersetzung, Lauf des Zeitplans). Sonst
+          # bleibt sie wie auf main, auch wenn sich die Änderungen nicht überschneiden: Prüfung und
+          # Text gehören zusammen. Die übrigen Dateien kommen nach main.
+          apply_each() {
+            applied=()
+            skipped=()
+            while IFS=$'\t' read -r file old; do
+              cur=$(git rev-parse -q --verify "HEAD:$file" || echo 0000000000000000000000000000000000000000)
+              if [[ "$cur" == "$old"* ]] && git apply --index --include="$file" "$patch" 2>/dev/null; then
+                applied+=("$file")
+              else
+                skipped+=("$file")
+              fi
+            done < "$RUNNER_TEMP/basis.tsv"
+          }
+          # Zeilen der Änderungsliste zu den Dateien in "$@" (aenderungen.tsv aus «erzeugen»)
+          rows() {
+            local f
+            for f in "$@"; do
+              awk -F'\t' -v f="$f" '$1 == f { print $2; found = 1 } END { if (!found) print "- " f }' \
+                "$RUNNER_TEMP/texte/aenderungen.tsv"
+            done
+          }
+          write_message() {
+            # Listen erst in Dateien (head in einer Pipe könnte mit pipefail abbrechen)
+            rows "${applied[@]}" > "$RUNNER_TEMP/uebernommen.md"
+            rows "${skipped[@]}" > "$RUNNER_TEMP/uebersprungen.md"
+            {
+              echo "Inhalte: KI-Texte $LABEL"
               echo
-              head -n 300 "$RUNNER_TEMP/texte/zurueckgehalten.md"
+              echo "${#applied[@]} Dateien, erzeugt und geprüft in $RUN_URL"
+              if [ "$FORCE" = translate ]; then
+                echo "Übersetzung auf Klick nach einer Bearbeitung in de (force translate, ohne Freigabeliste K18, docs/texte.md)."
+              else
+                echo "Nur Geschäfte der Freigabeliste (K18, docs/texte.md, Direkte Veröffentlichung)."
+              fi
+              if [ "$FAILED" = true ]; then echo "Der Lauf endete mit einem Fehler; enthalten sind nur fertige Geschäfte."; fi
+              echo
+              head -n 300 "$RUNNER_TEMP/uebernommen.md"
+              if [ "${#skipped[@]}" -gt 0 ]; then
+                echo
+                echo "Nicht übernommen, auf main seit dem Start geändert (${#skipped[@]}):"
+                head -n 300 "$RUNNER_TEMP/uebersprungen.md"
+              fi
+              if [ -s "$RUNNER_TEMP/texte/zurueckgehalten.md" ]; then
+                echo
+                head -n 300 "$RUNNER_TEMP/texte/zurueckgehalten.md"
+              fi
+            } > "$RUNNER_TEMP/message.txt"
+          }
+          commit_all() {
+            apply_each
+            if [ "${#applied[@]}" -eq 0 ]; then
+              echo "::error::Texte passen nicht mehr auf main (alle Dateien seit dem Start geändert). Lauf neu starten."
+              exit 1
             fi
-          } > "$RUNNER_TEMP/message.txt"
+            write_message
+            git commit -q -F "$RUNNER_TEMP/message.txt"
+          }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -F "$RUNNER_TEMP/message.txt"
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           git_auth() { git -c "http.extraheader=AUTHORIZATION: basic $auth" "$@"; }
-          # main hat sich seit dem Start bewegt: einmal auf dem neusten Stand neu anwenden.
-          if ! git_auth push -q origin HEAD:main; then
-            echo "::warning::main hat sich bewegt, zweiter Versuch auf dem neusten Stand"
+          commit_all
+          # main hat sich seit dem Start bewegt (z. B. mehrere Übersetzungen gleichzeitig): bis zu
+          # fünf Versuche, jedes Mal auf dem neusten Stand neu angewendet, mit zufälliger Pause.
+          pushed=false
+          for attempt in 1 2 3 4 5; do
+            if git_auth push -q origin HEAD:main; then pushed=true; break; fi
+            [ "$attempt" -lt 5 ] || break
+            echo "::warning::main hat sich bewegt, Versuch $((attempt + 1)) auf dem neusten Stand"
+            sleep $((RANDOM % 16 + 5))
             git_auth fetch -q --depth=1 origin main
             git reset -q --hard FETCH_HEAD
-            git apply --index "$patch" \
-              || { echo "::error::Texte passen nicht mehr auf main (dieselben Dateien geändert). Lauf neu starten."; exit 1; }
-            git commit -q -F "$RUNNER_TEMP/message.txt"
-            git_auth push -q origin HEAD:main
+            commit_all
+          done
+          [ "$pushed" = true ] || { echo "::error::Push nach main fünfmal abgelehnt. Lauf neu starten."; exit 1; }
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          # Übersprungene Dateien nimmt ein späterer Lauf des Zeitplans auf, soweit sie noch fällig
+          # sind; nach force translate zeigt das Dashboard dafür «fr und it neu übersetzen», und der
+          # Lauf endet rot (eine bezahlte Übersetzung kam nicht nach main), nach dem Rest unten.
+          lost=false
+          if [ "${#skipped[@]}" -gt 0 ]; then
+            if [ "$FORCE" = translate ]; then
+              echo "::error::${#skipped[@]} Übersetzungen nicht übernommen, auf main seit dem Start geändert (im Dashboard «fr und it neu übersetzen»)"
+              lost=true
+            else
+              echo "::warning::${#skipped[@]} Dateien auf main seit dem Start geändert, nicht übernommen (siehe Zusammenfassung)"
+            fi
+            {
+              echo "### Nicht übernommen, auf main seit dem Start geändert (${#skipped[@]})"
+              cat "$RUNNER_TEMP/uebersprungen.md"
+            } >> "$GITHUB_STEP_SUMMARY"
           fi
           {
             echo "## Übernommen nach main: $(git rev-parse --short HEAD)"
             echo "Online mit dem nächsten Zeitplan-Lauf, der Daten abruft (neuer Release mit den Texten)."
             echo
-            cat "$RUNNER_TEMP/texte/aenderungen.md"
+            cat "$RUNNER_TEMP/uebernommen.md"
             echo
             cat "$RUNNER_TEMP/texte/zurueckgehalten.md"
           } >> "$GITHUB_STEP_SUMMARY"
+          [ "$lost" = false ] || exit 1
       # Dashboard KI-Texte der Redaktion frisch halten (deploy.yml baut bei Änderungen unter
       # content/businesses/ neu). Die Texte der Website ändern sich erst mit dem nächsten
-      # Datenlauf. Ein Fehler hier färbt die übernommenen Texte nicht rot.
+      # Datenlauf. Ein Fehler hier färbt die übernommenen Texte nicht rot. Auch wenn der Schritt
+      # davor rot endet, nachdem er etwas nach main gebracht hat (Übersetzung nicht übernommen).
       - name: Website bauen (Dashboard KI-Texte)
+        if: ${{ !cancelled() && steps.take.outputs.pushed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
           PAUSED: ${{ vars.DEPLOY_PAUSED }}

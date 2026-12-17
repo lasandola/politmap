@@ -128,6 +128,8 @@ def test_dashboard_entry_with_file(stored, export):  # noqa: F811
         "langs": dict.fromkeys(("de", "fr", "it"), "freigegeben"),
         "overridden": {},
         "fullName": [],
+        "handLanguages": [],
+        "translateDue": [],
     }
     assert b["texts"]["de"]["summary"][0]["facts"] == ["f1"]
     assert set(b["facts"]["f1"]) == {"quote", "field", "lang"}
@@ -157,6 +159,8 @@ def test_dashboard_entry_with_file(stored, export):  # noqa: F811
         "why": [],
         "langs": {},
         "overridden": {},
+        "handLanguages": [],
+        "translateDue": [],
     }
     export_only = _entry(data, 20269000)
     assert export_only["title"] == "Nur im Export" and export_only["sessions"] == [5216]
@@ -211,6 +215,8 @@ def test_dashboard_states_for_error_source_and_rejection(stored, export):  # noq
         "langs": {},
         "overridden": {},
         "fullName": [],
+        "handLanguages": [],
+        "translateDue": [],
     }
     record["review"]["status"] = "rejected"
     store.write(record, content)

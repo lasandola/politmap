@@ -1,6 +1,6 @@
 # Redaktionelle Texte
 
-Stand: 16. Dezember 2026.
+Stand: 17. Dezember 2026.
 
 Die Texte der statischen Seiten liegen nicht mehr im Code, sondern als Inhaltsdateien in
 `web/src/content/seiten/`. So lassen sie sich später im Editor bearbeiten (Entscheid 7.12.2026),
@@ -267,6 +267,37 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   nicht an: Er erscheint nach dem nächsten Website-Lauf und lässt sich dann mit «harte Regel
   übersteuern» bzw. «Übersteuern …» freigeben (ausser der Namensregel, die hat das eigene Häkchen).
   Das Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
+- **fr und it danach neu übersetzen** (Entscheid der Redaktion vom 17.12.2026, «Häkchen beim
+  Speichern, vorgewählt»): Was die Redaktion in de schreibt, prüft keine KI mehr; die KI darf
+  Handtexte nie sperren, fr und it prüft sie nur als Hinweis. Hat eine Textart eine Bearbeitung in
+  de (Satz geändert oder gelöscht, nicht alle Sätze gelöscht), steht in der Spalte de unter
+  «freigegeben durch die Bearbeitung» das Häkchen «fr und it danach neu übersetzen», vorgewählt,
+  pro Textart, mit dem Hinweis «Die KI übersetzt deine deutsche Fassung dieser Textart, sobald der
+  Entwurf übernommen ist (ca. 0.2 Rp.). Von Hand bearbeitetes fr oder it bleibt.» (`aria-describedby`).
+  Abwählen geht, etwa nach einem Tippfehler; die Wahl gilt, bis die letzte Bearbeitung in de der
+  Textart wegfällt, danach ist es wieder vorgewählt. Ist es gesetzt, sagen die Spalten fr und it
+  «wird danach aus de neu übersetzt» (mit «die Freigabe von Hand verfällt dabei», wenn die Sprache
+  von Hand freigegeben ist oder im Entwurf freigegeben wird) bzw. «bleibt: von Hand bearbeitet,
+  wird nicht neu übersetzt» (im selben Entwurf bearbeitet, oder gültig von Hand freigegeben und
+  nach der letzten Übersetzung bearbeitet: `review.history` «edited» nach «translated», nur
+  Einträge mit dieser Sprache, ein «translated» ohne Sprachen setzt nichts zurück;
+  `translateKeeps`). «Gültig von Hand freigegeben» rechnet das Dashboard dabei wie die Pipeline
+  aus `kinds[K].handLanguages` (`hand_languages`: Hash passt, auch bei hartem Befund; seit
+  `config/texts.yaml` 0.19.4), in älteren Daten ohne das Feld aus `langs` = `hand` (`handValid`).
+  Der Kopf der Karte nennt «· fr und it werden danach neu übersetzt», die Liste
+  «Im Entwurf» «Zusammenfassung: de bearbeitet, fr und it werden danach neu übersetzt» mit
+  «Entfernen» (wählt ab). Die Meldung einer Bearbeitung nennt es, wenn sie das Häkchen bringt
+  oder wegnimmt; Abwählen und Setzen sind Schritte mit «Rückgängig», «Verwerfen» und «Rückgängig»
+  der Karte nehmen es mit. Im Entwurf steht pro Geschäft `translate` = `{session, kinds}`
+  (Session wie die Laufknöpfe, die neuste des Geschäfts; nur Textarten mit Bearbeitung in de und
+  gesetztem Häkchen; `withTranslate`, `setTranslate` in `kiModel.ts`), die Wahl selbst
+  (`noTranslate`) nur im Editor. Höchstens 20 Geschäfte mit Übersetzung pro Entwurf
+  (`MAX_TRANSLATE`, gleich im Zugang und in `inhalte.yml`); sonst speichert «Speichern» nicht und
+  sagt es. Nach dem Speichern sagt das Band im Geschäft «fr und it werden danach neu übersetzt»
+  mit den Textarten, und das Geschäft bleibt wie nach einem KI-Lauf bis zum Neuladen der Seite
+  gesperrt (die Übersetzung ändert die Datei noch einmal; ein Entwurf auf dem Stand dazwischen
+  schlüge fehl). Den Lauf zeigt «Letzte Läufe» als «KI-Texte». Was der Lauf tut: [texte.md](texte.md),
+  «Freigabe von Hand».
 - **Rückmeldung und Rückgängig:** Jede Aktion meldet sich unten rechts mit ihrem Wortlaut und
   «Rückgängig» (`role="status"`, 6 s, bleibt unter Zeiger oder Fokus; Esc schliesst sie, und solange
   sie steht, rechnet `scroll-padding-bottom` ihre Höhe mit, damit sie kein Element mit Fokus
@@ -301,8 +332,10 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   Zugang prüft Form und Grösse (Ids, Hash, Textarten, Sprachen, Satznummer, Textlänge, Belege;
   `override` nur bei `approve`, als nicht leeres Objekt, jede Sprache unter `languages` derselben
   Aktion, jede Liste nicht leer, jede Regel aus `HARD_CHECKS` in `deploy/redaktion/lib.php`, nie
-  eine aus `NOT_OVERRIDABLE`, und je Sprache einmal) und startet «Inhalte» wie bei den
-  Seitentexten. `HARD_CHECKS` (die übersteuerbaren harten Regeln) und `NOT_OVERRIDABLE` stehen fest
+  eine aus `NOT_OVERRIDABLE`, und je Sprache einmal; `translate` nur mit `session` 1000 bis 9999
+  und `kinds` aus `KINDS`, je einmal, jede mit einer Bearbeitung in de im selben Entwurf und nicht
+  abgelehnt oder aufgehoben, höchstens `MAX_TRANSLATE` Geschäfte, `translate_order`) und startet
+  «Inhalte» wie bei den Seitentexten. `HARD_CHECKS` (die übersteuerbaren harten Regeln) und `NOT_OVERRIDABLE` stehen fest
   im Zugang (wie `KINDS` und `LANGS`), nicht aus `ki-texte.json` gelesen, damit die Prüfung auch ohne
   oder mit veralteter Dashboard-Datei gleich bleibt; `tests/test_redaktion.py` vergleicht sie mit
   `review.hard_checks` ohne `review.not_overridable` bzw. mit `review.not_overridable` in
@@ -318,7 +351,8 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 - **Nach dem Speichern** zeigt die Leiste vier Schritte, nur so weit die Daten es hergeben:
   «Übermittelt» (Zeit, Anzahl Geschäfte); «Übernommen» aus `GET api/laeufe` (der erste Lauf
   «Inhalte» seit dem Speichern, `adoptRun`; alle 20 s nachgesehen, höchstens 30 Minuten;
-  fehlgeschlagen mit Link auf GitHub); «Neuer Stand»: den Website-Lauf nach «Inhalte» nennt
+  fehlgeschlagen mit Link auf GitHub; mit Übersetzung nennt der Schritt sie, und «fehlgeschlagen»
+  kann dann auch heissen: übernommen, aber eine Übersetzung nicht gestartet); «Neuer Stand»: den Website-Lauf nach «Inhalte» nennt
   `api/laeufe` nicht, darum setzt ihn erst «Neuen Stand laden» (lädt `api/ki-texte` neu und meldet,
   wenn `generatedAt` und Commit noch gleich sind; der Entwurf bleibt für Geschäfte, deren Datei
   gleich blieb); «Auf der Website» ist nie von selbst erledigt: «mit dem nächsten Datenlauf
@@ -349,6 +383,28 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   Rohdaten liefern keine Einzelstimmen; Freigaben ohne dieses Übersteuern und ohne Bearbeitung
   brauchen keine Namen). Danach baut der Website-Lauf neu (frische
   Daten im Dashboard), die KI-Texte der Website ändern sich dabei nicht.
+- **Übersetzen im Workflow «Inhalte»:** `apply-draft.mjs` prüft `translate` wie der Zugang und nennt
+  es im Commit («26.4901: Zusammenfassung de bearbeitet, fr und it danach neu übersetzen»).
+  `pipeline.texts apply-draft … --translate-out "$RUNNER_TEMP/uebersetzen.json"` schreibt die
+  Aufträge `[{"number": "24.472", "session": 5216, "kinds": ["summary"]}]`, nur für Geschäfte,
+  deren Bearbeitung in de übernommen ist (leer: `[]`). Der Job «pruefen» prüft die Liste mit `jq`
+  (Nummer wie 24.472 oder ID, Session vierstellig, Textarten je einmal, jedes Geschäft einmal,
+  höchstens `MAX_TRANSLATE`; sonst Abbruch vor dem Commit) und gibt sie kompakt als Output
+  `translate` weiter. Der Job «uebernehmen» startet nach dem Commit nach main `texte.yml` einmal
+  pro Session und Textarten per `workflow_dispatch` mit `GITHUB_TOKEN` (`actions: write` nur in
+  diesem Job): `session`, `ids` = alle Nummern dazu mit Komma, `mode` run, `publish` direct,
+  `force` translate, `kinds` mit Komma. Jeder Wert wird vorher noch einmal geprüft und geht über
+  `env` an `gh`, nur für Geschäfte dieses Commits. Ohne Commit startet nichts; `DEPLOY_PAUSED` gilt
+  dafür nicht (die Übersetzung braucht keinen Upload). In `texte.yml` hat jeder Lauf mit
+  `force: translate` eine eigene Warteschlange (concurrency): Er wartet nicht hinter langen Läufen
+  des Zeitplans, verdrängt keinen wartenden und wird von keinem verdrängt (eine gemeinsame Gruppe
+  hielte nur einen wartenden Lauf). Nach main kommt jede Datei nur, wenn main sie seit dem Start
+  des Laufs nicht geändert hat, auch wenn sich die Änderungen nicht überschneiden; die übrigen
+  Dateien kommen trotzdem, mit bis zu fünf Versuchen, falls sich main beim Push bewegt hat. Commit
+  und Zusammenfassung nennen nur die übernommenen Dateien und darunter die übersprungenen. Nicht
+  Gestartetes steht in der Zusammenfassung, der Lauf endet dann rot, die Texte sind trotzdem auf
+  main; nachholen mit dem Knopf «fr und it neu übersetzen». Probe:
+  `tests/test_inhalte_workflow.py` (nachgebautes `gh`, Übernahme gegen ein lokales main).
 - **Auf der Website** erscheinen Freigaben und Bearbeitungen erst mit dem nächsten Datenlauf (Zeitplan)
   oder mit «Jetzt veröffentlichen». Das sagen das Fenster «Jetzt veröffentlichen» im Kopf und der
   letzte Schritt nach dem Speichern.
@@ -360,7 +416,15 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   de; sonst steht der Grund da, `rewriteOption` in `kiModel.ts`), «Von Grund auf neu schreiben lassen»
   (Quelle geändert, Geschäft abgelehnt oder eine Textart von Hand abgelehnt; schreibt immer das ganze
   Geschäft neu, alle Freigaben, Ablehnungen und Bearbeitungen fallen weg, der Verlauf bleibt, etwa
-  2 Rappen) und «Jetzt veröffentlichen» (Datenlauf, ohne KI-Kosten, 10 bis 20 Minuten auf GitHub).
+  2 Rappen), «fr und it neu übersetzen» (pro Textart im Fuss der Karte, nur wenn die Daten die
+  Sprachen unter `kinds[K].translateDue` nennen, seit `config/texts.yaml` 0.19.4: fr bzw. it sind
+  noch nicht aus der heutigen deutschen Fassung übersetzt, etwa weil die Übersetzung nach einer
+  Bearbeitung scheiterte, am Deckel, an einem verdrängten Lauf oder weil sich die Datei inzwischen
+  geändert hatte; nennt die Daten nur eine Sprache, heisst der Knopf «it neu übersetzen»; nicht bei
+  abgelehnter Textart; Name für Screenreader mit der Textart; `retranslateLangs`; `force`
+  translate mit der Textart unter `kinds`, wie das Häkchen; etwa 0.2 Rappen pro Textart; ohne das
+  Feld, in älteren Daten, kein Knopf) und «Jetzt veröffentlichen» (Datenlauf, ohne KI-Kosten, 10
+  bis 20 Minuten auf GitHub).
   Jeder Knopf zeigt zuerst, was passiert und was es kostet; erst «Lauf starten» startet. Danach ist der
   Knopf gesperrt, bis alle Läufe dieser Art seit dem Start unter «Letzte Läufe» fertig sind oder die
   Seite neu geladen ist; nach einem KI-Lauf lassen sich im Geschäft bis zum Neuladen der Seite auch
@@ -368,9 +432,13 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   das Dashboard erst nach dem Website-Lauf danach). Liegt für das Geschäft etwas im
   Entwurf, gibt es keinen Laufknopf, bis er gespeichert oder verworfen ist. `POST api/lauf` startet
   `texte.yml` (`mode` run, `publish` direct, `session` = neuste Session des Geschäfts, `ids` = Nummer,
-  `kinds` und `force` nur wenn gesetzt) bzw. den Datenlauf (Ziel als Konstante `PUBLISH_RUN` in
-  `deploy/redaktion/lib.php`, vorläufig `zeitplan.yml` mit `publish`). Wartet in derselben Gruppe schon
-  ein Lauf, startet nichts (ein neuer Start verdrängte ihn), das Dashboard meldet es. «Letzte Läufe»
+  `kinds` und `force` nur wenn gesetzt; `kinds` nur und immer mit `force` rewrite oder translate,
+  translate nur für ein Geschäft) bzw. den Datenlauf (Ziel als Konstante `PUBLISH_RUN` in
+  `deploy/redaktion/lib.php`, vorläufig `zeitplan.yml` mit `publish`). Wartet schon ein Lauf
+  «KI-Texte», startet nichts (ein neuer Start verdrängte ihn), das Dashboard meldet es; das gilt
+  vorsichtshalber auch für translate, obwohl es in `texte.yml` eine eigene Warteschlange hat (die
+  Liste der Läufe nennt die Gruppe nicht). Läuft schon einer, sagt die Meldung nur bei den übrigen
+  Läufen «beginnt, sobald …». «Letzte Läufe»
   (`GET api/laeufe`) zeigt die neusten Läufe von KI-Texte, Inhalte und Datenlauf mit Status und Link.
 - **Lokal:** `npm run editor`, dann <http://localhost:5174/de/ki-texte/>. Daten aus der Datei in der
   Umgebungsvariable `KI_TEXTE` (z. B. `KI_TEXTE=/pfad/ki-texte.json npm run editor`), sonst
@@ -379,4 +447,6 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   liegt danach zum Nachprüfen im temporären Ordner (`politmap-ki-entwurf.json`).
 - **Sicherheit:** wie bei den Seitentexten. Das Token des Zugangs konnte schon vorher jeden Workflow
   starten; neu startet der Zugang selbst `texte.yml` (Kosten pro Klick, Deckel in `config/texts.yaml`)
-  und den Datenlauf. Nach main kommen KI-Texte nur über «Inhalte» mit denselben Prüfungen.
+  und den Datenlauf. Nach main kommen KI-Texte nur über «Inhalte» mit denselben Prüfungen. «Inhalte»
+  startet `texte.yml` nur mit geprüften Werten aus der Pipeline, höchstens 20 Mal pro Entwurf
+  (etwa 0.2 Rappen pro Textart; Kostendeckel wie bei jedem Lauf).

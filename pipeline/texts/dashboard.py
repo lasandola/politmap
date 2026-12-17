@@ -11,6 +11,9 @@ unter review.not_overridable stehen oben unter notOverridable und gelten nie als
 Mit --raw rechnet es wie der Export mit den Namen der Ratsmitglieder: Ein voller Name (Vor- und
 Nachname) in einem Satz oder Beleg sperrt die Textart in dieser Sprache, person_name gilt dort
 nicht als übersteuert, und kinds[K].fullName nennt die Sprachen (nie den Namen).
+Seit 0.19.4 nennt kinds[K].handLanguages die gültig von Hand freigegebenen Sprachen
+(checks.hand_languages) und kinds[K].translateDue die Sprachen, die ein Lauf mit
+--translate K jetzt neu übersetzen würde (checks.translate_due, dieselbe Regel wie der Lauf).
 """
 
 import json
@@ -33,9 +36,11 @@ from .checks import (
     ai_findings_as_rules,
     finding_overridden,
     full_name_kinds,
+    hand_languages,
     hand_overrides,
     names_for,
     release_state,
+    translate_due,
 )
 from .settings import TEXT_KINDS, TextSettings
 from .source import (
@@ -62,6 +67,7 @@ HISTORY = {
     "rejected": "abgelehnt",
     "reset": "Eingriff aufgehoben",
     "regenerated": "von Grund auf neu geschrieben",
+    "translated": "neu übersetzt",
 }
 
 
@@ -355,6 +361,12 @@ def _all_kinds_rejected(review: dict) -> bool:
     )
 
 
+def _checker_family(settings: TextSettings) -> str | None:
+    """Familie des Prüfmodells (defaults.checker), wie im Lauf mit --translate."""
+    model = settings.raw.get("models", {}).get(settings.default("checker")) or {}
+    return model.get("family")
+
+
 def business_entry(
     record: dict,
     path: Path,
@@ -366,8 +378,10 @@ def business_entry(
     names=None,
 ) -> dict:
     """Eintrag eines Geschäfts mit Datei. names: Namen der Ratsmitglieder aus den Rohdaten
-    (nur mit --raw), wie im Export."""
+    (nur mit --raw), wie im Export. source_hash: Fingerabdruck der Quelle aus den Rohdaten,
+    sonst None (dann zählt für translateDue nur review.status)."""
     review = record.get("review") or {}
+    family = _checker_family(settings)
     rel = release_state(record, settings, source_hash, names)
     named = full_name_kinds(record, settings, names)
     changed = source_hash is not None and (record.get("source") or {}).get("hash") != source_hash
@@ -398,6 +412,12 @@ def business_entry(
             "langs": {} if state == "ohne" else {k: STATES[v] for k, v in kr.langs.items()},
             "overridden": {} if state == "ohne" else over,
             "fullName": [] if state == "ohne" else full,
+            "handLanguages": [] if state == "ohne" else hand_languages(record, kind, settings),
+            "translateDue": (
+                []
+                if state == "ohne"
+                else translate_due(record, settings, kind, source_hash, family)
+            ),
         }
     texts = record.get("texts") or {}
     rewrite = (record.get("generated") or {}).get("rewrite") or {}
@@ -450,7 +470,15 @@ def open_entry(bid: int, info: dict, sessions: list[int]) -> dict:
         "state": "offen",
         "error": None,
         "kinds": {
-            k: {"state": "offen", "online": False, "why": [], "langs": {}, "overridden": {}}
+            k: {
+                "state": "offen",
+                "online": False,
+                "why": [],
+                "langs": {},
+                "overridden": {},
+                "handLanguages": [],
+                "translateDue": [],
+            }
             for k in TEXT_KINDS
         },
         "texts": {},
