@@ -108,14 +108,38 @@ keep="$keep --exclude ^\.?pruefung\.json"
 # guard_target vergleicht ohne diese Ausnahmen, damit der erste Upload alles Fremde zeigt.
 keep_upload="$keep --exclude ^assets/ --exclude ^\.politmap-assets\$"
 
+# Warum keine Verbindung? Gibt nur die TCP-Erreichbarkeit des Ports, Antwortcodes des Servers und
+# Fehlerarten aus, nie Adresse, Name oder Begrüssung des Servers (öffentliche Logs, 17.12.2026).
+connect_diag() {
+  local tcp out
+  # «nicht erreichbar» umfasst auch Namensauflösung und IPv4/IPv6-Probleme.
+  if timeout 10 bash -c 'exec 3<>"/dev/tcp/$1/$2"' _ "$METANET_HOST" "$port" 2>/dev/null; then
+    tcp=offen
+  else
+    tcp="nicht erreichbar"
+  fi
+  echo "Diagnose: TCP-Port $port $tcp" >&2
+  out=$(timeout 60 lftp -d -c "
+    set cmd:fail-exit yes
+    set net:max-retries 1
+    set net:timeout 20
+    $connect
+    cd '${remote:-/}'" 2>&1) || true
+  grep -oE '<--- [0-9]{3}|Connection (timed out|refused|reset by peer)|No route to host|Network is unreachable|Login (failed|incorrect)|Timeout|max-retries exceeded|Certificate verification|SSL_connect|SSL handshake failed|gnutls_handshake|Host key verification failed|Permission denied|Name or service not known|Temporary failure in name resolution' \
+    <<<"$out" | sort | uniq -c | sed 's/^/Diagnose: /' >&2 || true
+}
+
 guard_target() {
   local listing dry deletions try
   # Das Hosting nimmt Verbindungen von GitHub zeitweise nicht an (7.12.2026 nach Uploads einige
-  # Minuten, 17.12.2026 nachts über 20 Minuten). Darum sechs Versuche, je nach Fehlerart 12 bis
-  # 20 Minuten: Scheitert erst das Auflisten, ist noch nichts hochgeladen und nichts gelöscht.
+  # Minuten, 17.12.2026 mehrmals über 15 Minuten). Darum sechs Versuche, mit Diagnose 15 bis
+  # 22 Minuten: Scheitert erst das Auflisten, ist noch nichts hochgeladen und nichts gelöscht.
   # Bleibende Fehler (Passwort, Pfad) melden sich so erst nach dieser Wartezeit.
   for try in 1 2 3 4 5 6; do
     listing=$(lftp_run "cd '${remote:-/}'; cls -1") && break
+    if [ "$try" = 1 ] || [ "$try" = 6 ]; then
+      connect_diag
+    fi
     if [ "$try" = 6 ]; then
       echo "Zielordner nicht lesbar: ${remote:-/}" >&2
       exit 1
