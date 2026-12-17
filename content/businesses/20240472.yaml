@@ -17,7 +17,7 @@ facts:
 - id: f1
   field: submittedText
   lang: de
-  statement: Die Initiative fordert eine Anpassung des MinVG, um höhere Beiträge aus dem Nationalstrassen- und Agglomerationsverkehrsfonds für die Agglomerationsprogramme bereitzustellen.
+  statement: Die Initiative fordert eine Anpassung des MinVG, damit ein höherer Beitrag aus dem Nationalstrassen- und Agglomerationsverkehrsfonds für die Agglomerationsprogramme zur Verfügung steht.
   quote: Artikel 17f des Bundesgesetzes über die Verwendung der zweckgebundenen Mineralölsteuer und weiterer für den Strassen- und Luftverkehr zweckgebundener Mittel (MinVG) ist dahingehend anzupassen, dass aus dem Nationalstrassen- und Agglomerationsverkehrsfonds ein höherer Beitrag als heute (9 und 12 Prozent) für die Agglomerationsprogramme zur Verfügung stehen.
 checks:
   status: fail
@@ -70,8 +70,8 @@ checks:
   ai: null
 error: nur 1 geprüfte Fakten
 source:
-  snapshot: parl_ws/nr/session_5216/20261217T100213Z
-  downloadedAt: '2026-12-17T10:04:10+00:00'
+  snapshot: parl_ws/nr/session_5216/20261217T123129Z
+  downloadedAt: '2026-12-17T12:32:55+00:00'
   fields: [title, submittedText, statementOfReasons]
   hash: sha256:2c3f1d096c5a1c55
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240472
@@ -82,9 +82,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.19.5
-  promptVersion: '11'
-  promptHash: 9a9f3c01ebac
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -161,8 +161,8 @@ generated:
       abbreviation: DATEC
   usage:
     inputTokens: 850
-    outputTokens: 151
-    seconds: 4.2
+    outputTokens: 154
+    seconds: 3.7
     calls: 1
-    chf: 0.00023
+    chf: 0.000232
     structuredOutput: json_schema
