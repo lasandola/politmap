@@ -10,10 +10,11 @@ name: Website
 # - data/abruf.json (laufende Sessionen, letzte Abstimmung) liest der Auslöser auf dem Hosting
 #   für die 15-Minuten-Prüfung (pruefen.yml); sie ändert sich nur mit neuen Daten.
 # - Dashboard «KI-Texte» der Redaktion: redaktion/ki-texte.json aus content/businesses/ von
-#   main, nur angemeldet über index.php. Ändert sich nur content/businesses/ (KI-Texte,
-#   Redaktion), baut und lädt der Lauf neu, damit das Dashboard den Stand von main zeigt;
-#   die Texte der Website kommen weiter aus den Releases und ändern sich erst mit dem
-#   nächsten Datenlauf. texte.yml und inhalte.yml starten diesen Workflow nach ihrem Commit.
+#   main und der amtliche Text unter redaktion/quellen/, nur angemeldet über index.php. Ändert
+#   sich nur content/businesses/ (KI-Texte, Redaktion), baut und lädt der Lauf neu, damit das
+#   Dashboard den Stand von main zeigt; die Texte der Website kommen weiter aus den Releases
+#   und ändern sich erst mit dem nächsten Datenlauf. texte.yml und inhalte.yml starten diesen
+#   Workflow nach ihrem Commit.
 # - Variable DEPLOY_PAUSED=true hält die automatischen Läufe an (nach einem Rollback).
 # - Der Hosting-Zugang (Secret METANET_FTP_PASSWORD bzw. METANET_SSH_KEY) ist nur im Job
 #   «upload» sichtbar, der keine fremden Actions und keinen API-Schlüssel nutzt. Das FTP-Konto
@@ -254,18 +255,21 @@ jobs:
       # Laufs), dem geprüften Export und den Rohdaten oben. Gesperrte Sätze können Namen
       # enthalten: Die Datei liefert nur index.php nach der Anmeldung aus (/redaktion/.htaccess
       # leitet alles ausser index.php, assets/, zugang.css und passkey.js dorthin, auch die
-      # Bibliothek passkeys/), der Rauchtest prüft das.
-      # Ein Fehler hier hält die Website nicht auf: Warnung, ohne Datei (online dann keine).
+      # Bibliothek passkeys/), der Rauchtest prüft das. Dazu redaktion/quellen/<session>.json:
+      # der amtliche Text (de) zum Markieren neuer Belege, jedes Geschäft in der Datei seiner
+      # neusten Session, ebenso nur angemeldet (api/quelle/<session>).
+      # Ein Fehler hier hält die Website nicht auf: Warnung, ohne Dateien (online dann keine).
       - name: Redaktion
         run: |
           npm run build:editor --prefix web
           uv run python -m deploy redaktion web/dist web/dist-editor deploy/redaktion
           out=web/dist/redaktion/ki-texte.json
           if uv run python -m pipeline.texts dashboard --export web/public/data/sessions \
-              --raw rel/raw --out "$out"; then
+              --raw rel/raw --out "$out" \
+              --sources web/dist/redaktion/quellen; then
             echo "Dashboard KI-Texte: $(du -h "$out" | cut -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            rm -f "$out"
+            rm -rf "$out" web/dist/redaktion/quellen
             echo "::warning::Dashboard KI-Texte nicht erzeugt (Log dieses Schritts); die Website geht trotzdem online, das Dashboard hat danach keine Daten."
           fi
       - name: Server-Regeln und Status

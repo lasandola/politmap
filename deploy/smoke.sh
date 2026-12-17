@@ -66,6 +66,27 @@ if [ -f "$dashboard" ]; then
   echo "Dashboard KI-Texte: ohne Anmeldung nicht abrufbar"
 fi
 
+# Amtlicher Text für das Dashboard (redaktion/quellen/<session>.json, Felder können Namen
+# enthalten): ebenso nur nach der Anmeldung. Geprüft wird eine Datei, direkt und über api/quelle.
+# Ältere Builds (Rollback) haben den Ordner nicht.
+source_file=
+if [ -d "$src/redaktion/quellen" ]; then
+  source_file=$(find "$src/redaktion/quellen" -maxdepth 1 -name '[0-9][0-9][0-9][0-9].json' | sort | head -n 1)
+fi
+if [ -n "$source_file" ]; then
+  name=$(basename "$source_file")
+  for path in "/redaktion/quellen/$name" "/redaktion/api/quelle/${name%.json}"; do
+    # Ohne -f: Eine Absage (401, 403, 404) ist hier das erwartete Ergebnis.
+    rm -f "$online/quelle"
+    curl -sS --connect-timeout 15 --max-time 60 --retry 6 --retry-delay 10 --retry-connrefused \
+      -o "$online/quelle" "$url$path" || fail "$url$path nicht erreichbar"
+    if cmp -s "$source_file" "$online/quelle"; then
+      fail "$url$path liefert den amtlichen Text der Redaktion ohne Anmeldung"
+    fi
+  done
+  echo "Amtlicher Text der Redaktion: ohne Anmeldung nicht abrufbar"
+fi
+
 # Passkeys der Redaktion: passkey.js direkt wie gebaut; die Bibliothek passkeys/ nur per require
 # aus index.php (/redaktion/.htaccess leitet die Adresse durch index.php). Liefert der Server
 # ihren Quelltext, greifen die Server-Regeln nicht. Ältere Builds (Rollback) haben sie nicht.

@@ -1,0 +1,30 @@
+# KI-Texte zu Geschäft 26.4901, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20264901
+number: '26.4901'
+title:
+  de: Erfundenes Geschäft zur Einfuhr
+  fr: Objet inventé sur l’importation
+  it: Oggetto inventato sull’importazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein erfundener Kurztext zur Einfuhr.
+      facts: [f1]
+    - text: Ein zweiter erfundener Satz.
+      facts: [f1]
+    summary: []
+    summaryEasy: null
+  fr: {}
+  it: null
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  quote: Der Bundesrat wird beauftragt, die Einfuhr zu erleichtern.

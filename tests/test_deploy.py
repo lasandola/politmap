@@ -299,7 +299,8 @@ def test_redaktion_htaccess_is_strict():
 
 
 def test_redaktion_htaccess_sends_dashboard_through_index():
-    """ki-texte.json (Dashboard KI-Texte) und passkeys/ nie direkt, nur über index.php."""
+    """ki-texte.json und quellen/ (Dashboard KI-Texte) und passkeys/ nie direkt, nur über
+    index.php."""
     text = (ROOT / "deploy" / "redaktion" / ".htaccess").read_text("utf-8")
     rules = [line.split() for line in text.splitlines() if line.startswith("RewriteRule ")]
     assert rules[-1] == ["RewriteRule", "^", "index.php", "[L]"]
@@ -307,7 +308,7 @@ def test_redaktion_htaccess_sends_dashboard_through_index():
     # Datei aus; «^» ist die Umleitung auf HTTPS und die letzte Regel nach index.php.
     # Die Bibliothek passkeys/ ebenso: Ihre PHP-Dateien führt der Server so nie direkt aus,
     # sie laufen nur per require aus index.php.
-    hidden = ["ki-texte.json", "lib.php", "editor.html"]
+    hidden = ["ki-texte.json", "quellen/5216.json", "lib.php", "editor.html"]
     hidden += [name for name in REDAKTION_FILES if name.startswith("passkeys/")]
     assert "passkeys/WebAuthn.php" in hidden
     for rule in rules:
@@ -334,6 +335,9 @@ def test_website_rebuilds_for_business_texts():
     run = build["Redaktion"]["run"]
     assert run.index("python -m deploy redaktion") < run.index("pipeline.texts dashboard")
     assert "web/dist/redaktion/ki-texte.json" in run
+    # Amtlicher Text zum Markieren von Belegen; ein Fehler nimmt ihn mit dem Dashboard weg
+    assert "--sources web/dist/redaktion/quellen" in run
+    assert 'rm -rf "$out" web/dist/redaktion/quellen' in run
     # Pushes mit GITHUB_TOKEN lösen nichts aus: texte.yml startet deploy.yml selbst, nur der
     # Job «uebernehmen» hat dafür actions: write.
     texte = yaml.safe_load((ROOT / ".github" / "workflows" / "texte.yml").read_text("utf-8"))
@@ -359,8 +363,9 @@ def test_schedule_publish_without_ai_texts():
 def _smoke_site(tmp_path, exposed: str | None):
     """Gebauter Stand und ein kleiner Server, der ihn so ausliefert wie das Hosting.
 
-    exposed: «dashboard» bzw. «library» liefert ki-texte.json bzw. den Quelltext der
-    Passkey-Bibliothek ohne Anmeldung aus (Server-Regeln greifen nicht).
+    exposed: «dashboard», «quellen», «quelle» bzw. «library» liefert ki-texte.json, die Datei
+    unter quellen/ (direkt oder über api/quelle) bzw. den Quelltext der Passkey-Bibliothek ohne
+    Anmeldung aus (Server-Regeln greifen nicht).
     """
     import http.server
     import threading
@@ -372,6 +377,8 @@ def _smoke_site(tmp_path, exposed: str | None):
     (site / "data" / "status.json").write_text("{}", "utf-8")
     (site / "data" / "sessions" / "nr-1.json").write_text("{}", "utf-8")
     (site / "redaktion" / "ki-texte.json").write_text('{"businesses": []}', "utf-8")
+    (site / "redaktion" / "quellen").mkdir()
+    (site / "redaktion" / "quellen" / "5216.json").write_text('{"businesses": {}}', "utf-8")
     (site / "redaktion" / "passkeys").mkdir()
     (site / "redaktion" / "passkey.js").write_text("start()", "utf-8")
     (site / "redaktion" / "passkeys" / "WebAuthn.php").write_text("<?php\nclass W {}\n", "utf-8")
@@ -395,6 +402,11 @@ def _smoke_site(tmp_path, exposed: str | None):
                 body = (site / path.lstrip("/")).read_bytes()
             elif path == "/redaktion/ki-texte.json" and exposed == "dashboard":
                 body = (site / "redaktion" / "ki-texte.json").read_bytes()
+            elif (path, exposed) in (
+                ("/redaktion/quellen/5216.json", "quellen"),
+                ("/redaktion/api/quelle/5216", "quelle"),
+            ):
+                body = (site / "redaktion" / "quellen" / "5216.json").read_bytes()
             elif path == "/redaktion/passkey.js":
                 body = (site / "redaktion" / "passkey.js").read_bytes()
             elif path == "/redaktion/passkeys/WebAuthn.php":
@@ -417,13 +429,16 @@ def _smoke_site(tmp_path, exposed: str | None):
     return site, server
 
 
-@pytest.mark.parametrize("exposed", [None, "dashboard", "library"])
+@pytest.mark.parametrize("exposed", [None, "dashboard", "quellen", "quelle", "library", "rollback"])
 def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
     import shutil
 
     if not shutil.which("curl") or not shutil.which("bash"):
         pytest.skip("curl oder bash fehlt")
     site, server = _smoke_site(tmp_path, exposed)
+    if exposed == "rollback":
+        # Älterer Build ohne quellen/: kein Fehler
+        shutil.rmtree(site / "redaktion" / "quellen")
     url = f"http://127.0.0.1:{server.server_address[1]}"
     try:
         run = subprocess.run(
@@ -438,11 +453,18 @@ def test_smoke_fails_when_dashboard_is_public(tmp_path, exposed):
     if exposed == "dashboard":
         assert run.returncode == 1
         assert "Dashboard KI-Texte ohne Anmeldung" in run.stderr
+    elif exposed in ("quellen", "quelle"):
+        assert run.returncode == 1
+        assert "amtlichen Text der Redaktion ohne Anmeldung" in run.stderr
     elif exposed == "library":
         assert run.returncode == 1
         assert "PHP-Quelltext der Passkey-Bibliothek" in run.stderr
     else:
         assert run.returncode == 0, run.stderr
+        if exposed is None:
+            assert "Amtlicher Text der Redaktion: ohne Anmeldung nicht abrufbar" in run.stdout
+        else:
+            assert "Amtlicher Text" not in run.stdout
         assert "Dashboard KI-Texte: ohne Anmeldung nicht abrufbar" in run.stdout
         assert "Passkeys: passkey.js wie gebaut, Bibliothek nicht abrufbar" in run.stdout
 

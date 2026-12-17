@@ -171,6 +171,83 @@ foreach ($bad as $name => $result) {
 check(mb_strlen(str_repeat('é', MAX_SENTENCE_CHARS)) === MAX_SENTENCE_CHARS
     && $biz(['edits' => [['kind' => 'teaser', 'lang' => 'de', 'sentence' => 1, 'text' => str_repeat('é', MAX_SENTENCE_CHARS)]]])[1] === null,
     'Textlänge in Zeichen, nicht in Bytes');
+// Neue Belege (facts, Dashboard «Stelle im amtlichen Text markieren»): nur Form; ob das Zitat im
+// amtlichen Text steht und ob neue Sätze lückenlos anhängen, prüft inhalte.yml (review.py)
+$quote = 'Der Bundesrat wird beauftragt, die Einfuhr zu erleichtern.';
+$hand = fn (mixed $facts, array $named = ['f1', 'n1'], int $sentence = 2) => $biz(['edits' => [
+    ['kind' => 'teaser', 'lang' => 'de', 'sentence' => $sentence, 'text' => 'Ein neuer Satz.', 'facts' => $named]],
+    'facts' => $facts]);
+$n1 = ['ref' => 'n1', 'field' => 'submittedText', 'quote' => $quote];
+[$ok, $e] = $hand([$n1]);
+check($e === null && $ok['businesses']['20254111']['facts'] === [$n1]
+    && $ok['businesses']['20254111']['edits'][0]['facts'] === ['f1', 'n1'], 'neuer Beleg gültig, bleibt im Entwurf');
+check(!array_key_exists('facts', $biz(['edits' => [['kind' => 'teaser', 'lang' => 'de', 'sentence' => 1, 'text' => 'Ein Satz.', 'facts' => ['f1']]]])[0]['businesses']['20254111']),
+    'ohne neue Belege kein Feld facts');
+// facts leer oder null wie fehlend (wie review.py und apply-draft.mjs): gültig, ohne Feld facts
+$noFacts = fn ($facts) => $biz(['edits' => [['kind' => 'teaser', 'lang' => 'de', 'sentence' => 1, 'text' => 'Ein Satz.', 'facts' => ['f1']]],
+    'facts' => $facts]);
+foreach (['leere Liste' => [], 'null' => null] as $name => $facts) {
+    [$ok, $e] = $noFacts($facts);
+    check($e === null && !array_key_exists('facts', $ok['businesses']['20254111']), "facts $name wie fehlend");
+}
+check(str_contains((string) $hand([], ['n1'])[1], 'fehlt'), 'facts leer: ein Satz mit n… nennt einen Beleg, der fehlt');
+check($hand([['ref' => 'n2', 'field' => 'responseProposal', 'quote' => 'Ablehnung']], ['n2'])[1] === null,
+    'kurzes Zitat: Form gültig (Mindestlänge prüft review.py)');
+check($hand([['ref' => 'n1', 'field' => 'title', 'quote' => str_repeat('é', MAX_QUOTE_CHARS)]])[1] === null,
+    'Zitatlänge in Zeichen, nicht in Bytes');
+$twoNamed = $biz(['edits' => [
+    ['kind' => 'teaser', 'lang' => 'de', 'sentence' => 1, 'text' => 'Ein Satz.', 'facts' => ['n2']],
+    ['kind' => 'summary', 'lang' => 'de', 'sentence' => 1, 'text' => 'Noch ein Satz.', 'facts' => ['n1', 'n2']]],
+    'facts' => [$n1, ['ref' => 'n2', 'field' => 'title', 'quote' => 'Ein amtlicher Titel']]]);
+check($twoNamed[1] === null && count($twoNamed[0]['businesses']['20254111']['facts']) === 2, 'zwei neue Belege, je genannt');
+$manyFacts = [];
+for ($i = 1; $i <= MAX_NEW_FACTS; $i++) {
+    $manyFacts[] = ['ref' => "n$i", 'field' => 'submittedText', 'quote' => $quote];
+}
+check($hand($manyFacts, array_map(fn ($f) => $f['ref'], $manyFacts))[1] === null, 'neue Belege bis zur Grenze gültig');
+$badFacts = [
+    'facts als Objekt' => $hand(['n1' => $n1]),
+    'Zahl statt Liste' => $hand(3),
+    'zu viele' => $biz(['edits' => [
+        ['kind' => 'teaser', 'lang' => 'de', 'sentence' => 1, 'text' => 'Ein Satz.', 'facts' => array_map(fn ($f) => $f['ref'], $manyFacts)],
+        ['kind' => 'summary', 'lang' => 'de', 'sentence' => 1, 'text' => 'Ein Satz.', 'facts' => ['n' . (MAX_NEW_FACTS + 1)]]],
+        'facts' => array_merge($manyFacts, [['ref' => 'n' . (MAX_NEW_FACTS + 1), 'field' => 'title', 'quote' => $quote]])]),
+    'ref f1' => $hand([['ref' => 'f1', 'field' => 'title', 'quote' => $quote]], ['f1']),
+    'ref n0' => $hand([['ref' => 'n0', 'field' => 'title', 'quote' => $quote]], ['n0']),
+    'ref über der Grenze' => $hand([['ref' => 'n' . (MAX_NEW_FACTS + 1), 'field' => 'title', 'quote' => $quote]], ['n' . (MAX_NEW_FACTS + 1)]),
+    'ref n1000' => $hand([['ref' => 'n1000', 'field' => 'title', 'quote' => $quote]], ['n1000']),
+    'ref n01' => $hand([['ref' => 'n01', 'field' => 'title', 'quote' => $quote]], ['n01']),
+    'ref als Zahl' => $hand([['ref' => 1, 'field' => 'title', 'quote' => $quote]], ['n1']),
+    'ref doppelt' => $hand([$n1, $n1]),
+    'fremdes Feld im Beleg' => $hand([$n1 + ['lang' => 'de']]),
+    'Feld unbekannt' => $hand([['ref' => 'n1', 'field' => 'summary', 'quote' => $quote]]),
+    'Feld fehlt' => $hand([['ref' => 'n1', 'quote' => $quote]]),
+    'Zitat leer' => $hand([['ref' => 'n1', 'field' => 'title', 'quote' => '   ']]),
+    'Zitat nur Leerraum' => $hand([['ref' => 'n1', 'field' => 'title', 'quote' => str_repeat("\u{00A0}\u{202F}\u{00AD}", 6)]]),
+    'Zitat fehlt' => $hand([['ref' => 'n1', 'field' => 'title']]),
+    'Zitat als Liste' => $hand([['ref' => 'n1', 'field' => 'title', 'quote' => [$quote]]]),
+    'Zitat zu lang' => $hand([['ref' => 'n1', 'field' => 'title', 'quote' => str_repeat('x', MAX_QUOTE_CHARS + 1)]]),
+    'Zeilenumbruch im Zitat' => $hand([['ref' => 'n1', 'field' => 'title', 'quote' => "Der Bundesrat\nwird beauftragt"]]),
+    'Tabulator im Zitat' => $hand([['ref' => 'n1', 'field' => 'title', 'quote' => "Der Bundesrat\twird beauftragt"]]),
+    'von keinem Satz genannt' => $hand([$n1], ['f1']),
+    'nur von einem Löschen genannt' => $biz(['edits' => [['kind' => 'teaser', 'lang' => 'de', 'sentence' => 1, 'delete' => true]], 'facts' => [$n1]]),
+    'Satz nennt fehlenden neuen Beleg' => $hand([$n1], ['n1', 'n2']),
+    'Satz nennt neuen Beleg ohne facts' => $biz(['edits' => [['kind' => 'teaser', 'lang' => 'de', 'sentence' => 1, 'text' => 'Ein Satz.', 'facts' => ['n1']]]]),
+];
+foreach ($badFacts as $name => $result) {
+    check($result[1] !== null, "neuer Beleg abgelehnt: $name");
+}
+foreach (['von keinem Satz genannt' => 'keinem Satz', 'Satz nennt fehlenden neuen Beleg' => 'fehlt',
+    'Feld unbekannt' => 'Feld unbekannt', 'Zitat zu lang' => 'höchstens ' . MAX_QUOTE_CHARS . ' Zeichen',
+    'zu viele' => 'höchstens ' . MAX_NEW_FACTS . ' neue Belege'] as $name => $part) {
+    check(str_contains((string) $badFacts[$name][1], $part), "neuer Beleg: Meldung $name");
+}
+$secret = 'Geheimes Zitat aus dem amtlichen Text';
+check(!str_contains((string) $hand([['ref' => 'n1', 'field' => 'title', 'quote' => $secret . "\n"]])[1], $secret)
+    && !str_contains((string) $hand([['ref' => 'n1', 'field' => '<script>', 'quote' => $secret]])[1], '<script>')
+    && !str_contains((string) $hand([['ref' => 'n1', 'field' => 'title', 'quote' => $secret]], ['n1', 'n7'])[1], 'n7'),
+    'neuer Beleg: Meldung ohne Zitat und ohne unbekannten Wert');
+
 $many = [];
 for ($i = 1; $i <= MAX_BUSINESSES + 1; $i++) {
     $many[(string) (20250000 + $i)] = ['base' => $h, 'actions' => [['kind' => 'teaser', 'action' => 'reject']]];
@@ -289,6 +366,11 @@ check(str_contains($model, "KINDS = ['teaser', 'summary', 'summaryEasy'] as cons
 $never = "NO_OVERRIDE: readonly string[] = ['" . implode("', '", NOT_OVERRIDABLE) . "']";
 check(str_contains($model, $never), 'Nie übersteuerbare Regeln wie im Dashboard');
 check(str_contains($model, 'export const MAX_TRANSLATE = ' . MAX_TRANSLATE . "\n"), 'Grenze der Übersetzungen wie im Dashboard');
+check(str_contains($model, 'export const QUOTE_MAX = ' . MAX_QUOTE_CHARS . "\n")
+    && str_contains($model, 'export const MAX_NEW_FACTS = ' . MAX_NEW_FACTS . "\n"), 'Grenzen neuer Belege wie im Dashboard');
+foreach (SOURCE_FIELDS as $field) {
+    check(preg_match("/^  $field: '/m", $model) === 1, "Feld $field wie im Dashboard");
+}
 // Harte Regeln wie die Testdaten des Dashboards (gegen config/texts.yaml prüft tests/test_redaktion.py):
 // dort alle harten Regeln (review.hard_checks), hier die übersteuerbaren und die nie übersteuerbaren
 $fixture = json_decode((string) file_get_contents(__DIR__ . '/../web/scripts/fixtures/ki-texte.json'), true);

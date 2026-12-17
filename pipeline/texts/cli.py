@@ -129,6 +129,12 @@ def register(sub: argparse._SubParsersAction) -> None:
         "content/businesses/ bis zur neusten in Export und Rohdaten)",
     )
     dash.add_argument("--commit", help="Stand von main (Standard: git rev-parse --short HEAD)")
+    dash.add_argument(
+        "--sources",
+        type=Path,
+        help="Ordner für den amtlichen Text zum Markieren von Belegen: <session>.json pro "
+        "Session, nur Geschäfte mit Datei, nur de (braucht --raw, nur hinter dem Login)",
+    )
 
     draft = actions.add_parser(
         "apply-draft", help="Entwurf aus dem Dashboard KI-Texte übernehmen (Freigabe von Hand)"
@@ -318,7 +324,9 @@ def _dashboard(args, settings) -> None:
 
     if not args.export.is_dir():
         raise SystemExit(f"--export: Ordner fehlt: {args.export}")
-    data = dashboard.build(
+    if args.sources is not None and args.raw is None:
+        raise SystemExit("--sources braucht --raw (amtlicher Text aus den Rohdaten)")
+    data, files = dashboard.build_with_sources(
         settings,
         args.export,
         raw=args.raw,
@@ -330,6 +338,10 @@ def _dashboard(args, settings) -> None:
         raise SystemExit("Keine Geschäfte gefunden: Exporte oder Rohdaten prüfen")
     dashboard.write(data, args.out)
     print(f"{dashboard.summary_line(data)} -> {args.out}")
+    if args.sources is not None:
+        paths = dashboard.write_sources(files, args.sources)
+        n = sum(len(x["businesses"]) for x in files.values())
+        print(f"Amtlicher Text: {n} Geschäfte in {len(paths)} Dateien -> {args.sources}")
 
 
 def _apply_draft(args, settings) -> None:

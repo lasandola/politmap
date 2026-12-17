@@ -24,6 +24,8 @@
 //   (Vorschlag Deploy-Thread, 7.12.2026).
 // - Dashboard KI-Texte (/redaktion/de/ki-texte/): Daten aus ki-texte.json in diesem Ordner (legt
 //   der Website-Lauf ab, nur angemeldet über api/ki-texte), Läufe über api/lauf und api/laeufe.
+//   Der amtliche Text zum Markieren neuer Belege liegt pro Session in quellen/<session>.json
+//   (ebenfalls vom Website-Lauf, nur angemeldet über api/quelle/<session>).
 
 declare(strict_types=1);
 
@@ -636,6 +638,23 @@ if ($route === 'api/ki-texte') {
     $file = __DIR__ . '/ki-texte.json';
     if (!is_file($file)) {
         json_out(404, ['error' => 'Noch keine Daten: ki-texte.json entsteht beim nächsten Website-Lauf.']);
+    }
+    header('Content-Type: application/json; charset=utf-8');
+    readfile($file);
+    exit;
+}
+
+// Amtlicher Text pro Session (Dashboard «Stelle im amtlichen Text markieren», python -m
+// pipeline.texts dashboard --sources): wie ki-texte.json nur angemeldet, weil die Felder Namen
+// enthalten können (.htaccess leitet auch /redaktion/quellen/… durch diese Datei). Session genau
+// vier Ziffern, damit der Pfad nie aus quellen/ hinausführt.
+if (preg_match('#^api/quelle/([0-9]{4})$#', $route, $m)) {
+    if ($method !== 'GET') {
+        json_out(405, ['error' => 'nur GET']);
+    }
+    $file = __DIR__ . "/quellen/{$m[1]}.json";
+    if (!is_file($file)) {
+        json_out(404, ['error' => "Noch kein amtlicher Text für Session {$m[1]}: entsteht beim nächsten Website-Lauf."]);
     }
     header('Content-Type: application/json; charset=utf-8');
     readfile($file);

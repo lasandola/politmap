@@ -344,7 +344,18 @@ export function findingLabel(f: Finding, labels: Record<string, string>): string
 // --- Entwurf (Spec 6) -------------------------------------------------------------------------
 
 export type Action = { kind: Kind; action: 'approve'; languages: Lang[]; override?: Overrides } | { kind: Kind; action: 'reject' } | { kind: Kind; action: 'reset' }
+// Satznummer ab 1 im Stand der Datei. Über der Anzahl Sätze der Datei: neuer Satz, hinten
+// angehängt, lückenlos (n+1, n+2 …), immer mit Text (Satz hinzufügen, Spec Handtext 2)
 export type Edit = { kind: Kind; lang: Lang; sentence: number; text: string; facts: string[] } | { kind: Kind; lang: Lang; sentence: number; delete: true }
+// Neuer Beleg, von der Redaktion im amtlichen Text markiert (Spec Handtext 2): ref n1 bis n30,
+// Feld aus source.fields oder title, Zitat wörtlich wie markiert (aussen getrimmt). Jeder wird von
+// mindestens einer Bearbeitung im Entwurf genannt; die Pipeline prüft ihn gegen die Rohdaten und
+// gibt ihm die echte ID (f…).
+export interface NewFact {
+  ref: string
+  field: string
+  quote: string
+}
 // fr und it nach einer Bearbeitung in de neu übersetzen (Entscheid der Redaktion vom 17.12.2026):
 // Session wie runRequest (neuste des Geschäfts), Textarten mit Bearbeitung in de, je einmal
 export interface Translate {
@@ -355,6 +366,9 @@ export interface BizDraft {
   base: string
   actions: Action[]
   edits: Edit[]
+  // Im Teil `businesses`: neue Belege, nach Nummer; fällt die letzte Bearbeitung, die einen nennt,
+  // fällt er mit (keepFacts)
+  facts?: NewFact[]
   // Im Teil `businesses`; gerechnet aus den Bearbeitungen in de und noTranslate (withTranslate)
   translate?: Translate
   // Nur im Editor, nicht im Teil `businesses`: Teil einer bearbeiteten Sprache in der Freigabe,
@@ -391,6 +405,14 @@ export function kindsRejected(b: Business): boolean {
 // («Ablehnung aufheben» = drei Mal «Eingriff aufheben»)
 export function canAct(b: Business): boolean {
   return !!b.fileHash && (b.state === 'ganz' || b.state === 'teil' || b.state === 'nichts' || (b.state === 'abgelehnt' && kindsRejected(b)))
+}
+
+// Sätze von Hand schreiben (Bearbeiten, «Satz hinzufügen»): wo canAct gilt, und in einem Geschäft
+// ohne Text, weil zu wenig amtlicher Text da war (Zustand «ohne», Datei mit error; Spec Handtext
+// 4). Dort gibt es nur Sätze in de, keine Freigabe und keine Ablehnung: Mit dem ersten Satz von
+// Hand fällt error beim Übernehmen weg.
+export function canWrite(b: Business): boolean {
+  return canAct(b) || (!!b.fileHash && b.state === 'ohne')
 }
 
 // Einträge im Verlauf des Dashboards (docs/texte.md, Dashboard-Daten: history.what)
@@ -466,10 +488,11 @@ function withBiz(draft: Draft, b: Business, fn: (d: BizDraft) => BizDraft): Draf
     base: cur.base,
     actions: [...cur.actions],
     edits: [...cur.edits],
+    ...(cur.facts ? { facts: [...cur.facts] } : {}),
     ...(cur.held ? { held: { ...cur.held } } : {}),
     ...(cur.noTranslate ? { noTranslate: [...cur.noTranslate] } : {}),
   }
-  const next = withTranslate(keepText(fn(copy), b), b)
+  const next = withTranslate(keepFacts(keepText(fn(copy), b)), b)
   const out = { ...draft }
   if (next.actions.length || next.edits.length) out[key] = next
   else delete out[key]
@@ -505,6 +528,7 @@ function withTranslate(d: BizDraft, b: Business): BizDraft {
     base: d.base,
     actions: d.actions,
     edits: d.edits,
+    ...(d.facts?.length ? { facts: d.facts } : {}),
     ...(kinds.length ? { translate: { session, kinds } } : {}),
     ...(d.held && Object.keys(d.held).length ? { held: d.held } : {}),
     ...(off.length ? { noTranslate: off } : {}),
@@ -513,10 +537,249 @@ function withTranslate(d: BizDraft, b: Business): BizDraft {
 
 const heldKey = (kind: Kind, lang: Lang) => `${kind}:${lang}`
 const editedIn = (d: BizDraft, kind: Kind, lang: Lang) => d.edits.some((e) => e.kind === kind && e.lang === lang)
-// Alle Sätze der Textart in dieser Sprache im Entwurf gelöscht
+// Alle Sätze der Textart in dieser Sprache im Entwurf gelöscht, und kein neuer Satz angehängt
 const emptiedIn = (d: BizDraft | undefined, b: Business, kind: Kind, lang: Lang) => {
   const n = sentencesOf(b, kind, lang).length
-  return n > 0 && (d?.edits ?? []).filter((e) => e.kind === kind && e.lang === lang && 'delete' in e).length >= n
+  const mine = (d?.edits ?? []).filter((e) => e.kind === kind && e.lang === lang)
+  return n > 0 && mine.filter((e) => 'delete' in e).length >= n && !mine.some((e) => e.sentence > n)
+}
+
+// --- Satz hinzufügen (Spec Handtext 2 und 4) ----------------------------------------------------
+
+// Offenes Feld «Satz hinzufügen»: Satznummer 0 im Schlüssel (openKey); beim Übernehmen bekommt der
+// Satz die nächste Nummer (nextSentence). So verwechselt kein Rückgängig das offene Feld mit einem
+// angehängten Satz.
+export const ADD_SENTENCE = 0
+
+// Neue Sätze der Textart in dieser Sprache im Entwurf (Nummer über der Anzahl Sätze der Datei),
+// aufsteigend
+export function addedEdits(draft: Draft, b: Business, kind: Kind, lang: Lang): Edit[] {
+  const n = sentencesOf(b, kind, lang).length
+  return draftEdits(draft, b, kind, lang)
+    .filter((e) => e.sentence > n)
+    .sort((x, y) => x.sentence - y.sentence)
+}
+
+// Nummer des nächsten neuen Satzes: Sätze der Datei plus neue im Entwurf plus eins
+export function nextSentence(draft: Draft, b: Business, kind: Kind, lang: Lang): number {
+  return sentencesOf(b, kind, lang).length + addedEdits(draft, b, kind, lang).length + 1
+}
+
+// Neuer Satz im Entwurf: anhängen bzw. ersetzen; Löschen oder leerer Text nimmt ihn weg, die neuen
+// Sätze dahinter rücken nach (lückenlos, sonst lehnten Zugang und Pipeline ab). Eine Nummer über der
+// nächsten freien gilt als die nächste freie.
+function putAdded(d: BizDraft, b: Business, e: Edit): BizDraft {
+  const n = sentencesOf(b, e.kind, e.lang).length
+  const mine = (x: Edit) => x.kind === e.kind && x.lang === e.lang
+  const added = d.edits.filter((x) => mine(x) && x.sentence > n).sort((x, y) => x.sentence - y.sentence)
+  const others = d.edits.filter((x) => !mine(x) || x.sentence <= n)
+  const text = 'delete' in e ? '' : e.text.replace(/\s+/g, ' ').trim()
+  const at = Math.min(e.sentence, n + added.length + 1) - n - 1
+  const list: Edit[] = added.filter((x) => x.sentence !== n + at + 1 || !!text)
+  if (text && !('delete' in e)) {
+    const edit: Edit = { kind: e.kind, lang: e.lang, sentence: n + at + 1, text, facts: [...new Set(e.facts)] }
+    list.splice(at, at < added.length ? 1 : 0, edit)
+  }
+  const renumbered = list.map((x, i) => (x.sentence === n + i + 1 ? x : { ...x, sentence: n + i + 1 }))
+  return { ...d, edits: [...others, ...renumbered] }
+}
+
+// --- Neue Belege (Spec Handtext 2 und 4) --------------------------------------------------------
+
+// Grenzen wie config/texts.yaml (facts.quote_min_chars, facts.quote_max_chars) und wie im Zugang
+// (MAX_NEW_FACTS, MAX_QUOTE_CHARS in deploy/redaktion/lib.php): Ein kürzeres Zitat nur, wenn es das
+// ganze Feld ist (etwa der Antrag des Bundesrats «Ablehnung»). Die Pipeline prüft es noch einmal.
+export const QUOTE_MIN = 15
+export const QUOTE_MAX = 400
+export const MAX_NEW_FACTS = 30
+
+// Deutsche Bezeichnung der Felder des amtlichen Texts, wie source.field_labels in config/texts.yaml
+// (Folge wie source.fields, davor der Titel); so zeigt sie das Dashboard, der Entwurf trägt den Schlüssel
+export const FIELD_LABELS: Record<string, string> = {
+  title: 'amtlicher Titel',
+  initialSituation: 'Ausgangslage',
+  submittedText: 'eingereichter Text',
+  statementOfReasons: 'Begründung',
+  responseProposal: 'Antrag des Bundesrats',
+  response: 'Stellungnahme des Bundesrats',
+}
+// «Steht so nicht …»: Feld im Dativ
+const FIELD_IN: Record<string, string> = {
+  title: 'im amtlichen Titel',
+  initialSituation: 'in der Ausgangslage',
+  submittedText: 'im eingereichten Text',
+  statementOfReasons: 'in der Begründung',
+  responseProposal: 'im Antrag des Bundesrats',
+  response: 'in der Stellungnahme des Bundesrats',
+}
+export const fieldLabel = (field: string | null | undefined) => (field ? (FIELD_LABELS[field] ?? field) : '')
+export const fieldIn = (field: string) => FIELD_IN[field] ?? `im Feld «${field}»`
+
+// Felder des amtlichen Texts in der Folge von FIELD_LABELS, unbekannte danach, leere weg
+export function sourceFields(src: Record<string, unknown> | null | undefined): [string, string][] {
+  if (!src) return []
+  const known = Object.keys(FIELD_LABELS)
+  const keys = [...known.filter((k) => k in src), ...Object.keys(src).filter((k) => !known.includes(k))]
+  return keys.flatMap((k) => (typeof src[k] === 'string' && (src[k] as string).trim() ? [[k, src[k] as string] as [string, string]] : []))
+}
+
+// Vergleichsform eines Zitats, wie normalize in pipeline/texts/source.py (dieselbe Regel wie
+// quote_not_found): NFC; schmale und harte Leerzeichen, Nullbreite und weiches Trennzeichen als
+// Leerzeichen; Apostrophe, Anführungszeichen und Bindestriche vereinheitlicht; Leerraum (wie
+// str.isspace in Python) zusammengefasst, aussen weg. Probe: scripts/ki-model.test.mjs
+const PY_SPACE = '\\t\\n\\v\\f\\r \\x1c-\\x1f\\x85\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000'
+const RX_SPACE = new RegExp(`[${PY_SPACE}]+`, 'g')
+const RX_TRIM = new RegExp(`^[${PY_SPACE}]+|[${PY_SPACE}]+$`, 'g')
+const IS_SPACE = new RegExp(`^[${PY_SPACE}]$`)
+function normalizeChars(s: string): string {
+  return s
+    .replace(/[\u00a0\u2000-\u200b\u202f\u205f\u3000\u00ad]/g, ' ')
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[«»“”„‹›]/g, '"')
+    .replace(/[‐‑‒–—]/g, '-')
+}
+export function normalizeQuote(text: string): string {
+  return normalizeChars(text.normalize('NFC')).replace(RX_SPACE, ' ').replace(RX_TRIM, '')
+}
+
+// Zitat aus einer Markierung: Zeilenumbrüche und andere Steuerzeichen (im Entwurf nicht erlaubt)
+// samt Leerraum daneben als ein Leerzeichen, aussen getrimmt; sonst wörtlich
+export function cleanQuote(text: string): string {
+  return text
+    .normalize('NFC')
+    .replace(/\s*[\u0000-\u001f\u007f]+\s*/g, ' ') // eslint-disable-line no-control-regex
+    .trim()
+}
+
+const chars = (s: string) => [...s].length
+
+// Was einer Markierung als Beleg fehlt, sonst null, als ganzer Satz für den Hinweis: Text, Länge
+// (mindestens QUOTE_MIN Zeichen, ausser es ist das ganze Feld; höchstens QUOTE_MAX), wörtlich im
+// Feld (normalizeQuote)
+export function quoteProblem(fieldText: string | undefined, field: string, quote: string): string | null {
+  const q = cleanQuote(quote)
+  // nur Leerraum (auch weiche Trennzeichen): in der Vergleichsform leer, stünde sonst in jedem Feld
+  if (!q || !normalizeQuote(q)) return 'Zuerst eine Stelle markieren oder ein Zitat einfügen.'
+  if (fieldText === undefined || !normalizeQuote(fieldText)) return `Das Feld ${fieldLabel(field) || field} gibt es hier nicht.`
+  const nq = normalizeQuote(q)
+  if (!normalizeQuote(fieldText).includes(nq)) return `Steht so nicht ${fieldIn(field)}. Prüfe Leerzeichen und Satzzeichen oder markiere die Stelle im Text oben.`
+  if (chars(q) > QUOTE_MAX) return `Zu lang: höchstens ${QUOTE_MAX} Zeichen (jetzt ${chars(q)}).`
+  if (chars(q) < QUOTE_MIN && nq !== normalizeQuote(fieldText)) return `Zu kurz: mindestens ${QUOTE_MIN} Zeichen (jetzt ${chars(q)}), ausser es ist das ganze Feld.`
+  return null
+}
+
+// Stelle eines Zitats im Feld (Anfang, Ende in Zeichen von text), mit derselben Vergleichsform wie
+// normalizeQuote; text sollte in NFC sein (das Dashboard zeigt den amtlichen Text so). null: nicht da
+export function findQuote(text: string, quote: string): [number, number] | null {
+  const q = normalizeQuote(quote)
+  if (!q) return null
+  // Vergleichsform von text mit der Stelle jedes Zeichens im Original
+  const t = normalizeChars(text)
+  let norm = ''
+  const at: number[] = []
+  let space = false
+  for (let i = 0; i < t.length; i++) {
+    if (IS_SPACE.test(t[i])) {
+      space = true
+      continue
+    }
+    if (space && norm) {
+      norm += ' '
+      at.push(i)
+    }
+    space = false
+    norm += t[i]
+    at.push(i)
+  }
+  const from = norm.indexOf(q)
+  if (from < 0) return null
+  return [at[from], at[from + q.length - 1] + 1]
+}
+
+// Neue Belege des Geschäfts im Entwurf, nach Nummer
+export function draftFacts(draft: Draft, b: Business): NewFact[] {
+  return draft[String(b.id)]?.facts ?? []
+}
+const refNo = (ref: string) => Number(ref.slice(1))
+const sameQuote = (field: string, quote: string) => (x: { field?: string | null; quote?: string }) => x.field === field && !!x.quote && normalizeQuote(x.quote) === normalizeQuote(quote)
+
+// Beleg des Geschäfts (f…, nur deutsche Zitate) oder neuer Beleg im Entwurf (n…) mit derselben
+// Stelle (Feld, Vergleichsform): dieselbe Stelle zweimal markiert ergibt denselben Beleg
+export function matchFact(draft: Draft, b: Business, field: string, quote: string): string | null {
+  const same = sameQuote(field, quote)
+  const old = Object.entries(b.facts).find(([, f]) => (f.lang == null || f.lang === 'de') && same(f))
+  if (old) return old[0]
+  return draftFacts(draft, b).find(same)?.ref ?? null
+}
+
+// Belegtext zu einer Id: aus der Belegliste der Datei oder neu im Entwurf
+export function factOf(draft: Draft, b: Business, id: string): (Fact & { isNew?: boolean }) | null {
+  if (id in b.facts) return b.facts[id]
+  const n = draftFacts(draft, b).find((x) => x.ref === id)
+  return n ? { quote: n.quote, field: n.field, lang: 'de', isNew: true } : null
+}
+
+// Markierung in einem offenen Bearbeitungsfeld, noch nicht im Entwurf: Schlüssel «mark:1» …, in
+// den Belegen der Bearbeitung wie eine Id. Beim Übernehmen wird daraus ein neuer Beleg (n…).
+export interface Mark {
+  key: string
+  field: string
+  quote: string
+}
+export const isMarkKey = (id: string) => id.startsWith('mark:')
+
+// Nummern, die die angehakten Markierungen beim Übernehmen bekämen: dieselbe Stelle wie ein neuer
+// Beleg im Entwurf dessen Nummer, sonst die kleinste freie (n1 bis n30); null: kein Platz mehr
+export function markRefs(draft: Draft, b: Business, marks: readonly Mark[], picked: readonly string[]): Record<string, string | null> {
+  const taken = new Set(draftFacts(draft, b).map((x) => x.ref))
+  const out: Record<string, string | null> = {}
+  for (const m of marks) {
+    if (!picked.includes(m.key)) continue
+    const same = draftFacts(draft, b).find(sameQuote(m.field, m.quote))
+    if (same) {
+      out[m.key] = same.ref
+      continue
+    }
+    let ref: string | null = null
+    for (let i = 1; i <= MAX_NEW_FACTS && !ref; i++) if (!taken.has(`n${i}`)) ref = `n${i}`
+    if (ref) taken.add(ref)
+    out[m.key] = ref
+  }
+  return out
+}
+
+// Belege einer Bearbeitung mit Markierungen: jede angehakte Markierung wird ein neuer Beleg im
+// Entwurf (oder der Beleg derselben Stelle), die Bearbeitung nennt ihn; ohne Platz fällt sie weg
+function withMarks(d: BizDraft, b: Business, facts: readonly string[], marks: readonly Mark[]): { d: BizDraft; facts: string[] } {
+  if (!marks.length || !facts.some(isMarkKey)) return { d, facts: facts.filter((x) => !isMarkKey(x)) }
+  const probe: Draft = { [String(b.id)]: d }
+  const refs = markRefs(probe, b, marks, facts)
+  const added: NewFact[] = []
+  const out: string[] = []
+  for (const id of facts) {
+    if (!isMarkKey(id)) {
+      out.push(id)
+      continue
+    }
+    const m = marks.find((x) => x.key === id)
+    if (!m) continue
+    const old = Object.entries(b.facts).find(([, f]) => (f.lang == null || f.lang === 'de') && sameQuote(m.field, m.quote)(f))
+    const ref = old?.[0] ?? refs[id]
+    if (!ref) continue
+    if (!old && !(d.facts ?? []).some((x) => x.ref === ref) && !added.some((x) => x.ref === ref)) added.push({ ref, field: m.field, quote: cleanQuote(m.quote) })
+    out.push(ref)
+  }
+  return { d: { ...d, facts: [...(d.facts ?? []), ...added] }, facts: out }
+}
+
+// Keine losen Belege: Nur neue Belege, die eine Bearbeitung mit Text nennt, bleiben, nach Nummer
+function keepFacts(d: BizDraft): BizDraft {
+  if (!d.facts) return d
+  const named = new Set(d.edits.flatMap((e) => ('delete' in e ? [] : e.facts)))
+  const facts = d.facts.filter((x) => named.has(x.ref)).sort((x, y) => refNo(x.ref) - refNo(y.ref))
+  const rest: BizDraft = { ...d }
+  delete rest.facts
+  return facts.length ? { ...rest, facts } : rest
 }
 export function allDeleted(draft: Draft, b: Business, kind: Kind, lang: Lang): boolean {
   return emptiedIn(draft[String(b.id)], b, kind, lang)
@@ -601,26 +864,41 @@ const sameList = (a: string[], b: string[]) => a.length === b.length && a.every(
 
 // Eine Bearbeitung pro Satz (Nummer wie in den Befunden, ab 1, im Stand der Datei). Gleicht sie
 // dem Satz in der Datei, fällt sie weg. Eine Bearbeitung hebt Ablehnen oder Aufheben derselben
-// Textart auf (die Bearbeitung zählt als Freigabe in dieser Sprache).
-export function setEdit(draft: Draft, b: Business, e: Edit): Draft {
-  return withBiz(draft, b, (d) => {
+// Textart auf (die Bearbeitung zählt als Freigabe in dieser Sprache). Über der Anzahl Sätze der
+// Datei: neuer Satz (putAdded). marks: Markierungen aus dem Bearbeitungsfeld, die e.facts nennt;
+// sie kommen als neue Belege in den Entwurf (withMarks).
+export function setEdit(draft: Draft, b: Business, e: Edit, marks: readonly Mark[] = []): Draft {
+  return withBiz(draft, b, (d0) => {
+    let d = d0
+    let input = e
+    if (!('delete' in e)) {
+      const m = withMarks(d0, b, e.facts, marks)
+      d = m.d
+      input = { ...e, facts: m.facts }
+    }
+    const actions = d.actions.filter((x) => x.kind !== e.kind || x.action === 'approve')
+    if (e.sentence > sentencesOf(b, e.kind, e.lang).length) {
+      const out = putAdded(d, b, input)
+      return out.edits.some((x) => x.kind === e.kind && x.lang === e.lang) ? { ...out, actions } : settle(out, e.kind, e.lang)
+    }
     const edits = d.edits.filter((x) => !sameSlot(x, e))
     const orig = sentencesOf(b, e.kind, e.lang)[e.sentence - 1]
     if (!orig) return settle({ ...d, edits }, e.kind, e.lang)
-    let edit: Edit = e
-    if (!('delete' in e)) {
-      const text = e.text.replace(/\s+/g, ' ').trim()
-      const facts = [...new Set(e.facts)]
+    let edit: Edit = input
+    if (!('delete' in input)) {
+      const text = input.text.replace(/\s+/g, ' ').trim()
+      const facts = [...new Set(input.facts)]
       if (text === orig.text && sameList(facts, orig.facts ?? [])) return settle({ ...d, edits }, e.kind, e.lang)
       edit = { kind: e.kind, lang: e.lang, sentence: e.sentence, text, facts }
     }
     edits.push(edit)
-    const actions = d.actions.filter((x) => x.kind !== e.kind || x.action === 'approve')
     return { ...d, actions, edits }
   })
 }
 
+// Bearbeitung zurücknehmen; bei einem neuen Satz rücken die neuen dahinter nach
 export function clearEdit(draft: Draft, b: Business, slot: { kind: Kind; lang: Lang; sentence: number }): Draft {
+  if (slot.sentence > sentencesOf(b, slot.kind, slot.lang).length) return setEdit(draft, b, { ...slot, delete: true })
   return withBiz(draft, b, (d) => settle({ ...d, edits: d.edits.filter((x) => !sameSlot(x, slot)) }, slot.kind, slot.lang))
 }
 
@@ -689,29 +967,43 @@ export function payload(draft: Draft): Record<string, BizDraft> {
       base: d.base,
       actions: [...d.actions].sort((a, b) => kindIx(a.kind) - kindIx(b.kind)),
       edits: [...d.edits].sort((a, b) => kindIx(a.kind) - kindIx(b.kind) || langIx(a.lang) - langIx(b.lang) || a.sentence - b.sentence),
+      // Neue Belege nach Nummer, je mit ref, field, quote (Spec Handtext 2)
+      ...(d.facts?.length ? { facts: [...d.facts].sort((a, b) => refNo(a.ref) - refNo(b.ref)).map((x) => ({ ref: x.ref, field: x.field, quote: x.quote })) } : {}),
       ...(tr?.kinds.length ? { translate: { session: tr.session, kinds: KINDS.filter((k) => tr.kinds.includes(k)) } } : {}),
     }
   }
   return out
 }
 
-// Sätze mit den Bearbeitungen aus dem Entwurf, für die Anzeige
+// Sätze mit den Bearbeitungen aus dem Entwurf, für die Anzeige; neue Sätze (added) hinten, ohne
+// Satz in der Datei (original null)
 export interface ShownSentence {
   n: number
   text: string
   facts: string[]
-  original: Sentence
+  original: Sentence | null
   edited: boolean
   deleted: boolean
+  added: boolean
 }
 export function shownSentences(draft: Draft, b: Business, kind: Kind, lang: Lang): ShownSentence[] {
   const edits = draftEdits(draft, b, kind, lang)
-  return sentencesOf(b, kind, lang).map((s, i) => {
+  const file = sentencesOf(b, kind, lang).map((s, i): ShownSentence => {
     const e = edits.find((x) => x.sentence === i + 1)
-    if (!e) return { n: i + 1, text: s.text, facts: s.facts ?? [], original: s, edited: false, deleted: false }
-    if ('delete' in e) return { n: i + 1, text: s.text, facts: s.facts ?? [], original: s, edited: false, deleted: true }
-    return { n: i + 1, text: e.text, facts: e.facts, original: s, edited: true, deleted: false }
+    const base = { n: i + 1, original: s, added: false }
+    if (!e) return { ...base, text: s.text, facts: s.facts ?? [], edited: false, deleted: false }
+    if ('delete' in e) return { ...base, text: s.text, facts: s.facts ?? [], edited: false, deleted: true }
+    return { ...base, text: e.text, facts: e.facts, edited: true, deleted: false }
   })
+  const added = addedEdits(draft, b, kind, lang).flatMap((e): ShownSentence[] =>
+    'delete' in e ? [] : [{ n: e.sentence, text: e.text, facts: e.facts, original: null, edited: false, deleted: false, added: true }],
+  )
+  return [...file, ...added]
+}
+
+// Sätze, die nach dem Entwurf in dieser Sprache bleiben (ohne gelöschte, mit neuen)
+export function keptSentences(draft: Draft, b: Business, kind: Kind, lang: Lang): number {
+  return shownSentences(draft, b, kind, lang).filter((s) => !s.deleted).length
 }
 
 // Freigeben pro Sprache (docs/inhalte.md, Freigeben). Ohne Text nie. Mit hartem Befund nur mit
@@ -735,6 +1027,7 @@ export const FULL_NAME_HINT = `${FULL_NAME}: nur Bearbeiten ohne Namen hilft`
 // Nachrechnung sperrt es ohnehin)
 export const NO_OVERRIDE: readonly string[] = ['missing_text', 'quote_not_found']
 const QUOTE_CHECK = 'quote_not_found'
+const MISSING_CHECK = 'missing_text'
 export interface ApproveOption {
   allowed: boolean // Häkchen der Sprache möglich (mit hartem Befund nur mit Übersteuern)
   reason: string | null // warum nicht
@@ -763,11 +1056,13 @@ export function approveOptions(draft: Draft, b: Business, kind: Kind, labels: Re
   // Ohne Liste in den Daten gilt jede Regel als hart (docs/texte.md), also auch die Namensregel
   const nameRule = !hardList.length || hardList.includes(NAME_CHECK)
   for (const l of LANGS) {
-    const hard = hardFindings(b, kind, l)
+    // Ein neuer Satz in einer Sprache ohne Satz behebt «Text fehlt»: Der Befund gilt dort nicht mehr
+    const added = addedEdits(draft, b, kind, l).length > 0
+    const hard = hardFindings(b, kind, l).filter((f) => !(added && f.check === MISSING_CHECK))
     const viaEdit = draftEdits(draft, b, kind, l).length > 0
     const emptied = allDeleted(draft, b, kind, l)
     const approved = b.kinds[kind].langs[l] === 'hand'
-    const hasText = sentencesOf(b, kind, l).length > 0
+    const hasText = sentencesOf(b, kind, l).length > 0 || added
     const all = hardOrder(hard.map((f) => f.check), hardList)
     const blocked = all.filter((c) => NO_OVERRIDE.includes(c))
     const named = fullNameIn(b, kind, l)
@@ -969,12 +1264,14 @@ export function kindDraftText(draft: Draft, b: Business, kind: Kind, labels: Rec
   const langs = LANGS.filter((l) => langDraft(draft, b, kind, l)?.state === 'hand')
   const eds = draftEdits(draft, b, kind)
   const del = eds.filter((e) => 'delete' in e).length
+  const added = LANGS.reduce((n, l) => n + addedEdits(draft, b, kind, l).length, 0)
   const a = draftAction(draft, b, kind)
   const over = a?.action === 'approve' ? overrideText(a.override, labels) : ''
   return [
     langs.length ? `freigegeben ${langs.join(', ')}` : '',
     over ? `übersteuert ${over}` : '',
-    eds.length - del ? `${plural(eds.length - del, 'Satz', 'Sätze')} bearbeitet` : '',
+    eds.length - del - added ? `${plural(eds.length - del - added, 'Satz', 'Sätze')} bearbeitet` : '',
+    added ? `${plural(added, 'Satz', 'Sätze')} neu` : '',
     del ? `${plural(del, 'Satz', 'Sätze')} gelöscht` : '',
     translateOn(draft, b, kind) ? TRANSLATE_SHORT : '',
   ]
@@ -988,9 +1285,10 @@ export interface OpenEdit {
   id: number
   kind: Kind
   lang: Lang
-  n: number
+  n: number // Satznummer; ADD_SENTENCE: «Satz hinzufügen», Nummer erst beim Übernehmen
   text: string
   facts: string[]
+  marks?: Mark[] // im amtlichen Text markiert, noch nicht im Entwurf
 }
 export const openKey = (e: { id: number; kind: Kind; lang: Lang; n: number }) => `${e.id}:${e.kind}:${e.lang}:${e.n}`
 
@@ -1000,9 +1298,12 @@ export function looseEdits(data: KiData, draft: Draft, open: readonly OpenEdit[]
   const sorted = (x: readonly string[]) => [...new Set(x)].sort()
   return open.filter((e) => {
     const b = data.businesses.find((x) => x.id === e.id)
+    const clean = e.text.replace(/\s+/g, ' ').trim()
+    // «Satz hinzufügen»: offen mit Text oder Beleg
+    if (b && e.n === ADD_SENTENCE) return !!clean || e.facts.length > 0
     const s = b ? shownSentences(draft, b, e.kind, e.lang)[e.n - 1] : null
     if (!s) return false
-    return e.text.replace(/\s+/g, ' ').trim() !== s.text || !sameList(sorted(e.facts), sorted(s.facts))
+    return clean !== s.text || !sameList(sorted(e.facts), sorted(s.facts))
   })
 }
 

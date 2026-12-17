@@ -36,6 +36,15 @@ const MAX_EDITS = 60;               // bearbeitete Sätze pro Geschäft
 const MAX_SENTENCE_NO = 50;         // höchste Satznummer (ab 1, wie in den Befunden)
 const MAX_SENTENCE_CHARS = 1000;    // technische Obergrenze pro Satz
 const MAX_FACTS = 30;               // Belege pro Satz
+// Neue Belege, im amtlichen Text markiert (facts im Entwurf, seit config/texts.yaml 0.19.7):
+// ref n1 bis n<MAX_NEW_FACTS> (review.max_new_facts), Feld aus source.fields oder title, Zitat
+// höchstens facts.quote_max_chars Zeichen (Probe tests/test_redaktion.py und
+// tests/test_texts_hand_facts.py, wie QUOTE_MAX und MAX_NEW_FACTS in web/src/editor/kiModel.ts).
+// Ob das Zitat im Feld steht und mindestens quote_min_chars hat, prüft review.py.
+const MAX_NEW_FACTS = 30;           // neue Belege pro Geschäft
+const MAX_QUOTE_CHARS = 400;        // Zeichen pro Zitat
+const SOURCE_FIELDS = ['title', 'initialSituation', 'submittedText', 'statementOfReasons',
+    'responseProposal', 'response'];
 // fr und it nach einer Bearbeitung in de neu übersetzen (translate im Entwurf, seit
 // config/texts.yaml 0.19.4): so viele Läufe «KI-Texte» startet inhalte.yml höchstens pro
 // Entwurf (wie MAX_TRANSLATE dort und in web/src/editor/kiModel.ts, Probe
@@ -370,9 +379,11 @@ function translate_order(mixed $value, array $deKinds, array $dropped = []): arr
 
 // KI-Texte im Entwurf (Bauplan Abschnitt 6): pro Geschäft die Basis (SHA-256 der Datei, die das
 // Dashboard gelesen hat), Aktionen pro Textart (approve mit Sprachen und optional override,
-// reject, reset), Bearbeitungen pro Satz (Text mit Belegen oder delete) und optional translate
-// (fr und it danach neu übersetzen, translate_order; höchstens MAX_TRANSLATE Geschäfte). Nur
-// Form und Grösse; ob die Basis zu main passt und was die Regeln danach sagen, prüft inhalte.yml.
+// reject, reset), Bearbeitungen pro Satz (Text mit Belegen oder delete), optional neue Belege
+// (facts, new_facts) und optional translate (fr und it danach neu übersetzen, translate_order;
+// höchstens MAX_TRANSLATE Geschäfte). Nur Form und Grösse; ob die Basis zu main passt, ob neue
+// Sätze lückenlos anhängen und was die Regeln danach sagen, prüft inhalte.yml (dazu braucht es
+// die Datei mit der Zahl der Sätze).
 function validate_businesses(mixed $part): array
 {
     if (!is_array($part) || $part === [] || array_is_list($part)) {
@@ -389,7 +400,7 @@ function validate_businesses(mixed $part): array
             return [null, 'KI-Texte: unbekannte Geschäftsnummer ' . substr($id, 0, 20)];
         }
         $where = "Geschäft $id";
-        if (!is_array($item) || array_is_list($item) || !only_keys($item, ['base', 'actions', 'edits', 'translate'])) {
+        if (!is_array($item) || array_is_list($item) || !only_keys($item, ['base', 'actions', 'edits', 'facts', 'translate'])) {
             return [null, "$where: Form ungültig"];
         }
         if (!is_string($item['base'] ?? null) || !preg_match('/^[a-f0-9]{64}$/', $item['base'])) {
@@ -479,6 +490,16 @@ function validate_businesses(mixed $part): array
             $cleanEdits[] = $clean;
         }
         $out[$id] = ['base' => $item['base'], 'actions' => array_values($cleanActions), 'edits' => $cleanEdits];
+        // Fehlend, null und [] heissen: keine neuen Belege (wie review.py); dann ohne Feld facts
+        if (($item['facts'] ?? null) !== null && $item['facts'] !== []) {
+            [$newFacts, $error] = new_facts($item['facts'], $cleanEdits);
+            if ($error !== null) {
+                return [null, "$where: $error"];
+            }
+            $out[$id]['facts'] = $newFacts;
+        } elseif (($error = new_fact_refs([], $cleanEdits)) !== null) {
+            return [null, "$where: $error"];
+        }
         if (array_key_exists('translate', $item)) {
             $deKinds = array_values(array_unique(array_map(fn ($e) => $e['kind'],
                 array_filter($cleanEdits, fn ($e) => $e['lang'] === 'de'))));
@@ -494,6 +515,70 @@ function validate_businesses(mixed $part): array
         }
     }
     return [$out, null];
+}
+
+// Neue Belege eines Geschäfts (Dashboard «Stelle im amtlichen Text markieren»):
+//   [{"ref": "n1", "field": "submittedText", "quote": "…"}]
+// höchstens MAX_NEW_FACTS; ref n1 bis n<MAX_NEW_FACTS> je einmal (ohne führende Null), field aus
+// SOURCE_FIELDS, quote nicht leer, höchstens MAX_QUOTE_CHARS Zeichen, ohne Steuerzeichen. Jeder
+// neue Beleg muss von einem Satz im selben Entwurf genannt werden, und ein Satz darf n… nur
+// nennen, wenn er hier steht. Die Meldungen nennen weder Zitat noch unbekannte Werte.
+function new_facts(mixed $value, array $edits): array
+{
+    if (!is_array($value) || !array_is_list($value)) {
+        return [null, 'neue Belege als Liste'];
+    }
+    if (count($value) > MAX_NEW_FACTS) {
+        return [null, 'höchstens ' . MAX_NEW_FACTS . ' neue Belege'];
+    }
+    $out = [];
+    foreach ($value as $fact) {
+        if (!is_array($fact) || array_is_list($fact) || !only_keys($fact, ['ref', 'field', 'quote'])
+            || !is_string($fact['ref'] ?? null) || preg_match('/^n([1-9][0-9]*)$/', $fact['ref'], $m) !== 1
+            || (int) $m[1] > MAX_NEW_FACTS) {
+            return [null, 'neuer Beleg ungültig'];
+        }
+        $ref = $fact['ref'];
+        if (isset($out[$ref])) {
+            return [null, "neuer Beleg $ref zweimal"];
+        }
+        if (!in_array($fact['field'] ?? null, SOURCE_FIELDS, true)) {
+            return [null, "neuer Beleg $ref: Feld unbekannt"];
+        }
+        $quote = $fact['quote'] ?? null;
+        // leer auch bei nur Leerraum oder weichen Trennzeichen (stünde nach normalize in jedem Feld)
+        if (!is_string($quote) || preg_match('/[^\s\p{Z}\x{0085}\x{00AD}\x{200B}]/u', $quote) !== 1
+            || mb_strlen($quote) > MAX_QUOTE_CHARS
+            || preg_match('/[\x00-\x1F\x7F]/u', $quote) !== 0) {
+            return [null, "neuer Beleg $ref: Zitat leer, zu lang (höchstens " . MAX_QUOTE_CHARS . ' Zeichen) oder mit Steuerzeichen'];
+        }
+        $out[$ref] = ['ref' => $ref, 'field' => $fact['field'], 'quote' => $quote];
+    }
+    $error = new_fact_refs(array_keys($out), $edits);
+    return $error === null ? [array_values($out), null] : [null, $error];
+}
+
+// Nennungen neuer Belege: jeder ref aus $refs von mindestens einem Satz, und kein Satz nennt
+// ein n…, das nicht unter facts steht.
+function new_fact_refs(array $refs, array $edits): ?string
+{
+    $named = [];
+    foreach ($edits as $e) {
+        foreach ($e['facts'] ?? [] as $fact) {
+            if (preg_match('/^n[0-9]+$/', $fact)) {
+                if (!in_array($fact, $refs, true)) {
+                    return "Satz {$e['kind']}/{$e['lang']}/{$e['sentence']} nennt einen neuen Beleg, der im Entwurf fehlt";
+                }
+                $named[$fact] = true;
+            }
+        }
+    }
+    foreach ($refs as $ref) {
+        if (!isset($named[$ref])) {
+            return "neuer Beleg $ref wird von keinem Satz genannt";
+        }
+    }
+    return null;
 }
 
 // Lauf aus dem Dashboard (Bauplan Abschnitt 7). Gibt Workflow, Eingaben und Bezeichnung zurück.

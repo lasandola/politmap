@@ -23,6 +23,20 @@ optional translate = {session, kinds}. Gültig nur, wenn jede Textart unter kind
 Entwurf eine Bearbeitung in der Ausgangssprache hat. apply_draft gibt die Aufträge zurück
 (Result.translate), nur für Textarten, deren deutsche Sätze sich geändert haben, in einer
 geschriebenen Datei; die Übersetzung macht danach texte.yml (run --translate).
+
+Handtext mit markierten Belegen (seit 0.19.7, Entscheid der Redaktion vom 17.12.2026): Pro
+Geschäft optional facts = [{ref, field, quote}], neue Belege aus einer Stelle im amtlichen Text
+(ref n1 bis n<review.max_new_facts>, je einmal; jeder von einer Bearbeitung im selben Entwurf
+genannt; eine Bearbeitung nennt n… nur, wenn er unter facts steht). Vor den Bearbeitungen prüft
+apply_business jeden gegen die Rohdaten (source.fields["de"][field], normalize wie
+quote_not_found, Länge wie facts.quote_min_chars und quote_max_chars); gleicht er einem Beleg
+der Datei (gleiches Feld, gleiche Vergleichsform), nimmt er dessen ID, sonst f<höchste Nummer
+über facts und rejectedFacts + 1> mit {id, field, lang: de, quote}, ohne statement. Ohne
+Rohdaten oder mit Namen eines Ratsmitglieds im Zitat ist der ganze Entwurf ungültig, auch mit
+override. Neue Sätze hängen hinten an (Satznummer bis Anzahl + neue, lückenlos, nie delete).
+Hat die Datei error und danach eine Textart mit Satz in der Ausgangssprache und gültiger
+Freigabe von Hand, fällt error weg (Verlauf hand_text). Die Zusammenfassung nennt nur die
+Anzahl neuer Belege und «Text von Hand statt Fehler», nie Zitat oder Satztext.
 """
 
 import copy
@@ -48,7 +62,7 @@ from .checks import (
     texts_hash,
 )
 from .settings import TEXT_KINDS, TextSettings
-from .source import BusinessSource
+from .source import BusinessSource, normalize
 
 ACTIONS = ("approve", "reject", "reset")
 ACTION_WORDS = {
@@ -56,8 +70,15 @@ ACTION_WORDS = {
     "reject": "abgelehnt",
     "reset": "Eingriff aufgehoben",
     "edit": "bearbeitet",
+    "hand_text": "Text von Hand statt Fehler",
 }
+HAND_TEXT = ACTION_WORDS["hand_text"]
 _ID = re.compile(r"[0-9]{1,12}")
+# Neuer Beleg im Entwurf (n1, n2 …) und Beleg-ID der Datei (f1, f2 …)
+_REF = re.compile(r"n[0-9]+")
+_FACT_ID = re.compile(r"f([0-9]+)")
+# Steuerzeichen wie in deploy/redaktion/lib.php (Sätze und Zitate)
+_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 # Session-ID im Auftrag zur Übersetzung: vierstellig wie in texte.yml
 SESSION_MIN, SESSION_MAX = 1000, 9999
 _HASH = re.compile(r"[0-9a-f]{64}")
@@ -75,12 +96,14 @@ class Change:
     """Was ein Entwurf an einem Geschäft ändert (für Zusammenfassung und Commit)."""
 
     number: str
-    kind: str
-    action: str  # approve, reject, reset, edit
+    kind: str  # leer bei hand_text (ganzes Geschäft)
+    action: str  # approve, reject, reset, edit, hand_text (error fällt weg, seit 0.19.7)
     languages: list[str]
     sentences: list[int] = field(default_factory=list)
     # approve: übersteuerte harte Regeln pro Sprache (nur Sprachen mit Regeln)
     overridden: dict[str, list[str]] = field(default_factory=dict)
+    # edit: IDs der neuen Belege, die diese Bearbeitung zuerst nennt (seit 0.19.7, nie Zitat)
+    facts: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -103,8 +126,9 @@ def _keys(obj: dict, allowed: set[str], where: str) -> None:
 
 
 def parse(data, settings: TextSettings) -> dict[int, dict]:
-    """Form des Entwurfs prüfen. Ergebnis: Geschäft -> {base, actions, edits, translate}
-    (translate None oder {session, kinds}, kinds in der Folge von TEXT_KINDS)."""
+    """Form des Entwurfs prüfen. Ergebnis: Geschäft -> {base, actions, edits, facts, translate}
+    (facts: neue Belege [{ref, field, quote}], quote ohne Leerraum am Rand, leer ohne Angabe;
+    translate None oder {session, kinds}, kinds in der Folge von TEXT_KINDS)."""
     if not isinstance(data, dict):
         raise DraftError("Entwurf: JSON-Objekt erwartet")
     _keys(data, {"businesses"} | IGNORED, "Entwurf")
@@ -119,7 +143,7 @@ def parse(data, settings: TextSettings) -> dict[int, dict]:
         where = f"Geschäft {key}"
         if not isinstance(item, dict):
             raise DraftError(f"{where}: Objekt erwartet")
-        _keys(item, {"base", "actions", "edits", "translate"}, where)
+        _keys(item, {"base", "actions", "edits", "facts", "translate"}, where)
         base = item.get("base")
         if not isinstance(base, str) or not _HASH.fullmatch(base):
             raise DraftError(f"{where}: base muss der SHA-256 der Datei sein (64 Hex-Zeichen)")
@@ -195,15 +219,83 @@ def parse(data, settings: TextSettings) -> dict[int, dict]:
                 or len(set(facts)) != len(facts)
             ):
                 raise DraftError(f"{at}: facts muss eine Liste von Beleg-IDs sein, je einmal")
+        new_facts = _check_facts(item.get("facts"), edits, settings, where)
         translate = _check_translate(item.get("translate"), edits, settings, where)
-        out[int(key)] = {"base": base, "actions": actions, "edits": edits, "translate": translate}
+        out[int(key)] = {
+            "base": base,
+            "actions": actions,
+            "edits": edits,
+            "facts": new_facts,
+            "translate": translate,
+        }
+    return out
+
+
+def _check_facts(value, edits: list[dict], settings: TextSettings, where: str) -> list[dict]:
+    """Neue Belege eines Geschäfts (seit 0.19.7): Liste von {ref, field, quote}, höchstens
+    review.max_new_facts. ref n1 bis n<max>, je einmal; field «title» oder ein Schlüssel aus
+    source.fields; quote ein Text, ohne Leerraum am Rand nicht leer und höchstens
+    facts.quote_max_chars Zeichen, ohne Steuerzeichen. Jeder neue Beleg muss von einer
+    Bearbeitung mit text genannt werden, und eine Bearbeitung nennt n… nur, wenn er hier steht.
+    Ohne Angabe oder null: []. Die Meldungen wiederholen keine Werte aus dem Entwurf ausser
+    der Verweise n…"""
+    if value is None:
+        value = []
+    if not isinstance(value, list):
+        raise DraftError(f"{where}: facts muss eine Liste neuer Belege sein")
+    most = settings.max_new_facts
+    if len(value) > most:
+        raise DraftError(f"{where}: höchstens {most} neue Belege (review.max_new_facts)")
+    fields = {"title", *settings.source_fields}
+    longest = int(settings.raw["facts"]["quote_max_chars"])
+    out: list[dict] = []
+    refs: set[str] = set()
+    for i, x in enumerate(value, start=1):
+        at = f"{where}, neuer Beleg {i}"
+        if not isinstance(x, dict):
+            raise DraftError(f"{at}: Objekt {{ref, field, quote}} erwartet")
+        _keys(x, {"ref", "field", "quote"}, at)
+        ref, name, quote = x.get("ref"), x.get("field"), x.get("quote")
+        if (
+            not isinstance(ref, str)
+            or not _REF.fullmatch(ref)
+            or not 1 <= int(ref[1:]) <= most
+            or ref != f"n{int(ref[1:])}"
+            or ref in refs
+        ):
+            raise DraftError(f"{at}: ref muss n1 bis n{most} sein, je einmal")
+        refs.add(ref)
+        if not isinstance(name, str) or name not in fields:
+            raise DraftError(f"{at}: field muss title oder ein Feld aus source.fields sein")
+        if not isinstance(quote, str) or not quote.strip():
+            raise DraftError(f"{at}: quote fehlt")
+        if _CONTROL.search(quote):
+            raise DraftError(f"{at}: quote mit Steuerzeichen")
+        if len(quote.strip()) > longest:
+            raise DraftError(f"{at}: quote länger als {longest} Zeichen (facts.quote_max_chars)")
+        out.append({"ref": ref, "field": name, "quote": quote.strip()})
+    named: set[str] = set()
+    for i, e in enumerate(edits, start=1):
+        if e.get("delete"):
+            continue
+        for fid in e["facts"]:
+            if _REF.fullmatch(fid) and fid not in refs:
+                raise DraftError(
+                    f"{where}, Bearbeitung {i}: Beleg {fid} steht nicht unter facts im Entwurf"
+                )
+            named.add(fid)
+    if lonely := [x["ref"] for x in out if x["ref"] not in named]:
+        raise DraftError(
+            f"{where}: neuer Beleg {', '.join(lonely)} wird von keiner Bearbeitung genannt"
+        )
     return out
 
 
 def _check_translate(value, edits: list[dict], settings: TextSettings, where: str) -> dict | None:
     """translate eines Geschäfts: {"session": vierstellige Session-ID als Zahl, "kinds":
     [Textarten, je einmal]}; jede Textart braucht im selben Entwurf eine Bearbeitung in der
-    Ausgangssprache (Ersetzen oder Löschen eines Satzes). Ohne Angabe oder null: None."""
+    Ausgangssprache (Ersetzen, Löschen oder Anhängen eines Satzes). Ohne Angabe oder null:
+    None."""
     if value is None:
         return None
     base = settings.base_language
@@ -335,6 +427,124 @@ def _name_keys(record: dict, settings: TextSettings, source: BusinessSource, nam
     )
 
 
+def _add_facts(
+    record: dict,
+    new: list[dict],
+    settings: TextSettings,
+    source: BusinessSource | None,
+    names,
+    number: str,
+) -> tuple[dict[str, str], list[str]]:
+    """Neue Belege des Entwurfs in die Belegliste (seit 0.19.7, vor den Bearbeitungen).
+    Ergebnis: ref -> Beleg-ID und die IDs der neu angelegten Belege, in der Folge des Entwurfs.
+
+    Pro Beleg in der Folge des Entwurfs: Das Feld muss in source.fields["de"] Text haben und
+    normalize(quote) in normalize(Feld) stehen (wie quote_not_found), höchstens
+    facts.quote_max_chars Zeichen, mindestens facts.quote_min_chars, ausser das Zitat ist in der
+    Vergleichsform das ganze Feld (wie beim Schreiben, generate.verify_facts). Gleicht er einem
+    Beleg der Belegliste (gleiches Feld, lang de, gleiche Vergleichsform; auch einem eben
+    angelegten), gilt dessen ID. Sonst neu: f<höchste Nummer der IDs f<Zahl> über facts und
+    rejectedFacts + 1>, Form {id, field, lang: de, quote} ohne statement, hinten angehängt.
+    Nennt das Zitat eines neuen Belegs ein Ratsmitglied (names.search, wie person_name an einem
+    Fakt), ist der Entwurf ungültig. Die Meldungen nennen nur Verweis und Feldbezeichnung."""
+    if not new:
+        return {}, []
+    if source is None:
+        raise DraftError(
+            f"Geschäft {number}: neue Belege ohne Rohdaten nicht prüfbar (--raw), nicht übernommen"
+        )
+    if names is None:
+        raise DraftError(
+            f"Geschäft {number}: neue Belege ohne Namen der Ratsmitglieder aus den Rohdaten "
+            "nicht prüfbar (person_name), nicht übernommen"
+        )
+    cfg = settings.raw["facts"]
+    shortest, longest = int(cfg["quote_min_chars"]), int(cfg["quote_max_chars"])
+    texts = source.fields.get("de") or {}
+    facts = record.get("facts")
+    if not isinstance(facts, list):
+        facts = record["facts"] = []
+    taken = [x for x in [*facts, *(record.get("rejectedFacts") or [])] if isinstance(x, dict)]
+    top = max(
+        (int(m.group(1)) for x in taken if (m := _FACT_ID.fullmatch(str(x.get("id", ""))))),
+        default=0,
+    )
+    mapping: dict[str, str] = {}
+    created: list[str] = []
+    for x in new:
+        ref, name = x["ref"], x["field"]
+        quote = x["quote"].strip()
+        label = settings.field_label(name)
+        text = texts.get(name) or ""
+        plain = normalize(quote)
+        if not text or not plain or plain not in normalize(text):
+            raise DraftError(
+                f"Geschäft {number}: markierte Stelle {ref} steht nicht (mehr) in {label}, "
+                "neu laden"
+            )
+        if len(quote) > longest:
+            raise DraftError(
+                f"Geschäft {number}: markierte Stelle {ref} hat mehr als {longest} Zeichen "
+                "(facts.quote_max_chars)"
+            )
+        if len(quote) < shortest and plain != normalize(text):
+            raise DraftError(
+                f"Geschäft {number}: markierte Stelle {ref} hat weniger als {shortest} Zeichen "
+                f"und ist nicht das ganze Feld {label} (facts.quote_min_chars)"
+            )
+        same = next(
+            (
+                f
+                for f in facts
+                if isinstance(f, dict)
+                and f.get("field") == name
+                and f.get("lang", "de") == "de"
+                and normalize(str(f.get("quote") or "")) == plain
+            ),
+            None,
+        )
+        if same is not None:
+            mapping[ref] = str(same["id"])
+            continue
+        # Namen von Ratsmitgliedern dürfen nie ins öffentliche Repo (Zitat in der Datei und auf
+        # der Website): auch mit override nicht, Belege lassen sich nicht übersteuern
+        if names.search(quote):
+            raise DraftError(
+                f"Geschäft {number}: markierte Stelle {ref} nennt vermutlich ein Ratsmitglied, "
+                "nicht übernommen"
+            )
+        top += 1
+        fid = f"f{top}"
+        facts.append({"id": fid, "field": name, "lang": "de", "quote": quote})
+        mapping[ref] = fid
+        created.append(fid)
+    return mapping, created
+
+
+def _mapped(ids: list[str], mapping: dict[str, str]) -> list[str]:
+    """Beleg-IDs einer Bearbeitung mit den echten IDs der neuen Belege, je einmal."""
+    out: list[str] = []
+    for i in ids:
+        real = mapping.get(i, i)
+        if real not in out:
+            out.append(real)
+    return out
+
+
+def _ordered_texts(texts: dict, settings: TextSettings) -> dict:
+    """texts in fester Folge: Sprachen der Konfiguration, darin TEXT_KINDS; Übriges dahinter
+    (eine Textart, die erst eine Bearbeitung anlegt, steht so an ihrem Platz)."""
+    out = {}
+    for lang in [*settings.languages, *(x for x in texts if x not in settings.languages)]:
+        if lang not in texts:
+            continue
+        kinds = texts[lang] or {}
+        out[lang] = {k: kinds[k] for k in TEXT_KINDS if k in kinds} | {
+            k: v for k, v in kinds.items() if k not in TEXT_KINDS
+        }
+    return out
+
+
 def apply_business(
     record: dict,
     draft: dict,
@@ -345,15 +555,22 @@ def apply_business(
 ) -> tuple[dict, list[Change], list[str], list[str]]:
     """Entwurf auf eine Datei anwenden (Kopie). Ergebnis: neuer Stand, Änderungen, neue
     harte Befunde (ohne Detail) und weggefallenes Übersteuern ohne Befund («<Nummer> <Textart>
-    <Sprache>: <Regeln>»). Ohne Änderung bleibt der Stand gleich."""
+    <Sprache>: <Regeln>»). Ohne Änderung bleibt der Stand gleich.
+
+    Reihenfolge: neue Belege (_add_facts), Bearbeitungen (ersetzen, löschen, dann anhängen),
+    Namen, Aktionen, error (hand_text), Regeln neu."""
     record = copy.deepcopy(record)
     number = str(record.get("number") or record["id"])
     langs = settings.languages
+    base = settings.base_language
     review = record.setdefault("review", store.new_review())
     texts = record.setdefault("texts", {})
-    fact_ids = {x["id"] for x in record.get("facts") or []}
     before_hard = _hard_keys(record, settings)
     before_names = _name_keys(record, settings, source, names) if names is not None else None
+    # Neue Belege vor den Bearbeitungen; die Bearbeitungen nennen danach die echten IDs
+    mapping, created = _add_facts(record, draft.get("facts") or [], settings, source, names, number)
+    fact_ids = {x["id"] for x in record.get("facts") or []}
+    first_named: set[str] = set()
     # Nachtrag: Passt die KI-Prüfung noch zu den Texten vor der Bearbeitung, gilt sie danach
     # für jede nicht bearbeitete Textart weiter (kindHashes aus dem Stand vor der Bearbeitung).
     ai = (record.get("checks") or {}).get("ai")
@@ -367,7 +584,8 @@ def apply_business(
         a = actions.get(kind) or {}
         return (a.get("override") or {}) if a.get("action") == "approve" else {}
 
-    # Bearbeitungen: Satznummern nach dem Stand der Datei; erst ersetzen, dann löschen
+    # Bearbeitungen: Satznummern nach dem Stand der Datei; erst ersetzen, dann löschen, dann
+    # neue Sätze hinten anhängen (seit 0.19.7: Nummern Anzahl + 1 … lückenlos, nie delete)
     changes: list[Change] = []
     edited: dict[str, set[str]] = {}
     groups: dict[tuple[str, str], list[dict]] = {}
@@ -380,43 +598,61 @@ def apply_business(
                 continue
             old = list((texts.get(lang) or {}).get(kind) or [])
             new = [dict(s) for s in old]
-            deleted = []
-            for e in items:
+            deleted, added = [], []
+            for e in sorted(items, key=lambda x: x["sentence"]):
                 n = e["sentence"]
-                if n > len(old):
+                if n > len(old) and e.get("delete"):
                     raise DraftError(
                         f"Geschäft {number}: {kind} {lang} hat keinen Satz {n}, neu laden"
+                    )
+                if n > len(old) + len(added) + 1:
+                    raise DraftError(
+                        f"Geschäft {number}: {kind} {lang} hat keinen Satz {n}; neue Sätze nur "
+                        f"lückenlos hinten anhängen (ab Satz {len(old) + 1}), neu laden"
                     )
                 if e.get("delete"):
                     deleted.append(n)
                     continue
-                unknown = [f for f in e["facts"] if f not in fact_ids]
+                ids = _mapped(e["facts"], mapping)
+                unknown = [f for f in ids if f not in fact_ids]
                 if unknown:
                     raise DraftError(
                         f"Geschäft {number}: {kind} {lang} Satz {n}: Beleg "
                         f"{', '.join(unknown)} steht nicht in der Belegliste"
                     )
-                new[n - 1] = {"text": e["text"].strip(), "facts": list(e["facts"])}
+                sentence = {"text": e["text"].strip(), "facts": ids}
+                if n > len(old):
+                    added.append(sentence)
+                else:
+                    new[n - 1] = sentence
             for n in sorted(deleted, reverse=True):
                 del new[n - 1]
+            new += added
             if new == old:
                 continue
             texts.setdefault(lang, {})[kind] = new
             edited.setdefault(kind, set()).add(lang)
             touched = sorted(e["sentence"] for e in items)
-            changes.append(Change(number, kind, "edit", [lang], touched))
+            # Neue Belege am Eintrag der Bearbeitung, die sie zuerst nennt
+            cited = {i for s in new for i in s.get("facts") or []}
+            mine = [i for i in created if i in cited and i not in first_named]
+            first_named |= set(mine)
+            changes.append(Change(number, kind, "edit", [lang], touched, facts=mine))
             entry = {"date": today, "kind": kind, "action": "edited", "languages": [lang]}
             entry["sentences"] = touched
             if deleted:
                 entry["deleted"] = sorted(deleted)
+            if mine:
+                entry["facts"] = mine
             review.setdefault("history", []).append(entry)
 
     # Namen von Ratsmitgliedern dürfen nie ins öffentliche Repo: Hat eine Textart in einer
     # Sprache nach der Bearbeitung mehr Befunde person_name als vorher, ist der ganze Entwurf
     # ungültig (keine Datei geändert), ausser derselbe Entwurf gibt sie in dieser Sprache frei
-    # und übersteuert person_name (die Redaktion bestätigt: kein Ratsmitglied genannt). Andere
-    # neue harte Befunde stehen nur in der Zusammenfassung. Die Meldung nennt weder Satz noch
-    # Namen.
+    # und übersteuert person_name (die Redaktion bestätigt: kein Ratsmitglied genannt). Befunde
+    # ohne Textart (an einem Fakt) zählen mit und lassen sich nie so erlauben; einen neuen Beleg
+    # mit Namen weist schon _add_facts ab. Andere neue harte Befunde stehen nur in der
+    # Zusammenfassung. Die Meldung nennt weder Satz noch Zitat noch Namen.
     if edited:
         if before_names is None:
             raise DraftError(
@@ -427,21 +663,17 @@ def apply_business(
         order = [(kind, lang) for kind in TEXT_KINDS for lang in langs]
         order += sorted(set(after_names) - set(order), key=str)
         named = [
-            " ".join(str(x) for x in key if x)
-            for key in order
-            if after_names.get(key, 0) > before_names.get(key, 0)
-            and not (
-                key[0] in TEXT_KINDS and "person_name" in override(key[0]).get(key[1] or "", [])
-            )
+            f"{number} {kind}{f' {lang}' if lang else ''}: Bearbeitung nennt vermutlich ein "
+            "Ratsmitglied"
+            if kind in TEXT_KINDS
+            else f"{number} Beleg{f' {lang}' if lang else ''}: Beleg nennt vermutlich ein "
+            "Ratsmitglied"
+            for kind, lang in order
+            if after_names.get((kind, lang), 0) > before_names.get((kind, lang), 0)
+            and not (kind in TEXT_KINDS and "person_name" in override(kind).get(lang or "", []))
         ]
         if named:
-            raise DraftError(
-                "; ".join(
-                    f"{number} {where}: Bearbeitung nennt vermutlich ein Ratsmitglied, "
-                    "nicht übernommen"
-                    for where in named
-                )
-            )
+            raise DraftError("; ".join(f"{where}, nicht übernommen" for where in named))
 
     # Ein voller Name lässt sich nie übersteuern: Die unabhängige Nachrechnung sucht «Vorname
     # Nachname» und «Nachname Vorname» im ganzen Export, auch im Zitat eines Belegs, und ein
@@ -574,6 +806,16 @@ def apply_business(
             review.setdefault("history", []).append(item)
     if not kinds:
         review.pop("kinds", None)
+    # Text von Hand statt Fehler (seit 0.19.7): Hat die Datei error (kein Text des Modells,
+    # z. B. «nur 1 geprüfte Fakten») und danach mindestens eine Textart mit Satz in der
+    # Ausgangssprache, die dort gültig von Hand freigegeben ist, fällt error weg
+    if record.get("error") and any(
+        (texts.get(base) or {}).get(kind) and base in hand_languages(record, kind, settings)
+        for kind in TEXT_KINDS
+    ):
+        del record["error"]
+        changes.append(Change(number, "", "hand_text", [base]))
+        review.setdefault("history", []).append({"date": today, "action": "hand_text"})
     if not changes:
         return record, [], [], dropped
     # Feste Reihenfolge in der Datei: bisherige Felder, dann kinds, dann history
@@ -581,6 +823,7 @@ def apply_business(
     record["review"] = {k: review[k] for k in order if k in review} | {
         k: v for k, v in review.items() if k not in order
     }
+    record["texts"] = _ordered_texts(record.get("texts") or {}, settings)
     apply_rule_checks(record, settings, source, names)
     after_hard = _hard_keys(record, settings)
     lifted = {
@@ -675,8 +918,27 @@ def translate_lines(result: Result) -> list[str]:
     ]
 
 
+def marked_lines(result: Result) -> list[str]:
+    """Pro Geschäft mit neuen Belegen (seit 0.19.7) «<Nummer>: <n> neue Belege von Hand
+    markiert», in der Folge der Änderungen. Nur die Anzahl, nie Zitat oder Feldtext."""
+    counts: dict[str, int] = {}
+    for c in result.changes:
+        if c.facts:
+            counts[c.number] = counts.get(c.number, 0) + len(c.facts)
+    return [
+        f"{number}: {n} {'neuer Beleg' if n == 1 else 'neue Belege'} von Hand markiert"
+        for number, n in counts.items()
+    ]
+
+
+def hand_text_lines(result: Result) -> list[str]:
+    """Pro Geschäft, dessen error wegfällt (seit 0.19.7): «<Nummer>: Text von Hand statt
+    Fehler». Der Fehlertext selbst steht nicht darin."""
+    return [f"{c.number}: {HAND_TEXT}" for c in result.changes if c.action == "hand_text"]
+
+
 def summary_markdown(result: Result, error: str | None = None) -> str:
-    """Zusammenfassung für Log und Commit: nie Satztext, nie Namen."""
+    """Zusammenfassung für Log und Commit: nie Satztext, nie Zitat, nie Namen."""
     if error:
         return f"## KI-Texte: Entwurf nicht übernommen\n\n{error}\n"
     lines = ["## KI-Texte: Entwurf übernommen", ""]
@@ -688,12 +950,27 @@ def summary_markdown(result: Result, error: str | None = None) -> str:
         "| --- | --- | --- | --- | --- |",
     ]
     for c in result.changes:
+        if c.action == "hand_text":
+            continue
         sentences = ", ".join(str(n) for n in c.sentences) or "–"
         lines.append(
             f"| {c.number} | {c.kind} | {ACTION_WORDS[c.action]} | "
             f"{', '.join(c.languages) or '–'} | {sentences} |"
         )
     lines.append("")
+    if marked := marked_lines(result):
+        lines += [
+            "Belege von Hand markiert (Stelle im amtlichen Text, wörtlich gegen die Rohdaten "
+            "geprüft):",
+            *[f"- {x}" for x in marked],
+            "",
+        ]
+    if hand := hand_text_lines(result):
+        lines += [
+            "Text von Hand statt Fehler (der Fehler des Laufs fällt weg, docs/texte.md):",
+            *[f"- {x}" for x in hand],
+            "",
+        ]
     overridden = [
         f"- {c.number} {c.kind} {lang}: {', '.join(checks)}"
         for c in result.changes
@@ -732,14 +1009,18 @@ def dropped_line(result: Result) -> str:
 
 def commit_lines(result: Result) -> list[str]:
     """Kurzform pro Änderung, z. B. für den Commit-Text: Nummer, Textart, Aktion, Sprachen,
-    übersteuerte Regeln (nur die behaltenen); danach, falls etwas wegfiel, dropped_line, und
+    übersteuerte Regeln (nur die behaltenen); danach die neuen Belege (marked_lines) und
+    «Text von Hand statt Fehler» (hand_text_lines), falls etwas wegfiel, dropped_line, und
     die Aufträge zur Übersetzung (translate_lines)."""
     out = []
     for c in result.changes:
+        if c.action == "hand_text":
+            continue
         langs = f" ({', '.join(c.languages)})" if c.languages else ""
         over = "; ".join(f"{lang}: {', '.join(checks)}" for lang, checks in c.overridden.items())
         over = f", übersteuert {over}" if over else ""
         out.append(f"{c.number} {c.kind}: {ACTION_WORDS[c.action]}{langs}{over}")
+    out += marked_lines(result) + hand_text_lines(result)
     if result.dropped:
         out.append(dropped_line(result))
     return out + translate_lines(result)

@@ -124,7 +124,17 @@
 #        config/prompts/messung/ entfällt (Einstellung kandidat ohne Datei wie eng). fr und it
 #        unverändert. Bestand und bestehende KI-Prüfungen bleiben (regenerate.on_prompt_change
 #        false); den neuen Auftrag nutzen nur neue Prüfungen.
-version: "0.19.6"
+# 0.19.7 Handtext mit markierten Belegen (Entscheid der Redaktion vom 17.12.2026: «Stelle im
+#        amtlichen Text markieren»): Ein Entwurf aus dem Dashboard bringt pro Geschäft neue Belege
+#        mit (facts, Verweise n1 bis n30, review.max_new_facts), je eine Stelle aus dem amtlichen
+#        Text (Feld und Zitat). apply-draft prüft sie wörtlich gegen die Rohdaten (dieselbe Regel
+#        wie quote_not_found, Länge wie facts.quote_min_chars und quote_max_chars), ein Beleg mit
+#        Namen eines Ratsmitglieds macht den Entwurf ungültig. Neue Sätze hängen hinten an,
+#        lückenlos, auch in einer Textart ohne Satz. Hat ein Geschäft error (z. B. «nur 1 geprüfte
+#        Fakten») und danach einen Satz in de mit gültiger Freigabe von Hand, fällt error weg
+#        (Verlauf hand_text). dashboard --sources schreibt den amtlichen Text pro Session für das
+#        Markieren. Werte unverändert, neu nur review.max_new_facts; Prompts unverändert.
+version: "0.19.7"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -437,6 +447,10 @@ review:
   # Höchstlänge eines Satzes, den das Dashboard schickt (Zeichen nach Entfernen von Leerraum am
   # Rand). Kein Prüfwert der Texte: Längenbefunde kommen wie immer aus limits.
   max_sentence_chars: 1000
+  # Höchstzahl neuer Belege pro Geschäft in einem Entwurf (seit 0.19.7, Stelle im amtlichen Text
+  # markiert, Verweise n1 bis n30). Kein Prüfwert der Texte: Länge eines Zitats wie bei jedem
+  # Beleg aus facts (quote_min_chars, quote_max_chars).
+  max_new_facts: 30
   # Deutsche Bezeichnungen im Dashboard (pipeline/texts/dashboard.py), ohne Einfluss auf Texte.
   kind_labels:
     teaser: Kurztext

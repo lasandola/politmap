@@ -13,6 +13,8 @@ web/dist/
 web/dist-editor/
 # Daten der Ansicht KI-Texte für npm run editor (monitor texts dashboard), nur lokal
 web/.ki-texte.json
+# Amtlicher Text pro Session dazu (monitor texts dashboard --sources), nur lokal
+web/.quellen/
 # Exporte aus den Releases (npm run fetch-data), nur lokal
 web/public/data/sessions/*.json
 web/public/data/sessions/businesses/
