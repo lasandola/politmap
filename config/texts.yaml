@@ -92,7 +92,11 @@
 #        deutsche Feldnamen (source.field_labels), Antrag des Bundesrats, Begriffsliste und
 #        Begründung vor dem Urteil (config/prompts/messung/check.md, Einstellung kandidat).
 #        Prüfsatz fehleranalyse. Ändert im Lauf nichts, prompt_version bleibt.
-version: "0.19.2"
+# 0.19.3 Kandidat 2 der KI-Prüfung de, nur in der Messung (Messung vom 17.12.2026): Feldname
+#        «Begründung», Zuschreibung an einen Akteur, den das Zitat nennt, und «laut Bundesrat»
+#        mit Zitat aus der Ausgangslage eines Geschäfts des Bundesrats sind richtig; die Regel
+#        «passt nicht, also Widerspruch» entfällt. Ändert im Lauf nichts.
+version: "0.19.3"
 # Erhöhen bei jeder inhaltlichen Änderung an config/prompts/. Zusätzlich steht ein
 # Hash der Prompts in jeder Datei, damit unversionierte Änderungen auffallen.
 # 3: Belegmarken und ein Satz pro Objekt (write), Urteil pro Satz und Felder (check).
@@ -144,7 +148,7 @@ source:
     title: amtlicher Titel
     initialSituation: Ausgangslage
     submittedText: eingereichter Text
-    statementOfReasons: Begründung der Urheberschaft
+    statementOfReasons: Begründung
     responseProposal: Antrag des Bundesrats
     response: Stellungnahme des Bundesrats
   # Schutz vor sehr langen Feldern (Zeichen pro Feld an das Modell). Die Zitate werden

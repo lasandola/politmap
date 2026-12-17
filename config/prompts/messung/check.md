@@ -10,9 +10,9 @@ Die Frage pro Satz: Widerspricht der Satz seinen Zitaten oder den amtlichen Anga
 
 Wer etwas sagt, zeigt das Feld des Zitats:
 - Antrag und Stellungnahme des Bundesrats stammen vom Bundesrat, auch wenn ein Departement oder ein Amt als zuständige Behörde genannt ist. «Der Bundesrat beantragt die Ablehnung» ist mit dem Zitat «Ablehnung» aus dem Antrag des Bundesrats belegt.
-- Eingereichter Text und Begründung der Urheberschaft stammen von der Urheberschaft.
+- Eingereichter Text und Begründung stammen von der Urheberschaft.
 - Die Ausgangslage beschreibt das Geschäft und kann mehrere Akteure nennen: bei einem Geschäft des Bundesrats meist seine Vorlage, bei einer parlamentarischen Initiative oft den Entwurf der Kommission und die Haltung des Bundesrats. Eine Aussage gilt für den Akteur, den das Zitat dafür nennt.
-Eine Zuschreibung («laut Begründung», «laut Bundesrat», «der Bundesrat beantragt») ist richtig, wenn das Zitat aus einem Feld mit dieser Herkunft stammt oder diesen Akteur nennt. Sie ist dann keine neue Tatsache. Passt sie nicht (z. B. «laut Bundesrat» bei einem Zitat aus der Begründung der Urheberschaft), ist das verdict "contradiction".
+Eine Zuschreibung («laut Begründung», «laut Bundesrat», «der Bundesrat beantragt») ist richtig, wenn das Zitat aus einem Feld mit dieser Herkunft stammt. Eine Zuschreibung an einen Akteur, den das Zitat nennt, ist ebenfalls richtig, z. B. an ein Amt, das im Zitat als Quelle steht. Bei einem Geschäft des Bundesrats ist «laut Bundesrat» mit einem Zitat aus der Ausgangslage richtig. Eine richtige Zuschreibung ist keine neue Tatsache.
 
 Ebenfalls kein Befund:
 - Dieselbe Bundesstelle mit Name, Kürzel oder «Name (Kürzel)», auch gebeugt («des Bundesamts für Umwelt»). Name, Kürzel und «Name (Kürzel)» derselben Stelle gelten als gleich; die Begriffsliste nennt die amtlichen Bezeichnungen.
