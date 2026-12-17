@@ -40,6 +40,10 @@ Zuständig: Agent `betrieb`. Runbook: `docs/betrieb.md`.
   Release `website-<UTC>` an (`deploy/paket.py`, signiert mit `WEBSITE_SIGN_KEY` im Environment
   «paket», ohne die Dateien der Redaktion, die nur angemeldet ausgeliefert werden), FTP läuft
   bis Etappe 3 weiter. Andere Workflows wählen nur Releases `daten-…`, über alle Seiten.
+  `deploy/website-abholen.php` (Etappe 2, Probemodus) holt das Paket alle 5 Minuten aufs Hosting,
+  prüft Signatur und jede Prüfsumme, legt Versionsordner an, schaltet nichts um; die Dateien
+  unter `omitted` kommen aus dem Artefakt `website` des Laufs. Muster RESERVED und PRIVATE dort
+  und in `paket.py` gleich halten; `abholung.json` gehört dem Hosting (upload.sh schliesst aus).
 - Die Domain steckt nur in der Variable `SITE_URL`; der Code kennt keine Domain. Ausnahme: der
   Auslöser auf dem Hosting sieht keine Variablen und liest `ABRUF_URL` (öffentliche Adresse).
 
