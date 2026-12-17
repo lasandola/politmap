@@ -35,14 +35,20 @@ name: KI-Texte
 #   publish pr, ohne session, ids und max_new. Sessionen und Legislatur liest der Schritt
 #   «Prüfsatz lesen» aus der Konfiguration (Rohdaten, Bezeichnung, Branch).
 # - force und kinds (Knöpfe im Dashboard KI-Texte, docs/texte.md «Erzwungene Läufe»): nur mit
-#   mode run, ids und einer Session. force rewrite schreibt die gesperrten Textarten unter kinds
-#   jetzt neu (`--rewrite`), auch wenn das Neuschreiben schon lief, nie Textarten mit Eingriff
+#   mode run, nie mit set oder max_new; rewrite, regenerate und translate nur mit ids und einer
+#   Session. force rewrite schreibt die gesperrten Textarten unter kinds jetzt neu
+#   (`--rewrite`), auch wenn das Neuschreiben schon lief, nie Textarten mit Eingriff
 #   von Hand. force regenerate schreibt die Geschäfte von Grund auf neu (`--regenerate`, löscht
 #   review.kinds). force translate (seit config/texts.yaml 0.19.4, Häkchen «fr und it danach
 #   neu übersetzen» beim Speichern; inhalte.yml startet den Lauf nach der Übernahme des
 #   Entwurfs) übersetzt fr und it der Textarten unter kinds aus der deutschen Fassung von Hand
 #   neu und prüft nur diese Sätze (`--translate`); de und von Hand bearbeitetes fr oder it
-#   bleiben. rewrite und translate brauchen kinds. Leer: wie immer.
+#   bleiben. rewrite und translate brauchen kinds. force recheck (Neuprüfung, von der Redaktion
+#   freigegeben 17.12.2026) prüft Geschäfte neu mit der KI, die in de durch die KI gesperrt
+#   sind und eine ältere Prüfung haben, und schreibt keine Texte (`--recheck`): eine oder
+#   mehrere Sessionen, ids optional (wie sonst nur mit einer Session), ohne kinds, publish
+#   direct oder pr. Regelprüfungen, checks texts, Freigabeliste K18 und Übernahme wie immer.
+#   Eigene Warteschlange (concurrency unten). Leer: wie immer.
 # - mode compare: Blindvergleich (Bewertungsseite und Schlüssel) als Artefakt für 7 Tage,
 #   kein Commit, kein Pull Request.
 # - In Commit, Pull Request und Zusammenfassung kommen nur eigene Meldungen des Workflows und
@@ -58,9 +64,11 @@ name: KI-Texte
 #   der Job «pull-request» erkennt denselben Fehler beim Anlegen noch einmal.
 # - checks texts (M1, 17.12.2026): Vor Übernahme und Push prüft der Schritt «KI-Texte mit checks
 #   prüfen» die geänderten Dateien mit checks/ gegen die Rohdaten (Zitat im amtlichen Text, keine
-#   Namen von Ratsmitgliedern). Ein Befund, den die Datei auf main noch nicht hatte, hält das
-#   Geschäft zurück (Datei wie auf main, neue Datei gelöscht), auch bei publish pr: der Branch
-#   ist öffentlich. Zusammenfassung und Commit nennen nur Nummer, Textart, Sprache und Code.
+#   Namen von Ratsmitgliedern), als letzte Prüfung vor dem Patch: Er sieht die endgültigen
+#   Dateien, auch nach dem Nachrechnen (unten). Ein Befund, den die Datei auf main noch nicht
+#   hatte, hält das Geschäft zurück (Datei wie auf main, neue Datei gelöscht), auch bei publish
+#   pr: der Branch ist öffentlich. Zusammenfassung und Commit nennen nur Nummer, Textart,
+#   Sprache und Code.
 # - Fehlerklassen (M6): Ein technischer Fehler beim Anbieter (EndpointError, ModelError) oder
 #   ein Konflikt mit main beim Push ist Klasse B: Der erste Versuch endet grün mit Hinweis
 #   (fertige Texte sind übernommen), der Job «Störungen» startet über «Nachversuch» nach rund
@@ -72,10 +80,13 @@ name: KI-Texte
 #   Start. Hat main bis zum Ende von «erzeugen» etwas unter TEXTE_REGELN geändert, rechnet der
 #   Schritt «Befunde mit dem Code des neusten main nachrechnen» die Befunde der geänderten
 #   Dateien mit diesem Code neu (`pipeline.texts check --files`, ohne Sprachmodell und Rohdaten)
-#   und prüft sie mit tests/test_texts_content.py. «uebernehmen» und «pull-request» bringen den
-#   Patch nur auf ein main, das unter TEXTE_REGELN gleich ist wie dieser Code (Ausgabe code),
-#   sonst Abbruch (Klasse B). Grund: Ein Lauf vor einer Regeländerung brachte Befunde nach den
-#   alten Regeln nach main, und tests/test_texts_content.py blieb dort rot.
+#   und prüft sie mit tests/test_texts_content.py; danach prüft «KI-Texte mit checks prüfen» sie
+#   mit checks/ und config/ desselben Stands (Review R5). «uebernehmen» bringt den Patch nur auf
+#   ein main, das unter TEXTE_REGELN gleich ist wie dieser Code (Ausgabe code), sonst Abbruch
+#   (Klasse B). «pull-request» öffnet den Pull Request dann trotzdem, mit dem Hinweis zum
+#   Nachrechnen zuoberst (Review R3: die Texte sind bezahlt, und vor dem Merge prüft ein Mensch).
+#   Grund: Ein Lauf vor einer Regeländerung brachte Befunde nach den alten Regeln nach main, und
+#   tests/test_texts_content.py blieb dort rot.
 
 on:
   workflow_dispatch:
@@ -99,7 +110,7 @@ on:
         description: "run mit force rewrite oder translate: Textarten mit Komma, z. B. summary,summaryEasy (nur mit ids und einer Session)"
         required: false
       force:
-        description: "run, nur mit ids und einer Session: leer = wie immer; rewrite = gesperrte kinds jetzt neu schreiben; regenerate = von Grund auf neu (löscht Freigaben von Hand); translate = fr und it der kinds aus de von Hand neu übersetzen"
+        description: "run: leer = wie immer; nur mit ids und einer Session: rewrite = gesperrte kinds jetzt neu schreiben, regenerate = von Grund auf neu (löscht Freigaben von Hand), translate = fr und it der kinds aus de von Hand neu übersetzen; recheck = KI-Prüfung neu für Geschäfte, in de durch die KI gesperrt und mit älterer Prüfung, keine Texte (eine oder mehrere Sessionen, ids optional, ohne kinds)"
         required: false
       mode:
         description: "run: Texte schreiben und übernehmen; compare: Blindvergleich"
@@ -130,16 +141,29 @@ permissions:
 # force translate (Übersetzung nach einer Bearbeitung im Dashboard) hat für jeden Lauf eine
 # eigene Gruppe: Er wartet nicht hinter langen Läufen, verdrängt keinen wartenden Lauf und wird
 # von keinem verdrängt (eine gemeinsame Gruppe hielte nur einen wartenden und verwürfe bezahlte
-# Übersetzungen). Gleichzeitige Läufe übernehmen nach main Datei für Datei, nur Dateien, die
-# main seit ihrem Start nicht geändert hat, mit mehreren Versuchen (Job «uebernehmen»).
+# Übersetzungen). force recheck (Neuprüfung, 17.12.2026) hat die gemeinsame Gruppe
+# texte-recheck: In «texte» verdrängte jeder spätere Start (auch «KI-Texte anstossen» im
+# Zeitplan, der nicht auf wartende Läufe achtet) eine wartende Neuprüfung ohne Meldung
+# (Klasse C), und eine Neuprüfung verdrängte einen wartenden Lauf des Zeitplans. So wartet sie
+# nur hinter einer anderen Neuprüfung und läuft neben normalen Läufen. Gleichzeitige Läufe
+# übernehmen nach main Datei für Datei, nur Dateien, die main seit ihrem Start nicht geändert
+# hat, mit mehreren Versuchen (Job «uebernehmen»).
 concurrency:
-  group: ${{ inputs.force == 'translate' && format('texte-translate-{0}', github.run_id) || 'texte' }}
+  group: >-
+    ${{ inputs.force == 'translate' && format('texte-translate-{0}', github.run_id)
+    || inputs.force == 'recheck' && 'texte-recheck' || 'texte' }}
   cancel-in-progress: false
 
 env:
-  # Dateien, von denen die gespeicherten Befunde abhängen (Code, Regeln, Test der CI,
-  # Abhängigkeiten). Absichtlich breit: Ein Treffer kostet nur ein Nachrechnen ohne Wirkung.
-  TEXTE_REGELN: pipeline config tests/test_texts_content.py pyproject.toml uv.lock
+  # Genau die Dateien, von denen die gespeicherten Befunde und tests/test_texts_content.py
+  # abhängen (Review R3, 17.12.2026): pipeline/texts importiert aus pipeline/ nur paths.py
+  # (dazu pipeline/__init__.py, nur ein Docstring) und liest unter config/ nur texts.yaml,
+  # prompts/, glossary.yaml und topics.yaml; dazu die Abhängigkeiten. Andere Änderungen
+  # (Kennzahlen, Zeitplan) brechen keinen Lauf ab. Neue Importe oder Dateien hier nachführen;
+  # ein Test in tests/test_texte_workflow.py prüft das.
+  TEXTE_REGELN: >-
+    pipeline/texts pipeline/paths.py config/texts.yaml config/prompts config/glossary.yaml
+    config/topics.yaml tests/test_texts_content.py pyproject.toml uv.lock
 
 jobs:
   vorabprobe:
@@ -246,13 +270,15 @@ jobs:
           [ -z "$IDS" ] || [[ "$IDS" =~ ^[0-9]+(\.[0-9]+)?(,[0-9]+(\.[0-9]+)?)*$ ]] || fail "ids: Geschäftsnummern oder IDs mit Komma, z. B. 26.046,20260047"
           [ -z "$LIMIT" ] || [[ "$LIMIT" =~ ^[1-9][0-9]{0,3}$ ]] || fail "limit: Zahl von 1 bis 9999"
           [ -z "$MAX_NEW" ] || [[ "$MAX_NEW" =~ ^[1-9][0-9]{0,3}$ ]] || fail "max_new: Zahl von 1 bis 9999"
-          # Erzwungene Läufe (Dashboard KI-Texte): nur für einzelne Geschäfte einer Session
-          case "$FORCE" in ""|rewrite|regenerate|translate) ;; *) fail "force: leer, rewrite, regenerate oder translate" ;; esac
+          # Erzwungene Läufe (Dashboard KI-Texte): nur für einzelne Geschäfte einer Session.
+          # Ausnahme recheck (Neuprüfung, schreibt keine Texte): eine oder mehrere Sessionen,
+          # ids optional (wie sonst nur mit einer Session), ohne kinds.
+          case "$FORCE" in ""|rewrite|regenerate|translate|recheck) ;; *) fail "force: leer, rewrite, regenerate, translate oder recheck" ;; esac
           kind='(teaser|summary|summaryEasy)'
           [ -z "$KINDS" ] || [[ "$KINDS" =~ ^$kind(,$kind)*$ ]] || fail "kinds: Textarten mit Komma aus teaser, summary, summaryEasy"
           if [ -n "$FORCE$KINDS" ]; then
             [ "$MODE" = run ] || fail "kinds und force nur mit mode run"
-            [ -n "$IDS" ] && [ "$count" -eq 1 ] || fail "kinds und force nur mit ids und einer Session"
+            [ "$FORCE" = recheck ] || { [ -n "$IDS" ] && [ "$count" -eq 1 ]; } || fail "kinds und force nur mit ids und einer Session"
             [ -z "$SET$MAX_NEW" ] || fail "kinds und force nicht zusammen mit set oder max_new"
           fi
           case "$FORCE" in rewrite|translate) [ -n "$KINDS" ] || fail "force $FORCE braucht kinds" ;; esac
@@ -456,7 +482,7 @@ jobs:
           : > "$RUNNER_TEMP/zusammenfassung.md"
           # Prüfsatz: ein Aufruf für alle seine Geschäfte (Einheit «set»), sonst eine pro Session.
           units=$SESSIONS
-          [ -z "$SET" ] || units=set
+          [ -z "$SET" ] || units="set"
           for session in $units; do
             if [ -n "$stop" ]; then skipped="${skipped:+$skipped, }$session"; continue; fi
             if [ "$session" = set ]; then
@@ -487,10 +513,12 @@ jobs:
               [ -z "$ids" ] || args+=(--ids "$ids")
               [ -z "$LIMIT" ] || args+=(--limit "$LIMIT")
               [ -z "$deadline" ] || args+=(--deadline "$deadline")
-              # Erzwungen (geprüft in «Eingaben prüfen»: nur mit ids und einer Session)
+              # Erzwungen (geprüft in «Eingaben prüfen»: nur mit ids und einer Session; recheck
+              # auch für mehrere Sessionen ohne ids, schreibt keine Texte)
               [ "$FORCE" != rewrite ] || args+=(--rewrite "$KINDS")
               [ "$FORCE" != regenerate ] || args+=(--regenerate)
               [ "$FORCE" != translate ] || args+=(--translate "$KINDS")
+              [ "$FORCE" != recheck ] || args+=(--recheck)
               check=(check --session "$session")
               what="Session $session"
             fi
@@ -544,48 +572,6 @@ jobs:
           bad=$(git status --porcelain --untracked-files=all \
             | grep -v -E '^(\?\?| M) content/businesses/[0-9]+\.yaml$' || true)
           [ -z "$bad" ] || { echo "::error::Prüfung ändert andere Dateien: $bad"; exit 1; }
-      # M1: geänderte Dateien mit checks/ gegen die Rohdaten (alle Legislaturen dieses Laufs).
-      # Nur Befunde, die die Datei auf main nicht schon hatte, halten das Geschäft zurück; die
-      # Datei auf main bleibt (eine neue wird gelöscht). Exit 2 (keine Rohdaten oder
-      # Einzelstimmen): Abbruch, nichts übernommen, weil Namen sonst ungeprüft blieben.
-      - name: KI-Texte mit checks prüfen
-        if: inputs.mode == 'run'
-        run: |
-          mapfile -t files < <(git status --porcelain --untracked-files=all -- content/businesses \
-            | sed -E 's/^.. //' | grep -E '^content/businesses/[0-9]+\.yaml$' || true)
-          if [ ${#files[@]} -eq 0 ]; then echo "checks texts: keine geänderten KI-Texte."; exit 0; fi
-          raw=(data/raw)
-          for d in "$RUNNER_TEMP"/raw/*/; do [ -d "$d" ] && raw+=("$d"); done
-          rc=0
-          uv run python -m checks texts --raw "${raw[@]}" --files "${files[@]}" \
-            --json "$RUNNER_TEMP/befunde-nachher.json" || rc=$?
-          [ "$rc" -le 1 ] || { echo "::error::checks texts: Rohdaten nicht prüfbar (Exit $rc), nichts übernommen"; exit 1; }
-          vorher=()
-          if [ "$rc" -eq 1 ]; then
-            # Dieselben Dateien auf main, zum Vergleich (nur wenn es Befunde gibt)
-            mkdir -p "$RUNNER_TEMP/vorher"
-            for f in "${files[@]}"; do
-              git cat-file -e "HEAD:$f" 2>/dev/null && git show "HEAD:$f" > "$RUNNER_TEMP/vorher/${f##*/}"
-            done
-            old=("$RUNNER_TEMP"/vorher/*.yaml)
-            if [ -e "${old[0]}" ]; then
-              rc_old=0
-              uv run python -m checks texts --raw "${raw[@]}" --files "${old[@]}" \
-                --json "$RUNNER_TEMP/befunde-vorher.json" > /dev/null || rc_old=$?
-              [ "$rc_old" -le 1 ] || { echo "::error::checks texts (Stand main): Exit $rc_old"; exit 1; }
-              vorher=(--vorher "$RUNNER_TEMP/befunde-vorher.json")
-            fi
-          fi
-          [ -f "$RUNNER_TEMP/befunde-nachher.json" ] || echo '[]' > "$RUNNER_TEMP/befunde-nachher.json"
-          python3 -m deploy textbefunde neu --nachher "$RUNNER_TEMP/befunde-nachher.json" "${vorher[@]}" \
-            --hold "$RUNNER_TEMP/zurueck-checks.txt" --markdown "$RUNNER_TEMP/zurueckgehalten-checks.md"
-          while read -r id; do
-            f="content/businesses/$id.yaml"
-            if git cat-file -e "HEAD:$f" 2>/dev/null; then git checkout -q -- "$f"; else rm -f "$f"; fi
-          done < "$RUNNER_TEMP/zurueck-checks.txt"
-          if [ -s "$RUNNER_TEMP/zurueckgehalten-checks.md" ]; then
-            { echo; cat "$RUNNER_TEMP/zurueckgehalten-checks.md"; } >> "$RUNNER_TEMP/zusammenfassung.md"
-          fi
       # Ohne menschliche Prüfung nach main nur, was die Freigabeliste K18 nennt (docs/texte.md,
       # «Direkte Veröffentlichung»). Alles andere bleibt wie auf main und wird gemeldet:
       # withheld mit den Gründen aus der Liste, dazu eigene Codes dieses Schritts:
@@ -708,8 +694,10 @@ jobs:
       # Nur die geänderten Dateien, in einem eigenen Arbeitsbaum mit dem Code des neusten main
       # (`pipeline.texts check --files`: Regelbefunde neu, ohne Sprachmodell und ohne Rohdaten,
       # Befunde aus Zitaten, Namen und Begriffen bleiben aus dem Lauf). Danach derselbe Test wie
-      # die CI für genau diese Dateien; zurück kommen nur sie.
+      # die CI für genau diese Dateien; zurück kommen nur sie. Der Arbeitsbaum bleibt (Ausgabe
+      # dir) für «KI-Texte mit checks prüfen», das danach mit demselben Code prüft (Review R5).
       - name: Befunde mit dem Code des neusten main nachrechnen
+        id: nachrechnen
         if: inputs.mode == 'run' && steps.stand.outputs.nachrechnen == 'true'
         env:
           CODE: ${{ steps.stand.outputs.code }}
@@ -736,7 +724,7 @@ jobs:
             uv run pytest -q -p no:cacheprovider "${nodes[@]}"
           )
           for f in "${files[@]}"; do cp "$neu/$f" "$f"; done
-          git worktree remove --force "$neu"
+          echo "dir=$neu" >> "$GITHUB_OUTPUT"
           echo "Regeln oder Code auf main seit dem Start des Laufs geändert: Befunde mit dem Code von ${CODE:0:12} nachgerechnet (ohne Rohdaten, docs/texte.md)." \
             > "$RUNNER_TEMP/nachgerechnet.md"
           {
@@ -744,6 +732,66 @@ jobs:
             echo "### Befunde nachgerechnet"
             cat "$RUNNER_TEMP/nachgerechnet.md" "$RUNNER_TEMP/nachgerechnet-liste.md"
           } >> "$GITHUB_STEP_SUMMARY"
+      # M1: geänderte Dateien mit checks/ gegen die Rohdaten (alle Legislaturen dieses Laufs).
+      # Nur Befunde, die die Datei auf main nicht schon hatte, halten das Geschäft zurück; die
+      # Datei auf main bleibt (eine neue wird gelöscht). Exit 2 (keine Rohdaten oder
+      # Einzelstimmen): Abbruch, nichts übernommen, weil Namen sonst ungeprüft blieben.
+      # Letzte Prüfung vor dem Patch (Review R5, 17.12.2026): nach der Freigabeliste K18 (deren
+      # Hash würde jede nachgerechnete Datei als changed_after_list zurückhalten) und nach dem
+      # Nachrechnen, damit checks die endgültigen Dateien sieht. Wurde nachgerechnet, prüft
+      # checks mit checks/ und config/texts.yaml des neusten main (Arbeitsbaum NEU), vorher und
+      # nachher gleich: Welche Textart erscheint, hängt von checks.status und den Regeln ab.
+      - name: KI-Texte mit checks prüfen
+        if: inputs.mode == 'run'
+        env:
+          NEU: ${{ steps.nachrechnen.outputs.dir }}
+        run: |
+          mapfile -t files < <(git status --porcelain --untracked-files=all -- content/businesses \
+            | sed -E 's/^.. //' | grep -E '^content/businesses/[0-9]+\.yaml$' || true)
+          if [ ${#files[@]} -eq 0 ]; then echo "checks texts: keine geänderten KI-Texte."; exit 0; fi
+          code_dir=$PWD
+          if [ -n "$NEU" ]; then
+            [ "$NEU" = "$RUNNER_TEMP/neu" ] && [ -d "$NEU/checks" ] \
+              || { echo "::error::Arbeitsbaum des Nachrechnens fehlt"; exit 1; }
+            code_dir=$NEU
+            echo "checks texts mit dem Code des neusten main (nachgerechnete Befunde)."
+          fi
+          checks_texts() { (cd "$code_dir" && uv run python -m checks texts "$@"); }
+          paths=()
+          for f in "${files[@]}"; do paths+=("$PWD/$f"); done
+          raw=("$PWD/data/raw")
+          for d in "$RUNNER_TEMP"/raw/*/; do [ -d "$d" ] && raw+=("$d"); done
+          rc=0
+          checks_texts --raw "${raw[@]}" --files "${paths[@]}" \
+            --json "$RUNNER_TEMP/befunde-nachher.json" || rc=$?
+          [ "$rc" -le 1 ] || { echo "::error::checks texts: Rohdaten nicht prüfbar (Exit $rc), nichts übernommen"; exit 1; }
+          vorher=()
+          if [ "$rc" -eq 1 ]; then
+            # Dieselben Dateien auf main, zum Vergleich (nur wenn es Befunde gibt)
+            mkdir -p "$RUNNER_TEMP/vorher"
+            for f in "${files[@]}"; do
+              git cat-file -e "HEAD:$f" 2>/dev/null && git show "HEAD:$f" > "$RUNNER_TEMP/vorher/${f##*/}"
+            done
+            old=("$RUNNER_TEMP"/vorher/*.yaml)
+            if [ -e "${old[0]}" ]; then
+              rc_old=0
+              checks_texts --raw "${raw[@]}" --files "${old[@]}" \
+                --json "$RUNNER_TEMP/befunde-vorher.json" > /dev/null || rc_old=$?
+              [ "$rc_old" -le 1 ] || { echo "::error::checks texts (Stand main): Exit $rc_old"; exit 1; }
+              vorher=(--vorher "$RUNNER_TEMP/befunde-vorher.json")
+            fi
+          fi
+          [ -f "$RUNNER_TEMP/befunde-nachher.json" ] || echo '[]' > "$RUNNER_TEMP/befunde-nachher.json"
+          python3 -m deploy textbefunde neu --nachher "$RUNNER_TEMP/befunde-nachher.json" "${vorher[@]}" \
+            --hold "$RUNNER_TEMP/zurueck-checks.txt" --markdown "$RUNNER_TEMP/zurueckgehalten-checks.md"
+          while read -r id; do
+            f="content/businesses/$id.yaml"
+            if git cat-file -e "HEAD:$f" 2>/dev/null; then git checkout -q -- "$f"; else rm -f "$f"; fi
+          done < "$RUNNER_TEMP/zurueck-checks.txt"
+          if [ -s "$RUNNER_TEMP/zurueckgehalten-checks.md" ]; then
+            { echo; cat "$RUNNER_TEMP/zurueckgehalten-checks.md"; } >> "$RUNNER_TEMP/zusammenfassung.md"
+          fi
+          [ -z "$NEU" ] || git worktree remove --force "$NEU"
       - name: Änderungen als Patch
         id: patch
         if: inputs.mode == 'run'
@@ -952,6 +1000,7 @@ jobs:
               else
                 echo "Nur Geschäfte der Freigabeliste (K18, docs/texte.md, Direkte Veröffentlichung)."
               fi
+              if [ "$FORCE" = recheck ]; then echo "Neuprüfung (force recheck): nur die KI-Prüfung neu, keine Texte geschrieben."; fi
               if [ "$FAILED" = true ]; then echo "Der Lauf endete mit einem Fehler; enthalten sind nur fertige Geschäfte."; fi
               if [ -s "$RUNNER_TEMP/texte/nachgerechnet.md" ]; then head -n 5 "$RUNNER_TEMP/texte/nachgerechnet.md"; fi
               echo
@@ -1099,6 +1148,7 @@ jobs:
           LABEL: ${{ needs.erzeugen.outputs.label }}
           SLUG: ${{ needs.erzeugen.outputs.slug }}
           FAILED: ${{ needs.erzeugen.outputs.failed }}
+          FORCE: ${{ inputs.force }}
           CODE: ${{ needs.erzeugen.outputs.code }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -1110,14 +1160,28 @@ jobs:
           [ -z "$bad" ] || { echo "::error::Patch betrifft andere Dateien: $bad"; exit 1; }
           if grep -q '^deleted file mode' "$patch"; then echo "::error::Patch löscht Dateien"; exit 1; fi
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          # Regeln und Code der Befunde wie beim Rechnen in «erzeugen» (wie im Job «uebernehmen»).
-          # Pull Requests aus Actions haben keine CI: Vor dem Merge gilt docs/betrieb.md, KI-Texte.
+          read -r -a rule_paths <<<"$TEXTE_REGELN"
+          [ ${#rule_paths[@]} -gt 0 ] || { echo "::error::TEXTE_REGELN leer"; exit 1; }
+          # Regeln und Code der Befunde wie beim Rechnen in «erzeugen» (Ausgabe code)? Anders als
+          # «uebernehmen» bricht der Job nicht ab (Review R3, 17.12.2026): Die Texte sind bezahlt,
+          # und vor dem Merge prüft ein Mensch. Dann steht der Hinweis zum Nachrechnen zuoberst im
+          # Pull Request; ebenso, wenn der Stand der Befunde nicht lesbar ist. Pull Requests aus
+          # Actions haben keine CI (docs/betrieb.md, KI-Texte).
+          moved=""
           if [ "$(git rev-parse HEAD)" != "$CODE" ]; then
-            read -r -a rule_paths <<<"$TEXTE_REGELN"
-            [ ${#rule_paths[@]} -gt 0 ] || { echo "::error::TEXTE_REGELN leer"; exit 1; }
-            git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth=1 origin "$CODE"
-            git diff --quiet "$CODE" HEAD -- "${rule_paths[@]}" \
-              || { echo "::error::Regeln oder Code der Befunde auf main seit dem Rechnen geändert (TEXTE_REGELN), kein Pull Request. Lauf neu starten."; exit 1; }
+            if ! git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch -q --depth=1 origin "$CODE"; then
+              moved="Stand der Befunde (${CODE:0:12}) nicht lesbar: nicht feststellbar, ob main Regeln oder Code der Befunde seit dem Rechnen geändert hat."
+            elif ! git diff --quiet "$CODE" HEAD -- "${rule_paths[@]}"; then
+              mapfile -t changed < <(git diff --name-only "$CODE" HEAD -- "${rule_paths[@]}")
+              list=$(printf "\`%s\`, " "${changed[@]:0:20}")
+              list=${list%, }
+              [ "${#changed[@]}" -le 20 ] || list="$list …"
+              moved="main hat Regeln oder Code der Befunde seit dem Rechnen geändert ($list)."
+            fi
+          fi
+          hint="**Vor dem Merge:** Hat main seit diesem Lauf Regeln oder Code der Befunde geändert (\`$TEXTE_REGELN\`), zuerst main in den Branch übernehmen und die Befunde der Dateien nachrechnen (\`uv run python -m pipeline.texts check --files <Dateien>\`, docs/texte.md), sonst wird \`tests/test_texts_content.py\` auf main rot."
+          if [ -n "$moved" ]; then
+            echo "::warning::Regeln oder Code der Befunde auf main seit dem Rechnen geändert oder nicht feststellbar (TEXTE_REGELN): Pull Request mit Hinweis, vor dem Merge nachrechnen."
           fi
           git apply --index "$patch" \
             || { echo "::error::Texte passen nicht mehr auf main (dieselben Dateien geändert). Lauf neu starten."; exit 1; }
@@ -1127,15 +1191,30 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           printf '%s\n\n%s Dateien, erzeugt und geprüft in %s\n' "$title" "$count" "$RUN_URL" > "$RUNNER_TEMP/message.txt"
+          if [ "$FORCE" = recheck ]; then echo "Neuprüfung (force recheck): nur die KI-Prüfung neu, keine Texte geschrieben." >> "$RUNNER_TEMP/message.txt"; fi
           if [ -s "$RUNNER_TEMP/texte/nachgerechnet.md" ]; then head -n 5 "$RUNNER_TEMP/texte/nachgerechnet.md" >> "$RUNNER_TEMP/message.txt"; fi
+          if [ -n "$moved" ]; then echo "Regeln oder Code der Befunde auf main seit dem Rechnen geändert oder nicht feststellbar: vor dem Merge nachrechnen." >> "$RUNNER_TEMP/message.txt"; fi
           git commit -q -F "$RUNNER_TEMP/message.txt"
           git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:refs/heads/$branch"
           {
+            if [ -n "$moved" ]; then
+              echo "> [!WARNING]"
+              echo "> **Vor dem Merge nachrechnen.** $moved"
+              echo ">"
+              echo "> $hint"
+              echo
+            fi
             echo "**Merge nur mit Freigabe.** Menschliche Prüfung aller Fassungen in de, fr und it, auch der einfachen Sprache (docs/texte.md)."
             echo
             echo "Erzeugt und geprüft im Lauf $RUN_URL (Regelprüfungen und \`tests/test_texts_content.py\`). Pull Requests nur mit KI-Texten starten keine CI (ci.yml)."
-            echo
-            echo "**Vor dem Merge:** Hat main seit diesem Lauf Regeln oder Code der Befunde geändert (\`$TEXTE_REGELN\`), zuerst main in den Branch übernehmen und die Befunde der Dateien nachrechnen (\`uv run python -m pipeline.texts check --files <Dateien>\`, docs/texte.md), sonst wird \`tests/test_texts_content.py\` auf main rot."
+            if [ "$FORCE" = recheck ]; then
+              echo
+              echo "Neuprüfung (\`force: recheck\`): nur die KI-Prüfung neu, keine Texte geschrieben."
+            fi
+            if [ -z "$moved" ]; then
+              echo
+              echo "$hint"
+            fi
             if [ -s "$RUNNER_TEMP/texte/nachgerechnet.md" ]; then
               echo
               cat "$RUNNER_TEMP/texte/nachgerechnet.md"
@@ -1151,6 +1230,9 @@ jobs:
               -f title="$title" -f head="$branch" -f base=main \
               -F body=@"$RUNNER_TEMP/body.md" --jq .html_url 2>"$RUNNER_TEMP/pr-error.txt"); then
             echo "## Pull Request: $url" >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$moved" ]; then
+              echo "Regeln oder Code der Befunde auf main seit dem Rechnen geändert oder nicht feststellbar: Hinweis zuoberst im Pull Request, vor dem Merge nachrechnen." >> "$GITHUB_STEP_SUMMARY"
+            fi
           else
             compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
             setting="Settings → Actions → General → Workflow permissions → «Allow GitHub Actions to create and approve pull requests»"

@@ -1180,7 +1180,9 @@ def test_texte_and_inhalte_check_texts_before_commit():
     names = [s.get("name", "") for s in texte]
     m1 = names.index("KI-Texte mit checks prüfen")
     assert names.index("Prüfen wie die CI (Befunde der Texte)") < m1
-    assert m1 < names.index("Direkt nur Geschäfte der Freigabeliste (K18)")
+    # Review R5: nach K18 und dem Nachrechnen, damit checks die endgültigen Dateien sieht
+    assert names.index("Direkt nur Geschäfte der Freigabeliste (K18)") < m1
+    assert names.index("Befunde mit dem Code des neusten main nachrechnen") < m1
     assert m1 < names.index("Änderungen als Patch")
     run = texte[m1]["run"]
     assert "checks texts" in run and "textbefunde neu" in run and "git checkout" in run

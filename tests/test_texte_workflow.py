@@ -1,10 +1,12 @@
-"""Workflow «KI-Texte» (texte.yml): Regeländerung während eines Laufs (17.12.2026).
+"""Workflow «KI-Texte» (texte.yml): Regeländerung während eines Laufs (17.12.2026), Neuprüfung.
 
 Ein Lauf rechnet mit dem Code von main beim Start. Hat main bis zum Ende von «erzeugen» etwas unter
 TEXTE_REGELN geändert, rechnet «erzeugen» die Befunde der geänderten Dateien mit dem Code des
-neusten main nach (hier mit einem nachgebauten `uv`), und «uebernehmen» bringt den Patch nur auf
-ein main, das unter TEXTE_REGELN gleich ist wie dieser Code. Läuft gegen ein lokales main
-(file://) wie tests/test_inhalte_workflow.py.
+neusten main nach (hier mit einem nachgebauten `uv`), danach prüft «KI-Texte mit checks prüfen»
+die endgültigen Dateien mit demselben Code (Review R5). «uebernehmen» bringt den Patch nur auf ein
+main, das unter TEXTE_REGELN gleich ist wie dieser Code; «pull-request» öffnet den Pull Request
+trotzdem, mit dem Hinweis zum Nachrechnen zuoberst (Review R3). Dazu die Eingaben der Neuprüfung
+(force recheck). Läuft gegen ein lokales main (file://) wie tests/test_inhalte_workflow.py.
 """
 
 from __future__ import annotations
@@ -18,7 +20,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.test_inhalte_workflow import TEXTE, Origin
+from tests.test_inhalte_workflow import ROOT, TEXTE, Origin
 
 pytestmark = pytest.mark.skipif(
     shutil.which("bash") is None or shutil.which("git") is None, reason="bash oder git fehlt"
@@ -32,6 +34,10 @@ def erzeugen_step(name: str) -> dict:
     return next(s for s in TEXTE["jobs"]["erzeugen"]["steps"] if s.get("name") == name)
 
 
+def job_step(job: str, name: str) -> dict:
+    return next(s for s in TEXTE["jobs"][job]["steps"] if s.get("name") == name)
+
+
 # Nachgebautes uv: `check --files` schreibt in jede Datei den Stand von config/texts.yaml des
 # Arbeitsbaums, in dem es läuft (wie Befunde nach dessen Regeln); pytest hält die Argumente fest.
 FAKE_UV = r"""#!/usr/bin/env bash
@@ -41,6 +47,20 @@ cmd=$1; shift
 [ "$cmd" = run ] || exit 2
 tool=$1; shift
 if [ "$tool" = pytest ]; then printf '%s\n' "$@" > "$UV_LOG"; exit "${FAKE_PYTEST_EXIT:-0}"; fi
+if [ "$tool $1 $2 $3" = "python -m checks texts" ]; then
+  # checks texts: Arbeitsordner und Argumente festhalten; FAKE_FINDING = Befund im Geschäft
+  shift 3
+  { pwd; printf '%s\n' "$@"; echo --; } >> "$UV_CHECKS_LOG"
+  json=""
+  while [ $# -gt 0 ]; do [ "$1" != --json ] || json=$2; shift; done
+  if [ -n "$FAKE_FINDING" ] && [[ "$json" == *nachher* ]]; then
+    printf '[{"id": %s, "kind": "summary", "lang": "de", "code": "person_name"}]\n' \
+      "$FAKE_FINDING" > "$json"
+    exit 1
+  fi
+  echo '[]' > "$json"
+  exit 0
+fi
 [ "$tool $1 $2 $3 $4" = "python -m pipeline.texts check --files" ] || exit 2
 shift 4
 files=()
@@ -66,7 +86,7 @@ def bash(origin: Origin, script: str, **env) -> subprocess.CompletedProcess:
     for f in (origin.tmp / "summary.md", origin.tmp / "output.txt"):
         f.unlink(missing_ok=True)
     return subprocess.run(
-        ["bash", "-e", "-c", script],
+        ["bash", "-eo", "pipefail", "-c", script],
         cwd=origin.work,
         env={
             **os.environ,
@@ -119,9 +139,64 @@ def recompute(origin: Origin, tmp_path: Path, **env):
     return out, result
 
 
+def covered(path: str) -> bool:
+    return any(path == p or path.startswith(p + "/") for p in REGELN.split())
+
+
+def test_rule_paths_are_exactly_what_findings_depend_on():
+    # Review R3: genau Code und Regeln der Befunde, nicht ganz pipeline/ und config/
+    assert REGELN.split() == [
+        "pipeline/texts",
+        "pipeline/paths.py",
+        "config/texts.yaml",
+        "config/prompts",
+        "config/glossary.yaml",
+        "config/topics.yaml",
+        "tests/test_texts_content.py",
+        "pyproject.toml",
+        "uv.lock",
+    ]
+    for p in REGELN.split():
+        assert (ROOT / p).exists(), p
+    for p in ("pipeline/metrics", "pipeline/export", "config/rules.yaml", "config/schedule.yaml"):
+        assert not covered(p), p
+    # Was pipeline/texts aus pipeline/ importiert und unter config/ liest, steht in der Liste.
+    # Schlägt der Test an: TEXTE_REGELN in texte.yml (und docs/betrieb.md) nachführen.
+    deps: set[str] = set()
+    for py in sorted((ROOT / "pipeline" / "texts").glob("*.py")):
+        text = py.read_text("utf-8")
+        mods = re.findall(r"^\s*from\s+(?:\.\.|pipeline\.)([a-z_]+)\b", text, re.M)
+        mods += re.findall(r"^\s*import\s+pipeline\.([a-z_]+)\b", text, re.M)
+        mods += [
+            m.strip()
+            for names in re.findall(
+                r"^\s*from\s+(?:\.\.|pipeline)\s+import\s+([\w, ]+)", text, re.M
+            )
+            for m in names.split(",")
+        ]
+        for mod in mods:
+            if mod == "texts":
+                continue
+            deps.add(
+                f"pipeline/{mod}.py"
+                if (ROOT / "pipeline" / f"{mod}.py").exists()
+                else f"pipeline/{mod}"
+            )
+        deps |= {f"config/{name}" for name in re.findall(r'CONFIG\s*/\s*"([^"]+)"', text)}
+    content_test = (ROOT / "tests" / "test_texts_content.py").read_text("utf-8")
+    for mod in re.findall(r"^\s*(?:from|import)\s+pipeline\.([a-z_]+)", content_test, re.M):
+        if mod != "texts":
+            deps.add(f"pipeline/{mod}")
+    assert deps, "keine Abhängigkeiten gefunden (Muster veraltet?)"
+    assert {"pipeline/paths.py", "config/texts.yaml", "config/glossary.yaml"} <= deps
+    assert [d for d in sorted(deps) if not covered(d)] == []
+
+
 def test_rule_paths_cover_code_rules_and_test():
     paths = REGELN.split()
-    assert {"pipeline", "config", "tests/test_texts_content.py", "uv.lock"} <= set(paths)
+    assert {"pipeline/texts", "config/texts.yaml", "tests/test_texts_content.py", "uv.lock"} <= set(
+        paths
+    )
     # Alle drei Jobs, die den Patch anwenden oder rechnen, lesen dieselbe Liste
     for job, name in (
         ("erzeugen", "Stand von main holen"),
@@ -189,8 +264,9 @@ def test_rule_change_recomputes_changed_files_with_newest_main(tmp_path):
     note = (origin.temp / "nachgerechnet.md").read_text("utf-8")
     assert f"Befunde mit dem Code von {new[:12]} nachgerechnet" in note
     assert "Befunde nachgerechnet" in (tmp_path / "summary.md").read_text("utf-8")
-    # Arbeitsbaum wieder weg, im Checkout nur die Texte geändert
-    assert not (origin.temp / "neu").exists()
+    # Der Arbeitsbaum bleibt für checks texts (Ausgabe dir), im Checkout nur die Texte geändert
+    assert outputs(origin) == {"dir": str(origin.temp / "neu")}
+    assert (origin.temp / "neu" / RULES).read_text("utf-8") == "v2\n"
     status = origin._git(origin.work, "status", "--porcelain", "--untracked-files=all")
     assert sorted(line[3:] for line in status.splitlines()) == [A, C]
 
@@ -216,7 +292,43 @@ def test_recompute_stops_when_test_fails(tmp_path):
     assert (origin.work / A).read_text("utf-8") == "a: 2\nbefund: v1\n"
 
 
-@pytest.mark.parametrize("path", [RULES, "pipeline/texts/checks.py", "uv.lock"])
+def test_change_outside_rule_paths_keeps_start_and_take_over(tmp_path):
+    # Review R3: Kennzahlen, Zeitplan, übrige Pipeline: kein Nachrechnen, keine Sperre
+    other = {
+        "config/rules.yaml": "neu\n",
+        "config/schedule.yaml": "neu\n",
+        "pipeline/metrics/x.py": "neu\n",
+        "pipeline/cli.py": "neu\n",
+        "tests/test_metrics.py": "neu\n",
+    }
+    origin = Origin(tmp_path)
+    origin.commit({A: "a: 1\nbefund: v1\n", RULES: "v1\n"})
+    start_run(origin, {A: "a: 2\nbefund: v1\n"})
+    start = origin._git(origin.work, "rev-parse", "HEAD").strip()
+    origin.commit(other)
+    out, result = recompute(origin, tmp_path)
+    assert result is None
+    assert out == {"code": start}
+    # Übernahme auf das weitere main geht durch
+    origin.patch({A: "a: 2\n"})
+    origin.commit({k: v.replace("neu", "neuer") for k, v in other.items()})
+    result, _ = origin.take_over()
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert origin.main_file(A) == "a: 2\n"
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        RULES,
+        "pipeline/texts/checks.py",
+        "pipeline/paths.py",
+        "config/prompts/check.md",
+        "config/glossary.yaml",
+        "tests/test_texts_content.py",
+        "uv.lock",
+    ],
+)
 def test_take_over_stops_when_rules_changed_after_computing(tmp_path, path):
     origin = Origin(tmp_path)
     origin.commit({A: "a: 1\n", B: "b: 1\n", RULES: "v1\n"})
@@ -271,3 +383,301 @@ def test_take_over_without_code_stops():
         if s.get("name") == "Branch pushen und Pull Request öffnen"
     )
     assert pr.index("TEXTE_REGELN") < pr.index('git apply --index "$patch"')
+
+
+# --- Review R5: checks texts sieht die endgültigen Dateien -----------------------------------
+
+
+def test_checks_texts_runs_after_k18_and_recompute():
+    names = [s.get("name") for s in TEXTE["jobs"]["erzeugen"]["steps"]]
+    order = [
+        "Prüfen wie die CI (Befunde der Texte)",
+        # vor dem Nachrechnen: ihr Hash hielte jede nachgerechnete Datei zurück
+        "Direkt nur Geschäfte der Freigabeliste (K18)",
+        "Stand von main holen",
+        "Befunde mit dem Code des neusten main nachrechnen",
+        "KI-Texte mit checks prüfen",
+        "Änderungen als Patch",
+    ]
+    assert [names.index(n) for n in order] == sorted(names.index(n) for n in order)
+    m1 = erzeugen_step("KI-Texte mit checks prüfen")
+    assert m1["env"]["NEU"] == "${{ steps.nachrechnen.outputs.dir }}"
+    assert erzeugen_step("Befunde mit dem Code des neusten main nachrechnen")["id"] == "nachrechnen"
+    # Jeder Aufruf von checks texts im Code desselben Stands (vorher und nachher)
+    assert m1["run"].count("checks_texts --raw") == 2
+    assert "uv run python -m checks texts" in m1["run"].split("checks_texts()")[1].split("\n")[0]
+
+
+def m1_env(tmp_path: Path, **env) -> dict:
+    return {
+        "PATH": fake_uv(tmp_path),
+        "UV_LOG": str(tmp_path / "uv.log"),
+        "UV_CHECKS_LOG": str(tmp_path / "checks.log"),
+        "PYTHONPATH": str(ROOT),  # python3 -m deploy textbefunde (nur Standardbibliothek)
+        **env,
+    }
+
+
+def checks_calls(tmp_path: Path) -> list[list[str]]:
+    text = (tmp_path / "checks.log").read_text("utf-8")
+    return [block.strip("\n").split("\n") for block in text.split("--\n") if block.strip()]
+
+
+def test_checks_texts_after_recompute_uses_code_of_newest_main(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: "a: 1\nbefund: v1\n", RULES: "v1\n", "checks/__init__.py": ""})
+    start_run(origin, {A: "a: 2\nbefund: v1\n", C: "c: 1\nbefund: v1\n"})
+    origin.commit({RULES: "v2\n"})
+    out, result = recompute(origin, tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    neu = outputs(origin)["dir"]
+    # Neuer Befund in 1.yaml (gab es auf main nicht): Geschäft zurückgehalten
+    m1 = bash(
+        origin,
+        erzeugen_step("KI-Texte mit checks prüfen")["run"],
+        NEU=neu,
+        FAKE_FINDING="1",
+        **m1_env(tmp_path),
+    )
+    assert m1.returncode == 0, m1.stdout + m1.stderr
+    calls = checks_calls(tmp_path)
+    assert len(calls) == 2  # nachher, dann dieselben Dateien auf main
+    for call in calls:
+        assert Path(call[0]).resolve() == Path(neu).resolve()
+    after = calls[0]
+    files = after[after.index("--files") + 1 : after.index("--json")]
+    # Die endgültigen Dateien des Checkouts (nachgerechnet), nicht die Kopien im Arbeitsbaum
+    assert files == [str(origin.work / A), str(origin.work / C)]
+    assert after[after.index("--raw") + 1] == str(origin.work / "data" / "raw")
+    assert (origin.work / A).read_text("utf-8") == "a: 1\nbefund: v1\n"  # wie auf main
+    assert (origin.work / C).read_text("utf-8") == "c: 1\nbefund: v2\n"  # nachgerechnet
+    assert "person_name" in (origin.temp / "zurueckgehalten-checks.md").read_text("utf-8")
+    assert not Path(neu).exists()  # Arbeitsbaum danach weg
+
+
+def test_checks_texts_without_recompute_uses_checkout(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: "a: 1\n"})
+    start_run(origin, {A: "a: 2\n"})
+    m1 = bash(
+        origin, erzeugen_step("KI-Texte mit checks prüfen")["run"], NEU="", **m1_env(tmp_path)
+    )
+    assert m1.returncode == 0, m1.stdout + m1.stderr
+    (call,) = checks_calls(tmp_path)
+    assert Path(call[0]).resolve() == origin.work.resolve()
+    assert (origin.work / A).read_text("utf-8") == "a: 2\n"
+
+
+def test_checks_texts_stops_without_worktree(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: "a: 1\n"})
+    start_run(origin, {A: "a: 2\n"})
+    script = erzeugen_step("KI-Texte mit checks prüfen")["run"]
+    m1 = bash(origin, script, NEU=str(origin.temp / "neu"), **m1_env(tmp_path))
+    assert m1.returncode != 0
+    assert "Arbeitsbaum des Nachrechnens fehlt" in m1.stdout
+    assert not (tmp_path / "checks.log").exists()
+
+
+# --- Review R3: Pull Request trotz Regeländerung, Hinweis zuoberst ----------------------------
+
+FAKE_GH = r"""#!/usr/bin/env bash
+# Nachgebautes gh: nur «gh api --method POST …/pulls», Text des Pull Requests nach FAKE_BODY
+for a in "$@"; do case "$a" in body=@*) cp "${a#body=@}" "$FAKE_BODY" ;; esac; done
+echo "https://example.org/pull/1"
+"""
+
+
+def open_pr(origin: Origin, tmp_path: Path, force: str = ""):
+    """Schritt «Branch pushen und Pull Request öffnen» gegen das lokale main."""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir(exist_ok=True)
+    gh = bin_dir / "gh"
+    gh.write_text(FAKE_GH, "utf-8")
+    gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
+    (origin.temp / "texte" / "zusammenfassung.md").write_text("## KI-Texte Session 5216\n", "utf-8")
+    result = origin.run(
+        job_step("pull-request", "Branch pushen und Pull Request öffnen")["run"],
+        LABEL="Session 5216",
+        SLUG="5216",
+        FAILED="false",
+        FORCE=force,
+        CODE=origin.code,
+        TEXTE_REGELN=REGELN,
+        GITHUB_REPOSITORY="owner/repo",
+        GITHUB_SERVER_URL="https://example.org",
+        FAKE_BODY=str(tmp_path / "body.md"),
+        PATH=f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+    )
+    body = (tmp_path / "body.md").read_text("utf-8") if (tmp_path / "body.md").exists() else ""
+    return result, body
+
+
+def pushed_branch(origin: Origin) -> str:
+    refs = origin._git(origin.bare, "for-each-ref", "--format=%(refname:short)", "refs/heads/texte")
+    (branch,) = refs.split()
+    return branch
+
+
+def test_pull_request_opens_with_hint_on_top_when_rules_moved(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: "a: 1\n", RULES: "v1\n"})
+    origin.patch({A: "a: 2\n"})
+    origin.commit({RULES: "v2\n", "config/prompts/check.md": "neu\n"})
+    result, body = open_pr(origin, tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (
+        "::warning::Regeln oder Code der Befunde auf main seit dem Rechnen geändert"
+        in result.stdout
+    )
+    # Der bestehende Hinweis steht zuoberst, als Warnung, mit den geänderten Dateien
+    first = body.split("\n\n")[0]
+    assert first.startswith("> [!WARNING]\n> **Vor dem Merge nachrechnen.**")
+    assert "`config/prompts/check.md`, `config/texts.yaml`" in first
+    assert "**Vor dem Merge:** Hat main seit diesem Lauf" in first
+    assert "pipeline.texts check --files" in first
+    assert body.count("**Vor dem Merge:**") == 1
+    branch = pushed_branch(origin)
+    assert origin._git(origin.bare, "show", f"{branch}:{A}") == "a: 2\n"
+    message = origin._git(origin.bare, "log", "-1", "--format=%B", branch)
+    assert "vor dem Merge nachrechnen" in message
+    assert "Hinweis zuoberst im Pull Request" in origin.summary
+
+
+def test_pull_request_without_rule_change_keeps_hint_below(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: "a: 1\n", RULES: "v1\n"})
+    origin.patch({A: "a: 2\n"})
+    origin.commit({B: "b: 1\n", "config/rules.yaml": "neu\n"})  # ausserhalb TEXTE_REGELN
+    result, body = open_pr(origin, tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "::warning::" not in result.stdout
+    assert body.startswith("**Merge nur mit Freigabe.**")
+    assert "[!WARNING]" not in body
+    assert "**Vor dem Merge:** Hat main seit diesem Lauf" in body
+    assert "vor dem Merge nachrechnen" not in origin._git(
+        origin.bare, "log", "-1", "--format=%B", pushed_branch(origin)
+    )
+
+
+def test_pull_request_with_unreadable_code_warns_on_top(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: "a: 1\n"})
+    origin.patch({A: "a: 2\n"})
+    origin.code = "f" * 40  # Stand der Befunde nicht lesbar
+    result, body = open_pr(origin, tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert body.startswith("> [!WARNING]")
+    assert "nicht feststellbar" in body.split("\n\n")[0]
+
+
+def test_pull_request_step_never_stops_for_rules():
+    script = job_step("pull-request", "Branch pushen und Pull Request öffnen")["run"]
+    assert "kein Pull Request. Lauf neu starten" not in script
+    # «uebernehmen» bricht weiter ab (Klasse B, Muster in config/stoerungen.yaml)
+    take = job_step("uebernehmen", "Nach main übernehmen")["run"]
+    assert "Regeln oder Code der Befunde auf main seit dem Rechnen geändert" in take
+
+
+# --- Neuprüfung (force recheck) ----------------------------------------------------------------
+
+
+def check_inputs(tmp_path: Path, **given) -> tuple[subprocess.CompletedProcess, dict[str, str]]:
+    """Schritt «Eingaben prüfen» mit den Eingaben des Workflows (Standardwerte wie dort)."""
+    env = {
+        "SESSION": "",
+        "IDS": "",
+        "LIMIT": "",
+        "MAX_NEW": "",
+        "SET": "",
+        "MODE": "run",
+        "PUBLISH": "direct",
+        "MODELS": "",
+        "N": "20",
+        "KINDS": "",
+        "FORCE": "",
+        **given,
+    }
+    output = tmp_path / "inputs.txt"
+    output.unlink(missing_ok=True)
+    result = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", erzeugen_step("Eingaben prüfen")["run"]],
+        env={**os.environ, **env, "GITHUB_OUTPUT": str(output)},
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    lines = output.read_text("utf-8").splitlines() if output.exists() else []
+    return result, dict(line.split("=", 1) for line in lines)
+
+
+@pytest.mark.parametrize(
+    "given",
+    [
+        {"SESSION": "5215,5216"},
+        {"SESSION": "5214 5215 5216", "PUBLISH": "pr"},
+        {"SESSION": "5216", "IDS": "26.046,20260047"},
+        {"SESSION": "5216", "LIMIT": "5"},
+    ],
+)
+def test_recheck_allowed(tmp_path, given):
+    result, out = check_inputs(tmp_path, FORCE="recheck", **given)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert out["force"] == "recheck"
+    assert out["kinds"] == ""
+
+
+@pytest.mark.parametrize(
+    "given, error",
+    [
+        ({"SESSION": "5215,5216", "IDS": "26.046"}, "ids und limit nur mit einer Session"),
+        ({"SESSION": "5216", "KINDS": "summary"}, "kinds nur mit force rewrite oder translate"),
+        ({"SESSION": "5216", "MAX_NEW": "10"}, "nicht zusammen mit set oder max_new"),
+        ({"SET": "pruefsatz", "PUBLISH": "pr"}, "nicht zusammen mit set oder max_new"),
+        ({"SESSION": "5216", "MODE": "compare"}, "kinds und force nur mit mode run"),
+        ({"SESSION": ""}, "session fehlt"),
+    ],
+)
+def test_recheck_refused(tmp_path, given, error):
+    result, _ = check_inputs(tmp_path, FORCE="recheck", **given)
+    assert result.returncode != 0
+    assert error in result.stdout
+
+
+def test_other_forces_still_need_ids_and_one_session(tmp_path):
+    for force, kinds in (("rewrite", "summary"), ("regenerate", ""), ("translate", "teaser")):
+        result, _ = check_inputs(tmp_path, FORCE=force, KINDS=kinds, SESSION="5215,5216")
+        assert result.returncode != 0, force
+        assert "nur mit ids und einer Session" in result.stdout
+    result, _ = check_inputs(tmp_path, FORCE="nachpruefen", SESSION="5216", IDS="26.046")
+    assert result.returncode != 0
+    assert "recheck" in result.stdout
+
+
+def test_recheck_run_and_queue():
+    script = erzeugen_step("Texte schreiben und prüfen (Infomaniak)")["run"]
+    assert '[ "$FORCE" != recheck ] || args+=(--recheck)' in script
+    # --recheck kommt in den Aufruf pro Session, nicht in den Prüfsatz
+    assert script.index("args+=(--recheck)") > script.index('args=(run --session "$session"')
+    # Eigene gemeinsame Warteschlange: kein Lauf in «texte» verdrängt eine wartende Neuprüfung
+    group = " ".join(TEXTE["concurrency"]["group"].split())
+    assert "inputs.force == 'recheck' && 'texte-recheck'" in group
+    assert group.index("'translate'") < group.index("'recheck'") < group.index("|| 'texte' }}")
+    assert TEXTE["concurrency"]["cancel-in-progress"] is False
+    trigger = TEXTE.get("on", TEXTE.get(True))  # PyYAML liest «on» als True
+    assert "recheck" in trigger["workflow_dispatch"]["inputs"]["force"]["description"]
+
+
+def test_recheck_noted_in_commit_and_pull_request(tmp_path):
+    origin = Origin(tmp_path)
+    origin.commit({A: "a: 1\n"})
+    origin.patch({A: "a: 2\n"})
+    result, _ = origin.take_over(force="recheck")
+    assert result.returncode == 0, result.stdout + result.stderr
+    message = origin.main_message()
+    assert "Neuprüfung (force recheck)" in message
+    assert "Nur Geschäfte der Freigabeliste (K18" in message
+    origin.patch({B: "b: 1\n"})
+    result, body = open_pr(origin, tmp_path, force="recheck")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "Neuprüfung (`force: recheck`)" in body
