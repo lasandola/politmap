@@ -405,6 +405,34 @@ def rule8_blocks_easy(stored: dict, withheld: list[str], langs: tuple[str, ...])
     return missing
 
 
+def facts_by_id(stored: dict) -> dict[str, list[dict]]:
+    """Fakten der Datei (facts) nach ihrer ID als Text; nur Einträge, die Objekte sind."""
+    facts: dict[str, list[dict]] = {}
+    for f in stored.get("facts") or []:
+        if isinstance(f, dict):
+            facts.setdefault(str(f.get("id")), []).append(f)
+    return facts
+
+
+def full_name_places(stored: dict, kind: str, lang: str, names: FullNames) -> list[str]:
+    """Stellen von K in L mit vollem Namen, ohne den Namen: «[i]» für Satz i, «[i].facts[<id>]»
+    für Zitat oder Aussage (quote, statement) eines Fakts, den Satz i unter facts nennt."""
+    facts = facts_by_id(stored)
+    out = []
+    for i, s in enumerate(((stored.get("texts") or {}).get(lang) or {}).get(kind) or []):
+        if not isinstance(s, dict):
+            continue
+        if names.found(s.get("text")):
+            out.append(f"[{i}]")
+        for fid in s.get("facts") or []:
+            if any(
+                names.found(f.get("quote")) or names.found(f.get("statement"))
+                for f in facts.get(str(fid), [])
+            ):
+                out.append(f"[{i}].facts[{fid}]")
+    return list(dict.fromkeys(out))
+
+
 def full_name_languages(
     stored: dict, kind: str, langs: tuple[str, ...], names: FullNames
 ) -> list[str]:
@@ -412,23 +440,7 @@ def full_name_languages(
     in denen ein Satz von K in L oder Zitat oder Aussage (quote, statement; Form der Belegliste
     in config/prompts/facts.md) eines Fakts aus facts, dessen ID ein Satz von K in L unter facts
     nennt, einen vollen Namen enthält. Ein Fakt, den kein Satz nennt, zählt nicht."""
-    facts: dict[str, list[dict]] = {}
-    for f in stored.get("facts") or []:
-        if isinstance(f, dict):
-            facts.setdefault(str(f.get("id")), []).append(f)
-    texts = stored.get("texts") or {}
-    out = []
-    for lang in langs:
-        for s in (texts.get(lang) or {}).get(kind) or []:
-            if not isinstance(s, dict):
-                continue
-            cited = [f for fid in s.get("facts") or [] for f in facts.get(str(fid), [])]
-            if names.found(s.get("text")) or any(
-                names.found(f.get("quote")) or names.found(f.get("statement")) for f in cited
-            ):
-                out.append(lang)
-                break
-    return out
+    return [lang for lang in langs if full_name_places(stored, kind, lang, names)]
 
 
 def named_kinds(stored: dict, langs: tuple[str, ...], names: FullNames) -> dict[str, list[str]]:
@@ -932,16 +944,9 @@ def check_texts(
             )
 
 
-def check_quotes(
-    rep: dict, snapshot_dirs: list[Path], findings: Findings, fields: dict[str, str] | None = None
-) -> None:
-    """Jedes Zitat (facts[].quote) steht wörtlich im genannten amtlichen Feld (P1).
-
-    Gesucht wird in den Snapshots des Exports; ein Zitat gilt als gefunden, wenn es in einem
-    davon steht (Legislatur: mehrere Abrufe). Legislatur und Sachbereich führen keine Zitate.
-    """
-    fields = fields if fields is not None else source_fields()
-    rid = rep.get("id", "?")
+def payload_reader(snapshot_dirs: list[Path]):
+    """(Geschäft, Sprache) -> amtliche Antworten (payload von businesses/<id>_<lang>.json) aus
+    den Snapshots, in deren Reihenfolge; leer, wenn keiner das Geschäft in der Sprache führt."""
     cache: dict[tuple[int, str], list[dict]] = {}
 
     def payloads(bid: int, lang: str) -> list[dict]:
@@ -954,6 +959,20 @@ def check_quotes(
             cache[(bid, lang)] = found
         return cache[(bid, lang)]
 
+    return payloads
+
+
+def check_quotes(
+    rep: dict, snapshot_dirs: list[Path], findings: Findings, fields: dict[str, str] | None = None
+) -> None:
+    """Jedes Zitat (facts[].quote) steht wörtlich im genannten amtlichen Feld (P1).
+
+    Gesucht wird in den Snapshots des Exports; ein Zitat gilt als gefunden, wenn es in einem
+    davon steht (Legislatur: mehrere Abrufe). Legislatur und Sachbereich führen keine Zitate.
+    """
+    fields = fields if fields is not None else source_fields()
+    rid = rep.get("id", "?")
+    payloads = payload_reader(snapshot_dirs)
     for key, b in sorted((rep.get("businesses") or {}).items()):
         t = b.get("texts")
         if not t:
@@ -964,7 +983,7 @@ def check_quotes(
             for lang, sentences in sorted((t.get(kind) or {}).items()):
                 for i, s in enumerate(sentences or []):
                     for fact in s.get("facts") or []:
-                        _check_fact(
+                        check_fact(
                             fact,
                             bid,
                             payloads,
@@ -974,7 +993,9 @@ def check_quotes(
                         )
 
 
-def _check_fact(fact: dict, bid: int, payloads, fields, findings: Findings, where: str) -> None:
+def check_fact(fact: dict, bid: int, payloads, fields, findings: Findings, where: str) -> None:
+    """Ein Beleg {field, lang, quote}: Feld bekannt, Geschäft in der Sprache in den Rohdaten,
+    Zitat wörtlich im Feld (Vergleichsform ohne Markup). Auch für `checks texts`."""
     name, lang, quote = fact.get("field"), fact.get("lang"), fact.get("quote") or ""
     if name != "title" and name not in fields:
         findings.error("P1", "text_quote_field", where, "Unbekanntes Quellfeld", actual=name)

@@ -1,4 +1,7 @@
-"""Aufruf: uv run python -m checks verify --export <Datei oder Ordner> [--raw <Ordner>] ..."""
+"""Aufruf: uv run python -m checks verify --export <Datei oder Ordner> [--raw <Ordner>] ...
+
+KI-Texte ohne Export: uv run python -m checks texts --raw <Ordner> [--files ...] [--json ...]
+"""
 
 import argparse
 import sys
@@ -50,7 +53,27 @@ def main() -> int:
         help="Schneller Modus: aus Ordnern nur den neusten Sessionsbericht pro Rat mit Kopf "
         "und Index prüfen (ohne --raw und --tag, z. B. vor dem Commit)",
     )
+    t = sub.add_parser(
+        "texts",
+        help="KI-Texte (content/businesses) ohne Export gegen die Rohdaten (Zitate, Namen)",
+    )
+    t.add_argument(
+        "--raw",
+        nargs="+",
+        required=True,
+        type=Path,
+        help="Ordner mit Rohdaten-Snapshots (Pipeline-Ablage oder entpackte rohdaten.tar.gz)",
+    )
+    t.add_argument(
+        "--files",
+        nargs="+",
+        type=Path,
+        help="Textdateien oder Ordner (Standard: alle unter content/businesses/)",
+    )
+    t.add_argument("--json", type=Path, help="Befunde als JSON-Liste für den Workflow")
     args = parser.parse_args()
+    if args.command == "texts":
+        return texts_main(parser, args)
     if args.latest_session and (args.raw or args.tag):
         parser.error("--latest-session prüft ohne Rohdaten und ohne Release-Tag (--raw, --tag)")
     findings, meta = run(
@@ -75,6 +98,41 @@ def main() -> int:
         f"({counts['error']} Fehler, {counts['warning']} Warnungen)"
     )
     return 0 if findings.ok else 1
+
+
+def texts_main(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
+    """checks texts: Exit 0 ohne Befund, 1 mit Befunden, 2 ohne brauchbare Rohdaten."""
+    from .text_files import run_texts, write_json
+
+    for root in args.raw:
+        if not root.is_dir():
+            parser.error(f"--raw: kein Ordner: {root}")
+    missing = [str(p) for p in args.files or [] if not p.exists()]
+    if missing:
+        parser.error(f"--files: nicht gefunden: {', '.join(missing)}")
+    result, raw = run_texts(args.files, args.raw)
+    if not raw.folders:
+        parser.error("--raw: kein Snapshot (session.json) gefunden, nichts prüfbar")
+    if not raw.has_names:
+        parser.error("--raw: keine Einzelstimmen (votings/*.json), Namensprüfung nicht möglich")
+    for f in result.findings:
+        print(f.line())
+    if result.unchecked:
+        print(
+            f"info    P1 text_business_not_in_raw: {len(result.unchecked)} Geschäfte in keinem "
+            f"Snapshot, Zitate nicht geprüft (erscheinen mit diesen Rohdaten in keinem "
+            f"Bericht): {', '.join(result.unchecked[:20])}"
+            + (" …" if len(result.unchecked) > 20 else "")
+        )
+    if args.json:
+        write_json(result, args.json)
+    businesses = len({f.business for f in result.findings})
+    print(
+        f"Ergebnis: {'bestanden' if result.ok else 'NICHT bestanden'} "
+        f"({len(result.findings)} Befunde in {businesses} Geschäften, {result.files} Dateien, "
+        f"{len(raw.folders)} Snapshots)"
+    )
+    return 0 if result.ok else 1
 
 
 if __name__ == "__main__":

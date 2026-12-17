@@ -95,12 +95,13 @@ def _short(value: object) -> str:
     return text if len(text) <= CONSOLE_VALUE_CHARS else text[: CONSOLE_VALUE_CHARS - 1] + "…"
 
 
-def console_line(f: Finding) -> str:
-    """Eine Zeile fürs Log, mit Soll und Ist, damit ein Fehler ohne Artefakt lesbar ist."""
+def console_line(f: Finding, actual_in: str = "im Export") -> str:
+    """Eine Zeile fürs Log, mit Soll und Ist, damit ein Fehler ohne Artefakt lesbar ist.
+    actual_in: wo das Ist steht (`checks texts` prüft Dateien: «in der Datei»)."""
     line = f"{f.severity:7} {f.check} {f.code}: {f.where}: {f.message}"
     if f.expected is None and f.actual is None:
         return line
-    return f"{line} (erwartet {_short(f.expected)}, im Export {_short(f.actual)})"
+    return f"{line} (erwartet {_short(f.expected)}, {actual_in} {_short(f.actual)})"
 
 
 def combined_line(c: dict) -> str:
