@@ -1,0 +1,377 @@
+# KI-Texte zu Geschäft 25.479, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250479
+number: '25.479'
+title:
+  de: Genug Bürokratie! Für einen Frühlingsputz der Gesetze und Verordnungen
+  fr: Trop de bureaucratie ! Pour un grand ménage dans les lois et ordonnances
+  it: Stop alla burocrazia! Per una pulizia di primavera di leggi e ordinanze
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Einsetzung einer ständigen Regulierungsprüfungskommission.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative sieht vor, dass im Geschäftsreglement des Nationalrates eine ständige Regulierungsprüfungskommission eingesetzt wird.
+      facts: [f1]
+    - text: Laut Begründung soll die Kommission Vorschläge zur Vereinfachung von Rechtsvorschriften prüfen und unnötige Bürokratie analysieren.
+      facts: [f5]
+    - text: Sie soll jedem Rat einmal jährlich ihre Ergebnisse und Gesetzesvorschläge vorlegen.
+      facts: [f2]
+    - text: Laut Begründung wächst der Schweizer Rechtsbestand stetig, ohne dass dies zu einer gesteigerten Effizienz der öffentlichen Hand führt.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative verlangt eine neue Kommission.
+      facts: [f1]
+    - text: Laut Begründung soll sie unnötige Bürokratie prüfen.
+      facts: [f5]
+    - text: Laut Begründung soll sie Vorschläge zur Vereinfachung prüfen.
+      facts: [f5]
+    - text: Die Kommission soll jedem Rat einmal pro Jahr ihre Ergebnisse zeigen.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande la création d'une Commission d'examen de la réglementation permanente.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire prévoit qu'une Commission d'examen de la réglementation permanente soit mise sur pied dans le règlement du Conseil national.
+      facts: [f1]
+    - text: Selon le développement, la commission doit examiner des propositions de simplification de la législation et analyser la bureaucratie inutile.
+      facts: [f5]
+    - text: Elle doit présenter ses résultats et ses propositions de loi à chaque conseil une fois par an.
+      facts: [f2]
+    - text: Selon le développement, le corpus juridique suisse ne cesse de prendre de l'ampleur sans que cela ne mène à une efficacité accrue des pouvoirs publics.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire demande une nouvelle commission.
+      facts: [f1]
+    - text: Selon le développement, elle doit examiner la bureaucratie inutile.
+      facts: [f5]
+    - text: Selon le développement, elle doit examiner des propositions de simplification.
+      facts: [f5]
+    - text: La commission doit montrer ses résultats à chaque conseil une fois par an.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'istituzione di una Commissione d'esame della legislazione.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare prevede l'istituzione di una Commissione d'esame della legislazione nel Regolamento del Consiglio nazionale.
+      facts: [f1]
+    - text: Secondo la motivazione, la commissione dovrebbe esaminare proposte di semplificazione di norme giuridiche e analizzare la burocrazia inutile.
+      facts: [f5]
+    - text: Essa dovrebbe presentare a ciascun Consiglio, una volta all'anno, i risultati del suo lavoro e le proprie proposte legislative.
+      facts: [f2]
+    - text: Secondo la motivazione, il corpus giuridico svizzero cresce costantemente, senza che ciò porti a una maggiore efficienza del settore pubblico.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare chiede una nuova commissione.
+      facts: [f1]
+    - text: Secondo la motivazione, essa deve esaminare la burocrazia inutile.
+      facts: [f5]
+    - text: Secondo la motivazione, essa dovrebbe esaminare proposte di semplificazione.
+      facts: [f5]
+    - text: La commissione deve mostrare i risultati a ogni Consiglio una volta l'anno.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht vor, dass im Geschäftsreglement des Nationalrates eine ständige Regulierungsprüfungskommission (RPK) eingesetzt wird.
+  quote: Art. 10 des Geschäftsreglements des Nationalrates (GRN) wird dahingehend ergänzt, dass eine ständige Regulierungsprüfungskommission (RPK) eingesetzt wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Regulierungsprüfungskommission soll jedem Rat einmal jährlich während einer ordentlichen Session ihre Ergebnisse und Gesetzesvorschläge vorlegen.
+  quote: Einmal jährlich, während einer der ordentlichen Sessionen, unterbreitet die Regulierungsprüfungskommission (RPK) jedes Rates ebendiesem ihre Arbeitsergebnisse sowie ihre Gesetzesvorschläge.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Schweizer Rechtsbestand stetig wächst, ohne dass dies systematisch zu einer gesteigerten Effizienz der öffentlichen Hand führt.
+  quote: Tatsächlich wächst der Schweizer Rechtsbestand ständig weiter, ohne dass diese Zunahme mit einer systematischen Verbesserung der Beziehungen zwischen Bürgern und Verwaltung, Behörden und Bevölkerung oder mit einer gesteigerten Effizienz der öffentlichen Hand einhergeht.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Ziel ist es, dass die Bundesversammlung jährlich Beschlüsse zur Vereinfachung oder Aufhebung veralteter Erlasse fasst und dem Bundesrat Anträge unterbreitet.
+  quote: Es wäre für unser Land zweifellos von Gewinn, wenn die Bundesversammlung einmal jährlich Beschlüsse zur Vereinfachung oder Aufhebung überholter Erlasse fassen und dem Bundesrat entsprechende Empfehlungen und Anträge unterbreiten würde.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Aufgaben der Kommission würden die Prüfung von Vorschlägen zur Vereinfachung von Rechtsvorschriften sowie die Analyse unnötiger Bürokratie umfassen.
+  quote: Sie würden insbesondere die Prüfung von Vorschlägen zur Vereinfachung von Rechtsvorschriften sowie von Feststellungen unnötiger oder übermässiger Bürokratie umfassen
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 42.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 08f32b86bc01
+    kindHashes:
+      teaser: ab8e301131e9
+      summary: 183df34e0901
+      summaryEasy: 002f3accbdcc
+    sentences: 27
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«unnötige Bürokratie analysieren»: Die Zitate sprechen von ''Feststellungen unnötiger oder übermässiger Bürokratie'', nicht von ''analysieren''.'
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«jedem Rat»: Das Zitat sagt ''jedes Rates'' (Genitiv), was ''jedes Rates ebendiesem'' bedeutet – es ist unklar, ob ''jedem Rat'' korrekt wiedergegeben ist; das Zitat sagt ''jedes Rates'' im Sinne von ''beider Räte, jedem einzelnen davon''.'
+    usage:
+      inputTokens: 11405
+      outputTokens: 3080
+      seconds: 148.6
+      calls: 7
+      chf: 0.016083
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«propositions de loi»: Der deutsche Satz sagt ''Ergebnisse und Gesetzesvorschläge'', die Übersetzung sagt ''résultats et propositions de loi'' – aber ''Gesetzesvorschläge'' sind nur ein Teil der ''propositions de loi'', die auch Verordnungen etc. umfassen können. Tatsächlich ist ''propositions de loi'' enger als ''Gesetzesvorschläge''. Warte, ''propositions de loi'' bedeutet konkret Gesetzesentwürfe, während ''Gesetzesvorschläge'' im Deutschen ebenfalls Gesetzesentwürfe sind. Prüfung: Der deutsche Satz sagt ''Gesetzesvorschläge'', das ist gleichbedeutend mit ''propositions de loi''. Aber im Kontext des Geschäfts geht es um Vereinfachung von Rechtsvorschriften allgemein. ''Gesetzesvorschläge'' im Deutschen könnte auch ''propositions législatives'' sein. ''Propositions de loi'' ist eine spezifische Form. Laut Begriffsliste nicht definiert. Bei genauerem Hinsehen: ''propositions de loi'' = Gesetzesinitiativen, während ''Gesetzesvorschläge'' = legislative Vorschläge allgemein. Aber im Kontext ist dies wahrscheinlich akzeptabel. Nein, warte – ''Gesetzesvorschläge'' im Deutschen Parlamentssprache bedeutet konkret Vorschläge für Gesetze, was ''propositions de loi'' entspricht. Ich ändere zu ok.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«montrer ses résultats»: Der deutsche Satz sagt ''ihre Ergebnisse zeigen'', die Übersetzung sagt ''montrer ses résultats'' – aber im Deutschen steht auch ''und Gesetzesvorschläge'', was in der Übersetzung fehlt. ''Gesetzesvorschläge'' ist ausgelassen.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«d''esame della legislazione»: Der deutsche Satz sagt ''ständige Regulierungsprüfungskommission'', nicht ''Gesetzesprüfungskommission'''
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«d''esame della legislazione»: Der deutsche Satz sagt ''ständige Regulierungsprüfungskommission'', nicht ''Gesetzesprüfungskommission'''
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5216/20261217T100213Z
+  downloadedAt: '2026-12-17T10:04:14+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:79d2551cd91f087b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250479
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.5
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19029
+    outputTokens: 2028
+    seconds: 44.3
+    calls: 9
+    chf: 0.004617
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Gesetze vereinfachen»: Die Begründung spricht von der ''Prüfung von Vorschlägen zur Vereinfachung von Rechtsvorschriften'', nicht davon, dass die Kommission selbst Gesetze vereinfacht.'
+    previous:
+      de.summaryEasy.3: Laut Begründung soll sie Gesetze vereinfachen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    previous:
+      summary:
+      - Die parlamentarische Initiative sieht vor, dass im Geschäftsreglement des Nationalrates eine ständige Regulierungsprüfungskommission eingesetzt wird.
+      - Laut Begründung soll die Kommission Vorschläge zur Vereinfachung von Rechtsvorschriften prüfen und unnötige Bürokratie analysieren.
+      - Sie soll jedem Rat einmal jährlich ihre Ergebnisse und Gesetzesvorschläge vorlegen.
+      - Laut Begründung wächst der Schweizer Rechtsbestand stetig, ohne dass dies zu einer gesteigerten Effizienz der öffentlichen Hand führt.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1969
+        outputTokens: 366
+        seconds: 8.2
+        calls: 1
+        chf: 0.00054
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

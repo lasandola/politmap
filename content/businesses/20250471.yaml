@@ -1,0 +1,276 @@
+# KI-Texte zu Geschäft 25.471, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250471
+number: '25.471'
+title:
+  de: Deklarationspflicht für Einkünfte aus ausserparlamentarischen Mandaten nach Einkommensklassen
+  fr: Déclaration obligatoire par fourchette des revenus provenant de mandats extraparlementaires
+  it: Obbligo di dichiarare i redditi derivanti da mandati extraparlamentari per categorie di importo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Deklarationspflicht für Einkünfte aus ausserparlamentarischen Mandaten.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative sieht eine Ergänzung des Parlamentsgesetzes vor, welche die Deklaration von Einkünften aus ausserparlamentarischen Mandaten nach Einkommensklassen vorschreibt.
+      facts: [f1]
+    - text: Die Klassen reichen von bis zu 10'000 Franken bis über 30'000 Franken jährlich.
+      facts: [f2]
+    - text: Laut Begründung soll den Bürgerinnen und Bürgern neben den Interessenbindungen auch die damit verbundenen Einkünfte offengelegt werden, da die aktuelle Intransparenz die Glaubwürdigkeit des Parlaments untergrabe.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Regel im Parlamentsgesetz.
+      facts: [f1]
+    - text: Parlamentsmitglieder sollen Einkünfte aus anderen Mandaten angeben.
+      facts: [f1]
+    - text: Diese Einkünfte werden in Klassen eingeteilt.
+      facts: [f1]
+    - text: Die Klassen reichen von bis zu 10'000 Franken bis über 30'000 Franken jährlich.
+      facts: [f2]
+    - text: Laut Begründung sollen die Bürger diese Einkünfte kennen.
+      facts: [f4]
+    - text: Laut Begründung schade die Intransparenz der Glaubwürdigkeit des Parlaments.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'obligation de déclarer les revenus provenant de mandats extraparlementaires.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire prévoit un complément à la loi sur le Parlement, obligeant à déclarer les revenus provenant de mandats extraparlementaires selon des fourchettes de revenus.
+      facts: [f1]
+    - text: Les tranches vont de jusqu'à 10 000 francs à plus de 30 000 francs par an.
+      facts: [f2]
+    - text: Selon le développement, les revenus liés aux liens d'intérêt doivent être divulgués aux citoyens en plus de ces liens, car l'opacité actuelle sape la crédibilité du Parlement.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle règle dans la loi sur le Parlement.
+      facts: [f1]
+    - text: Les parlementaires doivent indiquer les revenus d'autres mandats.
+      facts: [f1]
+    - text: Ces revenus sont répartis en classes.
+      facts: [f1]
+    - text: Les tranches vont de jusqu'à 10 000 francs à plus de 30 000 francs par an.
+      facts: [f2]
+    - text: Selon le développement, les citoyens doivent connaître ces revenus.
+      facts: [f4]
+    - text: Selon le développement, l'opacité nuit à la crédibilité du Parlement.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare richiede l'obbligo di dichiarare i redditi derivanti da mandati extraparlamentari.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare prevede un'integrazione della Legge sul parlamento che prescriva la dichiarazione dei redditi derivanti da mandati extraparlamentari suddivisi per fasce di reddito.
+      facts: [f1]
+    - text: Le fasce vanno da un massimo di 10'000 franchi a oltre 30'000 franchi all'anno.
+      facts: [f2]
+    - text: Secondo la motivazione, ai cittadini dovrebbero essere rivelati, oltre alle relazioni di interessi, anche i redditi ad esse collegati, poiché l'attuale opacità minerebbe la credibilità del Parlamento.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova regola nella Legge sul parlamento.
+      facts: [f1]
+    - text: I membri del Parlamento devono indicare i redditi di altri mandati.
+      facts: [f1]
+    - text: Questi redditi sono divisi in fasce.
+      facts: [f1]
+    - text: Le fasce vanno da un massimo di 10'000 franchi a oltre 30'000 franchi all'anno.
+      facts: [f2]
+    - text: Secondo la motivazione, i cittadini devono conoscere questi redditi.
+      facts: [f4]
+    - text: Secondo la motivazione, l'opacità danneggia la credibilità del Parlamento.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative sieht eine Ergänzung des Parlamentsgesetzes vor, welche die Deklaration von Einkünften aus ausserparlamentarischen Mandaten in drei Einkommensklassen vorschreibt.
+  quote: Das Parlamentsgesetz wird mit einer Bestimmung ergänzt, die die Parlamentsmitglieder dazu verpflichtet, Einkünfte aus ausserparlamentarischen Mandaten, aufgeschlüsselt nach Einkommensklassen, zu deklarieren
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die vorgeschlagenen Einkommensklassen reichen von bis zu 10'000 Franken bis über 30'000 Franken jährlich.
+  quote: |-
+    bis 10‘000 Franken jährlich;
+    10’000 bis 30’000 Franken jährlich;
+    über 30’000 Franken jährlich.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Intransparenz bei Entgelten aus Mandaten die Glaubwürdigkeit des Parlaments untergrabe.
+  quote: Diese Intransparenz untergräbt die Glaubwürdigkeit des Parlaments und behindert, zumindest in einigen Bereichen, Lösungen im öffentlichen Interesse.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen den Bürgerinnen und Bürgern neben den Interessenbindungen auch die damit verbundenen Einkünfte offengelegt werden.
+  quote: Ihnen sind nicht nur die Interessenbindungen, sondern auch die mit diesen Interessenbindungen verbundenen Einkünfte offenzulegen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.1, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: d536fbd90de0
+    kindHashes:
+      teaser: 5e539d35fe48
+      summary: 8134d650d29e
+      summaryEasy: e656001c436c
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 10800
+      outputTokens: 1961
+      seconds: 58.4
+      calls: 6
+      chf: 0.012363
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5216/20261217T100213Z
+  downloadedAt: '2026-12-17T10:04:13+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:30a01d584ac81e9a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250471
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.5
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 14781
+    outputTokens: 1871
+    seconds: 34.7
+    calls: 8
+    chf: 0.003705
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«in drei Einkommensklassen»: Die Zitate sagen nur ''Einkommensklassen'', nicht dass es drei sind.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«drei Klassen»: Die Zitate sagen nur ''Einkommensklassen'', nicht dass es drei sind.'
+    previous:
+      de.summary.1: Die parlamentarische Initiative sieht eine Ergänzung des Parlamentsgesetzes vor, welche die Deklaration von Einkünften aus ausserparlamentarischen Mandaten in drei Einkommensklassen vorschreibt.
+      de.summaryEasy.3: Diese Einkünfte werden in drei Klassen eingeteilt.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.3, it.summary.1, it.summaryEasy.3]

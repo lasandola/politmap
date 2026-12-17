@@ -1,0 +1,365 @@
+# KI-Texte zu Geschäft 25.475, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20250475
+number: '25.475'
+title:
+  de: Für ein gerechtes KVG und die Entlastung der Spitäler, aber nicht auf dem Buckel der Patientinnen und Patienten
+  fr: Pour une LAMal équitable et un allègement de la charge des hôpitaux, mais pas sur le dos des patients
+  it: Per una LAMal equa e un alleggerimento degli ospedali, ma senza penalizzare i pazienti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Abschaffung der zusätzlichen Patientenbeteiligung bei Pflegeleistungen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die zusätzliche Patientenbeteiligung bei Spitex-Leistungen und Aufenthalten in Pflegeheimen durch eine Änderung des Krankenversicherungsgesetzes abgeschafft wird.
+      facts: [f1]
+    - text: Laut Begründung zahlen Pflegebedürftige bei ärztlich verordneten Spitex-Leistungen je nach Kanton oder Gemeinde bis zu 5'613 Franken pro Jahr zusätzlich zu Franchise und Selbstbehalt.
+      facts: [f2]
+    - text: Laut Begründung muss die Person bei Pflegekosten jährlich bis zu 8'395 Franken zusätzlich zu Franchise und Selbstbehalt bezahlen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Regel im Krankenversicherungsgesetz ändern.
+      facts: [f1]
+    - text: Die zusätzliche Patientenbeteiligung bei Spitex-Leistungen und in Pflegeheimen soll wegfallen.
+      facts: [f1]
+    - text: Laut Begründung zahlen Menschen bei Spitex-Leistungen bis zu 5'613 Franken pro Jahr extra.
+      facts: [f2]
+    - text: In Pflegeheimen sind es laut Begründung bis zu 8'395 Franken pro Jahr extra.
+      facts: [f3]
+    - text: Laut Begründung kommen diese Beträge zur Franchise und zum Selbstbehalt dazu.
+      facts: [f2, f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande la suppression de la participation supplémentaire des patients aux coûts des soins.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la participation supplémentaire des patients pour les prestations d'aide et de soins à domicile et les séjours dans un établissement médico-social soit supprimée par une modification de la LAMal.
+      facts: [f1]
+    - text: Selon le développement, les personnes nécessitant des soins paient, pour des prestations d'aide et de soins à domicile prescrites par un médecin, jusqu'à 5613 francs par an en plus de la franchise et de la quote-part, selon le canton ou la commune.
+      facts: [f2]
+    - text: Selon le développement, la personne doit payer jusqu'à 8395 francs par an pour les frais de soins, en plus de la franchise et de la quote-part.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer une règle de la LAMal.
+      facts: [f1]
+    - text: La participation supplémentaire des patients pour les soins à domicile et en EMS doit disparaître.
+      facts: [f1]
+    - text: Selon le développement, les gens paient jusqu'à 5613 francs par an en plus pour les soins à domicile.
+      facts: [f2]
+    - text: Dans les EMS, c'est jusqu'à 8395 francs par an en plus selon le développement.
+      facts: [f3]
+    - text: Selon le développement, ces montants s'ajoutent à la franchise et à la quote-part.
+      facts: [f2, f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'abolizione della partecipazione aggiuntiva dei pazienti per le cure.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la partecipazione aggiuntiva dei pazienti per le prestazioni Spitex e la permanenza in una casa di cura sia abolita attraverso una modifica della legge federale sull'assicurazione malattie.
+      facts: [f1]
+    - text: Secondo la motivazione, le persone bisognose di cure pagano per le prestazioni Spitex prescritte dal medico fino a 5613 franchi all'anno, a seconda del Cantone o del Comune, in aggiunta alla franchigia e all'aliquota percentuale.
+      facts: [f2]
+    - text: Secondo la motivazione, per i costi delle cure la persona deve pagare annualmente fino a 8395 franchi in aggiunta alla franchigia e all'aliquota percentuale.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una regola della legge sull'assicurazione malattie.
+      facts: [f1]
+    - text: La partecipazione aggiuntiva dei pazienti per Spitex e le case di cura deve sparire.
+      facts: [f1]
+    - text: Secondo la motivazione, le persone pagano fino a 5613 franchi all'anno extra per Spitex.
+      facts: [f2]
+    - text: Nelle case di cura sono fino a 8395 franchi all'anno extra, secondo la motivazione.
+      facts: [f3]
+    - text: Secondo la motivazione, questi importi si aggiungono alla franchigia e all'aliquota percentuale.
+      facts: [f2, f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Abschaffung der zusätzlichen Patientenbeteiligung bei Spitex-Leistungen und Aufenthalten in Pflegeheimen durch eine Änderung des Krankenversicherungsgesetzes.
+  quote: Mit einer Änderung der Krankenversicherungsgesetzgebung soll die zusätzliche Patient:innenbeteiligung (Betrag welcher über Franchise und Selbstbehalt hinausgeht) beim Aufenthalt in einem Pflegeheim und/oder bei Spitex-Leistungen abgeschafft werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung zahlen Pflegebedürftige bei ärztlich verordneten Spitex-Leistungen je nach Kanton oder Gemeinde eine Beteiligung von bis zu 5'613 Franken pro Jahr zusätzlich zu Franchise und Selbstbehalt.
+  quote: Wenn die Person zu Hause ist und ärztlich verordnete Spitex-Leistungen benötigt, muss die Pflegebedürftige - zusätzlich zum normalen Selbstbehalt und der Franchise - je nach Kanton bzw. Gemeinde eine Patientenbeteiligung leisten, sofern ihr Wohnkanton die Kosten nicht übernimmt. Diese kann bis zu CH 5’613 pro Jahr betragen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen in Pflegeheimen jährlich bis zu 8'395 Franken zusätzlich zu Franchise und Selbstbehalt an die Pflegekosten bezahlen müssen.
+  quote: Die Finanzierung der Pflegekosten sieht vor, dass die Person bis zu CHF 8'395 pro Jahr - zusätzlich zum normalen Selbstbehalt und der Franchise - an die Pflegekosten bezahlen muss.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 629 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 615 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: e04c75bf6a9c
+    kindHashes:
+      teaser: 6337035c1ba1
+      summary: 53fd7c5e2944
+      summaryEasy: 4aa465848280
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Kanton oder Gemeinde»: Das Zitat sagt ''je nach Kanton bzw. Gemeinde'', aber der Satz lässt ''bzw.'' weg und setzt ''oder'' – das ist zwar eine leichte Umformulierung, aber der entscheidende Punkt ist: Das Zitat sagt ''sofern ihr Wohnkanton die Kosten nicht übernimmt'', was eine wichtige Einschränkung ist. Der Satz behauptet aber auch, es handle sich um ''ärztlich verordnete Spitex-Leistungen'' – das steht im Zitat. Prüfung: Der Satz sagt ''je nach Kanton oder Gemeinde'', das Zitat sagt ''je nach Kanton bzw. Gemeinde''. ''bzw.'' bedeutet ''oder'', also keine Tatsachenänderung. Aber: Der Satz lässt die Bedingung ''sofern ihr Wohnkanton die Kosten nicht übernimmt'' völlig weg. Das ist eine neue Tatsache? Nein, eigentlich eine weggelassene Einschränkung. Der Satz behauptet aber nichts Falsches. Allerdings: Der Satz impliziert, dass die 5''613 Franken generell gelten, während das Zitat sagt, dies gilt nur, wenn der Wohnkanton nicht übernimmt. Das ist eine neue Tatsachenbehauptung, da der Satz nicht erwähnt, dass der Kanton auch übernehmen könnte. Jedoch ist das eher eine weggelassene Information. Laut Instruktion: ''behauptet er eine Tatsache, die weder in seinen Zitaten noch in den amtlichen Angaben steht''. Die 5''613 Franken stehen im Zitat, ''ärztlich verordnet'' steht im Zitat. ''je nach Kanton oder Gemeinde'' ist eine Umformulierung von ''je nach Kanton bzw. Gemeinde''. Die fehlende Bedingung ist keine neue Tatsachenbehauptung, sondern eine weggelassene Einschränkung. Aber: Der Satz sagt implizit, dass die Kosten ''bis zu 5''613 Franken'' anfallen, ohne die Bedingung zu nennen. Das ist nicht falsch, aber unvollständig. Laut Regel: ''auch wenn der Satz kürzer ist, anders formuliert, zusammenfasst''. Der Satz ist also ok. Warte – ich muss genauer prüfen. Der Satz sagt: ''zahlen Pflegebedürftige bei ärztlich verordneten Spitex-Leistungen je nach Kanton oder Gemeinde bis zu 5''613 Franken pro Jahr zusätzlich zu Franchise und Selbstbehalt.'' Das Zitat sagt: ''muss die Pflegebedürftige ... je nach Kanton bzw. Gemeinde eine Patientenbeteiligung leisten, sofern ihr Wohnkanton die Kosten nicht übernimmt. Diese kann bis zu CH 5''613 pro Jahr betragen.'' Der Satz lässt ''sofern ihr Wohnkanton die Kosten nicht übernimmt'' weg. Das ist eine wichtige Einschränkung. Aber behauptet der Satz etwas, was nicht in den Zitaten steht? Nein, er behauptet nicht, dass der Kanton nie übernimmt. Er sagt nur, dass die Kosten ''bis zu 5''613'' anfallen können, was stimmt. Das ist eine Zusammenfassung. Also ok.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«bei Pflegekosten»: Das Zitat bezieht sich auf ''Pflegekosten'' allgemein, aber der Kontext im Zitat davor (nicht zitiert, aber derselbe Abschnitt) geht um Pflegeheime. Der Satz sagt aber ''bei Pflegekosten'', was allgemeiner ist. Aber das Zitat sagt explizit ''Die Finanzierung der Pflegekosten''. Das ist ok. Warte, der Satz sagt ''bei Pflegekosten jährlich bis zu 8''395 Franken''. Das Zitat sagt ''bis zu CHF 8''395 pro Jahr - zusätzlich zum normalen Selbstbehalt und der Franchise - an die Pflegekosten bezahlen muss''. Das passt. Aber: Das Zitat bezieht sich auf Pflegeheime (Kontext aus dem vorherigen Zitat), der Satz sagt aber nur ''bei Pflegekosten''. Ist das eine neue Tatsache? Eigentlich nicht, denn das Zitat sagt selbst ''Pflegekosten''. Allerdings: Der Satz lässt den Kontext ''Pflegeheim'' weg und sagt allgemein ''bei Pflegekosten''. Das könnte missverständlich sein, da die 8''395 spezifisch für Pflegeheime gelten (laut Zusammenhang), nicht für Spitex. Aber das Zitat selbst sagt nur ''Pflegekosten''. Hmm, aber im Gesamtzusammenhang der Initiative geht es um beides. Der Satz ist eine korrekte Zusammenfassung des Zitats. Also ok? Nein, warte. Der Satz behauptet ''bei Pflegekosten'', was im Zitat steht. Aber: Das Zitat ist aus demselben statementOfReasons, und der vorherige Satz im Zitat (nicht zitiert) geht um ''stationäre Pflege''. Der Satz hier lässt ''stationäre'' weg. Aber das Zitat, auf das er sich stützt, sagt selbst nur ''Pflegekosten''. Also ist das ok. Aber Moment – der Satz könnte so verstanden werden, dass die 8''395 für alle Pflegekosten gelten, während sie nur für stationäre Pflege gelten. Aber das Zitat, auf das er sich stützt, sagt explizit ''Die Finanzierung der Pflegekosten''. Der Satz ist also eine korrekte Wiedergabe. Ich ändere zu ok. Nein, nochmals prüfen: Der Satz sagt ''bei Pflegekosten'', das Zitat sagt ''an die Pflegekosten''. Das ist identisch. Also ok.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Menschen»: Das Zitat sagt ''die Pflegebedürftige'', nicht ''Menschen''. Aber das ist nur eine Vereinfachung. Kritischer: Das Zitat sagt ''sofern ihr Wohnkanton die Kosten nicht übernimmt'' und ''ärztlich verordnete Spitex-Leistungen''. Der Satz lässt beides weg und sagt nur ''Menschen bei Spitex-Leistungen''. Das ist eine starke Vereinfachung. Aber behauptet er etwas Neues? Er sagt ''Menschen'' statt ''Pflegebedürftige'', was eine allgemeinere Bezeichnung ist, aber nicht falsch. Er lässt ''ärztlich verordnet'' weg. Aber das ist eine Zusammenfassung. Laut Regel: ''auch wenn der Satz kürzer ist, anders formuliert, zusammenfasst''. Der Satz ist also ok, solange er nichts Falsches behauptet. ''Menschen bei Spitex-Leistungen'' ist nicht falsch, nur allgemeiner. Aber: Der Satz impliziert, dass alle Menschen bei Spitex-Leistungen diese Kosten haben, während das Zitat einschränkt auf ''ärztlich verordnet'' und ''sofern der Kanton nicht übernimmt''. Das ist aber keine neue Tatsachenbehauptung, sondern eine weggelassene Einschränkung. Der Satz bleibt sachlich korrekt: Es kann bis zu 5''613 Franken kosten. Also ok.'
+    usage:
+      inputTokens: 18895
+      outputTokens: 6092
+      seconds: 379.2
+      calls: 10
+      chf: 0.029613
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«la personne doit payer»: Der deutsche Satz sagt ''muss die Person bezahlen'' (Notwendigkeit/Feststellung), die Übersetzung mit ''doit'' suggeriert eher eine Pflicht/Aufforderung, aber im Kontext ist dies akzeptabel. Jedoch: Der deutsche Satz sagt ''bei Pflegekosten'', die Übersetzung sagt ''pour les frais de soins'' – dies ist eine leichte Abweichung, aber keine Tatsachenänderung. Kein Befund.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les gens»: Der deutsche Satz sagt ''zahlen Menschen'' allgemein, die Übersetzung ''les gens'' ist äquivalent. Kein Befund. Warte: Der deutsche Satz hat ''bei Spitex-Leistungen'', die Übersetzung hat ''pour les soins à domicile'' – dies entspricht ''Spitex-Leistungen''. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5216/20261217T100213Z
+  downloadedAt: '2026-12-17T10:04:13+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:60feead5ce843eb2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20250475
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.5
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 26034
+    outputTokens: 2982
+    seconds: 64.6
+    calls: 12
+    chf: 0.0064
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Personen in Pflegeheimen»: Das Zitat sagt ''die Person'', nicht explizit ''Personen in Pflegeheimen''; der Kontext lässt dies zwar erahnen, aber die Pflegeheim-Situation wird im Zitat nicht explizit genannt, sondern nur in einem anderen Zitat.'
+    previous:
+      de.summary.3: Personen in Pflegeheimen müssten laut Begründung jährlich bis zu 8'395 Franken zusätzlich zu Franchise und Selbstbehalt an die Pflegekosten bezahlen.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt, dass die zusätzliche Patientenbeteiligung bei Spitex-Leistungen und Aufenthalten in Pflegeheimen durch eine Änderung des Krankenversicherungsgesetzes abgeschafft wird.
+      - Laut Begründung zahlen Pflegebedürftige bei ärztlich verordneten Spitex-Leistungen je nach Kanton oder Gemeinde bis zu 5'613 Franken pro Jahr zusätzlich zu Franchise und Selbstbehalt.
+      - Laut Begründung muss die Person bei Pflegekosten jährlich bis zu 8'395 Franken zusätzlich zu Franchise und Selbstbehalt bezahlen.
+      summaryEasy:
+      - Eine parlamentarische Initiative will eine Regel im Krankenversicherungsgesetz ändern.
+      - Die zusätzliche Patientenbeteiligung bei Spitex-Leistungen und in Pflegeheimen soll wegfallen.
+      - Laut Begründung zahlen Menschen bei Spitex-Leistungen bis zu 5'613 Franken pro Jahr extra.
+      - In Pflegeheimen sind es laut Begründung bis zu 8'395 Franken pro Jahr extra.
+      - Laut Begründung kommen diese Beträge zur Franchise und zum Selbstbehalt dazu.
+    translationCorrection:
+      before:
+      - check: missing_attribution
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+      sentences: [fr.summaryEasy.4]
+      changedSentences: 1
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 10168
+        outputTokens: 1208
+        seconds: 22.2
+        calls: 4
+        chf: 0.002517
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 7239
+        outputTokens: 2108
+        seconds: 126.6
+        calls: 4
+        chf: 0.010667
+        structuredOutput: json_schema

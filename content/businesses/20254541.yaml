@@ -1,0 +1,343 @@
+# KI-Texte zu Geschäft 25.4541, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20254541
+number: '25.4541'
+title:
+  de: Anpassung der Prüfung und Anerkennung von Herdenschutzhunden
+  fr: Adapter l'évaluation et la reconnaissance des chiens de protection
+  it: Adeguare la valutazione dell’idoneità e il riconoscimento dei cani da protezione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Überarbeitung der Bedingungen für die Prüfung der Einsatzfähigkeit von Herdenschutzhunden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung der Jagdverordnung, um die Beurteilung der Hunde unter realen Bedingungen direkt auf ihrer Alp zu ermöglichen.
+      facts: [f1, f2]
+    - text: Laut Begründung berücksichtige das aktuelle Verfahren die örtlichen Gegebenheiten nicht ausreichend und berge gesundheitliche Risiken beim Transport der Tiere.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da standardisierte Bedingungen für den schweizweiten Einsatz der Hunde notwendig seien.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will die Prüfung von Herdenschutzhunden ändern.
+      facts: [f1]
+    - text: Die Hunde sollen direkt auf ihrer Alp geprüft werden.
+      facts: [f2]
+    - text: Laut Begründung passe das Verfahren nicht zu den örtlichen Gegebenheiten.
+      facts: [f3]
+    - text: Laut Begründung könne der Transport Krankheiten verbreiten.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+    - text: Er will gleiche Bedingungen für alle Hunde in der Schweiz.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande de revoir les conditions de l'évaluation de l'aptitude au travail des chiens de protection.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de l'ordonnance sur la chasse pour permettre l'évaluation des chiens dans leurs conditions réelles de travail, directement sur leur propre alpage.
+      facts: [f1, f2]
+    - text: Selon le développement, la procédure actuelle ne tient pas suffisamment compte des réalités du terrain et présente des risques sanitaires lors du transport des animaux.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion, car des conditions standardisées sont nécessaires pour l'emploi des chiens dans toute la Suisse.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion veut changer l'examen des chiens de protection.
+      facts: [f1]
+    - text: Les chiens doivent être testés sur leur propre alpage.
+      facts: [f2]
+    - text: Selon le développement, la procédure ne convient pas au terrain.
+      facts: [f3]
+    - text: Selon le développement, le transport peut propager des maladies.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    - text: Il veut les mêmes conditions pour tous les chiens en Suisse.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di rivedere le condizioni per la valutazione dell’idoneità dei cani da protezione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica dell’ordinanza sulla caccia per consentire la valutazione dei cani in condizioni reali, direttamente nei luoghi di alpeggio.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, l’attuale procedura non tiene sufficientemente conto delle realtà sul campo e comporta rischi sanitari durante il trasporto degli animali.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché sono necessarie condizioni standardizzate per l’impiego dei cani in tutta la Svizzera.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare l’esame per i cani da protezione.
+      facts: [f1]
+    - text: I cani dovrebbero essere valutati direttamente al pascolo.
+      facts: [f2]
+    - text: Secondo la motivazione, la procedura non è adatta al luogo.
+      facts: [f3]
+    - text: Secondo la motivazione, il trasporto può diffondere malattie.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+    - text: Vuole condizioni uguali per tutti i cani in Svizzera.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung von Artikel 10d Absatz 4 der Jagdverordnung, um die Bedingungen für die Prüfung der Einsatzfähigkeit von Herdenschutzhunden zu überarbeiten.
+  quote: Der Bundesrat wird beauftragt, Artikel 10d Absatz 4 der Jagdverordnung (JSV) dahingehend zu ändern, dass die Bedingungen für die Prüfung der Einsatzfähigkeit von Herdenschutzhunden überarbeitet werden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, die Beurteilung der Hunde unter realen Einsatzbedingungen direkt auf ihrer jeweiligen Alp zu ermöglichen.
+  quote: Der neue Wortlaut soll es ermöglichen, die Hunde unter realen Einsatzbedingungen direkt auf ihrer jeweiligen Alp zu beurteilen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das aktuelle standardisierte Prüfverfahren die örtlichen Gegebenheiten nicht ausreichend berücksichtigt und die öffentliche Sicherheit nicht gewährleistet.
+  quote: Es trägt den örtlichen Gegebenheiten nicht ausreichend Rechnung und gewährleistet weder die öffentliche Sicherheit noch ein konfliktarmes Zusammenspiel mit touristischen Aktivitäten
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung birgt der Transport der Tiere zwischen Prüfstandorten gesundheitliche Risiken, wie etwa die Ausbreitung von Moderhinke.
+  quote: Der Transport von Tieren zwischen verschiedenen Prüfstandorten birgt erhöhte gesundheitliche Risiken, insbesondere was die Ausbreitung von Krankheiten wie Moderhinke betrifft.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine individuelle Prüfung nach objektiven und standardisierten Bedingungen notwendig, damit die Hunde in der ganzen Schweiz einsetzbar sind.
+  quote: Zudem erlaubt nur die individuelle, nach objektiven und standardisierten Bedingungen und Vorgaben durchgeführte Prüfung den Einsatz des einzelnen Hundes in der ganzen Schweiz.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '11'
+    textsHash: 8798988920b2
+    kindHashes:
+      teaser: 2c335cf0ed09
+      summary: 1c4cc9e64fbf
+      summaryEasy: a62af6eb811d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5728
+      outputTokens: 906
+      seconds: 25.3
+      calls: 3
+      chf: 0.006155
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/sr/session_5216/20261217T100140Z
+  downloadedAt: '2026-12-17T10:02:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7078e81f5ce4c30b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254541
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.5
+  promptVersion: '11'
+  promptHash: 9a9f3c01ebac
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121014'
+    business: 20260046
+    de:
+      name: Bundesamt für Lebensmittelsicherheit und Veterinärwesen
+      abbreviation: BLV
+    fr:
+      name: Office fédéral de la sécurité alimentaire et des affaires vétérinaires
+      abbreviation: OSAV
+    it:
+      name: Ufficio federale della sicurezza alimentare e di veterinaria
+      abbreviation: USAV
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12901
+    outputTokens: 1561
+    seconds: 28.0
+    calls: 5
+    chf: 0.003205
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
