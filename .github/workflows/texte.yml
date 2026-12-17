@@ -45,6 +45,13 @@ name: KI-Texte
 #   die Zusammenfassung von pipeline.texts, keine Log-Auszüge (Antworten von Servern).
 # - Die Secrets INFOMANIAK_API_KEY und INFOMANIAK_PRODUCT_ID sieht nur der Schritt, der das
 #   Modell aufruft.
+# - Job «vorabprobe» (M4, 17.12.2026) prüft vor allem anderen in Sekunden, ob die Secrets gesetzt
+#   sind (nur ob, nie den Wert), und bei publish pr, ob Actions Pull Requests anlegen darf. Die
+#   Einstellung «Allow GitHub Actions to create and approve pull requests» kann GITHUB_TOKEN
+#   nicht lesen (braucht das Recht Administration). Darum eine Probe ohne Wirkung: ein Pull
+#   Request auf einen Branch, den es nicht gibt. Antwortet GitHub mit «not permitted», fehlt die
+#   Einstellung (11.12.2026 zweimal gescheitert); jede andere Antwort gilt als bestanden, und
+#   der Job «pull-request» erkennt denselben Fehler beim Anlegen noch einmal.
 
 on:
   workflow_dispatch:
@@ -97,7 +104,52 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  vorabprobe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write  # nur die Probe bei publish pr; legt keinen Pull Request an
+    steps:
+      - name: Secrets und Einstellungen vorhanden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_KEY: ${{ secrets.INFOMANIAK_API_KEY != '' }}
+          HAS_PRODUCT: ${{ secrets.INFOMANIAK_PRODUCT_ID != '' }}
+          MODE: ${{ inputs.mode }}
+          PUBLISH: ${{ inputs.publish }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          missing=()
+          [ "$HAS_KEY" = true ] || missing+=("Secret INFOMANIAK_API_KEY")
+          [ "$HAS_PRODUCT" = true ] || missing+=("Secret INFOMANIAK_PRODUCT_ID")
+          if [ "$MODE" = run ] && [ "$PUBLISH" = pr ]; then
+            # Branch gibt es nie (Name mit Run-ID, kein Push): GitHub kann keinen Pull Request anlegen.
+            out=$(gh api --method POST "repos/$GITHUB_REPOSITORY/pulls" -f title="Vorabprobe" \
+              -f head="vorabprobe-ohne-branch-$RUN_ID" -f base=main 2>&1) && created=true || created=false
+            if grep -qi "not permitted to create or approve pull requests" <<<"$out"; then
+              missing+=("Einstellung Settings → Actions → General → Workflow permissions → «Allow GitHub Actions to create and approve pull requests»")
+            elif [ "$created" = true ]; then
+              # Unerwartet angelegt: sofort schliessen (Nummer aus der Antwort, sonst nichts tun)
+              number=$(jq -r '.number // empty' <<<"$out" 2>/dev/null || true)
+              [[ "$number" =~ ^[0-9]+$ ]] && gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f state=closed >/dev/null || true
+            fi
+          fi
+          if [ ${#missing[@]} -gt 0 ]; then
+            {
+              echo "## Vorabprobe: es fehlt"
+              printf -- '- %s\n' "${missing[@]}"
+              echo
+              echo "Nichts gestartet, keine Kosten. Einrichtung: docs/betrieb.md, Abschnitt KI-Texte."
+            } >> "$GITHUB_STEP_SUMMARY"
+            for item in "${missing[@]}"; do echo "::error title=Vorabprobe::Fehlt: $item"; done
+            exit 1
+          fi
+          echo "Vorabprobe bestanden (Secrets gesetzt${PUBLISH:+, publish $PUBLISH})."
+
   erzeugen:
+    needs: vorabprobe
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 360
@@ -765,15 +817,24 @@ jobs:
           } > "$RUNNER_TEMP/body.md"
           if url=$(gh api --method POST "repos/$GITHUB_REPOSITORY/pulls" \
               -f title="$title" -f head="$branch" -f base=main \
-              -F body=@"$RUNNER_TEMP/body.md" --jq .html_url); then
+              -F body=@"$RUNNER_TEMP/body.md" --jq .html_url 2>"$RUNNER_TEMP/pr-error.txt"); then
             echo "## Pull Request: $url" >> "$GITHUB_STEP_SUMMARY"
           else
             compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+            setting="Settings → Actions → General → Workflow permissions → «Allow GitHub Actions to create and approve pull requests»"
+            # Bekannter Fehler (11.12.2026): «GitHub Actions is not permitted to create or approve
+            # pull requests» (HTTP 403). Nur diese eigene Meldung, keine Antwort des Servers.
+            if grep -qi "not permitted to create or approve pull requests" "$RUNNER_TEMP/pr-error.txt"; then
+              why="Einstellung fehlt: $setting ist aus. Einschalten (Projektleitung), dann den Pull Request von Hand anlegen."
+            else
+              why="Ursache unbekannt (Log dieses Schritts); häufigste Ursache: $setting ist aus."
+            fi
             {
               echo "## Pull Request nicht erstellt"
               echo "Branch \`$branch\` ist gepusht. Pull Request von Hand: $compare"
-              echo "Ursache meist: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests» ist aus (docs/betrieb.md, KI-Texte)."
+              echo "$why (docs/betrieb.md, KI-Texte)"
             } >> "$GITHUB_STEP_SUMMARY"
-            echo "::error::Pull Request nicht erstellt. Branch $branch ist gepusht: $compare"
+            cat "$RUNNER_TEMP/pr-error.txt" >&2
+            echo "::error title=Pull Request nicht erstellt::$why Branch $branch ist gepusht: $compare"
             exit 1
           fi

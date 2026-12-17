@@ -335,12 +335,18 @@ jobs:
 
   # GitHub startet geplante Läufe unzuverlässig, am 7.12.2026 auch die Überwachung nie. Der
   # Auslöser auf dem Hosting startet diesen Workflow jeden Tag um 07:00, 13:30 und 20:30, auch
-  # ausserhalb der Sessionen. Einmal täglich, nach dem Abruf von 07:00 (also gegen 07:30), prüft
-  # er dabei die Website (Supervision CC1, Entscheid 7.12.2026: «einmal täglich um 7:30»).
+  # ausserhalb der Sessionen. Nach jedem festen Termin prüft er dabei die Website (Supervision
+  # CC1, Entscheid 7.12.2026; seit 17.12.2026 M8): jeden Tag nach 07:00, an Sessionstagen auch
+  # nach 13:30 und 20:30 (der Termin hat fällige Abrufe; ein doppelter Start ohne Abruf, BM2,
+  # prüft nicht noch einmal). Sie läuft vor dem Upload dieses Termins und prüft darum pro Rat, ob
+  # der vorherige online ist (deploy/freshness.py, Toleranz in config/schedule.yaml, monitoring).
   # Ein roter Befund färbt den Zeitplan-Lauf rot (E-Mail); den Datenabruf hält er nicht auf.
   ueberwachung:
     needs: [plan, update]
-    if: always() && inputs.slot == '07:00'
+    if: >-
+      always() && (inputs.slot == '07:00' || (inputs.slot != ''
+      && needs.plan.outputs.jobs != '' && needs.plan.outputs.jobs != '[]'))
     permissions:
       contents: read
+      actions: read  # Läufe des Zeitplans lesen (Frische pro Rat)
     uses: ./.github/workflows/ueberwachung.yml

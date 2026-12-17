@@ -224,7 +224,8 @@ jobs:
         working-directory: web
         env:
           # Besucherstatistik (Matomo auf eigenem Server, Entscheid 7.12.2026). Nur dieser Build
-          # zählt; CI und lokale Builds nicht. Adresse muss zur CSP in web/public/.htaccess passen.
+          # zählt; CI und lokale Builds nicht. Adresse muss zur CSP in web/public/.htaccess passen
+          # (dort nur <Adresse>matomo.js und <Adresse>matomo.php, Test in tests/test_deploy.py).
           VITE_MATOMO_URL: https://analytics.sario.li/
           VITE_MATOMO_SITE_ID: "4"
           SITE_URL: ${{ vars.SITE_URL }}  # Sitemap, robots.txt, llms.txt (web/seo.ts)
@@ -424,6 +425,9 @@ jobs:
   check:
     needs: upload
     if: needs.upload.result == 'success'
+    permissions:
+      contents: read
+      actions: read  # Läufe des Zeitplans lesen (Frische pro Rat)
     uses: ./.github/workflows/ueberwachung.yml
 
   # Speicher des Gratis-Plans (500 MB): von main nur die drei neusten Website-Builds behalten

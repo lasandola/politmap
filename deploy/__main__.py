@@ -13,13 +13,16 @@ python3 -m deploy prune-releases --releases <Datei> --tags <Datei> --live <statu
                                                     Releases und Tags zum Löschen (zeitplan.yml)
 python3 -m deploy assets <Liste> <Verzeichnis> <assets> --out <Datei>
                                                     alte Dateien in assets/ (upload.sh)
+python3 -m deploy freshness --status <status.json> --abruf <abruf.json>
+                                                    Frische pro Rat (ueberwachung.yml)
 
-Der Unterbefehl assets läuft im Job «upload» nur mit dem Ordner deploy/ und python3 ohne uv:
-deploy/ braucht darum nur die Standardbibliothek.
+Die Unterbefehle assets (Job «upload») und freshness (Überwachung) laufen nur mit deploy/
+(freshness dazu config/) und python3 ohne uv: deploy/ braucht darum nur die Standardbibliothek.
 """
 
 import argparse
 import json
+import os
 import sys
 import time
 from datetime import UTC, datetime
@@ -86,6 +89,11 @@ def main() -> int:
     a.add_argument("assets", type=Path, help="assets/ des aktuellen Stands")
     a.add_argument("--out", type=Path, required=True, help="neues Verzeichnis")
     a.add_argument("--now", type=int, default=None, help="Unix-Zeit (Standard: jetzt)")
+    w = sub.add_parser("freshness", help="Frische pro Rat: letzter fester Termin online?")
+    w.add_argument("--status", type=Path, required=True, help="data/status.json der Website")
+    w.add_argument("--abruf", type=Path, required=True, help="data/abruf.json der Website")
+    w.add_argument("--schedule", type=Path, default=SCHEDULE, help="config/schedule.yaml")
+    w.add_argument("--now", default=None, help="UTC-Zeit ISO (Standard: jetzt), für Tests")
     args = parser.parse_args()
 
     if args.command == "select":
@@ -166,7 +174,48 @@ def main() -> int:
         args.out.write_text(text, encoding="utf-8")
         if delete:
             print("\n".join(delete))
+    elif args.command == "freshness":
+        return _freshness(args, parser)
     return 0
+
+
+def _freshness(args, parser) -> int:
+    """Frische pro Rat (deploy/freshness.py). API über GH_TOKEN und GITHUB_REPOSITORY.
+
+    Ausgabe: eine Zeile pro Rat (für die Zusammenfassung), Befunde als ::error, Exit 1.
+    """
+    from .freshness import GitHub, check, load_settings
+
+    now = datetime.fromisoformat(args.now) if args.now else datetime.now(UTC)
+    if now.tzinfo is None:
+        parser.error("--now braucht eine Zeitzone, z. B. 2026-12-16T12:00:00+00:00")
+    try:
+        settings = load_settings(args.schedule)
+        status = json.loads(args.status.read_text("utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError) as error:
+        print(f"::error title=Frische::{error}")
+        return 1
+    try:
+        abruf = json.loads(args.abruf.read_text("utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError):
+        abruf = None
+    if not isinstance(status, dict) or not isinstance(abruf, dict):
+        what = "status.json" if not isinstance(status, dict) else "abruf.json"
+        print(f"::error title=Frische::{what} der Website nicht lesbar: Frische pro Rat unbekannt")
+        return 1
+    api = GitHub(
+        os.environ.get("GITHUB_REPOSITORY", ""),
+        os.environ.get("GH_TOKEN", ""),
+        os.environ.get("GITHUB_API_URL", "https://api.github.com"),
+    )
+    result = check(status, abruf, settings, now, api)
+    for line in result.lines:
+        print(line)
+    for warning in result.warnings:
+        print(f"::warning title=Frische::{warning}")
+    for error in result.errors:
+        print(f"::error title=Frische::{error}")
+    return 1 if result.errors else 0
 
 
 if __name__ == "__main__":
