@@ -32,6 +32,7 @@ from .checks import (
     MISSING,
     REJECTED,
     RELEASED,
+    TRANSLATION_STALE,
     KindRelease,
     ai_findings_as_rules,
     finding_overridden,
@@ -205,7 +206,10 @@ def _error_text(error: str | None, settings: TextSettings) -> str | None:
 
 
 def _why(record: dict, kind: str, kr: KindRelease, settings: TextSettings) -> list[str]:
-    """Gründe einer Sperre, deutsch: Befunde (review.labels) und weitere Gründe."""
+    """Gründe einer Sperre, deutsch: Befunde (review.labels) und weitere Gründe, beide aus
+    release_state. Ein Befund ai_check_outdated einer Textart, die keine KI-Prüfung braucht
+    (seit 0.19.5), sperrt nicht und fehlt darum; an seiner Stelle steht bei fälliger
+    Übersetzung translation_stale mit den Sprachen."""
     texts = record.get("texts") or {}
     base = settings.base_language
     missing = [lang for lang in settings.languages if not (texts.get(lang) or {}).get(kind)]
@@ -217,7 +221,12 @@ def _why(record: dict, kind: str, kr: KindRelease, settings: TextSettings) -> li
             if not (x["check"] == "missing_text" and (translation or kr.state == MISSING))
         }
     )
-    reasons = [settings.review_text("reasons", code) for code in kr.reasons]
+    reasons = [
+        settings.review_text("reasons", code).format(languages=", ".join(kr.stale))
+        if code == TRANSLATION_STALE
+        else settings.review_text("reasons", code)
+        for code in kr.reasons
+    ]
     if translation and kr.state == BLOCKED:
         reasons.append(
             settings.review_text("reasons", "translation_missing").format(

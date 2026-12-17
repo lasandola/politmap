@@ -1,8 +1,14 @@
 # Toleranzen der Prüfungen in checks/ (Thread Datenintegrität).
 # Ändern keine Kennzahl, nur wie streng die Nachrechnung vergleicht. Jede Änderung erhöht
 # die Version, und die Version steht im Prüfbericht.
+#
+# 1.1.0 KI-Texte (checks/texts.py) nach config/texts.yaml 0.19.5 (Entscheid K37): Eine Textart,
+#       deren Sprachen aus ai_check.blocking_languages gültig von Hand freigegeben sind (A(K)),
+#       braucht keine aktuelle KI-Prüfung, und ai_check_outdated sperrt sie nicht; dafür sperrt
+#       eine fällige Zielsprache ohne Freigabe von Hand (S(K), translation_stale). Toleranzen
+#       unverändert.
 
-version: "1.0.0"
+version: "1.1.0"
 
 tolerances:
   # Anteile: Der Export rundet manche Anteile auf 4 Stellen, die Abweichung daraus ist
