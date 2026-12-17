@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { type Session, loadSession } from './api'
 import { Editor } from './Editor'
 import { KiTexte, type Sent, type Translating } from './KiTexte'
+import { Status } from './Status'
 import type { Draft, UndoStep } from './kiModel'
 import { type View, viewOf, viewPath } from './view'
 
-// Zwei Ansichten in einem Editor: Seitentexte (die echte Website zum Anklicken) und KI-Texte
-// (Dashboard, /de/ki-texte/). Sitzung, Entwurf und gestartete Läufe der KI-Texte liegen hier,
+// Drei Ansichten in einem Editor: Seitentexte (die echte Website zum Anklicken), KI-Texte
+// (Dashboard, /de/ki-texte/) und Status (Betrieb, /de/status/). Sitzung, Entwurf und gestartete Läufe der KI-Texte liegen hier,
 // damit sie einen Wechsel der Ansicht überstehen; die Seitentexte halten ihren Stand selbst.
 export function EditorRoot() {
   const [view, setView] = useState<View>(() => viewOf(location.pathname))
@@ -38,9 +39,10 @@ export function EditorRoot() {
   }
 
   useEffect(() => {
-    document.title = view === 'ki' ? 'KI-Texte · Politmap Redaktion' : 'Politmap · Redaktion'
+    document.title = view === 'ki' ? 'KI-Texte · Politmap Redaktion' : view === 'status' ? 'Status · Politmap Redaktion' : 'Politmap · Redaktion'
   }, [view])
 
+  if (view === 'status') return <Status session={session} onSwitch={onSwitch} />
   return view === 'ki' ? (
     <KiTexte
       session={session}

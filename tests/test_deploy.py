@@ -583,6 +583,7 @@ def test_deploy_assets_cli_runs_with_deploy_folder_only(tmp_path):
 UPDATES = {
     "timezone": "Europe/Zurich",
     "duringSession": ["07:00", "13:30", "20:30"],
+    "outsideSession": {"isoWeekday": 1, "time": "07:00"},
     "checks": {"intervalMinutes": 15, "from": "08:00", "until": "23:00", "nightGraceMinutes": 90},
 }
 
@@ -612,6 +613,7 @@ def test_abruf_lists_running_sessions_with_last_vote():
         "generated": "2026-12-15T12:30:05+00:00",
         "timezone": "Europe/Zurich",
         "sessionTimes": ["07:00", "13:30", "20:30"],
+        "weekly": {"isoWeekday": 1, "time": "07:00"},
         "checks": UPDATES["checks"],
         "sessions": [
             {
