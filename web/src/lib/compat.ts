@@ -56,3 +56,10 @@ export { searchIndexOf } from './search.ts'
 // (ohne Laufzeit-Abhängigkeiten, für die Node-Tests). Fehlt das Feld (ältere Exporte), null; die
 // Startseite zeigt dann nur den Rat mit Feld, ohne beide den Abschnitt nicht.
 export { majoritySideOf } from './hub.ts'
+
+// KI-Texte von der unabhängigen Prüfung zurückgehalten (config/texts.yaml 0.20.0, docs/texte.md):
+// businesses[].texts.checks.withheldByChecks und businesses[].textsWithheldByChecks sind optional.
+// Eine Textart darunter ist gesperrt wie jede unter checks.withheld (lib/aiTexts.ts, withheldKinds);
+// mit textsWithheldByChecks fehlt texts, die Seite zeigt dann keinen KI-Text, wie ohne Text. Kein
+// eigener Hinweis, keine Codes auf der Seite. Ältere Exporte ohne die Felder laufen wie bisher.
+export { withheldKinds } from './aiTexts.ts'

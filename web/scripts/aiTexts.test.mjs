@@ -1,9 +1,10 @@
 // Probe für src/lib/aiTexts.ts: «von Menschen geprüft» pro Textart und Sprache, aus review.status
-// (ganzes Geschäft) oder review.kinds (Freigabe von Hand im Dashboard KI-Texte). Daten erfunden.
+// (ganzes Geschäft) oder review.kinds (Freigabe von Hand im Dashboard KI-Texte); gesperrte Textarten aus
+// checks.withheld und checks.withheldByChecks (config/texts.yaml 0.20.0). Daten erfunden.
 // Aufruf: npm test.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { aiReview, firstTeaser, isReviewed } from '../src/lib/aiTexts.ts'
+import { aiReview, aiSentences, aiTeaserText, aiTextsOf, firstTeaser, isReviewed, withheldKinds } from '../src/lib/aiTexts.ts'
 
 const s = (text) => ({ text, facts: [] })
 const texts = (review) => ({
@@ -73,4 +74,56 @@ test('firstTeaser: Kennzeichnung nach Teaser-Freigabe in der Sprache des Satzes'
   assert.deepEqual(firstTeaser(t, 'fr'), { text: 'Une phrase.', lang: 'fr', reviewed: false })
   // it ohne Teaser: deutscher Satz, gekennzeichnet nach Deutsch
   assert.deepEqual(firstTeaser(t, 'it'), { text: 'Ein Satz.', lang: 'de', reviewed: true })
+})
+
+// Export mit allen drei Textarten in de; checks nach Bedarf (gesperrte Textarten im Export leer oder,
+// zur Probe der Sicherung, mit Sätzen)
+const full = (checks) => ({
+  teaser: { de: [s('Ein Satz.')], fr: [], it: [] },
+  summary: { de: [s('Zusammenfassung.')], fr: [], it: [] },
+  summaryEasy: { de: [s('Einfach.')], fr: [], it: [] },
+  review: { status: 'unreviewed', date: null, languages: [] },
+  checks: { status: 'ok', aiCheck: true, warnings: [], ...checks },
+  generated: { date: '2026-12-10', model: 'x' },
+})
+
+test('withheldKinds: ältere Exporte ohne die Felder sperren nichts', () => {
+  assert.deepEqual([...withheldKinds(full({}))], [])
+  for (const kind of ['teaser', 'summary', 'summaryEasy']) assert.ok(aiSentences(full({}), kind, 'de'))
+  // andere Form: nichts gesperrt statt Absturz
+  assert.deepEqual([...withheldKinds(full({ withheld: 'summary', withheldByChecks: ['summary'] }))], [])
+  assert.deepEqual([...withheldKinds(full({ withheldByChecks: null }))], [])
+  assert.deepEqual([...withheldKinds({ ...full({}), checks: undefined })], [])
+})
+
+test('withheldKinds: checks.withheld und checks.withheldByChecks zusammen', () => {
+  const t = full({ status: 'warn', withheld: ['summary', 'summaryEasy'], withheldByChecks: { summary: ['text_quote_not_found'] } })
+  assert.deepEqual([...withheldKinds(t)].sort(), ['summary', 'summaryEasy'])
+  assert.deepEqual([...withheldKinds(full({ withheldByChecks: { summaryEasy: ['person_name'] } }))], ['summaryEasy'])
+})
+
+test('aiSentences: von checks zurückgehaltene Textart erscheint in keiner Sprache, der Rest wie sonst', () => {
+  // wie im Export: gesperrte Textart leer
+  const t = full({ status: 'warn', withheld: ['summary'], withheldByChecks: { summary: ['text_quote_not_found'] } })
+  t.summary = { de: [], fr: [], it: [] }
+  for (const lang of ['de', 'fr', 'it']) {
+    assert.equal(aiSentences(t, 'summary', lang), null)
+    assert.deepEqual(aiSentences(t, 'summaryEasy', lang)?.lang, 'de')
+    assert.equal(firstTeaser(t, lang)?.text, 'Ein Satz.')
+  }
+  // Sicherung: auch mit Sätzen (Export von Hand geändert) nicht gezeigt, auch nicht als Rückfall auf Deutsch
+  const withText = full({ withheldByChecks: { summaryEasy: ['person_name'] } })
+  for (const lang of ['de', 'fr', 'it']) assert.equal(aiSentences(withText, 'summaryEasy', lang), null)
+  assert.ok(aiSentences(withText, 'summary', 'fr'))
+  // Teaser darunter (gehört nach textsWithheldByChecks): kein Teaser
+  const teaser = full({ withheldByChecks: { teaser: ['person_name'] } })
+  assert.equal(firstTeaser(teaser, 'de'), null)
+  assert.equal(aiTeaserText({ texts: teaser }, 'de'), '')
+})
+
+test('textsWithheldByChecks: Geschäft ohne texts zeigt keinen KI-Text, wie ohne Text', () => {
+  const business = { id: 1, textsWithheldByChecks: { teaser: ['person_name'], summary: ['person_name'] } }
+  assert.equal(aiTextsOf(business), undefined)
+  for (const lang of ['de', 'fr', 'it']) assert.equal(aiTeaserText(business, lang), '')
+  assert.equal(firstTeaser(aiTextsOf(business), 'de'), null)
 })
