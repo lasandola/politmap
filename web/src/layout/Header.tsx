@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DocIcon, HemiIcon, ListIcon, OverviewIcon, SearchIcon } from '../icons/nav'
 import { LANGS, catalogs, useI18n } from '../i18n'
 import { sectionPath, withLang } from '../lib/route'
@@ -25,7 +25,7 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
     { key: 'businesses', href: businessesHref, label: m.nav.businesses },
     { key: 'votes', href: votesHref, label: m.nav.votes },
   ]
-  // Höhe des Kopfs für die fixierte Auswahl darunter (--header-h)
+  // Höhe des Kopfs (--header-h) für Sprungziele (scroll-padding), Inhaltsverzeichnisse und Suchfeld
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -35,12 +35,33 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+  // Kopf klebt auf allen Breiten oben (Sar, 17.12.2026). Ganz oben steht die Navigation ohne eigene
+  // Fläche auf dem Rot; sobald die Seite gescrollt ist (is-stuck), malt der Kopf kein Rot mehr und nur
+  // die Navigation schwebt als Glas-Pille (styles.css, «Kopf und Statusleiste»).
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    let frame = 0
+    const check = () => {
+      frame = 0
+      setStuck(window.scrollY > 0)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    check()
+    window.addEventListener('scroll', schedule, { passive: true })
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+    }
+  }, [])
   return (
-    <header className="site-header" ref={ref}>
+    <header className={stuck ? 'site-header is-stuck' : 'site-header'} ref={ref}>
       <a className="skip-link" href="#main">
         {m.skipToContent}
       </a>
-      {/* Kopf ohne eigene Fläche auf dem roten Verlauf (Sar, 17.12.2026): Logo, Menü, Suche, Sprachen, Thema */}
+      {/* Kopf ohne eigene Fläche auf dem roten Verlauf, gescrollt als Glas-Pille (Sar, 17.12.2026):
+          Logo, Menü, Suche, Sprachen, Thema */}
       <div className="wrap">
         <div className="site-pill">
         <div className="brand-group">

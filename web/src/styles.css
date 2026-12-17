@@ -220,8 +220,9 @@ button { font: inherit; color: inherit; }
 .app-body { min-height: 100vh; display: flex; flex-direction: column; }
 .app-body > * { flex: none; width: 100%; min-width: 0; }
 
-/* Kopf: roter Verlauf (Marke) mit weisser Schrift. Farben nur an den Teilen
-   selbst, nicht vererbt: das Suchfeld klappt eine weisse Trefferliste auf, die ihre eigenen Farben trägt. */
+/* Kopf: roter Verlauf (Marke) mit weisser Schrift, klebt oben (gescrollt als Glas-Pille, Block «Kopf
+   und Statusleiste»). Farben nur an den Teilen selbst, nicht vererbt: das Suchfeld klappt eine weisse
+   Trefferliste auf, die ihre eigenen Farben trägt. */
 .site-header { background: var(--brand-from) var(--brand); position: sticky; top: 0; z-index: 20; }
 .site-header .wrap { padding-block: 12px; }
 .site-pill { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
@@ -255,14 +256,16 @@ button { font: inherit; color: inherit; }
 .theme-toggle:hover { background: rgb(255 255 255 / 14%); }
 .lang-switch a[aria-current='true'] { font-weight: 700; color: var(--on-brand); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 /* Auswahlbereich */
-/* Fixiert unter dem Kopf, weil die Auswahl alle Grafiken darunter bestimmt (7.12.2026).
-   Gleiche Höhe fixiert und nicht fixiert, sonst springt der Inhalt. Offen und fixiert: höchstens
-   so hoch wie das Fenster, mit eigenem Scrollbalken. */
-/* Sprungziele und Tastaturfokus landen unter dem fixierten Kopf und der fixierten Auswahl, nicht
-   darunter verdeckt (WCAG 2.4.11, Konzeptprüfung PR 79, F3). --scope-h gibt es nur auf der Bilanz. */
-html { scroll-padding-top: calc(var(--header-h, 64px) + var(--scope-h, 0px) + 16px); }
+/* Scrollt mit der Seite: oben klebt nur der Kopf (Sar, 17.12.2026). Offen höchstens so hoch wie
+   das Fenster unter Kopf und Band (--scope-h, layout/ScopePanel.tsx), mit eigenem Scrollbalken. */
+/* Sprungziele und Tastaturfokus landen unter dem klebenden Kopf, nicht darunter verdeckt
+   (WCAG 2.4.11, Konzeptprüfung PR 79, F3), auf allen Breiten. */
+html { scroll-padding-top: calc(var(--header-h, 64px) + 16px); }
+/* Teile des klebenden Kopfs selbst nicht verschieben: Sonst scrollt der Fokus im Kopf (Tab) die Seite
+   wegen des Abstands oben jedes Mal ein Stück zurück. Der negative Rand hebt ihn für sie auf. */
+.site-header * { scroll-margin-top: calc(-1 * var(--header-h, 64px) - 16px); }
 /* Schmales Band (neue Vision): Rat | Zeitraum | Thema, Felder darunter auf Abruf */
-.scope { position: sticky; top: var(--header-h, 0px); z-index: 15; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.scope { position: relative; z-index: 15; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .scope-wait { position: static; height: 63px; }
 @media (max-width: 640px) { .scope-wait { height: 59px; } }
 .scope-row { position: relative; display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; padding-block: 10px; }
@@ -810,10 +813,7 @@ button.mrow:hover { background: var(--surface); }
 
 @media (max-width: 640px) {
   :root { --gutter: 16px; }
-  .site-header { position: static; }
   .site-nav a { padding: 8px 12px; }
-  html { scroll-padding-top: calc(var(--scope-h, 0px) + 16px); }
-  .scope { top: 0; }
   /* Schmales Band in einer Zeile, seitlich verschiebbar; «Link kopieren» nur am Desktop, das Muster bleibt */
   .scope-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; gap: 8px; }
   .scope-row::-webkit-scrollbar { display: none; }
@@ -936,7 +936,7 @@ main.page.doc { gap: 56px; padding-block: 64px 96px; }
 .doc-tiles dd.doc-tile-note { font: 400 13px/1.5 var(--sans); letter-spacing: 0; color: var(--sec); }
 
 .doc-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 64px; align-items: start; }
-.doc-toc { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 10px; }
+.doc-toc { position: sticky; top: calc(var(--header-h, 76px) + 16px); display: flex; flex-direction: column; gap: 10px; }
 .doc-toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-left: 1px solid var(--rule); }
 .doc-toc a { display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 2px solid transparent; font: 400 13.5px/1.35 var(--sans); color: var(--sec); text-decoration: none; }
 .doc-toc a:hover { color: var(--ink); }
@@ -1968,7 +1968,7 @@ main.page.workshop { gap: 32px; padding-block: 40px 96px; }
 .workshop h1 { margin: 8px 0 0; font: var(--fw-title) 44px/1.1 var(--serif); letter-spacing: -0.015em; }
 .ws-lead { margin: 12px 0 0; max-width: 680px; font: 400 18px/1.55 var(--sans); color: var(--sec); }
 .ws-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; align-items: start; }
-.ws-toc { position: sticky; top: calc(var(--header-h, 64px) + var(--scope-h, 0px) + 16px); }
+.ws-toc { position: sticky; top: calc(var(--header-h, 76px) + 16px); }
 .ws-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
 .ws-toc a { display: block; padding: 6px 12px; font: 400 14px/1.35 var(--sans); color: var(--sec); text-decoration: none; }
 .ws-toc a:hover { color: var(--ink); }
@@ -3558,7 +3558,6 @@ main.page.business-page { gap: 44px; padding-block: 28px 72px; }
 /* Auswahlband (Zeitraum, Thema) auf Seiten mit rotem Kopf: Teil des Kopfs, gleiche Fläche wie sein
    Anfang, Bedienung wie auf Rot. Das aufgeklappte Feld ist eine weisse Karte mit normalen Farben. */
 .scope.on-brand { background: var(--brand-from); border-bottom-color: transparent; }
-.scope.on-brand.stuck { border-bottom-color: var(--on-brand-faint); }
 .scope.on-brand .scope-row .segmented { background: rgb(255 255 255 / 16%); border-color: var(--on-brand-faint); }
 .scope.on-brand .scope-row .segmented :is(a, button, span) { color: var(--on-brand); }
 .scope.on-brand .scope-row .segmented :is(.current, [aria-current='page']) { background: #ffffff; color: var(--cornflower); }
@@ -5182,8 +5181,8 @@ main.page.home { background: var(--surface); }
 /* ---- Kopf und Statusleiste (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026) ----------------------
    Kopf, Statusleiste und roter Seitenkopf malen einen gemeinsamen Verlauf: jede Fläche ihren
    Ausschnitt einer Fläche von --brand-box Höhe (lib/useBrandBox.ts misst sie). Die Navigation steht
-   ohne eigene Fläche direkt auf dem Rot, bündig mit dem Inhalt (Sar, 17.12.2026); darunter der
-   Datenstand als kleine Glas-Kapsel. Ohne backdrop-filter oder mit reduzierter Transparenz: volle
+   ohne eigene Fläche direkt auf dem Rot, bündig mit dem Inhalt, und schwebt gescrollt als Glas-Pille
+   (Sar, 17.12.2026); darunter der Datenstand als kleine Glas-Kapsel. Ohne backdrop-filter oder mit reduzierter Transparenz: volle
    Fläche statt Glas. */
 :root {
   --hdr-h: 92px; --top-h: 140px; --brand-box: 640px;
@@ -5217,8 +5216,32 @@ main.page.home { background: var(--surface); }
   --st-now: #f07a85;
   --tabbar-glass: rgb(28 28 28 / 78%);
 }
-.site-header { background: var(--brand-from) var(--brand) 0 0 / 100% var(--brand-box) no-repeat; }
-.site-pill { flex-wrap: nowrap; min-height: 60px; padding: 0; }
+/* Kopf klebt auf allen Breiten oben (Sar, 17.12.2026). Ganz oben wie bisher: Navigation ohne Fläche
+   auf dem Rot. Gescrollt (.is-stuck, layout/Header.tsx) malt der Kopf kein Rot mehr, nur die
+   Navigation schwebt als Glas-Pille, rot getönt, damit Weiss über weissem wie dunklem Inhalt lesbar
+   bleibt (Weiss zur Pille über Weiss: hell 8.0:1, dunkel 9.2:1). Die Pille wächst nach aussen
+   (--pill-x, Rand eingerechnet): Ihr Inhalt springt beim Wechsel nicht. Neben der Pille gehen Klicks
+   auf den Inhalt durch. Sonst klebt nichts oben: Statusleiste und Auswahlband scrollen weg. */
+.site-header { --pill-x-start: 22px; --pill-x-end: 10px; background: var(--brand-from) var(--brand) 0 0 / 100% var(--brand-box) no-repeat; }
+.site-pill {
+  flex-wrap: nowrap; min-height: 60px; padding: 0 calc(var(--pill-x-end) - 1px) 0 calc(var(--pill-x-start) - 1px);
+  margin-inline: calc(-1 * var(--pill-x-start)) calc(-1 * var(--pill-x-end));
+  border: 1px solid transparent; border-radius: var(--r-pill);
+  transition: background-color var(--motion-feedback) var(--ease-out), border-color var(--motion-feedback) var(--ease-out),
+    box-shadow var(--motion-feedback) var(--ease-out);
+}
+.site-header.is-stuck { background: transparent; pointer-events: none; }
+.site-header.is-stuck :is(.site-pill, .tabbar, .skip-link) { pointer-events: auto; }
+.site-header.is-stuck .site-pill {
+  background: var(--brand-from); border-color: var(--glass-line); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+}
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .site-header.is-stuck .site-pill { background: color-mix(in srgb, var(--brand-from) 82%, transparent); }
+}
+/* Suchfeld auf der Glas-Pille dunkler, Platzhalter heller: über Weiss mindestens 4.5:1 (hell 4.9:1) */
+.site-header.is-stuck .site-search { background: rgb(255 255 255 / 12%); }
+.site-header.is-stuck .site-search input::placeholder { color: rgb(255 255 255 / 85%); }
 .site-pill > .site-nav { flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; }
 .stand-bar { background: var(--brand-from) var(--brand) 0 calc(-1 * var(--hdr-h)) / 100% var(--brand-box) no-repeat; }
 .stand-bar > .wrap { display: flex; padding-top: 14px; }
@@ -5234,10 +5257,15 @@ main.page.home { background: var(--surface); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li { background: rgb(255 255 255 / 14%); }
 }
+/* Glas-Pille ohne backdrop-filter: fast deckend (ohne color-mix ganz deckend, siehe oben) */
+@supports (not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))) and (background: color-mix(in srgb, red 50%, transparent)) {
+  .site-header.is-stuck .site-pill { background: color-mix(in srgb, var(--brand-from) 95%, transparent); }
+}
 @media (prefers-reduced-transparency: reduce) {
   .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li {
     background: var(--brand-from); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-color: var(--on-brand-faint);
   }
+  .site-header.is-stuck .site-pill { background: var(--brand-from); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .tabbar { background: var(--surface) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 /* Mittlere Breiten: Kopf bleibt einzeilig; Pilot-Plakette nur am breiten Desktop ab 1201 px, auch
@@ -5257,6 +5285,7 @@ main.page.home { background: var(--surface); }
   .site-header .header-tools { gap: 4px; }
 }
 @media (max-width: 640px) {
+  .site-header { --pill-x-start: 10px; --pill-x-end: 10px; }
   .site-pill { min-height: 56px; gap: 8px; }
   .site-pill .pilot-badge { display: none; }
   .stand-bar > .wrap { padding-top: 12px; padding-inline: 16px; }

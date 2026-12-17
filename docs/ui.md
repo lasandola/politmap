@@ -38,11 +38,15 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Logo «Kippender Sitz»: Wortmarke mit punktlosem ı und farbigem Punkt, auf Weiss Cornflower, auf Rot Tacha.
 - Lila nur für «Kurz erklärt» (Häppchen und ihre Bilder).
 - Kopf auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026; ohne Fläche seit 17.12.2026): Navigation
-  ohne eigene Fläche direkt auf dem roten Verlauf, bündig mit dem Inhalt (60 px hoch, am Handy 56 px), darunter die Statusleiste mit
+  ohne eigene Fläche direkt auf dem roten Verlauf, bündig mit dem Inhalt (60 px hoch, am Handy 56 px). Der Kopf klebt auf
+  allen Breiten oben (17.12.2026): Gescrollt malt er kein Rot mehr, nur die Navigation schwebt als Glas-Pille (Rot
+  `--brand-from` 82 %, Unschärfe, weisse Linie 22 %), die nach aussen wächst, damit ihr Inhalt nicht springt; daneben
+  gehen Klicks auf den Inhalt durch. Die aktuelle Seite trägt im Menü die weisse Pille, am Handy die Farbe in der
+  Tab-Leiste. Sonst klebt nichts oben. Darunter die Statusleiste mit
   dem Datenstand als kleine Glas-Kapsel (`.stand-bar`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin).
   Kopf, Leiste und roter Seitenkopf malen einen gemeinsamen Verlauf (`lib/useBrandBox.ts`, keine Kante). Am Handy die
-  Tab-Leiste als schwebendes Glas (12 px vom Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` und bei
-  `prefers-reduced-transparency` volle Flächen. Pilot-Plakette im Kopf erst ab 1201 px. Daten bleiben auf Weiss.
+  Tab-Leiste als schwebendes Glas (12 px vom Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` (Glas-Pille 95 %)
+  und bei `prefers-reduced-transparency` volle Flächen. Pilot-Plakette im Kopf erst ab 1201 px. Daten bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
   darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
@@ -51,8 +55,8 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
   `layout/ScopePills.tsx`, Tafeln DSSession, DSRat, 16.12.2026); ein Auswahlband über dem Kopf nur noch
   in der Werkstatt und der Abstimmungsliste der Legislatur.
 - Hell/Dunkel: Schalter im Kopf, sonst gespeicherte Wahl, sonst System. `?theme=` für Einbettungen.
-- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf am Desktop sticky, Auswahlband (wo es
-  noch steht) sticky darunter, eine offene Auswahl klappt beim Scrollen ein (A27, A28). Übergänge und
+- Feine Linien (`--rule`), Pillen-Knöpfe und -Segmente, Kopf auf allen Breiten sticky, das Auswahlband (wo es
+  noch steht) scrollt mit der Seite (17.12.2026), eine offene Auswahl klappt beim Scrollen ein (A27, A28). Übergänge und
   Bewegung nach dem Abschnitt «Bewegung».
 
 ## Fraktionen
