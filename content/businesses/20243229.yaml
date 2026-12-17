@@ -1,0 +1,261 @@
+# KI-Texte zu Geschäft 24.3229, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243229
+number: '24.3229'
+title:
+  de: Bundesausgaben im Inland priorisieren, um Kürzungen der schwach gebundenen Ausgaben zu vermeiden
+  fr: Prioriser les dépenses fédérales à l'interne du pays afin de ne pas mettre en danger les dépenses faiblement liées
+  it: Stabilire un ordine di priorità per le uscite federali in Svizzera al fine di non pregiudicare le uscite con un debole grado di vincolo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat eine Prüfung zur Priorisierung von Bundesausgaben im Inland.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, ob Bundesausgaben in einer Prioritätenreihenfolge geordnet werden sollten, um Kürzungen bei schwach gebundenen Ausgaben im Inland zu verhindern.
+      facts: [f1]
+    - text: Laut Begründung sollen Ausgaben im Ausland hinter den gebundenen und den im Inland schwach gebundenen Ausgaben stehen, da Bereiche wie Bildung, Forschung, Armee und Landwirtschaft einem grossen Spardruck ausgesetzt sein werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Prüfung der Bundesausgaben.
+      facts: [f1]
+    - text: Ausgaben im Inland sollen Vorrang haben.
+      facts: [f1]
+    - text: Laut Begründung sollen so Kürzungen bei Bildung, Forschung, Armee und Landwirtschaft verhindert werden.
+      facts: [f1, f2]
+    - text: Laut Begründung sollen Ausgaben im Ausland erst danach kommen.
+      facts: [f3]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner la priorisation des dépenses fédérales à l'interne du pays.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner si les dépenses fédérales devraient être classées selon un ordre de priorité afin d'éviter des coupes dans les dépenses faiblement liées à l'interne du pays.
+      facts: [f1]
+    - text: Selon le développement, les dépenses à l'étranger devraient être placées après les dépenses liées et les dépenses faiblement liées à l'intérieur des frontières, car des secteurs comme la formation, la recherche, la défense et l'agriculture seront soumis à une forte pression d'économies.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un examen des dépenses fédérales.
+      facts: [f1]
+    - text: Les dépenses à l'interne du pays doivent être prioritaires.
+      facts: [f1]
+    - text: Selon le développement, cela doit éviter des coupes dans la formation, la recherche, la défense et l'agriculture.
+      facts: [f1, f2]
+    - text: Selon le développement, les dépenses à l'étranger doivent venir après.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter le postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare la prioritarizzazione delle uscite federali in Svizzera.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare se le uscite federali debbano essere ordinate secondo un ordine di priorità, al fine di evitare riduzioni delle uscite con un debole grado di vincolo in Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, le uscite all'estero dovrebbero essere subordinate alle uscite vincolate e a quelle con un debole grado di vincolo in Svizzera, poiché settori come l'educazione, la ricerca, la difesa e l'agricoltura saranno sottoposti a una forte pressione per il risparmio.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un esame delle uscite federali.
+      facts: [f1]
+    - text: Le uscite in Svizzera dovrebbero avere la priorità.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò serve a evitare riduzioni per educazione, ricerca, difesa e agricoltura.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, le uscite all'estero dovrebbero venire dopo.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob die Bundesausgaben in einer bestimmten Prioritätenreihenfolge geordnet werden sollten, um Kürzungen bei schwach gebundenen Ausgaben im Inland zu verhindern.
+  quote: 'Um Kürzungen der schwach gebundenen Ausgaben (wie Bildung, Forschung, Armee oder Landwirtschaft) zu vermeiden, wird der Bundesrat beauftragt, zu prüfen, ob es nicht sinnvoll wäre, die Bundesausgaben wie folgt zu priorisieren: die gebundenen Ausgaben, die im Inland schwach gebundenen Ausgaben und die im Ausland schwach gebundenen Ausgaben'
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Bildung, Forschung, Armee und Landwirtschaft aufgrund der Finanzlage des Bundes einem grossen Spardruck ausgesetzt sein werden.
+  quote: 'Da fast zwei Drittel der Gesamtausgaben des Bundes stark gebunden sind, wird der Druck auf die restlichen, d. h. die schwach gebundenen Ausgaben, zunehmen: Die Bildung, Forschung, Armee und Landwirtschaft werden einem grossen Spardruck ausgesetzt sein.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen Ausgaben im Ausland in der Prioritätenliste hinter den gebundenen und den im Inland schwach gebundenen Ausgaben stehen.
+  quote: Vielmehr geht es darum, sie in der Prioritätenreihenfolge nach den gebundenen und den im Inland schwach gebundenen Ausgaben zu platzieren.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hat eine externe Expertengruppe beauftragt, bis im Spätsommer 2024 Massnahmenvorschläge zur Beseitigung der strukturellen Defizite im Bundeshaushalt zu unterbreiten.
+  quote: Dazu hat er am 8. März 2024 eine fünfköpfige externe Expertengruppe beauftragt, ihm bis im Spätsommer Massnahmenvorschläge zur Beseitigung der strukturellen Defizite im Bundeshaushalt zu unterbreiten.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 66d47e630ad2
+    kindHashes:
+      teaser: 0ae9a561ed19
+      summary: 256607377fdd
+      summaryEasy: dc0a56b76dfc
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6396
+      outputTokens: 1393
+      seconds: 8.1
+      calls: 3
+      chf: 0.008017
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«défense»: Der deutsche Satz sagt ''Armee'', nicht ''Verteidigung'''
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«défense»: Der deutsche Satz sagt ''Armee'', nicht ''Verteidigung'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«settori come l''educazione, la ricerca, la difesa e l''agricoltura»: Der deutsche Satz nennt keine Sektoren, die dem Spardruck ausgesetzt sein werden; die italienische Übersetzung ergänzt diese konkreten Bereiche, die erst später im summaryEasy stehen.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a7e56a6572ea6391
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243229
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11024
+    outputTokens: 1649
+    seconds: 18.9
+    calls: 5
+    chf: 0.002864
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

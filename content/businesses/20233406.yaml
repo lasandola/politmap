@@ -1,0 +1,252 @@
+# KI-Texte zu Geschäft 23.3406, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233406
+number: '23.3406'
+title:
+  de: Kein künstliches Ende der Kostenbefreiung für alle mit der Mutterschaft in direktem Zusammenhang stehenden Leistungen
+  fr: Prestations en rapport direct avec la maternité. Pas de fin artificielle de l'exonération de la participation aux coûts
+  it: Non porre fine artificialmente all'esenzione dalla partecipazione ai costi per tutte le prestazioni direttamente legate alla maternità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Leistungen im Zusammenhang mit Mutterschaft bis maximal ein Jahr nach der Geburt kostenfrei sind.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Änderung des KVG, damit gesundheitliche Probleme im direkten Zusammenhang mit Mutterschaft oder Geburt bis maximal ein Jahr nach der Geburt von der Kostenbeteiligung befreit sind.
+      facts: [f1]
+    - text: Laut Begründung endet die Kostenbefreiung derzeit 56 Tage nach der Geburt.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass die Begrenzung auf acht Wochen durch die physiologische Erholungszeit begründet sei und ein Beleg für den Zusammenhang mit der Zeit schwieriger werde.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Gesundheitliche Probleme nach einer Geburt sollen bis maximal ein Jahr lang kostenfrei sein.
+      facts: [f1]
+    - text: Laut Begründung endet diese Kostenbefreiung nach 56 Tagen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les prestations liées à la maternité soient gratuites jusqu'à un an après l'accouchement.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la LAMal afin que les problèmes de santé en rapport direct avec la maternité ou l'accouchement soient exonérés de la participation aux coûts jusqu'à un an au maximum après l'accouchement.
+      facts: [f1]
+    - text: Selon le développement, l'exonération de la participation aux coûts prend actuellement fin 56 jours après l'accouchement.
+      facts: [f2]
+    - text: Le Conseil fédéral argumente que la limitation à huit semaines est justifiée par le temps de récupération physiologique et qu'il devient plus difficile de prouver le lien avec le temps.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut modifier la loi.
+      facts: [f1]
+    - text: Les problèmes de santé après l'accouchement seraient gratuits pendant un an maximum.
+      facts: [f1]
+    - text: Selon le développement, cette exonération finit après 56 jours.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che le prestazioni legate alla maternità siano gratuite fino a un anno dopo il parto.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica della LAMal affinché i problemi di salute in relazione diretta con la maternità o il parto siano esentati dalla partecipazione ai costi fino a un anno dopo il parto.
+      facts: [f1]
+    - text: Secondo la motivazione, l'esenzione dalla partecipazione ai costi termina attualmente 56 giorni dopo il parto.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che la limitazione a otto settimane sia motivata dal periodo di recupero fisiologico e che diventi più difficile provare il nesso causale con il passare del tempo.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge.
+      facts: [f1]
+    - text: I problemi di salute dopo il parto dovrebbero essere gratuiti per un anno.
+      facts: [f1]
+    - text: Secondo la motivazione, l'esenzione dai costi finisce dopo 56 giorni.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des KVG, damit gesundheitliche Probleme im direkten Zusammenhang mit Mutterschaft oder Geburt bis maximal ein Jahr nach der Geburt von der Kostenbeteiligung befreit sind.
+  quote: Gesundheitliche Probleme, die in direktem Zusammenhang mit Mutterschaft/Geburt stehen, sind bis maximal ein Jahr nach der Geburt von der Kostenbeteiligung befreit.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Kostenbefreiung für Leistungen bei Mutterschaft bereits 56 Tage nach der Geburt endet.
+  quote: Heute endet die Kostenbefreiung für Leistungen bei Mutterschaft 56 Tage nach der Geburt.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Begrenzung auf acht Wochen durch die physiologische Erholungszeit nach der Niederkunft begründet.
+  quote: Die Begrenzung auf acht Wochen ist durch die physiologische Erholungszeit nach der Niederkunft begründet, die in der Regel sechs bis acht Wochen dauert.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass es mit der Zeit schwieriger werde, den direkten Zusammenhang zwischen gesundheitlichen Problemen und der Schwangerschaft oder Niederkunft zu belegen.
+  quote: Es ist oft nicht möglich, und mit fortschreitender Zeit immer schwieriger, zu belegen, welche gesundheitlichen Probleme in direktem Zusammenhang mit einer Schwangerschaft oder Niederkunft stehen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 614ceb389a0c
+    kindHashes:
+      teaser: 48e7847acf21
+      summary: e595c5f5726a
+      summaryEasy: d48222ce0ff4
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 7084
+      outputTokens: 1503
+      seconds: 13.9
+      calls: 4
+      chf: 0.008759
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«qu''il devient plus difficile de prouver le lien avec le temps»: Der deutsche Satz sagt, ein Beleg für den Zusammenhang werde schwieriger, nicht dass es schwieriger werde, den Zusammenhang mit der Zeit zu beweisen.'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«après l''accouchement»: Der deutsche Satz sagt ''nach einer Geburt'', was allgemeiner ist; die französische Übersetzung fügt spezifisch ''après l''accouchement'' (nach der Entbindung) hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«diventi più difficile provare il nesso causale»: Der deutsche Satz sagt, ein Beleg für den Zusammenhang werde mit der Zeit schwieriger; die Übersetzung fügt hinzu, dass es um den Nachweis des Kausalzusammenhangs geht («provare il nesso causale»), was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«dopo il parto»: Der deutsche Satz sagt ''nach einer Geburt'', die Übersetzung fügt ''dopo il parto'' hinzu, was im Deutschen nicht explizit steht.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2170bf70e707368f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233406
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11107
+    outputTokens: 1401
+    seconds: 19.3
+    calls: 5
+    chf: 0.002782
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

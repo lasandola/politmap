@@ -1,0 +1,261 @@
+# KI-Texte zu Geschäft 24.3396, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243396
+number: '24.3396'
+title:
+  de: Weiterbetrieb des Tiger F-5
+  fr: Maintien des F-5 Tiger
+  it: Mantenimento degli F-5 Tiger
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über den Weiterbetrieb der Tiger F-5 Kampfflugzeuge.
+      facts: [f1]
+    summary:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über den Weiterbetrieb der Tiger F-5 Kampfflugzeuge.
+      facts: [f1]
+    - text: Der Bericht soll Varianten wie den Weiterbetrieb als Red Air für Zieldarstellung und Luft-Luft-Schiessen aufzeigen.
+      facts: [f2]
+    - text: Zudem soll der Mehrwert dieser Varianten für sicherheitspolitische Partner der Luftwaffe im Rahmen der militärischen Kooperation dargelegt werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über den Weiterbetrieb der Tiger F-5 Kampfflugzeuge.
+      facts: [f1]
+    - text: Der Bericht soll verschiedene Möglichkeiten zeigen.
+      facts: [f2]
+    - text: Ein Beispiel ist der Einsatz als Red Air für Übungen.
+      facts: [f2, f4]
+    - text: Der Bericht soll auch den Nutzen für Partnerstaaten aufzeigen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le maintien des avions de combat F-5 Tiger.
+      facts: [f1]
+    summary:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le maintien des avions de combat F-5 Tiger.
+      facts: [f1]
+    - text: Le rapport doit présenter des variantes telles que le maintien en missions Red Air pour les représentations de cibles et les tirs air-air.
+      facts: [f2]
+    - text: En outre, la valeur ajoutée de ces variantes pour les partenaires de la force aérienne sur le plan de la politique de sécurité, dans le cadre de la coopération militaire, doit être exposée.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur le maintien des avions F-5 Tiger.
+      facts: [f1]
+    - text: Le rapport doit montrer différentes possibilités.
+      facts: [f2]
+    - text: Un exemple est l'utilisation comme Red Air pour des exercices.
+      facts: [f2, f4]
+    - text: Le rapport doit aussi montrer l'utilité pour les États partenaires.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul mantenimento dei velivoli da combattimento F-5 Tiger.
+      facts: [f1]
+    summary:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul mantenimento dei velivoli da combattimento F-5 Tiger.
+      facts: [f1]
+    - text: Il rapporto deve illustrare varianti come il mantenimento in qualità di Red Air per la rappresentazione di obiettivi e i tiri aria-aria.
+      facts: [f2]
+    - text: Inoltre deve essere esposto il valore aggiunto di queste varianti per i partner della politica di sicurezza della Forze aeree nell'ambito della cooperazione militare.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede al Consiglio federale un rapporto sugli F-5 Tiger.
+      facts: [f1]
+    - text: Il rapporto deve mostrare diverse possibilità.
+      facts: [f2]
+    - text: Un esempio è l'impiego come Red Air per esercitazioni.
+      facts: [f2, f4]
+    - text: Il rapporto deve mostrare anche il beneficio per gli Stati partner.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über den Weiterbetrieb der Tiger F-5 Kampfflugzeuge vorlegen.
+  quote: Der Bundesrat wird beauftragt, aufgrund des Parlamentsentscheides «keine Ausserdienststellung der Tiger F-5», einen Bericht über den Weiterbetrieb der Tiger F-5 Kampfflugzeuge zu präsentieren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Bericht sollen verschiedene Varianten wie der Weiterbetrieb als Red Air für Zieldarstellung und Luft-Luft-Schiessen aufgezeigt werden.
+  quote: Darin sollen verschiedene Varianten, zum Beispiel der Weiterbetrieb als Red Air (Zieldarstellung, Luft-Luft-Schiessen etc.) aufgezeigt werden.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll den Mehrwert der Varianten für sicherheitspolitische Partner der Luftwaffe im Rahmen der militärischen Kooperation aufzeigen.
+  quote: Auch soll der Bericht aufzeigen, welchen Mehrwert die einzelnen Varianten für sicherheitspolitische Partner der Luftwaffe im Rahmen der militärischen Kooperation hätte
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Als Beispiel für den Mehrwert wird die Nutzung der Flugzeuge als Red Air bei internationalen Übungen oder die Vermietung an Partnerstaaten genannt.
+  quote: dass die Schweiz als aktiven Beitrag die Nutzung der Tiger F-5 als Red Air bei gemeinsamen (internationalen) Übungen anbieten könnte oder diese Flugzeige an befreundete Partnerstaaten für Übungen vermieten/ zur Verfügung stellen könnte.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: df86e9e9719e
+    kindHashes:
+      teaser: 34815f17f3e5
+      summary: cac9d75e777a
+      summaryEasy: 89664dd48a9e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6017
+      outputTokens: 1404
+      seconds: 9.9
+      calls: 3
+      chf: 0.007822
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les représentations de cibles et les tirs air-air»: Der deutsche Satz sagt nur ''Zieldarstellung und Luft-Luft-Schiessen'', nicht dass die Red Air für diese Aufgaben eingesetzt wird; die Übersetzung fügt ''en missions'' und konkretisiert die Zuordnung anders als im Deutschen'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«les partenaires de la force aérienne»: Der deutsche Satz sagt ''sicherheitspolitische Partner der Luftwaffe'', die Übersetzung sagt ''partenaires de la force aérienne'' (Partner der Luftwaffe), also ohne ''sicherheitspolitisch'''
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pour des exercices»: Der deutsche Satz sagt ''für Übungen'' nicht; er sagt nur ''für Zieldarstellung und Luft-Luft-Schiessen'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:23:00+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:6ec03febd084201c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243396
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8157
+    outputTokens: 1417
+    seconds: 18.0
+    calls: 5
+    chf: 0.002198
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

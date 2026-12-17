@@ -182,6 +182,18 @@ checks:
     text: summary
     sentence: 2
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «SEM»'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «SEM» ohne Vollname davor'
   ai:
     model:
       key: kimi-k2.6

@@ -1,0 +1,235 @@
+# KI-Texte zu Geschäft 23.3405, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233405
+number: '23.3405'
+title:
+  de: Kostenbeteiligung an der Rückbildung nach der Geburt
+  fr: Participation aux frais de la rééducation périnéale
+  it: Partecipazione ai costi per la riabilitazione post parto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die obligatorische Krankenpflegeversicherung Kosten für Rückbildungskurse nach der Geburt übernimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für einen Rückbildungskurs nach der Geburt bis maximal 300 Schweizer Franken übernimmt.
+      facts: [f1]
+    - text: Laut Begründung verzichten viele Mütter aus finanziellen Gründen auf solche Kurse, die gesundheitlichen Problemen präventiv entgegenwirken sollen.
+      facts: [f2, f3]
+    - text: Der Bundesrat schätzt die jährlichen Mehrkosten für die OKP auf etwa 27 Millionen Schweizer Franken und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Zahlung für Kurse zur Rückbildung nach der Geburt.
+      facts: [f1]
+    - text: Die obligatorische Krankenpflegeversicherung soll bis maximal 300 Schweizer Franken bezahlen.
+      facts: [f1]
+    - text: Laut Begründung verzichten viele Mütter wegen des Geldes auf diese Kurse.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que l'assurance obligatoire des soins prenne en charge les frais de cours de rééducation périnéale.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'assurance obligatoire des soins (AOS) prenne en charge les frais d'un cours de rééducation périnéale après l'accouchement jusqu'à concurrence de 300 francs suisses.
+      facts: [f1]
+    - text: Selon le développement, de nombreuses mères renoncent à de tels cours pour des raisons financières, alors que ceux-ci devraient prévenir des problèmes de santé.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral estime les coûts supplémentaires annuels pour l'AOS à environ 27 millions de francs suisses et propose le rejet de la motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion demande un paiement pour des cours de rééducation après l'accouchement.
+      facts: [f1]
+    - text: L'assurance obligatoire des soins doit payer jusqu'à 300 francs suisses.
+      facts: [f1]
+    - text: Selon le développement, beaucoup de mères renoncent à ces cours par manque d'argent.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'assicurazione obbligatoria delle cure medico-sanitarie copra i costi dei corsi di riabilitazione post parto.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che l'assicurazione obbligatoria delle cure medico-sanitarie (AOMS) partecipi ai costi di un corso di riabilitazione post parto con un importo fino a 300 franchi svizzeri.
+      facts: [f1]
+    - text: Secondo la motivazione, molte madri rinunciano a tali corsi per motivi economici, nonostante questi dovrebbero prevenire problemi di salute.
+      facts: [f2, f3]
+    - text: Il Consiglio federale stima i costi aggiuntivi annuali per l'AOMS in circa 27 milioni di franchi svizzeri e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede un contributo per i corsi di riabilitazione post parto.
+      facts: [f1]
+    - text: L'assicurazione obbligatoria delle cure medico-sanitarie dovrebbe pagare fino a 300 franchi svizzeri.
+      facts: [f1]
+    - text: Secondo la motivazione, molte madri rinunciano a questi corsi per motivi economici.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für einen Rückbildungskurs nach der Geburt bis maximal 300 Schweizer Franken übernimmt.
+  quote: Die OKP beteiligt sich an den Kosten für einen Rückbildungskurs nach der Geburt bis maximal 300 Schweizer Franken.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Mütter aus finanziellen Gründen auf einen Rückbildungskurs verzichten.
+  quote: Das führt zum einen dazu, dass der Anschein erweckt werden kann, dass ein Geburtsvorbereitungskurs gesundheitlich wichtiger ist als die Rückbildung und hat zum anderen zur Folge, dass viele Mütter aus finanziellen Gründen auf einen Kurs zur Rückbildung verzichten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung dient die Rückbildung dazu, gesundheitlichen Problemen wie dem Absinken der Gebärmutter oder der Harnblase präventiv entgegenzuwirken.
+  quote: Rückbildung sorgt dafür, dass sich Muskeln und Organe wieder zurückbilden und alle Körperfunktionen intakt bleiben. Dadurch wird einem Absinken der Gebärmutter oder der Harnblase, wodurch gesundheitliche Beeinträchtigungen entstehen können, entgegengewirkt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat übernimmt die OKP bereits Kosten für Beckenboden-Physiotherapie und andere medizinische Massnahmen, sofern diese aufgrund von Beeinträchtigungen notwendig sind.
+  quote: Die obligatorische Krankenpflegeversicherung (OKP) übernimmt bereits die Kosten von Beckenboden-Physiotherapie und anderen medizinischen Massnahmen, falls diese infolge Absenkung der Gebärmutter oder weiteren, schwangerschafts- oder geburtsbedingten Beeinträchtigungen oder Funktionseinschränkungen notwendig sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat schätzt die jährlichen Mehrkosten für die OKP bei der geforderten Kostenbeteiligung auf etwa 27 Millionen Schweizer Franken.
+  quote: Dies auch im Hinblick auf die geschätzte Kostenausweitung zu Lasten der OKP von ca. CHF 27 Mio. pro Jahr, bei der in der Motion genannten Kostenbeteiligung der OKP von CHF 300 an einen Rückbildungskurs für alle Mütter.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 97867e81febb
+    kindHashes:
+      teaser: e1f96b18bad3
+      summary: e735c56ccb8a
+      summaryEasy: b023d8f02d23
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5850
+      outputTokens: 1358
+      seconds: 12.5
+      calls: 3
+      chf: 0.007584
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«nonostante questi dovrebbero prevenire problemi di salute»: Der deutsche Satz sagt, die Kurse ''sollen'' gesundheitlichen Problemen präventiv entgegenwirken (Zweck/Absicht der Kurse), die Übersetzung sagt ''dovrebbero prevenire'' (sollten verhindern), was eine schwächere, eher hypothetische Bedeutung hat. Zudem fehlt die Zuschreibung ''laut Begründung'' am Satzanfang.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Secondo la motivazione''. Nach der Begriffsliste ist die amtliche Bezeichnung im Italienischen ''motivazione'' für ''Begründung'', jedoch fehlt hier die Zuschreibung ''laut''/''secondo'' als wörtliche Entsprechung. Nein, ''Secondo la motivazione'' entspricht ''Laut Begründung''. Kein Befund.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:03+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f658db3f5017e33d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233405
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8641
+    outputTokens: 1558
+    seconds: 17.4
+    calls: 4
+    chf: 0.002351
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

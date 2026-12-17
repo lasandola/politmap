@@ -161,6 +161,96 @@ checks:
     text: teaser
     sentence: 1
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CPI»'
+  - check: office_form
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «VBS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «VBS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «VBS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «VBS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 6
+    detail: 'Form einer Bundesstelle: Kürzel «VBS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: 'Form einer Bundesstelle: Kürzel «DDPS» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

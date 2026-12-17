@@ -140,6 +140,12 @@ checks:
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 47.7, Richtwert 60
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «IFPDT» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

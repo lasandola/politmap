@@ -1,0 +1,218 @@
+# KI-Texte zu Geschäft 23.3714, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233714
+number: '23.3714'
+title:
+  de: Gezielte Überprüfung der Risiken für die Gesundheit und die Biodiversität durch SDHI-Pestizide
+  fr: Réexamen ciblé des risques pour la santé et la biodiversité des pesticides SDHI
+  it: Riesame mirato dei rischi dei pesticidi SDHI per la salute e la biodiversità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine neue Bewertung der Risiken von SDHI-Pestiziden für die Gesundheit und die Biodiversität.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Gefährlichkeit der SDHI-Pestizide für die Umwelt, die Biodiversität und die menschliche Gesundheit auf Basis unabhängiger wissenschaftlicher Studien neu bewertet.
+      facts: [f1]
+    - text: Dabei sollen toxische Wirkungen auf menschliche Zellen, das Expositionsniveau für Anwender und Anrainer sowie Auswirkungen auf Bodenorganismen und Wurzelsysteme berücksichtigt werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine neue Prüfung von SDHI-Pestiziden.
+      facts: [f1]
+    - text: Der Bundesrat soll prüfen, wie gefährlich diese Mittel für die Natur und die Gesundheit sind.
+      facts: [f1]
+    - text: Dabei sollen Wirkungen auf menschliche Zellen und Bodenorganismen beachtet werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande une nouvelle évaluation des risques des pesticides SDHI pour la santé et la biodiversité.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral réévalue la dangerosité des pesticides SDHI pour l'environnement, la biodiversité et la santé humaine sur la base d'études scientifiques indépendantes.
+      facts: [f1]
+    - text: Les effets toxiques sur les cellules humaines, le niveau d'exposition pour les utilisateurs et les riverains ainsi que les effets sur les organismes du sol et les systèmes racinaires doivent être pris en compte.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un nouvel examen des pesticides SDHI.
+      facts: [f1]
+    - text: Le Conseil fédéral doit examiner le danger de ces produits pour la nature et la santé.
+      facts: [f1]
+    - text: Il doit noter les effets sur les cellules humaines et les organismes du sol.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede una nuova valutazione dei rischi dei pesticidi SDHI per la salute e la biodiversità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale effettui una nuova valutazione della pericolosità dei pesticidi SDHI per l’ambiente, la biodiversità e la salute umana sulla base di studi scientifici indipendenti.
+      facts: [f1]
+    - text: In tale sede devono essere presi in considerazione gli effetti tossici sulle cellule umane, il livello di esposizione per gli utilizzatori e i residenti, nonché gli effetti sugli organismi del suolo e sugli apparati radicali.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede un nuovo esame dei pesticidi SDHI.
+      facts: [f1]
+    - text: Il Consiglio federale deve verificare la pericolosità per la natura e la salute.
+      facts: [f1]
+    - text: Devono essere considerati gli effetti sulle cellule umane e sugli organismi del suolo.
+      facts: [f2, f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Gefährlichkeit der SDHI-Pestizide für die Umwelt, die Biodiversität und die menschliche Gesundheit auf Basis unabhängiger wissenschaftlicher Studien neu bewerten.
+  quote: Der Bundesrat wird beauftragt, auf der Grundlage der bisher vorliegenden unabhängigen wissenschaftlichen Studien die Gefährlichkeit der Familie der SDHI-Pestizide für die Umwelt, die Biodiversität und die menschliche Gesundheit neu zu bewerten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Bei der Bewertung sollen toxische Wirkungen auf menschliche Zellen bei chronischer Exposition sowie das Expositionsniveau für Anwender und Anrainer berücksichtigt werden.
+  quote: Er soll dabei die nachgewiesenen toxischen Wirkungen solcher Pestizide auf menschliche Zellen bei chronischer und langfristiger Exposition gegenüber einer sehr niedrigen Dosis berücksichtigen. Er soll in seine Bewertung auch das hohe Expositionsniveau, dem sowohl die Anwenderinnen und Anwender als auch die Anrainerinnen und Anrainer ausgesetzt sind, miteinbeziehen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Auswirkungen auf Bodenorganismen und Wurzelsysteme im Hinblick auf Fruchtbarkeit und Widerstandsfähigkeit gegenüber der globalen Erwärmung sollen einbezogen werden.
+  quote: Ausserdem sollen die Auswirkungen auf Bodenorganismen und Wurzelsysteme mit Blick auf die Erhaltung ihrer Fruchtbarkeit und die Widerstandsfähigkeit gegenüber den Folgen der globalen Erwärmung berücksichtigt werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass SDHI-Fungizide die Zellatmung durch die Blockierung des Enzyms Succinat-Dehydrogenase artenunabhängig hemmen.
+  quote: SDHI-Fungizide hemmen die Zellatmung, indem sie ein Enzym der Mitochondrien, das Enzym Succinat-Dehydrogenase (SDH), blockieren. Sie tun dies artenunabhängig und blockieren so das Enzym sowohl bei Regenwürmern, Bienen und Pilzen als auch beim Menschen.
+- id: f5
+  field: response
+  lang: de
+  statement: In der Schweiz sind derzeit sieben Wirkstoffe aus der Gruppe der SDHI-Fungizide genehmigt, die primär zur Bekämpfung von Pilzkrankheiten eingesetzt werden.
+  quote: SDHI-Fungizide sind eine Gruppe von Wirkstoffen, die hauptsächlich zur Bekämpfung wichtiger Pilzkrankheiten in verschiedenen Kulturen wie Getreide, Obst und Reben eingesetzt werden. In der Schweiz sind aktuell sieben Wirkstoffe aus dieser Gruppe genehmigt.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat übernimmt die Schweiz die Beurteilungsergebnisse der EFSA und der EU-Kommission, sobald die Genehmigungen der Wirkstoffe in der EU erneuert wurden.
+  quote: Gemäss Artikel 24 der Pflanzenschutzmittelverordnung (PSMV; SR 916.161) übernimmt die Schweiz die Beurteilungsergebnisse der Europäischen Behörde für Lebensmittelsicherheit (EFSA) für diese Wirkstoffe sowie die Erwägungen der Kommission der EU.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ac14d4eeb81b
+    kindHashes:
+      teaser: 6979af04a722
+      summary: fd65bbec9ce2
+      summaryEasy: 35b9107f9fcb
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5890
+      outputTokens: 1254
+      seconds: 7.1
+      calls: 3
+      chf: 0.007296
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:11+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:47d0cafb81b0fe2d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233714
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10730
+    outputTokens: 1660
+    seconds: 19.2
+    calls: 4
+    chf: 0.00281
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

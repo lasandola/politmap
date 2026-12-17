@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 23.3822, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233822
+number: '23.3822'
+title:
+  de: Zugang zu Insulinpumpen für Diabetikerinnen und Diabetiker
+  fr: Accès aux pompes à insuline pour les diabétiques
+  it: Accesso dei diabetici alle pompe per l'insulina
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Option Kauf für Insulinpumpen in die Liste der Mittel und Gegenstände aufgenommen wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Liste der Mittel und Gegenstände (MiGeL) anzupassen und für Insulinpumpen die Option Kauf aufzunehmen.
+      facts: [f1]
+    - text: Laut Begründung kann das Material pro Patient jährlich Zusatzkosten von bis zu 1300 Franken verursachen und die Pumpen sind in der Schweiz doppelt so teuer wie in anderen europäischen Ländern.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion fordert den Bundesrat auf, den Kauf von Insulinpumpen zu erlauben.
+      facts: [f1]
+    - text: Laut Begründung sind diese Pumpen in der Schweiz sehr teuer.
+      facts: [f3]
+    - text: Laut Begründung können jährlich Zusatzkosten von bis zu 1300 Franken entstehen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande l'ajout d'une option d'achat pour les pompes à insuline dans la LiMA.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'adapter la liste des moyens et appareils (LiMA) et d'y ajouter une option d'achat pour les pompes à insuline.
+      facts: [f1]
+    - text: Selon le développement, ce matériel peut représenter un surcoût de jusqu'à 1300 francs par année et par patient, et les pompes sont deux fois plus chères en Suisse que dans d'autres pays européens.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande au Conseil fédéral d'autoriser l'achat de pompes à insuline.
+      facts: [f1]
+    - text: Selon le développement, ces pompes sont très chères en Suisse.
+      facts: [f3]
+    - text: Selon le développement, des coûts supplémentaires jusqu'à 1300 francs par an peuvent apparaître.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede l'inserimento dell'opzione d'acquisto per le pompe per l'insulina nell'EMAp.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di adeguare l'elenco dei mezzi e degli apparecchi (EMAp) e di inserire l'opzione d'acquisto per le pompe per l'insulina.
+      facts: [f1]
+    - text: Secondo la motivazione, il materiale può causare costi aggiuntivi fino a 1300 franchi all'anno per paziente e le pompe in Svizzera costano il doppio rispetto ad altri Paesi europei.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede al Consiglio federale di permettere l'acquisto di pompe per l'insulina.
+      facts: [f1]
+    - text: Secondo la motivazione, queste pompe sono molto care in Svizzera.
+      facts: [f3]
+    - text: Secondo la motivazione, possono esserci costi aggiuntivi fino a 1300 franchi all'anno.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Option Kauf für Insulinpumpen in die Liste der Mittel und Gegenstände (MiGeL) aufzunehmen.
+  quote: Der Bundesrat wird beauftragt, die Liste der Mittel und Gegenstände (MiGeL) anzupassen und für Insulinpumpen die Option «Kauf» aufzunehmen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Insulinpumpen pro Patient jährlich Zusatzkosten von bis zu 1300 Franken verursachen können.
+  quote: kann dieses Material pro Patientin oder Patient Zusatzkosten von bis zu 1300 Franken pro Jahr verursachen, wenn man die Franchise, den Selbstbehalt sowie die Kosten für die Miete der Pumpe und den Kauf des Zusatzmaterials berücksichtigt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist der Preis für Insulinpumpen in der Schweiz doppelt so hoch wie in anderen europäischen Ländern.
+  quote: Der Preis für die Pumpen ist in der Schweiz übrigens doppelt so hoch wie in anderen europäischen Ländern, wie der Preisüberwacher in seinem Bericht von 2017 ausführt.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat müssen neue Leistungen der obligatorischen Krankenpflegeversicherung auf Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit geprüft werden.
+  quote: Bevor neue Leistungen durch die obligatorische Krankenpflegeversicherung (OKP) vergütet werden, müssen diese vorgängig auf die im Bundesgesetz über die Krankenversicherung (KVG; SR 832.10) vorgegebenen Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit (WZW) geprüft werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e9767e528ecd
+    kindHashes:
+      teaser: 91ca40907b58
+      summary: 3b633b0f396c
+      summaryEasy: 33251ea31da2
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11691
+      outputTokens: 2578
+      seconds: 17.1
+      calls: 6
+      chf: 0.014749
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«il materiale»: Der deutsche Satz sagt nicht, dass das Material die Kosten verursacht, sondern nur dass Zusatzkosten entstehen können.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«possono esserci»: Der deutsche Satz sagt, dass Zusatzkosten entstehen können (können jährlich... entstehen), nicht dass es sie geben kann (possono esserci = es können sie geben). Die italienische Formulierung suggeriert eine Existenzaussage statt einer Kostenentstehung.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:17+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:2ef202f6a2ec123c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233822
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: preisueberwacher
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Preisüberwacher
+    fr:
+      name: Surveillant des prix
+    it:
+      name: Sorvegliante dei prezzi
+  usage:
+    inputTokens: 19190
+    outputTokens: 1654
+    seconds: 25.2
+    calls: 8
+    chf: 0.0045
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Insulinpumpen pro Patient»: Die Zitate aus der Begründung nennen «bis zu 1300 Franken» für «dieses Material» unter Berücksichtigung von Franchise, Selbstbehalt, Miete der Pumpe und Kauf des Zusatzmaterials, nicht für die Insulinpumpe selbst. Der Satz behauptet, die 1300 Franken beträfen die Insulinpumpen, was eine falsche Zuschreibung ist.'
+    previous:
+      de.summary.2: Laut Begründung verursachen Insulinpumpen pro Patient jährlich Zusatzkosten von bis zu 1300 Franken und sind in der Schweiz doppelt so teuer wie in anderen europäischen Ländern.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

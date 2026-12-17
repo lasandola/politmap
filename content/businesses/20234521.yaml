@@ -1,0 +1,238 @@
+# KI-Texte zu Geschäft 23.4521, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234521
+number: '23.4521'
+title:
+  de: Arbeitslosigkeit älterer Menschen. Für eine proaktive Politik!
+  fr: Chômage des seniors. Pour une politique proactive!
+  it: Disoccupazione dei senior. Adottare una politica proattiva!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Sensibilisierungskampagne, um Unternehmen zur Einstellung älterer Arbeitnehmender zu bewegen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, gemeinsam mit den Kantonen eine Sensibilisierungskampagne zu starten, um Unternehmen zur Einstellung älterer Arbeitnehmender zu bewegen.
+      facts: [f1]
+    - text: Laut Begründung könnten bis zum Jahr 2040 insgesamt 431 000 Menschen auf dem Arbeitsmarkt fehlen.
+      facts: [f3]
+    - text: Der Bundesrat sieht in einer nationalen Kampagne das Risiko, ältere Arbeitnehmende zu stigmatisieren, und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will eine Kampagne für ältere Arbeitnehmende.
+      facts: [f1]
+    - text: Unternehmen sollen so mehr ältere Menschen einstellen.
+      facts: [f1]
+    - text: Laut Begründung fehlen bis zum Jahr 2040 vielleicht 431 000 Menschen auf dem Arbeitsmarkt.
+      facts: [f3]
+    - text: Der Bundesrat lehnt die Motion ab.
+      facts: [f6]
+    - text: Eine Kampagne könnte ältere Menschen laut Bundesrat stigmatisieren.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une campagne de sensibilisation pour inciter les entreprises à engager des seniors.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de lancer, en collaboration avec les cantons, une campagne de sensibilisation pour inciter les entreprises à engager des travailleurs et travailleuses seniors.
+      facts: [f1]
+    - text: Selon le développement, il pourrait manquer au total 431 000 personnes sur le marché du travail d'ici 2040.
+      facts: [f3]
+    - text: Le Conseil fédéral voit dans une campagne nationale le risque de stigmatiser les travailleurs seniors et propose le rejet de la motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion veut une campagne pour les travailleurs seniors.
+      facts: [f1]
+    - text: Les entreprises doivent ainsi engager plus de personnes âgées.
+      facts: [f1]
+    - text: Selon le développement, 431 000 personnes pourraient manquer sur le marché du travail d'ici 2040.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    - text: Une campagne pourrait stigmatiser les seniors selon le Conseil fédéral.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede una campagna di sensibilizzazione per spingere le aziende ad assumere lavoratori senior.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di lanciare, insieme ai Cantoni, una campagna di sensibilizzazione per incoraggiare le aziende ad assumere lavoratori senior.
+      facts: [f1]
+    - text: Secondo la motivazione, entro il 2040 potrebbero mancare in totale 431 000 persone sul mercato del lavoro.
+      facts: [f3]
+    - text: Il Consiglio federale vede in una campagna nazionale il rischio di stigmatizzare i lavoratori senior e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole una campagna per i lavoratori senior.
+      facts: [f1]
+    - text: Le aziende dovrebbero così assumere più persone anziane.
+      facts: [f1]
+    - text: Secondo la motivazione, entro il 2040 mancheranno forse 431 000 persone sul mercato del lavoro.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    - text: Secondo il Consiglio federale, una campagna potrebbe stigmatizzare le persone anziane.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, gemeinsam mit den Kantonen eine Sensibilisierungskampagne zu starten, um Unternehmen zur Einstellung älterer Arbeitnehmender zu bewegen.
+  quote: Der Bundesrat wird beauftragt, in Zusammenarbeit mit den Kantonen eine breit angelegte Sensibilisierungskampagne zu lancieren, um die Unternehmen zur Anstellung älterer Arbeitnehmerinnen und Arbeitnehmer zu bewegen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Viertel der arbeitslosen Personen über 55 Jahre seit mehr als einem Jahr ohne Beschäftigung ist.
+  quote: Tatsächlich sind ein Viertel der über 55-Jährigen Arbeitslosen seit mehr als einem Jahr ohne Arbeit, verglichen mit 10 Prozent der übrigen Bevölkerung.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten bis zum Jahr 2040 insgesamt 431 000 Menschen auf dem Arbeitsmarkt fehlen.
+  quote: Bis 2040 dürften 431 000 Menschen auf dem Arbeitsmarkt fehlen, was 8 Prozent der Erwerbsbevölkerung entspricht.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat fördert mit einem Impulsprogramm in Höhe von rund 190 Millionen Franken neue kantonale Angebote zur beruflichen Wiedereingliederung älterer Stellensuchender.
+  quote: Weiter fördert der Bundesrat mit rund 190 Millionen Franken im Rahmen eines Impulsprogrammes neue kantonale Angebote für die berufliche Wiedereingliederung von älteren Stellensuchenden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnte eine nationale Kampagne das Risiko bergen, ältere Arbeitnehmende zu stigmatisieren.
+  quote: Vor diesem Hintergrund und aufgrund des bestehenden Risikos, dass eine Kampagne einer möglichen (Selbst-)Stigmatisierung von älteren Arbeitnehmenden Vorschub leistet anstatt ein positiveres gesellschaftliches Bild dieser Zielgruppe zu erzielen, erachtet der Bunderat eine Sensibilisierungskampagne auf nationaler Ebene nicht als zielführend.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 0cb27085874e
+    kindHashes:
+      teaser: a41c2986f206
+      summary: 08e5744ba8cb
+      summaryEasy: 93fa1794e804
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6034
+      outputTokens: 1219
+      seconds: 7.2
+      calls: 3
+      chf: 0.007277
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«propose le rejet»: Der deutsche Satz sagt, der Bundesrat lehnt die Motion ab, nicht dass er nur den Antrag auf Ablehnung stellt.'
+      kind: proposal
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:661edd7f72d41eac
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234521
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10646
+    outputTokens: 1676
+    seconds: 18.2
+    calls: 4
+    chf: 0.0028
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

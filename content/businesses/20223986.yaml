@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 22.3986, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20223986
+number: '22.3986'
+title:
+  de: Heizungen optimieren und Energie sparen
+  fr: Economie d'énergie grâce à l'optimisation des chauffages
+  it: Risparmio energetico grazie all'ottimizzazione dei riscaldamenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat eine Prüfung von Systemen zur Betriebsoptimierung und zum Energiecontrolling für Heizungen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, ob Systeme für eine energetische Betriebsoptimierung und ein Energiecontrolling für alle Heizgerätetypen eingeführt werden sollten.
+      facts: [f1]
+    - text: Laut Begründung könnten so jährlich mehrere hundert Millionen Franken an Heizkosten eingespart werden.
+      facts: [f3]
+    - text: Der Bundesrat sieht keine Zuständigkeit des Bundes, solche Systeme einzufordern, da laut Bundesverfassung vor allem die Kantone für Massnahmen zum Energieverbrauch in Gebäuden zuständig sind.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Das Postulat fordert eine Prüfung von Systemen für die Optimierung von Heizungen.
+      facts: [f1]
+    - text: Laut Begründung könnten so jährlich mehrere hundert Millionen Franken Heizkosten gespart werden.
+      facts: [f3]
+    - text: Der Bundesrat sagt, dass vor allem die Kantone für den Energieverbrauch in Gebäuden zuständig sind.
+      facts: [f4]
+    - text: Er sieht keine Aufgabe für den Bund, solche Systeme zu verlangen.
+      facts: [f5]
+    - text: Der Bundesrat will, dass das Postulat abgelehnt wird.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande au Conseil fédéral d'examiner des systèmes d'optimisation de l'exploitation et de suivi énergétique pour les chauffages.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur l'opportunité d'introduire des systèmes d'optimisation énergétique de l'exploitation et de suivi énergétique pour tous les types de chauffages.
+      facts: [f1]
+    - text: Selon le développement, plusieurs centaines de millions de francs de frais de chauffage pourraient ainsi être économisés chaque année.
+      facts: [f3]
+    - text: Le Conseil fédéral ne voit pas de compétence au niveau de la Confédération pour exiger de tels systèmes, car selon la Constitution fédérale, les mesures concernant la consommation d'énergie dans les bâtiments relèvent avant tout des cantons.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Le postulat demande d'examiner des systèmes pour l'optimisation des chauffages.
+      facts: [f1]
+    - text: Selon le développement, on pourrait économiser des centaines de millions de francs par an.
+      facts: [f3]
+    - text: Le Conseil fédéral dit que les cantons sont surtout responsables de l'énergie dans les bâtiments.
+      facts: [f4]
+    - text: Il ne voit pas de tâche pour la Confédération d'exiger ces systèmes.
+      facts: [f5]
+    - text: Le Conseil fédéral veut que le postulat soit rejeté.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale di esaminare sistemi di ottimizzazione dell'esercizio e di monitoraggio energetico per i riscaldamenti.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla possibilità di introdurre sistemi per l'ottimizzazione energetica dell'esercizio e il monitoraggio energetico per tutti i tipi di riscaldamento.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò potrebbe consentire di risparmiare ogni anno diverse centinaia di milioni di franchi sulle spese di riscaldamento.
+      facts: [f3]
+    - text: Il Consiglio federale non ritiene che spetti alla Confederazione richiedere tali sistemi, poiché secondo la Costituzione federale l'attuazione delle misure concernenti il consumo di energia negli edifici spetta in primo luogo ai Cantoni.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Il postulato chiede di esaminare sistemi per l'ottimizzazione dei riscaldamenti.
+      facts: [f1]
+    - text: Secondo la motivazione, si potrebbero risparmiare ogni anno centinaia di milioni di franchi.
+      facts: [f3]
+    - text: Il Consiglio federale dice che i Cantoni sono responsabili per l'energia negli edifici.
+      facts: [f4]
+    - text: Non vede alcun compito per la Confederazione nel richiedere tali sistemi.
+      facts: [f5]
+    - text: Il Consiglio federale vuole che il postulato sia respinto.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob Systeme für eine energetische Betriebsoptimierung und ein Energiecontrolling für alle Heizgerätetypen eingeführt werden sollten.
+  quote: Der Bundesrat wird beauftragt, zu prüfen, ob es sinnvoll wäre, für sämtliche Arten von Heizgeräten Systeme für eine energetische Betriebsoptimierung und ein Energiecontrolling allgemein einzuführen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Umsetzung könnte über massgeschneiderte Programme für Eigentümer in den einzelnen Kantonen erfolgen.
+  quote: Dies könnte mittels massgeschneiderter Programme für die Eigentümerinnen und Eigentümer, die in jedem Kanton erarbeitet würden, erfolgen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnten durch die energetische Optimierung von Heizungssystemen jährlich mehrere hundert Millionen Franken an Heizkosten eingespart werden.
+  quote: Gemäss dem Programm EnergieSchweiz könnten in der Schweiz jährlich mehrere hundert Millionen Franken Heizkosten eingespart werden, wenn die Heizungssysteme energetisch optimiert würden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind gemäss Bundesverfassung vor allem die Kantone für Massnahmen zum Energieverbrauch in Gebäuden zuständig.
+  quote: Für Massnahmen, die den Energieverbrauch in Gebäuden betreffen, sind gemäss Artikel 89 Absatz 4 der Bundesverfassung vor allem die Kantone zuständig.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht keine Zuständigkeit des Bundes, Systeme zur Optimierung und Überwachung von Heizungsanlagen einzufordern.
+  quote: Es liegt nicht in der Zuständigkeit des Bundes, Systeme zur Optimierung und Überwachung von Heizungsanlagen einzufordern.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 140 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 623 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 145 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 643 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 2e893c915b84
+    kindHashes:
+      teaser: 9cbb6f89ee1b
+      summary: 5db23e228524
+      summaryEasy: e8d495519237
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6471
+      outputTokens: 1930
+      seconds: 22.7
+      calls: 3
+      chf: 0.009673
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«centinaia di milioni di franchi»: Der deutsche Satz sagt «mehrere hundert Millionen Franken Heizkosten», die Übersetzung lässt «Heizkosten» weg'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«energia negli edifici»: Der deutsche Satz sagt «Energieverbrauch in Gebäuden», die Übersetzung sagt allgemeiner «Energie in Gebäuden»'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«alcun compito»: Der deutsche Satz sagt «keine Aufgabe», die Übersetzung sagt «keine Aufgabe» (alcun compito) – aber «Aufgabe» im Deutschen bezieht sich auf Zuständigkeit/Pflicht, während «compito» eher «Auftrag/Aufgabe» bedeutet; zudem fehlt «vor allem» aus dem vorhergehenden Satz hier nicht, aber der deutsche Satz «Er sieht keine Aufgabe für den Bund» ist präziser als «Non vede alcun compito per la Confederazione» – die Bedeutung ist jedoch im Kontext gleich. Warte, nochmals prüfen: Der deutsche Satz sagt «Er sieht keine Aufgabe für den Bund», die Übersetzung «Non vede alcun compito per la Confederazione» – «Aufgabe» vs «compito» ist äquivalent. Aber: Der deutsche Satz bezieht sich auf «Zuständigkeit» aus dem vorherigen Satz, nicht auf «compito». Tatsächlich ist «keine Aufgabe» hier im Sinne von «keine Zuständigkeit» gemeint. «Compito» ist weniger präzise als «Aufgabe» in diesem rechtlichen Kontext. Doch die Instruktion sagt, andere Wortwahl mit derselben Bedeutung ist kein Befund. Ich prüfe nochmals: Der deutsche Originalsatz in summary.3 sagt «keine Zuständigkeit des Bundes», in summaryEasy.4 «keine Aufgabe für den Bund». Die Übersetzung «alcun compito» für «keine Aufgabe» ist akzeptabel. Verdict: ok.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:84c3d187d9003c7d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20223986
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661005'
+    business: 20250301
+    de:
+      name: Basel-Stadt
+      abbreviation: BS
+    fr:
+      name: Bâle-Ville
+      abbreviation: BS
+    it:
+      name: Basilea-Città
+      abbreviation: BS
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12582
+    outputTokens: 1618
+    seconds: 21.2
+    calls: 5
+    chf: 0.003164
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: german_word
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 4
+        detail: 'Deutsches Wort in der Übersetzung: Bund'
+      sentences: [it.summaryEasy.4]
+      changedSentences: 1

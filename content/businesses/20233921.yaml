@@ -1,0 +1,289 @@
+# KI-Texte zu Geschäft 23.3921, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233921
+number: '23.3921'
+title:
+  de: Steigende Energiepreise. Fehlanreize für Eigentümerinnen und Eigentümer beseitigen
+  fr: Hausse des prix de l'énergie. Supprimer les mauvaises incitations pour les propriétaires
+  it: Prezzi crescenti dell'energia. Eliminare gli incentivi sbagliati per i proprietari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine Änderung des Mietrechts, damit steigende Energiepreise nicht allein die Mietenden belasten.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass Mehrkosten des Energieverbrauchs im Vergleich zu einem Gebäude mit aktuellem Minergie-Standard hälftig zwischen Mietenden und Liegenschaftsbesitzenden aufgeteilt werden. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Eine Motion will das Mietrecht ändern.
+      facts: [f1]
+    - text: Steigende Energiepreise sollen nicht nur die Mietenden belasten.
+      facts: [f1]
+    - text: Das gilt, wenn die Heizung und die Isolation nicht aktuell sind.
+      facts: [f1]
+    - text: Mehrkosten im Vergleich zum Minergie-Standard sollen geteilt werden.
+      facts: [f2]
+    - text: Mietende und Besitzer zahlen dann jeweils die Hälfte.
+      facts: [f2]
+    - text: Der Bund soll neue Mietzinse kontrollieren, wenn Sanierungen zu Kündigungen oder höheren Mieten führen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande de modifier le droit du bail pour que la hausse des prix de l'énergie ne pèse pas seulement sur les locataires.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les coûts supplémentaires liés à la consommation d'énergie, par rapport à un bâtiment répondant à la norme Minergie actuelle, soient répartis à parts égales entre les locataires et les propriétaires. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Une motion veut modifier le droit du bail.
+      facts: [f1]
+    - text: La hausse des prix de l'énergie ne doit pas peser seulement sur les locataires.
+      facts: [f1]
+    - text: Cela vaut si le chauffage et l'isolation ne sont pas actuels.
+      facts: [f1]
+    - text: Les coûts supplémentaires par rapport à la norme Minergie doivent être partagés.
+      facts: [f2]
+    - text: Les locataires et les propriétaires paient alors chacun la moitié.
+      facts: [f2]
+    - text: La Confédération doit contrôler les nouveaux loyers si des rénovations mènent à des résiliations ou des hausses de loyer.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede di modificare il diritto di locazione affinché i prezzi crescenti dell'energia non gravino solo sui locatari.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che i maggiori costi del consumo di energia, rispetto a un edificio con l'attuale standard Minergie, siano ripartiti in egual misura tra locatari e proprietari immobiliari. Il Consiglio federale propone di respingere la mozione.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Una mozione vuole cambiare il diritto di locazione.
+      facts: [f1]
+    - text: I prezzi crescenti dell'energia non devono gravare solo sui locatari.
+      facts: [f1]
+    - text: Questo vale se il riscaldamento e l'isolamento non sono attuali.
+      facts: [f1]
+    - text: I maggiori costi rispetto allo standard Minergie devono essere divisi.
+      facts: [f2]
+    - text: Locatari e proprietari pagano allora ciascuno la metà.
+      facts: [f2]
+    - text: La Confederazione deve controllare i nuovi affitti se i risanamenti portano a disdette o affitti più alti.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Mietrechts, damit steigende Energiepreise nicht allein die Mietenden belasten, wenn Heizung und Isolation nicht dem aktuellen Stand entsprechen.
+  quote: Der Bundesrat wird beauftragt, das Mietrecht und andere nötige gesetzliche Grundlagen so zu ändern, dass steigende Energiepreise nicht alleine zu Lasten der Mietenden gehen, sofern die Effizienz der Heizung und die Isolation nicht dem aktuellen Stand entsprechen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Mehrkosten des Energieverbrauchs im Vergleich zu einem Gebäude mit aktuellem Minergie-Standard sollen hälftig zwischen Mietenden und Liegenschaftsbesitzenden aufgeteilt werden.
+  quote: Die Mehrkosten des Energieverbrauchs einer schlecht isolierten oder ineffizient geheizten Liegenschaft im Vergleich zu einem Gebäude mit jeweils aktuellem Minergie-Standard (gerechnet bei einer Raumtemperatur von rund 20 Grad) werden zu gleichen Teilen zwischen Mietenden (Nebenkosten) und Liegenschaftsbesitzenden aufgeteilt.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bund soll die neuen Mietzinse kontrollieren, sofern energetische Sanierungen zu Kündigungen oder Mietzinsaufschlägen führen.
+  quote: Sofern energetische Sanierungen zu Mietzinsaufschlägen oder Kündigungen führen, kontrolliert der Bund die neuen Mietzinse.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Hausbesitzende derzeit wenig Anreiz zur energetischen Sanierung haben, da Energiekosten voll auf die Mietenden abgewälzt werden.
+  quote: Für die Hausbesitzenden besteht somit wenig Anreiz, ihre Liegenschaften energetisch zu sanieren. Denn die Verteuerung der Energiekosten wird voll und ganz auf die Mietenden abgewälzt.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat widerspricht die vorgeschlagene Aufteilung der Energiemehrkosten dem Kostenprinzip des Schweizer Mietrechts.
+  quote: Die vorgeschlagene Aufteilung von Energiemehrkosten, die im Vergleich zu einem Gebäude mit Minergie-Standard entstehen, würde diesem Kostenprinzip widersprechen und hätte zur Folge, dass die Liegenschaftskosten durch die Mietzins- und Nebenkosteneinnahmen nicht mehr abgedeckt werden können.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine für die Umsetzung nötige faktische GEAK-Pflicht nicht mit der Zuständigkeit der Kantone gemäss Bundesverfassung vereinbar wäre.
+  quote: Eine faktische GEAK-Pflicht wäre jedoch nicht vereinbar mit Artikel 89 Absatz 4 der Bundesverfassung, wonach vor allem die Kantone für Massnahmen, die den Verbrauch von Energie in Gebäuden betreffen, zuständig sind.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: af8b76eb6c33
+    kindHashes:
+      teaser: 12f7eddc6f2c
+      summary: 25b9da35ec7e
+      summaryEasy: 36becdce0698
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5955
+      outputTokens: 1202
+      seconds: 7.9
+      calls: 3
+      chf: 0.007179
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«La Confédération»: Der deutsche Satz sagt ''Der Bund'', was der Bundesrat ist, nicht die Legislative (Confédération als Parlament/Gesetzgeber).'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«se i risanamenti portano a disdette o affitti più alti»: Der deutsche Satz sagt, der Bund soll neue Mietzinse kontrollieren, wenn Sanierungen zu Kündigungen oder höheren Mieten führen. Die Übersetzung fügt hinzu, dass die Confederazione die neuen Mieten kontrollieren muss, was im Deutschen nicht steht; im Deutschen steht ''soll'', nicht ''muss''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:28+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b35066a688c6b758
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233921
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13246
+    outputTokens: 1673
+    seconds: 27.6
+    calls: 5
+    chf: 0.003318
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

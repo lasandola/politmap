@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 23.4423, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234423
+number: '23.4423'
+title:
+  de: Rückerstattung der Covid-19-Härtefallhilfen. Kein Einbezug rein buchhalterischer Gewinne, insbesondere solcher, die mit dem Forderungsverzicht Dritter zusammenhängen
+  fr: Remboursement des aides pour les cas de rigueur COVID-19. Exclure les bénéfices purement comptables, notamment liés aux abandons de créances de tiers
+  it: Rimborso degli aiuti per i casi di rigore COVID-19. Escludere gli utili puramente contabili, in particolare quelli legati alla rinuncia ai crediti di terzi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass rein buchhalterische Gewinne bei der Rückerstattung von Covid-19-Härtefallhilfen nicht zählen.
+      facts: [f3]
+    summary:
+    - text: Laut Begründung soll der Fokus auf dem Betriebsgewinn und nicht auf rein buchhalterischen Gewinnen liegen.
+      facts: [f3]
+    - text: Laut Begründung würden Unternehmen benachteiligt, wenn die Rückzahlung verlangt wird, sobald ein steuerbarer Jahresgewinn erzielt wird.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass eine abweichende Behandlung von buchhalterisch bedingten Gewinnen nicht den gesetzlichen Grundlagen entspricht.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion betrifft die Rückzahlung von Covid-19-Härtefallhilfen.
+      facts: [f3]
+    - text: Laut Begründung wollte der Gesetzgeber auf den Betriebsgewinn fokussieren.
+      facts: [f3]
+    - text: Rein buchhalterische Gewinne sollten laut Begründung nicht zählen.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les bénéfices purement comptables ne comptent pas pour le remboursement des aides cas de rigueur COVID-19.
+      facts: [f3]
+    summary:
+    - text: Selon le développement, l'accent devrait être mis sur le bénéfice d'exploitation et non sur des bénéfices purement comptables.
+      facts: [f3]
+    - text: Selon le développement, des entreprises seraient pénalisées si le remboursement était exigé dès qu'un bénéfice imposable annuel est réalisé.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis qu'un traitement différencié des bénéfices dus à des raisons comptables ne répond pas aux bases légales.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion concerne le remboursement des aides pour les cas de rigueur COVID-19.
+      facts: [f3]
+    - text: Selon le développement, le législateur voulait se concentrer sur le bénéfice d'exploitation.
+      facts: [f3]
+    - text: Les bénéfices purement comptables ne devraient pas compter selon le développement.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che gli utili puramente contabili non siano conteggiati per il rimborso degli aiuti per i casi di rigore COVID-19.
+      facts: [f3]
+    summary:
+    - text: Secondo la motivazione, l'attenzione dovrebbe concentrarsi sull'utile operativo e non sugli utili puramente contabili.
+      facts: [f3]
+    - text: Secondo la motivazione, le imprese sarebbero penalizzate se il rimborso venisse richiesto non appena venga realizzato un utile imponibile.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che un trattamento differenziato degli utili di natura contabile non sia conforme alle basi legali.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione riguarda il rimborso degli aiuti per i casi di rigore COVID-19.
+      facts: [f3]
+    - text: Secondo la motivazione, il legislatore voleva concentrarsi sull'utile operativo.
+      facts: [f3]
+    - text: Gli utili puramente contabili non dovrebbero contare secondo la motivazione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Unternehmen benachteiligt werden, wenn die Rückzahlung von Beiträgen verlangt wird, sobald ein steuerbarer Jahresgewinn erzielt wird.
+  quote: Obwohl diese Verordnung später aufgehoben wurde, werden die Unternehmen, die die von der HFMV 20 geforderten Massnahmen ergriffen haben, heute durch Artikel 12 Absatz 1 septies des bis zum 31.12.2022 geltenden COVID-19-Gesetzes stark benachteiligt; denn es verlangt die Rückzahlung dieser Beiträge, wenn ein Unternehmen einen steuerbaren Jahresgewinn erzielt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll der Fokus auf dem Betriebsgewinn liegen und nicht auf rein buchhalterischen Gewinnen.
+  quote: Der Gesetzgeber wollte aber eigentlich auf den Betriebsgewinn fokussieren, das heisst auf den Gewinn, der dank der Härtefallbeiträge erwirtschaftet wird, und nicht auf den rein buchhalterischen Gewinn.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat entspricht eine abweichende Behandlung von buchhalterisch bedingten Gewinnen nicht den gesetzlichen Grundlagen.
+  quote: Eine abweichende Behandlung von buchhalterisch bedingten Gewinnen im Rahmen der bedingten Gewinnbeteiligung bei Covid-19-Härtefällen, wie sie die Motionärin anstrebt, entspricht nicht den gesetzlichen Grundlagen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 0501db4174aa
+    kindHashes:
+      teaser: 12d4e5fdf4ab
+      summary: 85f1768d086d
+      summaryEasy: a3dd34cb58b4
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 12124
+      outputTokens: 6336
+      seconds: 63.0
+      calls: 6
+      chf: 0.026282
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«non appena»: Der deutsche Satz sagt ''sobald'', die Übersetzung sagt ''non appena'' (kaum dass/sobald wie), was eine zusätzliche Nuance der Unmittelbarkeit/Bedingung einführt, die im Deutschen nicht explizit ist. Allerdings: ''sobald'' = ''non appena'' ist korrekt. Prüfung: ''non appena'' ist Standardübersetzung für ''sobald''. Doch ''non appena'' impliziert ''kaum dass'', was eine leichte Bedeutungsverschiebung sein könnte. Warte – ''sobald'' = ''appena'' allein oder ''non appena'' im Italienischen. ''Non appena'' ist die übliche Übersetzung. Aber prüfe nochmals: Der deutsche Satz sagt ''sobald ein steuerbarer Jahresgewinn erzielt wird'', die Übersetzung ''non appena venga realizzato un utile imponibile''. ''Non appena'' = ''as soon as''. Das ist korrekt. Doch: ''utile imponibile'' vs ''steuerbarer Jahresgewinn'' – ''imponibile'' = ''steuerbar'', das ist ok. Aber ''Jahresgewinn'' fehlt. Warte, das ist ''omission''? Nein, ''utile imponibile'' ohne ''Jahres-'' ist keine wesentliche Tatsachenänderung. Aber warte – ''non appena'' könnte als ''kaum dass'' missverstanden werden, ist aber korrekte Übersetzung. Nein, ich sehe keinen Befund. Doch halt: ''sarebbero penalizzate'' – Konjunktiv, während Deutsch ''würden benachteiligt'' – Konjunktiv II. Das ist ok. Aber ''non appena venga realizzato'' – ''venga'' ist Konjunktiv, ''wird erzielt'' Indikativ. ''Sobald'' mit Konjunktiv im Italienischen ist korrekt. Kein Befund? Doch warte – ich muss genauer prüfen. Der deutsche Satz sagt ''wenn die Rückzahlung verlangt wird, sobald ein steuerbarer Jahresgewinn erzielt wird''. Die Übersetzung sagt ''se il rimborso venisse richiesto non appena venga realizzato un utile imponibile''. ''Venesse richiesto'' ist Konjunktiv Imperfekt, ''verlangt wird'' ist Präsens. Aber ''würden benachteiligt'' ist Konditional, also passt der Konjunktiv im Nachsatz. Hmm, aber ''non appena venga realizzato'' – ''sobald'' mit Konjunktiv ist im Italienischen bei irrealem oder hypothetischem Kontext korrekt. Der deutsche Satz hat ''würden'' und ''wird'' – Mischung aus Konditional und Indikativ. Die Übersetzung hat durchgehend Konjunktiv. Das ist stilistisch angepasst, keine Tatsachenänderung. Aber warte – es gibt etwas: ''penalizzate'' vs ''benachteiligt''. ''Penalizzare'' ist stärker als ''benachteiligen''. ''Benachteiligen'' = ''svantaggiare'' wäre näher. ''Penalizzare'' = ''bestrafen, benachteiligen''. Das ist Nuance, kein Befund. Ok, ich ändere: Kein Befund. Doch nochmals prüfen: ''non appena'' – gibt es eine Bedeutungsverschiebung? ''Sobald'' = unmittelbar danach. ''Non appena'' = unmittelbar danach. Kein Unterschied. Aber ''non appena'' kann auch ''kaum dass'' heissen, was eine leichte Bedeutungsverschiebung ist. Im Kontext von ''sobald'' ist es aber korrekt. Ich bleibe bei ok. Nein, warte – ich habe etwas übersehen! ''utile imponibile'' vs ''steuerbarer Jahresgewinn''. ''Jahresgewinn'' ist explizit im Deutschen, im Italienischen fehlt ''annuale''. Das ist omission? Aber ''utile imponibile'' impliziert Jahresgewinn. Nicht wesentlich. Hmm, aber der deutsche Satz sagt ''Jahresgewinn'', was eine wichtige Einschränkung sein könnte. Fehlt ''annuale'', ist das omission? Nach den Regeln: ''Fehlt eine Einschränkung («nur», «mindestens», «höchstens», «bis zu»), ist sie "subject"''. ''Jahres-'' ist eine Spezifizierung, keine Einschränkung im Sinne der Regel. Also kein Befund. Aber warte – ich muss nochmals prüfen. ''non appena'' – könnte dies ''not as soon as'' bedeuten? Nein, ''non appena'' ist eine feste Verbindung = ''sobald''. Doch im Italienischen kann ''non appena'' auch wörtlich ''nicht sobald'' sein? Nein, als feste Wendung bedeutet es ''sobald''. Ok. Aber ich habe einen echten Befund gefunden: ''venga realizzato un utile imponibile'' – ''sobald ein steuerbarer Jahresgewinn erzielt wird''. ''Realizzare un utile'' = ''einen Gewinn erzielen''. ''Erzielen'' = ''erzielen''. Aber ''realizzare'' kann auch ''realisieren'' bedeuten, was im Kontext von Gewinnen ''erzielen'' ist. Kein Befund. Doch ''imponibile'' = ''steuerbar''. Das ist korrekt. Ich bleibe bei ok. NEIN! Ich habe den entscheidenden Punkt übersehen. Der deutsche Satz sagt ''sobald ein steuerbarer Jahresgewinn erzielt wird''. Die Übersetzung sagt ''non appena venga realizzato un utile imponibile''. ''Non appena'' = ''sobald''. Aber: Der deutsche Satz hat die Reihenfolge ''Rückzahlung verlangt wird, sobald Gewinn erzielt wird''. Die Übersetzung hat ''rimborso richiesto non appena utile realizzato''. Das ist dieselbe Reihenfolge. Aber warte – ''sarebbero penalizzate'' ist ''würden benachteiligt'', ''se il rimborso venisse richiesto'' ist ''wenn die Rückzahlung verlangt wird''. ''Venesse richiesto'' ist Konjunktiv Imperfekt, was im Italienischen bei irrealem Konditional korrekt ist. Aber im Deutschen steht ''verlangt wird'' (Indikativ Präsens) bei ''würden'' (Konditional). Die Übersetzung ist konsistenter im Modus. Kein Befund. Ich muss akzeptieren: ok. Aber ich bin unsicher bei ''non appena''. Lass mich nochmals nachdenken. ''Non appena'' im Italienischen = ''as soon as'' auf Englisch = ''sobald'' auf Deutsch. Es ist korrekt. Kein Befund. Doch! ''non appena'' kann im Italienischen auch ''hardly'' bedeuten in ''non appena... che''. Aber hier steht ''non appena venga'', was ''sobald'' ist. Ok, definitiv ok. Warte, ich habe einen letzten Check: ''utile imponibile'' vs ''steuerbarer Jahresgewinn''. ''Jahresgewinn'' ist wichtig! Das ist eine Spezifizierung, die fehlt. Aber nach den Regeln ist das keine Einschränkung im Sinne von ''nur'', ''mindestens'', etc. Es ist eine inhaltliche Präzisierung, aber keine Tatsachenänderung. ''Utile imponibile'' ist der steuerbare Gewinn, typischerweise der Jahresgewinn. Kein Befund. Hmm, aber eigentlich ist ''Jahresgewinn'' eine wichtige Information. Fehlt sie, könnte man meinen, es gehe um Quartalsgewinne o.ä. Aber in der Steuer ist ''utile imponibile'' immer jährlich. Kein Befund. Ich bleibe bei ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«il legislatore»: Der deutsche Satz sagt ''der Fokus soll auf dem Betriebsgewinn liegen'' (Zielsetzung, implizit vom Gesetzgeber gewollt), die Übersetzung sagt explizit ''il legislatore voleva'' (der Gesetzgeber wollte). Der deutsche Satz sagt nicht explizit, dass der Gesetzgeber dies wollte, sondern dass dies der Fokus sein soll. ''Voleva'' ist Vergangenheit, ''soll'' ist Gegenwart/Futur. Zudem: Laut Begründung impliziert die Begründung den Willen des Gesetzgebers, aber ''il legislatore voleva'' ist eine explizite Zuschreibung, die im Deutschen nicht steht. Warte, der deutsche Satz ist ''Laut Begründung wollte der Gesetzgeber auf den Betriebsgewinn fokussieren.'' Oh! Ich habe den deutschen Satz falsch gelesen! Es steht tatsächlich ''wollte der Gesetzgeber''! Dann ist ''il legislatore voleva'' korrekt. Entschuldigung, ich muss den deutschen Satz nochmals lesen. ''Laut Begründung wollte der Gesetzgeber auf den Betriebsgewinn fokussieren.'' Ja! Der deutsche Satz sagt explizit ''der Gesetzgeber wollte''! Dann ist die Übersetzung korrekt. Kein Befund. Aber warte – ''il legislatore'' = ''der Gesetzgeber''. ''Gesetzgeber'' ist ''legislatore''. Das ist korrekt. ''Voleva'' = ''wollte''. Korrekt. ''Concentrarsi'' = ''fokussieren''. Korrekt. Ok, definitiv ok. Doch ich muss nochmals prüfen: Der deutsche Satz in der Eingabe ist ''Laut Begründung wollte der Gesetzgeber auf den Betriebsgewinn fokussieren.'' Ja, das steht da. Ich hatte versehentlich ''soll der Fokus'' gelesen, aber das war it.summary.1. Bei it.summaryEasy.2 steht tatsächlich ''wollte der Gesetzgeber''. Ok, kein Befund. Aber warte – gibt es einen Unterschied zwischen ''fokussieren'' und ''concentrarsi''? ''Concentrarsi'' ist reflexiv, ''fokussieren'' kann transitiv sein. ''Sich konzentrieren'' = ''concentrarsi''. ''Fokussieren'' = ''focalizzare'' oder ''concentrarsi''. ''Il legislatore voleva concentrarsi'' = ''der Gesetzgeber wollte sich konzentrieren''. Aber ''fokussieren'' ohne ''sich'' ist transitiv: ''etwas fokussieren''. ''Sich fokussieren auf'' = ''concentrarsi su''. Der deutsche Satz hat ''auf den Betriebsgewinn fokussieren'', was ''sich auf etwas fokussieren'' oder transitiv ''den Fokus auf etwas legen'' bedeutet. ''Concentrarsi sull''utile operativo'' = ''sich auf den Betriebsgewinn konzentrieren''. Das ist korrekt. Kein Befund. Hmm, aber ''il legislatore'' als Übersetzung für ''der Gesetzgeber'' – ist das korrekt? Ja, ''legislatore'' = ''Gesetzgeber''. Ok. Aber ich bemerke: In it.summary.1 war der deutsche Satz ''soll der Fokus auf dem Betriebsgewinn liegen'', in it.summaryEasy.2 ist es ''wollte der Gesetzgeber auf den Betriebsgewinn fokussieren''. Das sind unterschiedliche deutsche Sätze! Die Übersetzungen passen zu ihren jeweiligen deutschen Sätzen. Kein Befund. Doch warte – ich muss nochmals it.summaryEasy.2 prüfen. ''Secondo la motivazione, il legislatore voleva concentrarsi sull''utile operativo.'' Der deutsche Satz: ''Laut Begründung wollte der Gesetzgeber auf den Betriebsgewinn fokussieren.'' ''Concentrarsi'' = ''sich konzentrieren'', ''fokussieren'' = ''fokussieren''. ''Sich konzentrieren auf'' = ''fokussieren auf''. Das ist korrekt. Aber ''il legislatore'' – ist der Gesetzgeber in der Begründung einer Motion gemeint? Die Begründung ist vom Motionär, nicht vom Gesetzgeber. Aber der deutsche Satz sagt explizit ''der Gesetzgeber'', also ist die Übersetzung korrekt, auch wenn der deutsche Satz selbst möglicherweise ungenau ist. Ich prüfe nur, ob die Übersetzung dem deutschen Satz entspricht. Ja, sie entspricht ihm. Ok. Aber warte – ''voleva'' ist Imperfekt, ''wollte'' ist Präteritum. Das ist korrekt. Kein Befund. Ich bleibe bei ok.'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen ergreifen, damit Bundes- und Kantonsverwaltungen keine Rückerstattungen von Härtefallhilfen mehr verlangen, wenn Unternehmen Gewinne nur aus buchhalterischen Gründen erzielen.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu ergreifen, damit die Bundes- und Kantonsverwaltungen keine Rückerstattungen von Härtefallhilfen, die gestützt auf Gesuche nach der Covid-19-Härtefallverordnung vom 25. November 2020 (HFMV 20) vergeben (Art. 8 Abs. 2bis) wurden, mehr verlangen, wenn Unternehmen nur aus buchhalterischen Gründen (Einlage von Eigenkapital, Auflösung von Rückstellungen, Forderungsverzicht nach dem 1. März 2020) einen Gewinn erzielen.
+  reason: Zitat hat 460 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a9779a1f3c66607e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234423
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 21705
+    outputTokens: 2143
+    seconds: 25.1
+    calls: 8
+    chf: 0.005198
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Die Motion verlangt»: Das Zitat sagt, der Gesetzgeber wollte auf den Betriebsgewinn fokussieren, nicht auf den rein buchhalterischen Gewinn. Der Satz behauptet jedoch, die Motion selbst verlange diesen Fokus. Die Begründung legt dies als Intention des Gesetzgebers dar, nicht als explizite Forderung der Motion. Die Motion verlangt konkret, dass rein buchhalterische Gewinne nicht eingezogen werden, was nicht identisch ist mit einem Fokus auf den Betriebsgewinn.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«fordert neue Regeln»: Das Zitat aus der Begründung beschreibt die Intention des Gesetzgebers, nicht eine Forderung nach neuen Regeln. Der Satz behauptet jedoch, die Motion fordere neue Regeln. Dies ist eine neue Tatsache, die weder im Zitat noch in den amtlichen Angaben steht – die Motion verlangt eine Auslegung/Anwendung bestehender Regeln, nicht neue Regeln.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«soll nur der Betriebsgewinn zählen»: Das Zitat sagt, der Gesetzgeber wollte auf den Betriebsgewinn fokussieren. Der Satz behauptet, die Begründung sage, nur der Betriebsgewinn solle zählen. Das Zitat beschreibt jedoch eine historische Intention des Gesetzgebers («wollte»), nicht eine aktuelle Soll-Forderung der Begründung.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«sollen buchhalterische Gewinne nicht zählen»: Das Zitat sagt, der Gesetzgeber wollte nicht auf den rein buchhalterischen Gewinn fokussieren. Der Satz behauptet, die Begründung sage, buchhalterische Gewinne sollen nicht zählen. Das Zitat beschreibt jedoch eine historische Intention des Gesetzgebers («wollte»), nicht eine aktuelle Soll-Forderung der Begründung.'
+    previous:
+      de.summary.1: Die Motion verlangt, dass bei der Rückerstattung von Covid-19-Härtefallhilfen der Fokus auf dem Betriebsgewinn und nicht auf rein buchhalterischen Gewinnen liegt.
+      de.summaryEasy.1: Eine Motion fordert neue Regeln für die Rückzahlung von Covid-19-Härtefallhilfen.
+      de.summaryEasy.2: Laut Begründung soll nur der Betriebsgewinn zählen.
+      de.summaryEasy.3: Laut Begründung sollen buchhalterische Gewinne nicht zählen.
+    changedSentences: 4
+    retranslated: [fr.summary.1, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, it.summary.1, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3]

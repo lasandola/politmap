@@ -123,7 +123,43 @@ facts:
   quote: Ablehnung
 checks:
   status: warn
-  rules: []
+  rules:
+  - check: office_form
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «BACS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «BACS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «OFCS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «OFCS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «UFCS» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «UFCS» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

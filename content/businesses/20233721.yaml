@@ -1,0 +1,305 @@
+# KI-Texte zu Geschäft 23.3721, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233721
+number: '23.3721'
+title:
+  de: Übernahme der Kosten von Nikotinersatzprodukten durch die Krankenkassen
+  fr: Remboursement des substituts nicotiniques par les caisses-maladie
+  it: Rimborso dei prodotti sostitutivi della nicotina da parte delle casse malati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Grundversicherung die Kosten für Nikotinersatzprodukte übernimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Gesetzgebung zu Arzneimitteln ändert, damit Nikotinersatzprodukte in die Spezialitätenliste aufgenommen und von der Grundversicherung übernommen werden.
+      facts: [f1]
+    - text: Laut Begründung können Nikotinersatztherapien die Abstinenzrate um 50–60 Prozent erhöhen.
+      facts: [f2]
+    - text: Der Bundesrat hält Zwangsmassnahmen zur Aufnahme in die Spezialitätenliste für nicht geeignet, da Pharmaunternehmen die Vermarktung in der Schweiz aufgeben könnten.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine Motion verlangt eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Nikotinersatzprodukte sollen in die Spezialitätenliste aufgenommen werden.
+      facts: [f1]
+    - text: Dann soll die Grundversicherung die Kosten übernehmen.
+      facts: [f1]
+    - text: Laut Begründung können diese Produkte die Abstinenzrate um 50–60 Prozent erhöhen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une motion demande que l'assurance de base prenne en charge les coûts des substituts nicotiniques.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral modifie la législation sur les médicaments pour que les traitements nicotiniques de substitution soient ajoutés à la liste des spécialités et remboursés par l'assurance de base.
+      facts: [f1]
+    - text: Selon le développement, les traitements nicotiniques de substitution peuvent augmenter le taux d'arrêt de 50 à 60 %.
+      facts: [f2]
+    - text: Le Conseil fédéral considère que des mesures coercitives pour l'inscription à la liste des spécialités ne sont pas appropriées, car les entreprises pharmaceutiques pourraient renoncer à commercialiser leurs médicaments en Suisse.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f3]
+    summaryEasy:
+    - text: Une motion demande un changement de la loi.
+      facts: [f1]
+    - text: Les substituts nicotiniques doivent être ajoutés à la liste des spécialités.
+      facts: [f1]
+    - text: L'assurance de base doit alors payer les coûts.
+      facts: [f1]
+    - text: Selon le développement, ces produits peuvent augmenter le taux d'arrêt de 50 à 60 %.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Una mozione chiede che l'assicurazione di base copra i costi dei prodotti sostitutivi della nicotina.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale modifichi la legislazione sui medicamenti, affinché i prodotti sostitutivi della nicotina siano ammessi nell'elenco delle specialità e rimborsati dall'assicurazione di base.
+      facts: [f1]
+    - text: Secondo la motivazione, le terapie sostitutive della nicotina possono aumentare il tasso di disassuefazione del 50–60 per cento.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che le misure coercitive per l'ammissione nell'elenco delle specialità non siano appropriate, poiché le imprese farmaceutiche potrebbero rinunciare alla commercializzazione in Svizzera.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f3]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la legge.
+      facts: [f1]
+    - text: I prodotti sostitutivi della nicotina devono entrare nell'elenco delle specialità.
+      facts: [f1]
+    - text: Così l'assicurazione di base pagherebbe i costi.
+      facts: [f1]
+    - text: Secondo la motivazione, questi prodotti possono aumentare il tasso di disassuefazione del 50–60 per cento.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Gesetzgebung zu Arzneimitteln ändern, damit Nikotinersatzprodukte in die Spezialitätenliste aufgenommen und von der Grundversicherung übernommen werden.
+  quote: Der Bundesrat wird beauftragt, eine Änderung der Gesetzgebung zu den Arzneimitteln auszuarbeiten, damit die Nikotinersatzprodukte in die Spezialitätenliste (SL) aufgenommen und deren Kosten damit von der Grundversicherung übernommen werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Nikotinersatztherapien die Abstinenzrate um 50–60 Prozent erhöhen können.
+  quote: Im Jahr 2018 zeigte die systematische Analyse von Cochrane, dass es hochwertige Belege dafür gibt, dass alle zugelassenen Formen von Nikotinersatzprodukten die Abstinenzrate um 50–60 Prozent erhöhen.
+- id: f3
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Nikotinersatzpräparate in der Schweiz nicht von der obligatorischen Krankenversicherung vergütet, da sie nicht in der Spezialitätenliste aufgeführt sind.
+  quote: In der Schweiz werden diese Arzneimittel, da sie nicht in der Spezialitätenliste aufgeführt sind, nicht von der obligatorischen Krankenversicherung vergütet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält Zwangsmassnahmen zur Aufnahme in die Spezialitätenliste für nicht geeignet, da Pharmaunternehmen die Vermarktung in der Schweiz aufgeben könnten.
+  quote: Der Bundesrat erachtet jedoch Zwangsmassnahmen nicht für den geeigneten Ansatz, der dazu führen könnte, dass Pharmaunternehmen auf eine Vermarktung ihrer Arzneimittel in der Schweiz verzichten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 35.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 615 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 618 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: b3d72a57a1c5
+    kindHashes:
+      teaser: 3e5f67a6b53b
+      summary: 18dafdf937be
+      summaryEasy: a7316900349c
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6467
+      outputTokens: 1367
+      seconds: 7.0
+      calls: 3
+      chf: 0.007981
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:12+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:89597630683a1e0b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233721
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: swissmedic
+    version: 0.2.0
+    kind: Institut
+    abbreviationAsName: true
+    de:
+      name: Schweizerisches Heilmittelinstitut
+      abbreviation: Swissmedic
+    fr:
+      name: Institut suisse des produits thérapeutiques
+      abbreviation: Swissmedic
+    it:
+      name: Istituto svizzero per gli agenti terapeutici
+      abbreviation: Swissmedic
+  usage:
+    inputTokens: 10586
+    outputTokens: 1550
+    seconds: 18.4
+    calls: 4
+    chf: 0.002737
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

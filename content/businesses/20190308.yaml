@@ -1,0 +1,317 @@
+# KI-Texte zu Geschäft 19.308, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20190308
+number: '19.308'
+title:
+  de: Für eine Übernahme der Arztkosten bei Schwangerschaftsabbrüchen vor der dreizehnten Woche
+  fr: Pour une prise en charge des frais médicaux lors de grossesses interrompues avant la treizième semaine
+  it: Per un'assunzione delle spese mediche in caso di gravidanze interrotte prima della 13a settimana
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Genf verlangt, dass die Krankenversicherung die Kosten für Schwangerschaftsabbrüche vor der 13. Woche übernimmt.
+      facts: [f1]
+    summary:
+    - text: Der Kanton Genf verlangt eine Änderung des Bundesgesetzes über die Krankenversicherung (KVG), um die Kostenübernahme auf Schwangerschaftsabbrüche vor der dreizehnten Woche auszuweiten.
+      facts: [f1]
+    - text: Laut Begründung werden Kosten für ungewollte Schwangerschaftsabbrüche derzeit über die obligatorische Krankenpflegeversicherung abgerechnet, wobei Franchise und Selbstbehalt gelten.
+      facts: [f2]
+    - text: Laut Begründung sei es nicht akzeptabel, dass betroffenen Frauen die oft hohen Arztkosten aufgebürdet werden.
+      facts: [f3]
+    summaryEasy:
+    - text: Der Kanton Genf will eine Änderung im Gesetz über die Krankenversicherung.
+      facts: [f1]
+    - text: Die Versicherung soll die Kosten für Schwangerschaftsabbrüche vor der 13. Woche übernehmen.
+      facts: [f1]
+    - text: Laut Begründung gelten bei ungewollten Abbrüchen Franchise und Selbstbehalt.
+      facts: [f2]
+    - text: Laut Begründung sind die Arztkosten für die Frauen oft hoch.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Le canton de Genève demande que l'assurance-maladie prenne en charge les frais des interruptions de grossesse avant la 13e semaine.
+      facts: [f1]
+    summary:
+    - text: Le canton de Genève demande une modification de la loi fédérale sur l'assurance-maladie (LAMal) afin d'étendre la prise en charge des frais aux grossesses s'arrêtant avant la treizième semaine.
+      facts: [f1]
+    - text: Selon le développement, les frais pour les interruptions de grossesse involontaires sont actuellement pris en charge par l'assurance-maladie obligatoire, la franchise et la quote-part s'appliquant.
+      facts: [f2]
+    - text: Selon le développement, il n'est pas acceptable que les frais médicaux, souvent élevés, soient à la charge des femmes concernées.
+      facts: [f3]
+    summaryEasy:
+    - text: Le canton de Genève veut modifier la loi sur l'assurance-maladie.
+      facts: [f1]
+    - text: L'assurance doit payer les frais des interruptions de grossesse avant la 13e semaine.
+      facts: [f1]
+    - text: Selon le développement, la franchise et la quote-part s'appliquent pour les interruptions involontaires.
+      facts: [f2]
+    - text: Selon le développement, les frais médicaux sont souvent élevés pour les femmes.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Il Canton Ginevra chiede che l'assicurazione malattie copra i costi per le gravidanze interrotte prima della 13a settimana.
+      facts: [f1]
+    summary:
+    - text: Il Canton Ginevra chiede una modifica della legge federale sull'assicurazione malattie (LAMal) per estendere la copertura dei costi alle gravidanze interrotte prima della tredicesima settimana.
+      facts: [f1]
+    - text: Secondo la motivazione, i costi per le interruzioni di gravidanza involontarie sono attualmente fatturati tramite l'assicurazione obbligatoria delle cure medico-sanitarie, con l'applicazione della franchigia e della quota-parte.
+      facts: [f2]
+    - text: Secondo la motivazione, non è accettabile che alle donne interessate vengano addebitate spese mediche spesso elevate.
+      facts: [f3]
+    summaryEasy:
+    - text: Il Canton Ginevra vuole una modifica della legge sull'assicurazione malattie.
+      facts: [f1]
+    - text: L'assicurazione deve coprire i costi per le gravidanze interrotte prima della 13a settimana.
+      facts: [f1]
+    - text: Secondo la motivazione, per le interruzioni involontarie valgono la franchigia e la quota-parte.
+      facts: [f2]
+    - text: Secondo la motivazione, i costi medici per le donne sono spesso alti.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Grosse Rat des Kantons Genf fordert eine Änderung des Bundesgesetzes über die Krankenversicherung (KVG), um die Kostenübernahme auf Schwangerschaftsabbrüche vor der dreizehnten Woche auszuweiten.
+  quote: Artikel 64 Absatz 7 Buchstabe b des Bundesgesetzes über die Krankenversicherung (KVG) so zu ändern, dass dieser Artikel auf Schwangerschaftsabbrüche vor der dreizehnten Woche ausgedehnt wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Kosten für ungewollte Schwangerschaftsabbrüche vor der zwölften Woche derzeit über die obligatorische Krankenpflegeversicherung abgerechnet werden, wobei Franchise und Selbstbehalt gelten.
+  quote: die Kosten für diese ungewollten Schwangerschaftsabbrüche im Rahmen der obligatorischen Krankenpflegeversicherung (KVG) abgerechnet werden, also Selbstbehalt und Franchise zur Anwendung kommen
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist es nicht akzeptabel, dass betroffenen Frauen die oft hohen Arztkosten aufgebürdet werden.
+  quote: es nicht akzeptabel ist, dass die Situation für die betroffene Frau noch weiter verschlimmert wird, indem ihr die oft hohen Arztkosten aufgebürdet werden
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: d4d5b1d38b46
+    kindHashes:
+      teaser: 2f68c12e7af7
+      summary: 12e6edf32f5d
+      summaryEasy: 2fc9d92768a0
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12507
+      outputTokens: 2811
+      seconds: 41.8
+      calls: 6
+      chf: 0.015937
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:40+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:f1b67d41235066f0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20190308
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 17681
+    outputTokens: 2184
+    seconds: 31.0
+    calls: 9
+    chf: 0.00441
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 12'
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«vor der zwölften Woche»: Das Zitat aus der Begründung spricht von «diese ungewollten Schwangerschaftsabbrüche» ohne Wochenfrist, der Satz fügt «vor der zwölften Woche» hinzu, was im Zitat nicht steht und auch nicht in den amtlichen Angaben.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«vor der zwölften Woche»: Das Zitat aus der Begründung spricht von «diese ungewollten Schwangerschaftsabbrüche» ohne Wochenfrist, der Satz fügt «vor der zwölften Woche» hinzu, was weder im Zitat noch in den amtlichen Angaben steht.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«zu hoch»: Das Zitat aus der Begründung nennt «oft hohen Arztkosten», der Satz sagt «oft zu hoch»; das Zitat sagt die Kosten seien hoch, nicht dass sie zu hoch seien.'
+    previous:
+      de.summary.2: Laut Begründung werden Kosten für ungewollte Schwangerschaftsabbrüche vor der zwölften Woche derzeit über die obligatorische Krankenpflegeversicherung abgerechnet, wobei Franchise und Selbstbehalt gelten.
+      de.summaryEasy.3: Laut Begründung gelten bei Abbrüchen vor der zwölften Woche Franchise und Selbstbehalt.
+      de.summaryEasy.4: Laut Begründung sind die Arztkosten für die Frauen oft zu hoch.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summaryEasy.3, fr.summaryEasy.4, it.summary.2, it.summaryEasy.3, it.summaryEasy.4]

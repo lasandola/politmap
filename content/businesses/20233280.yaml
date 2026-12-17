@@ -1,0 +1,231 @@
+# KI-Texte zu Geschäft 23.3280, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233280
+number: '23.3280'
+title:
+  de: Für das Recht jedes Mitglieds der Versichertengemeinschaft auf Mitsprache bei wichtigen Änderungen im Bereich der Sozialversicherungen
+  fr: Pour le droit de chaque membre de la communauté des assurées et des assurés à se prononcer sur les changements importants en matière d'assurances sociales
+  it: Per il diritto di ogni assicurato di esprimersi sui cambiamenti importanti in materia di assicurazioni sociali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt eine Gesetzesänderung für die Mitsprache aller Versicherten bei grossen Änderungen in der AHV, IV und UV.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Gesetzesänderung, um allen Versicherten die Mitsprache bei grossen Änderungen in den Sozialversicherungen AHV, IV und UV zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung soll so die Demokratie des Systems gewährleistet werden.
+      facts: [f2]
+    - text: Der Bundesrat verweist auf die bestehende Beteiligung durch Vernehmlassungen und ausserparlamentarische Kommissionen.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will ein neues Gesetz.
+      facts: [f1]
+    - text: Alle Versicherten sollen bei grossen Änderungen in der AHV, IV und UV mitreden können.
+      facts: [f1]
+    - text: Laut Begründung soll dies die Demokratie sichern.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande une modification de la loi pour que tous les assurés puissent se prononcer sur les changements majeurs de l'AVS, de l'AI et de l'AA.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi afin de permettre à tous les assurés de se prononcer sur les grandes modifications concernant les assurances sociales AVS, AI et AA.
+      facts: [f1]
+    - text: Selon le développement, cela doit garantir la démocratie du système.
+      facts: [f2]
+    - text: Le Conseil fédéral renvoie à la participation existante via les consultations et les commissions extraparlementaires.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion veut une nouvelle loi.
+      facts: [f1]
+    - text: Tous les assurés doivent pouvoir s'exprimer sur les changements majeurs de l'AVS, l'AI et l'AA.
+      facts: [f1]
+    - text: Selon le développement, cela doit garantir la démocratie.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede una modifica di legge per permettere a tutti gli assicurati di esprimersi su cambiamenti di rilievo in AVS, AI e AINF.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica di legge per permettere a tutti gli assicurati di esprimersi su cambiamenti di rilievo nelle assicurazioni sociali AVS, AI e AINF.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe garantire la democrazia del sistema.
+      facts: [f2]
+    - text: Il Consiglio federale rimanda alla partecipazione esistente tramite le consultazioni e le commissioni extraparlamentari.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole una nuova legge.
+      facts: [f1]
+    - text: Tutti gli assicurati devono poter esprimersi su grandi cambiamenti in AVS, AI e AINF.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò deve garantire la democrazia.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Gesetzesänderung, um allen Versicherten die Mitsprache bei grossen Änderungen in den Sozialversicherungen AHV, IV und UV zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, eine Gesetzesänderung vorzuschlagen, die es allen Versicherten ermöglicht, bei grossen Änderungen im Bereich der Sozialversicherungen (AHV, IV, UV) mitzureden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Demokratie des Systems gewährleistet werden soll, indem alle Versicherten bei wichtigen Änderungen mitreden können.
+  quote: Es gilt, die Demokratie des Systems zu gewährleisten und allen Versicherten die Möglichkeit zu geben, bei wichtigen Änderungen der Versicherungen, denen sie angeschlossen sind, mitzureden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat bietet der Gesetzgebungsprozess durch Instrumente wie die Vernehmlassung bereits eine partizipative Beteiligung für Interessengruppen und Privatpersonen.
+  quote: Diesem Vorgehen liegt die Idee zugrunde, dass sich sämtliche Interessengruppen, aber auch Privatpersonen, zu einer Vorlage äussern und einbringen können und dass die eingebrachten Anliegen bestmöglich und im Hinblick auf einen politischen Konsens berücksichtigt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist zudem auf die Rolle ausserparlamentarischer Kommissionen bei der Einbindung von Interessengruppen in die Sozialpolitik.
+  quote: In den Sozialversicherungen beziehungsweise der Sozialpolitik spielen zudem die ausserparlamentarischen Kommissionen eine Rolle für die Einbindung aller beteiligten Interessengruppen in die politischen Prozesse
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 150 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 922a48614c8d
+    kindHashes:
+      teaser: 0fd2d9ad764e
+      summary: e6248e3b2fd9
+      summaryEasy: b0a5509fc0f1
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5732
+      outputTokens: 1498
+      seconds: 18.1
+      calls: 3
+      chf: 0.007933
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«une nouvelle loi»: Der deutsche Satz sagt ''ein neues Gesetz'', aber ''Gesetzesänderung'' bzw. ''modification de la loi'' in den amtlichen Angaben; die Motion verlangt eine Änderung bestehenden Rechts, nicht ein völlig neues Gesetz'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«nuova»: Der deutsche Satz sagt ''ein neues Gesetz'', die Übersetzung sagt ''eine neue Gesetzesänderung'' – ''nuova'' impliziert eine neue Gesetzesänderung statt eines neuen Gesetzes; jedoch ist ''nuova legge'' im Italienischen eine angemessene Übersetzung für ''neues Gesetz''. Bei genauerer Prüfung: ''nuova legge'' = ''neues Gesetz'', keine Tatsachenänderung. Doch ''modifica di legge'' wäre ''Gesetzesänderung'', nicht ''neues Gesetz''. Der deutsche Satz sagt ''neues Gesetz'', nicht ''Gesetzesänderung''. ''Nuova legge'' ist korrekt für ''neues Gesetz''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5bc4ae21974a684c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233280
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8516
+    outputTokens: 1358
+    seconds: 19.7
+    calls: 4
+    chf: 0.002246
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

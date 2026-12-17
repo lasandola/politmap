@@ -1,0 +1,271 @@
+# KI-Texte zu Geschäft 24.024, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240024
+number: '24.024'
+title:
+  de: Bundesgesetz über die Besteuerung der Telearbeit im internationalen Verhältnis
+  fr: Loi fédérale sur l'imposition du télétravail dans le contexte international
+  it: Legge federale sull'imposizione del telelavoro in ambito internazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will eine gesetzliche Grundlage schaffen, um Grenzgänger auch bei Telearbeit im Ausland zu besteuern.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will eine gesetzliche Grundlage schaffen, um Grenzgänger auch bei Telearbeit im Ausland zu besteuern.
+      facts: [f1]
+    - text: Damit soll sichergestellt werden, dass die Schweiz möglichst wenig Steueraufkommen verliert.
+      facts: [f2]
+    - text: Die Vorlage setzt Abkommen mit Frankreich und Italien um, die eine Besteuerung durch die Schweiz bis zu einem gewissen Grad erlauben.
+      facts: [f3]
+    - text: Die Grenzwerte liegen bei jährlich bis zu 40 Prozent der Arbeitszeit für Frankreich und bis zu 25 Prozent für Italien.
+      facts: [f4]
+    summaryEasy:
+    - text: Der Bundesrat will ein Gesetz für die Besteuerung von Telearbeit im Ausland.
+      facts: [f1]
+    - text: Es geht um Grenzgänger, die für einen Schweizer Arbeitgeber arbeiten.
+      facts: [f1, f2]
+    - text: Die Schweiz soll so möglichst wenig Steuern verlieren.
+      facts: [f2]
+    - text: Das Gesetz setzt Abkommen mit Frankreich und Italien um.
+      facts: [f3]
+    - text: Die Schweiz darf bei Frankreich bis zu 40 Prozent der Arbeitszeit besteuern.
+      facts: [f4]
+    - text: Bei Italien sind es bis zu 25 Prozent der Arbeitszeit.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut créer une base légale pour imposer les frontaliers même en cas de télétravail à l'étranger.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut créer une base légale pour imposer les frontaliers même en cas de télétravail à l'étranger.
+      facts: [f1]
+    - text: Il s'agit ainsi de garantir que la Suisse perde le moins possible de recettes fiscales.
+      facts: [f2]
+    - text: Le projet met en œuvre des accords avec la France et l'Italie qui permettent une imposition par la Suisse jusqu'à un certain degré.
+      facts: [f3]
+    - text: Les limites sont fixées à 40 % maximum du temps de travail annuel pour la France et jusqu'à 25 % pour l'Italie.
+      facts: [f4]
+    summaryEasy:
+    - text: Le Conseil fédéral veut une loi pour imposer le télétravail à l'étranger.
+      facts: [f1]
+    - text: Cela concerne les frontaliers qui travaillent pour un employeur suisse.
+      facts: [f1, f2]
+    - text: La Suisse doit ainsi perdre le moins possible de taxes.
+      facts: [f2]
+    - text: La loi met en œuvre des accords avec la France et l'Italie.
+      facts: [f3]
+    - text: La Suisse peut imposer jusqu'à 40 % du temps de travail pour la France.
+      facts: [f4]
+    - text: Pour l'Italie, il s'agit de jusqu'à 25 % du temps de travail.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole creare una base legale per tassare i frontalieri anche in caso di telelavoro all'estero.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole creare una base legale per tassare i frontalieri anche in caso di telelavoro all'estero.
+      facts: [f1]
+    - text: L'obiettivo è garantire che la Svizzera perda il meno possibile in termini di gettito fiscale.
+      facts: [f2]
+    - text: La proposta attua accordi con Francia e Italia che consentono la tassazione da parte della Svizzera fino a un certo limite.
+      facts: [f3]
+    - text: I limiti sono fissati annualmente fino al 40% del tempo di lavoro per la Francia e fino al 25% per l'Italia.
+      facts: [f4]
+    summaryEasy:
+    - text: Il Consiglio federale vuole una legge per tassare il telelavoro all'estero.
+      facts: [f1]
+    - text: Riguarda i frontalieri che lavorano per un datore di lavoro svizzero.
+      facts: [f1, f2]
+    - text: La Svizzera deve perdere il meno possibile in tasse.
+      facts: [f2]
+    - text: La legge attua accordi con Francia e Italia.
+      facts: [f3]
+    - text: La Svizzera può tassare fino al 40% del tempo di lavoro per la Francia.
+      facts: [f4]
+    - text: Per l'Italia il limite è il 25% del tempo di lavoro.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, eine gesetzliche Grundlage zu schaffen, um Grenzgänger auch bei Telearbeit im Ausland zu besteuern.
+  quote: Damit soll die gesetzliche Grundlage geschaffen werden, um Grenzgängerinnen und Grenzgänger auch dann zu besteuern, wenn sie Telearbeit im Ausland verrichten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll durch die neue binnenrechtliche Besteuerungsgrundlage sichergestellt werden, dass die Schweiz möglichst wenig Steueraufkommen verliert.
+  quote: Um sicherzustellen, dass der Schweiz möglichst wenig Steueraufkommen verloren geht, schafft der Gesetzesentwurf zur Besteuerung von Telearbeit im Bereich der Quellenbesteuerung von Arbeitnehmerinnen und Arbeitnehmern ohne steuerrechtlichen Wohnsitz in der Schweiz eine binnenrechtliche Besteuerungsgrundlage für Telearbeit, die in einem Nachbarstaat für einen Schweizer Arbeitgeber geleistet wird.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage setzt staatsvertragliche Neuregelungen mit Frankreich und Italien um, die eine Besteuerung durch die Schweiz bis zu einem gewissen Grad der Telearbeit erlauben.
+  quote: Konkret führen die mit Frankreich und Italien getroffenen Abkommen (Zusatzabkommen zum Doppelbesteuerungsabkommen mit Frankreich bzw. Protokoll zur Änderung des Grenzgängerabkommens mit Italien) dazu, dass in diesen Staaten verrichtete Telearbeit für einen Schweizer Arbeitgeber bis zu einem gewissen Grad weiterhin von der Schweiz besteuert werden kann
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Grenzwerte für die Besteuerung durch die Schweiz liegen bei jährlich bis zu 40 Prozent der Arbeitszeit für Frankreich und bis zu 25 Prozent für Italien.
+  quote: 'Frankreich: jährlich bis zu 40 Prozent der Arbeitszeit / Italien bis zu 25 Prozent der Arbeitszeit'
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: d5203a555613
+    kindHashes:
+      teaser: ea3c932293e6
+      summary: 4575c569d904
+      summaryEasy: b83a69e279c0
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6854
+      outputTokens: 1588
+      seconds: 11.7
+      calls: 3
+      chf: 0.008876
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:46+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:0c4cfde5a13d25a7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240024
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    kind: Verwaltung
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8844
+    outputTokens: 1585
+    seconds: 18.5
+    calls: 4
+    chf: 0.002403
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

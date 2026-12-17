@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 23.4102, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234102
+number: '23.4102'
+title:
+  de: Berufsbildung. Stärkung der Berufsberatung
+  fr: Formation professionnelle. Renforcer l’orientation professionnelle
+  it: Formazione professionale, rafforzare l’orientamento professionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, die Berufsberatung durch ein nationales Programm zu stärken.
+      facts: [f2]
+    summary:
+    - text: Die Motion fordert, das Dokument des Bundesrates zur Fachkräftepolitik um die Berufsberatung zu ergänzen.
+      facts: [f1]
+    - text: Zudem wird ein nationales Programm zur Förderung von Berufen mit Arbeitsplätzen und Berufsaussichten verlangt.
+      facts: [f2]
+    - text: Laut Bundesrat üben Berufsberater ihre Aufgabe neutral aus und fördern keine spezifischen Berufe.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will die Berufsberatung stärken.
+      facts: [f2]
+    - text: Sie fordert ein nationales Programm für Berufe mit guten Aussichten.
+      facts: [f2]
+    - text: Das Dokument zur Fachkräftepolitik soll ergänzt werden.
+      facts: [f1]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande de renforcer l’orientation professionnelle par un programme national.
+      facts: [f2]
+    summary:
+    - text: La motion demande de compléter le document du Conseil fédéral relatif à sa politique en matière de personnel qualifié en y inscrivant l’orientation professionnelle.
+      facts: [f1]
+    - text: En outre, un programme national de promotion des métiers offrant des perspectives professionnelles et des emplois est demandé.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les conseillers d’orientation professionnelle universitaire et de carrière exercent leur tâche de façon neutre et ne promeuvent pas de métiers spécifiques.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut renforcer l’orientation professionnelle.
+      facts: [f2]
+    - text: Elle demande un programme national pour les métiers avec de bonnes perspectives.
+      facts: [f2]
+    - text: Le document sur la politique du personnel qualifié doit être complété.
+      facts: [f1]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di rafforzare l'orientamento professionale attraverso un programma nazionale.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede di integrare l'orientamento professionale nel documento del Consiglio federale concernente la politica in materia di personale qualificato.
+      facts: [f1]
+    - text: Viene inoltre richiesto un programma nazionale volto a promuovere le professioni che offrono prospettive di carriera e occupazione.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, gli orientatori professionali svolgono il proprio compito in modo neutrale e non promuovono professioni specifiche.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole rafforzare l'orientamento professionale.
+      facts: [f2]
+    - text: Chiede un programma nazionale per professioni con buone prospettive.
+      facts: [f2]
+    - text: Il documento sulla politica del personale qualificato deve essere integrato.
+      facts: [f1]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, das Dokument des Bundesrates zur Fachkräftepolitik um die Berufsberatung zu ergänzen.
+  quote: das Dokument des Bundesrates "Fachkräftepolitik" durch die Aufnahme der Berufsberatung zu ergänzen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird die Stärkung der Berufsberatung durch ein nationales Programm zur Förderung von Berufen mit Arbeitsplätzen und Berufsaussichten verlangt.
+  quote: die Berufsberatung durch ein nationales Programm zur Förderung von Berufen mit Berufsaussichten und Arbeitsplätzen zu stärken
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sind die Kantone für die Berufsberatung und Schulbildung zuständig.
+  quote: Obwohl für Schulbildung und Berufsberatung die Kantone zuständig sind, wäre ein Impuls in Form eines nationalen Programms zur stärkeren Fokussierung der Berufsberatung auf Berufe mit Berufsaussichten und Arbeitsplätzen willkommen
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist es nicht die Aufgabe der Berufsberater, spezifische Berufe zu fördern, da sie ihre Aufgabe neutral ausüben.
+  quote: Die Berufs-, Studien- und Laufbahnberaterinnen und -berater stehen im Dienst der Jugendlichen und Erwachsenen und üben ihre Aufgabe neutral aus. Entsprechend ist es nicht ihre Aufgabe, spezifische Berufe zu fördern
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 56.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 2270c3522ea0
+    kindHashes:
+      teaser: 832d312bc9c0
+      summary: b254a554461c
+      summaryEasy: 5cc40b65ac88
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5784
+      outputTokens: 1282
+      seconds: 8.9
+      calls: 3
+      chf: 0.007316
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«universitaire et de carrière»: Der deutsche Satz sagt nur ''Berufsberater'', nicht ''universitäre und Karriere-Berufsberater'''
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Schulabgänger den gymnasialen Weg einschlagen, ohne die entsprechenden Fähigkeiten oder Wünsche zu haben.
+  quote: es ist dennoch schade, dass viele Schulabgängerinnen und Schulabgänger den gymnasialen Weg einschlagen, ohne unbedingt den Wunsch und die Fähigkeiten dazu zu haben
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:32+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7fe25f0e377196e7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234102
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10003
+    outputTokens: 1338
+    seconds: 21.9
+    calls: 4
+    chf: 0.002536
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

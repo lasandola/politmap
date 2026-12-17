@@ -1,0 +1,374 @@
+# KI-Texte zu Geschäft 23.3889, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233889
+number: '23.3889'
+title:
+  de: Ärztemangel bekämpfen. Prüfung der Einführung einer medizinischen Hochschule Schweiz
+  fr: Lutter contre la pénurie de médecins. Quid de la création d'une haute école de médecine en Suisse?
+  it: Valutare l'ipotesi di una scuola superiore svizzera di medicina per far fronte alla carenza di medici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt die Prüfung einer medizinischen Hochschule Schweiz zur Bekämpfung des Ärztemangels.
+      facts: [f3]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Prüfung der Errichtung einer medizinischen Hochschule Schweiz für eine bessere Koordination und Kostenverteilung.
+      facts: [f3]
+    - text: Geprüft werden sollen zudem notwendige Kapazitätserhöhungen bei Studienrichtungen und Infrastrukturen sowie Massnahmen bei Praktikumsstellen.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert die Prüfung einer medizinischen Hochschule Schweiz.
+      facts: [f3]
+    - text: Das soll die Koordination verbessern und die Kosten gerechter verteilen.
+      facts: [f3]
+    - text: Es soll geprüft werden, wo mehr Studienplätze und Praktikumsstellen nötig sind.
+      facts: [f4, f5]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande l'examen de la création d'une haute école suisse de médecine pour lutter contre la pénurie de médecins.
+      facts: [f3]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur l'examen de la création d'une haute école suisse de médecine pour une meilleure coordination et une répartition plus équitable des coûts.
+      facts: [f3]
+    - text: Les augmentations de capacités nécessaires pour les filières d'études et les infrastructures, ainsi que des mesures concernant les places de stage, doivent également être examinées.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande d'examiner la création d'une haute école suisse de médecine.
+      facts: [f3]
+    - text: Cela doit améliorer la coordination et mieux répartir les coûts.
+      facts: [f3]
+    - text: Il faut examiner où plus de places d'études et de stage sont nécessaires.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede di valutare l'ipotesi di una scuola superiore svizzera di medicina per far fronte alla carenza di medici.
+      facts: [f3]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla valutazione dell'istituzione di una scuola superiore svizzera di medicina per un migliore coordinamento e una ripartizione più equa dei costi.
+      facts: [f3]
+    - text: Devono essere valutati inoltre gli incrementi di capacità necessari per le discipline di studio e le infrastrutture, nonché misure nell'ambito dei praticantati.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede di valutare una scuola superiore svizzera di medicina.
+      facts: [f3]
+    - text: Questo deve migliorare il coordinamento e dividere meglio i costi.
+      facts: [f3]
+    - text: Bisogna valutare dove servono più posti di studio e praticantati.
+      facts: [f4, f5]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Begründung des Postulats führt an, dass bis zum Jahr 2040 etwa 5000 Ärztinnen und Ärzte fehlen könnten.
+  quote: Laut der Studie von PWC fehlen bis in das Jahr 2040 etwa 5000 Ärzt:innen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Kosten für einen Studienplatz in der Humanmedizin belaufen sich auf rund 1 Million Franken.
+  quote: Die Kosten dafür belaufen sich pro Studienplatz auf rund 1 Million Franken.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Postulantin bittet um die Prüfung der Errichtung einer medizinischen Hochschule Schweiz zur besseren Koordination und gerechteren Kostenverteilung.
+  quote: Errichtung einer medizinischen Hochschule Schweiz gemäss Artikel 63a Absatz 1 der Bundesverfassung mit dem Ziel der besseren Koordination, genügend Studienplätze sowie eine gerechtere Verteilung der Kostenlast innerhalb der Kantonen zu erreichen.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, in welchen Studienrichtungen und Infrastrukturen Kapazitäten erhöht werden müssen, um mehr Studienplätze zu schaffen.
+  quote: Desweiteren soll geprüft und analysiert werden, bei welchen Studienrichtungen (z. Bsp. Biochemie) und Infrastrukturen (wie beispielsweise Labors) ebenfalls Kapazitäten erhöht werden müssten um mehr Humanstudienplätze zur Verfügung zu stellen?
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Zusätzlich sollen Massnahmen im Bereich der Praktikumsstellen geprüft werden.
+  quote: Zusätzlich sollen auch Massnahmen geprüft werden im Bereich der Praktikumsstellen (Unterassistenzstellen) um die substantielle Erhöhung der Human-Medizin-Studienplätze zu bewerkstelligen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
+  quote: Ablehnung
+- id: f7
+  field: response
+  lang: de
+  statement: Laut Bundesrat wird die Anzahl der Master-Diplome in Humanmedizin von knapp 900 im Jahr 2016 auf über 1300 im Jahr 2025 steigen.
+  quote: Diese Massnahmen werden dazu führen, dass sich die Anzahl der Master-Diplome in Humanmedizin von knapp 900 im Jahr 2016 nachhaltig auf über 1300 im Jahr 2025 erhöhen und damit die Abhängigkeit der Schweiz von Ärztinnen und Ärzten mit ausländischem Diplom verringern wird.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.4, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 715e3714a44b
+    kindHashes:
+      teaser: f7963e86f342
+      summary: 16be90eac993
+      summaryEasy: d9ba64cafaf9
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6335
+      outputTokens: 1353
+      seconds: 14.7
+      calls: 3
+      chf: 0.00786
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«où»: Der deutsche Satz sagt nicht, dass geprüft werden soll WO mehr Plätze nötig sind, sondern DASS mehr Plätze nötig sind.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dove»: Der deutsche Satz sagt, es soll geprüft werden, wo mehr Studienplätze und Praktikumsstellen nötig sind – die Übersetzung fügt ''dove'' (wo) hinzu, was im Deutschen nicht steht; der deutsche Satz sagt lediglich, dass geprüft werden soll, wo mehr Plätze nötig sind – Moment, das ist im Deutschen tatsächlich enthalten. Korrektur: Der deutsche Satz enthält ''wo'' nicht explizit, aber ''wo mehr... nötig sind'' ist implizit. Neubewertung: Der deutsche Satz sagt ''Es soll geprüft werden, wo mehr Studienplätze und Praktikumsstellen nötig sind'' – das ''wo'' ist im Deutschen enthalten. Die Übersetzung ist korrekt.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:27+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:a776b383a7e2c4c9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233889
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661007'
+    business: 20200332
+    de:
+      name: Freiburg
+      abbreviation: FR
+    fr:
+      name: Fribourg
+      abbreviation: FR
+    it:
+      name: Friburgo
+      abbreviation: FR
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10703
+    outputTokens: 1449
+    seconds: 20.2
+    calls: 4
+    chf: 0.00272
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

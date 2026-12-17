@@ -1,0 +1,298 @@
+# KI-Texte zu Geschäft 23.3510, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233510
+number: '23.3510'
+title:
+  de: Prämienverbilligung bei der Krankenversicherung. Arbeit muss sich lohnen
+  fr: Réduction des primes d'assurance-maladie. Le travail doit payer
+  it: Riduzione dei premi dell'assicurazione malattie. Lavorare deve essere una scelta pagante
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Personen mit einem hohen Beschäftigungsgrad bei der Prämienverbilligung begünstigt werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Gesetzgebung, um Einzelpersonen mit einem Beschäftigungsgrad von mindestens 80 Prozent und Paare mit insgesamt mindestens 150 Prozent bei der Prämienverbilligung finanziell zu begünstigen.
+      facts: [f1]
+    - text: Für Paare mit Kindern soll eine nach dem Alter der Kinder gestaffelte Ausnahme gelten, und der zumutbare Beschäftigungsgrad soll je nach Situation der Person berücksichtigt werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da die Kompetenz zur Regelung der Prämienverbilligung bei den Kantonen liege.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will die Prämienverbilligung ändern.
+      facts: [f1]
+    - text: Einzelpersonen mit mindestens 80 Prozent Arbeit sollen finanziell begünstigt werden.
+      facts: [f1]
+    - text: Paare mit insgesamt mindestens 150 Prozent Arbeit sollen finanziell begünstigt werden.
+      facts: [f1]
+    - text: Für Paare mit Kindern soll es eine Ausnahme geben.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les personnes ayant un taux d'occupation élevé soient privilégiées pour la réduction des primes.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'adapter la législation afin que les personnes seules avec un taux d'occupation d'au moins 80 % et les couples avec un total d'au moins 150 % soient privilégiés financièrement dans le domaine des réductions de primes.
+      facts: [f1]
+    - text: Une exception échelonnée selon l'âge des enfants doit s'appliquer pour les couples avec enfants, et le taux d'occupation acceptable doit être pris en compte selon la situation de la personne.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car la compétence pour réglementer la réduction des primes incombe aux cantons.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion veut modifier la réduction des primes.
+      facts: [f1]
+    - text: Les personnes seules travaillant à au moins 80 % doivent être privilégiées financièrement.
+      facts: [f1]
+    - text: Les couples travaillant ensemble à au moins 150 % doivent être privilégiés financièrement.
+      facts: [f1]
+    - text: Il doit y avoir une exception pour les couples avec enfants.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che le persone con un alto grado di occupazione siano favorite nella riduzione dei premi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento della legislazione per favorire finanziariamente, per quanto riguarda la riduzione dei premi, le persone con un grado di occupazione di almeno l'80 per cento e le coppie con un totale di almeno il 150 per cento.
+      facts: [f1]
+    - text: Per le coppie con figli dovrebbe valere una deroga in funzione dell'età dei figli, e il grado di occupazione ragionevolmente accettabile dovrebbe essere considerato a seconda della situazione della persona.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché la competenza per la regolamentazione della riduzione dei premi spetta ai Cantoni.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole modificare la riduzione dei premi.
+      facts: [f1]
+    - text: Le persone con un lavoro di almeno l'80 per cento devono essere favorite finanziariamente.
+      facts: [f1]
+    - text: Le coppie con un lavoro totale di almeno 150 per cento devono essere favorite finanziariamente.
+      facts: [f1]
+    - text: Per le coppie con figli deve esserci un'eccezione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Gesetzgebung, um Einzelpersonen mit einem Beschäftigungsgrad von mindestens 80 Prozent und Paare mit insgesamt mindestens 150 Prozent bei der Prämienverbilligung finanziell zu begünstigen.
+  quote: Einzelpersonen mit einem Beschäftigungsgrad von mindestens 80 Prozent und Paare mit einem Beschäftigungsgrad von insgesamt mindestens 150 Prozent bei der Verbilligung der Prämien für die obligatorische Krankenversicherung gegenüber Personen und Paaren finanziell begünstigt werden, die freiwillig einen tieferen Beschäftigungsgrad wählen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Für Paare mit Kindern soll eine nach dem Alter der Kinder gestaffelte Ausnahme vorgesehen werden.
+  quote: das Gesetz für Paare mit Kindern eine Ausnahme vorsieht, die sich nach dem Alter der Kinder richtet, für die sie verantwortlich sind
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der zumutbare Beschäftigungsgrad soll je nach Situation der Person, etwa bei Arbeitsunfähigkeit oder Alter, angemessen berücksichtigt werden.
+  quote: der jeweils zumutbare Beschäftigungsgrad angemessen berücksichtigt wird, je nach Situation der betroffenen Person (Arbeitsunfähigkeit, Alter usw.)
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass staatliche Unterstützung primär Personen mit einem möglichst hohen Beschäftigungsgrad erreichen solle.
+  quote: Die Gesetze jedoch müssen so ausgestaltet werden, dass die Berufstätigkeit gefördert wird und die staatliche Unterstützung in erster Linie Personen mit einem möglichst hohen Beschäftigungsgrad erreicht
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Kompetenz zur Regelung der Prämienverbilligung für die Bevölkerung bei den Kantonen.
+  quote: Die Kantone haben die Kompetenz, die Prämienverbilligung für ihre Bevölkerung zu regeln
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine bundesrechtliche Vorgabe zur Berücksichtigung des Beschäftigungsgrads den Vollzugsaufwand der Kantone erhöhen und in deren Souveränität eingreifen würde.
+  quote: Damit würde der Bund sowohl den Vollzugsaufwand der Kantone erhöhen als auch stark in die kantonale Souveränität eingreifen
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 995249988b61
+    kindHashes:
+      teaser: 67692109fa6e
+      summary: f72271107b45
+      summaryEasy: c946b75ef498
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 18967
+      outputTokens: 4582
+      seconds: 38.3
+      calls: 9
+      chf: 0.025126
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Une exception échelonnée selon l''âge des enfants»: Der deutsche Satz sagt ''nach dem Alter der Kinder gestaffelte Ausnahme'', was eine Staffelung nach dem Alter bedeutet. ''Échelonnée'' bedeutet jedoch ''gestaffelt'' im Sinne von zeitlich verteilt/aufgeteilt, nicht nach dem Alter der Kinder.'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«ragionevolmente accettabile»: Der deutsche Satz sagt «zumutbar» (zumutbar/angemessen), nicht «ragionevolmente accettabile» (vernünftigerweise akzeptabel). Die Nuance verschiebt sich leicht.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:04+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6d0df38526cd4d79
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233510
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24457
+    outputTokens: 2705
+    seconds: 35.3
+    calls: 10
+    chf: 0.005973
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«sollen mindestens 80 Prozent arbeiten»: Das Zitat nennt 80 Prozent als Bedingung für die Begünstigung, nicht als allgemeine Pflicht; der Satz behauptet fälschlich, Einzelpersonen sollen mindestens 80 Prozent arbeiten müssen.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«sollen zusammen mindestens 150 Prozent arbeiten»: Das Zitat nennt 150 Prozent als Bedingung für die Begünstigung, nicht als allgemeine Pflicht; der Satz behauptet fälschlich, Paare sollen zusammen mindestens 150 Prozent arbeiten müssen.'
+    previous:
+      de.summaryEasy.3: Einzelpersonen sollen mindestens 80 Prozent arbeiten.
+      de.summaryEasy.4: Paare sollen zusammen mindestens 150 Prozent arbeiten.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.3, fr.summaryEasy.4, it.summaryEasy.3, it.summaryEasy.4]
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: number_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    previous:
+      summaryEasy:
+      - Eine Motion will die Prämienverbilligung ändern.
+      - Menschen mit einer hohen Arbeitszeit sollen mehr Geld bekommen.
+      - Einzelpersonen ab 80 Prozent Arbeit sollen begünstigt werden.
+      - Paare ab 150 Prozent Arbeit sollen begünstigt werden.
+      - Es soll Ausnahmen für Paare mit Kindern geben.
+      - Der Bundesrat will die Motion ablehnen.
+    accepted: true
+    released: [teaser, summary, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 7528
+        outputTokens: 641
+        seconds: 9.4
+        calls: 3
+        chf: 0.001762
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6216
+        outputTokens: 1399
+        seconds: 11.4
+        calls: 3
+        chf: 0.007927
+        structuredOutput: json_schema

@@ -1,0 +1,309 @@
+# KI-Texte zu Geschäft 24.3010, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243010
+number: '24.3010'
+title:
+  de: Verstärkte Unterstützung für Aus- und Weiterbildungen bei der Rückkehr in die Arbeitswelt
+  fr: Renforcer le soutien aux formations continues et aux reconversions professionnelles pour favoriser le retour dans le monde du travail
+  it: Maggiore sostengo per le formazioni e le formazioni continue al rientro nel mercato del lavoro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über die finanzielle Unterstützung bei der Rückkehr in die Arbeitswelt.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie Personen nach einer freiwilligen Erwerbspause finanziell bei der Rückkehr in die Arbeitswelt unterstützt werden können.
+      facts: [f1]
+    - text: Laut Begründung profitieren Personen, die freiwillig ihr Pensum reduzieren oder aufgeben, kaum von Massnahmen der Arbeitslosenversicherung.
+      facts: [f2]
+    - text: Laut Begründung soll geprüft werden, ob eine Finanzierung über die Arbeitslosenversicherung oder ein Stipendiensystem erfolgen sollte.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f7]
+    summaryEasy:
+    - text: Ein Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um finanzielle Hilfe bei der Rückkehr in die Arbeit.
+      facts: [f1]
+    - text: Dies betrifft Personen nach einer freiwilligen Pause.
+      facts: [f1]
+    - text: Laut Begründung gibt es kaum Hilfe durch die Arbeitslosenversicherung.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le soutien financier lors du retour au travail.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière dont les personnes peuvent être soutenues financièrement lors de leur retour dans le monde du travail après une interruption volontaire de leur activité lucrative.
+      facts: [f1]
+    - text: Selon le développement, les personnes qui réduisent ou abandonnent volontairement leur taux d'activité ne bénéficient pratiquement pas des mesures de l'assurance-chômage.
+      facts: [f2]
+    - text: Selon le développement, il convient d'examiner si le financement doit s'effectuer via l'assurance-chômage ou par un système de bourses.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'une aide financière pour le retour au travail.
+      facts: [f1]
+    - text: Cela concerne les personnes après une pause volontaire.
+      facts: [f1]
+    - text: Selon le développement, l'assurance-chômage n'apporte presque aucune aide.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul sostegno finanziario per il rientro nel mondo del lavoro.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come le persone possano essere sostenute finanziariamente nel rientro nel mondo del lavoro dopo un'interruzione volontaria dell'attività lucrativa.
+      facts: [f1]
+    - text: Secondo la motivazione, le persone che riducono volontariamente il grado di occupazione o rinunciano all'attività beneficiano a malapena delle misure dell'assicurazione contro la disoccupazione.
+      facts: [f2]
+    - text: Secondo la motivazione, occorre verificare se il finanziamento debba avvenire tramite l'assicurazione contro la disoccupazione o un sistema di borse di studio.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda l'aiuto finanziario per tornare a lavorare.
+      facts: [f1]
+    - text: Questo riguarda le persone dopo una pausa volontaria.
+      facts: [f1]
+    - text: Secondo la motivazione, l'assicurazione contro la disoccupazione aiuta a malapena.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht untersuchen, wie Personen nach einer freiwilligen Erwerbspause finanziell bei der Rückkehr in die Arbeitswelt unterstützt werden können.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht darzulegen, wie Personen finanziell unterstützt werden können, wenn sie nach einer freiwilligen Erwerbspause (z. B. Familienzeit) wieder in die Arbeitswelt zurückkehren wollen, und Empfehlungen zu formulieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen, die freiwillig ihr Pensum reduzieren oder aufgeben, kaum von Massnahmen der Arbeitslosenversicherung profitieren können.
+  quote: Personen, die freiwillig ihr Arbeitspensum reduzieren oder aufgeben, können kaum von Massnahmen der Arbeitslosenversicherung profitieren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Es soll geprüft werden, ob eine Finanzierung über die Arbeitslosenversicherung oder ein Stipendiensystem wie in Genf oder Zürich erfolgen sollte.
+  quote: Soll ein Mechanismus über die Arbeitslosenversicherung oder über ein Stipendiensystem wie im Kanton Genf oder in der Stadt Zürich vorgesehen werden?
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung fragt, wie eine vermehrt Anwendung von Artikel 59d des Arbeitslosenversicherungsgesetzes für nicht versicherte Personen bei Bildungsmassnahmen gewährleistet werden kann.
+  quote: Der Artikel 59d des Arbeitslosenversicherungsgesetzes ermöglicht nicht versicherten Personen die Teilnahme an Bildungsmassnahmen. Wie kann gewährleistet werden, dass dieser Artikel vermehrt angewendet wird?
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gibt es bereits ein breites Instrumentarium an Unterstützungsmöglichkeiten durch Bund, Kantone, Gemeinden sowie Arbeitgeber.
+  quote: Wer nach einer freiwilligen Erwerbspause in die Arbeitswelt zurückkehren möchte, kann in Ergänzung zur Eigenverantwortung auf ein breites Instrumentarium an Unterstützungsmöglichkeiten durch Bund, Kantone, Gemeinden sowie Arbeitgeberinnen und -geber zugreifen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates, da ein weiterer Bericht und nationale Empfehlungen nicht zielführend wären.
+  quote: In Anbetracht der vielfältigen, den jeweiligen Bedürfnissen angepassten Instrumente und der verschiedenen Zuständigkeiten kommt der Bundesrat zum Schluss, dass ein weiterer Bericht und nationale Empfehlungen für bestimmte Massnahmen nicht zielführend wären.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 617 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 7718886b7bf9
+    kindHashes:
+      teaser: 535adf4d1383
+      summary: 15e105574cc6
+      summaryEasy: 02df8feec5b0
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 8122
+      outputTokens: 2239
+      seconds: 11.4
+      calls: 4
+      chf: 0.01159
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«possano essere sostenute»: Der deutsche Satz sagt ''wie ... unterstützt werden können'' (Möglichkeit), der italienische Satz sagt ''come le persone possano essere sostenute'' (ebenfalls Möglichkeit) – aber ''possano'' (Konjunktiv) entspricht eigentlich dem deutschen ''können''. Prüfung: Der deutsche Satz hat ''wie Personen ... unterstützt werden können'' (passivisch, Fähigkeit/Möglichkeit), der italienische hat ''come le persone possano essere sostenute'' (passivisch, Möglichkeit). Kein Befund. Warte – ''possano'' ist Konjunktiv Präsens, ''können'' ist Indikativ/Infinitiv im Passiv. Bedeutungsgleich. Aber: ''possano essere sostenute'' vs ''unterstützt werden können'' – beides Möglichkeit. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«l''assicurazione contro la disoccupazione aiuta»: Der deutsche Satz sagt ''es gibt kaum Hilfe durch die Arbeitslosenversicherung'' (die ALV ist das Subjekt, das kaum hilft), der italienische Satz sagt ''l''assicurazione contro la disoccupazione aiuta a malapena'' (die ALV hilft kaum). Aber ''aiuta a malapena'' = ''hilft kaum'', das ist gleich. Warte, nochmals prüfen: ''gibt es kaum Hilfe durch die Arbeitslosenversicherung'' = es gibt kaum Hilfe (von der ALV). ''l''assicurazione contro la disoccupazione aiuta a malapena'' = die ALV hilft kaum. Bedeutungsgleich? ''Hilfe durch die ALV'' vs ''die ALV hilft'' – beides sagt, die ALV bietet kaum Unterstützung. Kein Befund? Doch: ''gibt es kaum Hilfe'' ist unpersönlich, ''aiuta'' ist persönlich. Aber die Tatsache ist dieselbe. Hmm, aber ''aiuta a malapena'' = ''hilft kaum'', ''gibt es kaum Hilfe'' = ''es gibt kaum Hilfe''. Subtiler Unterschied: Im Deutschen könnte die Hilfe von woanders kommen, im Italienischen hilft die ALV selbst kaum. Aber im Kontext ist klar, dass die ALV gemeint ist. Kein Befund. Warte – doch, ''aiuta a malapena'' bedeutet ''hilft kaum'', was ''kaum Hilfe'' entspricht. Aber der deutsche Satz sagt ''gibt es kaum Hilfe durch die Arbeitslosenversicherung'', was bedeutet, dass die ALV kaum Hilfe leistet. ''Die ALV hilft kaum'' = ''es gibt kaum Hilfe durch die ALV''. Gleiche Bedeutung. Kein Befund. Aber: ''aiuta a malapena'' ist aktiv, ''gibt es kaum Hilfe'' ist passiv/unpersönlich. Tatsächlich derselbe Sachverhalt. ok.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ff7ed06e9752a370
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243010
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '10005'
+    business: 20260404
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13254
+    outputTokens: 1728
+    seconds: 23.4
+    calls: 5
+    chf: 0.003342
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

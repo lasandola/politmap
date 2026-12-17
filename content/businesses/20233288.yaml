@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 23.3288, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233288
+number: '23.3288'
+title:
+  de: Fehlende Kohärenz in der Bundespolitik? Sektorielle Politik des Bundes versus die Ziele in der Gesundheitspolitik
+  fr: Manque de cohérence de la politique fédérale? Contradictions entre la politique sectorielle de la Confédération et les objectifs en matière de politique de santé
+  it: Mancanza di coerenza nella politica federale? Politica settoriale della Confederazione in contraddizione con gli obiettivi di politica sanitaria
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Widersprüche zwischen der Bundespolitik und der Gesundheitspolitik.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, in welchen Politikbereichen die Bundespolitik im Widerspruch zu den Zielen der Gesundheitspolitik steht.
+      facts: [f1]
+    - text: Zudem soll untersucht werden, wo Potential für Co-Benefits zwischen Umwelt-, Klima- und Gesundheitsschutz besteht.
+      facts: [f2]
+    - text: Laut Bundesrat seien die Zielkonflikte und Co-Benefits bereits bekannt.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates, da ein Bericht kaum einen Mehrwert böte und der Aufwand zu hoch wäre.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wo die Politik des Bundes gegen die Ziele der Gesundheitspolitik verstösst.
+      facts: [f1]
+    - text: Es soll auch geprüft werden, wo Massnahmen für Umwelt, Klima und Gesundheit gleichzeitig helfen.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+    - text: Er sagt, dass diese Informationen bereits bekannt sind.
+      facts: [f4]
+    - text: Ein Bericht würde zu viel Arbeit machen und wenig Neues bringen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les contradictions entre la politique fédérale et la politique de santé.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les domaines politiques dans lesquels la politique de la Confédération est en contradiction avec les objectifs en matière de politique de santé.
+      facts: [f1]
+    - text: Il convient également d'examiner où existe un potentiel de cobénéfices entre la protection de l'environnement, du climat et de la santé.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les conflits d'objectifs et les cobénéfices sont déjà connus.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat, car un rapport n'apporterait guère de valeur ajoutée et l'effort serait trop élevé.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Le rapport doit montrer où la politique du Bund contredit la politique de santé.
+      facts: [f1]
+    - text: Il faut aussi voir où les mesures pour l'environnement, le climat et la santé aident ensemble.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f6]
+    - text: Il dit que ces informations sont déjà connues.
+      facts: [f4]
+    - text: Un rapport demanderait trop de travail et apporterait peu de nouveautés.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulle contraddizioni tra la politica della Confederazione e la politica sanitaria.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su quali settori politici la politica della Confederazione sia in contraddizione con gli obiettivi di politica sanitaria.
+      facts: [f1]
+    - text: Inoltre deve essere esaminato dove sussista un potenziale per i co-benefit tra la protezione dell'ambiente, del clima e della salute.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, i conflitti tra obiettivi e i co-benefit sono già noti.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato, poiché un rapporto non apporterebbe quasi alcun valore aggiunto e l'onere sarebbe troppo elevato.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Il rapporto deve mostrare dove la politica del Bund contrasta con gli obiettivi sanitari.
+      facts: [f1]
+    - text: Deve essere verificato dove misure per ambiente, clima e salute aiutano insieme.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+    - text: Dice che queste informazioni sono già note.
+      facts: [f4]
+    - text: Un rapporto richiederebbe troppo lavoro e porterebbe poche novità.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen und berichten, in welchen Politikbereichen die Bundespolitik im Widerspruch zu den Zielen der Gesundheitspolitik steht.
+  quote: in welchen Politikbereichen steht die Politik des Bundes im Widerspruch zu seinen Zielen in der Gesundheitspolitik?
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll untersucht werden, in welchen Politikbereichen Potential für sogenannte Co-Benefits zwischen Umwelt-, Klima- und Gesundheitsschutz besteht.
+  quote: in welchen Politikbereichen sieht der Bundesrat Potential für sogenannte "Co-Benefits", also für Umwelt- und Klimaschutzmassnahmen, die gleichzeitig die menschliche Gesundheit fördern oder, umgekehrt, Gesundheitsförderungsmassnahmen, die auch dem Schutz der Umwelt und / oder des Klimas zugutekommen?
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bundesrat Massnahmen vorschlage, die den Zielen der Gesundheitspolitik zuwiderlaufen, etwa in der Sozial-, Landwirtschafts- oder Verkehrspolitik.
+  quote: Trotzdem schlägt der Bundesrat immer wieder Massnahmen vor, welche den Zielen seiner Gesundheitspolitik - etwa der Chance auf ein Leben in Gesundheit - zuwiderlaufen, beispielsweise in der Verkehrs-, Landwirtschafts- oder der Sozialpolitik.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die Gesundheitsdeterminanten sowie Zielkonflikte und Co-Benefits zwischen Gesundheit und anderen Politikbereichen bereits bekannt.
+  quote: Die Gesundheitsdeterminanten - wie auch Widersprüche, Zielkonflikte und Co-Benefits zwischen der Gesundheit und anderen Politikbereichen - sind dem Bundesrat bekannt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass ein solcher Bericht kaum einen Mehrwert böte und der Aufwand zu hoch wäre.
+  quote: Vor diesem Hintergrund hat ein Bericht, wie er von der Postulantin gewünscht wird, aus Sicht des Bundesrats kaum einen Mehrwert, sondern bestünde vor allem aus einer Übersicht über das Bestehende. Dieser Nutzen stünde jedoch nicht im Verhältnis zum Aufwand
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 8c407028b452
+    kindHashes:
+      teaser: 81cb79882388
+      summary: c800f20ff7c5
+      summaryEasy: d426ddca3c8f
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6776
+      outputTokens: 1534
+      seconds: 13.9
+      calls: 3
+      chf: 0.008668
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«contredit la politique de santé»: Der deutsche Satz sagt ''gegen die Ziele der Gesundheitspolitik verstösst'', nicht gegen die Gesundheitspolitik selbst'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«ces informations»: Der deutsche Satz sagt ''diese Informationen'', die Übersetzung deutet ''ces informations'' als Referenz auf die Zielkonflikte und Co-Benefits, was im Deutschen durch ''diese'' bereits etabliert ist; jedoch ist ''ces informations'' allgemeiner als die spezifischen ''Zielkonflikte und Co-Benefits'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4c6d8b1f1c9e8745
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233288
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    kind: Amt
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: drafts.competentOffices.office
+    key: '1121017'
+    business: 20254857
+    kind: Amt
+    ambiguousAbbreviation: [de, fr, it]
+    de:
+      name: Bundesamt für Raumentwicklung
+      abbreviation: ARE
+    fr:
+      name: Office fédéral du développement territorial
+      abbreviation: ARE
+    it:
+      name: Ufficio federale dello sviluppo territoriale
+      abbreviation: ARE
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    kind: Amt
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11248
+    outputTokens: 1653
+    seconds: 26.0
+    calls: 4
+    chf: 0.002911
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

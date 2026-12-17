@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 23.437, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230437
+number: '23.437'
+title:
+  de: KVG. Der Erhöhung der Tarife den Riegel vorschieben, die Kostenexplosion bremsen, die Bevölkerung beschützen
+  fr: LAMal. Mettre le holà à l'augmentation des tarifs, freiner l'explosion des coûts, protéger la population
+  it: LAMal. Porre un freno all'aumento delle tariffe, contenere l'esplosione dei costi, proteggere la popolazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein dreijähriges Einfrieren aller Tarife und Preise in der obligatorischen Krankenpflegeversicherung.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass alle Tarife und Preise in der obligatorischen Krankenpflegeversicherung für drei Jahre eingefroren werden.
+      facts: [f1]
+    - text: Abwärtsanpassungen zur Steigerung der Wirtschaftlichkeit und Chancengerechtigkeit sollen weiterhin zulässig sein.
+      facts: [f2]
+    - text: Laut Begründung sollen Leistungserbringer dadurch zu einer effizienteren Arbeitsweise gezwungen werden, ohne dass Mengenbegrenzungen eingeführt werden.
+      facts: [f3, f4]
+    - text: Zudem sieht die Begründung Massnahmen auf Bundesebene vor, um die kantonalen Akteure zu einem sparsameren Verhalten zu bewegen.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Preise in der obligatorischen Krankenpflegeversicherung stoppen.
+      facts: [f1]
+    - text: Alle Tarife und Preise sollen für drei Jahre gleich bleiben.
+      facts: [f1]
+    - text: Preise dürfen aber trotzdem gesenkt werden.
+      facts: [f2]
+    - text: Die Leistungserbringer sollen laut Begründung effizienter arbeiten.
+      facts: [f3]
+    - text: Laut Begründung soll es keine Begrenzung der Menge an Leistungen geben.
+      facts: [f4]
+    - text: Die Kantone sollen laut Begründung sparsamer sein.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande le gel pendant trois ans de tous les tarifs et prix de l'AOS.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que tous les tarifs et prix dans l'assurance obligatoire des soins soient gelés pendant trois ans.
+      facts: [f1]
+    - text: Des adaptations à la baisse pour améliorer l'économicité et l'équité doivent rester possibles.
+      facts: [f2]
+    - text: Selon le développement, les fournisseurs de prestations doivent ainsi être contraints à une manière de travailler plus efficace, sans qu'il y ait d'introduction de limitations quantitatives.
+      facts: [f3, f4]
+    - text: De plus, selon le développement, des mesures au niveau fédéral sont prévues pour amener les acteurs cantonaux à adopter un comportement plus économe.
+      facts: [f5]
+    summaryEasy:
+    - text: Une initiative parlementaire veut stopper les prix de l'AOS.
+      facts: [f1]
+    - text: Tous les tarifs et prix doivent rester identiques pendant trois ans.
+      facts: [f1]
+    - text: Les prix peuvent toutefois être baissés.
+      facts: [f2]
+    - text: Les fournisseurs de prestations doivent travailler plus efficacement selon le développement.
+      facts: [f3]
+    - text: Selon le développement, il ne doit pas y avoir de limite sur la quantité de prestations.
+      facts: [f4]
+    - text: Selon le développement, les cantons doivent être plus économes.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede il congelamento per tre anni di tutte le tariffe e i prezzi nell'AOMS.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che tutte le tariffe e i prezzi nell'assicurazione obbligatoria delle cure medico-sanitarie siano congelati per tre anni.
+      facts: [f1]
+    - text: Gli adeguamenti verso il basso per migliorare l'economicità e l'equità devono restare possibili.
+      facts: [f2]
+    - text: Secondo la motivazione, i fornitori di prestazioni dovrebbero essere così costretti a lavorare in maniera più efficiente, senza l'introduzione di limitazioni quantitative.
+      facts: [f3, f4]
+    - text: Inoltre, secondo la motivazione, sono previste misure a livello federale per spingere gli attori cantonali a un comportamento più parsimonioso.
+      facts: [f5]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole bloccare i prezzi nell'AOMS.
+      facts: [f1]
+    - text: Tutte le tariffe e i prezzi devono restare uguali per tre anni.
+      facts: [f1]
+    - text: I prezzi possono comunque essere abbassati.
+      facts: [f2]
+    - text: I fornitori di prestazioni devono lavorare in modo più efficiente, secondo la motivazione.
+      facts: [f3]
+    - text: Secondo la motivazione, non deve esserci un limite alla quantità delle prestazioni.
+      facts: [f4]
+    - text: Secondo la motivazione, i Cantoni devono essere più parsimoniosi.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert ein dreijähriges Einfrieren aller Tarife und Preise in der obligatorischen Krankenpflegeversicherung (OKP).
+  quote: Im Bereich der obligatorischen Krankenpflegeversicherung (OKP) sind alle Tarife und Preise während drei Jahren einzufrieren.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Abwärtsanpassungen zur Steigerung der Wirtschaftlichkeit und Chancengerechtigkeit sollen weiterhin zulässig sein.
+  quote: Anpassungen nach unten zur Verbesserung der Wirtschaftlichkeit und der Chancengerechtigkeit sollen weiterhin möglich sein.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Leistungserbringer durch die Massnahme zu einer effizienteren und kostenbewussteren Arbeitsweise gezwungen werden sollen.
+  quote: Vielmehr sollen die Leistungserbringer gezwungen werden, effizienter und kostenbewusster zu arbeiten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sollen durch die Massnahme keine Mengenbegrenzungen eingeführt werden, um eine Rationierung zu vermeiden.
+  quote: Dabei soll es nicht um eine Mengenbegrenzung gehen, denn dies könnte zu einer unerwünschten Rationierung führen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht die Notwendigkeit für Massnahmen auf Bundesebene, um die Kantone zu einem sparsameren Verhalten bei der Koordination von Spitalleistungen zu bewegen.
+  quote: Es braucht deshalb klare Massnahmen auf Bundesebene, um die kantonalen Akteure dazu zu bringen, endlich ein sparsames Verhalten an den Tag zu legen, was letztlich allen zugutekommen wird.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 143 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 86c015467077
+    kindHashes:
+      teaser: cb3b9d1e7064
+      summary: 51ee3222f7c5
+      summaryEasy: 90064d210d5b
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 13076
+      outputTokens: 3429
+      seconds: 28.7
+      calls: 6
+      chf: 0.018133
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«Selon le développement»: Der deutsche Satz sagt ''laut Begründung'', die Übersetzung sagt zusätzlich ''selon le développement'' – aber der deutsche Satz hat kein ''laut Begründung'', sondern nur ''sollen''. Die Übersetzung fügt eine Zuschreibung hinzu, die im deutschen Satz nicht steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«equità»: Der deutsche Satz sagt ''Chancengerechtigkeit'', nicht ''Gerechtigkeit'' im allgemeinen Sinne. ''Equità'' ist zu allgemein.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«costretti»: Der deutsche Satz sagt ''gezwungen werden'', was passiv ist; ''costretti'' ist zwar ähnlich, aber der deutsche Satz enthält nicht ''sollen'' sondern ''sollen ... gezwungen werden''. Die Übersetzung mit ''dovrebbero essere costretti'' ist inhaltlich nah genug. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«i Cantoni»: Der deutsche Satz sagt ''die Kantone'' als direkte Adressaten, aber im Kontext von it.summary.4 sind es ''kantonale Akteure''. Hier wird vereinfacht zu ''i Cantoni'', was im Deutschen ''die Kantone'' entspricht. Kein Befund.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:53+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:566a7e2459140a3f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230437
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18346
+    outputTokens: 1896
+    seconds: 22.8
+    calls: 8
+    chf: 0.004428
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Koordination von Spitalleistungen»: Das Zitat nennt Massnahmen auf Bundesebene für sparsames Verhalten kantonialer Akteure, aber nicht spezifisch bei der Koordination von Spitalleistungen.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«bei Spitalleistungen»: Das Zitat fordert sparsames Verhalten kantonialer Akteure allgemein, nicht spezifisch bei Spitalleistungen.'
+    previous:
+      de.summary.4: Zudem sieht die Begründung Massnahmen auf Bundesebene vor, um die Kantone zu einem sparsameren Verhalten bei der Koordination von Spitalleistungen zu bewegen.
+      de.summaryEasy.6: Die Kantone sollen laut Begründung bei Spitalleistungen sparsamer sein.
+    changedSentences: 2
+    retranslated: [fr.summary.4, fr.summaryEasy.6, it.summary.4, it.summaryEasy.6]

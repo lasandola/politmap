@@ -126,6 +126,24 @@ checks:
     lang: it
     text: summary
     detail: 1 Sätze, erlaubt 2 bis 4
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «ElCom» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «ElCom» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 'Form einer Bundesstelle: Kürzel «ElCom» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

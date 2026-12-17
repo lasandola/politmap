@@ -1,0 +1,376 @@
+# KI-Texte zu Geschäft 23.4078, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234078
+number: '23.4078'
+title:
+  de: Lehrbetriebe entlasten
+  fr: Soutenir les entreprises formatrices
+  it: Sgravare le aziende di tirocinio
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Lehrbetriebe gezielt unterstützt, um dem Fachkräftemangel entgegenzuwirken.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert Unterstützungsmassnahmen für Lehrbetriebe, wie Steuerabzüge, die Weiterentwicklung von Lehrbetriebsverbünden sowie regulatorische und administrative Erleichterungen.
+      facts: [f1]
+    - text: Laut Begründung benötigen Lehrbetriebe eine substanzielle Förderung, da sie finanziell und administrativ stärker belastet würden.
+      facts: [f2]
+    - text: Der Bundesrat weist darauf hin, dass die Ausbildung von Lernenden im Schnitt einen Nettonutzen von gut 3000 Franken pro Lehrjahr und Lehrverhältnis bringe und er die ersten vier Jahre eines Lehrbetriebsverbunds mitfinanzieren könne.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert Hilfe für Betriebe, die Lernende ausbilden.
+      facts: [f1]
+    - text: Der Bundesrat soll zum Beispiel Steuerabzüge ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung seien die Betriebe finanziell und administrativ stark belastet.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass die Ausbildung von Lernenden im Schnitt einen Nettonutzen von gut 3000 Franken pro Lehrjahr bringt.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral soutienne les entreprises formatrices pour lutter contre la pénurie de main-d'œuvre qualifiée.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures de soutien pour les entreprises formatrices, telles que des déductions fiscales, le développement de réseaux d'entreprises formatrices ainsi que des allégements réglementaires et administratifs.
+      facts: [f1]
+    - text: Selon le développement, les entreprises formatrices ont besoin d'un soutien substantiel car elles seraient plus fortement sollicitées financièrement et administrativement.
+      facts: [f2]
+    - text: Le Conseil fédéral souligne que la formation des apprentis apporte en moyenne un bénéfice net de plus de 3000 francs par année et contrat d'apprentissage et qu'il peut cofinancer les quatre premières années d'un réseau d'entreprises formatrices.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de l'aide pour les entreprises qui forment des apprentis.
+      facts: [f1]
+    - text: Le Conseil fédéral devrait par exemple permettre des déductions fiscales.
+      facts: [f1]
+    - text: Selon le développement, les entreprises sont très chargées financièrement et administrativement.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que la formation des apprentis rapporte en moyenne plus de 3000 francs par an.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale sostenga in modo mirato le aziende di tirocinio per contrastare la carenza di lavoratori qualificati.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure di sostegno per le aziende di tirocinio, come detrazioni fiscali, l'ulteriore sviluppo di reti di aziende di tirocinio nonché semplificazioni normative e amministrative.
+      facts: [f1]
+    - text: Secondo la motivazione, le aziende di tirocinio necessitano di un sostegno sostanziale poiché sarebbero più gravate finanziariamente e amministrativamente.
+      facts: [f2]
+    - text: Il Consiglio federale fa presente che la formazione degli apprendisti apporta in media un vantaggio netto di oltre 3000 franchi per anno e contratto di apprendistato e che può cofinanziare i primi quattro anni di una rete di aziende di tirocinio.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede aiuto per le aziende che formano apprendisti.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe permettere, per esempio, detrazioni fiscali.
+      facts: [f1]
+    - text: Secondo la motivazione, le aziende sono molto gravate finanziariamente e amministrativamente.
+      facts: [f2]
+    - text: Il Consiglio federale dice che la formazione degli apprendisti apporta in media un vantaggio netto di oltre 3000 franchi per anno.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, dem Fachkräftemangel durch gezielte Unterstützungsmassnahmen für Lehrbetriebe entgegenzuwirken.
+  quote: Der Bundesrat wird beauftragt, mit gezielten Unterstützungsmassnahmen für Lehrbetriebe, wie etwa Steuerabzüge, Weiterentwicklung des Konzepts Lehrbetriebsverbünde, sowie durch regulatorische und administrative Erleichterungen, dem steigenden Fachkräftemangel entgegenzuwirken.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Lehrbetriebe finanziell und administrativ stärker belastet werden und daher eine substanzielle Förderung benötigen.
+  quote: Gute Lehrbetriebe werden aber immer seltener – die Belastung und Anforderung, sei es administrativ, aber auch finanziell werden immer grösser. Das führt zunehmend dazu, dass Lehrbetriebe nicht mehr gewillt sind, Lernende auszubilden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat zeigt eine Erhebung der EHB, dass die Ausbildung von Lernenden für die Betriebe im Schnitt einen Nettonutzen von gut 3000 Franken pro Lehrjahr und Lehrverhältnis bringt.
+  quote: Die Erhebung der EHB bei rund 5700 Ausbildungsbetrieben zeigt, dass sich die Ausbildung von Lernenden für die Betriebe lohnt. Im Schnitt über alle Lehrberufe betrug der Nettonutzen gut 3000 Franken pro Lehrjahr und Lehrverhältnis.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass er die ersten vier Jahre eines Lehrbetriebsverbunds mitfinanzieren kann.
+  quote: Der Bund kann gemäss Art. 54 Berufsbildungsgesetz (BBG; SR 412.10) und Art. 63 Berufsbildungsverordnung (BBV; SR 412.101) die ersten vier Jahre eines Lehrvertriebsverbunds mitfinanzieren.
+- id: f5
+  field: response
+  lang: de
+  statement: Aus Sicht des Bundesrates ist von Steuerabzügen oder finanziellen Entschädigungen abzusehen, da diese hohe Kosten verursachen und eine geringe Wirkung auf die Zahl der Lehrstellen haben.
+  quote: Von einem Steuerabzug oder einer finanziellen Entschädigung für Unternehmen, um damit die Zahl der angebotenen Lehrstellen möglicherweise zu erhöhen, ist aus Sicht des Bundes jedoch Abstand zu nehmen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_too_long
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 692 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 18 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 653 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 4
+    detail: 21 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: b72459d2d3b5
+    kindHashes:
+      teaser: 0cda404bbcc8
+      summary: 1c18149422f0
+      summaryEasy: 61bc43ea6b39
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7120
+      outputTokens: 1698
+      seconds: 11.8
+      calls: 3
+      chf: 0.009366
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«et contrat d''apprentissage»: Der deutsche Satz sagt ''pro Lehrjahr und Lehrverhältnis'', was ''par année et contrat d''apprentissage'' wäre; die Übersetzung fügt ''contrat d''apprentissage'' als zusätzliche Einheit hinzu, die im Deutschen nicht explizit als separate Einheit neben ''Lehrjahr'' steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«les entreprises»: Der deutsche Satz sagt ''die Betriebe'', meint aber spezifisch ''Lehrbetriebe'' (Lehrbetriebe/Lehrbetriebsverbünde im Kontext); die Übersetzung ''les entreprises'' ist zu allgemein und verliert die Spezifität der Lehrbetriebe'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«plus de 3000 francs»: Der deutsche Satz sagt ''gut 3000 Franken'' (etwa 3000), die Übersetzung sagt ''plus de 3000 francs'' (mehr als 3000), was eine andere quantitative Aussage ist'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«e contratto di apprendistato»: Der deutsche Satz sagt ''pro Lehrjahr und Lehrverhältnis'', die Übersetzung fügt ''und Lehrvertrag'' hinzu, was im Deutschen nicht steht'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«per anno»: Der deutsche Satz sagt ''pro Lehrjahr'', die Übersetzung sagt ''pro Jahr'', was eine Vereinfachung ohne den Bezug zum Lehrjahr ist'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c7055aad6092174a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234078
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13735
+    outputTokens: 1832
+    seconds: 22.8
+    calls: 5
+    chf: 0.00348
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

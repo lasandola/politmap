@@ -113,6 +113,42 @@ checks:
     text: summary
     sentence: 1
     detail: renforc
+  - check: office_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «OFSP» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «OFSP» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «OFSP» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «UFSP» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «UFSP» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «UFSP» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

@@ -1,0 +1,322 @@
+# KI-Texte zu Geschäft 24.3154, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243154
+number: '24.3154'
+title:
+  de: Absenzen am Arbeitsplatz. Sozialpartnerschaftlich Transparenz herstellen und zielgerichtete Massnahmen entwickeln
+  fr: Absences au travail. Instaurer la transparence et développer des mesures ciblées avec les partenaires sociaux
+  it: Assenze sul posto di lavoro. Creare trasparenza fra le parti sociali e predisporre misure mirate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Absenzen am Arbeitsplatz und Massnahmen zu deren Verringerung.
+      facts: [f1, f2]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über Absenzen, Krankschreibungen, Versicherungsabdeckung und Prämienentwicklung im Bereich Krankentaggeld sowie Massnahmen zur Verringerung von Absenzen und Krankschreibungen.
+      facts: [f1, f2]
+    - text: Laut Bundesrat seien die bestehenden Massnahmen ausreichend und eine systematische Datenerhebung zu komplex.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über Fehlzeiten bei der Arbeit.
+      facts: [f1]
+    - text: Der Bericht soll auch die Kosten der Krankentaggeldversicherung behandeln.
+      facts: [f1]
+    - text: Zudem sollen Massnahmen gegen zu viele Krankschreibungen gesucht werden.
+      facts: [f2]
+    - text: Der Bundesrat will das Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur les absences au travail et des mesures pour les réduire.
+      facts: [f1, f2]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur les absences, les arrêts maladie, la couverture d'assurance et l'évolution des primes dans le domaine des indemnités journalières en cas de maladie, ainsi que des mesures pour réduire les absences et les arrêts maladie.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, les mesures existantes sont suffisantes et une collecte systématique de données serait trop complexe.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur les absences au travail.
+      facts: [f1]
+    - text: Le rapport doit traiter des coûts de l'assurance d'indemnités journalières.
+      facts: [f1]
+    - text: Il faut aussi chercher des mesures contre les arrêts maladie.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter le postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sulle assenze sul posto di lavoro e misure per ridurle.
+      facts: [f1, f2]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulle assenze, i congedi per malattia, la copertura assicurativa e l'evoluzione dei premi per l'indennità giornaliera in caso di malattia, nonché misure per ridurre le assenze e i congedi per malattia.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, le misure esistenti sono sufficienti e un rilevamento sistematico dei dati sarebbe troppo complesso.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulle assenze dal lavoro.
+      facts: [f1]
+    - text: Il rapporto deve trattare anche i costi dell'assicurazione indennità giornaliera.
+      facts: [f1]
+    - text: Vanno cercate misure contro troppi congedi per malattia.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert den Bundesrat auf, unter Einbezug von Sozialpartnern, Krankentaggeldversicherern und weiteren Beteiligten einen Bericht über Absenzen, Krankschreibungen, Versicherungsabdeckung und Prämienentwicklung im Bereich Krankentaggeld zu erstellen.
+  quote: Der Bundesrat wird beauftragt, unter Einbindung der Sozialpartner, der Krankentaggeldversicherer und weiteren Beteiligten einen Bericht zu verfassen, welcher Transparenz zu Absenzen und Krankschreibungen am Arbeitsplatz sowie zur Versicherungsabdeckung und zur Prämienentwicklung im Bereich Krankentaggeld herstellt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zudem sollen gemeinsam mit allen Beteiligten Massnahmen zur Verringerung von Absenzen und Krankschreibungen am Arbeitsplatz erarbeitet und präsentiert werden.
+  quote: Es sollen zudem gemeinsam mit allen Beteiligten erarbeitete und geprüfte Massnahmen präsentiert werden, wie Absenzen und Krankschreibungen am Arbeitsplatz verringert werden können.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das bestehende System aus sozialpartnerschaftlichen Lösungen bewährt und die Massnahmen zur Verringerung von Absenzen und Krankschreibungen sind ausreichend.
+  quote: 'Dieses bestehende System der sozialpartnerschaftlichen Lösungen hat sich grundsätzlich bewährt: für einen Grossteil der selbständig und unselbständig Erwerbstätigen ist ein ausreichender Versicherungsschutz gewährleistet und die bestehenden Massnahmen zur Verringerung von Absenzen und Krankschreibungen am Arbeitsplatz sind ausreichend.'
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass eine systematische Datenerhebung zu komplex wäre und der personelle sowie finanzielle Aufwand in keinem Verhältnis zum Mehrwert gegenüber bestehenden Erhebungen stünde.
+  quote: Der Bundesrat geht davon aus, dass eine wie im vorliegenden Postulat geforderte systematische Datenerhebung zu Absenzen und Krankschreibungen am Arbeitsplatz sehr komplex wäre und zu einem personellen und finanziellen Aufwand führen würde, der nicht mit einem entsprechenden Mehrwert im Vergleich zum Nutzen der erwähnten bestehenden Erhebungen verbunden wäre.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.1, Richtwert 60
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Conseil fédéral»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: '«Bundesrat»: amtlich «Consiglio federale»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: d6b65a8f0302
+    kindHashes:
+      teaser: a75f9720a001
+      summary: 2aa9a171af5e
+      summaryEasy: 3b3230b61799
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6539
+      outputTokens: 1288
+      seconds: 7.7
+      calls: 3
+      chf: 0.007787
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«demande un rapport»: Der deutsche Satz sagt ''vom Bundesrat'', in der Übersetzung fehlt der Akteur Bundesrat'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doit traiter»: Der deutsche Satz sagt ''soll auch ... behandeln'', die Übersetzung sagt ''doit traiter'' ohne ''auch'' und macht daraus eine Verpflichtung statt einer Erwähnung'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«contre les arrêts maladie»: Der deutsche Satz sagt ''zu viele Krankschreibungen'', die Übersetzung sagt ''les arrêts maladie'' ohne die Einschränkung ''zu viele'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«chiede»: Der deutsche Satz sagt ''vom Bundesrat'', der italienische Satz lässt den Akteur ''Bundesrat'' als Adressaten des Verlangens weg'
+      kind: omission
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass mediale Berichte über kleine Betriebe, die keine Krankentaggeldversicherung nach VVG abschliessen können oder mit massiven Prämienerhöhungen konfrontiert sind, Forderungen nach einem Obligatorium neu entfacht haben.
+  quote: In jüngster Zeit sind mediale Berichterstattungen zu Arbeitgebenden erschienen, die entweder nicht mehr in der Lage sind, für ihre Angestellten eine Krankentaggeldversicherung nach VVG abzuschliessen, oder die mit massiven Prämienerhöhungen konfrontiert werden. Betroffen sind in der Regel kleine Betriebe, die innert kurzer Zeit mehrere Krankheitsfälle zu beklagen haben. Diese Berichterstattungen haben den Ruf nach Einführung eines Obligatoriums in der Krankentaggeldversicherung neu entfacht.
+  reason: Zitat hat 496 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:edaa13e35c8b9066
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243154
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    kind: Departement
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: finma
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Eidgenössische Finanzmarktaufsicht
+      abbreviation: FINMA
+    fr:
+      name: Autorité fédérale de surveillance des marchés financiers
+      abbreviation: FINMA
+    it:
+      name: Autorità federale di vigilanza sui mercati finanziari
+      abbreviation: FINMA
+  usage:
+    inputTokens: 12889
+    outputTokens: 1616
+    seconds: 19.4
+    calls: 4
+    chf: 0.003224
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

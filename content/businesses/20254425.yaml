@@ -119,6 +119,27 @@ facts:
 checks:
   status: warn
   rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: important (Wertungswort, deutscher Satz ohne Treffer)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
   - check: glossary_form
     level: warn
     lang: fr
@@ -173,27 +194,6 @@ checks:
     text: summaryEasy
     sentence: 1
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Postulato»'
-  - check: readability
-    level: warn
-    lang: de
-    text: summaryEasy
-    detail: Lesbarkeit 57.9, Richtwert 60
-  - check: caution_term
-    level: warn
-    lang: fr
-    text: summary
-    sentence: 3
-    detail: important (Wertungswort, deutscher Satz ohne Treffer)
-  - check: over_target
-    level: warn
-    lang: it
-    text: teaser
-    detail: 123 Zeichen, Ziel 120
-  - check: readability
-    level: warn
-    lang: it
-    text: summaryEasy
-    detail: Lesbarkeit 58.3, Richtwert 60
   ai:
     model:
       key: kimi-k2.6

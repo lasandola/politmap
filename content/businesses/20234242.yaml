@@ -1,0 +1,242 @@
+# KI-Texte zu Geschäft 23.4242, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234242
+number: '23.4242'
+title:
+  de: Gesetzliche Grundlagen zur Überprüfung der Mietrenditen auf die Gesetzmässigkeit durch den Preisüberwacher
+  fr: Créer les bases légales pour que le Surveillant des prix puisse contrôler la légalité des rendements locatifs
+  it: Creare le basi legali affinché il Sorvegliante dei prezzi possa verificare la conformità giuridica dei redditi locativi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Preisüberwacher punktuell die Gesetzmässigkeit von Mietrenditen prüfen kann.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, damit der Preisüberwacher punktuell die Gesetzmässigkeit von Mietrenditen prüfen kann.
+      facts: [f1]
+    - text: Laut Begründung besitzt der Preisüberwacher derzeit keine gesetzliche Basis für diese Überprüfung.
+      facts: [f2]
+    - text: Der Bundesrat vertritt die Ansicht, dass die Bestimmungen im Obligationenrecht zur Unterbindung ungerechtfertigter Mietzinshöhen grundsätzlich ausreichend sind.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung der Gesetze.
+      facts: [f1]
+    - text: Der Preisüberwacher soll punktuell prüfen können, ob Mietrenditen gesetzlich korrekt sind.
+      facts: [f1]
+    - text: Laut Begründung darf der Preisüberwacher das heute nicht prüfen.
+      facts: [f2]
+    - text: Der Bundesrat findet die aktuellen Regeln im Obligationenrecht grundsätzlich ausreichend.
+      facts: [f4]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Surveillant des prix puisse contrôler ponctuellement la légalité des rendements locatifs.
+      facts: [f1]
+    summary:
+    - text: La motion demande une adaptation des bases légales pour que le Surveillant des prix puisse contrôler ponctuellement la légalité des rendements locatifs.
+      facts: [f1]
+    - text: Selon le développement, le Surveillant des prix ne dispose actuellement d'aucune base légale pour ce contrôle.
+      facts: [f2]
+    - text: Le Conseil fédéral estime que les dispositions du code des obligations pour empêcher des loyers injustifiés sont en principe suffisantes.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande un changement des lois.
+      facts: [f1]
+    - text: Le Surveillant des prix doit pouvoir contrôler ponctuellement la légalité des rendements locatifs.
+      facts: [f1]
+    - text: Selon le développement, le Surveillant des prix ne peut pas contrôler cela aujourd'hui.
+      facts: [f2]
+    - text: Le Conseil fédéral juge les règles actuelles du code des obligations suffisantes.
+      facts: [f4]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Sorvegliante dei prezzi possa verificare puntualmente la conformità giuridica dei redditi locativi.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede un adeguamento delle basi legali affinché il Sorvegliante dei prezzi possa verificare puntualmente la conformità giuridica dei redditi locativi.
+      facts: [f1]
+    - text: Secondo la motivazione, il Sorvegliante dei prezzi non dispone attualmente di una base legale per tale verifica.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che le disposizioni del Codice delle obbligazioni per prevenire pigioni abusive siano in linea di massima sufficienti.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare le leggi.
+      facts: [f1]
+    - text: Il Sorvegliante dei prezzi deve poter verificare se i redditi locativi sono corretti.
+      facts: [f1]
+    - text: Secondo la motivazione, oggi il Sorvegliante dei prezzi non può farlo.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene sufficienti le regole del Codice delle obbligazioni.
+      facts: [f4]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der gesetzlichen Grundlagen, damit der Preisüberwacher punktuell die Gesetzmässigkeit von Mietrenditen prüfen kann.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Grundlagen dahin gehend anzupassen, sodass der Preisüberwacher punktuell die Miet-Renditen auf die Gesetzmässigkeit überprüfen kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Preisüberwacher derzeit keine gesetzliche Basis für die Überprüfung von Mietrenditen besitzt.
+  quote: Der Preisüberwacher hat keine gesetzliche Grundlage, die Mietrenditen auf ihre Gesetzmässigkeit zu überprüfen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind sektorspezifische Regelungen nicht Gegenstand des Preisüberwachungsgesetzes.
+  quote: Sektorspezifische Regelungen sind nicht Gegenstand dieser Erlasse.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die Bestimmungen im Obligationenrecht zur Unterbindung ungerechtfertigter Mietzinshöhen grundsätzlich ausreichend sind.
+  quote: Allerdings sieht der Bundesrat die geltenden obligationenrechtlichen Bestimmungen betreffend die Missbräuchlichkeit von Mietzinsen grundsätzlich als umfassend und effektiv genug an, damit ungerechtfertigte Mietzinshöhen unterbunden werden können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 64934876a1bb
+    kindHashes:
+      teaser: 8e8853dc5077
+      summary: 63811117b1c2
+      summaryEasy: c76fc156a195
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6125
+      outputTokens: 1410
+      seconds: 5.7
+      calls: 3
+      chf: 0.007905
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:36+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ea62b5dcc6b04366
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234242
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  - field: config/glossary.yaml
+    key: preisueberwacher
+    version: 0.2.0
+    kind: Aufsicht
+    de:
+      name: Preisüberwacher
+    fr:
+      name: Surveillant des prix
+    it:
+      name: Sorvegliante dei prezzi
+  - field: config/glossary.yaml
+    key: weko
+    version: 0.2.0
+    kind: Kommission
+    de:
+      name: Wettbewerbskommission
+      abbreviation: WEKO
+    fr:
+      name: Commission de la concurrence
+      abbreviation: COMCO
+    it:
+      name: Commissione della concorrenza
+      abbreviation: COMCO
+  usage:
+    inputTokens: 8559
+    outputTokens: 1380
+    seconds: 18.2
+    calls: 4
+    chf: 0.002264
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

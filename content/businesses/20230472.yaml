@@ -1,0 +1,318 @@
+# KI-Texte zu Geschäft 23.472, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230472
+number: '23.472'
+title:
+  de: Behandlung von kantonalen oder kommunalen Solidaritätsbeiträgen gemäss AFZFG
+  fr: Traitement des contributions de solidarité cantonales ou communales selon la LMCFA
+  it: Trattare i contributi di solidarietà cantonali o comunali secondo la LMCCE
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative will finanzielle Nachteile für Empfänger kantonaler oder kommunaler Solidaritätsbeiträge verhindern.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass Empfänger von kantonalen oder kommunalen Solidaritätsbeiträgen keine finanziellen Nachteile erleiden.
+      facts: [f1]
+    - text: Solche Beiträge sollen dem Solidaritätsbeitrag des Bundes in steuer-, schuldbetreibungs-, sozialversicherungs- und sozialhilferechtlicher Hinsicht gleichgestellt werden.
+      facts: [f2]
+    - text: Beiträge von bis zu 25 000 Franken sollen künftig unpfändbar sein und bei der Einkommenssteuer sowie bei Sozialhilfe- und Sozialversicherungsleistungen nicht berücksichtigt werden.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will finanzielle Nachteile verhindern.
+      facts: [f1]
+    - text: Es geht um Solidaritätsbeiträge von Kantonen oder Gemeinden.
+      facts: [f1]
+    - text: Diese Beiträge sollen wie die Zahlungen des Bundes behandelt werden.
+      facts: [f2]
+    - text: Beträge bis zu 25 000 Franken sollen unpfändbar sein.
+      facts: [f4]
+    - text: Sie sollen nicht bei der Einkommenssteuer zählen.
+      facts: [f4]
+    - text: Sie sollen nicht bei der Sozialhilfe und den Sozialversicherungen zählen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une Iv.pa. veut éviter des désavantages financiers pour les bénéficiaires de contributions de solidarité cantonales ou communales.
+      facts: [f1]
+    summary:
+    - text: Une Iv.pa. demande que les bénéficiaires de contributions de solidarité cantonales ou communales ne subissent aucun désavantage financier.
+      facts: [f1]
+    - text: De telles contributions doivent être mises sur un pied d'égalité avec la contribution de solidarité de la Confédération en matière de droit fiscal, de droit de la poursuite, du droit des assurances sociales et du droit à l'aide sociale.
+      facts: [f2]
+    - text: Les contributions allant jusqu'à 25 000 francs doivent à l'avenir être insaisissables et ne pas être prises en compte pour l'impôt sur le revenu ainsi que pour les prestations de l'aide sociale et des assurances sociales.
+      facts: [f4]
+    summaryEasy:
+    - text: Une Iv.pa. veut éviter des désavantages financiers.
+      facts: [f1]
+    - text: Il s'agit de contributions de solidarité des cantons ou des communes.
+      facts: [f1]
+    - text: Ces contributions doivent être traitées comme les paiements de la Confédération.
+      facts: [f2]
+    - text: Les montants jusqu'à 25 000 francs doivent être insaisissables.
+      facts: [f4]
+    - text: Ils ne doivent pas compter pour l'impôt sur le revenu.
+      facts: [f4]
+    - text: Ils ne doivent pas compter pour l'aide sociale et les assurances sociales.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare vuole evitare svantaggi finanziari per chi riceve contributi di solidarietà cantonali o comunali.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che i beneficiari di contributi di solidarietà cantonali o comunali non subiscano svantaggi finanziari.
+      facts: [f1]
+    - text: Tali contributi devono essere equiparati al contributo di solidarietà della Confederazione sotto il profilo fiscale, dell'esecuzione, delle assicurazioni sociali e dell'aiuto sociale.
+      facts: [f2]
+    - text: In futuro, i contributi fino a 25 000 franchi non devono essere pignorabili e non devono essere presi in considerazione per l'imposta sul reddito e per le prestazioni dell'aiuto sociale e delle assicurazioni sociali.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole evitare svantaggi finanziari.
+      facts: [f1]
+    - text: Riguarda i contributi di solidarietà di Cantoni o Comuni.
+      facts: [f1]
+    - text: Questi contributi devono essere trattati come i pagamenti della Confederazione.
+      facts: [f2]
+    - text: Importi fino a 25 000 franchi non devono essere pignorabili.
+      facts: [f4]
+    - text: Non devono contare per l'imposta sul reddito.
+      facts: [f4]
+    - text: Non devono contare per l'aiuto sociale e le assicurazioni sociali.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Ziel der Vorlage ist es, dass Empfänger von kantonalen oder kommunalen Solidaritätsbeiträgen keine finanziellen Nachteile erleiden.
+  quote: Die Kommissionen hat einstimmig einen Erlassentwurf zu Handen ihres Rates verabschiedet, mit dem erreicht werden soll, dass für Empfängerinnen und Empfänger von allfälligen kantonalen oder kommunalen Solidaritätsbeiträgen keine finanziellen Nachteile entstehen
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Kantonale und kommunale Beiträge sollen dem Solidaritätsbeitrag des Bundes in steuer-, schuldbetreibungs-, sozialversicherungs- und sozialhilferechtlicher Hinsicht gleichgestellt werden.
+  quote: Entsprechende Beiträge werden dem Solidaritätsbeitrag des Bundes in steuer-, schuldbetreibungs-, sozialversicherungs- und sozialhilferechtlicher Hinsicht gleichgestellt
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das AFZFG sieht einen Solidaritätsbeitrag des Bundes in Höhe von 25 000 Franken pro Opfer vor.
+  quote: Als Geste der Wiedergutmachung sieht das AFZFG einen Solidaritätsbeitrag des Bundes in der Höhe von 25 000 Franken pro Opfer vor.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Solidaritätsbeiträge von bis zu 25 000 Franken sollen künftig unpfändbar sein und bei der Einkommenssteuer sowie bei Sozialhilfe- und Sozialversicherungsleistungen nicht berücksichtigt werden.
+  quote: Damit wären künftig sämtliche Solidaritätsbeiträge von bis zu 25 000 Franken bei der Berechnung der Einkommenssteuer sowie bei den Leistungen der Sozialhilfe und den Sozialversicherungen nicht mehr zu berücksichtigen. Ausserdem wären sie unpfändbar.
+- id: f6
+  field: submittedText
+  lang: de
+  statement: Die Änderung sieht vor, dass für kantonale oder kommunale Solidaritätsbeiträge Art. 4 Abs. 6 AFZFG sinngemäss gilt.
+  quote: Für kantonale oder kommunale Solidaritätsbeiträge gilt Art. 4 Abs. 6 sinngemäss.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: b69e7d22d0b8
+    kindHashes:
+      teaser: 8286d96f5527
+      summary: 304ea34ee75f
+      summaryEasy: 6dc3bfc46d37
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6783
+      outputTokens: 1720
+      seconds: 13.7
+      calls: 3
+      chf: 0.00923
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«In futuro»: Der deutsche Satz sagt ''sollen künftig'', was eine allgemeine Zukunftsregelung ausdrückt. ''In futuro'' suggeriert einen konkreten Zeitpunkt ''in Zukunft'', was eine zusätzliche zeitliche Nuance ist, aber keine Tatsachenänderung. Doch ''devono'' statt ''sollen'' ist Modus, kein Befund. Prüfung: ''In futuro'' ist hinzugefügt, aber ''künftig'' ist im Deutschen enthalten. Nein, ''künftig'' ist im Deutschen. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«pagamenti della Confederazione»: Der deutsche Satz sagt ''Solidaritätsbeitrag des Bundes'', nicht allgemein ''Zahlungen des Bundes''. ''Pagamenti'' ist zu allgemein und ändert den Gegenstand.'
+      kind: subject
+rejectedFacts:
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat unterstützt den Vorschlag der Rechtskommission des Nationalrates zur Änderung des AFZFG.
+  quote: Der Bundesrat unterstützt in seiner Stellungnahme vom 22. Mai 2024 den Vorschlag der Rechtskommission des Nationalrates (RK-N) für eine entsprechende Änderung des Bundesgesetzes über die Aufarbeitung fürsorgerischen Zwangsmassnahmen und Fremdplatzierungen vor 1981 (AFZFG).
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:55+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:c1906389917e0414
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230472
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10491
+    outputTokens: 1792
+    seconds: 24.0
+    calls: 4
+    chf: 0.002815
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

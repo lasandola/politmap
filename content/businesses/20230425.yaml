@@ -1,0 +1,267 @@
+# KI-Texte zu Geschäft 23.425, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230425
+number: '23.425'
+title:
+  de: Transparentes Lobbying der Kantone
+  fr: Garantir la transparence du lobbying des cantons
+  it: Creare trasparenza nelle attività di lobbismo dei Cantoni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein öffentliches Register für Interessensvertreter der Kantone im Bundeshaus.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass die Parlamentsdienste ein öffentliches Register für Interessensvertreter der Kantone mit Zugangsberechtigung zum Bundeshaus führen.
+      facts: [f1]
+    - text: Darin sollen Nebentätigkeiten und Interessensbindungen offengelegt werden, wozu die Personen verpflichtet werden sollen.
+      facts: [f1, f2]
+    - text: Ein Verstoss gegen diese Pflicht soll zum Entzug der Zugangsberechtigung führen.
+      facts: [f3]
+    - text: Laut Begründung wissen Stimmbürger derzeit nicht, welche Kantone offiziell im Bundeshaus vertreten sind und welche Interessen die Vertreter verfolgen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will mehr Klarheit bei den Vertretern der Kantone.
+      facts: [f4]
+    - text: Die Parlamentsdienste sollen eine öffentliche Liste führen.
+      facts: [f1]
+    - text: Die Vertreter der Kantone müssen ihre anderen Jobs und Interessen angeben.
+      facts: [f1, f2]
+    - text: Wer dies nicht tut, verliert die Erlaubnis für den Zutritt zum Bundeshaus.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande un registre public des lobbyistes des cantons au Palais fédéral.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que les Services du Parlement tiennent un registre public des lobbyistes des cantons disposant d'une accréditation pour l'accès au Palais fédéral.
+      facts: [f1]
+    - text: Les activités accessoires et les intérêts doivent y être divulgués, et les personnes concernées doivent en être tenues obligées.
+      facts: [f1, f2]
+    - text: Un non-respect de cette obligation doit entraîner le retrait de l'accréditation.
+      facts: [f3]
+    - text: Selon le développement, les citoyens ne savent pas actuellement quels cantons sont officiellement représentés au Palais fédéral et quels intérêts les représentants poursuivent.
+      facts: [f4]
+    summaryEasy:
+    - text: Selon le développement, une initiative parlementaire veut plus de clarté pour les représentants des cantons.
+      facts: [f4]
+    - text: Les Services du Parlement doivent tenir une liste publique.
+      facts: [f1]
+    - text: Les représentants des cantons doivent indiquer leurs autres emplois et intérêts.
+      facts: [f1, f2]
+    - text: Celui qui ne le fait pas perd l'accès au Palais fédéral.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un registro pubblico per i rappresentanti di interessi dei Cantoni nel Palazzo del Parlamento.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che i Servizi del Parlamento tengano un registro pubblico per i rappresentanti di interessi dei Cantoni con diritto di accesso al Palazzo del Parlamento.
+      facts: [f1]
+    - text: In esso dovrebbero essere indicate le attività accessorie e i legami di interesse, per i quali le persone dovrebbero essere obbligate a fornire informazioni.
+      facts: [f1, f2]
+    - text: L'inosservanza di tale obbligo dovrebbe portare alla revoca del diritto di accesso.
+      facts: [f3]
+    - text: Secondo la motivazione, i cittadini attualmente non sanno quali Cantoni sono rappresentati ufficialmente nel Palazzo del Parlamento e quali interessi perseguano i rappresentanti.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole più chiarezza sui rappresentanti dei Cantoni.
+      facts: [f4]
+    - text: I Servizi del Parlamento dovrebbero tenere una lista pubblica.
+      facts: [f1]
+    - text: I rappresentanti dei Cantoni devono indicare altri lavori e interessi.
+      facts: [f1, f2]
+    - text: Chi non lo fa perde il diritto di accesso al Palazzo del Parlamento.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Parlamentsdienste sollen ein öffentliches Register für Interessensvertreter der Kantone mit Zugangsberechtigung zum Bundeshaus sowie deren Nebentätigkeiten und Interessensbindungen führen.
+  quote: Die Parlamentsdienste erstellen ein öffentliches Register der Interessensvertreterinnen und Interessensvertreter der Kantone mit Zugangsberechtigung zum Bundeshaus sowie deren Nebentätigkeiten und Interessensbindungen und führen es laufend nach.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Interessensvertreter der Kantone sollen verpflichtet werden, Nebentätigkeiten und andere Interessensbindungen offenzulegen.
+  quote: Die Interessensvertreterinnen und Interessensvertreter der Kantone sind verpflichtet, laufend jegliche Nebentätigkeiten und andere Interessensbindungen offenzulegen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Ein Verstoss gegen die Offenlegungspflicht soll zum Entzug der Zugangsberechtigung führen.
+  quote: Ein Verstoss oder eine Umgehung dieser Regeln hat den Entzug der Zugangsberechtigung zur Folge.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Stimmbürger derzeit nicht wissen, welche Kantone offiziell im Bundeshaus vertreten sind und welche Interessen diese Vertreter verfolgen.
+  quote: Stossend ist hingegen, dass StimmbürgerInnen weder in Erfahrung bringen können, welche Kantone überhaupt offiziell im Bundeshaus vertreten sind, geschweige denn, wer für die Kantone im Bundeshaus weibelt und welche allfälligen anderen Interessen diese VertreterInnen verfolgen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 608 Zeichen, Ziel 600
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e23a1ad0b1d1
+    kindHashes:
+      teaser: 4141024861d2
+      summary: 2c7cc2357519
+      summaryEasy: 32f35a9f9105
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6313
+      outputTokens: 1356
+      seconds: 10.2
+      calls: 3
+      chf: 0.007856
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Selon le développement»: Der deutsche Satz sagt nicht ''Laut Begründung'', sondern stellt es als Fakt der Initiative dar.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doivent»: Der deutsche Satz sagt ''müssen'' im Sinne einer Soll-Vorschrift, aber die Übersetzung verwendet ''doivent'' statt ''devraient'' oder ähnlich für ''sollen/müssen'' im Kontext; jedoch ist ''doivent'' für ''müssen'' korrekt. Warte: Der deutsche Satz sagt ''müssen'', also ist ''doivent'' korrekt. Kein Befund.'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:53+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:8a91af9dec51d164
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230425
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: drafts.competentOrgans.organ
+    key: '10027'
+    business: 20250003
+    de:
+      name: Verwaltungsdelegation
+      abbreviation: VD
+    fr:
+      name: Délégation administrative
+      abbreviation: DA
+    it:
+      name: Delegazione amministrativa
+      abbreviation: VD
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 7811
+    outputTokens: 1355
+    seconds: 15.3
+    calls: 4
+    chf: 0.002104
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

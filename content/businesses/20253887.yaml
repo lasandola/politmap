@@ -134,6 +134,24 @@ checks:
     lang: it
     text: summary
     detail: 605 Zeichen, Ziel 600
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «EDI» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFI» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFI» ohne Vollname davor'
   ai:
     model:
       key: kimi-k2.6

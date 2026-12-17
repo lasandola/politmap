@@ -128,6 +128,24 @@ checks:
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 58.8, Richtwert 60
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «ESTV» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «AFC» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «AFC» ohne Vollname davor'
   ai:
     model:
       key: kimi-k2.6

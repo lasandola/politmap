@@ -77,10 +77,10 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.19.6
-  promptVersion: '12'
-  promptHash: d3ff7333037e
-  glossaryVersion: 0.1.0
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
   glossary:
   - field: type
     key: PETITION
@@ -145,6 +145,7 @@ generated:
   - field: drafts.competentAuthorities.authority
     key: '1151003'
     business: 20260023
+    kind: Departement
     de:
       name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
       abbreviation: UVEK
@@ -157,7 +158,7 @@ generated:
   usage:
     inputTokens: 1199
     outputTokens: 12
-    seconds: 0.9
+    seconds: 2.9
     calls: 2
     chf: 0.000245
     structuredOutput: json_schema

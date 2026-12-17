@@ -1,0 +1,297 @@
+# KI-Texte zu Geschäft 23.4233, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234233
+number: '23.4233'
+title:
+  de: Retten wir unsere Alphütten
+  fr: Sauvons nos cabanes d'altitude
+  it: Salviamo le nostre capanne di montagna
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Katalog mit Anreizen oder Finanzhilfen zum Erhalt von Alphütten.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Katalog mit Anreizen oder Finanzhilfen, um den Erhalt von Alphütten bei notwendigen Ausgaben zur Klimaanpassung zu sichern.
+      facts: [f1]
+    - text: Laut Begründung entstehen mehr als ein Drittel der jährlich durchschnittlich 20 bis 25 Millionen Franken benötigten Ausgaben bis 2040 durch Anpassungen aufgrund des Klimawandels.
+      facts: [f2, f3]
+    - text: Der Bundesrat verweist auf bestehende Unterstützung über die Schweizerische Gesellschaft für Hotelkredit (SGH) sowie die Neue Regionalpolitik (NRP) und beantragt die Ablehnung des Postulates.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Ein Postulat fordert Hilfe für Alphütten.
+      facts: [f1]
+    - text: Der Bundesrat soll Anreize oder Finanzhilfen erarbeiten.
+      facts: [f1]
+    - text: Das ist nötig für Ausgaben wegen des Klimawandels.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un catalogue d'incitations ou d'aides financières pour le maintien des cabanes d'altitude.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un catalogue de mesures incitatives voire d'aides financières pour permettre aux cabanes d'altitude de subsister face aux investissements rendus nécessaires par l'adaptation au changement climatique.
+      facts: [f1]
+    - text: Selon le développement, plus d'un tiers des dépenses annuelles moyennes de 20 à 25 millions de francs nécessaires d'ici 2040 sont liées aux adaptations exigées par les impacts du changement climatique.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral renvoie au soutien existant via la Société suisse de crédit hôtelier (SCH) ainsi que la nouvelle politique régionale (NPR) et propose le rejet du postulat.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Un postulat demande de l'aide pour les cabanes d'altitude.
+      facts: [f1]
+    - text: Le Conseil fédéral doit élaborer des incitations ou des aides financières.
+      facts: [f1]
+    - text: C'est nécessaire pour les dépenses liées au changement climatique.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un catalogo di incentivi o aiuti finanziari per il mantenimento delle capanne di montagna.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un catalogo di incentivi o aiuti finanziari per garantire il mantenimento delle capanne di montagna a fronte delle spese necessarie per l'adattamento ai cambiamenti climatici.
+      facts: [f1]
+    - text: Secondo la motivazione, più di un terzo delle spese annuali medie di 20-25 milioni di franchi necessarie entro il 2040 deriva dagli adattamenti dovuti al cambiamento climatico.
+      facts: [f2, f3]
+    - text: Il Consiglio federale rimanda al sostegno esistente tramite la Società svizzera di credito alberghiero (SCA) e la Nuova politica regionale (NPR) e propone di respingere il postulato.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Un postulato chiede aiuto per le capanne di montagna.
+      facts: [f1]
+    - text: Il Consiglio federale deve elaborare incentivi o aiuti finanziari.
+      facts: [f1]
+    - text: Ciò serve per le spese dovute al cambiamento climatico.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Katalog mit Anreizen oder Finanzhilfen erstellen, um den Erhalt von Alphütten bei notwendigen Ausgaben zur Klimaanpassung zu sichern.
+  quote: Der Bundesrat wird beauftragt, einen Katalog an Anreizen oder sogar Finanzhilfen zu erarbeiten, damit Alphütten wie die des Schweizer Alpen-Clubs (SAC) fortbestehen können, die mit notwendigen Ausgaben für die Anpassung an den Klimawandel konfrontiert sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut einer Studie des SAC werden bis 2040 jährlich durchschnittlich 20 bis 25 Millionen Franken an Ausgaben benötigt.
+  quote: Die Studie ergab, dass bis 2040 durchschnittlich Ausgaben von 20 bis 25 Millionen Franken im Jahr notwendig sind.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass mehr als ein Drittel dieser Kosten durch Anpassungen aufgrund des Klimawandels entstehen.
+  quote: Mehr als ein Drittel dieser Kosten sind auf die Anpassungen zurückzuführen, die aufgrund der Auswirkungen des Klimawandels nötig werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat unterstützt er Investitionen in die Beherbergungswirtschaft über zinsgünstige Darlehen der Schweizerischen Gesellschaft für Hotelkredit (SGH).
+  quote: Der Bund unterstützt Investitionen in die Beherbergungswirtschaft mittels zinsgünstigen Darlehen über die Schweizerische Gesellschaft für Hotelkredit (SGH).
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass über die Neue Regionalpolitik (NRP) zinsgünstige oder zinslose Darlehen für Investitionen möglich sind, sofern bestimmte Bedingungen erfüllt sind.
+  quote: Weiter ist eine Unterstützung durch Bund und Kantone über die Neue Regionalpolitik (NRP) für Investitionen mit zinsgünstigen oder zinslosen Darlehen möglich, wenn die Trägerschaft nicht renditeorientiert und national tätig ist und wenn das Vorhaben von regionalwirtschaftlicher Bedeutung ist.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: notwendig
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 615 Zeichen, Ziel 600
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: ec6a0db5bab2
+    kindHashes:
+      teaser: 6f643c29e593
+      summary: 57f00e2d513d
+      summaryEasy: e610e72740f9
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12245
+      outputTokens: 3047
+      seconds: 18.3
+      calls: 6
+      chf: 0.016488
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«20 à 25 millions»: Der deutsche Satz sagt ''20 bis 25 Millionen'', die Übersetzung sagt ''20 à 25 millions'' – aber der deutsche Satz hat ''bis 2040'' getrennt von der Geldsumme, während im Französischen ''d''ici 2040'' an ''20 à 25 millions'' angehängt ist, was die Zahl 20–25 auf den Zeitraum bis 2040 bezieht. Der deutsche Satz sagt, die Ausgaben (20–25 Mio.) sind nötig, und ''bis 2040'' bezieht sich auf den Zeitraum für die Anpassungen. Die französische Konstruktion suggeriert, 20–25 Mio. seien bis 2040 nötig, was eine andere zeitliche Einordnung ist.'
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«20-25 milioni di franchi»: Der deutsche Satz sagt ''20 bis 25 Millionen Franken'', die Übersetzung sagt ''20-25 milioni di franchi'' – aber der Bindestrich statt ''bis'' ist keine Zahländerung, sondern Wortwahl. Kein Befund.'
+      kind: number
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d264a50509b2434b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234233
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    kind: Staatssekretariat
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16943
+    outputTokens: 1644
+    seconds: 19.0
+    calls: 7
+    chf: 0.004046
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«prüfen»: Der eingereichte Text beauftragt den Bundesrat, einen Katalog an Anreizen oder sogar Finanzhilfen zu erarbeiten; der Satz sagt ''prüfen'' statt ''erarbeiten'', was eine andere Handlung ist.'
+    previous:
+      de.summaryEasy.2: Der Bundesrat soll Anreize oder Finanzhilfen prüfen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

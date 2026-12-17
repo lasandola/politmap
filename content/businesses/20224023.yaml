@@ -1,0 +1,341 @@
+# KI-Texte zu Geschäft 22.4023, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224023
+number: '22.4023'
+title:
+  de: Einmalige Chance nutzen. Lötschbergtunnel als Autotunnel umnutzen
+  fr: Saisir une chance unique. Transformer le tunnel du Lötschberg en tunnel routier
+  it: Cogliere un'opportunità unica convertendo la galleria del Lötschberg in un tunnel stradale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Umnutzung des Lötschberg-Scheiteltunnels in einen Autotunnel prüft.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat prüft, ob der Lötschberg-Scheiteltunnel zwischen Goppenstein und Kandersteg nach dem Vollausbau des Basistunnels in einen Autotunnel umgebaut werden kann.
+      facts: [f1]
+    - text: Laut Begründung würde dies das Oberwallis im Winter ohne Wegzoll und rund um die Uhr erreichbar machen sowie den CO2-Ausstoss reduzieren.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da der Tunnel nicht geeignet sei und ÖV-Verbindungen nicht mehr in heutiger Form angeboten werden könnten.
+      facts: [f4, f6, f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine Prüfung für einen Autotunnel.
+      facts: [f1]
+    - text: Der Lötschberg-Scheiteltunnel soll dafür genutzt werden.
+      facts: [f1]
+    - text: Laut Begründung soll das Oberwallis so im Winter ohne Zoll erreichbar sein.
+      facts: [f2]
+    - text: Der Bundesrat lehnt die Forderung ab.
+      facts: [f7]
+    - text: Der Tunnel ist laut Bundesrat nicht geeignet.
+      facts: [f4]
+    - text: Zudem könnten Bus und Bahn nicht mehr wie heute fahren.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande au Conseil fédéral d'examiner la transformation du tunnel de faîte du Lötschberg en tunnel routier.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral examine la possibilité de transformer le tunnel de faîte du Lötschberg entre Goppenstein et Kandersteg en tunnel routier après l'aménagement complet du tunnel de base.
+      facts: [f1]
+    - text: Selon le développement, cela rendrait le Haut-Valais accessible en hiver sans péage et 24 heures sur 24, tout en réduisant les émissions de CO2.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car le tunnel ne conviendrait pas et les liaisons de transports publics ne pourraient plus être proposées sous leur forme actuelle.
+      facts: [f4, f6, f7]
+    summaryEasy:
+    - text: Une motion demande l'examen d'un tunnel routier.
+      facts: [f1]
+    - text: Le tunnel de faîte du Lötschberg doit servir à cet effet.
+      facts: [f1]
+    - text: Selon le développement, le Haut-Valais doit être accessible en hiver sans péage.
+      facts: [f2]
+    - text: Le Conseil fédéral rejette la demande.
+      facts: [f7]
+    - text: Le tunnel n'est pas adapté selon le Conseil fédéral.
+      facts: [f4]
+    - text: De plus, les bus et trains ne pourraient plus circuler comme aujourd'hui.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di valutare la conversione della galleria di valico del Lötschberg in un tunnel stradale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale valuti se la galleria di valico del Lötschberg tra Goppenstein e Kandersteg possa essere convertita in un tunnel stradale dopo l'ampliamento integrale della galleria di base.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò renderebbe l'Alto Vallese raggiungibile in inverno senza imposte e a qualsiasi ora, riducendo inoltre le emissioni di CO2.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché il tunnel non sarebbe adatto e i collegamenti dei trasporti pubblici non potrebbero più essere offerti nella loro forma attuale.
+      facts: [f4, f6, f7]
+    summaryEasy:
+    - text: Una mozione chiede di valutare un tunnel stradale.
+      facts: [f1]
+    - text: Si vorrebbe usare la galleria di valico del Lötschberg.
+      facts: [f1]
+    - text: Secondo la motivazione, l'Alto Vallese sarebbe così raggiungibile in inverno senza imposte.
+      facts: [f2]
+    - text: Il Consiglio federale respinge la richiesta.
+      facts: [f7]
+    - text: Secondo il Consiglio federale, il tunnel non è adatto.
+      facts: [f4]
+    - text: Inoltre, i trasporti pubblici non potrebbero più viaggiare come oggi.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll prüfen, ob der Lötschberg-Scheiteltunnel zwischen Goppenstein und Kandersteg nach dem Vollausbau des Basistunnels in einen Autotunnel umgebaut werden kann.
+  quote: Der Bundesrat wird beauftragt zu prüfen, ob der Lötschberg-Scheiteltunnel zwischen Goppenstein und Kandersteg nach dem Vollausbau des Basistunnels in einen Autotunnel umgebaut werden kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Autotunnel das Oberwallis im Winter ohne Wegzoll und rund um die Uhr erreichbar machen würde.
+  quote: Damit das Oberwallis erstens auch im Winter, zweitens ohne Wegzoll und drittens rund um die Uhr mit dem Auto erreicht werden kann, ist es zwingend, endlich einen Autotunnel zu realisieren
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnte durch einen Autotunnel Umgehungsverkehr vermieden, der CO2-Ausstoss reduziert und die Automobilisten entlastet werden.
+  quote: Durch den Autotunnel könnte Umgehungsverkehr vermieden und damit auch der CO2-Ausstoss reduziert und die Automobilisten entlastet werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der Eisenbahntunnel zwischen Kandersteg und Goppenstein nicht als Strassentunnel geeignet, da der erforderliche Querschnitt nicht gegeben ist.
+  quote: Der Eisenbahntunnel zwischen Kandersteg und Goppenstein ist nicht als Strassentunnel geeignet. Der erforderliche Querschnitt für einen Strassentunnel ist mit dem bestehenden Bahntunnel nicht gegeben.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Umnutzung dazu führen, dass ÖV-Verbindungen ins Lötschental und zur Lötschberg-Südrampe nicht mehr in heutiger Form angeboten werden könnten.
+  quote: Eine Umnutzung des Tunnels hätte zur Folge, dass die ÖV-Verbindungen nicht mehr in der heutigen Form angeboten werden könnten.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 24'
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [], nur fr: [''24'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 085c6738b675
+    kindHashes:
+      teaser: 7d3450585dd1
+      summary: ea2edba8fb45
+      summaryEasy: c67d0fc5d319
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 12748
+      outputTokens: 3112
+      seconds: 44.5
+      calls: 6
+      chf: 0.016985
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«sans péage»: Der deutsche Satz sagt «ohne Zoll» (Wegzoll/Maut), nicht «ohne Péage»; «péage» ist zwar verwandt, aber im Schweizer Kontext unüblich und missverständlich'
+      kind: wording
+rejectedFacts:
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat führt aus, dass für eine Umnutzung das Tunnelprofil vergrössert, Lüftungsanlagen installiert und ein separater Sicherheitsstollen gebaut werden müsste.
+  quote: Um ein ausreichendes Lichtraumprofil für die verkehrliche Nutzung zu erreichen, müsste das Tunnelprofil des Eisenbahntunnels sowohl in der Breite als auch in der Höhe wesentlich vergrössert werden. Ein Strassentunnel muss zudem zusätzlich mit Lüftungsanlagen für den Betrieb und eine Ereignislüftung bei Havarien ausgerüstet werden. Aus Sicherheitsgründen müsste zudem ein separater Sicherheitsstollen gebaut werden.
+  reason: Zitat hat 416 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c88d967b17c9da3a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224023
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25369
+    outputTokens: 2905
+    seconds: 36.2
+    calls: 10
+    chf: 0.006236
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 24'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''24'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3]
+      changedSentences: 2
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 2
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    previous:
+      summary:
+      - Die Motion verlangt, dass der Bundesrat prüft, ob der Lötschberg-Scheiteltunnel zwischen Goppenstein und Kandersteg nach dem Vollausbau des Basistunnels in einen Autotunnel umgebaut werden kann.
+      - Laut Begründung würde dies das Oberwallis im Winter ohne Wegzoll und rund um die Uhr erreichbar machen sowie den CO2-Ausstoss reduzieren.
+      - Der Bundesrat beantragt die Ablehnung der Motion, da der Tunnel nicht geeignet sei und ÖV-Verbindungen nicht mehr in heutiger Form angeboten werden könnten.
+    translationCorrection:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 24'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''24'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3]
+      changedSentences: 1
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 10607
+        outputTokens: 859
+        seconds: 11.3
+        calls: 4
+        chf: 0.002465
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6375
+        outputTokens: 1668
+        seconds: 20.9
+        calls: 3
+        chf: 0.008829
+        structuredOutput: json_schema

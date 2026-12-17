@@ -1,0 +1,326 @@
+# KI-Texte zu Geschäft 23.438, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230438
+number: '23.438'
+title:
+  de: Datenschutzgesetzgebung anpassen und um teilautomatisierte Entscheide aufgrund künstlicher Intelligenz ergänzen
+  fr: Loi sur la protection des données. Ajouter une disposition sur les décisions automatisées qui se fondent sur l'intelligence artificielle
+  it: Adeguare la legislazione in materia di protezione dei dati prevedendo un disciplinamento per le decisioni parzialmente automatizzate basate sull'intelligenza artificiale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung der Datenschutzgesetzgebung bezüglich künstlicher Intelligenz.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung der Datenschutzgesetzgebung sowie Ergänzungen zu teilautomatisierten Entscheiden durch künstliche Intelligenz.
+      facts: [f1]
+    - text: Verantwortliche sollen betroffene Personen über Entscheidungen informieren, die massgeblich auf künstlicher Intelligenz beruhen und Rechtsfolgen haben oder erheblich beeinträchtigen.
+      facts: [f2]
+    - text: Betroffene Personen sollen ihren Standpunkt darlegen können und eine Überprüfung durch eine natürliche Person verlangen können.
+      facts: [f3]
+    - text: Bundesorgane sollen solche Entscheidungen kennzeichnen müssen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Datenschutzgesetz ändern.
+      facts: [f1]
+    - text: Es geht um Entscheidungen durch künstliche Intelligenz.
+      facts: [f1]
+    - text: Menschen sollen informiert werden, wenn eine solche Entscheidung grosse Folgen hat.
+      facts: [f2]
+    - text: Die Personen sollen ihren Standpunkt erklären dürfen.
+      facts: [f3]
+    - text: Sie sollen verlangen können, dass ein Mensch die Entscheidung prüft.
+      facts: [f3]
+    - text: Bundesorgane sollen diese Entscheidungen kennzeichnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une adaptation de la législation sur la protection des données concernant l'intelligence artificielle.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande une adaptation de la législation sur la protection des données ainsi que des compléments concernant les décisions semi-automatisées fondées sur l'intelligence artificielle.
+      facts: [f1]
+    - text: Les responsables devraient informer les personnes concernées des décisions qui reposent principalement sur l'intelligence artificielle et qui ont des effets juridiques ou les affectent de manière significative.
+      facts: [f2]
+    - text: Les personnes concernées devraient pouvoir faire valoir leur point de vue et exiger que la décision soit revue par une personne physique.
+      facts: [f3]
+    - text: Les organes fédéraux devraient devoir qualifier ces décisions comme telles.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la loi sur la protection des données.
+      facts: [f1]
+    - text: Il s'agit de décisions prises par l'intelligence artificielle.
+      facts: [f1]
+    - text: Les gens doivent être informés si une telle décision a de grandes conséquences.
+      facts: [f2]
+    - text: Les personnes doivent pouvoir expliquer leur point de vue.
+      facts: [f3]
+    - text: Elles doivent pouvoir demander qu'un humain vérifie la décision.
+      facts: [f3]
+    - text: Les organes fédéraux doivent qualifier ces décisions.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede di adeguare la legislazione sulla protezione dei dati riguardo all'intelligenza artificiale.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede un adeguamento della legislazione sulla protezione dei dati e integrazioni relative alle decisioni parzialmente automatizzate basate sull'intelligenza artificiale.
+      facts: [f1]
+    - text: I titolari del trattamento dovrebbero informare le persone interessate delle decisioni basate in misura determinante sull'intelligenza artificiale che abbiano effetti giuridici o conseguenze significative.
+      facts: [f2]
+    - text: Le persone interessate dovrebbero poter esprimere un parere e richiedere un riesame da parte di una persona fisica.
+      facts: [f3]
+    - text: Gli organi federali dovrebbero essere tenuti a designare tali decisioni.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la legge sulla protezione dei dati.
+      facts: [f1]
+    - text: Riguarda le decisioni prese tramite l'intelligenza artificiale.
+      facts: [f1]
+    - text: Le persone devono essere informate se una decisione ha gravi conseguenze.
+      facts: [f2]
+    - text: Le persone devono poter esprimere il proprio parere.
+      facts: [f3]
+    - text: Devono poter chiedere che un essere umano verifichi la decisione.
+      facts: [f3]
+    - text: Gli organi federali devono contrassegnare queste decisioni.
+      facts: [f4]
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Die Vorlage sieht eine Anpassung der Datenschutzgesetzgebung sowie Ergänzungen bezüglich teilautomatisierter Entscheide durch künstliche Intelligenz vor.
+  quote: Datenschutzgesetzgebung anpassen und um teilautomatisierte Entscheide aufgrund künstlicher Intelligenz ergänzen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Verantwortliche soll betroffene Personen über Entscheidungen informieren, die massgeblich auf künstlicher Intelligenz beruhen und Rechtsfolgen haben oder erheblich beeinträchtigen.
+  quote: Der Verantwortliche informiert die betroffene Person über eine Entscheidung, die massgeblich auf künstlicher Intelligenz beruht und die für sie mit einer Rechtsfolge verbunden ist oder sie erheblich beeinträchtigt (KI-gestützte Einzelentscheidung).
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Betroffene Personen sollen das Recht haben, ihren Standpunkt darzulegen und eine Überprüfung der KI-gestützten Entscheidung durch eine natürliche Person zu verlangen.
+  quote: Er gibt der betroffenen Person auf Antrag die Möglichkeit, ihren Standpunkt darzulegen. Die betroffene Person kann verlangen, dass die KI-gestützte Einzelentscheidung von einer natürlichen Person überprüft wird.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Bundesorgane sollen KI-gestützte Einzelentscheidungen entsprechend kennzeichnen müssen.
+  quote: Ergeht die KI-gestützte Einzelentscheidung durch ein Bundesorgan, so muss es die Entscheidung entsprechend kennzeichnen.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das aktuelle Datenschutzgesetz nur für vollautomatisierte Entscheide eine Kennzeichnungspflicht und spezifische Rechte vorsieht.
+  quote: Das aktuelle Datenschutzgesetz sieht aber nur für vollautomatisierte Entscheide eine spezifische Kennzeichnungspflicht und gewisse Rechte der betroffenen Person vor (Art. 21 nDSG), was mit Blick auf die Herausforderungen durch KI unbefriedigend ist.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 634 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 624dcf02b08a
+    kindHashes:
+      teaser: 61d0e81d852a
+      summary: 1f878e3cd334
+      summaryEasy: a8f81738be1a
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6723
+      outputTokens: 1966
+      seconds: 17.3
+      calls: 3
+      chf: 0.009932
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«semi-automatisées»: Der deutsche Satz sagt «teilautomatisiert», die Übersetzung sagt «semi-automatisiert» – das ist eine andere Kategorie (semi ≠ teil, vollautomatisiert vs. teilautomatisiert)'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«si une telle décision a de grandes conséquences»: Der deutsche Satz sagt «grosse Folgen», die Übersetzung fügt hinzu «si» (wenn) – die Bedingung ist im Deutschen nicht explizit als Konditional formuliert, sondern als allgemeine Regel bei solchen Entscheidungen'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«conseguenze significative»: Der deutsche Satz sagt ''erheblich beeinträchtigen'', die Übersetzung sagt ''significative'' (signifikante/bedeutende Konsequenzen), was eine andere Richtung der Beeinträchtigung ausdrückt als ''beeinträchtigen'''
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«prese tramite»: Der deutsche Satz sagt ''Entscheidungen durch künstliche Intelligenz'', die Übersetzung fügt ''prese tramite'' (getroffen mittels) hinzu, was eine Tatsache behauptet, die im deutschen Satz nicht steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«se una decisione ha gravi conseguenze»: Der deutsche Satz sagt ''wenn eine solche Entscheidung grosse Folgen hat'', die Übersetzung sagt ''se una decisione ha gravi conseguenze'' ohne ''solche'', verallgemeinert also auf jede Entscheidung mit schweren Folgen statt auf die spezifischen KI-Entscheidungen'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:54+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:2e617e652771f64a
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230438
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '20006'
+    business: 20250475
+    de:
+      name: Grüne Fraktion
+      abbreviation: Fraktion G
+    fr:
+      name: Groupe des VERT-E-S
+      abbreviation: Groupe G
+    it:
+      name: Gruppo dei Verdi
+      abbreviation: Gruppo G
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    kind: Departement
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121054'
+    business: 20230039
+    kind: Amt
+    de:
+      name: Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter
+      abbreviation: EDÖB
+    fr:
+      name: Préposé fédéral à la protection des données et à la transparence
+      abbreviation: PFPDT
+    it:
+      name: Incaricato federale della protezione dei dati e della trasparenza
+      abbreviation: IFPDT
+  usage:
+    inputTokens: 9227
+    outputTokens: 1560
+    seconds: 18.5
+    calls: 4
+    chf: 0.002469
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

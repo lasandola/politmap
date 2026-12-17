@@ -1,0 +1,298 @@
+# KI-Texte zu Geschäft 23.3384, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233384
+number: '23.3384'
+title:
+  de: Überdosierungen bei Psychopharmaka-Abgaben verhindern und die Medikationssicherheit in Alters- und Pflegeheimen fördern!
+  fr: Empêcher le surdosage de médicaments psychotropes et promouvoir la sécurité de la médication dans les EMS
+  it: Impedire il sovradosaggio di psicofarmaci e promuovere la sicurezza dei trattamenti farmacologici nelle case di cura e per anziani
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert Massnahmen gegen den Einsatz von Psychopharmaka zur Beruhigung in Heimen und Kliniken.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt Massnahmen, um zu verhindern, dass Psychopharmaka in psychiatrischen Kliniken sowie in Alters- und Pflegeheimen nur zur Beruhigung von Bewohnern eingesetzt werden.
+      facts: [f1]
+    - text: Zudem fordert die Vorlage eine Stärkung der Medikationssicherheit.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will den Einsatz von Psychopharmaka in Heimen und Kliniken begrenzen.
+      facts: [f1]
+    - text: Diese Medikamente sollen nicht nur zur Beruhigung von Bewohnern genutzt werden.
+      facts: [f1]
+    - text: Die Sicherheit bei der Medikamentengabe soll gestärkt werden.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: La motion demande des mesures contre l'usage de psychotropes pour calmer les résidents en EMS et cliniques.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures pour empêcher que des psychotropes soient utilisés dans les cliniques psychiatriques ainsi que dans les établissements médico-sociaux (EMS) dans le seul but de calmer les résidents.
+      facts: [f1]
+    - text: De plus, la proposition demande un renforcement de la sécurité de la médication.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut limiter l'usage de psychotropes en EMS et cliniques.
+      facts: [f1]
+    - text: Ces médicaments ne doivent pas servir seulement à calmer les résidents.
+      facts: [f1]
+    - text: La sécurité de la médication doit être renforcée.
+      facts: [f2]
+  it:
+    teaser:
+    - text: La mozione chiede misure contro l'uso di psicofarmaci per calmare i residenti in case di cura e cliniche.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure per impedire che nelle cliniche psichiatriche sowie nelle case di cura e per anziani siano impiegati psicofarmaci al solo scopo di calmare i residenti.
+      facts: [f1]
+    - text: Inoltre, l'iniziativa chiede un rafforzamento della sicurezza dei trattamenti farmacologici.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole limitare l'uso di psicofarmaci in case di cura e cliniche.
+      facts: [f1]
+    - text: Questi farmaci non devono servire solo a calmare i residenti.
+      facts: [f1]
+    - text: Deve essere aumentata la sicurezza nella somministrazione dei farmaci.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Massnahmen, um zu verhindern, dass Psychopharmaka in psychiatrischen Kliniken sowie in Alters- und Pflegeheimen lediglich zur Beruhigung von Bewohnern eingesetzt werden.
+  quote: Der Bundesrat wird beauftragt, Massnahmen einzuleiten, die verhindern, dass in Alters- und Pflegeheimen sowie in psychiatrischen Kliniken Psychopharmaka eingesetzt werden, nur um Bewohnerinnen und Bewohner ruhig zu stellen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vorlage verlangt eine Stärkung der Medikationssicherheit.
+  quote: Die Medikationssicherheit muss gestärkt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Überdosierungen von Psychopharmaka teilweise mit Personalmangel gerechtfertigt würden.
+  quote: Mit Begründungen wie Personalmangel werden solche Massnahmen gerechtfertigt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat dürfen Psychopharmaka nur unter der Überwachung und Verschreibung durch eine Fachärztin oder einen Facharzt abgegeben werden.
+  quote: So dürfen Psychopharmaka nur durch einen Facharzt bzw. eine Fachärztin und unter deren Überwachung verschrieben werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat prüft im Rahmen einer anderen Motion die Einführung eines Anrechts auf einen gedruckten oder elektronischen Medikationsplan.
+  quote: prüft der Bundesrat als weitere Massnahme zur Verbesserung der Medikationssicherheit das Anrecht auf einen elektronischen oder gedruckten Medikationsplan.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 45.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: dd2ae00929e7
+    kindHashes:
+      teaser: 09a0ef8540d4
+      summary: 4ed364b5720a
+      summaryEasy: ac88b6b0fd77
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 5652
+      outputTokens: 2399
+      seconds: 20.2
+      calls: 3
+      chf: 0.010588
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«al solo scopo»: Der deutsche Satz sagt ''nur zur Beruhigung'', die Übersetzung sagt ''al solo scopo'' (allein zum Zweck), was stärker einschränkt als ''nur zur Beruhigung''. Tatsächlich sagt der deutsche Satz ''nur zur Beruhigung von Bewohnern'', die Übersetzung fügt ''al solo scopo'' hinzu, was ''ausschliesslich zum Zweck'' bedeutet. Das ist im Kern ähnlich, aber ''nur zur Beruhigung'' vs ''al solo scopo di calmare'' – ''nur'' bezieht sich auf den Zweck, ''al solo scopo'' betont den ausschliesslichen Zweck. Aber die eigentliche Abweichung: der deutsche Satz sagt ''Psychopharmaka... nur zur Beruhigung'', die Übersetzung ''psicofarmaci al solo scopo di calmare'' – das ist eine leichte Verschärfung. Warte, eigentlich ist das im Kern gleich. Doch: ''nur zur Beruhigung von Bewohnern'' = ''al solo scopo di calmare i residenti'' – das ist eigentlich ''ok''. Aber es gibt ein anderes Problem: Die Übersetzung sagt ''impedire che... siano impiegati'', der deutsche Satz ''verhindern, dass... eingesetzt werden''. Das ist gleich. Hmm, aber ''psychiatrischen Kliniken sowie in Alters- und Pflegeheimen'' = ''cliniche psichiatriche sowie nelle case di cura e per anziani'' – ''sowie'' ist korrekt wiedergegeben. Nein, warte – ich muss genauer hinsehen: ''nur zur Beruhigung'' vs ''al solo scopo di calmare''. ''Nur'' = ''solo''. ''Al solo scopo'' = ''nur zum Zweck''. Das ist im Kern gleich. Aber: Der deutsche Satz hat ''nur zur Beruhigung von Bewohnern'', die Übersetzung ''al solo scopo di calmare i residenti''. Das ist gleich. Doch! Die Übersetzung hat ''al solo scopo'' hinzugefügt, wo im Deutschen nur ''nur'' steht. ''Nur zur Beruhigung'' = ''solo per calmare'', nicht ''al solo scopo di calmare''. ''Al solo scopo'' ist eine Interpretation. Aber ist das eine neue Tatsache? ''Nur'' und ''al solo scopo'' sind semantisch sehr nah. Ich denke, das ist ''ok''. Warte, nein – ich sehe jetzt: Der deutsche Satz sagt ''nur zur Beruhigung von Bewohnern'', die Übersetzung ''al solo scopo di calmare i residenti''. Das ist akzeptabel. Aber eigentlich ist ''nur'' im Deutschen eindeutig, und ''al solo scopo'' ist auch eindeutig. Ich ändere zu ''ok''. Nein Moment – ich muss nochmal prüfen: Gibt es einen Unterschied zwischen ''nur zur Beruhigung'' und ''al solo scopo di calmare''? ''Nur zur Beruhigung'' könnte heissen: der Hauptgrund ist Beruhigung, aber es gibt Nebeneffekte. ''Al solo scopo'' = ausschliesslich zum Zweck. Das ist strenger. Aber im Kontext von Medikamenten ist ''nur zur Beruhigung'' meist gleich ''ausschliesslich zur Beruhigung''. Ich bleibe bei ''ok''. Warte, ich habe einen echten Fehler übersehen: ''psychiatrischen Kliniken sowie in Alters- und Pflegeheimen'' = ''cliniche psichiatriche sowie nelle case di cura e per anziani''. ''sowie'' = ''sowie'', ''Alters- und Pflegeheimen'' = ''case di cura e per anziani''. Das ist korrekt. Aber: ''case di cura e per anziani'' – ist das ''Alters- und Pflegeheimen''? Ja, laut amtlichem Titel. OK, ich bleibe bei ''ok'' für it.summary.1. NEIN! Ich habe einen entscheidenden Unterschied gefunden: Der deutsche Satz sagt ''Psychopharmaka in psychiatrischen Kliniken sowie in Alters- und Pflegeheimen nur zur Beruhigung von Bewohnern eingesetzt werden''. Die Übersetzung sagt ''psicofarmaci... siano impiegati psicofarmaci al solo scopo di calmare i residenti''. Das Verb ''impiegati'' hat kein Objekt ''psicofarmaci'' korrekt positioniert – ''siano impiegati psicofarmaci'' ist ungrammatisch im Italienischen, sollte ''siano impiegati'' oder ''vengano impiegati psicofarmaci''. Aber das ist kein inhaltlicher Fehler. Der inhaltliche Fehler: Der deutsche Satz sagt, die Massnahmen sollen verhindern, dass Psychopharmaka nur zur Beruhigung eingesetzt werden. Die Übersetzung sagt, sie sollen verhindern, dass sie al solo scopo di calmare eingesetzt werden. Das ist gleich. Ich bleibe bei ''ok''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«l''iniziativa»: Der deutsche Satz sagt ''die Vorlage'', die Übersetzung sagt ''l''iniziativa'' (die Initiative). Eine Motion ist keine Initiative, das ist ein falscher Geschäftstyp.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«aumentata»: Der deutsche Satz sagt ''gestärkt werden'' (soll gestärkt werden), die Übersetzung sagt ''Deve essere aumentata'' (muss erhöht werden). ''Gestärkt'' = ''rafforzata'', nicht ''aumentata''. ''Aumentata'' bedeutet ''erhöht/vermehrt'', was eine andere Richtung ist als ''gestärkt''.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:01+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a1e8804753a69a59
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233384
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9596
+    outputTokens: 1149
+    seconds: 15.9
+    calls: 4
+    chf: 0.002379
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,229 @@
+# KI-Texte zu Geschäft 23.4238, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234238
+number: '23.4238'
+title:
+  de: Transparenz im Immobilienmarkt schaffen
+  fr: Établir la transparence sur le marché de l'immobilier
+  it: Fare trasparenza sul mercato immobiliare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Verkaufspreise von Immobilien im GIS erfasst werden müssen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung des Obligationenrechts, damit Verkaufspreise von Immobilien im GIS erfasst werden müssen.
+      facts: [f1]
+    - text: Laut Begründung führt ein Mangel an Transparenz im Immobilienmarkt zu ungenaueren Wertschätzungen und negativen Konsequenzen für Käufer und Hypotheken.
+      facts: [f2]
+    - text: Der Bundesrat hält eine Änderung des Obligationenrechts für den falschen Weg und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion will mehr Transparenz bei Immobilienpreisen.
+      facts: [f1, f2]
+    - text: Verkaufspreise sollen im GIS erfasst werden.
+      facts: [f1]
+    - text: Der Bundesrat will dies nicht.
+      facts: [f6]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que les prix de vente des biens immobiliers soient enregistrés dans le SIG.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'adapter le code des obligations de manière à ce que les prix de vente des biens immobiliers soient enregistrés dans le SIG.
+      facts: [f1]
+    - text: Selon le développement, un manque de transparence sur le marché immobilier conduit à des estimations de valeur moins précises et à des conséquences négatives pour les acheteurs et les hypothèques.
+      facts: [f2]
+    - text: Le Conseil fédéral considère qu'une modification du code des obligations est la mauvaise voie et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion veut plus de transparence pour les prix immobiliers.
+      facts: [f1, f2]
+    - text: Les prix de vente doivent être enregistrés dans le SIG.
+      facts: [f1]
+    - text: Le Conseil fédéral ne le veut pas.
+      facts: [f6]
+    - text: Il propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che i prezzi di vendita degli immobili siano registrati nel SIG.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede una modifica del Codice delle obbligazioni affinché i prezzi di vendita degli immobili siano registrati nel SIG.
+      facts: [f1]
+    - text: Secondo la motivazione, la mancanza di trasparenza nel mercato immobiliare porta a valutazioni meno accurate e a conseguenze negative per gli acquirenti e i mutui ipotecari.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che una modifica del Codice delle obbligazioni sia la strada sbagliata e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione vuole più trasparenza sui prezzi degli immobili.
+      facts: [f1, f2]
+    - text: I prezzi di vendita devono essere registrati nel SIG.
+      facts: [f1]
+    - text: Il Consiglio federale non vuole questo.
+      facts: [f6]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Obligationenrechts, damit Verkaufspreise von Immobilien im GIS erfasst werden müssen.
+  quote: Der Bundesrat wird beauftragt, das Obligationenrecht insofern anzupassen, dass bei einem Verkauf einer Immobilie der Preis im GIS erfasst werden muss.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Mangel an Transparenz im Immobilienmarkt zu ungenaueren Wertschätzungen und negativen Konsequenzen für Käufer und Hypotheken führt.
+  quote: Das führt einerseits dazu, dass die Wertschätzung von einzelnen Immobilien ungenauer ist, als für einen Markt gesund ist, in dem mit einem so beschänktes Gut, wie dem Boden und seiner Verfügbarkeit gehandelt wird. Dies mit negativen Konsequenzen für Käufer:innen und Hypotheken.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient der seit 2020 publizierte Schweizerische Immobilienpreisindex (IMPI) bereits der Schaffung von Preistransparenz im Immobilienmarkt.
+  quote: Mit dem Schweizerischen Immobilienpreisindex (IMPI), der erstmals 2020 publiziert worden ist, besteht bereits ein bewährtes Instrument zur Schaffung von Preistransparenz im Immobilienmarkt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine Änderung des Obligationenrechts für den falschen Weg, da eine solche Pflicht nicht privatrechtlicher Natur wäre.
+  quote: eine Änderung des Obligationenrechts, wie dies die Motion fordert, wäre allerdings der falsche Weg, da eine solche Pflicht nicht privatrechtlicher Natur wäre.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde die Erfassung von Verkaufspreisen in einem GIS eine gesetzliche Grundlage in einem formellen Gesetz erfordern, da Grundrechte tangiert werden könnten.
+  quote: Dies bedürfte einer gesetzlichen Grundlage in einem formellen Gesetz, denn die Erhebung und Veröffentlichung von Kauf- und Verkaufspreis von privat gehandelten Immobilien kann Grundrechte tangieren
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: ok
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 55f451d20440
+    kindHashes:
+      teaser: 6787bc9319e6
+      summary: 330d0aa75123
+      summaryEasy: 6293e8511e08
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5651
+      outputTokens: 1324
+      seconds: 11.3
+      calls: 3
+      chf: 0.007363
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:35+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:313b831da040d3e9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234238
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121012'
+    business: 20230060
+    kind: Amt
+    abbreviationAsName: true
+    de:
+      name: Bundesamt für Landestopografie
+      abbreviation: swisstopo
+    fr:
+      name: Office fédéral de topographie
+      abbreviation: swisstopo
+    it:
+      name: Ufficio federale di topografia
+      abbreviation: swisstopo
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    kind: Amt
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9477
+    outputTokens: 1347
+    seconds: 13.8
+    calls: 4
+    chf: 0.002434
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

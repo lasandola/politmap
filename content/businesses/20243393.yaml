@@ -1,0 +1,271 @@
+# KI-Texte zu Geschäft 24.3393, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243393
+number: '24.3393'
+title:
+  de: LSVA vollumfänglich an Teuerung anpassen, um Verlagerungswirkung zu sichern
+  fr: Adaptation complète de la RPLP au renchérissement pour garantir son effet de transfert
+  it: Adeguare interamente la TTPCP al rincaro per garantire l'effetto di trasferimento della TTPCP
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die leistungsabhängige Schwerverkehrsabgabe spätestens 2025 real wieder denselben Wert wie bei der Einführung hat.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die leistungsabhängige Schwerverkehrsabgabe (LSVA) so anpasst, dass sie spätestens 2025 real wieder denselben Wert wie bei der Einführung hat.
+      facts: [f1]
+    - text: Laut Begründung hat die Verlagerungswirkung der LSVA abgenommen, weil Teuerungsausgleiche verpasst wurden.
+      facts: [f2]
+    - text: Der Bundesrat weist darauf hin, dass eine Anpassung der Tarife um 5 Prozent ab dem 1. Januar 2025 beschlossen wurde, eine weitere Anpassung jedoch im Widerspruch zum Landverkehrsabkommen stünde.
+      facts: [f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung der leistungsabhängigen Schwerverkehrsabgabe.
+      facts: [f1]
+    - text: Die Abgabe soll spätestens 2025 wieder so teuer sein wie bei der Einführung.
+      facts: [f1]
+    - text: Laut Begründung wirkt die Abgabe heute weniger, weil Anpassungen an die Teuerung fehlten.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que la RPLP retrouve d'ici 2025 sa valeur réelle lors de son introduction.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral adapte la redevance sur le trafic des poids lourds liée aux prestations (RPLP) afin que son coût réel soit, au plus tard en 2025, aussi élevé que lors de son introduction.
+      facts: [f1]
+    - text: Selon le développement, l'effet de transfert de la RPLP a diminué car des compensations du renchérissement ont été manquées.
+      facts: [f2]
+    - text: Le Conseil fédéral indique qu'une adaptation des tarifs de 5 % a été décidée dès le 1er janvier 2025, mais qu'une adaptation supplémentaire serait en contradiction avec l'accord sur les transports terrestres.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande un changement de la RPLP.
+      facts: [f1]
+    - text: La redevance doit être aussi chère qu'au début d'ici 2025.
+      facts: [f1]
+    - text: Selon le développement, la redevance agit moins car elle n'a pas suivi la hausse des prix.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che la TTPCP abbia entro il 2025 lo stesso valore reale di quando è stata introdotta.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adegui la tassa sul traffico pesante commisurata alle prestazioni (TTPCP) in modo che al più tardi nel 2025 costi in termini reali come quando è stata introdotta.
+      facts: [f1]
+    - text: Secondo la motivazione, l'effetto di trasferimento della TTPCP è diminuito perché sono mancati gli adeguamenti al rincaro.
+      facts: [f2]
+    - text: Il Consiglio federale fa presente che è stato deciso un adeguamento delle tariffe del 5 per cento dal 1° gennaio 2025, ma che un ulteriore adeguamento sarebbe in contrasto con l'Accordo sul trasporto terrestre.
+      facts: [f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede di cambiare la TTPCP.
+      facts: [f1]
+    - text: La tassa deve costare come all'inizio, entro il 2025.
+      facts: [f1]
+    - text: Secondo la motivazione, la tassa è meno efficace per mancanza di adeguamenti.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die leistungsabhängige Schwerverkehrsabgabe (LSVA) so anpassen, dass sie spätestens 2025 real wieder denselben Wert wie bei der Einführung hat.
+  quote: Der Bundesrat wird beauftragt, die leistungsabhängige Schwerverkehrsabgabe (LSVA) möglichst rasch vollumfänglich an die Teuerung anzupassen, so dass die LSVA spätestens 2025 real wieder gleich teuer ist, wie bei der Einführung vor über 20 Jahren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Verlagerungswirkung der LSVA abgenommen hat, weil Teuerungsausgleiche verpasst wurden.
+  quote: Mit den verpassten Teuerungsausgleichen ist auch die prozentuale Deckung der externen Kosten real gesunken und damit hat auch die Verlagerungswirkung der LSVA abgenommen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde bereits eine Anpassung der LSVA-Tarife an die Teuerung um 5 Prozent ab dem 1. Januar 2025 beschlossen.
+  quote: Der Bundesrat hat in Anwendung dieses Verfahrens mit dem Verlagerungsbericht 2023 eine Anpassung der Tarife der LSVA an die Teuerung um 5 Prozent ab dem 1.1.2025 beschlossen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht eine weitere Anpassung im Widerspruch zum im Landverkehrsabkommen festgelegten Verfahren.
+  quote: Eine solche steht im Widerspruch zum im LVA festgelegten Verfahren, bei welchem nur die Inflationsraten der letzten zwei Jahre berücksichtigt werden können.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 141 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 679e057c19d2
+    kindHashes:
+      teaser: fa4f8fdbf166
+      summary: d13d1f990757
+      summaryEasy: ce8599776f8b
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 8115
+      outputTokens: 1374
+      seconds: 9.3
+      calls: 4
+      chf: 0.008991
+      structuredOutput: json_schema
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:751906d89e34afea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243393
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10229
+    outputTokens: 1697
+    seconds: 20.1
+    calls: 4
+    chf: 0.002725
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,334 @@
+# KI-Texte zu Geschäft 23.4028, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234028
+number: '23.4028'
+title:
+  de: Sicherung der Insektenbestäubung, insbesondere durch Wild- und Honigbienen
+  fr: Assurer la pollinisation en protégeant les abeilles sauvages et domestiques
+  it: Garantire l'impollinazione da parte degli insetti, soprattutto tramite api selvatiche e mellifere
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Bestäubung von Pflanzen nachhaltig sichert.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, die Bestäubung von Pflanzen nachhaltig zu sichern und gegebenenfalls gesetzliche Grundlagen dafür zu schaffen.
+      facts: [f1]
+    - text: Zudem wird die Unterstützung von Verbänden zur Sicherung der Bestäubung und Förderung der Honigbienenhaltung etwa durch Sockelbeiträge oder Leistungsaufträge verlangt.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will die Bestäubung von Pflanzen dauerhaft sichern.
+      facts: [f1]
+    - text: Der Bundesrat soll dafür bei Bedarf neue Gesetze machen.
+      facts: [f1]
+    - text: Verbände für Bienen sollen Geld oder Aufträge vom Staat bekommen.
+      facts: [f3]
+    - text: Der Bundesrat will diese Forderungen ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral garantisse durablement la pollinisation des plantes.
+      facts: [f1]
+    summary:
+    - text: La motion demande de garantir durablement la pollinisation des plantes et, si nécessaire, de créer les bases légales manquantes.
+      facts: [f1]
+    - text: En outre, elle demande le soutien d'associations pour assurer la pollinisation et encourager l'apiculture, notamment par l'octroi de contributions de base ou de mandats de prestations.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut garantir durablement la pollinisation des plantes.
+      facts: [f1]
+    - text: Le Conseil fédéral doit créer de nouvelles lois si besoin.
+      facts: [f1]
+    - text: Les associations pour les abeilles doivent recevoir de l'argent ou des mandats.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter ces demandes.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale garantisca l'impollinazione sostenibile delle piante.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di garantire l'impollinazione sostenibile delle piante e, se necessario, di creare le basi giuridiche per farlo.
+      facts: [f1]
+    - text: Viene inoltre richiesta l'assistenza a varie associazioni per garantire l'impollinazione e promuovere l'apicoltura delle api mellifere, ad esempio tramite contributi di base o mandati di prestazioni.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole garantire l'impollinazione delle piante in modo duraturo.
+      facts: [f1]
+    - text: Il Consiglio federale deve creare nuove leggi se necessario.
+      facts: [f1]
+    - text: Le associazioni per le api dovrebbero ricevere denaro o mandati dallo Stato.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere queste richieste.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Bestäubung von Pflanzen nachhaltig sichern und gegebenenfalls die dafür notwendigen gesetzlichen Grundlagen schaffen.
+  quote: Der Bundesrat wird beauftragt, die Bestäubung von Pflanzen nachhaltig zu sichern und wenn nötig die noch fehlenden gesetzlichen Grundlagen dafür zu schaffen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird die Unterstützung von Verbänden zur Sicherung der Bestäubung und Förderung der Honigbienenhaltung gefordert, etwa durch Sockelbeiträge oder Leistungsaufträge.
+  quote: Unterstützung der diversen Verbände in ihrem Auftrag, die Bestäubung zu sichern und eine sorgsame Honigbienenhaltung zu fördern, u.a. in Form von Sockelbeiträgen, Leistungsaufträgen sowie Sachkundenachweispflicht.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Agroscope wird der Nutzwert der Bestäubungsleistung für die Schweiz auf jährlich 205 bis 479 Millionen Franken geschätzt.
+  quote: Laut Agroscope liegt der Nutzwert der Bestäubungsleistung für die Schweiz zwischen 205 bis 479 Millionen Franken pro Jahr.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Fragen zur Bestäubungssicherung ungeklärt sind und es an genauen Statistiken über den Zustand der Insekten fehlt.
+  quote: Sehr viele Fragen zur Bestäubung und Bestäubungssicherung sind noch unklar. Wesentliche Zusammenhänge sind unerforscht. Dazu fehlen auch genaue Zahlen und Statistiken, anhand derer der Zustand und die Bedürfnisse der bestäubenden Insekten, insbesondere Wild- und Honigbienen, ermittelt werden könnten.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat verweist auf bereits bestehende Massnahmen wie die Agrarpolitik 2022 und den indirekten Gegenvorschlag zur Biodiversitätsinitiative.
+  quote: Weiter hat er dem Parlament die Agrarpolitik 2022 (20.022) mit Massnahmen zugunsten der Biodiversität und den indirekten Gegenvorschlag zur Biodiversitätsinitiative (22.025) vorgelegt.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: e7426e173fd5
+    kindHashes:
+      teaser: b6273af30008
+      summary: 3aadf9712ac9
+      summaryEasy: 38e0267c2f94
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6033
+      outputTokens: 1277
+      seconds: 9.3
+      calls: 3
+      chf: 0.007451
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«l''apiculture»: Der deutsche Satz spricht von ''Honigbienenhaltung'', die Übersetzung sagt allgemein ''Apiculture'' (Bienenzucht/Imkerei), was auch andere Bienenarten umfassen könnte; zudem fehlt ''vom Staat'' bei den Aufträgen'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«api mellifere»: Der deutsche Satz spricht von Honigbienenhaltung (Imkerei), nicht von Honigbienen selbst.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dallo Stato»: Der deutsche Satz sagt nicht explizit ''vom Staat'', sondern lässt den Geber offen.'
+      kind: actor
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert unter anderem die Evaluierung des Bestäubungsbedarfs, das Monitoring von Wild- und Honigbienen sowie die Sicherung des Nahrungsbedarfs von Bestäubern.
+  quote: |-
+    Zur langfristigen Sicherung der Ökosystemleistungen ergreift er umfassende Massnahmen, insbesondere:
+    - Evaluierung des Bestäubungsbedarfs und der Risiken bei ungenügender Bestäubung.
+    - Monitoring und Schutz von Wildbienen (Bestände, Lebensräume etc.)
+    - Monitoring von Honigbienen (Bestände, Sterblichkeit).
+    - Vorkehrungen zur Sicherung des Nahrungsbedarfs von Bestäubern, insbesondere von Wild- und Honigbienen.
+  reason: Zitat hat 411 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:30+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:c6e0de525790df3e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234028
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9308
+    outputTokens: 1684
+    seconds: 23.9
+    calls: 4
+    chf: 0.002535
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

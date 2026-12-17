@@ -113,6 +113,96 @@ checks:
     lang: de
     text: teaser
     detail: 144 Zeichen, Ziel 120
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Form einer Bundesstelle: Kürzel «FINMA» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

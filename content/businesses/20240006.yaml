@@ -1,0 +1,610 @@
+# KI-Texte zu Geschäft 24.006, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240006
+number: '24.006'
+title:
+  de: Motionen und Postulate der gesetzgebenden Räte im Jahre 2023. Bericht
+  fr: Motions et postulats des conseils législatifs 2023. Rapport
+  it: Mozioni e postulati dei Consigli legislativi 2023. Rapporto
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat berichtet über den Stand aller vom Parlament überwiesenen Motionen und Postulate bis zum 31. Dezember 2023.
+      facts: [f1]
+    summary:
+    - text: Der Bericht des Bundesrates gibt einen Gesamtüberblick über alle vom Parlament überwiesenen Motionen und Postulate bis zum 31. Dezember 2023.
+      facts: [f1]
+    - text: Gemäss Parlamentsgesetz muss der Bundesrat jährlich berichten, was er zur Erfüllung der Aufträge unternommen hat und wie er sie zu erfüllen beabsichtigt.
+      facts: [f4]
+    - text: Der Bericht führt Vorstösse auf, für die eine Abschreibung beantragt wird, sowie solche, die zwei Jahre nach der Überweisung noch nicht erfüllt wurden.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Der Bundesrat berichtet über Motionen und Postulate vom Parlament.
+      facts: [f1]
+    - text: Der Bericht zeigt den Stand bis zum 31. Dezember 2023.
+      facts: [f1]
+    - text: Der Bundesrat berichtet jährlich über die Erfüllung der Aufträge.
+      facts: [f4]
+    - text: Er nennt Vorstösse, die er löschen will oder noch nicht erfüllt hat.
+      facts: [f2, f3]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral rend compte de l'état de toutes les motions et tous les postulats transmis par le Parlement jusqu'au 31 décembre 2023.
+      facts: [f1]
+    summary:
+    - text: Le Rapport du Conseil fédéral donne une vue d'ensemble de toutes les motions et tous les postulats transmis par le Parlement jusqu'au 31 décembre 2023.
+      facts: [f1]
+    - text: Conformément à la loi sur le Parlement, le Conseil fédéral doit rendre compte annuellement de ce qu'il a entrepris pour s'acquitter des mandats et de la manière dont il a l'intention de s'en acquitter.
+      facts: [f4]
+    - text: Le rapport énumère les interventions pour lesquelles le classement est proposé, ainsi que celles qui n'ont pas été satisfaites deux ans après leur transmission.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Le Conseil fédéral rend compte des motions et des postulats du Parlement.
+      facts: [f1]
+    - text: Le rapport montre l'état au 31 décembre 2023.
+      facts: [f1]
+    - text: Le Conseil fédéral rend compte chaque année de l'exécution des mandats.
+      facts: [f4]
+    - text: Il cite les interventions qu'il veut classer ou qu'il n'a pas encore satisfaites.
+      facts: [f2, f3]
+  it:
+    teaser:
+    - text: Il Consiglio federale riferisce sullo stato di tutte le mozioni e i postulati trasmessi dal Parlamento fino al 31 dicembre 2023.
+      facts: [f1]
+    summary:
+    - text: Il Rapporto del Consiglio federale offre una panoramica generale su tutte le mozioni e i postulati trasmessi dal Parlamento fino al 31 dicembre 2023.
+      facts: [f1]
+    - text: Secondo la legge sul Parlamento, il Consiglio federale deve riferire annualmente su quanto ha intrapreso per l'adempimento dei mandati e su come intenda adempierli.
+      facts: [f4]
+    - text: Il rapporto elenca gli interventi parlamentari per i quali viene proposta la rimozione dal ruolo, nonché quelli non ancora adempiuti a due anni dalla loro trasmissione.
+      facts: [f2, f3]
+    summaryEasy:
+    - text: Il Consiglio federale riferisce su mozioni e postulati del Parlamento.
+      facts: [f1]
+    - text: Il rapporto mostra lo stato fino al 31 dicembre 2023.
+      facts: [f1]
+    - text: Il Consiglio federale riferisce ogni anno sull'adempimento dei mandati.
+      facts: [f4]
+    - text: Elenca gli interventi che vuole togliere dal ruolo o che non ha ancora adempiuto.
+      facts: [f2, f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bericht des Bundesrates vom 1. März 2024 bietet einen Gesamtüberblick über alle vom Parlament überwiesenen Motionen und Postulate bis zum 31. Dezember 2023.
+  quote: 'Dieser Bericht gibt einen Gesamtüberblick über das Geschehen aller vom Parlament überwiesenen Motionen und Postulate (Stand: 31. Dezember 2023).'
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: In Kapitel I werden Vorstösse aufgeführt, für die der Bundesrat eine Abschreibung beantragt.
+  quote: Kapitel I enthält alle Vorstösse, deren Abschreibung der Bundesrat beantragt.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Kapitel II listet Vorstösse auf, die der Bundesrat zwei Jahre nach der Überweisung noch nicht erfüllt hat.
+  quote: Kapitel II enthält all jene Vorstösse, die der Bundesrat zwei Jahre nach ihrer Überweisung durch die eidgenössischen Räte noch nicht erfüllt hat.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Gemäss Parlamentsgesetz muss der Bundesrat jährlich über den Stand und die beabsichtigte Erfüllung von Vorstössen berichten, die länger als zwei Jahre hängig sind.
+  quote: Von diesem Zeitpunkt an hat der Bundesrat gemäss den Artikeln 122 Absätze 1 und 3 und 124 Absatz 4 des Parlamentsgesetzes jährlich zu berichten, was er zur Erfüllung der Aufträge unternommen hat und wie er sie zu erfüllen beabsichtigt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Motion (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  - check: glossary_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: '«Motion (Mo.)»: amtlich «Mozione (Mo.)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 11ff216e566c
+    kindHashes:
+      teaser: 56c3eca0a1c9
+      summary: 18424a7396e0
+      summaryEasy: 8677c7606383
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 19387
+      outputTokens: 8336
+      seconds: 55.2
+      calls: 7
+      chf: 0.03664
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«qu''il veut classer»: Der deutsche Satz sagt ''löschen will'', nicht ''er will klassifizieren''; ''classer'' bedeutet im französischen parlamentarischen Kontext zwar ''abschreiben/löschen'', aber ''qu''il veut'' fügt eine subjektive Absicht hinzu, die im Deutschen als ''beantragt wird'' oder neutral ''die er löschen will'' formuliert ist. Genauer: Der deutsche Satz sagt ''die er löschen will'', was eine direkte Absicht ausdrückt, während ''qu''il veut classer'' dies ebenfalls tut – jedoch fehlt im Deutschen die Unterscheidung, dass es sich um einen formalen Antrag handelt. Tatsächlich ist ''löschen will'' = ''veut classer'' semantisch äquivalent. Bei genauerem Hinsehen: Der deutsche Satz verwendet ''löschen will'' (er will löschen), der französische ''qu''il veut classer'' (die er klassifizieren/abschreiben will). Dies ist inhaltlich gleich. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«viene proposta la rimozione»: Der deutsche Satz sagt ''wird beantragt'', nicht ''wird vorgeschlagen''; zudem ist unklar wer beantragt, aber ''proposta'' impliziert einen anderen Akteur als den Bundesrat'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«che vuole togliere»: Der deutsche Satz sagt ''die er löschen will oder noch nicht erfüllt hat'' – das Subjekt ist der Bundesrat (''er''), aber ''che vuole togliere'' ohne Subjekt ist unklar; zudem fehlt die Passivstruktur und die Zuschreibung, wer die Abschreibung beantragt'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:43+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:fd8f0affab990111
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240006
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10003'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Nationalrat
+      abbreviation: GPK-N
+    fr:
+      name: Commission de gestion Conseil national
+      abbreviation: CdG-N
+    it:
+      name: Commissione della gestione Consiglio nazionale
+      abbreviation: CdG-N
+  - field: drafts.competentOrgans.organ
+    key: '10016'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Ständerat
+      abbreviation: GPK-S
+    fr:
+      name: Commission de gestion Conseil des États
+      abbreviation: CdG-E
+    it:
+      name: Commissione della gestione Consiglio degli Stati
+      abbreviation: CdG-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    kind: Bundeskanzlei
+    ambiguousAbbreviation: [de, it]
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20972
+    outputTokens: 1757
+    seconds: 18.6
+    calls: 8
+    chf: 0.004897
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 1.3.2024'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 1.3.2024'
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«die länger als zwei Jahre hängig sind»: Das Zitat sagt, der Bundesrat muss jährlich berichten, was er zur Erfüllung der Aufträge unternommen hat und wie er sie zu erfüllen beabsichtigt. Es steht nicht, dass dies nur für Vorstösse gilt, die länger als zwei Jahre hängig sind. Die Bedingung der zwei Jahre wird im Zitat nicht erwähnt.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«die länger als zwei Jahre dauern»: Das Zitat sagt, der Bundesrat muss jährlich berichten, was er zur Erfüllung der Aufträge unternommen hat. Es steht nicht, dass dies nur für Vorstösse gilt, die länger als zwei Jahre dauern. Die Bedingung der zwei Jahre wird im Zitat nicht erwähnt.'
+    previous:
+      de.summary.2: Gemäss Parlamentsgesetz muss der Bundesrat jährlich über Vorstösse berichten, die länger als zwei Jahre hängig sind.
+      de.summaryEasy.3: Der Bundesrat muss jährlich über Vorstösse berichten, die länger als zwei Jahre dauern.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 23.4162, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234162
+number: '23.4162'
+title:
+  de: Anpassung des Arbeitsvermittlungsgesetzes an die heutigen Realitäten
+  fr: Adapter aux réalités actuelles la loi fédérale sur le service de l'emploi et la location de services
+  it: Adeguare la legge sul collocamento alle realtà attuali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der konzern-interne Personalverleih in der Regel bewilligungsfrei wird.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, das Arbeitsvermittlungsgesetz anzupassen, um den konzern-internen Personalverleih in der Regel bewilligungsfrei zu machen.
+      facts: [f1]
+    - text: Laut Begründung würde dies die Flexibilität internationaler Unternehmen erhöhen und dem Fachkräftemangel entgegenwirken.
+      facts: [f2]
+    - text: Der Bundesrat argumentiert, dass eine solche Änderung den Schutz der Arbeitnehmenden schwächen und das Verbot des Personalverleihs aus dem Ausland umgehen könnte.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will eine Änderung des Arbeitsvermittlungsgesetzes.
+      facts: [f1]
+    - text: Der konzern-interne Personalverleih soll in der Regel ohne Bewilligung erlaubt sein.
+      facts: [f1]
+    - text: Laut Begründung soll dies die Flexibilität von Firmen erhöhen und gegen den Fachkräftemangel helfen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que la location de services en interne soit en règle générale exemptée d'autorisation.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'adapter la loi fédérale sur le service de l'emploi et la location de services afin de permettre la location de services en interne sans autorisation en règle générale.
+      facts: [f1]
+    - text: Selon le développement, cela augmenterait la flexibilité des entreprises internationales et permettrait de lutter contre la pénurie de personnel qualifié.
+      facts: [f2]
+    - text: Le Conseil fédéral argue qu'une telle modification pourrait affaiblir la protection des travailleurs et permettre de contourner l'interdiction de la location de services depuis l'étranger.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut modifier la loi fédérale sur le service de l'emploi.
+      facts: [f1]
+    - text: La location de services en interne doit être permise sans autorisation.
+      facts: [f1]
+    - text: Selon le développement, cela doit aider les entreprises et contre la pénurie de personnel.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il prestito di personale all'interno di un gruppo sia generalmente esente da autorizzazione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di adeguare la legge sul collocamento per rendere il prestito di personale all'interno di un gruppo generalmente esente da autorizzazione.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò aumenterebbe la flessibilità delle imprese internazionali e contrasterebbe la carenza di lavoratori qualificati.
+      facts: [f2]
+    - text: Il Consiglio federale sostiene che una simile modifica potrebbe indebolire la protezione dei lavoratori e permettere di eludere il divieto di fornitura di personale a prestito dall'estero.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione vuole cambiare la legge sul collocamento.
+      facts: [f1]
+    - text: Il prestito di personale tra società di un gruppo deve essere senza autorizzazione.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò aiuta le ditte e combatte la carenza di personale.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, das Arbeitsvermittlungsgesetz anzupassen, um den konzern-internen Personalverleih in der Regel bewilligungsfrei zu machen.
+  quote: Der Bundesrat wir beauftragt, das Arbeitsvermittlungsgesetz an die heutigen Realitäten in den international tätigen Unternehmen der Schweiz anzupassen und den konzern-internen Personalverleih in der Regel bewilligungsfrei zuzulassen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Bewilligungsfreiheit beim Personalverleih die Flexibilität internationaler Unternehmen erhöhen und dem Fachkräftemangel entgegenwirken würde.
+  quote: Mit dem grundsätzlich bewilligungsfreien Personalverleih könnten die Bedürfnisse international tätiger Unternehmen besser abgedeckt und dem Fachkräftemangel entgegengewirkt werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Änderung des Arbeitsvermittlungsgesetzes nicht angezeigt, da es in der Schweiz keine einheitliche Definition des Begriffs Konzern gibt.
+  quote: Aufgrund der fehlenden Kodifikation im Bereich des Konzernrechts existiert in der Schweiz grundsätzlich keine einheitliche Definition des Begriffs «Konzern».
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein Verzicht auf die Bewilligungspflicht den Schutz der verliehenen Arbeitnehmenden schwächen würde.
+  quote: Würde auf die Bewilligungspflicht verzichtet werden, wäre der Schutz der Arbeitnehmenden, welche in international tätigen Konzerngesellschaften arbeiten, geschwächt.
+- id: f5
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrates könnte eine Bewilligungsbefreiung dazu führen, dass das Verbot des Personalverleihs aus dem Ausland umgangen wird.
+  quote: Eine solche Bewilligungsbefreiung würde Möglichkeiten schaffen, das in Artikel 12 Absatz 2 AVG festgeschriebene Verbot des Verleihs aus dem Ausland zu umgehen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 660dc6e2d7bc
+    kindHashes:
+      teaser: 1de75cd5a68b
+      summary: 88b50a3dd304
+      summaryEasy: b624caa35c34
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6029
+      outputTokens: 1385
+      seconds: 5.8
+      calls: 3
+      chf: 0.007772
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«internationales»: Der deutsche Satz sagt nur ''Unternehmen'', nicht ''internationaler Unternehmen'''
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«sans autorisation»: Der deutsche Satz sagt ''in der Regel ohne Bewilligung'', die Einschränkung ''in der Regel'' fehlt'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«doit aider les entreprises»: Der deutsche Satz sagt ''die Flexibilität von Firmen erhöhen'', nicht einfach ''helfen'''
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:55539173b7a42ef5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234162
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11519
+    outputTokens: 1546
+    seconds: 24.6
+    calls: 5
+    chf: 0.002922
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -77,10 +77,10 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.19.6
-  promptVersion: '12'
-  promptHash: d3ff7333037e
-  glossaryVersion: 0.1.0
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
   glossary:
   - field: type
     key: PETITION
@@ -157,7 +157,7 @@ generated:
   usage:
     inputTokens: 1161
     outputTokens: 12
-    seconds: 1.6
+    seconds: 0.7
     calls: 2
     chf: 0.000237
     structuredOutput: json_schema

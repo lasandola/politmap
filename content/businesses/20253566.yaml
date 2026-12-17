@@ -130,6 +130,60 @@ checks:
     text: summary
     sentence: 1
     detail: vermutlich mehrere Sätze
+  - check: office_form
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «EJPD» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «EDA» ohne Vollname davor, alter Name «Eidgenössisches Volkswirtschaftsdepartement» ohne heutigen, Kürzel «EVD» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «EDA» statt Vollname, alter Name «Eidgenössisches Volkswirtschaftsdepartement» ohne heutigen, Kürzel «EVD» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFJP» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFAE» ohne Vollname davor, alter Name «Département fédéral de l''économie» ohne heutigen, Kürzel «DFE» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «DFAE» statt Vollname, alter Name «Département fédéral de l''économie» ohne heutigen, Kürzel «DFE» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFGP» statt Vollname'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «DFAE» ohne Vollname davor, alter Name «Dipartimento federale dell''economia» ohne heutigen, Kürzel «DFE» ohne Vollname davor'
+  - check: office_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 'Form einer Bundesstelle: Kürzel «DFAE» statt Vollname, alter Name «Dipartimento federale dell''economia» ohne heutigen, Kürzel «DFE» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

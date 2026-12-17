@@ -124,6 +124,12 @@ checks:
     text: teaser
     sentence: 1
     detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «CIVI»'
+  - check: office_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Form einer Bundesstelle: Kürzel «CIVI» statt Vollname'
   ai:
     model:
       key: kimi-k2.6

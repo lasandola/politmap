@@ -1,0 +1,273 @@
+# KI-Texte zu Geschäft 23.3323, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233323
+number: '23.3323'
+title:
+  de: Nichtübertragbare Krankheiten und Umwelt. Die Exposition gegenüber chemischen Schadstoffen ist in unserer nationalen Strategie zu berücksichtigen
+  fr: Maladies non transmissibles et environnement. Pour une prise en compte de l'exposition aux polluants chimiques dans notre stratégie fédérale
+  it: Malattie non trasmissibili e ambiente. Tenere conto dell'esposizione agli inquinanti chimici nella nostra strategia federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Umweltverschmutzung in die Strategie gegen nichtübertragbare Krankheiten integriert.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, den Themenkreis Gesundheit-Umwelt sowie die Auswirkungen von Umweltverschmutzung und endokrinen Disruptoren in die Strategie gegen nichtübertragbare Krankheiten zu integrieren. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion fordert den Bundesrat auf.
+      facts: [f1]
+    - text: Er soll Umweltverschmutzung in die Strategie gegen nichtübertragbare Krankheiten aufnehmen.
+      facts: [f1]
+    - text: Auch die Wirkung von endokrinen Disruptoren soll berücksichtigt werden.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral intègre la pollution de l'environnement dans la stratégie contre les maladies non transmissibles.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'intégrer la dimension Santé-Environnement ainsi que les effets de la pollution de l'environnement et des perturbateurs endocriniens dans la stratégie contre les maladies non transmissibles. Le Conseil fédéral propose le rejet.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une motion demande au Conseil fédéral.
+      facts: [f1]
+    - text: Il doit inclure la pollution de l'environnement dans la stratégie contre les maladies non transmissibles.
+      facts: [f1]
+    - text: L'effet des perturbateurs endocriniens doit aussi être pris en compte.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di integrare l'inquinamento ambientale nella strategia contro le malattie non trasmissibili.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di integrare l'ambito «salute e ambiente» e gli effetti dell'inquinamento ambientale e dei perturbatori endocrini nella strategia contro le malattie non trasmissibili. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione chiede qualcosa al Consiglio federale.
+      facts: [f1]
+    - text: Deve inserire l'inquinamento ambientale nella strategia contro le malattie non trasmissibili.
+      facts: [f1]
+    - text: Deve considerare anche l'effetto dei perturbatori endocrini.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, den Themenkreis Gesundheit-Umwelt sowie die Auswirkungen von Umweltverschmutzung und endokrinen Disruptoren in die Strategie gegen nichtübertragbare Krankheiten zu integrieren.
+  quote: Der Bundesrat wird beauftragt, den Themenkreis Gesundheit-Umwelt in seine Strategie zur Bekämpfung nichtübertragbarer Krankheiten zu integrieren und dabei die Auswirkungen der Umweltverschmutzung und der endokrinen Disruptoren zu berücksichtigen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Strategie die Auswirkungen der Exposition gegenüber chemischen Schadstoffen in Luft, Wasser, Boden und Nahrung nicht berücksichtigt.
+  quote: Der Bundesrat berücksichtigt in seiner Strategie zur Bekämpfung nichtübertragbarer Krankheiten die Auswirkungen der Exposition der Menschen gegenüber chemischen Schadstoffen, die sich in unserer Umwelt (Luft, Wasser, Boden, Nahrung) verbreiten, nicht.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat konzentriert sich die Strategie Prävention nichtübertragbarer Krankheiten auf Risikofaktoren, die durch individuelles Verhalten in den Bereichen Tabak, Alkohol, Bewegung und Ernährung beeinflussbar sind.
+  quote: Die auf den Empfehlungen der Weltgesundheitsorganisation basierende Strategie Prävention nichtübertragbarer Krankheiten (NCD Strategie) richtet den Fokus gezielt auf jene Risikofaktoren und Erkrankungen, die durch individuelle Verhaltensweisen in den Bereichen Tabakkonsum, Alkoholkonsum, Bewegung und Ernährung beeinflusst werden können ("Verhaltensprävention").
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Exposition mit Umweltschadstoffen kaum über Verhaltensprävention beeinflusst werden kann und daher nicht im Fokus der Strategie steht.
+  quote: Die Exposition mit Umweltschadstoffen, die praktisch überall vorhanden sind, kann allerdings nur wenig über eine Verhaltensprävention beeinflusst werden und ist deshalb nicht im Fokus der NCD Strategie.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 139 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 54.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: 90ab627ef5fc
+    kindHashes:
+      teaser: 27036ad71801
+      summary: 1cf491779183
+      summaryEasy: 00ebd58f249b
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 5248
+      outputTokens: 804
+      seconds: 9.5
+      calls: 3
+      chf: 0.005561
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«au Conseil fédéral»: Der deutsche Satz sagt nicht, dass die Motion den Bundesrat auffordert; sie fordert schlechthin, ohne Akteur zu nennen.'
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollte die Bundesstrategie zudem darauf abzielen, die Bevölkerung und Gesundheitsfachkräfte, insbesondere schwangere Frauen, vor Belastungen zu warnen.
+  quote: Vielmehr sollte sie auch anstreben, Gesundheitsfachkräfte und Bevölkerung zu warnen, damit sie, insbesondere die schwangeren Frauen, diese Belastungen so weit als möglich reduzieren.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:24:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a09c26097eaaeb4e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233323
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    kind: Amt
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12097
+    outputTokens: 1275
+    seconds: 23.7
+    calls: 5
+    chf: 0.002929
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

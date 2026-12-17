@@ -1,0 +1,356 @@
+# KI-Texte zu Geschäft 23.3814, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20233814
+number: '23.3814'
+title:
+  de: Interkantonale Spitalplanung. Dezentrale Koordination der Spezialmedizin und flächendeckende Grundversorgung
+  fr: Planification hospitalière intercantonale. Coordination décentralisée de la médecine spécialisée et couverture médicale de base sur l'ensemble du territoire
+  it: Pianificazione ospedaliera intercantonale. Coordinamento decentralizzato della medicina specialistica e assistenza medica di base sull'intero territorio nazionale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die flächendeckende Gesundheitsversorgung und die Effizienz der Spitäler sichert.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat aktiv auf die Kantone zugeht, um die flächendeckende Gesundheitsversorgung zu sichern und Qualität sowie Effizienz durch dezentrale Konzentration zu steigern.
+      facts: [f1]
+    - text: Zudem soll der Bundesrat dem Parlament alle zwei Jahre über die Fortschritte berichten.
+      facts: [f2]
+    - text: Laut Bundesrat liegt die Verantwortung für die Spitalplanung aufgrund der verfassungsmässigen Kompetenzausscheidung bei den Kantonen.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion verlangt, dass der Bundesrat mit den Kantonen zusammenarbeitet.
+      facts: [f1]
+    - text: Die Gesundheitsversorgung soll überall gesichert werden.
+      facts: [f1]
+    - text: Der Bundesrat soll dem Parlament alle zwei Jahre Bericht geben.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral garantisse la couverture médicale et l'efficacité des hôpitaux.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral approche activement les cantons pour garantir la couverture médicale sur l'ensemble du territoire et augmenter la qualité ainsi que l'efficacité selon le principe de la concentration décentralisée.
+      facts: [f1]
+    - text: De plus, le Conseil fédéral doit faire rapport au Parlement tous les deux ans sur l'avancement du programme.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, la responsabilité de la planification hospitalière incombe aux cantons en raison de la répartition constitutionnelle des compétences.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande que le Conseil fédéral collabore avec les cantons.
+      facts: [f1]
+    - text: La couverture médicale doit être garantie partout.
+      facts: [f1]
+    - text: Le Conseil fédéral doit faire rapport au Parlement tous les deux ans.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale garantisca l'assistenza medica su tutto il territorio e l'efficienza degli ospedali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale vada attivamente incontro ai Cantoni per garantire l'assistenza medica su tutto il territorio nazionale e per aumentare la qualità e l'efficienza secondo il principio della concentrazione decentralizzata.
+      facts: [f1]
+    - text: Inoltre, il Consiglio federale dovrebbe riferire al Parlamento ogni due anni sui progressi.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, a causa della ripartizione delle competenze sancita dalla Costituzione, la responsabilità della pianificazione ospedaliera spetta ai Cantoni.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede che il Consiglio federale collabori con i Cantoni.
+      facts: [f1]
+    - text: L'assistenza medica deve essere garantita ovunque.
+      facts: [f1]
+    - text: Il Consiglio federale deve riferire al Parlamento ogni due anni.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll aktiv und konzeptuell auf die Kantone zugehen, um die flächendeckende Gesundheitsversorgung zu sichern und Qualität sowie Effizienz durch dezentrale Konzentration zu steigern.
+  quote: Der Bundesrat wird aufgefordert, aktiv und konzeptuell auf die Kantone zuzugehen mit dem Ziel, die Gesundheitsversorgung auch künftig flächendeckend zu gewährleisten und gleichzeitig die Qualität und Effizienz nach dem Prinzip der dezentralen Konzentration zu verbessern.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es wird gefordert, dass der Bundesrat dem Parlament alle zwei Jahre über die Fortschritte dieses Programms berichtet.
+  quote: Er erstattet dem Parlament alle zwei Jahre Bericht über die Fortschritte dieses Programms.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass die Grundversorgung regional und die Spezialversorgung zentral, jedoch in regionalen Zentren organisiert sein sollte.
+  quote: Ziel einer sinnvollen Koordination muss sein, dass Grundversorgung tendenziell regional und Spezialversorgung zentral erfolgt. "Zentral" ist aber so verstehen, dass u.a. gemäss Patientenströmen und Geografie in regionalen Zentren gedacht wird ("dezentrale Konzentration")
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Verantwortung für die Spitalplanung aufgrund der verfassungsmässigen Kompetenzausscheidung bei den Kantonen.
+  quote: Zu beachten ist dabei die verfassungsmässige Kompetenzausscheidung zwischen Bund und Kantonen, wonach die Kantone für die Gesundheitsversorgung zuständig sind. Damit verbleibt die Verantwortung für ihre Planung bei den Kantonen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass die Kantone seit dem 1. Januar 2022 verpflichtet sind, das Potenzial der Leistungskonzentration auch über Kantonsgrenzen hinweg zu beachten.
+  quote: Die Kantone sind somit ab dem 1. Januar 2022 verpflichtet, bei der Auswahl der Spitäler, die auf der Liste aufzuführen sind, das Potenzial der Konzentration von Leistungen nicht nur auf kantonaler Ebene, sondern auch über die Kantonsgrenzen hinaus zu beachten.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 49.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 129 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '13'
+    textsHash: c6af3f68d328
+    kindHashes:
+      teaser: a009b0a30a20
+      summary: 4d47129c227a
+      summaryEasy: 6a492dffa12e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6501
+      outputTokens: 1406
+      seconds: 8.8
+      calls: 3
+      chf: 0.008119
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«propose le rejet»: Der deutsche Satz sagt ''will die Motion ablehnen'', nicht ''beantragt die Ablehnung''. ''Propose le rejet'' entspricht dem offiziellen Verfahren, ''will'' drückt jedoch nur eine Absicht aus, nicht einen formellen Antrag.'
+      kind: proposal
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:15+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:743ae0857d76768b
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20233814
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.20.3
+  promptVersion: '13'
+  promptHash: d0f9c832012b
+  glossaryVersion: 0.2.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661019'
+    business: 20240323
+    de:
+      name: St. Gallen
+      abbreviation: SG
+    fr:
+      name: Saint-Gall
+      abbreviation: SG
+    it:
+      name: San Gallo
+      abbreviation: SG
+  - field: authors.organ
+    key: '20137'
+    business: 20223708
+    de:
+      name: Grünliberale Fraktion
+      abbreviation: Fraktion GL
+    fr:
+      name: Groupe vert'libéral
+      abbreviation: Groupe GL
+    it:
+      name: Gruppo verde liberale
+      abbreviation: Gruppo GL
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    kind: Departement
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.2.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11556
+    outputTokens: 1647
+    seconds: 22.3
+    calls: 4
+    chf: 0.00297
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
