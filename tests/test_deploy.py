@@ -1075,13 +1075,19 @@ def test_klasse_calls_use_known_scopes_and_areas_after_tolerant_steps():
             for i, step in enumerate(steps):
                 if "deploy klasse" not in str(step.get("run", "")):
                     continue
+                if '--area "$AREA"' in step["run"]:  # Prüfstelle aus einem Ausdruck (Rollback)
+                    for area in re.findall(r"&& '([a-z-]+)'|\|\| '([a-z-]+)'", step["env"]["AREA"]):
+                        area = "".join(area)
+                        assert area in cfg["areas"], (name, area)
+                        seen.add(area)
                 cond = step["if"]
                 if cond == "steps.texte.outputs.failed == 'true'":
                     continue  # KI-Texte: der Lauf meldet den Fehler über eine Ausgabe
                 target = re.search(r"steps\.(\w+)\.outcome == 'failure'", cond)[1]
                 ids = {s.get("id"): s for s in steps[:i]}
                 assert ids[target].get("continue-on-error") is True, (name, target)
-    assert {"upload", "rauchtest", "github", "ki-texte", "push", "nachkontrolle"} <= seen
+    wanted = {"upload", "rauchtest", "github", "rollback", "ki-texte", "push", "nachkontrolle"}
+    assert wanted <= seen
 
 
 def test_deploy_upload_tolerates_class_b_only_via_klasse():
@@ -1173,3 +1179,94 @@ def test_recheck_ignores_business_changes():
     schedule = yaml.safe_load((ROOT / "config" / "schedule.yaml").read_text("utf-8"))
     assert "businesses" not in schedule["recheck"]["exit_on"]
     assert schedule["version"] == "1.4.0"
+
+
+# --- Befunde des Reviews (R2, R4, R9, R10) --------------------------------------------------------
+
+
+def _befund_uploads(job: dict) -> list[dict]:
+    return [
+        s
+        for s in job.get("steps") or []
+        if "upload-artifact" in s.get("uses", "") and "stoerung-befunde" in s["with"]["path"]
+    ]
+
+
+def test_every_job_writing_befunde_uploads_them():
+    """R2: Ein Job, der Befunde schreibt (deploy klasse, textbefunde --befund), lädt sie als
+    Artefakt stoerung-* hoch; sonst sieht der Job «Störungen» nur einen grünen Job. Namen
+    eindeutig pro Workflow."""
+    for name, wf, _ in _all_workflows():
+        names = []
+        for job_id, job in wf["jobs"].items():
+            runs = " ".join(str(s.get("run", "")) for s in job.get("steps") or [])
+            writes = "deploy klasse" in runs or "--befund stoerung-befunde" in runs
+            uploads = _befund_uploads(job)
+            assert bool(uploads) == writes, (name, job_id)
+            for step in uploads:
+                assert step["with"]["name"].startswith("stoerung-"), (name, job_id)
+                assert "!cancelled()" in step["if"], (name, job_id)
+                assert "hashFiles('stoerung-befunde/*.json')" in step["if"], (name, job_id)
+                names.append(step["with"]["name"])
+        assert len(names) == len(set(names)), name
+    upload = _workflow("deploy.yml")["jobs"]["upload"]
+    (step,) = _befund_uploads(upload)
+    assert step["with"]["name"] == "stoerung-website-upload"
+    steps = upload["steps"]
+    assert steps.index(step) > max(i for i, s in enumerate(steps) if "deploy klasse" in
+                                   str(s.get("run", "")))  # fmt: skip
+    # Kein Secret im Schritt, der die Befunde hochlädt (Job mit Hosting-Zugang)
+    assert "env" not in step and "secrets." not in json.dumps(step)
+
+
+def test_class_b_upload_without_artifact_would_count_as_ok():
+    """R2, Gegenprobe: Ohne Befund wertet observe den grünen Job «upload» als ok (schliesst ein
+    offenes Issue); mit Befund retry folgt der Nachversuch."""
+    from deploy import stoerung as st
+
+    cfg = st.load_config()
+    green = [{"name": "upload", "status": "completed", "conclusion": "success", "steps": []}]
+    (without,) = st.observe(cfg, "deploy.yml", green, [])
+    assert without.state == "ok"
+    befund = {"scope": "website-upload", "state": "retry", "reason": "hosting", "label": "",
+              "details": [], "retry_inputs": {}}  # fmt: skip
+    (with_befund,) = st.observe(cfg, "deploy.yml", green, [befund])
+    assert with_befund.state == "retry"
+
+
+def test_fixed_slot_freshness_after_upload_not_in_schedule():
+    """R4: Der Zeitplan prüft die Website nur um 07:00 (wie vor M8), «Website» startet so nach
+    13:30 und 20:30 ohne Wartezeit. Die Frische pro Rat für jeden Termin prüft der Job check
+    nach dem Upload, mit dem Start des Zeitplan-Laufs."""
+    zeitplan = _workflow("zeitplan.yml")["jobs"]["ueberwachung"]
+    assert zeitplan["if"] == "always() && inputs.slot == '07:00'"
+    check = _workflow("deploy.yml")["jobs"]["check"]
+    start = " ".join(check["with"]["schedule_start"].split())
+    event = "github.event.workflow_run"
+    assert start == (f"${{{{ github.event_name == 'workflow_run' && {event}.name == 'Zeitplan' "
+                     f"&& {event}.run_started_at || '' }}}}")  # fmt: skip
+    mon = _workflow("ueberwachung.yml")
+    assert mon[True]["workflow_call"]["inputs"]["schedule_start"]["default"] == ""
+    step = next(s for s in mon["jobs"]["site"]["steps"] if s.get("name") == "Frische pro Rat")
+    assert step["env"]["SCHEDULE_START"] == "${{ inputs.schedule_start }}"
+    assert '--schedule-start "$SCHEDULE_START"' in step["run"]
+    assert "inputs.schedule_start" not in step["run"]  # nur über env (Template-Injection)
+
+
+def test_pipeline_keeps_first_report_and_names_per_legislature():
+    """R9: Erster Prüfbericht mit Textbefunden als Artefakt, auch bei grünem Lauf. R10: Befund
+    und Artefakte mit Legislatur (zwei Einträge desselben Rats beim Legislaturwechsel)."""
+    steps = _workflow("pipeline.yml")["jobs"]["run"]["steps"]
+    names = [s.get("name", "") for s in steps]
+    uploads = [s for s in steps if "upload-artifact" in s.get("uses", "")]
+    (first,) = [s for s in uploads if "pruefbericht-textbefunde/" in s["with"]["path"]]
+    assert names.index("Export prüfen") < steps.index(first)
+    assert first["if"] == "${{ !cancelled() && hashFiles('pruefbericht-textbefunde/**') != '' }}"
+    assert "failure" not in first["if"] and "texte-zurueckhalten.json" in first["with"]["path"]
+    leg = "${{ inputs.council }}-leg${{ inputs.legislature || 'x' }}"
+    assert first["with"]["name"] == f"pruefbericht-textbefunde-{leg}"
+    (befunde,) = [s for s in steps if s in _befund_uploads({"steps": steps})]
+    assert befunde["with"]["name"] == f"stoerung-texte-zurueckgehalten-{leg}"
+    melden = steps[names.index("Zurückgehaltene Texte melden")]
+    assert '--legislature "$LEGISLATURE"' in melden["run"]
+    assert melden["env"]["LEGISLATURE"] == "${{ inputs.legislature }}"

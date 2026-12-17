@@ -8,8 +8,12 @@ still (z. B. ein Befund sperrt seinen Release), fiel das nicht auf. Diese Prüfu
   (nur laufende, Status vorläufig).
 - Massgebender Termin T: die letzte Uhrzeit aus session_times an einem Sessionstag des Rats, die
   mindestens monitoring.online_delay_minutes zurückliegt (config/schedule.yaml). Abruf, Prüfung
-  und Upload brauchen Zeit; die Überwachung im Zeitplan läuft vor dem Upload ihres eigenen
-  Termins und prüft so den vorherigen.
+  und Upload brauchen Zeit; die Überwachung im Zeitplan (07:00) läuft vor dem Upload ihres
+  eigenen Termins und prüft so den vorherigen.
+- Nach dem Upload eines Zeitplan-Laufs (Job check in deploy.yml) ist dessen Start bekannt
+  (schedule_start): T ist dann der letzte Termin bis zu diesem Start, ohne Toleranz. Der Stand
+  dieses Termins ist gerade hochgeladen, so wird jeder feste Termin direkt nach seinem Upload
+  geprüft, ohne den Zeitplan selbst aufzuhalten (Review R4).
 - T gilt als online, wenn ein Release des Rats online ist (status.json), dessen Abruf nach T
   begann (Zeitstempel im Tag), oder wenn ein Zeitplan-Lauf auf main seit T den Rat grün
   abgerufen hat (Job «<rat> Legislatur <n> / run» grün, «… / release» nicht rot). Ohne neue
@@ -111,15 +115,23 @@ def session_days(sessions: list[dict], council: str) -> set[date]:
     return days
 
 
-def last_slot(days: set[date], settings: Settings, now: datetime) -> datetime | None:
-    """Letzter fester Termin (UTC) an einem dieser Tage, der online_delay_minutes zurückliegt.
+def last_slot(
+    days: set[date], settings: Settings, now: datetime, schedule_start: datetime | None = None
+) -> datetime | None:
+    """Letzter fester Termin (UTC) an einem dieser Tage, der online_delay_minutes zurückliegt;
+    mit schedule_start (Start des Zeitplan-Laufs, dessen Stand gerade hochgeladen wurde) der
+    letzte Termin bis zu diesem Start.
 
-    Gesucht wird heute und gestern (Zeitzone des Zeitplans; nachts gilt der Abend davor), sonst
-    None.
+    Gesucht wird am Tag von now bzw. schedule_start und am Tag davor (Zeitzone des Zeitplans;
+    nachts gilt der Abend davor), sonst None.
     """
     zone = ZoneInfo(settings.timezone)
-    today = now.astimezone(zone).date()
-    latest = now - timedelta(minutes=settings.online_delay_minutes)
+    if schedule_start is not None:
+        latest = min(schedule_start, now)
+        today = latest.astimezone(zone).date()
+    else:
+        latest = now - timedelta(minutes=settings.online_delay_minutes)
+        today = now.astimezone(zone).date()
     best = None
     for back in range(2):
         day = today - timedelta(days=back)
@@ -187,8 +199,18 @@ def green_since(council: str, runs: list[dict], since: datetime, api) -> int | N
     return None
 
 
-def check(status: dict, abruf: dict, settings: Settings, now: datetime, api) -> Result:
-    """Frische pro Rat. api: runs(since), jobs(run_id), releases(); Fehler als ApiError."""
+def check(
+    status: dict,
+    abruf: dict,
+    settings: Settings,
+    now: datetime,
+    api,
+    schedule_start: datetime | None = None,
+) -> Result:
+    """Frische pro Rat. api: runs(since), jobs(run_id), releases(); Fehler als ApiError.
+
+    schedule_start: Start des Zeitplan-Laufs, dessen Stand eben hochgeladen wurde (last_slot).
+    """
     result = Result()
     stamps = online_stamps(status)
     if not stamps:
@@ -200,7 +222,7 @@ def check(status: dict, abruf: dict, settings: Settings, now: datetime, api) -> 
         return result
     slots: dict[str, datetime] = {}
     for council in sorted({str(s.get("council")) for s in sessions}):
-        slot = last_slot(session_days(sessions, council), settings, now)
+        slot = last_slot(session_days(sessions, council), settings, now, schedule_start)
         if slot is None:
             result.lines.append(f"Rat {council}: noch kein fälliger Termin dieser Session")
         else:

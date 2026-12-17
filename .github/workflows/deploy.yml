@@ -23,7 +23,11 @@ name: Website
 #   erste Versuch grün mit Hinweis; der Job «Störungen» startet über «Nachversuch» nach rund
 #   30 Minuten einen zweiten Lauf (attempt 2, force, gleiche releases bzw. rollback_run, nie mit
 #   ziel_leeren). Erst dieser wird rot. Alles andere (Prüfbericht, Zugang, Zielordner, Inhalt
-#   des Rauchtests) ist Klasse A und sofort rot. Störungen pro Ursache als Issue (M7).
+#   des Rauchtests, Stand eines Rollback-Laufs nicht ladbar) ist Klasse A und sofort rot.
+#   Störungen pro Ursache als Issue (M7); die Befunde des Jobs «upload» als Artefakt
+#   stoerung-website-upload, sonst sähe der Job «Störungen» den Upload als grün.
+# - Nach jedem Upload prüft der Job check die Website (ueberwachung.yml), nach einem Zeitplan-Lauf
+#   mit dessen Start: Frische pro Rat für den eben hochgeladenen Termin (deploy/freshness.py).
 
 # Actions sind auf Commits gepinnt (Kommentar = Version); Dependabot hält sie aktuell.
 
@@ -380,10 +384,15 @@ jobs:
           path: site
           run-id: ${{ inputs.rollback_run }}
           github-token: ${{ github.token }}
+      # Artefakt dieses Laufs nicht ladbar: Störung bei GitHub (Klasse B). Stand eines
+      # Rollback-Laufs nicht ladbar: meist abgelaufen oder gelöscht, ein Nachversuch hülfe nicht
+      # (Klasse A, Review R7).
       - name: Artefakt einordnen
         id: k_artefakt
         if: steps.artefakt.outcome == 'failure' || steps.artefakt_rollback.outcome == 'failure'
-        run: python3 -m deploy klasse --scope website-upload --area github --attempt "$ATTEMPT"
+        env:
+          AREA: ${{ steps.artefakt_rollback.outcome == 'failure' && 'rollback' || 'github' }}
+        run: python3 -m deploy klasse --scope website-upload --area "$AREA" --attempt "$ATTEMPT"
       - name: lftp installieren
         if: steps.k_artefakt.outputs.retry != 'true'
         run: sudo apt-get update -q && sudo apt-get install -y -q lftp
@@ -459,6 +468,16 @@ jobs:
       - name: Schlüssel entfernen
         if: always()
         run: rm -f ~/.ssh/deploy
+      # Befunde von deploy klasse (Bereich, Ursache, nie Logzeilen) für den Job «Störungen»:
+      # ohne sie wertete er den grünen Job bei Klasse B als ok, plante keinen Nachversuch und
+      # schlösse ein offenes Issue «Website, Upload» (Review R2).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && hashFiles('stoerung-befunde/*.json') != '' }}
+        with:
+          name: stoerung-website-upload
+          path: stoerung-befunde/
+          retention-days: 1
+          overwrite: true
       - name: Zusammenfassung
         if: >-
           success() && steps.k_artefakt.outputs.retry != 'true'
@@ -475,6 +494,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Nach jedem Upload: erreichbar, Zertifikat, Datenstand, Kennzahlen im Browser (ohne Secrets).
+  # Frische pro Rat (M8, Review R4): Nach einem Zeitplan-Lauf mit dessen Start, damit der eben
+  # hochgeladene Termin zählt (13:30 und 20:30 prüft so nur dieser Job, der Zeitplan wartet
+  # nicht darauf). Sonst (Push, von Hand, Nachversuch) der letzte Termin mit Toleranz.
   check:
     needs: upload
     if: needs.upload.result == 'success' && needs.upload.outputs.retry != 'true'
@@ -484,6 +506,9 @@ jobs:
     uses: ./.github/workflows/ueberwachung.yml
     with:
       attempt: ${{ inputs.attempt || '1' }}
+      schedule_start: >-
+        ${{ github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Zeitplan'
+        && github.event.workflow_run.run_started_at || '' }}
 
   # Speicher des Gratis-Plans (500 MB): von main nur die drei neusten Website-Builds behalten
   # (der aktuelle Stand und zwei für den Rollback), ältere sofort löschen statt nach drei Tagen.

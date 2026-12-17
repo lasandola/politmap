@@ -17,14 +17,23 @@
 #   erste passende gilt. patterns: reguläre Ausdrücke gegen die Ausgabe des Schritts (Python re,
 #   mehrzeilig); exit: Exit-Codes; ohne beides passt die Regel immer. label: was in die Meldung
 #   kommt (nie die Logzeile selbst). Passt keine Regel: fehler (A).
-# - steps: Schrittnamen (API der Jobs) -> Ursache, wenn ein Job ohne Befund rot ist.
+# - steps: Schrittnamen (API der Jobs) -> Ursache, wenn ein Job ohne Befund rot ist. Ein
+#   Workflow kann unter workflows.<Datei>.steps einzelne Schritte anders zuordnen (gleicher
+#   Schrittname, andere Bedeutung).
 # - scopes: Bereiche einer Meldung (Schlüssel im Issue: <scope>:<Klasse>), Titel und Workflow
 #   des Nachversuchs (Klasse B).
 # - workflows: pro Workflow, welche Jobs (Name in der API, regulärer Ausdruck, Gruppe rat) zu
 #   welchem Bereich gehören, und welche Eingaben ein Nachversuch übernimmt (keep), setzt (set)
-#   oder ausschliesst (never_if).
+#   oder ausschliesst (never_if). merge: Melden mehrere Bereiche desselben Ziels im selben Lauf
+#   Klasse B mit verschiedenen Werten einer Eingabe, startet ein Nachversuch mit diesem Wert
+#   (z. B. rat nr und sr: beide); ohne merge startet je einer pro Eingabesatz.
+#
+# 1.1.0 (17.12.2026, Review R3, R5, R7, R8, R12): Browserprüfung erkennt Anzeigefehler (CSP,
+# Programmfehler) vor den Mustern des Hostings; Rollback-Artefakt nicht ladbar ist Klasse A;
+# «KI-Texte mit checks prüfen» in texte.yml heisst «nicht prüfbar»; Nachversuch der KI-Texte
+# ohne force und kinds; Nachkontrolle beider Räte in einem Nachversuch.
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -36,7 +45,7 @@
     "hosting": {
       "class": "B",
       "text": "Hosting nicht erreichbar",
-      "action": "Der zweite Versuch nach rund 30 Minuten scheiterte ebenfalls. Status des Hostings und in Plesk Sperren für fremde Adressen (Fail2Ban, Firewall) prüfen, danach den Lauf neu starten (docs/betrieb.md, Notfall)."
+      "action": "Status des Hostings und in Plesk Sperren für fremde Adressen (Fail2Ban, Firewall) prüfen, danach den Lauf neu starten (docs/betrieb.md, Notfall)."
     },
     "github": {
       "class": "B",
@@ -68,6 +77,11 @@
       "text": "Zielordner des Uploads unerwartet",
       "action": "Lauf öffnen und die Liste prüfen (docs/betrieb.md, Schutz vor dem Löschen fremder Dateien)."
     },
+    "rollback": {
+      "class": "A",
+      "text": "Stand des Rollback-Laufs nicht ladbar",
+      "action": "Website-Builds bleiben höchstens 3 Tage, und nur die drei neusten von main. Einen jüngeren erfolgreichen Lauf wählen oder den Datenstand mit releases wählen (docs/betrieb.md, Notfall, Rollback)."
+    },
     "rauchtest": {
       "class": "A",
       "text": "Website liefert nicht den gebauten Stand (Rauchtest)",
@@ -97,6 +111,11 @@
       "class": "A",
       "text": "Entwurf mit neuem Befund von checks (Zitat oder Name)",
       "action": "Entwurf ohne das beanstandete Zitat bzw. den Namen neu einreichen (docs/texte.md, Regelbasierte Prüfungen)."
+    },
+    "texte_nicht_pruefbar": {
+      "class": "A",
+      "text": "KI-Texte nicht prüfbar: Rohdaten oder Einzelstimmen fehlen (checks texts)",
+      "action": "Nichts wurde übernommen. Im Lauf den Schritt «Rohdaten aus den Releases laden» ansehen (Releases daten-<rat>-leg<n>-… mit rohdaten.tar.gz), danach «KI-Texte» neu starten (docs/betrieb.md, KI-Texte vor main mit checks)."
     },
     "vorabprobe": {
       "class": "A",
@@ -133,6 +152,11 @@
       {"reason": "anzeige", "label": "Zertifikat läuft bald ab", "patterns": ["Zertifikat läuft in"]}
     ],
     "ueberwachung-browser": [
+      # Zuerst Anzeigefehler, die keine Folge eines Ausfalls sind (CSP, Programmfehler, falsche
+      # Kennzahlen, Link), in Zeilen ohne Muster des Hostings: Klasse A, auch wenn eine andere
+      # Seite zugleich 5xx liefert. «App nicht gestartet» und «keine Kennzahlen» folgen oft aus
+      # 5xx und zählen darum erst nach den Mustern des Hostings (letzte Regel).
+      {"reason": "anzeige", "label": "Anzeige fehlerhaft", "patterns": ["^(?!.*(?:net::ERR_|Timeout \\d+ms exceeded|Status 5\\d\\d)).*title=Anzeige::.*(?:CSP blockiert|Programmfehler|Kennzahlen im HTML|Link zur Bilanz|weder Startseite)"]},
       {"reason": "hosting", "label": "Seite nicht erreichbar", "patterns": ["net::ERR_", "Timeout \\d+ms exceeded", "Status 5\\d\\d"]},
       {"reason": "github", "label": "Browser oder Pakete nicht ladbar", "patterns": ["npm (ERR!|error) (network|code E(TIMEDOUT|CONNRESET|AI_AGAIN))", "Failed to download"]},
       {"reason": "anzeige", "label": "Anzeige fehlerhaft", "patterns": ["title=Anzeige"]}
@@ -147,6 +171,9 @@
     ],
     "github": [
       {"reason": "github", "label": "Aktion von GitHub gescheitert"}
+    ],
+    "rollback": [
+      {"reason": "rollback", "label": "Artefakt website abgelaufen, gelöscht oder nicht lesbar"}
     ],
     "github-api": [
       {"reason": "github", "label": "API von GitHub", "patterns": ["HTTP 5\\d\\d", "Could not resolve host", "Connection (timed out|reset)", "i/o timeout", "TLS handshake timeout"]}
@@ -205,14 +232,15 @@
     },
     "texte.yml": {
       "jobs": [{"match": "^(vorabprobe|erzeugen|uebernehmen|pull-request)$", "scope": "ki-texte"}],
-      "retry": {"keep": ["session", "ids", "limit", "set", "max_new", "kinds", "force", "mode", "publish", "models", "n"], "set": {}, "never_if": {"mode": "compare"}}
+      "steps": {"KI-Texte mit checks prüfen": "texte_nicht_pruefbar"},
+      "retry": {"keep": ["session", "ids", "limit", "set", "max_new", "mode", "publish", "models", "n"], "set": {}, "never_if": {"mode": "compare"}}
     },
     "inhalte.yml": {
       "jobs": [{"match": "^(pruefen|uebernehmen)$", "scope": "inhalte"}]
     },
     "nachkontrolle.yml": {
       "jobs": [{"match": "^Nachkontrolle (?P<rat>nr|sr)$", "scope": "nachkontrolle-{rat}"}],
-      "retry": {"keep": ["rat", "sessions"], "set": {}}
+      "retry": {"keep": ["rat", "sessions"], "set": {}, "merge": {"rat": "beide"}}
     }
   }
 }

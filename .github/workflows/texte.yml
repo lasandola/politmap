@@ -60,8 +60,10 @@ name: KI-Texte
 # - Fehlerklassen (M6): Ein technischer Fehler beim Anbieter (EndpointError, ModelError) oder
 #   ein Konflikt mit main beim Push ist Klasse B: Der erste Versuch endet grün mit Hinweis
 #   (fertige Texte sind übernommen), der Job «Störungen» startet über «Nachversuch» nach rund
-#   30 Minuten denselben Lauf noch einmal (attempt 2, gleiche Eingaben, nie mode compare); erst
-#   dieser wird rot. Störungen pro Ursache als Issue «Störung: KI-Texte …» (M7).
+#   30 Minuten denselben Lauf noch einmal (attempt 2, gleiche Eingaben ohne force und kinds,
+#   damit nichts doppelt bezahlt wird; nie mode compare); erst dieser wird rot. Störungen pro
+#   Ursache als Issue «Störung: KI-Texte …» (M7). Scheitert «KI-Texte mit checks prüfen», fehlen
+#   Rohdaten oder Einzelstimmen (Klasse A, «nicht prüfbar»).
 
 on:
   workflow_dispatch:
