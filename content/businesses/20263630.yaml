@@ -146,6 +146,54 @@ checks:
     lang: it
     text: summary
     detail: 640 Zeichen, Ziel 600
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 6
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summary
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 6
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
   ai:
     model:
       key: kimi-k2.6
@@ -158,11 +206,11 @@ checks:
     sentences: 33
     findings: []
     usage:
-      inputTokens: 16491
-      outputTokens: 3428
-      seconds: 42.2
-      calls: 9
-      chf: 0.020179
+      inputTokens: 24510
+      outputTokens: 5467
+      seconds: 84.0
+      calls: 13
+      chf: 0.031107
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
@@ -310,11 +358,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 28365
-    outputTokens: 3127
-    seconds: 47.4
-    calls: 11
-    chf: 0.006924
+    inputTokens: 36650
+    outputTokens: 3909
+    seconds: 58.4
+    calls: 14
+    chf: 0.008894
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -355,42 +403,36 @@ generated:
     retranslated: [fr.summary.2, fr.summaryEasy.4, it.summary.2, it.summaryEasy.4]
   firstDate: '2026-12-15'
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summaryEasy]
     before:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-    - check: ai_contradiction
+    - check: missing_attribution
       lang: de
       text: summaryEasy
       sentence: 4
     previous:
-      summary:
-      - Die Motion verlangt, dass der Bundesrat im Gemischten Ausschuss Personenfreizügigkeit die Übernahme einer einseitigen EU-Regeländerung zur Entschädigung arbeitsloser Grenzgänger ablehnt.
-      - Laut Begründung soll der Staat des letztmaligen Erwerbs die vollen Versicherungsleistungen bezahlen, wobei Schätzungen von Mehrkosten von 600 bis 900 Millionen Franken pro Jahr für die Schweiz ausgehen.
-      - Der Bundesrat beantragt, die Motion abzulehnen.
       summaryEasy:
-      - Eine Motion betrifft die Entschädigung für arbeitslose Grenzgänger.
-      - Die EU will eine Regel ändern.
-      - Laut Begründung müsste die Schweiz dann mehr bezahlen.
-      - Laut Begründung werden die Mehrkosten auf 600 bis 900 Millionen Franken pro Jahr geschätzt.
+      - Eine Motion will eine neue EU-Regel stoppen.
+      - Es geht um Geld für arbeitslose Grenzgänger.
+      - Laut Begründung soll der Staat des letzten Arbeitgebers zahlen.
+      - Die Schweiz müsste dann bis zu zwei Jahre zahlen.
+      - Die Begründung schätzt die jährlichen Mehrkoten auf 600 bis 900 Millionen Franken.
       - Der Bundesrat will die Motion ablehnen.
-    accepted: true
+    accepted: false
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 8357
-        outputTokens: 1165
-        seconds: 16.6
+        inputTokens: 8285
+        outputTokens: 782
+        seconds: 11.0
         calls: 3
-        chf: 0.002137
+        chf: 0.00197
         structuredOutput: json_schema
       checker:
-        inputTokens: 5755
-        outputTokens: 1285
-        seconds: 13.4
-        calls: 3
-        chf: 0.007308
+        inputTokens: 8019
+        outputTokens: 2039
+        seconds: 41.8
+        calls: 4
+        chf: 0.010928
         structuredOutput: json_schema

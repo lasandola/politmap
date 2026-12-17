@@ -201,11 +201,11 @@ checks:
       sentence: 4
       detail: '«da der Schutz dieser Gebäude ungenügend sei»: Die Begründung nennt ''Aus diesem Grund'', aber nicht, dass der Schutz ungenügend sei.'
     usage:
-      inputTokens: 20614
-      outputTokens: 10484
-      seconds: 86.7
-      calls: 12
-      chf: 0.04382
+      inputTokens: 26750
+      outputTokens: 12197
+      seconds: 155.6
+      calls: 15
+      chf: 0.052641
       structuredOutput: none
     notes:
     - check: ai_contradiction
@@ -336,11 +336,11 @@ generated:
       name: Dipartimento federale di giustizia e polizia (DFGP)
       abbreviation: DFGP
   usage:
-    inputTokens: 19666
-    outputTokens: 2670
-    seconds: 38.1
-    calls: 11
-    chf: 0.005001
+    inputTokens: 25549
+    outputTokens: 3303
+    seconds: 46.8
+    calls: 14
+    chf: 0.006431
     structuredOutput: json_schema
   translation:
     from: de
@@ -386,7 +386,8 @@ generated:
     changedSentences: 3
     retranslated: [fr.summary.1, fr.summary.2, fr.summary.4, it.summary.1, it.summary.2, it.summary.4]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -403,16 +404,16 @@ generated:
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 5377
-        outputTokens: 698
-        seconds: 9.9
+        inputTokens: 5883
+        outputTokens: 633
+        seconds: 8.7
         calls: 3
-        chf: 0.001355
+        chf: 0.00143
         structuredOutput: json_schema
       checker:
-        inputTokens: 6794
-        outputTokens: 2095
-        seconds: 15.4
-        calls: 4
-        chf: 0.010361
+        inputTokens: 6136
+        outputTokens: 1713
+        seconds: 68.9
+        calls: 3
+        chf: 0.008821
         structuredOutput: json_schema

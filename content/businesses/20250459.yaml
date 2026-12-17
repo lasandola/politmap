@@ -129,6 +129,24 @@ checks:
     lang: it
     text: summaryEasy
     detail: Lesbarkeit 57.3, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Iv.pa.»'
   ai:
     model:
       key: kimi-k2.6
@@ -278,11 +296,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 17413
-    outputTokens: 2260
-    seconds: 40.1
-    calls: 9
-    chf: 0.004387
+    inputTokens: 19316
+    outputTokens: 2629
+    seconds: 45.6
+    calls: 10
+    chf: 0.004915
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -322,7 +340,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summaryEasy.3, it.summaryEasy.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: ai_new_fact
@@ -341,11 +360,11 @@ generated:
     released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 1728
-        outputTokens: 404
-        seconds: 6.2
+        inputTokens: 1903
+        outputTokens: 369
+        seconds: 5.5
         calls: 1
-        chf: 0.000507
+        chf: 0.000528
         structuredOutput: json_schema
       checker:
         inputTokens: 0

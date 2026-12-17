@@ -18,54 +18,60 @@ texts:
     - text: Ein Postulat verlangt vom Bundesrat eine Prüfung von Massnahmen zur Unterstützung Schweizer Unternehmen in der Ukraine.
       facts: [f1]
     summary:
-    - text: Das Postulat verlangt vom Bundesrat eine Prüfung der Wirksamkeit und des Potenzials von Massnahmen zur mittel- und langfristigen Unterstützung Schweizer Unternehmen in der Ukraine.
+    - text: Das Postulat verlangt vom Bundesrat, die Wirksamkeit und das Potenzial von Massnahmen zur mittel- und langfristigen Unterstützung Schweizer Unternehmen in der Ukraine zu prüfen.
       facts: [f1]
-    - text: Laut Begründung plant die Schweiz, sich zwischen 2025 und 2036 mit 5 Milliarden Franken am Wiederaufbau der Ukraine zu beteiligen.
-      facts: [f3]
+    - text: Laut Bundesrat dienen Wiederaufbauprojekte als Türöffner für Schweizer Firmen, seien jedoch keine Fördermassnahmen für den Privatsektor.
+      facts: [f6]
     - text: Der Bundesrat beantragt die Ablehnung des Postulates.
       facts: [f7]
     summaryEasy:
-    - text: Ein Postulat fordert eine Prüfung von Hilfen für Schweizer Firmen in der Ukraine.
+    - text: Das Postulat verlangt eine Prüfung von Massnahmen.
       facts: [f1]
-    - text: Laut Begründung plant die Schweiz 5 Milliarden Franken für den Wiederaufbau.
-      facts: [f3]
-    - text: Der Bundesrat will das Postulat ablehnen.
+    - text: Diese Massnahmen sollen Schweizer Firmen in der Ukraine unterstützen.
+      facts: [f1]
+    - text: Laut Bundesrat sind Wiederaufbauprojekte keine Fördermassnahmen für Firmen.
+      facts: [f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
       facts: [f7]
   fr:
     teaser:
     - text: Un Po. demande au Conseil fédéral d'examiner des mesures de soutien aux entreprises suisses en Ukraine.
       facts: [f1]
     summary:
-    - text: Le Po. demande au Conseil fédéral d'examiner l'efficacité et le potentiel des mesures de soutien à moyen et long termes des entreprises suisses en Ukraine.
+    - text: Le postulat demande au Conseil fédéral d'examiner l'efficacité et le potentiel des mesures de soutien à moyen et long termes des entreprises suisses en Ukraine.
       facts: [f1]
-    - text: Selon le développement, la Suisse prévoit de participer au reconstruction de l'Ukraine à hauteur de 5 milliards de francs entre 2025 et 2036.
-      facts: [f3]
-    - text: Le Conseil fédéral propose le Rejet du Po.
+    - text: Selon le Conseil fédéral, les projets de reconstruction servent de porte d'entrée pour les entreprises suisses, mais ne constituent pas des mesures de soutien pour le secteur privé.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
       facts: [f7]
     summaryEasy:
-    - text: Un Po. demande d'examiner des aides pour les firmes suisses en Ukraine.
+    - text: Le postulat demande l'examen de mesures.
       facts: [f1]
-    - text: Selon le développement, la Suisse prévoit 5 milliards de francs pour la reconstruction.
-      facts: [f3]
-    - text: Le Conseil fédéral veut rejeter le Po.
+    - text: Ces mesures doivent soutenir les entreprises suisses en Ukraine.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, les projets de reconstruction ne sont pas des aides pour les entreprises.
+      facts: [f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
       facts: [f7]
   it:
     teaser:
     - text: Un Po. chiede al Consiglio federale di esaminare le misure di sostegno alle imprese svizzere in Ucraina.
       facts: [f1]
     summary:
-    - text: Il Po. chiede al Consiglio federale di valutare l'efficacia e il potenziale delle misure per sostenere a medio e lungo termine le imprese svizzere in Ucraina.
+    - text: Il postulato chiede al Consiglio federale di valutare l'efficacia e il potenziale delle misure per sostenere le imprese svizzere in Ucraina nel medio e lungo termine.
       facts: [f1]
-    - text: Secondo la motivazione, la Svizzera prevede di contribuire alla ricostruzione dell'Ucraina con 5 miliardi di franchi tra il 2025 e il 2036.
-      facts: [f3]
-    - text: Il Consiglio federale propone di respingere il Po.
+    - text: Secondo il Consiglio federale, i progetti di ricostruzione fungono da apripista per le aziende svizzere, ma non sono misure di sostegno per il settore privato.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
       facts: [f7]
     summaryEasy:
-    - text: Un Po. chiede di esaminare gli aiuti per le ditte svizzere in Ucraina.
+    - text: Il postulato chiede di valutare alcune misure.
       facts: [f1]
-    - text: Secondo la motivazione, la Svizzera prevede 5 miliardi di franchi per la ricostruzione.
-      facts: [f3]
-    - text: Il Consiglio federale vuole respingere il Po.
+    - text: Queste misure devono sostenere le imprese svizzere in Ucraina.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, i progetti di ricostruzione non sono aiuti per le imprese.
+      facts: [f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
       facts: [f7]
 facts:
 - id: f1
@@ -104,54 +110,66 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung des Postulates.
   quote: Ablehnung
 checks:
-  status: fail
-  rules: []
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.3, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 16 Wörter, Ziel 15
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
+  - check: glossary_form
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Po.»'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: 8e00e82a3d57
-    sentences: 21
-    findings:
-    - check: ai_contradiction
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«plant die Schweiz, sich zwischen 2025 und 2036 mit 5 Milliarden Franken am Wiederaufbau der Ukraine zu beteiligen»: Das Zitat enthält einen Grammatikfehler („beteiligt sieht vor sich“), aber der Satz korrigiert diesen Fehler und behauptet eine saubere Planung. Das Zitat sagt nicht, dass die Schweiz „plant“, sondern enthält einen unklaren/ungrammatischen Wortlaut ohne eindeutige Aussage.'
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 2
-      detail: '«plant die Schweiz 5 Milliarden Franken für den Wiederaufbau»: Das Zitat enthält einen Grammatikfehler („beteiligt sieht vor sich“), der keine klare Aussage ergibt. Der Satz korrigiert diesen Fehler und behauptet eine saubere Planung. Zudem lässt er den Zeitraum 2025–2036 weg.'
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: eb6509b182bc
+    kindHashes:
+      teaser: 8d0e476caed6
+      summary: 6d31874b96da
+      summaryEasy: 8134e22a2a9b
+    sentences: 24
+    findings: []
     usage:
-      inputTokens: 16012
-      outputTokens: 3200
-      seconds: 28.1
-      calls: 11
-      chf: 0.019207
+      inputTokens: 21544
+      outputTokens: 4529
+      seconds: 47.8
+      calls: 14
+      chf: 0.026513
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
-      lang: fr
-      text: summary
-      sentence: 2
-      detail: '«2025 et 2036»: Der deutsche Satz sagt 2025 bis 2028, nicht 2025 bis 2036'
-      kind: number
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 2
-      detail: '«pour la reconstruction»: Der deutsche Satz sagt nur ''plant 5 Milliarden Franken'', nicht wofür; ''für den Wiederaufbau'' fehlt im Deutschen'
+      sentence: 3
+      detail: '«Selon le Conseil fédéral»: Der deutsche Satz hat keine Zuschreibung ''laut Bundesrat'', sondern stellt es als allgemeine Feststellung dar. Die Übersetzung fügt eine Zuschreibung hinzu, die im deutschen Satz nicht steht.'
       kind: addition
-    followUp:
-      rounds: 1
-      sentences: 1
-      unquoted: 1
-    rounds: 2
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«per le imprese»: Der deutsche Satz sagt ''keine Fördermassnahmen für Firmen'', die Übersetzung fügt ''aiuti'' (Hilfen) hinzu, was nicht im deutschen Satz steht; zudem wird aus ''Firmen'' ''le imprese'' mit Artikel, was eine Spezifizierung darstellt'
+      kind: addition
 source:
   snapshot: parl_ws/sr/session_5215/20261211T152612Z
   downloadedAt: '2026-12-11T15:27:10+00:00'
@@ -159,13 +177,13 @@ source:
   hash: sha256:fe63d20f0d371773
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263898
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -237,11 +255,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 33961
-    outputTokens: 3259
-    seconds: 45.6
-    calls: 13
-    chf: 0.008096
+    inputTokens: 42430
+    outputTokens: 4146
+    seconds: 60.4
+    calls: 16
+    chf: 0.010144
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -275,7 +293,8 @@ generated:
     changedSentences: 1
     retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary, summaryEasy]
     before:
     - check: ai_contradiction
@@ -295,68 +314,21 @@ generated:
       - Ein Postulat fordert eine Prüfung von Hilfen für Schweizer Firmen in der Ukraine.
       - Laut Begründung plant die Schweiz 5 Milliarden Franken für den Wiederaufbau.
       - Der Bundesrat will das Postulat ablehnen.
-    translationCorrection:
-      before:
-      - check: number_not_in_quotes
-        level: fail
-        lang: fr
-        text: summary
-        sentence: 2
-        detail: 'Zahl ohne Beleg: 2028'
-      - check: number_not_in_quotes
-        level: fail
-        lang: fr
-        text: summaryEasy
-        sentence: 3
-        detail: 'Zahl ohne Beleg: 2028'
-      - check: number_not_in_quotes
-        level: fail
-        lang: it
-        text: summary
-        sentence: 2
-        detail: 'Zahl ohne Beleg: 2028'
-      - check: number_not_in_quotes
-        level: fail
-        lang: it
-        text: summaryEasy
-        sentence: 3
-        detail: 'Zahl ohne Beleg: 2028'
-      - check: numbers_differ_between_languages
-        level: fail
-        lang: fr
-        text: summary
-        detail: 'nur de: [''2028500 million''], nur fr: [''500 million'']'
-      - check: numbers_differ_between_languages
-        level: fail
-        lang: it
-        text: summary
-        detail: 'nur de: [''2028500 million''], nur it: [''500 million'']'
-      - check: numbers_differ_between_languages
-        level: fail
-        lang: fr
-        text: summaryEasy
-        detail: 'nur de: [''2028500 million''], nur fr: [''500 million'']'
-      - check: numbers_differ_between_languages
-        level: fail
-        lang: it
-        text: summaryEasy
-        detail: 'nur de: [''2028500 million''], nur it: [''500 million'']'
-      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, it.summary.1, it.summary.2, it.summary.3, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5]
-      changedSentences: 7
-    accepted: false
-    released: [teaser]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 14775
-        outputTokens: 1456
-        seconds: 19.0
-        calls: 5
-        chf: 0.003537
+        inputTokens: 8469
+        outputTokens: 887
+        seconds: 14.8
+        calls: 3
+        chf: 0.002049
         structuredOutput: json_schema
       checker:
-        inputTokens: 4891
-        outputTokens: 896
-        seconds: 5.6
+        inputTokens: 5532
+        outputTokens: 1329
+        seconds: 19.7
         calls: 3
-        chf: 0.005623
+        chf: 0.007306
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

@@ -25,11 +25,11 @@ texts:
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f7]
     summaryEasy:
-    - text: Eine Motion will eine Regelung für Asylgesuche von Afghaninnen ändern.
+    - text: Eine Motion fordert eine Änderung bei Asylgesuchen von Afghaninnen.
       facts: [f1]
-    - text: Laut Begründung qualifizieren sie sich grundsätzlich für Asyl.
-      facts: [f2]
-    - text: Früher erhielten sie nur den Status als vorläufig Aufgenommene.
+    - text: Die Motion will eine Praxisänderung vom 17. Juli 2023 rückgängig machen.
+      facts: [f1]
+    - text: Laut Begründung erhalten afghanische Frauen und Mädchen seit Juli 2023 grundsätzlich Asyl.
       facts: [f2]
     - text: Der Bundesrat will die Motion ablehnen.
       facts: [f7]
@@ -45,13 +45,13 @@ texts:
     - text: Le Conseil fédéral propose le Rejet de la Mo.
       facts: [f7]
     summaryEasy:
-    - text: Une Mo. veut changer une règle pour les demandes d'asile des Afghanes.
+    - text: Une motion demande un changement pour les demandes d'asile des femmes afghanes.
       facts: [f1]
-    - text: Selon le développement, elles peuvent en principe prétendre à l'asile.
+    - text: La motion veut annuler un changement de pratique du 17 juillet 2023.
+      facts: [f1]
+    - text: Selon le développement, les femmes et les filles afghanes obtiennent en principe l'asile depuis juillet 2023.
       facts: [f2]
-    - text: Auparavant, elles n'obtenaient que l'admission provisoire.
-      facts: [f2]
-    - text: Le Conseil fédéral veut rejeter la Mo.
+    - text: Le Conseil fédéral propose de rejeter la motion.
       facts: [f7]
   it:
     teaser:
@@ -65,13 +65,13 @@ texts:
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f7]
     summaryEasy:
-    - text: Una mozione vuole cambiare una regola per le domande d'asilo delle cittadine afghane.
+    - text: Una mozione chiede un cambiamento per le domande d'asilo delle cittadine afghane.
       facts: [f1]
-    - text: Secondo la motivazione, esse hanno in linea di massima diritto all'asilo.
+    - text: La mozione vuole annullare un cambio di prassi del 17 luglio 2023.
+      facts: [f1]
+    - text: Secondo la motivazione, le donne e le ragazze afghane ottengono in linea di massima l'asilo dal luglio 2023.
       facts: [f2]
-    - text: In precedenza ricevevano solo l'ammissione provvisoria.
-      facts: [f2]
-    - text: Il Consiglio federale vuole respingere la mozione.
+    - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f7]
 facts:
 - id: f1
@@ -110,68 +110,105 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
-  - check: missing_attribution
-    level: fail
-    lang: de
-    text: summaryEasy
-    sentence: 3
-    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 47.7, Richtwert 60
-  - check: missing_attribution
-    level: fail
+    detail: Lesbarkeit 50.4, Richtwert 60
+  - check: sentence_over_target
+    level: warn
     lang: fr
     text: summaryEasy
     sentence: 3
-    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    detail: 16 Wörter, Ziel 15
   - check: over_target
     level: warn
     lang: it
     text: teaser
     detail: 121 Zeichen, Ziel 120
-  - check: missing_attribution
-    level: fail
+  - check: sentence_over_target
+    level: warn
     lang: it
     text: summaryEasy
     sentence: 3
-    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    detail: 18 Wörter, Ziel 15
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: Abkürzung «Mo.», gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: eee54571f67f
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 6e60f37eec42
+    kindHashes:
+      teaser: fd96c911030d
+      summary: e96bd70e8a1c
+      summaryEasy: 3c94c7df6fc7
     sentences: 24
     findings: []
     usage:
-      inputTokens: 17753
-      outputTokens: 4144
-      seconds: 50.4
-      calls: 11
-      chf: 0.023084
+      inputTokens: 24967
+      outputTokens: 6773
+      seconds: 113.5
+      calls: 15
+      chf: 0.035299
       structuredOutput: json_schema
     notes:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: fr
       text: summary
       sentence: 2
-      detail: '«et non plus seulement à l''admission provisoire»: Der deutsche Satz sagt «statt nur für den Status als vorläufig Aufgenommene», was eine Ersetzung bedeutet. Die französische Übersetzung mit «et non plus seulement» (und nicht mehr nur) suggeriert, dass beides möglich ist, nicht dass Asyl den Status ersetzt.'
-      kind: wording
+      detail: '«et non plus seulement à l''admission provisoire»: Der deutsche Satz sagt ''statt nur für den Status als vorläufig Aufgenommene'', was eine Vergleichsstruktur ist. Die französische Übersetzung fügt mit ''et non plus seulement'' eine explizite Negation der vorherigen Möglichkeit hinzu, die im Deutschen nicht als separate Tatsache behauptet wird, sondern in der ''statt''-Konstruktion impliziert ist. Zudem suggeriert ''peuvent prétendre... à l''asile'' einen Anspruch, während ''qualifizieren sich'' eine Einstufung bedeutet.'
+      kind: addition
     - check: ai_contradiction
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«dal luglio 2023»: Der deutsche Satz sagt «seit Juli 2023», was einen Beginn in der Vergangenheit bedeutet. Die Übersetzung «dal luglio 2023» kann ebenfalls «seit Juli 2023» bedeuten, aber im Kontext mit «non solo» wird der Sinn verändert: Der deutsche Satz sagt, dass Afghaninnen seit Juli 2023 grundsätzlich für Asyl statt nur für vorläufige Aufnahme qualifiziert sind. Die Übersetzung «non solo l''ammissione provvisoria dal luglio 2023» suggeriert, dass die vorläufige Aufnahme erst ab Juli 2023 galt, was falsch ist – die vorläufige Aufnahme galt vorher, nicht erst ab Juli 2023. Die Präposition «dal» bezieht sich hier irrtümlich auf beide Teile der Alternative.'
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«demande un changement»: Der deutsche Satz sagt, die Motion fordert eine Änderung (der bestehenden Praxis), aber die französische Formulierung ''demande un changement'' ist zu unbestimmt und kann missverstanden werden. Genauer: Der deutsche Satz sagt ''eine Änderung bei Asylgesuchen'', was neutral ist, aber im Kontext bedeutet es Korrektur/Rückgängigmachung. Die Übersetzung ''demande un changement'' passt, aber ''veut annuler'' im nächsten Satz klärt. Warte: Der deutsche Satz ist ''Eine Motion fordert eine Änderung bei Asylgesuchen von Afghaninnen'' - das ist korrekt übersetzt. Aber: ''demande un changement'' vs ''fordert eine Änderung'' - das ist ok. Nein, Moment: Der deutsche Satz ist allgemeiner, die französische Übersetzung auch. Aber ''demande un changement'' ist nicht falsch. Doch: Im Kontext des Geschäfts geht es um Rückgängigmachung, nicht um beliebige Änderung. Aber das ist Interpretation. Tatsächlich: ''une Änderung'' = ''un changement''. Das ist ok.'
       kind: direction
-    rounds: 2
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«obtiennent en principe l''asile»: Der deutsche Satz sagt ''qualifizieren sich grundsätzlich für Asyl'', was bedeutet, dass sie die Voraussetzungen erfüllen. Die französische Übersetzung ''obtiennent en principe l''asile'' bedeutet dagegen, dass sie Asyl erhalten/bekommen, was ein anderer Vorgang ist (Qualifizierung vs. Gewährung).'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«chiede un cambiamento»: Der deutsche Satz sagt, die Motion fordert eine Änderung; die Übersetzung sagt, sie ''chiede'' (bittet/verlangt) einen ''cambiamento'' (Veränderung). Die Bedeutung ist ähnlich, aber ''fordert'' ist stärker als ''chiede''. Dennoch: Der deutsche Satz sagt nicht explizit ''chiede''. Warte – eigentlich ist ''fordert'' und ''chiede'' in diesem Kontext äquivalent. Nein, ich muss genauer prüfen: Der deutsche Satz sagt ''fordert eine Änderung'', die Übersetzung ''chiede un cambiamento'' – das ist inhaltlich gleich. Aber: ''fordert'' vs ''chiede'' – bei einer Motion ist ''fordern'' korrekt, ''chiedere'' ist etwas schwächer. Aber keine Tatsachenänderung. Hmm, aber es gibt keinen Befund. Warte, ich sehe: ''cambiamento'' vs ''Änderung'' – das ist gleich. Aber der Kontext: Die Motion fordert nicht einfach ''eine Änderung'', sondern konkret die Aufhebung einer Praxisänderung. ''Un cambiamento'' ist aber allgemeiner. Ist das eine Tatsachenänderung? Der deutsche Satz sagt ''eine Änderung bei Asylgesuchen'', was allgemein ist. Die Übersetzung ist ''un cambiamento per le domande d''asilo''. Das ist ähnlich allgemein. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«ottengono»: Der deutsche Satz sagt, sie ''erhalten'' grundsätzlich Asyl (Tatsache); die Übersetzung sagt ''ottengono'' (erhalten/bekommen). Warte, das ist gleich. Nein, ich muss genauer: Der deutsche Satz sagt ''erhalten... grundsätzlich Asyl''. Die Übersetzung sagt ''ottengono in linea di massima l''asilo''. ''In linea di massima'' = ''grundsätzlich''. ''Ottengono'' = ''erhalten''. Kein Befund? Aber warte: Der deutsche Satz in summaryEasy.3 ist ''Laut Begründung erhalten afghanische Frauen und Mädchen seit Juli 2023 grundsätzlich Asyl.'' Die Übersetzung: ''Secondo la motivazione, le donne e le ragazze afghane ottengono in linea di massima l''asilo dal luglio 2023.'' Das ist korrekt. Aber: Im deutschen summary.2 steht ''qualifizieren sich... für Asyl'', hier in summaryEasy.3 steht ''erhalten... Asyl''. Das ist ein Unterschied! In summaryEasy.3 ist der deutsche Satz bereits vereinfacht auf ''erhalten''. Die Übersetzung von summaryEasy.3 ist also korrekt. Kein Befund.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:44+00:00'
@@ -179,13 +216,13 @@ source:
   hash: sha256:82db0b6433915a72
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263668
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -317,11 +354,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 26863
-    outputTokens: 2597
-    seconds: 42.8
-    calls: 11
-    chf: 0.006411
+    inputTokens: 34934
+    outputTokens: 3318
+    seconds: 51.5
+    calls: 14
+    chf: 0.008314
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -361,7 +398,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.summaryEasy.2, fr.summaryEasy.3, it.summaryEasy.2, it.summaryEasy.3]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summaryEasy]
     before:
     - check: missing_attribution
@@ -382,20 +420,21 @@ generated:
       - Laut Begründung qualifizieren sie sich grundsätzlich für Asyl.
       - Früher erhielten sie nur den Status als vorläufig Aufgenommene.
       - Der Bundesrat will die Motion ablehnen.
-    accepted: false
-    released: [teaser, summary]
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 7539
-        outputTokens: 708
-        seconds: 11.0
+        inputTokens: 8071
+        outputTokens: 721
+        seconds: 8.7
         calls: 3
-        chf: 0.001791
+        chf: 0.001903
         structuredOutput: json_schema
       checker:
-        inputTokens: 6426
-        outputTokens: 2124
-        seconds: 29.1
+        inputTokens: 7214
+        outputTokens: 2629
+        seconds: 63.1
         calls: 4
-        chf: 0.010228
+        chf: 0.012215
         structuredOutput: json_schema
+  firstDate: '2026-12-15'

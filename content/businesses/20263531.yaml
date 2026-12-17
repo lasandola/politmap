@@ -331,11 +331,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 38067
-    outputTokens: 3513
-    seconds: 46.2
-    calls: 15
-    chf: 0.009019
+    inputTokens: 39961
+    outputTokens: 3832
+    seconds: 52.2
+    calls: 16
+    chf: 0.009525
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -382,64 +382,35 @@ generated:
     changedSentences: 1
     retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summaryEasy]
     before:
-    - check: numbers_differ_between_languages
-      lang: fr
-      text: summary
-    - check: numbers_differ_between_languages
-      lang: fr
-      text: summaryEasy
     - check: ai_new_fact
       lang: de
       text: summaryEasy
       sentence: 1
     previous:
-      summary:
-      - Die Motion verlangt, dass Milchgrundstoffe aus der Schweiz Vorrang haben, sofern Preis, Qualität und Mengenverfügbarkeit gleichwertig sind.
-      - Zudem sollen Bewilligungen in der Regel maximal 6 Monate gelten.
-      - Laut Begründung dienen diese Massnahmen der Stärkung der Produktions- und Verarbeitungsstandorte Schweiz.
-      - Der Bundesrat beantragt die Ablehnung der Motion.
       summaryEasy:
       - Eine Motion will Regeln für den Import von Milch-Rohstoffen ändern.
       - Schweizer Rohstoffe sollen Vorrang haben, wenn Preis, Qualität und Menge gleich sind.
       - Bewilligungen sollen meist nur für maximal 6 Monate gelten.
       - Laut Begründung soll das die Produktion in der Schweiz stärken.
       - Der Bundesrat will die Motion ablehnen.
-    translationCorrection:
-      before:
-      - check: numbers_differ_between_languages
-        level: fail
-        lang: fr
-        text: summary
-        detail: 'nur de: [''6''], nur fr: []'
-      - check: numbers_differ_between_languages
-        level: fail
-        lang: it
-        text: summary
-        detail: 'nur de: [''6''], nur it: []'
-      - check: numbers_differ_between_languages
-        level: fail
-        lang: fr
-        text: summaryEasy
-        detail: 'nur de: [''6''], nur fr: []'
-      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, it.summary.1, it.summary.2, it.summary.3]
-      changedSentences: 2
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
     accepted: false
-    released: [teaser]
+    released: [teaser, summary]
     usage:
       writer:
-        inputTokens: 13456
-        outputTokens: 1147
-        seconds: 14.5
-        calls: 5
-        chf: 0.00315
+        inputTokens: 1894
+        outputTokens: 319
+        seconds: 6.0
+        calls: 1
+        chf: 0.000506
         structuredOutput: json_schema
       checker:
-        inputTokens: 4901
-        outputTokens: 1673
-        seconds: 20.3
-        calls: 3
-        chf: 0.00796
-        structuredOutput: json_schema
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

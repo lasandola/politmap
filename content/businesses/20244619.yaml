@@ -20,7 +20,7 @@ texts:
     summary:
     - text: Die Motion fordert eine Anpassung des Lebensmittelgesetzes, damit auch die Einfuhr von Gebrauchsgegenständen für die private häusliche Verwendung abgedeckt ist.
       facts: [f1]
-    - text: Es wird vorgeschlagen, den extraterritorialen Geltungsbereich festzulegen, zum Beispiel wenn Schweizer Konsumentinnen und Konsumenten direkt angesprochen werden oder Zahlungen in Schweizer Franken möglich sind.
+    - text: Es wird vorgeschlagen, festzulegen, wann eine Einfuhr einen Anknüpfungspunkt in der Schweiz hat, etwa wenn Konsumenten direkt angesprochen werden.
       facts: [f2]
     - text: Der Bundesrat beantragt die Ablehnung der Motion.
       facts: [f6]
@@ -40,11 +40,11 @@ texts:
     - text: Une motion demande l'adaptation de la LDAI pour l'importation d'objets usuels.
       facts: [f1]
     summary:
-    - text: La Motion demande d'adapter la LDAI afin que l'importation d'objets usuels destinés à un usage domestique privé soit également couverte.
+    - text: La motion demande d'adapter la Loi fédérale sur les denrées alimentaires et les objets usuels (LDAI) afin que l'importation d'objets usuels destinés à un usage domestique privé soit également couverte.
       facts: [f1]
-    - text: Il est proposé de définir le champ d'application extraterritorial, par exemple lorsque les consommateurs suisses sont directement visés ou que les paiements en francs suisses sont possibles.
+    - text: Il est proposé de définir quand une importation a un point de référence en Suisse, par exemple lorsque les consommateurs sont directement visés.
       facts: [f2]
-    - text: Le Conseil fédéral propose le Rejet de la Motion.
+    - text: Le Conseil fédéral propose le rejet de la motion.
       facts: [f6]
     summaryEasy:
     - text: Une Motion veut modifier la LDAI.
@@ -62,9 +62,9 @@ texts:
     - text: Una mozione chiede l'adeguamento della LDerr per l'importazione di oggetti d'uso.
       facts: [f1]
     summary:
-    - text: La mozione chiede un adeguamento della legge federale sulle derrate alimentari e gli oggetti d¢uso affinché sia coperta anche l’importazione di oggetti d’uso destinati all’uso domestico privato.
+    - text: La mozione chiede un adeguamento della legge federale sulle derrate alimentari e gli oggetti d'uso affinché sia coperta anche l'importazione di oggetti d'uso destinati all'uso domestico privato.
       facts: [f1]
-    - text: Si propone di definire il campo di applicazione extraterritoriale, ad esempio quando i consumatori svizzeri vengono interpellati direttamente o quando è possibile pagare in franchi svizzeri.
+    - text: Si propone di stabilire quando un'importazione abbia un riferimento alla Svizzera, ad esempio se i consumatori vengono interpellati direttamente.
       facts: [f2]
     - text: Il Consiglio federale propone di respingere la mozione.
       facts: [f6]
@@ -106,43 +106,82 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 56.6, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: 99fbb4237061
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: e97eb1dfca4c
+    kindHashes:
+      teaser: e8ae74fd3015
+      summary: 0e4c6cd78b36
+      summaryEasy: 6df471d69e71
     sentences: 27
-    findings:
-    - check: ai_new_fact
-      lang: de
-      text: summary
-      sentence: 2
-      detail: '«extraterritorialen Geltungsbereich»: Die Zitate sprechen von einem ''Anknüpfungspunkt in der Schweiz'' bei der Einfuhr, nicht von einem ''extraterritorialen Geltungsbereich''.'
+    findings: []
     usage:
-      inputTokens: 15064
-      outputTokens: 2636
-      seconds: 14.4
-      calls: 9
-      chf: 0.016946
+      inputTokens: 22386
+      outputTokens: 4852
+      seconds: 126.1
+      calls: 13
+      chf: 0.027988
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
       lang: fr
       text: summaryEasy
-      sentence: 4
-      detail: '«ou paient en francs suisses»: Der deutsche Satz sagt ''Zahlungen in Schweizer Franken'', nicht dass Kunden in Franken zahlen'
+      sentence: 3
+      detail: '«vendeurs étrangers»: Der deutsche Satz spricht von ''ausländischen Verkäufern'' nicht; er sagt nur ''wann das Gesetz gilt'', ohne zu spezifizieren für wen'
       kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«LDerr»: Der deutsche Satz sagt «Lebensmittelgesetz», die Übersetzung sagt «LDerr» (Derrate alimentari = Lebensmittel), aber das Gesetz heisst im Amtlichen Titel «legge federale sulle derrate alimentari e gli oggetti d''uso», also nicht nur LDerr. Zudem fehlt «federale» und «e gli oggetti d''uso» ist nicht im Kürzel enthalten. Die Abkürzung LDerr ist nicht amtlich und verkürzt das Gesetz falsch.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«un riferimento alla Svizzera»: Der deutsche Satz sagt ''einen Anknüpfungspunkt in der Schweiz'', die Übersetzung sagt ''un riferimento alla Svizzera'' (einen Bezug zur Schweiz). ''Anknüpfungspunkt'' ist ein spezifischer Rechtsbegriff, ''riferimento'' ist zu allgemein. Aber ist das eine geänderte Tatsache? ''Anknüpfungspunkt'' = ''punto di contatto'' oder ''elemento di collegamento'', nicht ''riferimento''. Die Übersetzung ändert den rechtlichen Sachverhalt. Befund: subject.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«i venditori esteri»: Der deutsche Satz sagt ''wann das Gesetz gilt'', die Übersetzung sagt ''wann das Gesetz für ausländische Verkäufer gilt''. ''Ausländische Verkäufer'' fehlt im deutschen Satz; es geht um die Einfuhr, nicht um Verkäufer. Befund: subject.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«i pagamenti in franchi svizzeri»: Der deutsche Satz nennt als Beispiele ''die direkte Ansprache von Kunden oder Zahlungen in Schweizer Franken''. Die Übersetzung sagt ''l''interpello diretto dei clienti o i pagamenti in franchi svizzeri''. Aber: Der deutsche Satz sagt ''Zahlungen in Schweizer Franken'', die Übersetzung sagt dasselbe. Kein Befund? Warte: Der deutsche Satz hat ''oder'', die Übersetzung hat ''o''. Aber ''franchi svizzeri'' = ''Schweizer Franken''. OK. Warte, nochmals prüfen: Der deutsche Satz sagt ''Beispiele sind die direkte Ansprache von Kunden oder Zahlungen in Schweizer Franken''. Die Übersetzung sagt ''Esempi sono l''interpello diretto dei clienti o i pagamenti in franchi svizzeri''. ''Kunden'' = ''clienti'', nicht ''consumatori'' wie in summary.2. Aber hier ist es korrekt. Kein Befund. OK.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
 rejectedFacts:
 - id: f5
   field: response
@@ -157,13 +196,13 @@ source:
   hash: sha256:1d9fb999743544bc
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244619
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -259,11 +298,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 22154
-    outputTokens: 2723
-    seconds: 33.1
-    calls: 10
-    chf: 0.00552
+    inputTokens: 29325
+    outputTokens: 3406
+    seconds: 41.7
+    calls: 13
+    chf: 0.007227
     structuredOutput: json_schema
   translation:
     from: de
@@ -282,41 +321,33 @@ generated:
     retranslated: [fr.summary.2, it.summary.2]
   firstDate: '2026-12-15'
   rewrite:
-    date: '2026-12-15'
-    kinds: [summary, summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summary]
     before:
-    - check: ai_contradiction
+    - check: ai_new_fact
       lang: de
       text: summary
       sentence: 2
-    - check: ai_contradiction
-      lang: de
-      text: summaryEasy
-      sentence: 3
     previous:
       summary:
-      - Die Motion fordert, dass das Lebensmittelgesetz so angepasst wird, dass auch die Einfuhr von Gebrauchsgegenständen für die private häusliche Verwendung abgedeckt ist.
-      - Dabei soll festgelegt werden, in welchen Fällen eine Einfuhr einen Anknüpfungspunkt in der Schweiz hat, etwa wenn Schweizer Konsumenten direkt angesprochen werden.
+      - Die Motion fordert eine Anpassung des Lebensmittelgesetzes, damit auch die Einfuhr von Gebrauchsgegenständen für die private häusliche Verwendung abgedeckt ist.
+      - Es wird vorgeschlagen, den extraterritorialen Geltungsbereich festzulegen, zum Beispiel wenn Schweizer Konsumentinnen und Konsumenten direkt angesprochen werden oder Zahlungen in Schweizer Franken möglich sind.
       - Der Bundesrat beantragt die Ablehnung der Motion.
-      summaryEasy:
-      - Eine Motion will das Lebensmittelgesetz ändern.
-      - Es geht um den Import von Gebrauchsgegenständen für das private Zuhause.
-      - Das Gesetz soll gelten, wenn Schweizer Kunden direkt angesprochen werden.
-      - Der Bundesrat will die Motion ablehnen.
     accepted: true
-    released: [teaser, summaryEasy]
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 7124
-        outputTokens: 1080
-        seconds: 13.4
+        inputTokens: 7171
+        outputTokens: 683
+        seconds: 8.6
         calls: 3
-        chf: 0.001857
+        chf: 0.001707
         structuredOutput: json_schema
       checker:
-        inputTokens: 5247
-        outputTokens: 912
-        seconds: 4.0
-        calls: 3
-        chf: 0.005884
+        inputTokens: 7322
+        outputTokens: 2216
+        seconds: 111.7
+        calls: 4
+        chf: 0.011041
         structuredOutput: json_schema

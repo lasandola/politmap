@@ -141,6 +141,36 @@ checks:
     text: teaser
     sentence: 1
     detail: rafforz
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 4
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6
@@ -158,11 +188,11 @@ checks:
       sentence: 2
       detail: '«Corona-Schulden»: Die Zitate sprechen von der Stärkung der Schuldenbremse und dem Abbau von Schulden, aber nicht explizit von ''Corona-Schulden''. Der Begriff ''Corona-Schulden'' steht nur in der Begründung (statementOfReasons), nicht aber im submittedText-Zitat, auf das sich der Satz explizit beruft mit ''Laut Begründung''. Die Begründung erwähnt Corona-Schulden, aber der Satz verknüpft dies fälschlich mit dem Ausgleichskonto-Mechanismus aus dem submittedText.'
     usage:
-      inputTokens: 9895
-      outputTokens: 3081
-      seconds: 21.9
-      calls: 6
-      chf: 0.01518
+      inputTokens: 15486
+      outputTokens: 4771
+      seconds: 57.6
+      calls: 9
+      chf: 0.023605
       structuredOutput: json_schema
     notes:
     - check: ai_new_fact
@@ -257,11 +287,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 21612
-    outputTokens: 2593
-    seconds: 35.0
-    calls: 10
-    chf: 0.00536
+    inputTokens: 28910
+    outputTokens: 3252
+    seconds: 48.5
+    calls: 13
+    chf: 0.007083
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -313,7 +343,8 @@ generated:
     changedSentences: 2
     retranslated: [fr.teaser.1, it.teaser.1]
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: ai_new_fact
@@ -326,20 +357,20 @@ generated:
       - Laut Begründung sollen Beträge vom Ausgleichskonto dem Amortisationskonto gutgeschrieben werden, um die Corona-Schulden abzubauen.
       - Laut Bundesrat sind die Gewinnausschüttungen wegen ihrer Schwankungen für eine stetige Finanzierung ungeeignet.
       - Der Bundesrat beantragt die Ablehnung der Motion.
-    stopped: deutsche Fassung mit Befund fail in summary
     accepted: false
     released: [teaser, summaryEasy]
     usage:
       writer:
-        inputTokens: 1842
-        outputTokens: 510
-        seconds: 6.4
-        calls: 1
-        chf: 0.000572
+        inputTokens: 7298
+        outputTokens: 659
+        seconds: 13.5
+        calls: 3
+        chf: 0.001723
         structuredOutput: json_schema
       checker:
-        inputTokens: 0
-        outputTokens: 0
-        seconds: 0.0
-        calls: 0
-        chf: 0.0
+        inputTokens: 5591
+        outputTokens: 1690
+        seconds: 35.7
+        calls: 3
+        chf: 0.008425
+        structuredOutput: json_schema

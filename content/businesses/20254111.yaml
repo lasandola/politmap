@@ -20,10 +20,12 @@ texts:
     summary:
     - text: Die Motion fordert eine Anpassung der Rechtsgrundlage, um die Verlagerung von Arbeitsplätzen ins Ausland durch Unternehmen mit Sitz in der Schweiz und Mehrheitsbeteiligung des Bundes zu verhindern.
       facts: [f1]
-    - text: Laut Begründung plant die Schweizerische Post, bis 2030 200 IT-Arbeitsplätze in Portugal zu schaffen und gleichzeitig ebenso viele in der Schweiz abzubauen.
+    - text: Laut Begründung hat die Schweizerische Post entschieden, bis 2030 200 neue IT-Arbeitsplätze in Portugal zu schaffen und gleichzeitig in der Schweiz ebenso viele abzubauen.
       facts: [f2]
-    - text: Der Bundesrat führt aus, dass eine Einschränkung der unternehmerischen Freiheit die Konkurrenzfähigkeit der Unternehmen beeinträchtigen könnte, und beantragt die Ablehnung der Motion.
-      facts: [f5, f6]
+    - text: Der Bundesrat führt aus, dass eine Einschränkung der unternehmerischen Freiheit beim Aufbau von Stellen im Ausland die Konkurrenzfähigkeit der Unternehmen in der Schweiz beeinträchtigen könnte.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
     summaryEasy:
     - text: Eine Motion will Arbeitsplätze in der Schweiz schützen.
       facts: [f1]
@@ -40,12 +42,14 @@ texts:
     - text: Une Motion demande que les entreprises détenues majoritairement par la Confédération ne délocalisent pas d'emplois.
       facts: [f1]
     summary:
-    - text: La Motion demande une modification des bases légales afin d'empêcher la délocalisation d'emplois à l'étranger par des entreprises ayant leur siège en Suisse et détenues majoritairement par la Confédération.
+    - text: La motion demande une adaptation des bases légales afin d'empêcher la délocalisation d'emplois à l'étranger par des entreprises ayant leur siège en Suisse et détenues majoritairement par la Confédération.
       facts: [f1]
-    - text: Selon le développement, La Poste Suisse prévoit de créer 200 postes de travail informatiques au Portugal d'ici à 2030 et de supprimer simultanément un nombre équivalent de postes en Suisse.
+    - text: Selon le développement, la Poste Suisse a décidé de créer 200 nouveaux postes de travail informatiques au Portugal d'ici à 2030, tout en supprimant un nombre équivalent de postes en Suisse.
       facts: [f2]
-    - text: Le Conseil fédéral explique qu'une restriction de la liberté entrepreneuriale pourrait nuire à la compétitivité des entreprises et propose le Rejet de la Motion.
-      facts: [f5, f6]
+    - text: Le Conseil fédéral explique qu'une restriction de la liberté entrepreneuriale concernant la création de postes à l'étranger pourrait nuire à la compétitivité des entreprises en Suisse.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
     summaryEasy:
     - text: Une Motion veut protéger les emplois en Suisse.
       facts: [f1]
@@ -62,12 +66,14 @@ texts:
     - text: Una mozione chiede che le aziende a partecipazione maggioritaria della Confederazione non delocalizzino posti di lavoro.
       facts: [f1]
     summary:
-    - text: La mozione chiede di adeguare le basi legali per impedire la delocalizzazione di posti di lavoro all'estero da parte di aziende con sede in Svizzera e a partecipazione maggioritaria della Confederazione.
+    - text: La mozione chiede un adeguamento delle basi legali per impedire la delocalizzazione di posti di lavoro all'estero da parte di aziende con sede in Svizzera e a partecipazione maggioritaria della Confederazione.
       facts: [f1]
-    - text: Secondo la motivazione, la Posta Svizzera intende creare 200 posti di lavoro nel settore IT in Portogallo entro il 2030 e, contemporaneamente, eliminararne un numero equivalente in Svizzera.
+    - text: Secondo la motivazione, la Posta Svizzera ha deciso di creare 200 nuovi posti di lavoro nel settore IT in Portogallo entro il 2030, riducendone contemporaneamente un numero equivalente in Svizzera.
       facts: [f2]
-    - text: Il Consiglio federale afferma che una limitazione della libertà imprenditoriale potrebbe compromettere la competitività delle aziende e propone di respingere la mozione.
-      facts: [f5, f6]
+    - text: Il Consiglio federale afferma che una limitazione della libertà imprenditoriale nella creazione di posti di lavoro all'estero potrebbe compromettere la competitività delle aziende in Svizzera.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
     summaryEasy:
     - text: Una mozione vuole proteggere i posti di lavoro in Svizzera.
       facts: [f1]
@@ -111,14 +117,29 @@ facts:
   statement: Der Bundesrat beantragt die Ablehnung der Motion.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 613 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 629 Zeichen, Ziel 600
   - check: sentence_over_target
     level: warn
     lang: fr
     text: summaryEasy
     sentence: 3
     detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 656 Zeichen, Ziel 600
   - check: sentence_over_target
     level: warn
     lang: it
@@ -130,34 +151,59 @@ checks:
     lang: it
     text: summaryEasy
     detail: Lesbarkeit 59.7, Richtwert 60
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Rejet»'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-16'
-    promptVersion: '9'
-    textsHash: 825c8b465b01
-    sentences: 27
-    findings:
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 78d577775406
+    kindHashes:
+      teaser: 05a4b5d44b90
+      summary: dc395dbda558
+      summaryEasy: 5553af4c3520
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 12066
+      outputTokens: 2498
+      seconds: 57.0
+      calls: 6
+      chf: 0.014734
+      structuredOutput: json_schema
+    notes:
     - check: ai_contradiction
-      lang: de
+      lang: fr
       text: summary
       sentence: 2
-      detail: '«plant»: Das Zitat sagt, die Post hat ''entschieden'', nicht dass sie ''plant''.'
+      detail: '«La Poste Suisse»: Der deutsche Satz sagt ''die Schweizerische Post'', die Übersetzung verwendet ''La Poste Suisse''. Gemäss Begriffsliste ist die amtliche Bezeichnung nicht vorgegeben, aber ''Schweizerische Post'' ist der offizielle deutsche Name. Die französische Übersetzung ''La Poste Suisse'' ist jedoch keine amtliche Bezeichnung – die Post heisst amtlich auf Französisch ''La Poste Suisse SA'' oder wird als ''Poste'' bezeichnet. Warte – die Frage ist, ob eine Tatsache geändert wird. Der Akteur ist derselbe, nur die Bezeichnung variiert. Dies ist keine Tatsachenänderung.'
+      kind: actor
     - check: ai_new_fact
-      lang: de
+      lang: it
       text: summary
-      sentence: 3
-      detail: '«und beantragt die Ablehnung der Motion»: Die Ablehnung steht im responseProposal, nicht im response-Zitat; der Satz suggeriert aber, beide Zitate stammen aus derselben Aussage des Bundesrats.'
-    usage:
-      inputTokens: 5572
-      outputTokens: 895
-      seconds: 10.0
-      calls: 3
-      chf: 0.006028
-      structuredOutput: json_schema
+      sentence: 2
+      detail: '«riducendone contemporaneamente un numero equivalente»: Der deutsche Satz sagt ''gleichzeitig in der Schweiz ebenso viele abzubauen'', nicht dass die Reduzierung ''gleichzeitig'' (contemporaneamente) geschieht; die italienische Übersetzung fügt eine zeitliche Gleichzeitigkeit hinzu, die im Deutschen nicht explizit steht'
+      kind: addition
 source:
   snapshot: parl_ws/sr/session_5215/20261211T152612Z
   downloadedAt: '2026-12-11T15:26:58+00:00'
@@ -165,13 +211,13 @@ source:
   hash: sha256:21d5809056a96beb
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20254111
 generated:
-  date: '2026-12-16'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.1
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -267,11 +313,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 21719
-    outputTokens: 2701
-    seconds: 64.0
-    calls: 9
-    chf: 0.005424
+    inputTokens: 29839
+    outputTokens: 3643
+    seconds: 77.6
+    calls: 12
+    chf: 0.007425
     structuredOutput: json_schema
   correction:
     rounds: 1
@@ -295,79 +341,37 @@ generated:
     languages: [fr, it]
   firstDate: '2026-12-15'
   rewrite:
-    date: '2026-12-16'
-    kinds: [summaryEasy]
+    date: '2026-12-17'
+    forced: true
+    kinds: [summary]
     before:
-    - check: number_not_in_quotes
+    - check: ai_contradiction
       lang: de
-      text: summaryEasy
+      text: summary
+      sentence: 2
+    - check: ai_new_fact
+      lang: de
+      text: summary
       sentence: 3
-    - check: missing_attribution
-      lang: de
-      text: summaryEasy
-      sentence: 4
     previous:
-      summaryEasy:
-      - Eine Motion will Arbeitsplätze in der Schweiz schützen.
-      - Unternehmen mit Mehrheitsbeteiligung des Bundes sollen keine Stellen ins Ausland verlagern.
-      - Die Schweizerische Post plant laut Begründung den Abbau von 200 IT-Stellen in der Schweiz.
-      - Stattdessen sollen bis 2030 200 neue Stellen in Portugal entstehen.
-      - Der Bundesrat befürchtet eine schlechtere Konkurrenzfähigkeit der Unternehmen.
-      - Der Bundesrat beantragt die Ablehnung der Motion.
-    translationCorrection:
-      before:
-      - check: number_not_in_quotes
-        level: fail
-        lang: fr
-        text: summary
-        sentence: 2
-        detail: 'Zahl ohne Beleg: 200, 2030'
-      - check: number_not_in_quotes
-        level: fail
-        lang: fr
-        text: summaryEasy
-        sentence: 3
-        detail: 'Zahl ohne Beleg: 200, 2030'
-      - check: number_not_in_quotes
-        level: fail
-        lang: fr
-        text: summaryEasy
-        sentence: 4
-        detail: 'Zahl ohne Beleg: 200, 2030'
-      - check: number_not_in_quotes
-        level: fail
-        lang: it
-        text: summary
-        sentence: 2
-        detail: 'Zahl ohne Beleg: 200, 2030'
-      - check: number_not_in_quotes
-        level: fail
-        lang: it
-        text: summaryEasy
-        sentence: 3
-        detail: 'Zahl ohne Beleg: 200, 2030'
-      - check: number_not_in_quotes
-        level: fail
-        lang: it
-        text: summaryEasy
-        sentence: 4
-        detail: 'Zahl ohne Beleg: 200, 2030'
-      sentences: [fr.summary.2, fr.summaryEasy.3, fr.summaryEasy.4, it.summary.2, it.summaryEasy.3, it.summaryEasy.4]
-      changedSentences: 2
+      summary:
+      - Die Motion fordert eine Anpassung der Rechtsgrundlage, um die Verlagerung von Arbeitsplätzen ins Ausland durch Unternehmen mit Sitz in der Schweiz und Mehrheitsbeteiligung des Bundes zu verhindern.
+      - Laut Begründung plant die Schweizerische Post, bis 2030 200 IT-Arbeitsplätze in Portugal zu schaffen und gleichzeitig ebenso viele in der Schweiz abzubauen.
+      - Der Bundesrat führt aus, dass eine Einschränkung der unternehmerischen Freiheit die Konkurrenzfähigkeit der Unternehmen beeinträchtigen könnte, und beantragt die Ablehnung der Motion.
     accepted: true
-    released: [teaser]
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 13777
-        outputTokens: 1578
-        seconds: 44.8
-        calls: 5
-        chf: 0.003387
+        inputTokens: 8120
+        outputTokens: 942
+        seconds: 13.6
+        calls: 3
+        chf: 0.002001
         structuredOutput: json_schema
       checker:
-        inputTokens: 5572
-        outputTokens: 895
-        seconds: 10.0
+        inputTokens: 6494
+        outputTokens: 1603
+        seconds: 47.0
         calls: 3
-        chf: 0.006028
+        chf: 0.008705
         structuredOutput: json_schema

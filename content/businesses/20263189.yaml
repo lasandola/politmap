@@ -20,9 +20,9 @@ texts:
     summary:
     - text: Die Motion fordert die Anpassung gesetzlicher Grundlagen, um marktbeherrschende Zahlungsdienstleister und Händlerakquisiteure der direkten Aufsicht durch die FINMA zu unterstellen.
       facts: [f1]
-    - text: Die Regelung soll Anforderungen an die operative Resilienz, die Eigenmittel sowie einen genehmigten Business Continuity Plan sicherstellen.
+    - text: Die Regelung soll Anforderungen an die operative Resilienz, die Eigenmittel sowie einen genehmigten Plan zur Aufrechterhaltung des Geschäftsbetriebs sicherstellen.
       facts: [f2]
-    - text: Zudem soll der Bund bei erheblichen Risiken für die Stabilität des Zahlungsverkehrs direkt intervenieren können.
+    - text: Zudem sieht die Vorlage vor, dass der Bund bei erheblichen Risiken für die Stabilität des Zahlungsverkehrs direkt intervenieren kann.
       facts: [f3]
     - text: Der Bundesrat beantragt die Annahme der Motion.
       facts: [f6]
@@ -42,13 +42,13 @@ texts:
     - text: Une Motion demande de soumettre les prestataires de paiement dominants à la surveillance de la FINMA.
       facts: [f1]
     summary:
-    - text: La Motion demande de modifier les bases légales afin de soumettre les prestataires de services de paiement et les acquéreurs occupant une position dominante à une surveillance directe par la FINMA.
+    - text: La motion demande l'adaptation des bases légales afin de soumettre les prestataires de services de paiement et les acquéreurs occupant une position dominante sur le marché à une surveillance directe par la FINMA.
       facts: [f1]
-    - text: La réglementation doit garantir des exigences de résilience opérationnelle, de fonds propres ainsi qu'un Business Continuity Plan validé.
+    - text: La réglementation doit garantir des exigences en matière de résilience opérationnelle, de fonds propres ainsi qu'un plan de continuité des activités validé.
       facts: [f2]
-    - text: De plus, la Confédération doit pouvoir intervenir directement en cas de risque majeur pour la stabilité des opérations de paiement.
+    - text: De plus, le texte prévoit que la Confédération puisse intervenir directement en cas de risque majeur pour la stabilité des opérations de paiement.
       facts: [f3]
-    - text: Le Conseil fédéral propose l'Adoption de la Motion.
+    - text: Le Conseil fédéral propose l'adoption de la motion.
       facts: [f6]
     summaryEasy:
     - text: Une Motion veut de nouvelles règles pour les grands prestataires de paiement.
@@ -66,11 +66,11 @@ texts:
     - text: Una mozione chiede di assoggettare i fornitori di servizi di pagamento dominanti alla vigilanza della FINMA.
       facts: [f1]
     summary:
-    - text: La mozione chiede di modificare le basi legali per assoggettare i fornitori di servizi di pagamento e gli acquirenti che occupano una posizione dominante sul mercato alla vigilanza diretta della FINMA.
+    - text: La mozione chiede di modificare le basi legali affinché i fornitori di servizi di pagamento e gli acquirenti che occupano una posizione dominante sul mercato siano sottoposti alla vigilanza diretta della FINMA.
       facts: [f1]
-    - text: La regolamentazione deve garantire requisiti di resilienza operativa, esigenze in materia di fondi propri e un business continuity plan approvato.
+    - text: La regolamentazione deve garantire requisiti di resilienza operativa, esigenze in materia di fondi propri e un piano di continuità operativa approvato.
       facts: [f2]
-    - text: Inoltre, la Confederazione dovrebbe poter intervenire direttamente in presenza di rischi per la stabilità delle operazioni di pagamento.
+    - text: Inoltre, la proposta prevede che la Confederazione possa intervenire direttamente in presenza di rischi per la stabilità delle operazioni di pagamento.
       facts: [f3]
     - text: Il Consiglio federale propone di accogliere la mozione.
       facts: [f6]
@@ -117,74 +117,72 @@ facts:
   statement: Der Bundesrat beantragt die Annahme der Motion.
   quote: Annahme
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
     detail: Lesbarkeit 58.2, Richtwert 60
-  - check: german_word
-    level: fail
+  - check: glossary_form
+    level: warn
     lang: fr
-    text: summary
-    sentence: 2
-    detail: 'Deutsches Wort in der Übersetzung: Plan'
+    text: teaser
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion»'
+  - check: glossary_form
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 'Amtliche Bezeichnung abgekürzt oder gross: gross «Motion», gross «Adoption»'
   ai:
     model:
       key: kimi-k2.6
       model: moonshotai/Kimi-K2.6
       family: kimi
       endpoint: infomaniak
-    date: '2026-12-15'
-    promptVersion: '9'
-    textsHash: ff118f7b777b
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: dc87cc906811
+    kindHashes:
+      teaser: db93718c6f11
+      summary: 802f20e04ee0
+      summaryEasy: 4676cb9a7d78
     sentences: 30
     findings: []
     usage:
-      inputTokens: 10690
-      outputTokens: 3675
-      seconds: 23.6
-      calls: 6
-      chf: 0.017439
+      inputTokens: 16993
+      outputTokens: 5486
+      seconds: 61.5
+      calls: 9
+      chf: 0.026654
       structuredOutput: json_schema
     notes:
     - check: ai_contradiction
       lang: fr
       text: summaryEasy
+      sentence: 5
+      detail: '«Adoption»: Der deutsche Satz sagt ''Annahme'', die amtliche französische Bezeichnung laut Begriffsliste ist ''adoption'' (klein), nicht ''Adoption'' (grossgeschrieben). Die Grossschreibung ist ein Fehler, aber kein inhaltlicher Befund; die Wortwahl selbst ist korrekt. Da jedoch ''Adoption'' grossgeschrieben ist, handelt es sich um einen formalen Fehler, aber keinen sachlichen. Nach den Regeln: keine Tatsachenänderung, aber ''Adoption'' mit Grossbuchstabe ist keine amtliche Bezeichnung. Da keine Tatsache geändert wird: ok.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«e gli acquirenti»: Der deutsche Satz nennt nur Zahlungsdienstleister und Händlerakquisiteure, nicht zusätzlich ''Acquirenti'' als separate Kategorie'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
       sentence: 3
-      detail: '«doivent»: Der deutsche Satz sagt ''Sie müssen Regeln ... erfüllen'', die Übersetzung sagt ''Ils doivent respecter des règles'' – aber ''müssen erfüllen'' ist Pflicht, ''doivent respecter'' ist ebenfalls Pflicht; jedoch der deutsche Originalsatz im Kontext der Motion sagt ''sollen'' (fr.summary.2: ''Die Regelung soll''), während hier ''müssen'' statt ''sollen'' steht. Der deutsche Satz lautet explizit ''Sie müssen Regeln für ihre Eigenmittel und ihre Sicherheit erfüllen'' – das ist korrekt übersetzt. Nein, warte: Der deutsche Satz ist ''Sie müssen Regeln für ihre Eigenmittel und ihre Sicherheit erfüllen'' – das ist korrekt. Aber im Kontext der Motion ist das ''sollen'' (fr.summary.2: ''Die Regelung soll''). Hier in summaryEasy.3 steht aber ''müssen'' auf Deutsch – das ist der deutsche Satz. Die Übersetzung sagt ''doivent''. Aber der deutsche Satz sagt ''müssen''. Das ist gleich. Kein Befund. Warte, ich prüfe nochmals: Der deutsche Satz ist ''Sie müssen Regeln für ihre Eigenmittel und ihre Sicherheit erfüllen.'' Die Übersetzung: ''Ils doivent respecter des règles sur leurs fonds propres et leur sécurité.'' ''müssen'' = ''doivent'', ''erfüllen'' ≈ ''respecter''. Kein Befund.'
+      detail: '«Devono rispettare»: Der deutsche Satz sagt ''sollen'' (Müssen/Aufgabe), die Übersetzung sagt ''Devono'' (objektive Notwendigkeit/Pflicht), was stärker ist'
       kind: direction
-    - check: ai_new_fact
-      lang: it
-      text: teaser
-      sentence: 1
-      detail: '«dominanti»: Der deutsche Satz sagt «marktbeherrschende», was stärker ist als «dominanti» (dominant). «Marktbeherrschend» entspricht eher «dominanti sul mercato» oder «con posizione dominante sul mercato».'
-      kind: wording
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 1
-      detail: '«e gli acquirenti»: Der deutsche Satz erwähnt nur «Zahlungsdienstleister und Händlerakquisiteure», nicht «acquirenti» (Käufer/Acquirer) als separate Kategorie. «Händlerakquisiteure» sind spezifische Akquiriereure für Händler, nicht allgemeine «acquirenti».'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summary
-      sentence: 2
-      detail: '«business continuity plan approvato»: Der deutsche Satz sagt «einen genehmigten Business Continuity Plan», was bedeutet, dass der Plan von der FINMA genehmigt sein muss. «Approvato» ohne Ergänzung lässt offen, wer genehmigt.'
-      kind: addition
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 1
-      detail: '«grandi fornitori di pagamenti»: Der deutsche Satz sagt «grosse Zahlungsanbieter», was «grosse» (gross/unternehmen) meint. «Grandi» ist akzeptabel, aber «marktbeherrschend» im Original ist spezifischer als nur «gross».'
-      kind: wording
-    - check: ai_new_fact
-      lang: it
-      text: summaryEasy
-      sentence: 3
-      detail: '«sicurezza»: Der deutsche Satz sagt «Sicherheit» im Kontext von «operative Resilienz» und «Business Continuity». «Sicurezza» ist zu allgemein und trifft nicht die spezifische Bedeutung von operativer Resilienz.'
-      kind: wording
 source:
   snapshot: parl_ws/nr/session_5215/20261211T154419Z
   downloadedAt: '2026-12-11T15:46:36+00:00'
@@ -192,13 +190,13 @@ source:
   hash: sha256:8abc0cd5ea79a29b
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20263189
 generated:
-  date: '2026-12-15'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.16.0
+  configVersion: 0.19.6
   promptVersion: '9'
   promptHash: d2028e235f55
   glossaryVersion: 0.1.0
@@ -303,11 +301,11 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 18443
-    outputTokens: 2259
-    seconds: 35.1
-    calls: 9
-    chf: 0.004592
+    inputTokens: 27668
+    outputTokens: 3169
+    seconds: 48.9
+    calls: 13
+    chf: 0.006801
     structuredOutput: json_schema
   translation:
     from: de
@@ -329,7 +327,8 @@ generated:
       sentences: [fr.summary.2, it.summary.3]
       changedSentences: 1
   rewrite:
-    date: '2026-12-15'
+    date: '2026-12-17'
+    forced: true
     kinds: [summary]
     before:
     - check: german_word
@@ -342,20 +341,31 @@ generated:
       - Die Regelung soll Anforderungen an die operative Resilienz, die Eigenmittel sowie einen genehmigten Business Continuity Plan sicherstellen.
       - Zudem soll der Bund bei erheblichen Risiken für die Stabilität des Zahlungsverkehrs direkt intervenieren können.
       - Der Bundesrat beantragt die Annahme der Motion.
-    accepted: false
-    released: [teaser, summaryEasy]
+    translationCorrection:
+      before:
+      - check: banned_term
+        level: fail
+        lang: it
+        text: summary
+        sentence: 3
+        detail: importanti
+      sentences: [it.summary.3]
+      changedSentences: 1
+    accepted: true
+    released: [teaser, summary, summaryEasy]
     usage:
       writer:
-        inputTokens: 6207
-        outputTokens: 522
-        seconds: 11.7
-        calls: 3
-        chf: 0.00145
+        inputTokens: 9225
+        outputTokens: 910
+        seconds: 13.8
+        calls: 4
+        chf: 0.002209
         structuredOutput: json_schema
       checker:
-        inputTokens: 5247
-        outputTokens: 2015
-        seconds: 13.0
+        inputTokens: 6303
+        outputTokens: 1811
+        seconds: 37.9
         calls: 3
-        chf: 0.009193
+        chf: 0.009215
         structuredOutput: json_schema
+  firstDate: '2026-12-15'
