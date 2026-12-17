@@ -8,7 +8,10 @@
 // Bearbeitung, ein voller Name bei override person_name) prüft erst die Pipeline: Die Namen
 // kommen aus den Rohdaten, und die lädt der Workflow erst nach diesem Schritt. `translate` (fr und
 // it nach einer Bearbeitung in de neu übersetzen) steht in der Liste als Auftrag; welche Aufträge
-// gelten, schreibt danach `pipeline.texts apply-draft --translate-out`.
+// gelten, schreibt danach `pipeline.texts apply-draft --translate-out`. Neue Belege (`facts`,
+// im amtlichen Text markiert) und neue Sätze (hinten angehängt) prüft es hier nur in der Form;
+// ob ein Zitat im amtlichen Text steht, prüft die Pipeline mit den Rohdaten. Die Liste nennt nie
+// Zitat oder Satztext.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -44,6 +47,48 @@ const ACTIONS = { approve: 'freigegeben', reject: 'abgelehnt', reset: 'Eingriff 
 // Nie übersteuerbar (review.not_overridable in config/texts.yaml, wie NO_OVERRIDE im Dashboard
 // und NOT_OVERRIDABLE im Zugang; Probe scripts/apply-draft.test.mjs)
 const NO_OVERRIDE = ['missing_text', 'quote_not_found']
+// Neue Belege wie im Zugang (MAX_NEW_FACTS, MAX_QUOTE_CHARS, SOURCE_FIELDS in
+// deploy/redaktion/lib.php; Probe scripts/apply-draft.test.mjs gegen das Dashboard)
+const MAX_NEW_FACTS = 30
+const MAX_QUOTE_CHARS = 400
+const SOURCE_FIELDS = ['title', 'initialSituation', 'submittedText', 'statementOfReasons', 'responseProposal', 'response']
+const FACT_ID = /^[A-Za-z0-9_-]{1,16}$/
+const NEW_REF = /^n[0-9]+$/
+// Verweis eines neuen Belegs: n1 bis n<MAX_NEW_FACTS>, ohne führende Null
+const isNewRef = (ref) => typeof ref === 'string' && /^n[1-9][0-9]*$/.test(ref) && Number(ref.slice(1)) <= MAX_NEW_FACTS
+
+// Sätze pro Sprache und Textart in der Datei auf main, Schlüssel «de/summary». store.py schreibt
+// texts in Blockform: «  <Sprache>:», «    <Textart>:», je Satz eine Zeile «    - …», die übrigen
+// Zeilen des Satzes tiefer eingerückt. Leer schreibt es eine Textart als «[]», eine Sprache als
+// «{}» und texts als «texts: {}» (etwa wenn ein Entwurf alle Sätze löscht), fehlend als «null»:
+// alles 0 Sätze, wie in review.py. Ohne YAML-Parser (der Schritt läuft nur mit node); eine
+// andere Form gibt null, damit nichts falsch gezählt wird. Probe mit Ausgaben von store.dump:
+// scripts/fixtures/store/ (tests/test_texts_hand_facts.py hält sie gleich).
+function sentenceCounts(yaml) {
+  const counts = new Map()
+  let inTexts = false
+  let key = null
+  let lang = null
+  for (const line of yaml.split('\n')) {
+    if (line.trim() === '' || line.startsWith('#')) continue
+    if (!line.startsWith(' ')) {
+      inTexts = line === 'texts:'
+      lang = key = null
+      continue
+    }
+    if (!inTexts) continue
+    const l = /^  (de|fr|it):( \{\}| null)?$/.exec(line)
+    const k = /^    (teaser|summary|summaryEasy):( \[\]| null)?$/.exec(line)
+    if (l) [lang, key] = [l[2] ? null : l[1], null]
+    else if (k && lang) {
+      counts.set(`${lang}/${k[1]}`, 0)
+      key = k[2] ? null : `${lang}/${k[1]}`
+    } else if (line.startsWith('    - ') && key) counts.set(key, counts.get(key) + 1)
+    else if (!line.startsWith('      ') || !key) return null
+  }
+  return counts
+}
+
 const kiLines = []
 for (const [id, item] of Object.entries(businesses)) {
   if (!/^[1-9][0-9]{0,11}$/.test(id) || !isObj(item)) fail(`KI-Texte: Geschäft ${id.slice(0, 20)} ungültig`)
@@ -80,12 +125,62 @@ for (const [id, item] of Object.entries(businesses)) {
     if (over && Object.keys(over).some((l) => !LANGS.includes(l))) fail(`Geschäft ${number}: Übersteuern ungültig`)
     kiLines.push(`- ${number}: ${KINDS[a.kind]} ${ACTIONS[a.action]}${langs.length ? ` (${langs.join(', ')})` : ''}${overridden.length ? `, übersteuert ${overridden.join('; ')}` : ''}`)
   }
+  // Neue Sätze: hinten angehängt, lückenlos ab Anzahl Sätze + 1, immer mit Text (nie löschen)
+  const counts = edits.length ? sentenceCounts(current.toString('utf-8')) : new Map()
+  if (!counts) fail(`::error::Geschäft ${number}: Sätze in der Datei nicht zählbar (Form von content/businesses geändert?)`)
+  const slots = new Set()
+  const added = new Map()
   for (const e of edits) {
     if (!isObj(e) || !KINDS[e.kind] || !LANGS.includes(e.lang) || !Number.isInteger(e.sentence) || e.sentence < 1) fail(`Geschäft ${number}: Bearbeitung ungültig`)
     if (e.delete !== true && typeof e.text !== 'string') fail(`Geschäft ${number}: Bearbeitung ohne Text`)
+    if (e.delete !== true && (!Array.isArray(e.facts ?? []) || (e.facts ?? []).some((f) => typeof f !== 'string' || !FACT_ID.test(f)))) {
+      fail(`Geschäft ${number}: Belege zu ${KINDS[e.kind]} ${e.lang}, Satz ${e.sentence} ungültig`)
+    }
+    const key = `${e.lang}/${e.kind}`
+    if (slots.has(`${key}/${e.sentence}`)) fail(`Geschäft ${number}: ${KINDS[e.kind]} ${e.lang}, Satz ${e.sentence} zweimal`)
+    slots.add(`${key}/${e.sentence}`)
+    const n = counts.get(key) ?? 0
+    if (e.sentence > n) {
+      if (e.delete === true) fail(`Geschäft ${number}: ${KINDS[e.kind]} ${e.lang}, Satz ${e.sentence} gibt es nicht, löschen geht nicht`)
+      added.set(key, [...(added.get(key) ?? []), e.sentence])
+    }
     // Nie den Satztext: Der Commit nennt nur Nummer, Textart, Sprache und Satz
-    kiLines.push(`- ${number}: ${KINDS[e.kind]} ${e.lang}, Satz ${e.sentence} ${e.delete === true ? 'gelöscht' : 'bearbeitet'}`)
+    kiLines.push(`- ${number}: ${KINDS[e.kind]} ${e.lang}, Satz ${e.sentence} ${e.delete === true ? 'gelöscht' : e.sentence > n ? 'neu' : 'bearbeitet'}`)
   }
+  for (const [key, list] of added) {
+    const n = counts.get(key) ?? 0
+    const [lang, kind] = key.split('/')
+    if (list.sort((a, b) => a - b).some((s, i) => s !== n + 1 + i)) fail(`Geschäft ${number}: ${KINDS[kind]} ${lang}: neue Sätze lückenlos ab Satz ${n + 1} anhängen`)
+  }
+  // Neue Belege: Form wie im Zugang (deploy/redaktion/lib.php, new_facts); jeder von einem Satz
+  // genannt, und ein Satz nennt n… nur, wenn er unter facts steht. Meldungen ohne Zitat.
+  // Fehlend, null und [] heissen: keine neuen Belege (wie review.py und der Zugang)
+  const refs = new Set()
+  const newFacts = item.facts ?? []
+  if (!Array.isArray(newFacts)) fail(`Geschäft ${number}: neue Belege als Liste`)
+  if (newFacts.length > MAX_NEW_FACTS) fail(`Geschäft ${number}: höchstens ${MAX_NEW_FACTS} neue Belege`)
+  for (const f of newFacts) {
+    if (!isObj(f) || Object.keys(f).some((k) => !['ref', 'field', 'quote'].includes(k)) || !isNewRef(f.ref)) {
+      fail(`Geschäft ${number}: neuer Beleg ungültig`)
+    }
+    if (refs.has(f.ref)) fail(`Geschäft ${number}: neuer Beleg ${f.ref} zweimal`)
+    refs.add(f.ref)
+    if (!SOURCE_FIELDS.includes(f.field)) fail(`Geschäft ${number}: neuer Beleg ${f.ref}: Feld unbekannt`)
+    // eslint-disable-next-line no-control-regex
+    if (typeof f.quote !== 'string' || !/[^\s\u0085\u00ad\u200b]/u.test(f.quote) || [...f.quote].length > MAX_QUOTE_CHARS || /[\u0000-\u001f\u007f]/.test(f.quote)) {
+      fail(`Geschäft ${number}: neuer Beleg ${f.ref}: Zitat leer, zu lang (höchstens ${MAX_QUOTE_CHARS} Zeichen) oder mit Steuerzeichen`)
+    }
+  }
+  const named = new Set()
+  for (const e of edits) {
+    for (const f of e.delete === true ? [] : (e.facts ?? [])) {
+      if (!NEW_REF.test(f)) continue
+      if (!refs.has(f)) fail(`Geschäft ${number}: ${KINDS[e.kind]} ${e.lang}, Satz ${e.sentence} nennt einen neuen Beleg, der im Entwurf fehlt`)
+      named.add(f)
+    }
+  }
+  for (const ref of refs) if (!named.has(ref)) fail(`Geschäft ${number}: neuer Beleg ${ref} wird von keinem Satz genannt`)
+  if (refs.size) kiLines.push(`- ${number}: ${refs.size === 1 ? '1 neuer Beleg' : `${refs.size} neue Belege`} von Hand markiert`)
   // fr und it danach neu übersetzen: Form wie im Zugang (deploy/redaktion/lib.php, translate_order)
   const tr = item.translate
   if (tr !== undefined) {

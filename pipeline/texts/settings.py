@@ -423,6 +423,17 @@ class TextSettings:
         """Höchstlänge eines Satzes aus dem Dashboard (review.max_sentence_chars)."""
         return int((self.raw.get("review") or {}).get("max_sentence_chars") or 1000)
 
+    @property
+    def max_new_facts(self) -> int:
+        """Höchstzahl neuer Belege pro Geschäft in einem Entwurf aus dem Dashboard
+        (review.max_new_facts, seit 0.20.1): Verweise n1 bis n<Zahl>."""
+        return int((self.raw.get("review") or {}).get("max_new_facts") or 30)
+
+    def field_label(self, name: str) -> str:
+        """Deutsche Bezeichnung eines Quellfelds (source.field_labels), sonst der Feldname."""
+        labels = (self.raw.get("source") or {}).get("field_labels") or {}
+        return str(labels.get(name, name))
+
     def review_text(self, section: str, key: str, default: str | None = None) -> str:
         """Deutsche Bezeichnung aus review.<section> (labels, reasons, kind_labels)."""
         value = ((self.raw.get("review") or {}).get(section) or {}).get(key)

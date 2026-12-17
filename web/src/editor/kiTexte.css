@@ -392,6 +392,39 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
 .ki-factpick label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; align-items: start; min-height: 44px; padding: 4px 0; font-size: 13px; color: var(--sec); cursor: pointer; }
 .ki-factpick input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primary); }
 .ki-factpick b { color: var(--ink); }
+.ki-factpick label.is-new { color: var(--ink); }
+.ki-newtag { display: inline-flex; margin: 0 6px; padding: 0 6px; border-radius: var(--r-pill); border: 1.5px dashed var(--open-line); color: var(--open); font: 700 11px/18px var(--font); }
+.ki-fact.is-new { border: 1.5px dashed var(--open-line); color: var(--open); }
+.ki-fromde { font-size: 14px; font-style: italic; color: var(--open); }
+
+/* Satz hinzufügen (de): Knopf unter dem letzten Satz, das Feld über die Breite aller Sprachen */
+.ki-addrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 0 2px 44px; }
+.ki-addrow .ki-hint { margin: 0; }
+.ki-srow.is-add .ki-cell.is-add, .ki-srow:has(.ki-edit.is-wide) > .ki-cell { grid-column: 2 / -1; }
+.ki-srow:has(.ki-edit.is-wide) > .ki-cell + .ki-cell { padding-top: 6px; border-top: 1px dotted var(--rule); }
+
+/* Amtlicher Text in der Bearbeitung (Panel, kein Modal): Feld für Feld, Absätze erhalten, Belege
+   unterlegt (Nummer als Zeichen, nicht im Text), Markieren mit Maus oder Finger */
+.ki-src { margin: 8px 0; padding: 10px 12px 12px; border-radius: var(--r-s); background: var(--panel); border: 1px solid var(--rule); }
+.ki-src-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.ki-src-h { margin: 0; font: 700 15px var(--font); }
+.ki-src-text { max-height: min(60vh, 560px); margin-top: 8px; overflow: auto; overscroll-behavior: contain; padding: 2px 10px 6px; border-radius: var(--r-s); background: var(--surface); border: var(--hairline); }
+.ki-src-field + .ki-src-field { border-top: var(--hairline); }
+.ki-src-fh { margin: 10px 0 4px; font: 700 13px var(--font); color: var(--sec); user-select: none; -webkit-user-select: none; }
+.ki-src-body { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: break-word; font: 16px/1.55 var(--font); color: var(--ink); cursor: text; }
+.ki-src-mark { padding: 1px 0; border-radius: 2px; background: var(--done-bg); color: var(--ink); box-shadow: inset 0 -2px 0 var(--done-line); }
+.ki-src-mark.is-new { background: var(--surface); box-shadow: inset 0 -2px 0 var(--open-line); outline: 1.5px dashed var(--open-line); outline-offset: 0; }
+.ki-src-mark[data-refs]::after { content: attr(data-refs); margin-left: 3px; padding: 0 4px; border-radius: 4px; background: var(--surface); color: var(--sec); font: 700 11px/1 var(--font); vertical-align: 2px; user-select: none; -webkit-user-select: none; }
+.ki-src-mark.is-new[data-refs]::after { color: var(--open); }
+.ki-src-act { display: grid; gap: 4px; justify-items: start; margin-top: 10px; }
+.ki-src-act .ki-hint { margin: 0; overflow-wrap: anywhere; }
+.ki-src-said { color: var(--open); font-weight: 600; }
+.ki-src-said:empty { margin: 0; }
+.ki-src-paste { margin-top: 12px; padding-top: 10px; border-top: 1px dotted var(--rule); }
+.ki-src-paste .ki-hint:first-child { margin-top: 0; }
+.ki-src-paste .ki-field { display: block; margin-top: 8px; }
+.ki-edit .ki-src-paste textarea { min-height: 64px; border: 1px solid var(--muted-line); }
+.ki-src-fl { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 700; }
 
 .ki-next { display: flex; justify-content: flex-end; margin: 0 0 18px; }
 .ki-bizfoot { margin: 6px 0 24px; padding: 12px 16px; background: var(--surface); border: var(--hairline); border-radius: var(--r-m); }
@@ -502,6 +535,7 @@ button.ki-stext:hover .ki-pen, button.ki-stext:focus-visible .ki-pen { opacity: 
     font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--sec); letter-spacing: 0.04em;
   }
   .ki-stext { width: auto; margin-left: 0; overflow: hidden; }
+  .ki-addrow { padding-left: 30px; }
 }
 @media (max-width: 719px) {
   /* Lange Knopftexte («Von Grund auf neu schreiben lassen») brechen um statt seitlich zu überlaufen */

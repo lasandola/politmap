@@ -57,6 +57,20 @@ def test_hard_checks_as_config():
     assert set(never) <= set(review["hard_checks"])
 
 
+def test_new_facts_as_config():
+    """Neue Belege im Entwurf (lib.php): Zitatlänge wie facts.quote_max_chars, Felder wie
+    source.fields plus title (die Schlüssel von source.field_labels)."""
+    lib = ROOT / "deploy" / "redaktion" / "lib.php"
+    code = f"require {json.dumps(str(lib))}; echo json_encode([MAX_QUOTE_CHARS, SOURCE_FIELDS]);"
+    result = subprocess.run([PHP, "-r", code], capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    config = yaml.safe_load((ROOT / "config" / "texts.yaml").read_text(encoding="utf-8"))
+    max_quote, fields = json.loads(result.stdout)
+    assert max_quote == config["facts"]["quote_max_chars"]
+    assert fields == ["title", *config["source"]["fields"]]
+    assert sorted(fields) == sorted(config["source"]["field_labels"])
+
+
 def totp(secret: str, at: float | None = None) -> str:
     key = base64.b32decode(secret.replace(" ", ""))
     step = int((at or time.time()) // 30)
@@ -397,6 +411,31 @@ def test_ki_dashboard(site):
     for client in (c, Client(base)):
         assert "ki-geheim" not in client.request("/redaktion/ki-texte.json")[2]
 
+    # Amtlicher Text pro Session (Belege markieren): wie ki-texte.json nur angemeldet, 404 mit
+    # Meldung ohne Datei, Session genau vier Ziffern, nie direkt als Datei
+    status, body = api(c, session, "/redaktion/api/quelle/5216")
+    assert status == 404 and "5216" in body["error"] and "Website-Lauf" in body["error"]
+    source = {
+        "generatedAt": "2026-12-17T08:00:00Z",
+        "businesses": {"20264904": {"title": "quelle-geheim"}},
+    }
+    (web / "quellen").mkdir()
+    (web / "quellen" / "5216.json").write_text(json.dumps(source), "utf-8")
+    (web / "quellen" / "52160.json").write_text(json.dumps(source), "utf-8")
+    status, headers, text = c.request("/redaktion/api/quelle/5216")
+    assert status == 200 and json.loads(text) == source
+    assert headers["Content-Type"].startswith("application/json")
+    assert "no-store" in headers["Cache-Control"]
+    assert Client(base).request("/redaktion/api/quelle/5216")[0] == 401
+    assert (
+        c.request("/redaktion/api/quelle/5216", b"{}", {"X-CSRF-Token": session["csrf"]})[0] == 405
+    )
+    for wrong in ("52160", "521", "abcd", "5216.json", "..%2F5216", "5216/x"):
+        status, _, text = c.request(f"/redaktion/api/quelle/{wrong}")
+        assert status == 404 and "quelle-geheim" not in text, wrong
+    for client in (c, Client(base)):
+        assert "quelle-geheim" not in client.request("/redaktion/quellen/5216.json")[2]
+
     # Entwurf mit KI-Texten: geprüft, abgelegt, Workflow «Inhalte» gestartet
     h = "b" * 64
     draft = {
@@ -417,9 +456,17 @@ def test_ki_dashboard(site):
                         "lang": "de",
                         "sentence": 2,
                         "text": "Ein Satz.",
-                        "facts": ["f1"],
+                        "facts": ["f1", "n1"],
                     },
                     {"kind": "teaser", "lang": "it", "sentence": 1, "delete": True},
+                ],
+                # neuer Beleg, im amtlichen Text markiert
+                "facts": [
+                    {
+                        "ref": "n1",
+                        "field": "submittedText",
+                        "quote": "Der Bundesrat wird beauftragt.",
+                    }
                 ],
                 # fr und it danach neu übersetzen (Häkchen im Dashboard)
                 "translate": {"session": 5216, "kinds": ["summary"]},
@@ -443,6 +490,13 @@ def test_ki_dashboard(site):
         wrong = {"businesses": {"20254111": {"base": h, "actions": [action]}}}
         status, body = api(c, session, "/redaktion/api/publish", wrong)
         assert status == 400 and "Übersteuern" in body["error"], body
+    assert FakeGitHub.dispatches == []
+    # Neue Belege nur mit Nennung durch einen Satz, Meldung ohne Zitat
+    wrong = json.loads(json.dumps(draft))
+    wrong["businesses"]["20254111"]["edits"][0]["facts"] = ["f1"]
+    status, body = api(c, session, "/redaktion/api/publish", wrong)
+    assert status == 400 and "keinem Satz" in body["error"], body
+    assert "Bundesrat" not in body["error"]
     assert FakeGitHub.dispatches == []
     # Übersetzen nur für Textarten mit Bearbeitung in de (teaser hat nur eine in it)
     wrong = json.loads(json.dumps(draft))

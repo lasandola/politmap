@@ -278,6 +278,48 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   nicht an: Er erscheint nach dem nächsten Website-Lauf und lässt sich dann mit «harte Regel
   übersteuern» bzw. «Übersteuern …» freigeben (ausser der Namensregel, die hat das eigene Häkchen).
   Das Bearbeitungsfeld sagt es. Satznummern zählen ab 1 im Stand der Datei, wie in den Befunden.
+- **Satz hinzufügen und Belege markieren** (Entscheid der Redaktion vom 17.12.2026, «Stelle im
+  amtlichen Text markieren»; Methode in [texte.md](texte.md)): In de hat jede Textart unter dem
+  letzten Satz «Satz hinzufügen» (nicht bei abgelehnter Textart, nicht in Geschäften ohne Datei).
+  Es öffnet dasselbe Bearbeitungsfeld für einen leeren Satz n+1; «Übernehmen» hängt ihn hinten an,
+  er steht als «neu, von Hand» da, «entfernen» bzw. «Satz entfernen» nimmt ihn weg, die übrigen
+  neuen Sätze rücken nach (lückenlos, `addedEdits`, `nextSentence`, `setEdit` in `kiModel.ts`).
+  Ein neuer Satz ist eine Bearbeitung in de wie jede andere: Er gibt de von Hand frei, und das
+  Häkchen «fr und it danach neu übersetzen» gilt auch für ihn. fr und it bietet das Dashboard nicht
+  an, sie entstehen per Übersetzung.
+  - **Geschäft ohne Text** (Zustand «ohne», etwa «nur 1 geprüfte Fakten»): Das Band oben nennt den
+    Grund und «Die KI hat hier keinen Text geschrieben. Du kannst ihn von Hand schreiben; Belege
+    markierst du im amtlichen Text.» Die drei Textarten stehen als Karten mit «fehlt» und «Satz
+    hinzufügen» in de, fr und it mit «entsteht per Übersetzung aus de»; der Kurztext sagt, dass
+    ohne ihn nichts vom Geschäft erscheint. Den Zustand der Karten rechnet das Dashboard aus dem
+    Entwurf (Satz da: «von Hand freigegeben», sonst «fehlt»; `canWrite`), die Datei liefert für
+    «ohne» keine Gründe pro Textart.
+  - **Belege:** Das Feld «Belege» zeigt die Belege des Geschäfts und die neuen Belege des Entwurfs
+    (`n1` …, «neu, von dir markiert»). «Stelle im amtlichen Text markieren» öffnet darunter (kein
+    Fenster) den amtlichen Text in de, Feld für Feld mit Bezeichnung (amtlicher Titel,
+    Ausgangslage, eingereichter Text, Begründung, Antrag des Bundesrats, Stellungnahme des
+    Bundesrats; wie `source.field_labels`, `FIELD_LABELS`), Absätze erhalten, bestehende Belege
+    unterlegt und mit ihrer ID markiert. Geladen wird er beim ersten Öffnen über
+    `GET api/quelle/<neuste Session des Geschäfts>`, danach bleibt er im Speicher; fehlt die Datei:
+    «Amtlicher Text noch nicht da (entsteht beim nächsten Website-Lauf).» Mit Maus oder Finger eine
+    Stelle innerhalb eines Feldes markieren; «Markierung als Beleg übernehmen» ist aktiv, wenn sie in
+    einem Feld liegt und 15 bis 400 Zeichen hat (kürzer nur, wenn sie das ganze Feld ist, etwa
+    «Ablehnung»); sonst sagt der Hinweis darunter, was fehlt. Der neue Beleg ist sofort angehakt.
+    Dieselbe Stelle zweimal gibt denselben Beleg; gleicht sie einem bestehenden, wird dieser
+    angehakt. Für Tastatur und Screenreader: Feld wählen und «Zitat einfügen», Enter (auch ⌘↵ bzw.
+    Ctrl+Enter) übernimmt das Zitat, nicht den Satz; geprüft mit derselben Normalisierung wie die
+    Pipeline (`normalizeQuote` in `kiModel.ts`, wie `normalize` in `pipeline/texts/source.py`:
+    Leerraum, Anführungs- und Bindestriche), ohne Treffer «Steht so nicht im <Feld>. Prüfe
+    Leerzeichen und Satzzeichen oder markiere die Stelle im Text oben.» Zeilenumbrüche im Zitat
+    werden zu einem Leerzeichen, sonst bleibt es wörtlich. Der Hinweis zur Auswahl wechselt still
+    (beschreibt den Knopf); das Ergebnis («übernommen», was fehlt) meldet ein Status, der immer da
+    ist. Eine markierte Stelle, die ein Ratsmitglied nennt, übernimmt der Workflow nie (der ganze
+    Entwurf scheitert, auch übersteuert); das Dashboard sagt es in der Bearbeitung.
+  - Neue Belege stehen pro Geschäft im Entwurf (`facts` = `[{ref, field, quote}]`, nach Nummer).
+    Sie kommen erst mit «Übernehmen» in den Entwurf; fällt die letzte Bearbeitung, die einen nennt,
+    fällt er mit (keine losen Belege, `keepFacts`). «Verwerfen» nimmt sie weg. Ob das Zitat im
+    amtlichen Text steht, prüft beim Übernehmen die Pipeline mit den Rohdaten; erst dann bekommt der
+    Beleg eine ID `f…` in der Datei.
 - **fr und it danach neu übersetzen** (Entscheid der Redaktion vom 17.12.2026, «Häkchen beim
   Speichern, vorgewählt»): Was die Redaktion in de schreibt, prüft keine KI mehr; die KI darf
   Handtexte nie sperren, fr und it prüft sie nur als Hinweis. Hat eine Textart eine Bearbeitung in
@@ -339,8 +381,14 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   die Warnung «Nicht übernommen» (ein Klick führt hin) und speichert erst mit «Trotzdem speichern»
   (Esc oder «Abbrechen» führt zurück zu «Speichern»); das Verlassen der Seite warnt. «Speichern» schickt den Entwurf an `POST api/publish` als Teil `businesses` (pro Geschäft
   `base` = Hash der Datei, `actions` mit `approve`, Sprachen und bei Bedarf `override` =
-  `{Sprache: [Regeln]}`, `reject` oder `reset`, `edits` mit Satz, Text und Belegen oder `delete`). Der
+  `{Sprache: [Regeln]}`, `reject` oder `reset`, `edits` mit Satz, Text und Belegen oder `delete`,
+  bei Bedarf `facts` mit neuen Belegen). Der
   Zugang prüft Form und Grösse (Ids, Hash, Textarten, Sprachen, Satznummer, Textlänge, Belege;
+  `facts` als Liste, leer oder `null` wie fehlend (wie `review.py`), höchstens `MAX_NEW_FACTS`
+  (`review.max_new_facts`), `ref` `n1` bis `n<MAX_NEW_FACTS>` ohne führende Null je einmal,
+  `field` aus `SOURCE_FIELDS`, `quote` nicht leer, höchstens `MAX_QUOTE_CHARS` (400) Zeichen, ohne
+  Steuerzeichen; jeder neue Beleg von einem Satz genannt, und ein Satz nennt `n…` nur, wenn er
+  unter `facts` steht; `new_facts`, Meldungen ohne Zitat;
   `override` nur bei `approve`, als nicht leeres Objekt, jede Sprache unter `languages` derselben
   Aktion, jede Liste nicht leer, jede Regel aus `HARD_CHECKS` in `deploy/redaktion/lib.php`, nie
   eine aus `NOT_OVERRIDABLE`, und je Sprache einmal; `translate` nur mit `session` 1000 bis 9999
@@ -350,8 +398,11 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   im Zugang (wie `KINDS` und `LANGS`), nicht aus `ki-texte.json` gelesen, damit die Prüfung auch ohne
   oder mit veralteter Dashboard-Datei gleich bleibt; `tests/test_redaktion.py` vergleicht sie mit
   `review.hard_checks` ohne `review.not_overridable` bzw. mit `review.not_overridable` in
-  `config/texts.yaml`, `tests/redaktion_test.php` `NOT_OVERRIDABLE` mit `NO_OVERRIDE` in
-  `kiModel.ts`. Das Dashboard schickt im `override` nur Regeln mit aktuellem hartem Befund (und
+  `config/texts.yaml` (`MAX_QUOTE_CHARS` und `SOURCE_FIELDS` mit `facts.quote_max_chars` und
+  `source.fields`), `tests/redaktion_test.php` `NOT_OVERRIDABLE` mit `NO_OVERRIDE` in
+  `kiModel.ts` (ebenso die Grenzen und Felder neuer Belege). Ob neue Sätze lückenlos hinten
+  anhängen, kann der Zugang nicht prüfen (er kennt die Zahl der Sätze nicht); das tun
+  `apply-draft.mjs` und die Pipeline. Das Dashboard schickt im `override` nur Regeln mit aktuellem hartem Befund (und
   `person_name` über «Namensregel übersteuern»); die Pipeline behält beim Übernehmen ohnehin nur
   Übersteuern einer Regel, die dann einen Befund fail für diese Textart und Sprache hat. Wartet schon eine Übernahme «Inhalte», startet der Zugang nichts (409, ein neuer Start
   verdrängte sie still); der Editor behält Entwurf bzw. Änderungen und zeigt die Meldung. Das gilt auch
@@ -379,8 +430,14 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
   geändert. Die Zusammenfassung des Laufs nennt neue harte Befunde und die übersteuerten Regeln; der
   Commit nennt nur Nummer, Textart, Aktion, Sprache, Satznummer und übersteuerte Regeln
   (`web/scripts/apply-draft.mjs`, z. B. «26.4901: Zusammenfassung freigegeben (de, fr), übersteuert
-  fr: sentence_without_fact»), nie Satztext. `apply-draft.mjs` lehnt ein Übersteuern von
-  `missing_text` oder `quote_not_found` ab, bevor eine Datei geschrieben wird. Namen prüft es
+  fr: sentence_without_fact», «26.4904: Kurztext de, Satz 1 neu», «26.4904: 2 neue Belege von Hand
+  markiert»), nie Satztext oder Zitat. `apply-draft.mjs` lehnt ein Übersteuern von
+  `missing_text` oder `quote_not_found` ab, bevor eine Datei geschrieben wird, ebenso neue Belege
+  in falscher Form (wie der Zugang) und neue Sätze, die nicht lückenlos hinten anhängen oder
+  gelöscht werden (die Zahl der Sätze zählt es zeilenweise aus der Datei auf main, ohne
+  YAML-Parser; leere Textarten `[]`, leere Sprachen `{}`, `null` und `texts: {}` zählen als 0
+  Sätze, Probe mit Ausgaben von `store.dump` in `web/scripts/fixtures/store/`; eine andere Form
+  der Datei bricht ab, statt zu raten). Namen prüft es
   nicht (es hat keine Rohdaten, die lädt der Job erst danach); das tut `pipeline.texts
   apply-draft` und lehnt dann den ganzen Entwurf ab, ohne Satztext und ohne Namen, mit dem Grund in
   der Zusammenfassung des Laufs (im Dashboard steht «Inhalte» unter «Letzte Läufe» als
@@ -454,6 +511,9 @@ Entwurf in `kiModel.ts` (Probe `web/scripts/ki-model.test.mjs`).
 - **Lokal:** `npm run editor`, dann <http://localhost:5174/de/ki-texte/>. Daten aus der Datei in der
   Umgebungsvariable `KI_TEXTE` (z. B. `KI_TEXTE=/pfad/ki-texte.json npm run editor`), sonst
   `web/.ki-texte.json` (nicht im Git), sonst die erfundenen Testdaten `web/scripts/fixtures/ki-texte.json`.
+  Den amtlichen Text (`api/quelle/<session>`) liest der lokale Server aus dem Ordner in `QUELLEN`,
+  sonst `web/.quellen/` (nicht im Git, etwa aus `python -m pipeline.texts dashboard … --sources
+  web/.quellen`), sonst `web/scripts/fixtures/quellen/` (erfunden, zu den Testdaten).
   Speichern und Laufknöpfe sind lokal nur ein Trockenlauf: nichts an GitHub, keine Kosten; der Entwurf
   liegt danach zum Nachprüfen im temporären Ordner (`politmap-ki-entwurf.json`).
 - **Sicherheit:** wie bei den Seitentexten. Das Token des Zugangs konnte schon vorher jeden Workflow

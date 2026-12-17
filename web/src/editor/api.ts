@@ -45,6 +45,37 @@ export async function loadKiTexte(): Promise<unknown> {
   return call<unknown>('ki-texte', null)
 }
 
+// Amtlicher Text einer Session (`monitor texts dashboard --sources`, Spec Handtext 1): pro Geschäft
+// die Felder in de, nur angemeldet. Ein Geschäft steht in der Datei seiner neusten Session. Einmal
+// pro Session und Seitenaufruf geladen, danach aus dem Speicher; fehlt die Datei, sagt es missing.
+export interface SourceFile {
+  generatedAt: string | null
+  businesses: Record<string, Record<string, string>>
+}
+export type SourceResult = { ok: true; file: SourceFile } | { ok: false; missing: boolean; error: string }
+const sources = new Map<number, Promise<SourceResult>>()
+export function loadSource(session: number): Promise<SourceResult> {
+  const known = sources.get(session)
+  if (known) return known
+  const p = (async (): Promise<SourceResult> => {
+    try {
+      const res = await fetch(`${base}/quelle/${session}`, { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      const json = (await res.json().catch(() => null)) as { error?: string; generatedAt?: unknown; businesses?: unknown } | null
+      if (res.status === 404) return { ok: false, missing: true, error: json?.error ?? 'fehlt' }
+      if (!res.ok || !json || typeof json.businesses !== 'object' || !json.businesses) return { ok: false, missing: false, error: json?.error ?? `Fehler ${res.status}` }
+      return { ok: true, file: { generatedAt: typeof json.generatedAt === 'string' ? json.generatedAt : null, businesses: json.businesses as SourceFile['businesses'] } }
+    } catch (e) {
+      return { ok: false, missing: false, error: e instanceof Error ? e.message : String(e) }
+    }
+  })()
+  // Ein Fehler ausser «fehlt» bleibt nicht im Speicher: nächstes Öffnen versucht es neu
+  p.then((r) => {
+    if (!r.ok && !r.missing) sources.delete(session)
+  })
+  sources.set(session, p)
+  return p
+}
+
 // Freigaben, Ablehnungen und Bearbeitungen: Entwurf aus businessesDraft (draft.ts), Basis = fileHash
 export async function publishBusinesses(session: Session | null, body: BusinessesDraft): Promise<{ message: string }> {
   const res = await call<{ message?: string }>('publish', session, body)

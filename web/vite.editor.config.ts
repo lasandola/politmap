@@ -24,6 +24,15 @@ function kiTexteFile(): string {
   return existsSync(local) ? local : join(import.meta.dirname, 'scripts', 'fixtures', 'ki-texte.json')
 }
 
+// Amtlicher Text pro Session (Format wie `monitor texts dashboard --sources`): Ordner aus der
+// Umgebung QUELLEN, sonst web/.quellen/ (nicht im Git), sonst die erfundenen Testdaten.
+function sourcesDir(): string {
+  const env = process.env.QUELLEN
+  if (env) return resolve(env)
+  const local = join(import.meta.dirname, '.quellen')
+  return existsSync(local) ? local : join(import.meta.dirname, 'scripts', 'fixtures', 'quellen')
+}
+
 function sendJson(res: ServerResponse, status: number, body: unknown) {
   res.statusCode = status
   res.setHeader('Content-Type', 'application/json')
@@ -73,6 +82,17 @@ function localApi(): Plugin {
           } catch (e) {
             sendJson(res, 404, { error: `Datei für KI-Texte nicht lesbar (${String(e)})` })
           }
+          return
+        }
+        const quelle = /^\/api\/quelle\/([0-9]{4})$/.exec(url)
+        if (quelle && req.method === 'GET') {
+          const file = join(sourcesDir(), `${quelle[1]}.json`)
+          if (!existsSync(file)) {
+            sendJson(res, 404, { error: `Noch kein amtlicher Text für Session ${quelle[1]}: entsteht beim nächsten Website-Lauf.` })
+            return
+          }
+          res.setHeader('Content-Type', 'application/json')
+          res.end(readFileSync(file))
           return
         }
         if (url === '/api/status' && req.method === 'GET') {

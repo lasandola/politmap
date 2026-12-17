@@ -14,6 +14,12 @@ nicht als übersteuert, und kinds[K].fullName nennt die Sprachen (nie den Namen)
 Seit 0.19.4 nennt kinds[K].handLanguages die gültig von Hand freigegebenen Sprachen
 (checks.hand_languages) und kinds[K].translateDue die Sprachen, die ein Lauf mit
 --translate K jetzt neu übersetzen würde (checks.translate_due, dieselbe Regel wie der Lauf).
+
+Seit 0.20.1 schreibt --sources <Ordner> (nur mit --raw) zusätzlich den amtlichen Text zum
+Markieren von Belegen: pro Session <session>.json mit generatedAt, fieldLabels und businesses
+(ID -> Feld -> Text aus source.fields["de"], wie ihn quote_not_found prüft). Nur Geschäfte mit
+Datei, jedes einmal in seiner neusten Session (max(sessions) des Eintrags), Felder in der Folge
+title und source.fields, leere weg. Die Quellen lädt build ohnehin (load_sources), einmal.
 """
 
 import json
@@ -46,6 +52,7 @@ from .checks import (
 from .settings import TEXT_KINDS, TextSettings
 from .source import (
     BUSINESS_URL,
+    BusinessSource,
     business_ids,
     find_snapshots,
     load_sources,
@@ -69,6 +76,7 @@ HISTORY = {
     "reset": "Eingriff aufgehoben",
     "regenerated": "von Grund auf neu geschrieben",
     "translated": "neu übersetzt",
+    "hand_text": "von Hand geschrieben",
 }
 
 
@@ -332,6 +340,11 @@ def _history(record: dict, settings: TextSettings) -> list[dict]:
             detail += f": {', '.join(x['languages'])}"
         if x.get("sentences"):
             detail += f", Satz {', '.join(str(n) for n in x['sentences'])}"
+        # Neue Belege einer Bearbeitung (seit 0.20.1, Stelle im amtlichen Text markiert)
+        new_facts = x.get("facts")
+        if isinstance(new_facts, list) and new_facts:
+            n = len(new_facts)
+            detail += f" · {n} {'neuer Beleg' if n == 1 else 'neue Belege'} von Hand markiert"
         # Nie übersteuerbare Regeln (review.not_overridable) nennt der Verlauf nicht: Sie hatten
         # keine Wirkung, auch wenn eine alte oder von Hand geänderte Datei sie aufführt
         over = x.get("overridden")
@@ -535,6 +548,58 @@ def build(
     now: datetime | None = None,
 ) -> dict:
     """Inhalt der Dashboard-Datei (docs/texte.md, «Dashboard-Daten»)."""
+    return build_with_sources(settings, export, raw, content, legislature, commit, now)[0]
+
+
+def source_files(
+    businesses: list[dict], sources: dict[int, BusinessSource], settings: TextSettings, stamp: str
+) -> dict[int, dict]:
+    """Amtlicher Text für das Markieren von Belegen (seit 0.20.1, --sources): Session -> Inhalt
+    von <session>.json. Nur Einträge mit Datei (file) und Quelle aus den Rohdaten, jeder in
+    seiner neusten Session (max(sessions)), nach ID; pro Geschäft die Felder aus
+    source.fields["de"] in der Folge title und source.fields, unverändert (das ganze Feld), leere
+    weg. fieldLabels: deutsche Bezeichnungen (source.field_labels, sonst der Schlüssel)."""
+    names = ["title", *settings.source_fields]
+    labels = {name: settings.field_label(name) for name in names}
+    out: dict[int, dict] = {}
+    for b in sorted(businesses, key=lambda x: x["id"]):
+        src = sources.get(b["id"])
+        if not b.get("file") or src is None or not b.get("sessions"):
+            continue
+        texts = src.fields.get("de") or {}
+        fields = {name: texts[name] for name in names if texts.get(name)}
+        if not fields:
+            continue
+        session = max(b["sessions"])
+        item = out.setdefault(
+            session, {"generatedAt": stamp, "fieldLabels": labels, "businesses": {}}
+        )
+        item["businesses"][str(b["id"])] = fields
+    return dict(sorted(out.items()))
+
+
+def write_sources(files: dict[int, dict], folder: Path) -> list[Path]:
+    """Schreibt <Ordner>/<session>.json je Session (kompakt, UTF-8)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for session, data in sorted(files.items()):
+        path = folder / f"{session}.json"
+        write(data, path)
+        paths.append(path)
+    return paths
+
+
+def build_with_sources(
+    settings: TextSettings,
+    export: Path | None,
+    raw: Path | None = None,
+    content: Path | None = None,
+    legislature: int | None = None,
+    commit: str | None = None,
+    now: datetime | None = None,
+) -> tuple[dict, dict[int, dict]]:
+    """Dashboard-Datei (build) und amtlicher Text pro Session (source_files), aus denselben
+    einmal geladenen Quellen. Ohne Rohdaten ist der zweite Teil leer."""
     content = content or store.CONTENT
     snapshots = find_snapshots(raw) if raw is not None else []
     records = {int(r["id"]): (p, r) for p, r in store.all_records(content)}
@@ -582,8 +647,9 @@ def build(
         key=lambda x: (ORDER[x["state"]], -max(x["sessions"]), _number_key(x["number"]), x["id"])
     )
     stamp = (now or datetime.now(UTC)).replace(microsecond=0)
-    return {
-        "generatedAt": stamp.isoformat().replace("+00:00", "Z"),
+    generated = stamp.isoformat().replace("+00:00", "Z")
+    data = {
+        "generatedAt": generated,
         "commit": commit if commit is not None else git_commit(),
         "configVersion": settings.version,
         "sessions": {str(k): v for k, v in sorted(catalog.sessions.items())},
@@ -592,6 +658,7 @@ def build(
         "notOverridable": list(settings.not_overridable),
         "businesses": businesses,
     }
+    return data, source_files(businesses, sources, settings, generated)
 
 
 def write(data: dict, out: Path) -> None:

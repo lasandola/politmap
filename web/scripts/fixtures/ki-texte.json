@@ -1410,8 +1410,123 @@
         }
       },
       "texts": {},
-      "facts": {},
-      "findings": [],
+      "facts": {
+        "f1": {
+          "quote": "Der Bundesrat wird beauftragt, die Einfuhr von Ersatzteilen für Landmaschinen von den Zöllen zu befreien.",
+          "field": "submittedText",
+          "lang": "de"
+        }
+      },
+      "findings": [
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "de",
+          "kind": "teaser",
+          "sentence": null,
+          "detail": "Text fehlt"
+        },
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "de",
+          "kind": "summary",
+          "sentence": null,
+          "detail": "Text fehlt"
+        },
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "de",
+          "kind": "summaryEasy",
+          "sentence": null,
+          "detail": "Text fehlt"
+        },
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "fr",
+          "kind": "teaser",
+          "sentence": null,
+          "detail": "Text fehlt"
+        },
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "fr",
+          "kind": "summary",
+          "sentence": null,
+          "detail": "Text fehlt"
+        },
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "fr",
+          "kind": "summaryEasy",
+          "sentence": null,
+          "detail": "Text fehlt"
+        },
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "it",
+          "kind": "teaser",
+          "sentence": null,
+          "detail": "Text fehlt"
+        },
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "it",
+          "kind": "summary",
+          "sentence": null,
+          "detail": "Text fehlt"
+        },
+        {
+          "check": "missing_text",
+          "label": "Text fehlt",
+          "level": "fail",
+          "hard": true,
+          "overridden": false,
+          "source": "regel",
+          "lang": "it",
+          "kind": "summaryEasy",
+          "sentence": null,
+          "detail": "Text fehlt"
+        }
+      ],
       "review": {
         "status": "unreviewed",
         "date": null,

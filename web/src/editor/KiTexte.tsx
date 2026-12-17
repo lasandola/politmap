@@ -1,5 +1,5 @@
 import { type ReactNode, type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { type RunsResponse, type Session, loadKiTexte, loadRuns, publishBusinesses, startRun } from './api'
+import { type RunsResponse, type Session, type SourceResult, loadKiTexte, loadRuns, loadSource, publishBusinesses, startRun } from './api'
 import { businessesDraft } from './draft'
 import {
   type ApproveOption,
@@ -12,6 +12,7 @@ import {
   type Kind,
   type KindState,
   type Lang,
+  type Mark,
   type OpenEdit,
   type RunInfo,
   type RunKind,
@@ -19,11 +20,13 @@ import {
   type ShownSentence,
   type UndoStep,
   ACTION_LABEL,
+  ADD_SENTENCE,
   FULL_NAME,
   GROUPS,
   KINDS,
   KIND_LABEL,
   LANGS,
+  MAX_NEW_FACTS,
   MAX_TRANSLATE,
   NAME_CHECK,
   NO_OVERRIDE,
@@ -34,6 +37,7 @@ import {
   TRANSLATE_LABEL,
   TRANSLATE_SHORT,
   adoptRun,
+  addedEdits,
   allDeleted,
   approveAll,
   approveAllLangs,
@@ -43,16 +47,23 @@ import {
   canOverride,
   canRegenerate,
   canRegenerateKind,
+  canWrite,
+  cleanQuote,
   clearAction,
   clearEdit,
   clearKind,
   counts,
   draftAction,
   draftEdits,
+  draftFacts,
   draftOverride,
   draftSize,
   dropFromUndo,
+  factOf,
+  fieldIn,
+  fieldLabel,
   filterList,
+  findQuote,
   findingLabel,
   fullNameHint,
   fullNameIn,
@@ -60,6 +71,8 @@ import {
   handValid,
   inSession,
   intervention,
+  isMarkKey,
+  keptSentences,
   kindDraftText,
   kindMode,
   kindsRejected,
@@ -68,11 +81,17 @@ import {
   langOn,
   legislatureText,
   looseEdits,
+  markRefs,
+  matchFact,
+  newestSession,
+  nextSentence,
   normalize,
+  normalizeQuote,
   openKey,
   overrideText,
   overriddenIn,
   percent,
+  quoteProblem,
   reasonOptions,
   rejectWhole,
   resetWhole,
@@ -88,6 +107,7 @@ import {
   scopeOf,
   scopeOptions,
   sentenceFindings,
+  sentencesOf,
   sessionIds,
   setAction,
   setEdit,
@@ -95,6 +115,7 @@ import {
   setLang,
   setTranslate,
   shownSentences,
+  sourceFields,
   translateCount,
   translateKeeps,
   translateOffered,
@@ -219,7 +240,7 @@ interface RunLock {
 
 // --- Zeichen ------------------------------------------------------------------------------------
 
-type IconName = 'check' | 'cross' | 'bang' | 'dash' | 'ring' | 'undo' | 'pen' | 'left' | 'right' | 'draft'
+type IconName = 'check' | 'cross' | 'bang' | 'dash' | 'ring' | 'undo' | 'pen' | 'left' | 'right' | 'draft' | 'plus' | 'mark'
 const ICON: Record<IconName, ReactNode> = {
   check: <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />,
   cross: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />,
@@ -238,6 +259,13 @@ const ICON: Record<IconName, ReactNode> = {
     </>
   ),
   pen: <path d="M4 20l1-4L16 5l3 3L8 19z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />,
+  plus: <path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />,
+  mark: (
+    <>
+      <path d="M5 19h14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M8 15l1-3.5L15.5 5 18 7.5 11.5 14z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+    </>
+  ),
   left: <path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />,
   right: <path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />,
   draft: (
@@ -387,7 +415,8 @@ export function KiTexte(props: KiTexteProps) {
   const loose: LooseItem[] = [
     ...looseList.flatMap((e) => {
       const b = byId(e.id)
-      return b ? [{ key: openKey(e), b, kind: e.kind, text: `${KIND_LABEL[e.kind]} ${e.lang}, Satz ${e.n}: Bearbeitung nicht übernommen`, target: `ki-ta-${openKey(e)}` }] : []
+      const what = e.n === ADD_SENTENCE ? 'neuer Satz nicht übernommen' : `Satz ${e.n}: Bearbeitung nicht übernommen`
+      return b ? [{ key: openKey(e), b, kind: e.kind, text: `${KIND_LABEL[e.kind]} ${e.lang}, ${what}`, target: `ki-ta-${openKey(e)}` }] : []
     }),
     ...(overOpen && byId(overOpen.split(':')[0])
       ? [{ key: overOpen, b: byId(overOpen.split(':')[0]) as Business, kind: overOpen.split(':')[1] as Kind, text: `${KIND_LABEL[overOpen.split(':')[1] as Kind]} ${overOpen.split(':')[2]}: Übersteuern nicht bestätigt`, target: `ki-oy-${overOpen}` }]
@@ -766,23 +795,40 @@ export function KiTexte(props: KiTexteProps) {
       const e: OpenEdit = { id: b.id, kind: k, lang: l, n: s.n, text: s.text, facts: [...s.facts] }
       setEditing((x) => ({ ...x, [openKey(e)]: x[openKey(e)] ?? e }))
     },
+    // «Satz hinzufügen» (nur de): leeres Feld unter dem letzten Satz, Nummer erst beim Übernehmen
+    addSentence: (b, k) => {
+      const e: OpenEdit = { id: b.id, kind: k, lang: 'de', n: ADD_SENTENCE, text: '', facts: [] }
+      setEditing((x) => ({ ...x, [openKey(e)]: x[openKey(e)] ?? e }))
+    },
     changeEdit: (e) => setEditing((x) => ({ ...x, [openKey(e)]: e })),
     cancelEdit: (e) => {
       setEditing((x) => without(x, openKey(e)))
-      focusLater(`ki-s-${openKey(e)}`)
+      focusLater(e.n === ADD_SENTENCE ? addId(e.id, e.kind) : `ki-s-${openKey(e)}`)
     },
     commitEdit: (b, e) => {
       const text = e.text.replace(/\s+/g, ' ').trim()
       setEditing((x) => without(x, openKey(e)))
+      const n = e.n === ADD_SENTENCE ? nextSentence(draft, b, e.kind, e.lang) : e.n
       if (text) {
-        const next = setEdit(draft, b, { kind: e.kind, lang: e.lang, sentence: e.n, text, facts: e.facts })
-        change(`Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} bearbeitet, ${e.lang} damit freigegeben (im Entwurf)${trNote(next, b, e.kind)}`, () => next)
+        const isNew = n > sentencesOf(b, e.kind, e.lang).length
+        const before = draftFacts(draft, b).map((x) => x.ref)
+        const next = setEdit(draft, b, { kind: e.kind, lang: e.lang, sentence: n, text, facts: e.facts }, e.marks ?? [])
+        const fresh = draftFacts(next, b)
+          .map((x) => x.ref)
+          .filter((r) => !before.includes(r))
+        const facts = fresh.length ? ` · ${plural(fresh.length, 'neuer Beleg', 'neue Belege')} ${fresh.join(', ')}` : ''
+        change(`${isNew ? 'Neuer Satz' : 'Satz'} ${n} (${e.lang}) ${KIND_GEN[e.kind]} ${isNew ? 'hinzugefügt' : 'bearbeitet'}, ${e.lang} damit freigegeben (im Entwurf)${facts}${trNote(next, b, e.kind)}`, () => next)
       }
-      focusLater(`ki-s-${openKey(e)}`)
+      focusLater(`ki-s-${openKey({ ...e, n })}`, addId(e.id, e.kind))
     },
     deleteSentence: (b, e) => {
       setEditing((x) => without(x, openKey(e)))
       const next = setEdit(draft, b, { kind: e.kind, lang: e.lang, sentence: e.n, delete: true })
+      if (e.n > sentencesOf(b, e.kind, e.lang).length) {
+        change(`Neuer Satz ${e.n} (${e.lang}) ${KIND_GEN[e.kind]} entfernt (im Entwurf)${trNote(next, b, e.kind)}`, () => next)
+        focusLater(addId(e.id, e.kind))
+        return
+      }
       // Letzter Satz: Ohne Satz erscheint die Textart in keiner Sprache; die Sprache fällt aus der Freigabe
       const empty = allDeleted(next, b, e.kind, e.lang)
       const out = empty && langOn(draft, b, e.kind, e.lang) ? ', aus der Freigabe genommen' : ''
@@ -794,8 +840,9 @@ export function KiTexte(props: KiTexteProps) {
     },
     clearEdit: (b, k, l, n) => {
       const next = clearEdit(draft, b, { kind: k, lang: l, sentence: n })
-      change(`Bearbeitung von Satz ${n} (${l}) ${KIND_GEN[k]} zurückgenommen${trNote(next, b, k)}`, () => next)
-      focusLater(`ki-s-${openKey({ id: b.id, kind: k, lang: l, n })}`)
+      const isNew = n > sentencesOf(b, k, l).length
+      change(`${isNew ? `Neuer Satz ${n} (${l}) ${KIND_GEN[k]} entfernt` : `Bearbeitung von Satz ${n} (${l}) ${KIND_GEN[k]} zurückgenommen`}${trNote(next, b, k)}`, () => next)
+      focusLater(`ki-s-${openKey({ id: b.id, kind: k, lang: l, n })}`, addId(b.id, k))
     },
     toggleFacts: (b, k) => setShowFacts((x) => ({ ...x, [`${b.id}:${k}`]: !x[`${b.id}:${k}`] })),
     askWhole: () => setAskWhole(true),
@@ -1110,6 +1157,9 @@ export function KiTexte(props: KiTexteProps) {
   )
 }
 
+// Knopf «Satz hinzufügen» einer Textart (Fokus nach Abbrechen oder Entfernen)
+const addId = (id: number, kind: Kind) => `ki-add-${id}-${kind}`
+
 function without<T>(x: Record<string, T>, key: string): Record<string, T> {
   const out = { ...x }
   delete out[key]
@@ -1148,6 +1198,7 @@ interface Ctl {
   editOverride: (b: Business, k: Kind, l: Lang, checks: string[], on: boolean, name: boolean) => void
   setTranslate: (b: Business, k: Kind, on: boolean) => void
   startEdit: (b: Business, k: Kind, l: Lang, s: ShownSentence) => void
+  addSentence: (b: Business, k: Kind) => void
   changeEdit: (e: OpenEdit) => void
   cancelEdit: (e: OpenEdit) => void
   commitEdit: (b: Business, e: OpenEdit) => void
@@ -1186,13 +1237,14 @@ function Bar({ counts: c, total }: { counts: Record<string, number>; total: numb
 // --- Liste als Leiste ---------------------------------------------------------------------------
 
 function Marks({ b, draft }: { b: Business; draft: Draft }) {
-  if (b.state === 'ohne' || b.state === 'offen') return <Pill state={b.kinds.teaser.state} />
+  // Ohne Text: der Zustand des Geschäfts; im Zustand «ohne» mit Sätzen von Hand im Entwurf die Marken
+  if ((b.state === 'ohne' && !(String(b.id) in draft)) || b.state === 'offen') return <Pill state={b.kinds.teaser.state} />
   return (
     <span className="ki-marks">
       {KINDS.map((k) => {
         const mode = kindMode(draft, b, k)
-        const st = mode === 'approve' ? 'hand' : mode === 'reject' ? 'abgelehnt' : mode === 'reset' ? 'reset' : b.kinds[k].state
-        const text = mode ? `im Entwurf ${kindDraftText(draft, b, k, {}) ?? ''}` : STATE_LABEL[b.kinds[k].state]
+        const st = mode === 'approve' ? 'hand' : mode === 'reject' ? 'abgelehnt' : mode === 'reset' ? 'reset' : fileState(b, k)
+        const text = mode ? `im Entwurf ${kindDraftText(draft, b, k, {}) ?? ''}` : STATE_LABEL[fileState(b, k)]
         return (
           <span key={k} className={`ki-mk ki-s-${st}${mode ? ' is-draft' : ''}`}>
             <span aria-hidden="true">{KIND_SHORT[k]}</span>
@@ -1476,6 +1528,9 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
   const trKinds = tr ? tr.kinds.map((k) => `«${KIND_LABEL[k]}»`).join(', ') : ''
   const frozen = !!submittedAt || !!tr
   const acting = canAct(b) && !frozen && !runAt
+  // Sätze von Hand schreiben: auch im Zustand «ohne» (zu wenig amtlicher Text, Spec Handtext 4)
+  const writing = canWrite(b) && !frozen && !runAt
+  const handText = b.state === 'ohne' && canWrite(b)
   const inDraft = String(b.id) in draft
   const whole = wholeInDraft(draft, b)
   const fileRejected = kindsRejected(b)
@@ -1513,6 +1568,8 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
     ) : null
   const regen = canRegenerate(b) || KINDS.some((k) => canRegenerateKind(b, k))
   const textual = b.state !== 'offen' && b.state !== 'ohne'
+  // Karten der Textarten: mit Text, oder ohne Text zum Schreiben von Hand
+  const cards = textual || handText
 
   return (
     <article className="ki-bizin" aria-labelledby="ki-biz-h">
@@ -1597,7 +1654,12 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
         )}
         {b.error && (
           <div className="ki-strip is-info">
-            <p>{b.error}. Die Pipeline schreibt keinen Text, damit sie nichts dazuerfinden muss.</p>
+            <p>
+              {b.error}.{' '}
+              {handText
+                ? 'Die KI hat hier keinen Text geschrieben. Du kannst ihn von Hand schreiben; Belege markierst du im amtlichen Text.'
+                : 'Die Pipeline schreibt keinen Text, damit sie nichts dazuerfinden muss.'}
+            </p>
           </div>
         )}
         {whole && (
@@ -1656,7 +1718,7 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
           </div>
         )}
         <span className="ki-whole-m">{wholeBtn('ki-whole-btn-m')}</span>
-        {textual && (
+        {cards && (
           <nav className="ki-jump" aria-label="Textarten">
             {KINDS.map((k, i) => {
               const mode = kindMode(draft, b, k)
@@ -1674,7 +1736,7 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
                   {mode ? (
                     <DraftPill reject={mode === 'reject'}>Entwurf: {mode === 'approve' ? 'freigegeben' : mode === 'reject' ? 'abgelehnt' : 'aufgehoben'}</DraftPill>
                   ) : (
-                    <Pill state={b.kinds[k].state} />
+                    <Pill state={fileState(b, k)} />
                   )}
                 </a>
               )
@@ -1700,7 +1762,7 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
           />
         </div>
       ) : (
-        textual && KINDS.map((k) => <KindCard key={k} b={b} kind={k} ctl={ctl} acting={acting} collapsed={collapsed} frozen={frozen} />)
+        cards && KINDS.map((k) => <KindCard key={k} b={b} kind={k} ctl={ctl} acting={acting} writing={writing} collapsed={collapsed} frozen={frozen} />)
       )}
 
       {next && (
@@ -1761,7 +1823,14 @@ function Biz({ b, ctl, prev, next, narrow, submittedAt }: { b: Business; ctl: Ct
 
 // --- Karte pro Textart ----------------------------------------------------------------------------
 
-function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; kind: Kind; ctl: Ctl; acting: boolean; collapsed: boolean; frozen: boolean }) {
+// Zustand der Textart in der Datei, für die Anzeige: im Zustand «ohne» hat keine Textart einen Satz
+// («fehlt»); was der Entwurf daraus macht, sagt der Zustand im Entwurf daneben
+function fileState(b: Business, kind: Kind, lang?: Lang): KindState {
+  if (b.state === 'ohne') return 'fehlt'
+  return lang ? b.kinds[kind].langs[lang] : b.kinds[kind].state
+}
+
+function KindCard({ b, kind, ctl, acting, writing, collapsed, frozen }: { b: Business; kind: Kind; ctl: Ctl; acting: boolean; writing: boolean; collapsed: boolean; frozen: boolean }) {
   const { data, draft, labels } = ctl
   const k = b.kinds[kind]
   const label = KIND_LABEL[kind]
@@ -1785,8 +1854,15 @@ function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; ki
   if (k.online === true) notes.push('auf der Website')
   if (k.online === false && (k.state === 'freigegeben' || k.state === 'hand')) notes.push('noch nicht auf der Website')
   const rows = Math.max(0, ...LANGS.map((l) => shownSentences(draft, b, kind, l).length))
-  // Bearbeiten im Satz: nicht bei abgelehnter Textart (Datei oder Entwurf) und nicht bei Aufheben
-  const editable = acting && rk?.status !== 'rejected' && mode !== 'reject' && mode !== 'reset'
+  // Bearbeiten im Satz und «Satz hinzufügen» (de): nicht bei abgelehnter Textart (Datei oder
+  // Entwurf) und nicht bei Aufheben; im Zustand «ohne» nur so (writing ohne acting)
+  const editable = writing && rk?.status !== 'rejected' && mode !== 'reject' && mode !== 'reset'
+  const adding = editable ? (ctl.editing[openKey({ id: b.id, kind, lang: 'de', n: ADD_SENTENCE })] ?? null) : null
+  const addN = nextSentence(draft, b, kind, 'de')
+  // Zeilen mit neuem Satz in de: fr und it entstehen per Übersetzung
+  const deAdded = new Set(addedEdits(draft, b, kind, 'de').map((e) => e.sentence))
+  const trOn = translateOn(draft, b, kind)
+  const noTeaser = kind === 'teaser' && editable && keptSentences(draft, b, kind, 'de') === 0
   const factsOpen = !!ctl.showFacts[`${b.id}:${kind}`]
   const rw = rewriteOption(b, kind, labels)
   // fr bzw. it stehen noch auf einer älteren deutschen Fassung (kinds[K].translateDue), etwa nach
@@ -1807,7 +1883,7 @@ function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; ki
             {label}
           </h3>
           <div className="ki-st">
-            <Pill state={k.state} />
+            <Pill state={fileState(b, kind)} />
             {mode && dtext && (
               <>
                 <span className="ki-arrow" aria-hidden="true">
@@ -1827,9 +1903,9 @@ function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; ki
             </p>
           )}
         </div>
-        {acting && !collapsed && (
+        {(acting || (writing && mode)) && !collapsed && (
           <div className="ki-kcard-act">
-            {mode !== 'reject' && mode !== 'reset' && allLangs.length > 0 && (
+            {acting && mode !== 'reject' && mode !== 'reset' && allLangs.length > 0 && (
               <button type="button" id={`ki-aa-${kind}`} className="ki-btn ki-primary" onClick={() => ctl.approveAll(b, kind)}>
                 <Icon name="check" />
                 {allLangs.length === LANGS.length ? 'Alle freigeben' : `Freigeben: ${langList(allLangs)}`}
@@ -1842,13 +1918,13 @@ function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; ki
                 Rückgängig<span className="ki-sr"> ({label} aus dem Entwurf nehmen)</span>
               </button>
             )}
-            {mode !== 'reject' && mode !== 'reset' && rk?.status !== 'rejected' && (
+            {acting && mode !== 'reject' && mode !== 'reset' && rk?.status !== 'rejected' && (
               <button type="button" id={`ki-rj-${kind}`} className="ki-btn ki-danger" onClick={() => ctl.reject(b, kind)}>
                 <Icon name="cross" />
                 Ablehnen<span className="ki-sr"> ({label})</span>
               </button>
             )}
-            {rk && mode !== 'reset' && mode !== 'reject' && (
+            {acting && rk && mode !== 'reset' && mode !== 'reject' && (
               <button type="button" className="ki-btn" onClick={() => ctl.reset(b, kind)}>
                 Eingriff aufheben<span className="ki-sr"> ({label})</span>
               </button>
@@ -1876,15 +1952,20 @@ function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; ki
           )}
           {acting && mode !== 'reject' && mode !== 'reset' && kindBlocked && <p className="ki-small ki-warn">{kindBlocked}</p>}
           {acting && mode !== 'reject' && mode !== 'reset' && named && <p className="ki-small ki-warn">{named}</p>}
-          {rows > 0 || LANGS.some((l) => opts[l].hard.length) ? (
+          {noTeaser && (
+            <p className="ki-small ki-warn">
+              Ohne Kurztext erscheint vom Geschäft nichts auf der Website, auch nicht Zusammenfassung und Einfache Sprache. Zuerst den Kurztext schreiben.
+            </p>
+          )}
+          {rows > 0 || editable || LANGS.some((l) => opts[l].hard.length) ? (
             <>
               <div className="ki-lgrid">
                 <span className="ki-sp" aria-hidden="true" />
                 {LANGS.map((l) => (
-                  <LangHead key={l} b={b} kind={kind} lang={l} o={opts[l]} ctl={ctl} acting={acting} mode={mode} />
+                  <LangHead key={l} b={b} kind={kind} lang={l} o={opts[l]} ctl={ctl} acting={acting} writing={editable} mode={mode} />
                 ))}
               </div>
-              {rows > 0 ? (
+              {rows > 0 || adding ? (
                 <ol className="ki-rows" aria-label={`${label}, Sätze in de, fr und it`}>
                   {Array.from({ length: rows }, (_, i) => (
                     <li key={i} className="ki-srow">
@@ -1892,13 +1973,56 @@ function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; ki
                         {i + 1}
                       </span>
                       {LANGS.map((l) => (
-                        <SentCell key={l} b={b} kind={kind} lang={l} s={shownSentences(draft, b, kind, l)[i]} ctl={ctl} editable={editable} factsOpen={factsOpen} />
+                        <SentCell
+                          key={l}
+                          b={b}
+                          kind={kind}
+                          lang={l}
+                          s={shownSentences(draft, b, kind, l)[i]}
+                          ctl={ctl}
+                          editable={editable}
+                          factsOpen={factsOpen}
+                          fromDe={l !== 'de' && deAdded.has(i + 1) ? (trOn ? 'entsteht per Übersetzung aus de' : 'ohne Übersetzung bleibt dieser Satz leer') : null}
+                        />
                       ))}
                     </li>
                   ))}
+                  {adding && (
+                    <li className="ki-srow is-add">
+                      <span className="ki-sn" aria-hidden="true">
+                        {addN}
+                      </span>
+                      <div className="ki-cell is-editing is-add">
+                        <span className="ki-ltag">de</span>
+                        <EditForm
+                          b={b}
+                          e={adding}
+                          n={addN}
+                          added
+                          last={false}
+                          draft={draft}
+                          nameRule={!data.hard.length || data.hard.includes(NAME_CHECK)}
+                          fullName={fullNameIn(b, kind, 'de')}
+                          onChange={ctl.changeEdit}
+                          onCancel={() => ctl.cancelEdit(adding)}
+                          onCommit={() => ctl.commitEdit(b, adding)}
+                          onDelete={() => ctl.cancelEdit(adding)}
+                        />
+                      </div>
+                    </li>
+                  )}
                 </ol>
               ) : (
                 <p className="ki-small">Kein Text in dieser Textart.</p>
+              )}
+              {editable && !adding && (
+                <div className="ki-addrow">
+                  <button type="button" id={addId(b.id, kind)} className="ki-btn ki-small" onClick={() => ctl.addSentence(b, kind)}>
+                    <Icon name="plus" />
+                    Satz hinzufügen<span className="ki-sr"> ({label}, de, Satz {addN})</span>
+                  </button>
+                  <span className="ki-hint">in de; fr und it entstehen per Übersetzung</span>
+                </div>
               )}
               {rows > 0 && (
                 <p className="ki-card-note">
@@ -1963,21 +2087,55 @@ function KindCard({ b, kind, ctl, acting, collapsed, frozen }: { b: Business; ki
 }
 
 // Kopf einer Sprachspalte: Zustand der Datei → Zustand im Entwurf, Schalter, Übersteuern
-function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: Kind; lang: Lang; o: ApproveOption; ctl: Ctl; acting: boolean; mode: ReturnType<typeof kindMode> }) {
+function LangHead({
+  b,
+  kind,
+  lang,
+  o,
+  ctl,
+  acting,
+  writing,
+  mode,
+}: {
+  b: Business
+  kind: Kind
+  lang: Lang
+  o: ApproveOption
+  ctl: Ctl
+  acting: boolean
+  writing: boolean // Sätze schreiben (Bearbeiten, «Satz hinzufügen»), auch im Zustand «ohne»
+  mode: ReturnType<typeof kindMode>
+}) {
   const { draft, labels } = ctl
-  const fileSt = b.kinds[kind].langs[lang]
+  const fileSt = fileState(b, kind, lang)
+  // Sprache ohne Satz (in der Datei und im Entwurf), die sich von Hand schreiben lässt: de mit
+  // «Satz hinzufügen», fr und it per Übersetzung aus de
+  const noText = writing && keptSentences(draft, b, kind, lang) === 0 && !o.emptied
   const dr = langDraft(draft, b, kind, lang)
   const key = `${b.id}:${kind}:${lang}`
   const on = langOn(draft, b, kind, lang)
   const asking = ctl.overOpen === key
-  const own = b.findings.filter((f) => f.sentence == null && f.kind === kind && (f.lang == null || f.lang === lang))
+  // «Text fehlt» zeigt hier schon der Zustand; mit einem neuen Satz gilt der Befund nicht mehr
+  const stillMissing = (f: Finding) => !(f.check === 'missing_text' && writing && (noText || addedEdits(draft, b, kind, lang).length > 0))
+  const own = b.findings.filter((f) => f.sentence == null && f.kind === kind && (f.lang == null || f.lang === lang) && stillMissing(f))
   const rules = draftOverride(draft, b, kind, lang)
   const ruleNames = (checks: readonly string[]) => checks.map((c) => labels[c] || c).join(', ')
   const bizQuote = b.findings.some((f) => f.level === 'fail' && f.kind == null && NO_OVERRIDE.includes(f.check))
   const looseHard = o.hard.some((f) => f.kind == null && !NO_OVERRIDE.includes(f.check))
   const hintId = `ki-h-${key}`
   let ctl0: ReactNode = null
-  if (!acting) ctl0 = null
+  if (noText && lang !== 'de') {
+    ctl0 = (
+      <p className="ki-hint">
+        {translateOn(draft, b, kind)
+          ? 'entsteht per Übersetzung aus de'
+          : translateOffered(draft, b, kind)
+            ? `bleibt ohne Text: «${TRANSLATE_LABEL}» ist bei de abgewählt`
+            : 'entsteht per Übersetzung, sobald de einen Satz hat'}
+      </p>
+    )
+  } else if (noText) ctl0 = <p className="ki-hint">noch ohne Satz: unten «Satz hinzufügen»</p>
+  else if (!acting && !(writing && o.viaEdit)) ctl0 = null
   else if (mode === 'reject') ctl0 = <p className="ki-hint">wird mit der Textart abgelehnt</p>
   else if (mode === 'reset') ctl0 = <p className="ki-hint">zurück zur automatischen Prüfung</p>
   else if (o.viaEdit) {
@@ -2090,7 +2248,7 @@ function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: 
   const draftLabel = dr ? (dr.state === 'reset' ? 'automatisch' : dr.state === 'abgelehnt' ? 'abgelehnt' : dr.state === 'fehlt' ? 'fehlt (ohne Satz)' : 'von Hand freigegeben') : null
   // fr und it bei «fr und it danach neu übersetzen»: was mit dieser Sprache geschieht
   const trHint =
-    acting && lang !== 'de' && translateOn(draft, b, kind)
+    (acting || writing) && !noText && lang !== 'de' && translateOn(draft, b, kind)
       ? translateKeeps(draft, b, kind, lang)
         ? 'bleibt: von Hand bearbeitet, wird nicht neu übersetzt'
         : `wird danach aus de neu übersetzt${on || handValid(b, kind, lang) ? '; die Freigabe von Hand verfällt dabei' : ''}`
@@ -2125,14 +2283,33 @@ function LangHead({ b, kind, lang, o, ctl, acting, mode }: { b: Business; kind: 
   )
 }
 
-// Satz in einer Sprache: der Satz selbst ist der Knopf zum Bearbeiten
-function SentCell({ b, kind, lang, s, ctl, editable, factsOpen }: { b: Business; kind: Kind; lang: Lang; s: ShownSentence | undefined; ctl: Ctl; editable: boolean; factsOpen: boolean }) {
+// Satz in einer Sprache: der Satz selbst ist der Knopf zum Bearbeiten. fromDe: Zeile mit neuem Satz
+// in de, hier ohne Satz (fr, it): was mit der Sprache geschieht
+function SentCell({
+  b,
+  kind,
+  lang,
+  s,
+  ctl,
+  editable,
+  factsOpen,
+  fromDe,
+}: {
+  b: Business
+  kind: Kind
+  lang: Lang
+  s: ShownSentence | undefined
+  ctl: Ctl
+  editable: boolean
+  factsOpen: boolean
+  fromDe?: string | null
+}) {
   const { data, labels, draft } = ctl
   if (!s)
     return (
       <div className="ki-cell is-empty">
         <span className="ki-ltag">{lang}</span>
-        <p className="ki-stext">–</p>
+        <p className="ki-stext">{fromDe ? <span className="ki-fromde">{fromDe}</span> : '–'}</p>
       </div>
     )
   const key = openKey({ id: b.id, kind, lang, n: s.n })
@@ -2144,7 +2321,10 @@ function SentCell({ b, kind, lang, s, ctl, editable, factsOpen }: { b: Business;
         <EditForm
           b={b}
           e={open}
-          last={shownSentences(draft, b, kind, lang).every((x) => x.deleted || x.n === s.n)}
+          n={s.n}
+          added={s.added}
+          draft={draft}
+          last={!s.added && shownSentences(draft, b, kind, lang).every((x) => x.deleted || x.n === s.n)}
           nameRule={!data.hard.length || data.hard.includes(NAME_CHECK)}
           fullName={fullNameIn(b, kind, lang)}
           onChange={ctl.changeEdit}
@@ -2154,17 +2334,17 @@ function SentCell({ b, kind, lang, s, ctl, editable, factsOpen }: { b: Business;
         />
       </div>
     )
-  const own = sentenceFindings(b, kind, lang, s.n)
+  const own = s.added ? [] : sentenceFindings(b, kind, lang, s.n)
   const over = draftOverride(draft, b, kind, lang)
-  const changed = s.edited || s.deleted
+  const changed = s.edited || s.deleted || s.added
   const body = s.deleted ? <del>{s.text}</del> : s.text
   return (
-    <div className={`ki-cell${s.edited ? ' is-edited' : ''}${s.deleted ? ' is-deleted' : ''}`}>
+    <div className={`ki-cell${s.edited || s.added ? ' is-edited' : ''}${s.deleted ? ' is-deleted' : ''}`}>
       <span className="ki-ltag">{lang}</span>
       {editable ? (
         <button type="button" id={`ki-s-${key}`} className="ki-stext" lang={lang} onClick={() => ctl.startEdit(b, kind, lang, s)}>
           <span className="ki-sr" lang="de">
-            Satz {s.n} ({lang}) bearbeiten:{' '}
+            {s.added ? 'Neuen ' : ''}Satz {s.n} ({lang}) bearbeiten:{' '}
           </span>
           {body}
           <span className="ki-pen">
@@ -2178,15 +2358,19 @@ function SentCell({ b, kind, lang, s, ctl, editable, factsOpen }: { b: Business;
       )}
       {changed && (
         <p className="ki-before">
-          <span className="ki-mark">{s.deleted ? 'wird gelöscht' : 'bearbeitet'}</span>
-          {s.edited && (
+          <span className="ki-mark">{s.deleted ? 'wird gelöscht' : s.added ? 'neu, von Hand' : 'bearbeitet'}</span>
+          {s.edited && s.original && (
             <span>
               vorher: <del lang={lang}>{s.original.text}</del>
             </span>
           )}
           {editable && (
             <button type="button" className="ki-linkbtn ki-small" onClick={() => ctl.clearEdit(b, kind, lang, s.n)}>
-              zurücknehmen<span className="ki-sr"> (Satz {s.n}, {lang})</span>
+              {s.added ? 'entfernen' : 'zurücknehmen'}
+              <span className="ki-sr">
+                {' '}
+                ({s.added ? 'neuer ' : ''}Satz {s.n}, {lang})
+              </span>
             </button>
           )}
         </p>
@@ -2201,32 +2385,54 @@ function SentCell({ b, kind, lang, s, ctl, editable, factsOpen }: { b: Business;
       )}
       <p className="ki-facts">
         {s.facts.length ? (
-          s.facts.map((id) => (
-            <span key={id} className="ki-fact" title={b.facts[id]?.quote ?? 'Beleg fehlt in der Liste'}>
-              {id}
-            </span>
-          ))
+          s.facts.map((id) => {
+            const f = factOf(draft, b, id)
+            return (
+              <span key={id} className={`ki-fact${f?.isNew ? ' is-new' : ''}`} title={f?.quote ?? 'Beleg fehlt in der Liste'}>
+                {id}
+                {f?.isNew ? <span className="ki-sr"> (neu, von dir markiert)</span> : null}
+              </span>
+            )
+          })
         ) : (
           <span className="ki-nofact">ohne Beleg</span>
         )}
       </p>
       {factsOpen && s.facts.length > 0 && (
         <div className="ki-quotes">
-          {s.facts.map((id) => (
-            <p key={id}>
-              <b>{id}</b> <span lang={quoteLang(b.facts[id])}>{b.facts[id]?.quote ?? 'Beleg fehlt in der Liste'}</span>
-              {b.facts[id]?.field ? <small> · {b.facts[id]?.field}</small> : null}
-            </p>
-          ))}
+          {s.facts.map((id) => {
+            const f = factOf(draft, b, id)
+            return (
+              <p key={id}>
+                <b>{id}</b> <span lang={quoteLang(f ?? undefined)}>{f?.quote ?? 'Beleg fehlt in der Liste'}</span>
+                {f?.field ? <small> · {fieldLabel(f.field)}</small> : null}
+                {f?.isNew ? <small> · neu, von dir markiert</small> : null}
+              </p>
+            )
+          })}
         </div>
       )}
     </div>
   )
 }
 
+// Eintrag in der Auswahl «Belege»: Beleg der Datei, neuer Beleg im Entwurf oder Markierung in diesem
+// Feld (noch nicht im Entwurf)
+interface FactChoice {
+  id: string // Id der Bearbeitung (f…, n… oder mark:…)
+  ref: string // gezeigte Nummer
+  quote: string
+  field?: string | null
+  lang?: string | null
+  isNew: boolean
+}
+
 function EditForm({
   b,
   e,
+  n,
+  added,
+  draft,
   last,
   nameRule,
   fullName,
@@ -2237,6 +2443,9 @@ function EditForm({
 }: {
   b: Business
   e: OpenEdit
+  n: number // Satznummer (bei «Satz hinzufügen» die nächste freie)
+  added: boolean // neuer Satz (hinten angehängt), nicht aus der Datei
+  draft: Draft
   last: boolean // einziger Satz, der in dieser Sprache bleibt
   nameRule: boolean
   fullName: boolean
@@ -2246,22 +2455,53 @@ function EditForm({
   onDelete: () => void
 }) {
   const area = useRef<HTMLTextAreaElement>(null)
+  const markBtn = useRef<HTMLButtonElement>(null)
   const id = useId()
+  const [srcOpen, setSrcOpen] = useState(false)
   useEffect(() => {
     const el = area.current
     if (!el) return
     el.focus()
     el.setSelectionRange(el.value.length, el.value.length)
   }, [])
-  // Belegliste des Geschäfts; Ids, die der Satz nennt, aber die Liste nicht kennt, zum Abwählen dazu
-  const all: [string, { quote?: string; statement?: string; field?: string | null; lang?: string | null }][] = [
-    ...Object.entries(b.facts),
-    ...e.facts.filter((x) => !(x in b.facts)).map((x) => [x, { quote: 'Beleg fehlt in der Belegliste' }] as [string, { quote: string }]),
+  const marks = e.marks ?? []
+  const refs = markRefs(draft, b, marks, e.facts)
+  // Belegliste des Geschäfts, neue Belege des Entwurfs, Markierungen dieses Felds; Ids, die der Satz
+  // nennt, aber keine Liste kennt, zum Abwählen dazu
+  const all: FactChoice[] = [
+    ...Object.entries(b.facts).map(([fid, f]) => ({ id: fid, ref: fid, quote: f.quote ?? f.statement ?? '', field: f.field, lang: f.lang, isNew: false })),
+    ...draftFacts(draft, b).map((f) => ({ id: f.ref, ref: f.ref, quote: f.quote, field: f.field, lang: 'de', isNew: true })),
+    ...marks.map((m) => ({ id: m.key, ref: refs[m.key] ?? 'neu', quote: m.quote, field: m.field, lang: 'de', isNew: true })),
   ]
+  for (const x of e.facts) if (!all.some((c) => c.id === x)) all.push({ id: x, ref: x, quote: 'Beleg fehlt in der Belegliste', isNew: false })
   const clean = e.text.replace(/\s+/g, ' ').trim()
+  const toggle = (fid: string, on: boolean) => onChange({ ...e, facts: on ? [...e.facts.filter((y) => y !== fid), fid] : e.facts.filter((y) => y !== fid) })
+  // Markierte Stelle als Beleg: dieselbe Stelle wie ein Beleg der Datei, ein neuer Beleg oder eine
+  // Markierung gibt deren Id (angehakt); sonst eine neue Markierung, sofort angehakt
+  const mark = (field: string, quote: string): string => {
+    const q = cleanQuote(quote)
+    const known = matchFact(draft, b, field, q)
+    if (known) {
+      if (!e.facts.includes(known)) toggle(known, true)
+      return `Dieselbe Stelle wie Beleg ${known}: angehakt.`
+    }
+    const same = marks.find((m) => m.field === field && normalizeQuote(m.quote) === normalizeQuote(q))
+    if (same) {
+      if (!e.facts.includes(same.key)) toggle(same.key, true)
+      return 'Schon markiert: angehakt.'
+    }
+    const picked = [...e.facts.filter(isMarkKey), 'mark:probe']
+    const probe: Mark = { key: 'mark:probe', field, quote: q }
+    const ref = markRefs(draft, b, [...marks, probe], picked)['mark:probe']
+    if (!ref) return `Höchstens ${MAX_NEW_FACTS} neue Belege pro Geschäft.`
+    const key = `mark:${Math.max(0, ...marks.map((m) => Number(m.key.slice(5)) || 0)) + 1}`
+    onChange({ ...e, marks: [...marks, { key, field, quote: q }], facts: [...e.facts, key] })
+    return `Als neuer Beleg ${ref} übernommen und angehakt.`
+  }
+  const what = added ? `Neuer Satz ${n} (${e.lang}) ${KIND_GEN[e.kind]}` : `Satz ${n} (${e.lang}) ${KIND_GEN[e.kind]} bearbeiten`
   return (
     <div
-      className="ki-edit"
+      className={`ki-edit${srcOpen ? ' is-wide' : ''}`}
       onKeyDown={(ev) => {
         if (ev.key === 'Escape') {
           ev.preventDefault()
@@ -2273,7 +2513,7 @@ function EditForm({
       }}
     >
       <label className="ki-edit-label" htmlFor={`ki-ta-${openKey(e)}`}>
-        Satz {e.n} ({e.lang}) {KIND_GEN[e.kind]} bearbeiten
+        {what}
       </label>
       <textarea
         id={`ki-ta-${openKey(e)}`}
@@ -2290,15 +2530,13 @@ function EditForm({
       <fieldset className="ki-factpick">
         <legend>Belege</legend>
         {all.length ? (
-          all.map(([fid, fact]) => (
-            <label key={fid}>
-              <input
-                type="checkbox"
-                checked={e.facts.includes(fid)}
-                onChange={(ev) => onChange({ ...e, facts: ev.target.checked ? [...e.facts, fid] : e.facts.filter((y) => y !== fid) })}
-              />
+          all.map((c) => (
+            <label key={c.id} className={c.isNew ? 'is-new' : undefined}>
+              <input type="checkbox" checked={e.facts.includes(c.id)} onChange={(ev) => toggle(c.id, ev.target.checked)} />
               <span>
-                <b>{fid}</b> <span lang={quoteLang(fact)}>{fact.quote ?? fact.statement ?? ''}</span>
+                <b>{c.ref}</b>
+                {c.isNew ? <span className="ki-newtag">neu, von dir markiert</span> : null} <span lang={quoteLang(c)}>{c.quote}</span>
+                {c.isNew && c.field ? <small> · {fieldLabel(c.field)}</small> : null}
               </span>
             </label>
           ))
@@ -2306,12 +2544,39 @@ function EditForm({
           <p className="ki-small">Keine Belege in der Liste.</p>
         )}
       </fieldset>
+      <button
+        type="button"
+        ref={markBtn}
+        className="ki-btn ki-small"
+        aria-expanded={srcOpen}
+        aria-controls={`${id}-src`}
+        onClick={() => setSrcOpen(!srcOpen)}
+      >
+        <Icon name="mark" />
+        {srcOpen ? 'Amtlichen Text schliessen' : 'Stelle im amtlichen Text markieren'}
+      </button>
+      {srcOpen && (
+        <SourcePanel
+          id={`${id}-src`}
+          b={b}
+          draft={draft}
+          marks={marks}
+          refs={refs}
+          onMark={mark}
+          onClose={() => {
+            setSrcOpen(false)
+            requestAnimationFrame(() => markBtn.current?.focus())
+          }}
+        />
+      )}
       {!e.facts.length && <p className="ki-hint is-hard">Ohne Beleg sperrt die harte Regel «Satz ohne Beleg»; ist der Befund neu, lässt er sich nach dem nächsten Website-Lauf übersteuern.</p>}
       <p className="ki-hint">
         Zählt als Prüfung: {e.lang} gilt danach als von Hand freigegeben, ein bisheriges Übersteuern fällt weg. Die Regeln laufen nach dem Speichern neu.
+        {added && e.lang === 'de' ? ` fr und it entstehen per Übersetzung («${TRANSLATE_LABEL}», vorgewählt).` : ''}
         {nameRule && !fullName
           ? ` Nennt der Satz neu ein Ratsmitglied, übernimmt der Workflow den ganzen Entwurf nicht; irrt die Namensregel, oben bei ${e.lang} «Namensregel übersteuern» setzen.`
           : ''}
+        {srcOpen || marks.length ? ' Eine markierte Stelle, die ein Ratsmitglied nennt, übernimmt der Workflow nie; wähle eine Stelle ohne Namen.' : ''}
       </p>
       {fullName && (
         <p className="ki-hint is-hard">
@@ -2325,9 +2590,11 @@ function EditForm({
         <button type="button" className="ki-btn ki-small" onClick={onCancel}>
           Abbrechen
         </button>
-        <button type="button" className="ki-btn ki-danger ki-small" onClick={onDelete} aria-describedby={last ? `${id}-last` : undefined}>
-          Satz löschen
-        </button>
+        {e.n !== ADD_SENTENCE && (
+          <button type="button" className="ki-btn ki-danger ki-small" onClick={onDelete} aria-describedby={last ? `${id}-last` : undefined}>
+            {added ? 'Satz entfernen' : 'Satz löschen'}
+          </button>
+        )}
       </div>
       {last && (
         <p className="ki-hint" id={`${id}-last`}>
@@ -2339,6 +2606,254 @@ function EditForm({
       </p>
     </div>
   )
+}
+
+// Auswahl im amtlichen Text: Feld und Zitat, oder was fehlt
+type Pick = { field: string; quote: string; problem: string | null } | { field: null; quote: ''; problem: string }
+
+// Panel «Stelle im amtlichen Text markieren» in der Bearbeitung (kein Modal, Spec Handtext 4): der
+// amtliche Text der neusten Session des Geschäfts, Feld für Feld (api/quelle, beim ersten Öffnen
+// geladen, danach im Speicher). Bestehende Belege sind unterlegt. Markieren mit Maus oder Finger
+// innerhalb eines Feldes, dann «Markierung als Beleg übernehmen»; für Tastatur und Screenreader
+// darunter «Zitat einfügen» mit Feldwahl. Geprüft wird wie in der Pipeline (quoteProblem).
+function SourcePanel({
+  id,
+  b,
+  draft,
+  marks,
+  refs,
+  onMark,
+  onClose,
+}: {
+  id: string
+  b: Business
+  draft: Draft
+  marks: Mark[]
+  refs: Record<string, string | null>
+  onMark: (field: string, quote: string) => string
+  onClose: () => void
+}) {
+  const session = newestSession(b)
+  const [res, setRes] = useState<SourceResult | null>(null)
+  const [pick, setPick] = useState<Pick | null>(null)
+  // Ergebnis von «übernehmen» in einem Status, der immer da ist; n wechselt mit jeder Meldung, damit
+  // auch dieselbe Meldung noch einmal angesagt wird
+  const [said, setSaid] = useState<{ n: number; text: string; at: 'mark' | 'paste' } | null>(null)
+  const [paste, setPaste] = useState('')
+  const [pasteField, setPasteField] = useState('')
+  const textRef = useRef<HTMLDivElement>(null)
+  const uid = useId()
+  useEffect(() => {
+    let on = true
+    loadSource(session).then((r) => on && setRes(r))
+    return () => {
+      on = false
+    }
+  }, [session])
+  const fields = useMemo(() => (res?.ok ? sourceFields(res.file.businesses[String(b.id)]).map(([k, v]) => [k, v.normalize('NFC')] as [string, string]) : []), [res, b.id])
+  const texts = useMemo(() => Object.fromEntries(fields), [fields])
+  // Auswahl verfolgen: nur Auswahlen, die im Text des Panels beginnen oder enden; ein Klick
+  // daneben (etwa auf den Knopf) lässt die letzte Auswahl stehen
+  useEffect(() => {
+    const on = () => {
+      const root = textRef.current
+      const sel = getSelection()
+      if (!root || !sel || !sel.rangeCount) return
+      const r = sel.getRangeAt(0)
+      const inside = (x: Node) => root.contains(x)
+      const fieldOf = (x: Node) => (x instanceof Element ? x : x.parentElement)?.closest<HTMLElement>('[data-field]') ?? null
+      if (r.collapsed) {
+        if (inside(r.startContainer)) setPick(null)
+        return
+      }
+      if (!inside(r.startContainer) && !inside(r.endContainer)) return
+      const a = fieldOf(r.startContainer)
+      const z = fieldOf(r.endContainer)
+      if (!a || a !== z || !inside(a)) {
+        setPick({ field: null, quote: '', problem: 'Nur innerhalb eines Feldes markieren.' })
+        return
+      }
+      const field = a.dataset.field ?? ''
+      const quote = cleanQuote(sel.toString())
+      setPick({ field, quote, problem: quoteProblem(texts[field], field, quote) })
+    }
+    document.addEventListener('selectionchange', on)
+    return () => document.removeEventListener('selectionchange', on)
+  }, [texts])
+  const ok = !!pick && pick.field !== null && !pick.problem
+  const say = (text: string, at: 'mark' | 'paste') => setSaid((x) => ({ n: (x?.n ?? 0) + 1, text, at }))
+  const take = () => {
+    // Knopf nur aria-disabled: ein Klick ohne gültige Markierung sagt, was fehlt
+    if (!pick || pick.field === null || pick.problem) {
+      say(pick?.problem ?? 'Zuerst eine Stelle im amtlichen Text markieren.', 'mark')
+      return
+    }
+    say(onMark(pick.field, pick.quote), 'mark')
+    getSelection()?.removeAllRanges()
+    setPick(null)
+  }
+  const pasteFieldNow = pasteField && pasteField in texts ? pasteField : (fields[0]?.[0] ?? '')
+  const takePaste = () => {
+    const problem = quoteProblem(texts[pasteFieldNow], pasteFieldNow, paste)
+    if (problem) {
+      say(problem, 'paste')
+      return
+    }
+    say(onMark(pasteFieldNow, paste), 'paste')
+    setPaste('')
+  }
+  // Im Feld «Zitat einfügen» übernehmen Enter und ⌘↵/Ctrl+Enter das Zitat (es hat keine
+  // Zeilenumbrüche), nicht den ganzen Satz der Bearbeitung
+  const pasteKeys = (ev: React.KeyboardEvent<HTMLElement>, plain: boolean) => {
+    if (ev.key !== 'Enter' || ev.nativeEvent.isComposing || (!plain && !ev.metaKey && !ev.ctrlKey)) return
+    ev.preventDefault()
+    ev.stopPropagation()
+    takePaste()
+  }
+  // Unterlegt: Belege der Datei (deutsche Zitate), neue Belege im Entwurf, Markierungen hier
+  const known: { label: string; field: string; quote: string; isNew: boolean }[] = [
+    ...Object.entries(b.facts)
+      .filter(([, f]) => f.field && f.quote && (f.lang == null || f.lang === 'de'))
+      .map(([fid, f]) => ({ label: fid, field: f.field as string, quote: f.quote as string, isNew: false })),
+    ...draftFacts(draft, b).map((f) => ({ label: f.ref, field: f.field, quote: f.quote, isNew: true })),
+    ...marks.map((m) => ({ label: refs[m.key] ?? 'neu', field: m.field, quote: m.quote, isNew: true })),
+  ]
+  // Hinweis zur Auswahl, ohne aria-live (er wechselt bei jeder Bewegung der Auswahl); der Knopf
+  // nennt ihn als Beschreibung, das Ergebnis meldet der Status darunter
+  let hint = 'Eine Stelle im amtlichen Text markieren (mit Maus oder Finger, innerhalb eines Feldes).'
+  if (pick?.problem) hint = pick.problem
+  else if (pick && pick.field !== null) hint = `Markiert ${fieldIn(pick.field)}: «${pick.quote}» (${[...pick.quote].length} Zeichen).`
+  return (
+    <section
+      className="ki-src"
+      id={id}
+      aria-labelledby={`${uid}-h`}
+      onKeyDown={(ev) => {
+        // Esc schliesst zuerst das Panel, nicht die ganze Bearbeitung
+        if (ev.key !== 'Escape') return
+        ev.preventDefault()
+        ev.stopPropagation()
+        onClose()
+      }}
+    >
+      <div className="ki-src-top">
+        <h4 id={`${uid}-h`} className="ki-src-h">
+          Amtlicher Text (de)
+        </h4>
+        <button type="button" className="ki-btn ki-small" onClick={onClose}>
+          Schliessen<span className="ki-sr"> (amtlicher Text)</span>
+        </button>
+      </div>
+      {!res && (
+        <p className="ki-hint" aria-busy="true">
+          Amtlicher Text wird geladen …
+        </p>
+      )}
+      {res && (!res.ok || !fields.length) && (
+        <p className="ki-hint">{res.ok || res.missing ? 'Amtlicher Text noch nicht da (entsteht beim nächsten Website-Lauf).' : `Amtlicher Text nicht geladen: ${res.error}`}</p>
+      )}
+      {fields.length > 0 && (
+        <>
+          <div className="ki-src-text" ref={textRef}>
+            {fields.map(([field, text]) => (
+              <div key={field} className="ki-src-field">
+                <h5 className="ki-src-fh">{fieldLabel(field)}</h5>
+                <div className="ki-src-body" data-field={field} lang="de">
+                  {highlight(
+                    text,
+                    known.filter((k) => k.field === field),
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="ki-src-act">
+            <button
+              type="button"
+              className="ki-btn ki-primary ki-small"
+              aria-disabled={!ok}
+              aria-describedby={`${uid}-hint`}
+              onMouseDown={(ev) => ev.preventDefault()}
+              onClick={take}
+            >
+              <Icon name="check" />
+              Markierung als Beleg übernehmen
+            </button>
+            <p className="ki-hint" id={`${uid}-hint`}>
+              {hint}
+            </p>
+            <p className="ki-hint ki-src-said" role="status">
+              {said?.at === 'mark' && <span key={said.n}>{said.text}</span>}
+            </p>
+          </div>
+          <div className="ki-src-paste" onKeyDown={(ev) => pasteKeys(ev, false)}>
+            <p className="ki-hint" id={`${uid}-pastehint`}>
+              Oder per Tastatur: Feld wählen, Zitat aus dem amtlichen Text einfügen, mit Enter übernehmen. Geprüft wird wie bei der Markierung.
+            </p>
+            <label className="ki-field">
+              <span className="ki-src-fl">Feld</span>
+              <select value={pasteFieldNow} onChange={(ev) => setPasteField(ev.target.value)}>
+                {fields.map(([k]) => (
+                  <option key={k} value={k}>
+                    {fieldLabel(k)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="ki-edit-label" htmlFor={`${uid}-paste`}>
+              Zitat einfügen
+            </label>
+            <textarea
+              id={`${uid}-paste`}
+              lang="de"
+              rows={2}
+              value={paste}
+              aria-describedby={`${uid}-pastehint`}
+              onChange={(ev) => setPaste(ev.target.value)}
+              onKeyDown={(ev) => pasteKeys(ev, true)}
+            />
+            <div className="ki-row">
+              <button type="button" className="ki-btn ki-small" onClick={takePaste}>
+                Zitat prüfen und als Beleg übernehmen
+              </button>
+            </div>
+            <p className="ki-hint ki-src-said" role="status">
+              {said?.at === 'paste' && <span key={said.n}>{said.text}</span>}
+            </p>
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
+
+// Feldtext mit unterlegten Belegen (gleiche Vergleichsform wie die Prüfung, findQuote). Die Nummer
+// steht als Zeichen am Ende der Stelle (CSS, data-refs), nicht im Text, damit eine Markierung den
+// Wortlaut nicht verändert.
+function highlight(text: string, facts: { label: string; quote: string; isNew: boolean }[]): ReactNode {
+  const spans = facts.flatMap((f) => {
+    const at = findQuote(text, f.quote)
+    return at ? [{ ...f, from: at[0], to: at[1] }] : []
+  })
+  if (!spans.length) return text
+  const cuts = [...new Set([0, text.length, ...spans.flatMap((x) => [x.from, x.to])])].sort((x, y) => x - y)
+  const out: ReactNode[] = []
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    const [from, to] = [cuts[i], cuts[i + 1]]
+    const on = spans.filter((x) => x.from <= from && x.to >= to)
+    const piece = text.slice(from, to)
+    if (!on.length) {
+      out.push(piece)
+      continue
+    }
+    const ends = on.filter((x) => x.to === to).map((x) => x.label)
+    out.push(
+      <mark key={from} className={`ki-src-mark${on.every((x) => x.isNew) ? ' is-new' : ''}`} data-refs={ends.length ? ends.join(', ') : undefined}>
+        {piece}
+      </mark>,
+    )
+  }
+  return out
 }
 
 // --- Dialoge --------------------------------------------------------------------------------------
@@ -2690,13 +3205,22 @@ function DraftBar({
                           {d.edits.map((e) => (
                             <li key={`${e.kind}-${e.lang}-${e.sentence}`}>
                               <span>
-                                {KIND_LABEL[e.kind]} {e.lang}, Satz {e.sentence}: <b>{'delete' in e ? 'löschen' : 'bearbeitet'}</b>
+                                {KIND_LABEL[e.kind]} {e.lang}, Satz {e.sentence}:{' '}
+                                <b>{'delete' in e ? 'löschen' : e.sentence > sentencesOf(b, e.kind, e.lang).length ? 'neu' : 'bearbeitet'}</b>
                               </span>
                               <button type="button" className="ki-btn ki-small" onClick={() => onRemove(b, { type: 'edit', kind: e.kind, lang: e.lang, sentence: e.sentence })}>
                                 Entfernen<span className="ki-sr"> ({b.number ?? id}, {KIND_LABEL[e.kind]} {e.lang}, Satz {e.sentence})</span>
                               </button>
                             </li>
                           ))}
+                          {(d.facts ?? []).length > 0 && (
+                            <li>
+                              <span>
+                                {plural(d.facts?.length ?? 0, 'neuer Beleg', 'neue Belege')}: <b>{(d.facts ?? []).map((x) => x.ref).join(', ')}</b> (von dir markiert, fallen mit den Sätzen, die
+                                sie nennen)
+                              </span>
+                            </li>
+                          )}
                           {(d.translate?.kinds ?? []).map((k) => (
                             <li key={`tr-${k}`}>
                               <span>

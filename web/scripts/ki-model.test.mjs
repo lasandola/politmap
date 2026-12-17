@@ -7,7 +7,25 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import {
+  ADD_SENTENCE,
+  FIELD_LABELS,
   FULL_NAME_HINT,
+  MAX_NEW_FACTS,
+  QUOTE_MAX,
+  QUOTE_MIN,
+  addedEdits,
+  canWrite,
+  cleanQuote,
+  draftFacts,
+  factOf,
+  findQuote,
+  keptSentences,
+  markRefs,
+  matchFact,
+  nextSentence,
+  normalizeQuote,
+  quoteProblem,
+  sourceFields,
   LANGS,
   MAX_TRANSLATE,
   NAME_CHECK,
@@ -968,4 +986,182 @@ test('fr und it neu übersetzen: von Hand freigegeben wie die Pipeline (handLang
   // Einträge anderer Textarten zählen nicht
   tr.review.history.push({ date: '2026-12-18', kind: 'teaser', action: 'edited', languages: ['fr'] })
   assert.equal(translateKeeps({}, tr, 'summary', 'fr'), false)
+})
+
+// --- Handtext mit markierten Belegen (Spec Handtext 2 und 4) ----------------------------------------
+
+test('Vergleichsform der Zitate wie normalize in pipeline/texts/source.py', () => {
+  // Fall aus tests/test_texts_checks.py
+  assert.equal(normalizeQuote('l’assurance «x»  –  y'), normalizeQuote('l\'assurance "x" - y'))
+  // Weitere Fälle, Erwartung gerechnet mit pipeline.texts.source.normalize
+  const cases = [
+    ['l\u2019assurance \u00abx\u00bb  \u2013  y', 'l\'assurance "x" - y'],
+    [' Art.\u00a017f\u202fMinVG ', 'Art. 17f MinVG'],
+    ['Zeile eins\nZeile zwei\r\n\tdrei', 'Zeile eins Zeile zwei drei'],
+    ['Ge\u00adsch\u00e4ft', 'Ge sch\u00e4ft'],
+    ['Cafe\u0301 \u201eBern\u201c \u2039x\u203a', 'Caf\u00e9 "Bern" "x"'],
+    ['a\u200bb\u2060c', 'a b\u2060c'],
+    ['\u2009\u2013\u2014\u2011\u2010\u2012', '-----'],
+    ['\u001cx\u0085y\ufeff', 'x y\ufeff'],
+    ['`\u00b4\u2018\u2019', "''''"],
+    ['  ', ''],
+    ['\u3000Bund\u205fund\u2028Kantone\u2029', 'Bund und Kantone'],
+  ]
+  for (const [text, want] of cases) assert.equal(normalizeQuote(text), want, JSON.stringify(text))
+  // Markierung: Zeilenumbruch als Leerzeichen (im Entwurf keine Steuerzeichen), sonst wörtlich
+  assert.equal(cleanQuote('  erste Zeile.\n  Zweite\u00a0Zeile '), 'erste Zeile. Zweite\u00a0Zeile')
+  // Stelle im Feld trotz anderer Anführungszeichen und Zeilenumbruch
+  const text = 'Ein  Satz\n«zitiert» – hier.'
+  const at = findQuote(text, 'Satz "zitiert" -')
+  assert.deepEqual(at, [5, 21])
+  assert.equal(text.slice(...at), 'Satz\n«zitiert» –')
+  assert.equal(findQuote(text, 'nicht da'), null)
+})
+
+test('Grenzen und Feldnamen wie config/texts.yaml (facts, source.field_labels)', () => {
+  const yaml = readFileSync(join(import.meta.dirname, '..', '..', 'config', 'texts.yaml'), 'utf-8')
+  assert.equal(Number(/^ {2}quote_min_chars: (\d+)/m.exec(yaml)?.[1]), QUOTE_MIN)
+  assert.equal(Number(/^ {2}quote_max_chars: (\d+)/m.exec(yaml)?.[1]), QUOTE_MAX)
+  const block = /^ {2}field_labels:\n((?: {4}\w+: .+\n)+)/m.exec(yaml)
+  assert.ok(block, 'source.field_labels fehlt in config/texts.yaml')
+  assert.deepEqual(Object.fromEntries([...block[1].matchAll(/^ {4}(\w+): (.+)$/gm)].map((m) => [m[1], m[2].trim()])), FIELD_LABELS)
+  // Felder in der Folge der Bezeichnungen, leere weg, unbekannte danach
+  assert.deepEqual(sourceFields({ response: 'r', x: 'y', title: 'T', submittedText: ' ' }), [['title', 'T'], ['response', 'r'], ['x', 'y']])
+})
+
+test('Markierung als Beleg: Länge, ganzes Feld, wörtlich im Feld', () => {
+  const field = 'Der Bundesrat wird beauftragt, die Einfuhr von Ersatzteilen zu befreien.'
+  assert.equal(quoteProblem(field, 'submittedText', 'die Einfuhr von Ersatzteilen'), null)
+  assert.match(quoteProblem(field, 'submittedText', 'die Einfuhr'), /mindestens 15 Zeichen \(jetzt 11\)/)
+  assert.match(quoteProblem(field, 'submittedText', 'die Ausfuhr von Ersatzteilen'), /^Steht so nicht im eingereichten Text\. Prüfe Leerzeichen und Satzzeichen oder markiere die Stelle im Text oben\.$/)
+  assert.match(quoteProblem('Die Betriebe warten lange.', 'statementOfReasons', 'die Einfuhr von Ersatzteilen'), /^Steht so nicht in der Begründung\. /)
+  assert.match(quoteProblem('x'.repeat(500), 'response', 'x'.repeat(QUOTE_MAX + 1)), /höchstens 400 Zeichen/)
+  assert.equal(quoteProblem('x'.repeat(500), 'response', 'x'.repeat(QUOTE_MAX)), null)
+  // Kürzer nur, wenn es das ganze Feld ist (Antrag des Bundesrats «Ablehnung»)
+  assert.equal(quoteProblem('Ablehnung', 'responseProposal', ' Ablehnung '), null)
+  assert.match(quoteProblem('Ablehnung', 'responseProposal', ''), /markieren/)
+  // Nur Leerraum (auch weiche Trennzeichen) stünde in der Vergleichsform in jedem Feld
+  assert.match(quoteProblem(field, 'submittedText', '\u00ad'.repeat(20)), /markieren/)
+  assert.match(quoteProblem(undefined, 'response', 'irgendwas Langes hier'), /gibt es hier nicht/)
+  // Typografische Unterschiede zählen nicht (normalize)
+  assert.equal(quoteProblem('Sie nennt das «dringend nötig».', 'response', 'nennt das "dringend nötig"'), null)
+})
+
+test('Satz hinzufügen: hinten anhängen, lückenlos, nie löschen; gibt de frei', () => {
+  const b = biz('26.4904') // Zustand «ohne»: Datei mit error, ohne Sätze
+  assert.ok(!canAct(b) && canWrite(b))
+  assert.ok(canWrite(biz('26.4901')) && !canWrite(biz('26.4905')) && !canWrite(biz('25.4906')))
+  assert.equal(nextSentence({}, b, 'teaser', 'de'), 1)
+  const add = (d, kind, n, text, facts = ['f1']) => setEdit(d, b, { kind, lang: 'de', sentence: n, text, facts })
+  let d = add({}, 'summary', 1, 'Erster Satz von Hand.')
+  // Eine Nummer über der nächsten freien gilt als die nächste freie
+  d = add(d, 'summary', 7, 'Zweiter Satz.')
+  d = add(d, 'summary', 3, 'Dritter Satz.')
+  assert.deepEqual(addedEdits(d, b, 'summary', 'de').map((e) => e.sentence), [1, 2, 3])
+  assert.equal(nextSentence(d, b, 'summary', 'de'), 4)
+  assert.deepEqual(shownSentences(d, b, 'summary', 'de').map((s) => [s.n, s.added, s.original]), [[1, true, null], [2, true, null], [3, true, null]])
+  // Ersetzen bleibt an der Stelle, Entfernen in der Mitte rückt nach, leerer Text entfernt
+  d = add(d, 'summary', 2, '  Zweiter   Satz, neu. ')
+  assert.equal(shownSentences(d, b, 'summary', 'de')[1].text, 'Zweiter Satz, neu.')
+  const gone = clearEdit(d, b, { kind: 'summary', lang: 'de', sentence: 2 })
+  assert.deepEqual(addedEdits(gone, b, 'summary', 'de').map((e) => [e.sentence, e.text]), [[1, 'Erster Satz von Hand.'], [2, 'Dritter Satz.']])
+  assert.deepEqual(setEdit(d, b, { kind: 'summary', lang: 'de', sentence: 1, delete: true }), setEdit(d, b, { kind: 'summary', lang: 'de', sentence: 1, text: ' ', facts: [] }))
+  assert.equal(keptSentences(gone, b, 'summary', 'de'), 2)
+  // Entwurf: Satznummern ab 1, mit Text; die Bearbeitung in de gibt de frei, fr und it danach neu übersetzen
+  assert.deepEqual(payload(gone)[b.id], {
+    base: b.fileHash,
+    actions: [],
+    edits: [
+      { kind: 'summary', lang: 'de', sentence: 1, text: 'Erster Satz von Hand.', facts: ['f1'] },
+      { kind: 'summary', lang: 'de', sentence: 2, text: 'Dritter Satz.', facts: ['f1'] },
+    ],
+    translate: { session: 5216, kinds: ['summary'] },
+  })
+  assert.ok(translateOffered(gone, b, 'summary') && translateOn(gone, b, 'summary'))
+  assert.equal(kindDraftText(gone, b, 'summary', data.labels), `freigegeben de · 2 Sätze neu · ${TRANSLATE_SHORT}`)
+  assert.equal(kindMode(gone, b, 'summary'), 'approve')
+  // «Text fehlt» gilt mit einem neuen Satz in de nicht mehr; fr und it bleiben ohne Text
+  const opts = approveOptions(gone, b, 'summary', data.labels, data.hard)
+  assert.ok(opts.de.viaEdit && opts.de.allowed && !opts.de.blocked.length && opts.de.nameOverride)
+  assert.deepEqual(opts.fr.blocked, ['missing_text'])
+  assert.equal(opts.fr.reason, 'kein Text in dieser Sprache')
+  // Alle neuen Sätze weg: kein Entwurf
+  assert.deepEqual(clearEdit(clearEdit(gone, b, { kind: 'summary', lang: 'de', sentence: 1 }), b, { kind: 'summary', lang: 'de', sentence: 1 }), {})
+
+  // Bestehende Textart: Satz n+1 nach den Sätzen der Datei, auch wenn einer davon gelöscht ist
+  const v = biz('26.4901')
+  let w = setEdit({}, v, { kind: 'summary', lang: 'de', sentence: 2, delete: true })
+  assert.equal(nextSentence(w, v, 'summary', 'de'), 4)
+  w = setEdit(w, v, { kind: 'summary', lang: 'de', sentence: 4, text: 'Ein neuer letzter Satz.', facts: ['f3'] })
+  assert.deepEqual(
+    payload(w)[v.id].edits.map((e) => [e.sentence, 'delete' in e]),
+    [
+      [2, true],
+      [4, false],
+    ],
+  )
+  assert.equal(shownSentences(w, v, 'summary', 'de')[3].added, true)
+  assert.equal(kindDraftText(w, v, 'summary', data.labels), `freigegeben de · 1 Satz neu · 1 Satz gelöscht · ${TRANSLATE_SHORT}`)
+  // Alle Sätze der Datei gelöscht, aber ein neuer da: nicht «alle gelöscht», de bleibt freigegeben
+  let all = setEdit({}, v, { kind: 'teaser', lang: 'de', sentence: 1, delete: true })
+  assert.ok(allDeleted(all, v, 'teaser', 'de'))
+  all = setEdit(all, v, { kind: 'teaser', lang: 'de', sentence: 2, text: 'Neuer Kurztext.', facts: ['f1'] })
+  assert.ok(!allDeleted(all, v, 'teaser', 'de') && translateOn(all, v, 'teaser'))
+  // Ablehnen nimmt neue Sätze mit; ein neuer Satz hebt Ablehnen auf
+  const rej = setAction(w, v, { kind: 'summary', action: 'reject' })
+  assert.deepEqual(addedEdits(rej, v, 'summary', 'de'), [])
+  assert.deepEqual(actionsOf(setEdit(rej, v, { kind: 'summary', lang: 'de', sentence: 4, text: 'Wieder da.', facts: ['f1'] }), v), [])
+})
+
+test('Neue Belege: markiert im amtlichen Text, im Entwurf pro Geschäft, fallen mit der letzten Nennung', () => {
+  const b = biz('26.4904')
+  const quote = 'Landwirtschaftsbetriebe warten heute oft mehrere Wochen auf Ersatzteile'
+  const marks = [
+    { key: 'mark:1', field: 'statementOfReasons', quote: `  ${quote}\n` },
+    { key: 'mark:2', field: 'statementOfReasons', quote: 'In der Erntezeit steht eine Maschine so im entscheidenden Moment still.' },
+    // dieselbe Stelle wie der Beleg f1 der Datei: wird f1
+    { key: 'mark:3', field: 'submittedText', quote: 'Der Bundesrat wird beauftragt, die Einfuhr von Ersatzteilen für Landmaschinen von den Zöllen zu befreien.' },
+  ]
+  assert.deepEqual(markRefs({}, b, marks, ['mark:2', 'mark:1']), { 'mark:1': 'n1', 'mark:2': 'n2' })
+  let d = setEdit({}, b, { kind: 'teaser', lang: 'de', sentence: 1, text: 'Eine Motion will Ersatzteile zollfrei machen.', facts: ['mark:3', 'mark:1'] }, marks)
+  assert.deepEqual(draftFacts(d, b), [{ ref: 'n1', field: 'statementOfReasons', quote }])
+  assert.deepEqual(payload(d)[b.id].edits[0].facts, ['f1', 'n1'])
+  assert.equal(factOf(d, b, 'n1').quote, quote)
+  assert.equal(factOf(d, b, 'f1').field, 'submittedText')
+  // Dieselbe Stelle noch einmal markiert: derselbe Beleg
+  assert.equal(matchFact(d, b, 'statementOfReasons', `${quote.replace(' ', '  ')}`), 'n1')
+  assert.equal(matchFact(d, b, 'submittedText', marks[2].quote), 'f1')
+  assert.equal(matchFact(d, b, 'response', quote), null)
+  d = setEdit(d, b, { kind: 'summary', lang: 'de', sentence: 1, text: 'Betriebe warten auf Ersatzteile.', facts: ['mark:9'] }, [{ key: 'mark:9', field: 'statementOfReasons', quote }])
+  assert.deepEqual(payload(d)[b.id].edits.at(-1).facts, ['n1'])
+  d = setEdit(d, b, { kind: 'summary', lang: 'de', sentence: 2, text: 'In der Ernte steht die Maschine still.', facts: ['mark:2'] }, marks)
+  // Entwurf: neue Belege nach Nummer, nur ref, field, quote; ungenannte Markierungen fallen weg
+  assert.deepEqual(payload(d)[b.id].facts, [
+    { ref: 'n1', field: 'statementOfReasons', quote },
+    { ref: 'n2', field: 'statementOfReasons', quote: marks[1].quote },
+  ])
+  assert.deepEqual(Object.keys(payload(d)[b.id]), ['base', 'actions', 'edits', 'facts', 'translate'])
+  // Fällt die letzte Bearbeitung, die n2 nennt, fällt n2 mit; n1 bleibt, solange ein Satz ihn nennt
+  const less = clearEdit(d, b, { kind: 'summary', lang: 'de', sentence: 2 })
+  assert.deepEqual(draftFacts(less, b).map((x) => x.ref), ['n1'])
+  const none = clearEdit(clearEdit(less, b, { kind: 'summary', lang: 'de', sentence: 1 }), b, { kind: 'teaser', lang: 'de', sentence: 1 })
+  assert.deepEqual(none, {})
+  // Abwählen in einer Bearbeitung nimmt ihn ebenso weg
+  const unpicked = setEdit(d, b, { kind: 'summary', lang: 'de', sentence: 2, text: 'In der Ernte steht die Maschine still.', facts: [] })
+  assert.deepEqual(draftFacts(unpicked, b).map((x) => x.ref), ['n1'])
+  // Frei gewordene Nummer wird wieder vergeben; höchstens MAX_NEW_FACTS
+  assert.deepEqual(markRefs(less, b, [{ key: 'mark:1', field: 'response', quote: 'etwas ganz anderes hier' }], ['mark:1']), { 'mark:1': 'n2' })
+  const full = { [b.id]: { ...d[b.id], facts: Array.from({ length: MAX_NEW_FACTS }, (_, i) => ({ ref: `n${i + 1}`, field: 'title', quote: `Zitat ${i + 1}` })) } }
+  assert.deepEqual(markRefs(full, b, [{ key: 'mark:1', field: 'response', quote: 'noch eine Stelle hier' }], ['mark:1']), { 'mark:1': null })
+  // Verwerfen des Entwurfs: keine Belege
+  assert.deepEqual(draftFacts({}, b), [])
+})
+
+test('Satz hinzufügen offen: Speichern warnt, sobald Text oder Beleg da ist', () => {
+  const b = biz('26.4904')
+  const open = { id: b.id, kind: 'teaser', lang: 'de', n: ADD_SENTENCE, text: '', facts: [] }
+  assert.deepEqual(looseEdits(data, {}, [open]), [])
+  assert.equal(looseEdits(data, {}, [{ ...open, text: 'Ein Satz.' }]).length, 1)
+  assert.equal(looseEdits(data, {}, [{ ...open, facts: ['f1'] }]).length, 1)
+  assert.equal(openKey(open), `${b.id}:teaser:de:0`)
 })

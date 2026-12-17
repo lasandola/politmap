@@ -19,8 +19,8 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^assets/(.+)$ /assets/$1 [L]
 
 # Eigene Dateien der Oberfläche direkt; alles andere (auch editor.html, lib.php, die Bibliothek
-# passkeys/ und die Daten des Dashboards ki-texte.json, die nur angemeldet über api/ki-texte
-# herauskommen) über index.php
+# passkeys/, die Daten des Dashboards ki-texte.json und den amtlichen Text quellen/, die nur
+# angemeldet über api/ki-texte bzw. api/quelle/<session> herauskommen) über index.php
 RewriteRule ^(index\.php|assets/[\w.-]+|zugang\.css|passkey\.js)$ - [L]
 RewriteRule ^ index.php [L]
 
