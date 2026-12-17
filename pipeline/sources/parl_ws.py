@@ -107,13 +107,13 @@ def session_vote_ids(index: list[dict], session: dict) -> list[int]:
     return sorted(v["id"] for v in index if in_session(v["start"], session))
 
 
-def _store_votes_nc(c: httpx.Client, folder: str, sid: int) -> list[dict]:
+def _store_votes_nc(c: httpx.Client, folder: str, sid: int, root: Path | None = None) -> list[dict]:
     """Speichert die Abstimmungen der Session und gibt sie (de) zurück."""
     votes = []
     for lang in LANGS:
         path = f"{API_PREFIX}/sessions/{sid}/votes-nc"
         for page, payload, url in paged(c, path, {}, lang):
-            store_raw(SOURCE, f"{folder}/votes_{lang}_p{page:03d}", payload, url)
+            store_raw(SOURCE, f"{folder}/votes_{lang}_p{page:03d}", payload, url, root)
             if lang == "de":
                 votes += payload["content"]
     return votes
@@ -123,11 +123,13 @@ def _store_votes_nc(c: httpx.Client, folder: str, sid: int) -> list[dict]:
 CS_INDEX = (f"{API_PREFIX}/votes-cs", {"include": "id,start"})
 
 
-def _store_votes_cs(c: httpx.Client, folder: str, session: dict) -> list[dict]:
+def _store_votes_cs(
+    c: httpx.Client, folder: str, session: dict, root: Path | None = None
+) -> list[dict]:
     # 1. Verzeichnis aller Abstimmungen (CS_INDEX).
     index = []
     for page, payload, url in paged(c, *CS_INDEX):
-        store_raw(SOURCE, f"{folder}/index_p{page:03d}", payload, url)
+        store_raw(SOURCE, f"{folder}/index_p{page:03d}", payload, url, root)
         index += payload["content"]
     vote_ids = session_vote_ids(index, session)
     if not vote_ids:
@@ -140,13 +142,15 @@ def _store_votes_cs(c: httpx.Client, folder: str, session: dict) -> list[dict]:
     query = {"q": f"and(ge(id,{vote_ids[0]}),le(id,{vote_ids[-1]}))"}
     for lang in LANGS:
         for page, payload, url in paged(c, f"{API_PREFIX}/votes-cs", query, lang):
-            store_raw(SOURCE, f"{folder}/votes_{lang}_p{page:03d}", payload, url)
+            store_raw(SOURCE, f"{folder}/votes_{lang}_p{page:03d}", payload, url, root)
             if lang == "de":
                 votes += [v for v in payload["content"] if v["id"] in wanted]
     return votes
 
 
-def _store_businesses(c: httpx.Client, folder: str, votes: list[dict]) -> int:
+def _store_businesses(
+    c: httpx.Client, folder: str, votes: list[dict], root: Path | None = None
+) -> int:
     """Geschäfte der Abstimmungen in de, fr, it unverändert, dazu die Sachbereiche.
 
     Amtliche Angaben für den Geschäftskontext (Typ, Sachbereiche, Departement,
@@ -159,17 +163,18 @@ def _store_businesses(c: httpx.Client, folder: str, votes: list[dict]) -> int:
     for bid in business_ids:
         for lang in LANGS:
             payload, url = get_json(c, f"{API_PREFIX}/businesses/{bid}", {"lang": lang})
-            store_raw(SOURCE, f"{folder}/businesses/{bid}_{lang}", payload, url)
+            store_raw(SOURCE, f"{folder}/businesses/{bid}_{lang}", payload, url, root)
     for lang in LANGS:
         payload, url = get_json(c, f"{API_PREFIX}/topics", {"lang": lang, "size": PAGE_SIZE})
         if payload["page"].get("hasNext"):
             raise RuntimeError("Mehr Sachbereiche als eine Seite, Abruf anpassen")
-        store_raw(SOURCE, f"{folder}/topics_{lang}", payload, url)
+        store_raw(SOURCE, f"{folder}/topics_{lang}", payload, url, root)
     return len(business_ids)
 
 
-def raw_folder(council: Council, session_id: int) -> Path:
-    return RAW / SOURCE / council.slug / f"session_{session_id}"
+def raw_folder(council: Council, session_id: int, root: Path | None = None) -> Path:
+    """Ordner der Snapshots einer Session; root statt data/raw z. B. für monitor recheck."""
+    return (RAW if root is None else root) / SOURCE / council.slug / f"session_{session_id}"
 
 
 class NoVotesError(RuntimeError):
@@ -191,6 +196,17 @@ def fetch_session_record(council: Council, session: dict) -> Path:
     """Wie fetch_session, für eine Session aus list_sessions."""
     with client() as c:
         return _fetch(c, council, session)
+
+
+def fetch_snapshot_into(c: httpx.Client, council: Council, session: dict, root: Path) -> Path:
+    """Wie fetch_session_record, aber unter root/parl_ws statt data/raw (monitor recheck).
+
+    Gleiche Anfragen, gleicher Client (Zeitlimit, Wiederholungen); schreibt nie in data/raw.
+    """
+    target, raw = (root / SOURCE).resolve(), RAW.resolve()
+    if target == raw or raw in target.parents or target in raw.parents:
+        raise RuntimeError("Nachkontrolle schreibt nie in data/raw")
+    return _fetch(c, council, session, root)
 
 
 def sessions_from(min_id: int, c: httpx.Client | None = None) -> list[dict]:
@@ -259,7 +275,8 @@ def list_sessions(legislature: int) -> list[dict]:
     return sorted(sessions, key=lambda s: s["start"])
 
 
-def _fetch(c: httpx.Client, council: Council, session: dict) -> Path:
+def _fetch(c: httpx.Client, council: Council, session: dict, root: Path | None = None) -> Path:
+    """Ein Snapshot unter root (Standard data/raw). Gleiche Anfragen wie jeder Abruf."""
     name = session["name"]
     sid = session["id"]
     if sid < council.first_complete_session:
@@ -269,19 +286,19 @@ def _fetch(c: httpx.Client, council: Council, session: dict) -> Path:
         )
     # Jeder Abruf ist ein eigener Snapshot und überschreibt nichts (Supervision F2).
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    target = raw_folder(council, sid) / stamp
-    folder = str(target.relative_to(RAW / SOURCE))
-    store_raw(SOURCE, f"{folder}/session", session, f"{BASE_URL}{API_PREFIX}/sessions")
+    target = raw_folder(council, sid, root) / stamp
+    folder = str(target.relative_to((RAW if root is None else root) / SOURCE))
+    store_raw(SOURCE, f"{folder}/session", session, f"{BASE_URL}{API_PREFIX}/sessions", root)
     for lang in LANGS[1:]:
         query = {"q": f"eq(id,{sid})"}
         for _, payload, url in paged(c, f"{API_PREFIX}/sessions", query, lang):
             if [x["id"] for x in payload["content"]] != [sid]:
                 raise RuntimeError(f"Session {sid} in {lang} nicht eindeutig")
-            store_raw(SOURCE, f"{folder}/session_{lang}", payload["content"][0], url)
+            store_raw(SOURCE, f"{folder}/session_{lang}", payload["content"][0], url, root)
     if council.api == "nc":
-        votes = _store_votes_nc(c, folder, sid)
+        votes = _store_votes_nc(c, folder, sid, root)
     else:
-        votes = _store_votes_cs(c, folder, session)
+        votes = _store_votes_cs(c, folder, session, root)
     vote_ids = sorted(v["id"] for v in votes)
     if not vote_ids:
         # Unvollständigen Snapshot nicht liegen lassen: Er enthielte nur die Session.
@@ -292,13 +309,13 @@ def _fetch(c: httpx.Client, council: Council, session: dict) -> Path:
     for lang in LANGS[1:]:
         path = f"{API_PREFIX}/votes-{api}/{vote_ids[0]}/votings"
         for page, payload, url in paged(c, path, {}, lang):
-            store_raw(SOURCE, f"{folder}/groupnames_{lang}_p{page:03d}", payload, url)
+            store_raw(SOURCE, f"{folder}/groupnames_{lang}_p{page:03d}", payload, url, root)
     n_votings = 0
     for vid in vote_ids:
         for page, payload, url in paged(c, f"{API_PREFIX}/votes-{api}/{vid}/votings", {}):
-            store_raw(SOURCE, f"{folder}/votings/{vid}_p{page:03d}", payload, url)
+            store_raw(SOURCE, f"{folder}/votings/{vid}_p{page:03d}", payload, url, root)
             n_votings += len(payload["content"])
-    n_businesses = _store_businesses(c, folder, votes)
+    n_businesses = _store_businesses(c, folder, votes, root)
     print(
         f"{council.code} {session['name']} (id {sid}): "
         f"{len(vote_ids)} Abstimmungen, {n_votings} Einzelstimmen, {n_businesses} Geschäfte"
@@ -306,9 +323,9 @@ def _fetch(c: httpx.Client, council: Council, session: dict) -> Path:
     return target
 
 
-def latest_snapshot(council: Council, session_id: int) -> Path:
-    """Neuester Snapshot einer Session in data/raw."""
-    snapshots = sorted(p for p in raw_folder(council, session_id).glob("*") if p.is_dir())
+def latest_snapshot(council: Council, session_id: int, root: Path | None = None) -> Path:
+    """Neuester Snapshot einer Session in data/raw (oder unter root)."""
+    snapshots = sorted(p for p in raw_folder(council, session_id, root).glob("*") if p.is_dir())
     if not snapshots:
         raise RuntimeError(f"Keine Rohdaten für {council.code}, Session {session_id}")
     return snapshots[-1]

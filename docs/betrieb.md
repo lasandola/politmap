@@ -225,6 +225,26 @@ Die Prüfungen legen an Sessionstagen viele Releases an. Der Job «Releases aufr
 - Verwaiste Tags (`daten-<rat>-leg<n>-<Zeitstempel>` ohne Release, älter als `keep_hours`) löscht er ebenfalls, etwa wenn früher nur der Release gelöscht wurde.
 - Nur Tags `daten-<rat>-leg<n>-<Zeitstempel>`; Session-Releases und andere Tags bleiben immer. Ist eine Liste (Releases, Tags) nicht ganz lesbar, löscht er nichts; Fehler färben den Lauf nicht rot, der nächste Lauf räumt nach.
 
+## Nachkontrolle und Übernahme einer Korrektur
+
+M10 (17.12.2026): `monitor recheck` ruft die abgeschlossenen Sessionen einer Legislatur neu ab und vergleicht sie mit dem veröffentlichten Stand; Regeln, Bericht und Dauer in [architektur.md](architektur.md), «Nachkontrolle abgeschlossener Sessionen». Der monatliche Workflow dafür folgt (Agent `betrieb`).
+
+**Lauf (pro Rat):** nur das Secret `PARL_API_KEY`, Rechte `contents: read`. Vergleichsstand ist `rohdaten.tar.gz` des neusten Release `daten-<rat>-leg<n>-…` (Auswahl wie im Schritt «Letzten Release als Vergleichsbasis laden» in `pipeline.yml`), entpackt in einen eigenen Ordner, z. B. `baseline/`:
+
+```
+uv run monitor recheck --council nr --legislature 52 --baseline baseline \
+  --out recheck --report nachkontrolle-nr.json --summary "$GITHUB_STEP_SUMMARY"
+```
+
+Exit 0: keine Unterschiede. Exit 1: Unterschiede, Bericht als Artefakt (Name pro Rat eindeutig) und Zusammenfassung lesen. Exit 2: Abruf- oder Lesefehler (der Bericht nennt die Session). Der Lauf veröffentlicht nichts und darf den Cache der Rohdaten nicht speichern: kein `actions/cache` mit Schlüssel `raw-…` (sonst nähme der nächste Zeitplan die neuen Snapshots ohne Prüfung als Stand). Dauer pro Rat in der Legislatur 52: Nationalrat rund 40 Minuten, Ständerat rund 20 Minuten mit Download und Vergleich; Platz rund 4 GB im Nationalrat.
+
+**Korrektur übernehmen (bewusster Schritt):**
+
+1. Bericht prüfen: welche Sessionen und Arten (`votes`, `ballots`, `businesses`, `session`, `topics`), welche Felder. `validation` muss `ok` sein; sonst bricht der normale Abruf mit diesen Daten ab (Einzelstimmen passen nicht zum Resultat), und die Korrektur bleibt draussen, bis die Schnittstelle stimmt.
+2. Die betroffenen Sessionen im normalen Lauf neu laden: `monitor build --council <rat> --legislature <n> --refresh <Session-IDs>`, auf GitHub über `pipeline.yml` mit `command: build`, `refresh: "<IDs>"`, `gate: true`, `only_if_changed: true`, `publish: true`, wie der Zeitplan es für fällige Sessionen tut. Der Lauf ruft diese Sessionen selbst neu ab (die Rohdaten der Nachkontrolle werden nie übernommen oder kopiert), prüft mit `checks` gegen die Rohdaten und legt nur bei geändertem Export einen Release an; danach baut und prüft «Website» wie immer. Der neue Snapshot liegt danach im Cache, und spätere Zeitplan-Läufe nehmen ihn (neuster Snapshot nach Sessionsende).
+3. Heute gibt es dafür keinen Knopf: `pipeline.yml` hat beim Start von Hand keine Eingabe `refresh` (und dort keine Sperre `gate`), `zeitplan.yml` keine Session-Auswahl. Der Agent `betrieb` ergänzt das mit dem monatlichen Workflow (Eingabe Session-IDs, Aufruf von `pipeline.yml` wie oben). Bis dahin übernimmt nur der Wochenlauf Korrekturen, und nur für die zuletzt beendete Session.
+4. Ändert die Korrektur den Export nicht (z. B. nur ein Feld, das der Export nicht führt), entsteht kein Release, und `rohdaten.tar.gz` des letzten Release bleibt alt: Die nächste Nachkontrolle meldet denselben Unterschied wieder. Dann das Feld in `recheck.ignore_fields` aufnehmen (`config/schedule.yaml`, Version erhöhen) oder die Art aus `recheck.exit_on` nehmen.
+
 ## Redaktion (Texte-Editor unter /redaktion/)
 
 Zugang zum Editor für die Seitentexte, Ablauf in [inhalte.md](inhalte.md). Der Workflow «Website» baut ihn mit (`npm run build:editor`, `python -m deploy redaktion`) und lädt 16 Dateien nach `redaktion/` hoch: 12 aus `deploy/redaktion/` (Liste `REDAKTION_FILES` in `deploy/site.py`, davon 7 für Passkeys), `editor.html` mit einem JS und einem CSS und `ki-texte.json` für das Dashboard «KI-Texte»; Schriften und Daten kommen aus `/assets/` und `/data/` der Website. Eigene Server-Regeln in `deploy/redaktion/.htaccess` (eigene CSP ohne Inline-Skripte, keine Einbettung, `noindex`, `no-store`), `deploy csp` lässt den Ordner aus.

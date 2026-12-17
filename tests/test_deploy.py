@@ -661,7 +661,8 @@ def test_release_keep_hours_from_schedule_matches_yaml(tmp_path):
     schedule = ROOT / "config" / "schedule.yaml"
     data = yaml.safe_load(schedule.read_text("utf-8"))
     assert release_keep_hours(schedule) == data["releases"]["keep_hours"] == RELEASE_KEEP_HOURS
-    assert data["version"] == "1.2.0"
+    # Block releases seit 1.2.0; spätere Versionen ergänzen andere Blöcke (1.3.0: recheck)
+    assert tuple(int(x) for x in data["version"].split(".")) >= (1, 2, 0)
     other = tmp_path / "s.yaml"
     other.write_text("checks:\n  keep_hours: 5\nreleases:\n  # Kommentar\n  keep_hours: 24\n")
     assert release_keep_hours(other) == 24
