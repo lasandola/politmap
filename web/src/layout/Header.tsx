@@ -40,7 +40,7 @@ export function Header({ path, homeHref, reportHref, votesHref, businessesHref, 
       <a className="skip-link" href="#main">
         {m.skipToContent}
       </a>
-      {/* Glas-Pille auf dem roten Verlauf (Tafeln DS*, 16.12.2026): Logo, Menü, Suche, Sprachen, Thema */}
+      {/* Kopf ohne eigene Fläche auf dem roten Verlauf (Sar, 17.12.2026): Logo, Menü, Suche, Sprachen, Thema */}
       <div className="wrap">
         <div className="site-pill">
         <div className="brand-group">

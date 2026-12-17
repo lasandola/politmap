@@ -439,7 +439,7 @@ export default function App() {
             index.state === 'loading' && <div className="scope scope-wait" aria-hidden="true" />
           ))}
         {/* Mindestens so hoch wie das Fenster: Die Fusszeile steht beim Laden unter dem Rand und springt nicht (CLS) */}
-        {/* Statusleiste: Datenstand als Glas-Kapsel unter der Kopf-Pille, auf jeder Seite am selben Ort */}
+        {/* Statusleiste: Datenstand als Glas-Kapsel unter dem Kopf, auf jeder Seite am selben Ort */}
         <div className="stand-bar" role="region" aria-label={m.status.standRegion}>
           <div className="wrap" ref={setStandSlot} />
         </div>

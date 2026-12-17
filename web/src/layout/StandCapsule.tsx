@@ -11,7 +11,7 @@ import { StandSlotContext } from './standSlot'
 export type { StandHead }
 
 // Statusleiste unter dem Kopf (Tafeln DS*, 16.12.2026): Die Seiten bestimmen den Datenstand, gezeigt
-// wird er auf jeder Seite am selben Ort, als Glas-Kapsel unter der Kopf-Pille (App.tsx, .stand-bar).
+// wird er auf jeder Seite am selben Ort, als Glas-Kapsel unter dem Kopf (App.tsx, .stand-bar).
 // Die Seiten geben ihn wie bisher als <StandCapsule> ab; er erscheint über ein Portal in der Leiste.
 
 export function InStandBar({ children }: { children: ReactNode }) {

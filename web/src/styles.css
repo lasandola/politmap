@@ -5179,11 +5179,12 @@ main.page.home { background: var(--surface); }
 
 /* Reduzierte Bewegung, Sammelblock (A104): alle Dauern der Tokens auf 0ms, dazu feste Animationen
    ohne Token. Spezialblöcke (Endbild erzwingen) stehen bei ihren Bausteinen, der Hero bleibt eigen. */
-/* ---- Glas-Kopf und Statusleiste (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026) -----------------
+/* ---- Kopf und Statusleiste (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026) ----------------------
    Kopf, Statusleiste und roter Seitenkopf malen einen gemeinsamen Verlauf: jede Fläche ihren
-   Ausschnitt einer Fläche von --brand-box Höhe (lib/useBrandBox.ts misst sie). Darauf schwebt die
-   Kopf-Pille aus Glas (Weiss 10 %, Unschärfe), darunter der Datenstand als kleine Glas-Kapsel.
-   Ohne backdrop-filter oder mit reduzierter Transparenz: volle Fläche statt Glas. */
+   Ausschnitt einer Fläche von --brand-box Höhe (lib/useBrandBox.ts misst sie). Die Navigation steht
+   ohne eigene Fläche direkt auf dem Rot, bündig mit dem Inhalt (Sar, 17.12.2026); darunter der
+   Datenstand als kleine Glas-Kapsel. Ohne backdrop-filter oder mit reduzierter Transparenz: volle
+   Fläche statt Glas. */
 :root {
   --hdr-h: 92px; --top-h: 140px; --brand-box: 640px;
   --glass-bg: rgb(255 255 255 / 10%);
@@ -5217,11 +5218,7 @@ main.page.home { background: var(--surface); }
   --tabbar-glass: rgb(28 28 28 / 78%);
 }
 .site-header { background: var(--brand-from) var(--brand) 0 0 / 100% var(--brand-box) no-repeat; }
-.site-pill {
-  flex-wrap: nowrap; min-height: 60px; padding: 0 10px 0 22px; border-radius: var(--r-pill);
-  background: var(--glass-bg); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-}
+.site-pill { flex-wrap: nowrap; min-height: 60px; padding: 0; }
 .site-pill > .site-nav { flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; }
 .stand-bar { background: var(--brand-from) var(--brand) 0 calc(-1 * var(--hdr-h)) / 100% var(--brand-box) no-repeat; }
 .stand-bar > .wrap { display: flex; padding-top: 14px; }
@@ -5235,40 +5232,32 @@ main.page.home { background: var(--surface); }
 [data-brand-top] { background: var(--brand-to) var(--brand) 0 calc(-1 * var(--top-h)) / 100% var(--brand-box) no-repeat; }
 .rd-hero-tags:empty { display: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-pill, .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li { background: rgb(255 255 255 / 14%); }
+  .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li { background: rgb(255 255 255 / 14%); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .site-pill, .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li {
+  .stand-bar .stand-cap, .glass-panel, .glass-steps a, .glass-facts li {
     background: var(--brand-from); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-color: var(--on-brand-faint);
   }
   .tabbar { background: var(--surface) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
-@media (max-width: 1100px) {
-  .site-pill { padding-left: 18px; }
-}
-/* Mittlere Breiten: Pille bleibt einzeilig; Pilot-Plakette nur am breiten Desktop ab 1201 px, auch
+/* Mittlere Breiten: Kopf bleibt einzeilig; Pilot-Plakette nur am breiten Desktop ab 1201 px, auch
    am Handy ausgeblendet (der Fuss nennt den Pilot) */
 @media (min-width: 641px) and (max-width: 1200px) {
-  .site-pill { gap: 12px; padding-left: 16px; }
+  .site-pill { gap: 12px; }
   .site-pill .pilot-badge { display: none; }
   .site-header .site-nav { gap: 2px; }
   .site-header .site-nav a { padding: 8px 10px; font-size: 15px; }
   .site-header .header-tools { gap: 10px; }
   .site-header .s-box { min-width: 150px; flex-basis: 200px; }
 }
-@media (min-width: 641px) and (max-width: 960px) {
-  .site-header .wrap { padding-inline: 24px; }
-}
 @media (min-width: 641px) and (max-width: 760px) {
-  .site-header .wrap { padding-inline: 16px; }
   .site-header .brand { font-size: 22px; }
-  .site-pill { gap: 6px; padding-left: 12px; padding-right: 6px; }
+  .site-pill { gap: 6px; }
   .site-header .site-nav a { padding: 6px 7px; font-size: 14px; }
   .site-header .header-tools { gap: 4px; }
 }
 @media (max-width: 640px) {
-  .site-header .wrap { padding-inline: 12px; }
-  .site-pill { min-height: 56px; padding: 0 6px 0 14px; gap: 8px; }
+  .site-pill { min-height: 56px; gap: 8px; }
   .site-pill .pilot-badge { display: none; }
   .stand-bar > .wrap { padding-top: 12px; padding-inline: 16px; }
   .stand-bar .stand-cap { font-size: 12.5px; }
@@ -5285,9 +5274,8 @@ main.page.home { background: var(--surface); }
   @media (max-width: 640px) { .tabbar { background: var(--surface); } }
 }
 @media (max-width: 359px) {
-  .site-header .wrap { padding-inline: 8px; }
-  .site-pill { padding-left: 10px; gap: 6px; }
-  /* 320 px: Werkzeuge enger, damit die Pille nicht überläuft (Ziele bleiben mindestens 24 px) */
+  .site-pill { gap: 6px; }
+  /* 320 px: Werkzeuge enger, damit der Kopf nicht überläuft (Ziele bleiben mindestens 24 px) */
   .site-header .header-tools { gap: 2px; }
   .site-header .lang-switch { gap: 0; }
 }

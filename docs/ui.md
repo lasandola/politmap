@@ -37,12 +37,12 @@ dunkel). Entscheide dazu: Kennungen A, N und P13 im internen Repo.
 - Karten weiss mit Haarlinie Grau 30 und Hauch Schatten, Ecken 6/12/16 px; auf Rot weisse Linie.
 - Logo «Kippender Sitz»: Wortmarke mit punktlosem ı und farbigem Punkt, auf Weiss Cornflower, auf Rot Tacha.
 - Lila nur für «Kurz erklärt» (Häppchen und ihre Bilder).
-- Kopf aus Glas auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026): schwebende Pille (Weiss 10 %,
-  Unschärfe 20 px, Linie Weiss 22 %, 60 px hoch, am Handy 56 px) auf dem roten Verlauf, darunter die Statusleiste mit
+- Kopf auf allen Seiten (Tafeln DS*, DSRat, DSGeschaeftMobil, 16.12.2026; ohne Fläche seit 17.12.2026): Navigation
+  ohne eigene Fläche direkt auf dem roten Verlauf, bündig mit dem Inhalt (60 px hoch, am Handy 56 px), darunter die Statusleiste mit
   dem Datenstand als kleine Glas-Kapsel (`.stand-bar`, die Seiten geben `StandCapsule` ab, ein Portal setzt sie dorthin).
   Kopf, Leiste und roter Seitenkopf malen einen gemeinsamen Verlauf (`lib/useBrandBox.ts`, keine Kante). Am Handy die
   Tab-Leiste als schwebendes Glas (12 px vom Rand, Ecken 26 px, Weiss 72 %). Ohne `backdrop-filter` und bei
-  `prefers-reduced-transparency` volle Flächen. Pilot-Plakette in der Pille erst ab 1201 px. Daten bleiben auf Weiss.
+  `prefers-reduced-transparency` volle Flächen. Pilot-Plakette im Kopf erst ab 1201 px. Daten bleiben auf Weiss.
 - Kopf jeder Unterseite gleich (`components/PageHero.tsx`): rot, oben die Brotkrume, darunter Kapseln
   (Zeitraum, Datenstand), Titel, Unterzeile; die Aussage rechts als weisse Karte (ab 1000 px, sonst
   darunter). Abschnitte mit `components/PageSection.tsx` (Titel, Unterzeile, «Teilen» nur als Link).
