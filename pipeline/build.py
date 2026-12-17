@@ -8,11 +8,13 @@ Geschlossene Sessionen werden nur einmal geladen: Liegt ein Snapshot vor, der na
 letzten Sessionstag abgerufen wurde, wird er wiederverwendet.
 
 Export wiederholen (--snapshots-from, zusammen mit --withhold-texts im Zeitplan): genau die
-Snapshots eines früheren Laufs (data/last_run.json), nichts neu laden. So rechnet der zweite
-Export dieselben Zahlen wie der geprüfte erste (docs/texte.md, «Zurückgehalten von checks»).
+Eingaben eines früheren Laufs (data/last_run.json: Snapshots, Sessionsliste, Stichtag), nichts
+laden, kein Netz, kein API-Schlüssel. So rechnet der zweite Export dieselben Zahlen wie der
+geprüfte erste (docs/texte.md, «Zurückgehalten von checks»).
 """
 
 import json
+from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -87,12 +89,24 @@ def snapshot_for(council: Council, session: dict, refresh: bool = False) -> Path
         return None
 
 
-def reused_snapshots(last_run: Path, council: Council) -> dict[int, Path]:
-    """Snapshots eines früheren Laufs (data/last_run.json, Feld snapshots: Pfade unter
-    data/raw/parl_ws wie «nr/session_5216/20261217T060000Z»), Session-ID -> Ordner.
+@dataclass(frozen=True)
+class ReusedRun:
+    """Eingaben eines früheren Laufs (--snapshots-from): alles, was build sonst von der
+    Schnittstelle oder der Uhr nähme."""
 
-    Bricht ab, wenn die Datei fehlt, einen anderen Rat nennt, eine Session doppelt führt oder
-    ein Ordner fehlt: Ein Export mit anderen Rohdaten als der geprüfte wäre ein anderer.
+    snapshots: dict[int, Path]  # Session-ID -> Snapshot-Ordner
+    sessions: list[dict]  # Sessionsliste, wie list_sessions sie dem früheren Lauf lieferte
+    as_of: date  # Stichtag des früheren Laufs (Zürcher Datum)
+
+
+def reused_run(last_run: Path, council: Council) -> ReusedRun:
+    """Eingaben eines früheren Laufs aus data/last_run.json.
+
+    snapshots: Pfade unter data/raw/parl_ws wie «nr/session_5216/20261217T060000Z».
+    session_list: Sessionsliste des früheren Laufs, as_of: dessen Stichtag (JJJJ-MM-TT).
+    Bricht ab, wenn die Datei fehlt, einen anderen Rat nennt, eine Session doppelt führt, ein
+    Ordner fehlt oder Sessionsliste bzw. Stichtag fehlen (ältere Datei): Ein Export mit anderen
+    Eingaben als der geprüfte wäre ein anderer, und nachladen darf der Export nicht.
     """
     try:
         meta = json.loads(last_run.read_text(encoding="utf-8"))
@@ -103,6 +117,26 @@ def reused_snapshots(last_run: Path, council: Council) -> dict[int, Path]:
         ) from None
     if not isinstance(entries, list) or not entries:
         raise RuntimeError(f"--snapshots-from {last_run}: keine Snapshots")
+    if "session_list" not in meta or "as_of" not in meta:
+        raise RuntimeError(
+            f"--snapshots-from {last_run}: ohne Sessionsliste und Stichtag (session_list, "
+            "as_of), aus einem älteren Lauf. Nichts wird nachgeladen: build ohne "
+            "--snapshots-from neu starten"
+        )
+    sessions = meta["session_list"]
+    if not (
+        isinstance(sessions, list)
+        and sessions
+        and all(
+            isinstance(x, dict) and {"id", "legislature", "start", "end"} <= set(x)
+            for x in sessions
+        )
+    ):
+        raise RuntimeError(f"--snapshots-from {last_run}: Sessionsliste ungültig")
+    try:
+        as_of = date.fromisoformat(str(meta["as_of"]))
+    except ValueError:
+        raise RuntimeError(f"--snapshots-from {last_run}: Stichtag ungültig") from None
     out: dict[int, Path] = {}
     for entry in entries:
         parts = Path(str(entry)).parts
@@ -113,7 +147,7 @@ def reused_snapshots(last_run: Path, council: Council) -> dict[int, Path]:
         if int(sid) in out or not (folder / "session.json").is_file():
             raise RuntimeError(f"--snapshots-from: {entry} doppelt oder nicht vorhanden")
         out[int(sid)] = folder
-    return out
+    return ReusedRun(out, sessions, as_of)
 
 
 def combine(parts: list[dict[str, pl.DataFrame]]) -> dict[str, pl.DataFrame]:
@@ -201,16 +235,21 @@ def build_legislature(
     previous_dir: Path | None = None,
     refresh: frozenset[int] = frozenset(),
     withhold: dict[int, dict[str, list[str]]] | None = None,
-    reuse: dict[int, Path] | None = None,
+    reuse: ReusedRun | None = None,
 ) -> dict[str, object]:
     """previous_dir: Export des letzten veröffentlichten Stands (Release), um geänderte
     Einordnungen auszuweisen. refresh: Session-IDs, die neu geladen werden (Zeitplan).
     withhold: Textbefunde von checks (export.texts.load_withhold), diese Textarten fehlen.
-    reuse: Snapshots eines früheren Laufs (reused_snapshots); dann wird nichts geladen,
-    refresh gilt nicht, und jede Session aus reuse muss zur Legislatur gehören."""
-    sessions_all = parl_ws.list_sessions(legislature)
+    reuse: Eingaben eines früheren Laufs (reused_run); dann gelten dessen Sessionsliste und
+    Stichtag, nichts wird geladen (kein Aufruf der Schnittstelle), refresh gilt nicht, und jede
+    Session aus reuse muss zur Legislatur gehören."""
+    if reuse is None:
+        sessions_all = parl_ws.list_sessions(legislature)
+        as_of = today()
+    else:
+        sessions_all, as_of = reuse.sessions, reuse.as_of
     closed = any(s["legislature"] > legislature for s in sessions_all) and all(
-        date.fromisoformat(str(s["end"])[:10]) < today()
+        date.fromisoformat(str(s["end"])[:10]) < as_of
         for s in sessions_all
         if s["legislature"] == legislature
     )
@@ -219,7 +258,7 @@ def build_legislature(
         for s in sessions_all
         if s["legislature"] == legislature
         and s["id"] >= council.first_complete_session
-        and date.fromisoformat(str(s["start"])[:10]) <= today()
+        and date.fromisoformat(str(s["start"])[:10]) <= as_of
     ]
     if not sessions:
         raise RuntimeError(f"{council.code}: keine Sessionen mit Daten in Legislatur {legislature}")
@@ -230,12 +269,12 @@ def build_legislature(
     # (Snapshot-Namen sind UTC-Zeitstempel); ohne Abstimmungen eine leere Liste.
     started = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     vote_ids: dict[int, list[int]] = {}
-    if reuse is not None and (extra := set(reuse) - {int(s["id"]) for s in sessions}):
+    if reuse is not None and (extra := set(reuse.snapshots) - {int(s["id"]) for s in sessions}):
         raise RuntimeError(f"--snapshots-from: Sessionen {sorted(extra)} nicht in der Legislatur")
     for s in sessions:
         if reuse is not None:
             # Wie im früheren Lauf: ohne Snapshot dort (keine Abstimmungen) auch hier keiner
-            folder = reuse.get(int(s["id"]))
+            folder = reuse.snapshots.get(int(s["id"]))
             if folder is not None:
                 print(f"{council.code} {s['name']}: Snapshot {folder.name} aus dem früheren Lauf")
         else:
@@ -366,6 +405,10 @@ def build_legislature(
         "heads": [p.name for p in heads],
         "changes": changes if previous_dir is not None else None,
         "vote_ids": vote_ids,
+        # Eingaben für einen wiederholten Export (--snapshots-from): Sessionsliste und
+        # Stichtag dieses Laufs, damit der zweite Export weder Netz noch Schlüssel braucht.
+        "session_list": sessions_all,
+        "as_of": as_of.isoformat(),
     }
 
 
