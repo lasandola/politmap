@@ -31,6 +31,11 @@
 //   (Bereiche, Nachversuch) und der Verlauf der offenen Störungen (gemergte Pull Requests).
 //   api/aktion startet mit demselben Token einen der vier Läufe der Seite (Eingaben fest,
 //   früherer Stand und Neustart nur für Läufe, die api/status gerade anbietet).
+// - Hosting auf der Seite Status (M17): das neuste Artefakt metanet-status von main (bereinigter
+//   Stand der Statusseite von Metanet aus deploy/metanet.py). Die API leitet auf den Speicher
+//   weiter; dorthin geht die zweite Anfrage ohne Token. Entpackt mit ZipArchive; fehlt es, steht
+//   der Teil als «nicht abrufbar» da. Den Link zur Statusseite liest index.php aus
+//   redaktion-daten/metanet-statusseite.txt (optional, die Adresse steht nicht im Repo).
 
 declare(strict_types=1);
 
@@ -795,6 +800,48 @@ function status_get(string $path, string $token, float $deadline): array
     return [$code, is_array($json) ? $json : null];
 }
 
+// Zip eines Artefakts: GET bei der API ohne Weiterleitung (302), dann die Adresse aus Location
+// ohne Token (der Speicher braucht keinen, und der Token soll nur zu GitHub). Höchstens
+// METANET_ZIP_MAX Bytes, innerhalb des Budgets. Gibt Code und Bytes (oder null) zurück.
+function artifact_zip(int $id, string $token, float $deadline): array
+{
+    $left = $deadline - microtime(true);
+    if ($left < 2) {
+        return [0, null];
+    }
+    $context = stream_context_create(['http' => [
+        'method' => 'GET',
+        'header' => implode("\r\n", ['Accept: application/vnd.github+json', 'Authorization: Bearer ' . $token,
+            'X-GitHub-Api-Version: 2022-11-28', 'User-Agent: politmap-redaktion']),
+        'ignore_errors' => true,
+        'follow_location' => 0,
+        'timeout' => (int) min(STATUS_TIMEOUT, ceil($left / 2)),
+    ]]);
+    @file_get_contents($GLOBALS['API'] . '/repos/' . REPO . "/actions/artifacts/$id/zip", false, $context);
+    $lines = function_exists('http_get_last_response_headers')
+        ? (http_get_last_response_headers() ?? [])
+        : ($http_response_header ?? []);
+    $code = preg_match('#^HTTP/\S+ (\d{3})#', $lines[0] ?? '', $m) ? (int) $m[1] : 0;
+    $location = $code === 302 ? artifact_location($lines, $GLOBALS['TEST']) : null;
+    $left = $deadline - microtime(true);
+    if ($location === null || $left < 1) {
+        return [$code, null];
+    }
+    $context = stream_context_create(['http' => [
+        'method' => 'GET',
+        'header' => 'User-Agent: politmap-redaktion',
+        'ignore_errors' => true,
+        'follow_location' => 0,
+        'timeout' => (int) min(STATUS_TIMEOUT, ceil($left)),
+    ]]);
+    $bytes = @file_get_contents($location, false, $context, 0, METANET_ZIP_MAX + 1);
+    $lines = function_exists('http_get_last_response_headers')
+        ? (http_get_last_response_headers() ?? [])
+        : ($http_response_header ?? []);
+    $code = preg_match('#^HTTP/\S+ (\d{3})#', $lines[0] ?? '', $m) ? (int) $m[1] : 0;
+    return [$code, $code === 200 && is_string($bytes) && strlen($bytes) <= METANET_ZIP_MAX ? $bytes : null];
+}
+
 function status_problem(int $code): string
 {
     return ($code === 0 ? 'GitHub nicht erreichbar oder Zeitlimit.' : "GitHub antwortet nicht wie erwartet ($code).") . token_hint($code);
@@ -925,6 +972,27 @@ function collect_status(string $token, int $now): array
     } else {
         $out['rollback'] = null;
         $fail('rollback', $code);
+    }
+
+    // Statusseite von Metanet (M17): neustes Artefakt metanet-status von main; ohne Artefakt
+    // (noch nicht eingerichtet oder abgelaufen) null ohne Fehler, die Seite zeigt den Platzhalter
+    $out['metanet'] = null;
+    $out['metanetPage'] = metanet_page_url(@file_get_contents($GLOBALS['DATA'] . '/metanet-statusseite.txt', false, null, 0, 300));
+    [$code, $json] = status_get('/actions/artifacts?name=' . METANET_ARTIFACT . '&per_page=20', $token, $deadline);
+    if (!is_array($json['artifacts'] ?? null)) {
+        $fail('metanet', $code);
+    } elseif (($art = metanet_artifact($json['artifacts'])) !== null) {
+        if (!class_exists('ZipArchive')) {
+            $errors['metanet'] = 'PHP ohne ZipArchive: Stand von Metanet hier nicht lesbar (docs/betrieb.md).';
+        } else {
+            [$code, $zip] = artifact_zip($art['id'], $token, $deadline);
+            $out['metanet'] = $zip === null ? null : metanet_from_zip($zip);
+            if ($out['metanet'] === null) {
+                $errors['metanet'] = $zip === null ? status_problem($code) : 'Artefakt metanet-status nicht lesbar.';
+            } else {
+                $out['metanet']['artifactAt'] = $art['created'];
+            }
+        }
     }
 
     // Letzter roter Lauf (aus allen gelesenen Läufen)

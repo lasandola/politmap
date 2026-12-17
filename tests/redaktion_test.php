@@ -519,5 +519,53 @@ check(validate_action(['type' => 'upload', 'force' => false])[1] !== null && val
     && validate_action(['type' => 'ziel_leeren'])[1] !== null && validate_action('upload')[1] !== null, 'Aktion: Eingaben fest');
 check(UPLOAD_RUN === ['workflow' => 'deploy.yml', 'inputs' => ['upload' => true, 'force' => true]], 'Upload wie der Nachversuch');
 
+// Statusseite von Metanet (M17): Artefakt metanet-status, Weiterleitung, Zip, Zuschnitt
+$art = fn ($id, $at, $branch = 'main', $name = 'metanet-status', $expired = false) => ['id' => $id, 'name' => $name,
+    'expired' => $expired, 'created_at' => $at, 'workflow_run' => ['id' => $id + 100, 'head_branch' => $branch]];
+check(metanet_artifact([$art(1, '2026-12-17T06:00:00Z'), $art(2, '2026-12-17T08:00:00Z'), $art(3, '2026-12-17T09:00:00Z', 'feature'),
+    $art(4, '2026-12-17T09:30:00Z', 'main', 'website'), $art(5, '2026-12-17T09:40:00Z', 'main', 'metanet-status', true)])
+    === ['id' => 2, 'created' => '2026-12-17T08:00:00Z'], 'Metanet: neustes gültiges Artefakt von main');
+check(metanet_artifact([]) === null && metanet_artifact(['x', null]) === null, 'Metanet: ohne Artefakt nichts');
+check(artifact_location(['HTTP/1.1 302 Found', 'location: https://blob.example.net/a?sig=1'], false) === 'https://blob.example.net/a?sig=1'
+    && artifact_location(['HTTP/1.1 302 Found', 'Location: http://blob.example.net/a'], false) === null
+    && artifact_location(['HTTP/1.1 302 Found', 'Location: http://127.0.0.1:8/a'], false) === null
+    && artifact_location(['HTTP/1.1 302 Found', 'Location: http://127.0.0.1:8/a'], true) === 'http://127.0.0.1:8/a'
+    && artifact_location(['HTTP/1.1 302 Found'], false) === null, 'Metanet: Weiterleitung nur auf https');
+$raw = ['schema' => 1, 'fetchedAt' => '2026-12-17T08:05:00Z', 'readable' => true, 'problem' => null, 'mode' => 'verschieben',
+    'server' => 'ok', 'network' => 'eingeschraenkt', 'dns' => 'kaputt', 'geheim' => 'x',
+    'maintenance' => [['kind' => 'wartung', 'title' => "Wartung <b>\nnachts</b>", 'start' => '2026-12-18T19:00:00Z',
+        'end' => '2026-12-19T05:00:00Z', 'phase' => 'angekuendigt', 'affects' => ['server', 'mond'], 'id' => 'c1'],
+        ['kind' => 'unbekannt', 'title' => 'x'], ['kind' => 'wartung', 'title' => '']],
+    'messages' => [['kind' => 'stoerung', 'title' => 'Störung', 'start' => 'gestern', 'phase' => 'laufend', 'affects' => 'server']],
+    'pause' => ['kind' => 'wartung', 'until' => '2026-12-17T10:00:00Z', 'affects' => ['server', 'dns']]];
+$m = metanet_status($raw);
+check($m !== null && !isset($m['geheim']) && $m['dns'] === null && $m['network'] === 'eingeschraenkt', 'Metanet: nur bekannte Felder und Zustände');
+check(count($m['maintenance']) === 1 && $m['maintenance'][0]['title'] === 'Wartung b nachts /b' && $m['maintenance'][0]['affects'] === ['server']
+    && !isset($m['maintenance'][0]['id']), 'Metanet: Wartungen bereinigt');
+check($m['messages'][0]['start'] === null && $m['messages'][0]['affects'] === [] && $m['pause']['affects'] === ['server'], 'Metanet: Meldungen und Pause bereinigt');
+check(metanet_status(['schema' => 2, 'readable' => true, 'fetchedAt' => '2026-12-17T08:05:00Z']) === null
+    && metanet_status(['schema' => 1, 'readable' => 'ja', 'fetchedAt' => '2026-12-17T08:05:00Z']) === null
+    && metanet_status(['schema' => 1, 'readable' => false]) === null && metanet_status('x') === null, 'Metanet: unbekannte Form null');
+if (class_exists('ZipArchive')) {
+    $file = tempnam(sys_get_temp_dir(), 'probe');
+    $zip = new ZipArchive();
+    $zip->open($file, ZipArchive::OVERWRITE);
+    $zip->addFromString('metanet.json', json_encode($raw));
+    $zip->close();
+    $bytes = (string) file_get_contents($file);
+    $zip = new ZipArchive();
+    $zip->open($file, ZipArchive::OVERWRITE);
+    $zip->addFromString('anderes.json', '{}');
+    $zip->close();
+    $other = (string) file_get_contents($file);
+    unlink($file);
+    check(metanet_from_zip($bytes) === $m, 'Metanet: Zip entpackt');
+    check(metanet_from_zip($other) === null && metanet_from_zip('kein zip') === null && metanet_from_zip('') === null
+        && metanet_from_zip(str_repeat('x', METANET_ZIP_MAX + 1)) === null, 'Metanet: kaputtes oder fremdes Zip null');
+}
+check(metanet_page_url("https://status.example.org/\n") === 'https://status.example.org/'
+    && metanet_page_url('http://status.example.org') === null && metanet_page_url('https://a:b@x.org') === null
+    && metanet_page_url('javascript:alert(1)') === null && metanet_page_url(false) === null, 'Metanet: Link zur Statusseite nur https');
+
 echo $failed === 0 ? "alle Proben bestanden\n" : "$failed Proben fehlgeschlagen\n";
 exit($failed === 0 ? 0 : 1);

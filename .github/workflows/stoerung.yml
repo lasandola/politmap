@@ -9,6 +9,10 @@ name: Störungen
 # Regeln und Texte in config/stoerungen.yaml). Klasse B im ersten Versuch startet den Workflow
 # «Nachversuch» (nachversuch.yml), der nach rund 30 Minuten den zweiten Versuch startet.
 #
+# Statusseite von Metanet (M17): Befunde «pause» (wegen Metanet verschoben) ändern kein Issue und
+# planen höchstens einen Nachversuch mit warten_bis; Befunde «hint» (Wartung in einem festen
+# Termin, Klasse C) öffnen einmal ein Issue «Hinweis: …» ohne Kommentare.
+#
 # Einziger Job mit issues: write. continue-on-error: Eine Störung bei GitHub beim Melden färbt
 # keinen Lauf rot (die Redaktion liest «Inhalte» am Ergebnis des Laufs). Scheitert der Start
 # eines Nachversuchs, öffnet der Job sofort das Issue statt zu warten. Keine Secrets.

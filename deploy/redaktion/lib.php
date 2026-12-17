@@ -1176,3 +1176,138 @@ function validate_action(mixed $body): array
     }
     return [['type' => $type, 'run' => $run], null];
 }
+
+// ---------------------------------------------------------------- Statusseite von Metanet (M17)
+// Das Hosting sieht keine Secrets von GitHub: Den Stand liest deploy/metanet.py in GitHub Actions
+// (Überwachung, an Sessionstagen «Prüfen») und legt ihn bereinigt als Artefakt metanet-status ab
+// (Datei metanet.json im Zip). index.php holt das neuste davon von main; hier nur Auswahl,
+// Entpacken und Zuschneiden auf bekannte Felder. Ohne Artefakt bleibt der Platzhalter.
+
+const METANET_ARTIFACT = 'metanet-status';
+const METANET_FILE = 'metanet.json';
+const METANET_ZIP_MAX = 262144;   // Bytes des Zips (die Datei hat wenige KB)
+const METANET_STATES = ['ok', 'eingeschraenkt', 'ausfall', 'wartung', 'unbekannt'];
+const METANET_PROBLEMS = ['nicht_eingerichtet', 'nicht_erreichbar', 'nicht_lesbar', 'komponente_fehlt'];
+const METANET_ROLES = ['server', 'network', 'dns'];
+
+// Neustes gültiges Artefakt metanet-status aus einem Lauf auf main: id und Zeitpunkt, sonst null
+function metanet_artifact(array $artifacts): ?array
+{
+    $best = null;
+    foreach ($artifacts as $a) {
+        $run = is_array($a) ? ($a['workflow_run'] ?? null) : null;
+        if (!is_array($a) || ($a['name'] ?? '') !== METANET_ARTIFACT || ($a['expired'] ?? true) !== false
+            || !is_int($a['id'] ?? null) || !is_array($run) || ($run['head_branch'] ?? '') !== 'main') {
+            continue;
+        }
+        $at = iso_or_null($a['created_at'] ?? null) ?? '';
+        if ($best === null || strcmp($at, $best['created']) > 0) {
+            $best = ['id' => $a['id'], 'created' => $at];
+        }
+    }
+    return $best;
+}
+
+// Adresse aus der Antwort «302 Found» der API (Location), nur https (im Testmodus auch
+// http://127.0.0.1): dorthin geht die zweite Anfrage ohne Token
+function artifact_location(array $headers, bool $test): ?string
+{
+    foreach ($headers as $line) {
+        if (preg_match('/^Location:\s*(\S+)\s*$/i', (string) $line, $m)) {
+            $url = $m[1];
+            if (str_starts_with($url, 'https://') || ($test && str_starts_with($url, 'http://127.0.0.1:'))) {
+                return $url;
+            }
+            return null;
+        }
+    }
+    return null;
+}
+
+// metanet.json aus dem Zip des Artefakts; null ohne ZipArchive, bei kaputtem Zip oder zu gross
+function metanet_from_zip(string $bytes): ?array
+{
+    if (!class_exists('ZipArchive') || $bytes === '' || strlen($bytes) > METANET_ZIP_MAX) {
+        return null;
+    }
+    $file = tempnam(sys_get_temp_dir(), 'metanet');
+    if ($file === false) {
+        return null;
+    }
+    try {
+        if (file_put_contents($file, $bytes) === false) {
+            return null;
+        }
+        $zip = new ZipArchive();
+        if ($zip->open($file, ZipArchive::RDONLY) !== true) {
+            return null;
+        }
+        $stat = $zip->statName(METANET_FILE);
+        $text = is_array($stat) && $stat['size'] <= METANET_ZIP_MAX ? $zip->getFromName(METANET_FILE) : false;
+        $zip->close();
+        return is_string($text) ? metanet_status(json_decode($text, true)) : null;
+    } finally {
+        @unlink($file);
+    }
+}
+
+function metanet_text(mixed $value, int $max = 160): string
+{
+    $text = preg_replace('/[\x00-\x1f\x7f<>]/u', ' ', is_string($value) ? $value : '') ?? '';
+    return mb_substr(trim(preg_replace('/\s+/u', ' ', $text) ?? ''), 0, $max);
+}
+
+function metanet_entry(mixed $e): ?array
+{
+    if (!is_array($e) || !in_array($e['kind'] ?? null, ['wartung', 'stoerung'], true)) {
+        return null;
+    }
+    $title = metanet_text($e['title'] ?? null);
+    return $title === '' ? null : [
+        'kind' => $e['kind'],
+        'title' => $title,
+        'start' => iso_or_null($e['start'] ?? null),
+        'end' => iso_or_null($e['end'] ?? null),
+        'phase' => in_array($e['phase'] ?? null, ['laufend', 'angekuendigt', 'vorbei'], true) ? $e['phase'] : 'vorbei',
+        'affects' => array_values(array_intersect(METANET_ROLES, is_array($e['affects'] ?? null) ? $e['affects'] : [])),
+    ];
+}
+
+// Datei von deploy/metanet.py (schema 1) auf bekannte Felder zuschneiden; null: Form unbekannt
+function metanet_status(mixed $m): ?array
+{
+    if (!is_array($m) || ($m['schema'] ?? null) !== 1 || !is_bool($m['readable'] ?? null)) {
+        return null;
+    }
+    $at = iso_or_null($m['fetchedAt'] ?? null);
+    if ($at === null) {
+        return null;
+    }
+    $state = fn ($v) => in_array($v, METANET_STATES, true) ? $v : null;
+    $list = fn ($v, int $n) => array_slice(array_values(array_filter(array_map('metanet_entry', is_array($v) ? $v : []))), 0, $n);
+    $pause = $m['pause'] ?? null;
+    return [
+        'fetchedAt' => $at,
+        'readable' => $m['readable'],
+        'problem' => in_array($m['problem'] ?? null, METANET_PROBLEMS, true) ? $m['problem'] : null,
+        'mode' => in_array($m['mode'] ?? null, ['verschieben', 'anzeigen'], true) ? $m['mode'] : null,
+        'server' => $state($m['server'] ?? null),
+        'network' => $state($m['network'] ?? null),
+        'dns' => $state($m['dns'] ?? null),
+        'maintenance' => $list($m['maintenance'] ?? null, 5),
+        'messages' => $list($m['messages'] ?? null, 5),
+        'pause' => is_array($pause) && in_array($pause['kind'] ?? null, ['wartung', 'stoerung'], true) ? [
+            'kind' => $pause['kind'],
+            'until' => iso_or_null($pause['until'] ?? null),
+            'affects' => array_values(array_intersect(['server', 'network'], is_array($pause['affects'] ?? null) ? $pause['affects'] : [])),
+        ] : null,
+    ];
+}
+
+// Link «Statusseite von Metanet öffnen»: Adresse aus redaktion-daten/metanet-statusseite.txt auf
+// dem Hosting (nicht im Repo), nur https ohne Zugangsangaben, sonst null
+function metanet_page_url(mixed $text): ?string
+{
+    $url = is_string($text) ? trim($text) : '';
+    return preg_match('#^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$#', $url) ? $url : null;
+}

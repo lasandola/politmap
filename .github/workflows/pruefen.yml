@@ -8,7 +8,14 @@ name: Prüfen
 #
 # Fehler hier enden grün mit Hinweis in der Zusammenfassung (keine Mail alle 15 Minuten); rot
 # werden nur die festen Termine. Notfall: Variable PRUEFEN_PAUSED=true, dann tut der Workflow
-# nichts (docs/betrieb.md). Nur der API-Schlüssel der Parlamentsdienste, keine weiteren Secrets.
+# nichts (docs/betrieb.md). Der Job «Neue Abstimmungen» hat nur den API-Schlüssel der
+# Parlamentsdienste.
+#
+# Statusseite von Metanet (M17): Ein eigener kleiner Job liest bei jedem Start den Stand
+# (deploy/metanet.py, höchstens 10 s, nie rot) und legt ihn bereinigt als Artefakt metanet-status
+# ab, damit die Seite Status der Redaktion an Sessionstagen höchstens 15 Minuten alt ist. Nur er
+# sieht die Secrets METANET_STATUS_URL und METANET_SERVER (über env, maskiert); ohne sie tut er
+# nichts. Er verschiebt nichts: «Prüfen» braucht das Hosting nicht.
 
 on:
   workflow_dispatch:
@@ -175,3 +182,34 @@ jobs:
           else
             say "Neue Abstimmungen, aber Start des Zeitplans gescheitert: der nächste Termin versucht es wieder."
           fi
+
+  metanet:
+    name: Metanet
+    if: vars.PRUEFEN_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true  # die Statusseite hält nie etwas auf
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            deploy
+            config
+      - name: Metanet abfragen
+        id: metanet
+        timeout-minutes: 1
+        env:
+          METANET_STATUS_URL: ${{ secrets.METANET_STATUS_URL }}
+          METANET_SERVER: ${{ secrets.METANET_SERVER }}
+        run: timeout 20 python3 -m deploy metanet abfragen --out "$RUNNER_TEMP/metanet/metanet.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.metanet.outputs.configured == 'true'
+        with:
+          name: metanet-status
+          path: ${{ runner.temp }}/metanet/metanet.json
+          if-no-files-found: ignore
+          retention-days: 2
+          overwrite: true

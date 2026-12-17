@@ -14,6 +14,8 @@ import {
   dataMetrics,
   headView,
   hostingRows,
+  hostingView,
+  rangeText,
   incidents,
   nextAttempt,
   nextFixed,
@@ -285,6 +287,10 @@ test('Rauchtest: grün, Nachversuch (Klasse B), ohne Upload', () => {
     { name: 'Rauchtest einordnen', conclusion: 'success' },
   ]
   assert.equal(smokeMetric(d, NOW).value, 'Nachversuch')
+  // Wegen Metanet verschoben (Schritt «Verschoben wegen Metanet»)
+  const up = Object.values(d.jobs).flat().find((j) => j.name === 'upload' && j.steps)
+  up.steps = [{ name: 'Verschoben wegen Metanet', conclusion: 'success' }, { name: 'Hochladen', conclusion: 'skipped' }]
+  assert.equal(smokeMetric(d, NOW).value, 'Verschoben')
   d.jobs = {}
   assert.equal(smokeMetric(d, NOW).value, 'Kein Upload')
   d.recent['deploy.yml'] = null
@@ -295,6 +301,101 @@ test('Hosting: Platzhalter ohne Servernamen, letzte Überwachung', () => {
   const rows = hostingRows(fixture(), NOW)
   assert.deepEqual(rows[0], { label: 'Statusseite von Metanet', line: { text: 'noch nicht verbunden', tone: 'none' } })
   assert.equal(rows[1].line.text, 'grün, Überwachung 08:35')
+})
+
+// Stand der Statusseite von Metanet wie im Artefakt metanet-status (erfundene Werte)
+const metanet = (over = {}) => ({
+  fetchedAt: '2026-12-17T08:05:00Z',
+  readable: true,
+  problem: null,
+  mode: 'verschieben',
+  server: 'ok',
+  network: 'ok',
+  dns: 'eingeschraenkt',
+  maintenance: [
+    { kind: 'wartung', title: 'Kurzfristige Wartungsarbeiten', start: '2026-12-18T19:00:00Z', end: '2026-12-19T05:00:00Z', phase: 'angekuendigt', affects: ['server'] },
+    { kind: 'wartung', title: 'Netz', start: '2026-12-22T21:00:00Z', end: '2026-12-22T23:00:00Z', phase: 'angekuendigt', affects: ['network'] },
+  ],
+  messages: [
+    { kind: 'wartung', title: 'Kurzfristige Wartungsarbeiten', start: '2026-12-14T19:00:00Z', end: '2026-12-15T05:00:00Z', phase: 'vorbei', affects: ['server'] },
+    { kind: 'stoerung', title: 'DNS langsam', start: '2026-12-17T07:40:00Z', end: null, phase: 'laufend', affects: ['dns'] },
+  ],
+  pause: null,
+  ...over,
+})
+const withMetanet = (over, page = null) => asStatus({ ...JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures', 'status.json'), 'utf8')), metanet: metanet(over), metanetPage: page })
+
+test('Hosting: Zeitspannen in Zürcher Zeit', () => {
+  assert.equal(rangeText('2026-12-18T19:00:00Z', '2026-12-19T05:00:00Z', NOW), '18.12., 20:00 bis 19.12., 06:00')
+  assert.equal(rangeText('2026-12-17T09:00:00Z', '2026-12-17T11:00:00Z', NOW), 'heute, 10:00 bis 12:00')
+  assert.equal(rangeText('2026-12-17T07:40:00Z', null, NOW), 'ab heute, 08:40')
+  assert.equal(rangeText('2026-12-15T19:00:00Z', '2026-12-16T05:00:00Z', NOW), '15.12., 20:00 bis 16.12., 06:00')
+})
+
+test('Hosting: Stand von Metanet in Leiste, Zeilen und Meldungen', () => {
+  const v = hostingView(withMetanet({}, 'https://status.example.org/'), NOW)
+  assert.equal(v.connected, true)
+  assert.deepEqual(v.bar, { value: 'Funktionsbereit', sub: 'Wartung ab 18.12., 20:00', tone: 'ok' })
+  const rows = Object.fromEntries(v.rows.map((r) => [r.label, r.line]))
+  assert.deepEqual(rows['Unser Server'], { text: 'Funktionsbereit', tone: 'ok' })
+  assert.deepEqual(rows.DNS, { text: 'Eingeschränkt', tone: 'warn' })
+  assert.equal(rows['Nächste Wartung'].text, '18.12., 20:00 bis 19.12., 06:00 (und 1 weitere)')
+  assert.equal(rows['Website erreichbar, Zertifikat'].text, 'grün, Überwachung 08:35')
+  assert.deepEqual(rows.Statusseite, { text: 'gelesen 09:05', tone: 'ok' })
+  assert.deepEqual(v.messages.map((m) => [m.chip, m.when, m.title]), [
+    ['Wartung', '14.12., 20:00 bis 15.12., 06:00', 'Kurzfristige Wartungsarbeiten'],
+    ['Störung', 'läuft · ab heute, 08:40', 'DNS langsam'],
+  ])
+  assert.equal(v.page, 'https://status.example.org/')
+  assert.match(v.policy, /wartet bis zum gemeldeten Ende/)
+  assert.match(v.lead, /Zuletzt heute, 09:05/)
+  // die Seite nennt den Server nur «Unser Server» (der Name ist ein Secret und steht nirgends)
+  assert.equal(v.rows[0].label, 'Unser Server')
+})
+
+test('Hosting: Wartung läuft, Läufe warten; nur anzeigen', () => {
+  const pause = { kind: 'wartung', until: '2026-12-17T10:00:00Z', affects: ['server'] }
+  const v = hostingView(withMetanet({ server: 'wartung', pause }), NOW)
+  assert.deepEqual(v.bar, { value: 'Wartung', sub: 'bis 11:00, Läufe warten', tone: 'warn' })
+  assert.deepEqual(v.rows.find((r) => r.label === 'Läufe').line, { text: 'warten bis heute, 11:00', tone: 'warn' })
+  const show = hostingView(withMetanet({ pause, mode: 'anzeigen' }), NOW)
+  assert.equal(show.bar.sub, 'bis 11:00')
+  assert.match(show.policy, /nur angezeigt/)
+  assert.equal(show.rows.find((r) => r.label === 'Läufe').line.text, 'laufen weiter (nur anzeigen)')
+})
+
+test('Hosting: nicht lesbar, veraltet, nicht abrufbar', () => {
+  const unread = hostingView(withMetanet({ readable: false, problem: 'nicht_erreichbar', server: null, maintenance: [], messages: [] }), NOW)
+  assert.deepEqual(unread.bar, { value: 'Nicht lesbar', sub: 'Statusseite nicht erreichbar', tone: 'none' })
+  assert.equal(unread.messages, null)
+  assert.match(unread.empty, /laufen wie ohne sie/)
+  const old = hostingView(withMetanet({ fetchedAt: '2026-12-15T08:00:00Z' }), NOW)
+  assert.equal(old.stale, true)
+  assert.deepEqual(old.bar, { value: 'Veraltet', sub: 'Stand 15.12., 09:00', tone: 'none' })
+  assert.equal(old.rows[0].line.tone, 'none')
+  const d = fixture()
+  d.errors = { metanet: 'GitHub antwortet nicht wie erwartet (500).' }
+  const missing = hostingView(d, NOW)
+  assert.equal(missing.bar.value, 'Nicht abrufbar')
+  assert.match(missing.rows[0].line.text, /^nicht abrufbar: GitHub/)
+  // ohne Artefakt: Platzhalter wie vor M17
+  assert.equal(hostingView(fixture(), NOW).bar.value, 'Nicht verbunden')
+  assert.equal(asStatus({ fetchedAt: 'x', site: {}, metanet: { readable: 'ja' }, metanetPage: 'javascript:x' }).metanet, null)
+  assert.equal(asStatus({ fetchedAt: 'x', site: {}, metanetPage: 'javascript:x' }).metanetPage, null)
+})
+
+test('Hinweis (Klasse C) ist keine Störung', () => {
+  const d = fixture()
+  d.issues = [...d.issues, { number: 90, title: 'Hinweis: Wartung bei Metanet in einem festen Termin (Metanet kündigt eine Wartung in einem festen Termin an)',
+    url: null, created: '2026-12-17T06:00:00Z', updated: null, comments: 0, scope: 'metanet-termin', klass: 'C', since: '2026-12-17T06:00:00Z',
+    count: 1, lastRun: null, what: null, action: 'Meist nichts.' }]
+  const before = headView(fixture(), NOW)
+  const head = headView(d, NOW)
+  assert.equal(head.title, before.title)
+  assert.equal(head.total.value, before.total.value)
+  assert.match(head.lead, /Hinweis: Wartung bei Metanet in einem festen Termin/)
+  const card = incidents(d, NOW).find((i) => i.number === 90)
+  assert.deepEqual([card.chip, card.klass, card.facts, card.actions], ['Hinweis', 'C', [], []])
 })
 
 test('Sicherheit: ohne Leserecht nur «Von Hand prüfen» mit Link, Sicherheits-Scan aus dem Lauf', () => {

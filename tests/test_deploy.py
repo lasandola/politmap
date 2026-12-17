@@ -838,13 +838,15 @@ def _workflow(name):
 
 
 PINNED = re.compile(r"^[\w.-]+/[\w.-]+@[0-9a-f]{40}$")
+METANET_SECRETS = ("METANET_STATUS_URL", "METANET_SERVER")
 
 
 def test_pruefen_workflow_minimal_and_quiet():
     wf = _workflow("pruefen.yml")
     assert set(wf[True]) == {"workflow_dispatch"}  # «on» liest YAML als True
     assert wf["concurrency"] == {"group": "pruefen", "cancel-in-progress": False}
-    (job,) = wf["jobs"].values()
+    assert set(wf["jobs"]) == {"pruefen", "metanet"}  # Statusseite von Metanet (M17) eigener Job
+    job = wf["jobs"]["pruefen"]
     assert job["runs-on"] == "ubuntu-latest"
     assert job["permissions"] == {"contents": "read", "actions": "write"}
     assert job["timeout-minutes"] == 5
@@ -852,7 +854,12 @@ def test_pruefen_workflow_minimal_and_quiet():
     assert "PRUEFEN_PAUSED" in job["if"]
     assert not job["name"].endswith("run")
     text = (ROOT / ".github" / "workflows" / "pruefen.yml").read_text("utf-8")
-    assert set(re.findall(r"secrets\.(\w+)", text)) == {"PARL_API_KEY"}
+    assert set(re.findall(r"secrets\.(\w+)", text)) == {"PARL_API_KEY", *METANET_SECRETS}
+    # Datenabruf nur mit dem API-Schlüssel, Metanet nur im eigenen Job
+    assert set(re.findall(r"secrets\.(\w+)", json.dumps(job))) == {"PARL_API_KEY"}
+    assert set(re.findall(r"secrets\.(\w+)", json.dumps(wf["jobs"]["metanet"]))) == set(
+        METANET_SECRETS
+    )
     for step in job["steps"]:
         if "uses" in step:
             assert PINNED.match(step["uses"]), step["uses"]
@@ -908,7 +915,7 @@ def test_release_lookups_read_all_pages():
 
 def test_pruefen_gate_and_start():
     wf = _workflow("pruefen.yml")
-    (job,) = wf["jobs"].values()
+    job = wf["jobs"]["pruefen"]
     steps = {s.get("name"): s for s in job["steps"]}
     assert "deploy.yml" not in steps["Zeitplan frei?"]["run"]  # kein Ersatz-Start mehr
     prev = steps["Letzten Stand laden"]["run"]
@@ -1134,7 +1141,12 @@ def test_ueberwachung_has_no_issue_rights_and_passes_attempt():
     assert "attempt" in wf[True]["workflow_dispatch"]["inputs"]
     nach = _workflow("nachversuch.yml")
     assert nach["jobs"]["ueberwachung"]["with"]["attempt"] == "2"
-    assert nach["jobs"]["warten"]["timeout-minutes"] <= 45
+    # Wartet höchstens metanet.max_wait_hours (Statusseite von Metanet), sonst retry_minutes
+    from deploy.stoerung import load_config
+
+    cfg = load_config()
+    wait = max(cfg["metanet"]["max_wait_hours"] * 60, cfg["retry_minutes"])
+    assert wait + 10 <= nach["jobs"]["warten"]["timeout-minutes"] <= wait + 30
     assert "DEPLOY_PAUSED" in str(nach["jobs"]["warten"]["steps"][-1]["env"])
     assert nach["concurrency"]["cancel-in-progress"] is False
 
@@ -1272,3 +1284,115 @@ def test_pipeline_keeps_first_report_and_names_per_legislature():
     melden = steps[names.index("Zurückgehaltene Texte melden")]
     assert '--legislature "$LEGISLATURE"' in melden["run"]
     assert melden["env"]["LEGISLATURE"] == "${{ inputs.legislature }}"
+
+
+# --- Statusseite von Metanet (M17) ------------------------------------------------------------
+
+
+def _metanet_steps():
+    for name, wf, _ in _all_workflows():
+        for job_id, job in wf["jobs"].items():
+            for step in job.get("steps") or []:
+                yield name, job_id, job, step
+
+
+def test_metanet_secrets_only_in_env_of_masking_steps():
+    """Die beiden Secrets nur als env der Schritte, die deploy/metanet.py aufrufen (maskiert dort
+    Werte und Teile, ::add-mask::), nie im Text eines Befehls, nie mit secrets: inherit."""
+    seen = set()
+    for name, job_id, _job, step in _metanet_steps():
+        env = step.get("env") or {}
+        uses = [k for k in METANET_SECRETS if f"secrets.{k}" in json.dumps(step)]
+        if not uses:
+            continue
+        assert set(uses) == set(METANET_SECRETS), (name, job_id, step.get("name"))
+        for key in METANET_SECRETS:
+            assert env.get(key) == f"${{{{ secrets.{key} }}}}", (name, step.get("name"))
+        run = step.get("run", "")
+        assert "secrets." not in run and "$METANET_" not in run, (name, step.get("name"))
+        assert "deploy metanet abfragen" in run or (
+            "deploy klasse" in run and "--metanet" in run
+        ), (name, step.get("name"))
+        seen.add((name, job_id))
+    assert {("ueberwachung.yml", "site"), ("deploy.yml", "upload"), ("pruefen.yml", "metanet")} \
+        <= seen  # fmt: skip
+    for name, _wf, text in _all_workflows():
+        assert "secrets: inherit" not in text, name
+
+
+def test_metanet_masks_before_any_output():
+    """deploy/metanet.py gibt zuerst die Masken aus, danach erst Zeilen zum Stand."""
+    import inspect
+
+    from deploy import __main__ as cli
+
+    for fn in (cli._metanet, cli._metanet_active):
+        src = inspect.getsource(fn)
+        assert src.index("mask_lines") < src.index("mn.read("), fn.__name__
+
+
+def test_metanet_steps_tolerant_and_short():
+    for _name, _job_id, job, step in _metanet_steps():
+        if "deploy metanet abfragen" not in step.get("run", ""):
+            continue
+        assert step.get("continue-on-error") is True or job.get("continue-on-error") is True
+        assert step["timeout-minutes"] == 1 and step["run"].startswith("timeout 20 python3")
+    for name in ("ueberwachung.yml", "pruefen.yml"):
+        jobs = _workflow(name)["jobs"]
+        uploads = [s for j in jobs.values() for s in j["steps"] if s.get("with", {}).get("name")
+                   == "metanet-status"]  # fmt: skip
+        (up,) = uploads
+        assert up["with"]["retention-days"] <= 2 and "configured == 'true'" in up["if"]
+        assert up["with"]["path"] == "${{ runner.temp }}/metanet/metanet.json"
+    # Upload-Job lädt den Stand nicht als Artefakt (Name eindeutig pro Lauf: Job check)
+    upload = _workflow("deploy.yml")["jobs"]["upload"]
+    assert not [s for s in upload["steps"] if s.get("with", {}).get("name") == "metanet-status"]
+
+
+def test_metanet_gate_skips_upload_and_checks():
+    upload = _workflow("deploy.yml")["jobs"]["upload"]
+    steps = upload["steps"]
+    ids = [s.get("id") for s in steps]
+    assert ids.index("metanet") < ids.index("upload")
+    assert "--gate website-upload" in steps[ids.index("metanet")]["run"]
+    assert {"deploy", "config"} <= set(steps[0]["with"]["sparse-checkout"].split())
+    by_name = {s.get("name"): s for s in steps}
+    for name in ("lftp installieren", "Zugang einrichten", "Hochladen", "Rauchtest",
+                 "Zusammenfassung"):  # fmt: skip
+        assert "steps.metanet.outputs.retry != 'true'" in by_name[name]["if"], name
+    assert by_name["Verschoben wegen Metanet"]["if"] == "steps.metanet.outputs.retry == 'true'"
+    assert upload["outputs"]["retry"].startswith("${{ steps.metanet.outputs.retry ||")
+    site = _workflow("ueberwachung.yml")["jobs"]["site"]
+    names = {s.get("name"): s for s in site["steps"]}
+    assert "--gate ueberwachung" in names["Metanet abfragen"]["run"]
+    for name in ("Erreichbar und Datenstand", "Zertifikat", "Kennzahlen im Browser",
+                 "Frische pro Rat"):  # fmt: skip
+        assert "steps.metanet.outputs.retry != 'true'" in names[name]["if"], name
+    assert site["outputs"]["retry"].startswith("${{ steps.metanet.outputs.retry ||")
+    termine = names["Wartung in festen Terminen"]
+    assert termine["continue-on-error"] is True and "deploy metanet termine" in termine["run"]
+    ups = [
+        i
+        for i, s in enumerate(site["steps"])
+        if s.get("with", {}).get("path") == "stoerung-befunde/"
+    ]
+    assert site["steps"].index(termine) < ups[0]  # Befund kommt mit ins Artefakt
+
+
+def test_monitoring_callers_pass_metanet_secrets():
+    mon = _workflow("ueberwachung.yml")
+    declared = mon[True]["workflow_call"]["secrets"]
+    assert set(declared) == set(METANET_SECRETS)
+    assert all(v["required"] is False for v in declared.values())
+    for name, job in (("zeitplan.yml", "ueberwachung"), ("deploy.yml", "check"),
+                      ("nachversuch.yml", "ueberwachung")):  # fmt: skip
+        passed = _workflow(name)["jobs"][job]["secrets"]
+        assert passed == {k: f"${{{{ secrets.{k} }}}}" for k in METANET_SECRETS}, name
+
+
+def test_nachversuch_passes_until_only_via_env():
+    nach = _workflow("nachversuch.yml")
+    assert "warten_bis" in nach[True]["workflow_dispatch"]["inputs"]
+    step = nach["jobs"]["warten"]["steps"][-1]
+    assert step["env"]["WARTEN_BIS"] == "${{ inputs.warten_bis }}"
+    assert '--until "$WARTEN_BIS"' in step["run"] and "inputs." not in step["run"]

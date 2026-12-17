@@ -478,7 +478,8 @@ Aufbereitung in `statusModel.ts` (Probe `web/scripts/status-model.test.mjs`), Ge
   (Zürcher Zeit) und die letzten pro Workflow auf main mit ihren Jobs, offene Issues mit dem Label
   «Störung» (Marke aus `deploy/stoerung.py`) mit dem zuletzt gemergten Pull Request aus ihrem
   Verlauf, `config/stoerungen.yaml` (Bereiche, Nachversuch), `checks/reference/cases.yaml` und die
-  Artefakte `website`. Von den Läufen nur Nummer, Workflow, Titel, Zeiten, Ergebnis und Repo des
+  Artefakte `website`, dazu das neuste Artefakt `metanet-status` (Stand der Statusseite von
+  Metanet, M17, [betrieb.md](betrieb.md), «Statusseite von Metanet»). Von den Läufen nur Nummer, Workflow, Titel, Zeiten, Ergebnis und Repo des
   Codes, keine Commits und keine Personen. Fällt ein Teil aus, zeigt nur er «nicht abrufbar».
   Ist der Zwischenspeicher nicht schreibbar, antwortet die Seite ohne ihn.
 - **Abschnitte:** Kopf mit einem Satz zur Lage und der Leiste Gesamt, Nationalrat, Ständerat,
@@ -487,10 +488,24 @@ Aufbereitung in `statusModel.ts` (Probe `web/scripts/status-model.test.mjs`), Ge
   Räte (online, letzter Lauf, letzte Prüfung, nächster Termin; «Zeitplan, Planung» hält beide Räte
   im Rückstand); Läufe heute (Grafik ab 900 px nur als Bild, darunter in jeder Breite die Liste mit
   einem Link pro Lauf); Korrekte Daten (Nachrechnung pro Rat, Rauchtest,
-  Nachkontrolle, zurückgehaltene KI-Texte, Referenzfälle); Hosting (Statusseite noch nicht
-  verbunden); Sicherheit (letzter Lauf «Sicherheit», die Einstellungen auf GitHub nur als «Von Hand
+  Nachkontrolle, zurückgehaltene KI-Texte, Referenzfälle); Hosting (siehe unten); Sicherheit (letzter Lauf «Sicherheit», die Einstellungen auf GitHub nur als «Von Hand
   prüfen» mit Link, Tokens ohne Ablauf «laut Einrichtung»); Aktionen. Die Seite lädt jede Minute
   neu, solange sie sichtbar ist.
+- **Hosting** (M17): Leiste «Hosting bei Metanet» mit dem Zustand unseres Servers
+  (Funktionsbereit, Eingeschränkt, Ausfall, Wartung, Unbekannt) und der nächsten Wartung bzw.
+  «Wartung, bis …, Läufe warten», solange Upload und Überwachung wegen einer Meldung warten.
+  Karte «Zustand»: Unser Server, Netzwerk, DNS, Nächste Wartung (Zeitspanne in Zürcher Zeit),
+  während einer Pause «Läufe», die letzte Überwachung der Website und wann die Statusseite
+  gelesen wurde. Karte «Letzte Meldungen»: die letzten Meldungen zu Server, Netzwerk und DNS mit
+  Art (Wartung, Störung), Zeitspanne und Titel (ohne Servernamen: das Skript ersetzt ihn durch
+  «unser Server»), dazu der Link «Statusseite von Metanet öffnen», wenn auf dem Hosting
+  hinterlegt. «So handelt das System» je nach Einstellung (verschieben oder nur anzeigen). Ohne
+  Artefakt bleibt der Platzhalter «Nicht verbunden»; ist die Statusseite nicht lesbar, steht
+  «Nicht lesbar» mit Grund; ist der Stand älter als 26 Stunden (Überwachung ausgefallen),
+  «Veraltet» ohne Farbe. Der Name des Servers erscheint nie, auch nicht im Code (öffentliches Repo).
+  Das Hinweis-Issue «Wartung bei Metanet in einem festen Termin» (Klasse C) erscheint als Karte
+  mit dem Chip «Hinweis», zählt aber nicht als Störung (Kopf und Leiste «Gesamt»). Der Rauchtest
+  zeigt «Verschoben», wenn der letzte Upload wegen Metanet wartet.
 - **Störungen:** «Upload wiederholen» und «Rote Schritte neu starten» bietet eine Karte (und der
   Hauptknopf im Kopf) nur in Klasse B an, wenn ihr Bereich in `config/stoerungen.yaml` einen
   Nachversuch (`retry`) hat und der rote Lauf zu diesem Workflow oder zur Störung gehört; ein

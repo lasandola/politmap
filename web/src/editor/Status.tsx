@@ -18,7 +18,7 @@ import {
   dataMetrics,
   fetchedText,
   headView,
-  hostingRows,
+  hostingView,
   incidents,
   securityMetrics,
   timeline,
@@ -102,6 +102,7 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
 
   const head = data ? headView(data, now) : null
   const acts = data ? actionsView(data, now) : null
+  const host = data ? hostingView(data, now) : null
 
   const button = (type: ActionType, slot: Slot, cls: string, label = ACTION_LABEL[type]) => {
     const missing = (type === 'rerun' && !acts?.rerun) || (type === 'rollback' && !acts?.rollback?.length)
@@ -199,7 +200,7 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
                   {head.councils.map((c) => (
                     <BarCell key={c.council} label={`${c.name} online`} value={c.bar.value} sub={c.bar.sub} tone={c.bar.tone} />
                   ))}
-                  <BarCell label="Hosting bei Metanet" value="Nicht verbunden" sub="Statusseite folgt" tone="none" />
+                  {host && <BarCell label="Hosting bei Metanet" value={host.bar.value} sub={host.bar.sub} tone={host.bar.tone} />}
                 </ul>
               </>
             )}
@@ -208,7 +209,7 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
       </div>
 
       <main id="sd-main" tabIndex={-1} aria-busy={!data && !error ? true : undefined}>
-        {data && head && acts && (
+        {data && head && acts && host && (
           <>
             <Section id="sd-incidents" title="Offene Störungen" lead="Eine Karte pro Ursache. Sie verschwindet, sobald der nächste Lauf derselben Art grün ist. Mail beim Öffnen, bei neuen Kommentaren und beim Schliessen.">
               <Incidents
@@ -249,14 +250,14 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
               <Metrics list={dataMetrics(data, now)} />
             </Section>
 
-            <Section id="sd-hosting" title="Hosting bei Metanet" lead="Die Statusseite von Metanet ist noch nicht verbunden. Bis dahin zeigt die Überwachung, ob die Website erreichbar ist.">
+            <Section id="sd-hosting" title="Hosting bei Metanet" lead={host.lead}>
               <div className="sd-grid2">
                 <article className="sd-card sd-rowcard" aria-labelledby="sd-host-h">
                   <h3 id="sd-host-h" className="sd-h3">
                     Zustand
                   </h3>
                   <dl className="sd-rows is-wide">
-                    {hostingRows(data, now).map((r) => (
+                    {host.rows.map((r) => (
                       <Row key={r.label} label={r.label} line={r.line} />
                     ))}
                   </dl>
@@ -265,12 +266,33 @@ export function Status({ session, onSwitch }: { session: Session | null; onSwitc
                   <h3 id="sd-host-m" className="sd-h3">
                     Letzte Meldungen
                   </h3>
-                  <p className="sd-empty">Statusseite von Metanet: noch nicht verbunden. Sobald sie verbunden ist, stehen hier Zustand des Servers, Netzwerk, DNS und angekündigte Wartungen.</p>
+                  {host.messages && host.messages.length > 0 ? (
+                    <ul className="sd-hmsgs">
+                      {host.messages.map((x) => (
+                        <li key={x.key} className="sd-hmsg">
+                          <span className="sd-hmsg-h">
+                            <span className="sd-chip is-label">{x.chip}</span>
+                            <span className="sd-sub">{x.when}</span>
+                          </span>
+                          <span className="sd-hmsg-t">{x.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="sd-empty">{host.empty}</p>
+                  )}
+                  {host.page && (
+                    <p className="sd-hlink">
+                      <a href={host.page} rel="noopener noreferrer">
+                        Statusseite von Metanet öffnen
+                      </a>
+                    </p>
+                  )}
                 </article>
               </div>
               <div className="sd-alert">
                 <span className="sd-chip is-label">So handelt das System</span>
-                <span>Ist das Hosting beim Upload nicht erreichbar, versucht es das System nach einer Wartezeit ein zweites Mal. Erst wenn auch das scheitert, öffnet sich eine Störung.</span>
+                <span>{host.policy}</span>
               </div>
             </Section>
 
