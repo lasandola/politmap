@@ -12,91 +12,173 @@ review:
   date: null
   languages: []
   note: null
+  history:
+  - date: '2026-12-17'
+    action: regenerated
 texts:
   de:
     teaser:
     - text: Ein Postulat verlangt vom Bundesrat eine Prüfung zur besseren Lesbarkeit des Voranschlags des Bundes.
       facts: [f1, f3]
     summary:
-    - text: Das Postulat verlangt vom Bundesrat zu prüfen, ob im Voranschlag die laufenden Ausgaben getrennt von den Investitionsausgaben dargestellt werden können.
+    - text: Das Postulat verlangt vom Bundesrat zu prüfen, ob laufende Ausgaben und Investitionsausgaben im Voranschlag getrennt dargestellt werden können.
       facts: [f1]
-    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+    - text: Laut Begründung sei dies für eine bessere Lesbarkeit sowie die Übereinstimmung mit kantonalen und kommunalen Budgets nötig.
+      facts: [f3]
+    - text: Laut Bundesrat werden diese Ausgaben in der Finanzberichterstattung bereits heute getrennt dargestellt.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulats.
       facts: [f5]
     summaryEasy:
-    - text: Ein Postulat will den Voranschlag des Bundes lesbarer machen.
-      facts: [f3]
-    - text: Der Bundesrat soll prüfen, ob er Ausgaben für den Betrieb und Investitionen trennt.
+    - text: Ein Postulat fordert eine Änderung beim Voranschlag des Bundes.
+      facts: [f1, f3]
+    - text: Laufende Ausgaben und Investitionen sollen getrennt gezeigt werden.
       facts: [f1]
-    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+    - text: Laut Begründung soll der Voranschlag so lesbarer werden.
+      facts: [f3]
+    - text: Der Bundesrat sagt, dass dies in der Finanzberichterstattung schon so ist.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral d'examiner comment améliorer la lisibilité du budget de la Confédération, selon le développement.
+      facts: [f1, f3]
+    summary:
+    - text: Le postulat demande au Conseil fédéral d'examiner s'il est possible de présenter séparément les dépenses de fonctionnement et les dépenses d'investissements dans le budget.
+      facts: [f1]
+    - text: Selon le développement, cela serait nécessaire pour une meilleure lisibilité et pour l'adéquation avec les budgets cantonaux et communaux.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, ces dépenses sont déjà présentées séparément dans les rapports financiers.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un changement pour le budget de la Confédération, selon le développement.
+      facts: [f1, f3]
+    - text: Les dépenses de fonctionnement et les investissements doivent être séparés.
+      facts: [f1]
+    - text: Selon le développement, le budget deviendrait ainsi plus lisible.
+      facts: [f3]
+    - text: Le Conseil fédéral dit que c'est déjà le cas dans les rapports financiers.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale di esaminare come rendere più leggibile il preventivo della Confederazione.
+      facts: [f1, f3]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di esaminare se le spese di funzionamento e le uscite per investimenti possano essere presentate separatamente nel preventivo.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò sarebbe necessario per una migliore leggibilità e per l'uniformità con i preventivi cantonali e comunali.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, queste uscite sono già oggi presentate separatamente nella rendicontazione finanziaria.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un cambiamento nel preventivo della Confederazione.
+      facts: [f1, f3]
+    - text: Spese di funzionamento e investimenti devono essere mostrati separatamente.
+      facts: [f1]
+    - text: Secondo la motivazione, il preventivo deve diventare più leggibile.
+      facts: [f3]
+    - text: Il Consiglio federale dice che nella rendicontazione finanziaria è già così.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere.
       facts: [f5]
 facts:
 - id: f1
   field: submittedText
   lang: de
-  statement: Der Bundesrat soll prüfen, ob im Voranschlag die laufenden Ausgaben getrennt von den Investitionsausgaben dargestellt werden können.
+  statement: Der Bundesrat soll prüfen, ob laufende Ausgaben und Investitionsausgaben im Voranschlag getrennt dargestellt werden können.
   quote: Der Bundesrat wird beauftragt zu prüfen, ob im Voranschlag die laufenden Ausgaben getrennt von den Investitionsausgaben dargestellt werden können, so wie es die Kantone und Gemeinden handhaben.
 - id: f2
   field: statementOfReasons
   lang: de
-  statement: Die Begründung führt an, dass die Mittel für den normalen Betrieb der Bundesverwaltung getrennt von mehrjährigen Investitionen dargestellt werden müssen.
-  quote: Die jährlich wiederkehrenden Ausgaben und Einnahmen, sprich die Mittel für den normalen Betrieb der Bundesverwaltung, müssen getrennt von den meist mehrjährigen Investitionen dargestellt werden.
+  statement: Die Begründung führt an, dass eine separate Budgetierung der laufenden Ausgaben notwendig ist, um diese in den Griff zu bekommen.
+  quote: Damit dies erreicht werden kann, muss das entsprechende Budget separat und von den Investitionen getrennt erstellt werden.
 - id: f3
   field: statementOfReasons
   lang: de
-  statement: Ziel des Postulats ist eine bessere Lesbarkeit des Voranschlags des Bundes und die Übereinstimmung mit kantonalen und kommunalen Budgets.
+  statement: Ziel des Postulats ist eine bessere Lesbarkeit des Voranschlags und die Übereinstimmung mit kantonalen und kommunalen Budgets.
   quote: Ziel dieses Postulats ist es, dass der Voranschlag des Bundes lesbarer und klarer wird und mit den kantonalen und kommunalen Budgets übereinstimmt.
 - id: f4
   field: response
   lang: de
-  statement: Laut Bundesrat werden die laufenden Ausgaben und die Investitionsausgaben in der Finanzberichterstattung bereits heute getrennt dargestellt.
+  statement: Laut Bundesrat werden laufende Ausgaben und Investitionsausgaben in der Finanzberichterstattung bereits heute getrennt dargestellt.
   quote: In der Finanzberichterstattung werden die laufenden Ausgaben und die Investitionsausgaben daher bereits heute getrennt dargestellt.
 - id: f5
   field: responseProposal
   lang: de
-  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  statement: Der Bundesrat beantragt die Ablehnung des Postulats.
   quote: Ablehnung
 checks:
-  status: fail
+  status: warn
   rules:
   - check: readability
     level: warn
     lang: de
     text: summaryEasy
-    detail: Lesbarkeit 59.4, Richtwert 60
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: fr
-    text: summaryEasy
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: teaser
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: summary
-    detail: Text fehlt
-  - check: missing_text
-    level: fail
-    lang: it
-    text: summaryEasy
-    detail: Text fehlt
-  - check: ai_check_missing
+    detail: Lesbarkeit 54.8, Richtwert 60
+  - check: over_target
     level: warn
-    detail: 'KI-Prüfung fehlt: monitor texts check-ai'
-  ai: null
+    lang: fr
+    text: teaser
+    detail: 136 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari, miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 9494c1f9fa86
+    kindHashes:
+      teaser: ea2c784d4096
+      summary: ce6066d3526a
+      summaryEasy: 2fda8d6ae47d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5702
+      outputTokens: 1397
+      seconds: 26.5
+      calls: 3
+      chf: 0.007612
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«selon le développement»: Der deutsche Satz enthält keinen Hinweis auf die Begründung des Postulats.'
+      kind: addition
 source:
   snapshot: parl_ws/nr/session_5214/20261211T154138Z
   downloadedAt: '2026-12-11T15:43:23+00:00'
@@ -104,20 +186,20 @@ source:
   hash: sha256:7bed8f625a11e822
   url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244281
 generated:
-  date: '2026-12-16'
+  date: '2026-12-17'
   writer:
     key: gemma-4-31b
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.17.0
-  promptVersion: '9'
-  promptHash: d2028e235f55
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
   glossaryVersion: 0.1.0
   glossary:
   - field: type
     key: POSTULAT
-    business: 20264400
+    business: 20264460
     de:
       name: Postulat
       abbreviation: Po.
@@ -129,7 +211,7 @@ generated:
       abbreviation: Po.
   - field: response.proposal
     key: '1131000'
-    business: 20264546
+    business: 20264710
     de:
       name: Ablehnung
     fr:
@@ -138,7 +220,7 @@ generated:
       name: Respingere
   - field: drafts.competentAuthorities.authority
     key: '1151006'
-    business: 20260042
+    business: 20260424
     de:
       name: Eidgenössisches Finanzdepartement (EFD)
       abbreviation: EFD
@@ -170,54 +252,28 @@ generated:
     it:
       name: Consiglio federale
   usage:
-    inputTokens: 6217
-    outputTokens: 893
-    seconds: 20.6
-    calls: 4
-    chf: 0.001601
+    inputTokens: 10885
+    outputTokens: 1454
+    seconds: 27.2
+    calls: 5
+    chf: 0.002759
     structuredOutput: json_schema
   correction:
     rounds: 1
     before:
-    - check: wrong_language
-      level: fail
-      lang: de
-      text: teaser
-      detail: Text ist fr
-    - check: federal_council_position_missing
+    - check: missing_attribution
       level: fail
       lang: de
       text: summary
-      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
-    changedSentences: 1
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
   translation:
     from: de
-    languages: []
-    skipped: 'deutsche Fassung nach der Korrektur mit Befund fail: wrong_language'
-  rewrite:
-    date: '2026-12-16'
-    kinds: [teaser]
-    before:
-    - check: wrong_language
-      lang: de
-      text: teaser
-    previous:
-      teaser:
-      - Ein Postulat verlangt vom Bundesrat eine Prüfung zur besseren Lesbarkeit des Voranschlags des Bundes.
-    stopped: deutsche Fassung mit Befund fail in teaser
-    accepted: false
-    released: []
-    usage:
-      writer:
-        inputTokens: 1525
-        outputTokens: 180
-        seconds: 3.5
-        calls: 1
-        chf: 0.000377
-        structuredOutput: json_schema
-      checker:
-        inputTokens: 0
-        outputTokens: 0
-        seconds: 0.0
-        calls: 0
-        chf: 0.0
+    languages: [fr, it]
