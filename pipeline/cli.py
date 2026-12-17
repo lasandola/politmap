@@ -9,7 +9,7 @@ from .config import load_rules
 from .councils import Council, council, councils
 from .export.patterns import add_patterns, top_patterns
 from .export.session import build_report, write_council_index, write_report
-from .export.texts import BusinessTexts
+from .export.texts import BusinessTexts, WithholdError, load_withhold
 from .metrics.coalitions import analyze
 from .paths import CLEAN, DATA, DB, RAW, WEB_DATA
 from .sources import parl_ws
@@ -51,13 +51,27 @@ def _changes_record(meta: dict, previous: Path) -> dict:
     }
 
 
-def _analyze(tables: dict[str, pl.DataFrame], folder: Path) -> Path:
+def _withhold(path: Path | None) -> dict[int, dict[str, list[str]]] | None:
+    """--withhold-texts: Textbefunde von checks lesen; ungültig = Abbruch vor jedem Export."""
+    if path is None:
+        return None
+    try:
+        return load_withhold(path)
+    except WithholdError as e:
+        raise SystemExit(f"--withhold-texts: {e}") from None
+
+
+def _analyze(
+    tables: dict[str, pl.DataFrame],
+    folder: Path,
+    withhold: dict[int, dict[str, list[str]]] | None = None,
+) -> Path:
     snapshot = folder.name
     rules = load_rules()
     result = analyze(tables["votes"], tables["ballots"], rules)
     titles = dict(tables["session_titles"].iter_rows())
     report = build_report(tables, result, rules, titles, snapshot)
-    texts = BusinessTexts.load([folder])
+    texts = BusinessTexts.load([folder], withhold=withhold)
     texts.attach(report)
     # Einzelner Lauf ohne Legislatur: Muster der Session selbst, kein Massstab (Vision PR 1)
     add_patterns(report, top_patterns(report, rules.get("patterns", "count")), report["id"], rules)
@@ -269,6 +283,23 @@ def main() -> None:
     run.add_argument(
         "--allow-empty", action="store_true", help="Ohne Abstimmungen ohne Fehler enden"
     )
+    for p in (run, an, build):
+        p.add_argument(
+            "--withhold-texts",
+            type=Path,
+            help=(
+                "JSON-Liste der Textbefunde von checks ({business, kind, lang, code}): diese "
+                "Textarten weglassen und vermerken (docs/texte.md, «Zurückgehalten von checks»)"
+            ),
+        )
+    build.add_argument(
+        "--snapshots-from",
+        type=Path,
+        help=(
+            "data/last_run.json eines früheren Laufs: genau dessen Snapshots nehmen, nichts "
+            "laden (Export wiederholen, z. B. mit --withhold-texts)"
+        ),
+    )
     due = sub.add_parser("due", help="Zeitplan: heute fällige Sessionen als JSON (stdout)")
     when = due.add_mutually_exclusive_group()
     when.add_argument("--cron", help="Cron-Ausdruck des geplanten Laufs (github.event.schedule)")
@@ -333,6 +364,7 @@ def main() -> None:
     elif args.command == "fetch":
         _fetch(council(args.council), args.session)
     elif args.command == "run":
+        withhold = _withhold(args.withhold_texts)
         try:
             folder, tables = _fetch(council(args.council), args.session)
         except (transform_parl_ws.NoVotes, parl_ws.NoVotesError) as e:
@@ -342,7 +374,7 @@ def main() -> None:
             # bricht schon der Abruf ab (NoVotesError), nicht erst die Umwandlung.
             print(f"{e}: kein Export")
             return
-        _analyze(tables, folder)
+        _analyze(tables, folder, withhold)
         c = council(args.council)
         sid = int(folder.parent.name.removeprefix("session_"))
         _write_vote_ids(c.slug, folder.name, {sid: parl_ws.snapshot_vote_ids(c, folder)})
@@ -365,12 +397,22 @@ def main() -> None:
         print(f"changed={'true' if is_changed else 'false'}")
     elif args.command == "analyze":
         c = council(args.council)
+        withhold = _withhold(args.withhold_texts)
         folder = parl_ws.latest_snapshot(c, args.session_id)
-        _analyze(transform_parl_ws.load_session(folder, c), folder)
+        _analyze(transform_parl_ws.load_session(folder, c), folder, withhold)
     elif args.command == "build":
-        from .build import build_legislature
+        from .build import build_legislature, reused_snapshots
 
         c = council(args.council)
+        withhold = _withhold(args.withhold_texts)
+        reuse = None
+        if args.snapshots_from:
+            if args.refresh:
+                raise SystemExit("--snapshots-from und --refresh schliessen sich aus")
+            try:
+                reuse = reused_snapshots(args.snapshots_from, c)
+            except RuntimeError as e:
+                raise SystemExit(str(e)) from None
         # Export des letzten veröffentlichten Stands (im Workflow aus dem letzten Release der
         # Legislatur, Supervision L4), um geänderte Einordnungen auszuweisen.
         previous = DATA / "previous" / c.slug
@@ -381,6 +423,8 @@ def main() -> None:
             WEB_DATA,
             previous if previous.is_dir() else None,
             refresh=frozenset(args.refresh),
+            withhold=withhold,
+            reuse=reuse,
         )
         release = previous / "RELEASE"
         meta["comparedWith"] = (
@@ -394,7 +438,12 @@ def main() -> None:
             json.dumps(_changes_record(meta, previous), ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        _write_vote_ids(c.slug, meta["snapshot"], meta.pop("vote_ids"))
+        vote_ids = meta.pop("vote_ids")
+        if reuse is None:
+            _write_vote_ids(c.slug, meta["snapshot"], vote_ids)
+        else:
+            # Nichts neu geladen: abstimmungen.json des früheren Laufs gilt weiter
+            print("abstimmungen.json: unverändert aus dem früheren Lauf (--snapshots-from)")
         (DATA / "last_run.json").write_text(json.dumps(meta), encoding="utf-8")
         print(f"Export: {len(meta['reports'])} Dateien, Status {meta['status']}")
         if meta["changes"] is None:

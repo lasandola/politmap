@@ -6,6 +6,10 @@ Ausschnitt gleich eingeordnet, und die Zahlen der Ausschnitte passen zusammen.
 
 Geschlossene Sessionen werden nur einmal geladen: Liegt ein Snapshot vor, der nach dem
 letzten Sessionstag abgerufen wurde, wird er wiederverwendet.
+
+Export wiederholen (--snapshots-from, zusammen mit --withhold-texts im Zeitplan): genau die
+Snapshots eines früheren Laufs (data/last_run.json), nichts neu laden. So rechnet der zweite
+Export dieselben Zahlen wie der geprüfte erste (docs/texte.md, «Zurückgehalten von checks»).
 """
 
 import json
@@ -81,6 +85,35 @@ def snapshot_for(council: Council, session: dict, refresh: bool = False) -> Path
     except parl_ws.NoVotesError as err:
         print(f"{err}, übersprungen")
         return None
+
+
+def reused_snapshots(last_run: Path, council: Council) -> dict[int, Path]:
+    """Snapshots eines früheren Laufs (data/last_run.json, Feld snapshots: Pfade unter
+    data/raw/parl_ws wie «nr/session_5216/20261217T060000Z»), Session-ID -> Ordner.
+
+    Bricht ab, wenn die Datei fehlt, einen anderen Rat nennt, eine Session doppelt führt oder
+    ein Ordner fehlt: Ein Export mit anderen Rohdaten als der geprüfte wäre ein anderer.
+    """
+    try:
+        meta = json.loads(last_run.read_text(encoding="utf-8"))
+        entries = meta["snapshots"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise RuntimeError(
+            f"--snapshots-from {last_run}: nicht lesbar ({type(e).__name__})"
+        ) from None
+    if not isinstance(entries, list) or not entries:
+        raise RuntimeError(f"--snapshots-from {last_run}: keine Snapshots")
+    out: dict[int, Path] = {}
+    for entry in entries:
+        parts = Path(str(entry)).parts
+        sid = parts[1].removeprefix("session_") if len(parts) == 3 else ""
+        if parts[0] != council.slug or not sid.isdigit():
+            raise RuntimeError(f"--snapshots-from: {entry} gehört nicht zu {council.code}")
+        folder = parl_ws.raw_folder(council, int(sid)) / parts[2]
+        if int(sid) in out or not (folder / "session.json").is_file():
+            raise RuntimeError(f"--snapshots-from: {entry} doppelt oder nicht vorhanden")
+        out[int(sid)] = folder
+    return out
 
 
 def combine(parts: list[dict[str, pl.DataFrame]]) -> dict[str, pl.DataFrame]:
@@ -167,9 +200,14 @@ def build_legislature(
     out_dir: Path,
     previous_dir: Path | None = None,
     refresh: frozenset[int] = frozenset(),
+    withhold: dict[int, dict[str, list[str]]] | None = None,
+    reuse: dict[int, Path] | None = None,
 ) -> dict[str, object]:
     """previous_dir: Export des letzten veröffentlichten Stands (Release), um geänderte
-    Einordnungen auszuweisen. refresh: Session-IDs, die neu geladen werden (Zeitplan)."""
+    Einordnungen auszuweisen. refresh: Session-IDs, die neu geladen werden (Zeitplan).
+    withhold: Textbefunde von checks (export.texts.load_withhold), diese Textarten fehlen.
+    reuse: Snapshots eines früheren Laufs (reused_snapshots); dann wird nichts geladen,
+    refresh gilt nicht, und jede Session aus reuse muss zur Legislatur gehören."""
     sessions_all = parl_ws.list_sessions(legislature)
     closed = any(s["legislature"] > legislature for s in sessions_all) and all(
         date.fromisoformat(str(s["end"])[:10]) < today()
@@ -192,8 +230,16 @@ def build_legislature(
     # (Snapshot-Namen sind UTC-Zeitstempel); ohne Abstimmungen eine leere Liste.
     started = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     vote_ids: dict[int, list[int]] = {}
+    if reuse is not None and (extra := set(reuse) - {int(s["id"]) for s in sessions}):
+        raise RuntimeError(f"--snapshots-from: Sessionen {sorted(extra)} nicht in der Legislatur")
     for s in sessions:
-        folder = snapshot_for(council, s, refresh=s["id"] in refresh)
+        if reuse is not None:
+            # Wie im früheren Lauf: ohne Snapshot dort (keine Abstimmungen) auch hier keiner
+            folder = reuse.get(int(s["id"]))
+            if folder is not None:
+                print(f"{council.code} {s['name']}: Snapshot {folder.name} aus dem früheren Lauf")
+        else:
+            folder = snapshot_for(council, s, refresh=s["id"] in refresh)
         if folder is None:
             vote_ids[int(s["id"])] = []
             continue
@@ -232,7 +278,7 @@ def build_legislature(
             extra = {k: v for k, v in diff.items() if k != "votes"}
             print(f"ÄNDERUNG {report['id']}: {n} Abstimmungen anders eingeordnet {extra}")
 
-    texts = BusinessTexts.load([f for _, f, _ in parts])
+    texts = BusinessTexts.load([f for _, f, _ in parts], withhold=withhold)
     session_reports: list[dict] = []
     for _, folder, tables in parts:
         a = analyze(tables["votes"], tables["ballots"], rules, base=leg)
