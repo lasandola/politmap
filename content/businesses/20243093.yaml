@@ -1,0 +1,444 @@
+# KI-Texte zu Geschäft 24.3093, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243093
+number: '24.3093'
+title:
+  de: Wertschöpfung in der Milchproduktion verbessern
+  fr: Accroître la valeur ajoutée de la production laitière
+  it: Migliorare la creazione di valore aggiunto nella produzione lattiera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Wertschöpfung in der Milchproduktion im Rahmen der AP 2030 verbessert.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Wertschöpfung in der Milchproduktion im Rahmen der AP 2030 verbessert.
+      facts: [f1]
+    - text: Laut Begründung erzielen Milchwirtschaftsbetriebe gemäss Agroscope regelmässig die niedrigsten Arbeitsverdienste.
+      facts: [f2]
+    - text: Der Bundesrat sieht eine spezielle Behandlung der Milchwirtschaft bei der Agrarpolitik 2030+ nicht als gerechtfertigt an und beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion fordert eine bessere Wertschöpfung in der Milchproduktion.
+      facts: [f1]
+    - text: Dies soll im Rahmen der AP 2030 geschehen.
+      facts: [f1]
+    - text: Laut Begründung verdienen Milchwirtschaftsbetriebe oft am wenigsten.
+      facts: [f2]
+    - text: Der Bundesrat will die Milchwirtschaft nicht speziell behandeln.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral accroisse la valeur ajoutée de la production laitière dans le cadre de la PA30.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral accroisse la valeur ajoutée de la production laitière dans le cadre de la PA30.
+      facts: [f1]
+    - text: Selon le développement, les exploitations laitières sont régulièrement celles où les revenus du travail agricole sont les plus bas, selon Agroscope.
+      facts: [f2]
+    - text: Le Conseil fédéral n'estime pas justifié de traiter de manière spéciale l'économie laitière dans le cadre de la Politique agricole 2030+ et propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion demande une meilleure valeur ajoutée pour la production laitière.
+      facts: [f1]
+    - text: Cela doit se passer dans le cadre de la PA30.
+      facts: [f1]
+    - text: Selon le développement, les exploitations laitières gagnent souvent le moins.
+      facts: [f2]
+    - text: Le Conseil fédéral ne veut pas traiter l'économie laitière de manière spéciale.
+      facts: [f4]
+    - text: Il propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale migliori la creazione di valore aggiunto nella produzione lattiera nel quadro della PA 2030.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale migliori la creazione di valore aggiunto nella produzione lattiera nel quadro della PA 2030.
+      facts: [f1]
+    - text: Secondo la motivazione, le aziende lattiere registrano regolarmente i redditi del lavoro più bassi secondo Agroscope.
+      facts: [f2]
+    - text: Il Consiglio federale non ritiene giustificato un trattamento speciale per l'economia lattiera nella PA 2030+ e propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione chiede un miglior valore aggiunto nella produzione lattiera.
+      facts: [f1]
+    - text: Ciò deve avvenire nel quadro della PA 2030.
+      facts: [f1]
+    - text: Secondo la motivazione, le aziende lattiere guadagnano spesso meno.
+      facts: [f2]
+    - text: Il Consiglio federale non vuole trattare l'economia lattiera in modo speciale.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Wertschöpfung in der Milchproduktion im Rahmen der AP 2030 verbessern.
+  quote: Der Bundesrat wird beauftragt die Wertschöpfung in der Milchproduktion im Rahmen der AP 2030 zu verbessern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Milchwirtschaftsbetriebe laut Agroscope regelmässig die niedrigsten Arbeitsverdienste erzielen.
+  quote: In den Auswertungen von Agroscope erreichen Milchwirtschaftsbetriebe regelmässig die tiefsten Arbeitsverdienste.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann eine Verbesserung der Wertschöpfung nur durch die Akteure der Wertschöpfungsketten oder deren Organisationen erfolgen.
+  quote: Eine Verbesserung der Wertschöpfung selbst kann aber nur von den Akteuren der Wertschöpfungsketten oder deren Organisationen geleistet werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht es nicht als gerechtfertigt an, die Milchwirtschaft bei der Agrarpolitik 2030+ speziell zu behandeln.
+  quote: Der Bundesrat erachtet es nicht als gerechtfertigt, bei den Arbeiten zur Agrarpolitik 2030+ einen Sektor wie die Milchwirtschaft speziell zu behandeln.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: verbessert
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: verbessert
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 30'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 30'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 30'
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 137 Zeichen, Ziel 120
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: teaser
+    detail: 'nur de: [''2030''], nur fr: [''30'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [], nur fr: [''30'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: 'nur de: [''2030''], nur fr: [''30'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: a8042caf3582
+    kindHashes:
+      teaser: 18342c4599f0
+      summary: fc4da0110ac9
+      summaryEasy: cdbb4d0aaa22
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 10807
+      outputTokens: 2856
+      seconds: 41.6
+      calls: 6
+      chf: 0.015052
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«i redditi del lavoro più bassi»: Der deutsche Satz sagt ''niedrigsten Arbeitsverdienste'', was Arbeitsentgelte/Einkünfte aus Arbeit bedeutet, nicht ''Arbeitseinkommen'' im Sinne von Einkommen der Arbeitnehmer. ''Redditi del lavoro'' ist eine leicht abweichende Nuance.'
+      kind: wording
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«guadagnano spesso meno»: Der deutsche Satz sagt ''verdienen oft am wenigsten'' (Superlativ: am wenigsten von allen), nicht ''spesso meno'' (häufig weniger, ohne expliziten Superlativ).'
+      kind: wording
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a969ee29bb9de938
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243093
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24301
+    outputTokens: 2817
+    seconds: 46.6
+    calls: 11
+    chf: 0.005987
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 30'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 30'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 30'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [''2030''], nur fr: [''30'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [''2030''], nur it: []'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''30'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [''2030''], nur fr: [''30'']'
+      sentences: [fr.teaser.1, fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, it.teaser.1]
+      changedSentences: 8
+  rewrite:
+    date: '2026-12-17'
+    kinds: [teaser, summary, summaryEasy]
+    before:
+    - check: number_not_in_quotes
+      lang: fr
+      text: teaser
+      sentence: 1
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 1
+    - check: number_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: teaser
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    previous:
+      teaser:
+      - Eine Motion verlangt, dass der Bundesrat die Wertschöpfung in der Milchproduktion im Rahmen der AP 2030 verbessert.
+      summary:
+      - Die Motion verlangt, dass der Bundesrat die Wertschöpfung in der Milchproduktion im Rahmen der AP 2030 verbessert.
+      - Laut Begründung erzielen Milchwirtschaftsbetriebe gemäss Agroscope regelmässig die niedrigsten Arbeitsverdienste.
+      - Der Bundesrat sieht eine spezielle Behandlung der Milchwirtschaft bei der Agrarpolitik 2030+ nicht als gerechtfertigt an und beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Eine Motion fordert eine bessere Wertschöpfung in der Milchproduktion.
+      - Dies soll im Rahmen der AP 2030 geschehen.
+      - Laut Begründung verdienen Milchwirtschaftsbetriebe oft am wenigsten.
+      - Der Bundesrat will die Milchwirtschaft nicht speziell behandeln.
+      - Er beantragt die Ablehnung der Motion.
+    translationCorrection:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: teaser
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 30'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 30'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 30'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: teaser
+        detail: 'nur de: [''2030''], nur fr: [''30'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: teaser
+        detail: 'nur de: [''2030''], nur it: []'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''2030''], nur fr: [''30'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [''2030''], nur fr: [''30'']'
+      sentences: [fr.teaser.1, fr.summary.1, fr.summary.2, fr.summary.3, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, it.teaser.1]
+      changedSentences: 3
+    accepted: false
+    released: []
+    usage:
+      writer:
+        inputTokens: 11574
+        outputTokens: 1131
+        seconds: 20.4
+        calls: 5
+        chf: 0.002767
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5215
+        outputTokens: 1461
+        seconds: 19.6
+        calls: 3
+        chf: 0.007512
+        structuredOutput: json_schema

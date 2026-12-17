@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 24.3511, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243511
+number: '24.3511'
+title:
+  de: Kein Familiennachzug für vorläufig Aufgenommene
+  fr: Pas de regroupement familial pour les personnes admises à titre provisoire
+  it: Nessun ricongiungimento familiare per le persone ammesse provvisoriamente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass vorläufig Aufgenommene kein Recht auf Familiennachzug haben.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass vorläufig Aufgenommene kein Recht auf Familiennachzug haben sollen.
+      facts: [f1]
+    - text: Laut Bundesrat wäre eine generelle Verweigerung nicht vereinbar mit dem Recht auf Achtung des Familienlebens.
+      facts: [f4]
+    - text: Er verweist darauf, dass bereits restriktive Voraussetzungen für den Familiennachzug gelten.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion fordert ein Verbot des Familiennachzugs für vorläufig Aufgenommene.
+      facts: [f1]
+    - text: Laut Begründung ist der Vollzug der Wegweisung bei ihnen unzulässig, unzumutbar oder unmöglich.
+      facts: [f2]
+    - text: Der Bundesrat sagt, ein generelles Verbot würde gegen das Recht auf Familienleben verstossen.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande que les personnes admises à titre provisoire n'aient pas droit au regroupement familial.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les personnes admises à titre provisoire n'aient pas droit au regroupement familial.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, un refus général ne serait pas compatible avec le droit au respect de la vie familiale.
+      facts: [f4]
+    - text: Il rappelle que des conditions restrictives s'appliquent déjà pour le regroupement familial.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: La motion demande l'interdiction du regroupement familial pour les personnes admises à titre provisoire.
+      facts: [f1]
+    - text: Selon le développement, l'exécution du renvoi est illicite, inexigible ou impossible pour elles.
+      facts: [f2]
+    - text: Le Conseil fédéral dit qu'une interdiction générale violerait le droit à la vie familiale.
+      facts: [f4]
+    - text: Il propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede che le persone ammesse provvisoriamente non abbiano diritto al ricongiungimento familiare.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le persone ammesse provvisoriamente non abbiano diritto al ricongiungimento familiare.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, un rifiuto generalizzato non sarebbe compatibile con il diritto al rispetto della vita familiare.
+      facts: [f4]
+    - text: Egli fa presente che già sussistono condizioni restrittive per il ricongiungimento familiare.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: La mozione chiede il divieto del ricongiungimento familiare per le persone ammesse provvisoriamente.
+      facts: [f1]
+    - text: Secondo la motivazione, l'esecuzione dell'allontanamento è inammissibile, inesigibile o impossibile.
+      facts: [f2]
+    - text: Il Consiglio federale afferma che un divieto generale violerebbe il diritto alla vita familiare.
+      facts: [f4]
+    - text: Egli propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass vorläufig Aufgenommene kein Recht auf Familiennachzug haben sollen.
+  quote: Art. 85 Abs. 7 Vorläufig Aufgenommene haben kein Recht auf Familiennachzug.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass vorläufig Aufgenommene Personen sind, bei denen der Vollzug der Wegweisung unzulässig, unzumutbar oder unmöglich ist.
+  quote: Vorläufig Aufgenommene sind Personen, die aus der Schweiz weggewiesen wurden, wobei sich aber der Vollzug der Wegweisung als unzulässig (Verstoss gegen Völkerrecht), unzumutbar (konkrete Gefährdung des Ausländers) oder unmöglich (vollzugstechnische Gründe) erwiesen hat.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat bleibt die Mehrheit der vorläufig Aufgenommenen aufgrund lang andauernder Vollzugshindernisse tatsächlich langfristig in der Schweiz.
+  quote: die Mehrheit der vorläufig Aufgenommenen aufgrund lang andauernder Vollzugshindernisse (z. B. langjährige Bürgerkriege) tatsächlich langfristig in der Schweiz bleibt.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht eine generelle Verweigerung des Familiennachzugs als nicht vereinbar mit dem Recht auf Achtung des Familienlebens an.
+  quote: In der Folge wäre eine generelle Verweigerung des Familiennachzugs von vorläufig Aufgenommen nicht vereinbar mit dem Recht auf Achtung des Familienlebens gemäss Artikel 13 Absatz 1 der Bundesverfassung (BV), Artikel 8 der Europäischen Menschenrechtskonvention (EMRK) oder anderen völkerrechtlichen Verträgen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat gelten für den Familiennachzug restriktive Voraussetzungen wie eine minimale Anwesenheitsdauer und die Unabhängigkeit von der Sozialhilfe.
+  quote: Es gelten weiterhin restriktive Voraussetzungen wie die zeitlich minimale Anwesenheitsdauer in der Schweiz und die Unabhängigkeit von der Sozialhilfe.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass zwischen 2020 und 2023 im Durchschnitt jährlich 108 Bewilligungen für den Familiennachzug von vorläufig Aufgenommen erteilt wurden.
+  quote: In den letzten vier Jahren (2020 bis 2023) wurden im Durchschnitt jährlich 108 Bewilligungen erteilt.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.9, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 53.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 50.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 108ff722feee
+    kindHashes:
+      teaser: '933562679961'
+      summary: 4558eb8e4baf
+      summaryEasy: 0d1ba155232e
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11788
+      outputTokens: 3017
+      seconds: 32.5
+      calls: 6
+      chf: 0.016124
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«l''exécution du renvoi»: Der deutsche Satz sagt ''der Vollzug der Wegweisung'', nicht ''der Vollzug der Rückführung/renvoi''. ''Wegweisung'' und ''renvoi'' sind nicht identisch; ''renvoi'' ist stärker und bedeutet Rückführung ins Herkunftsland, während ''Wegweisung'' nur die Ausweisung aus der Schweiz bedeutet.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt ''Laut Begründung'', nicht dass die Motivation selbst spricht; es ist die Begründung der Motion, keine eigenständige ''motivazione'' als Akteur. Die Übersetzung personifiziert oder verschiebt die Zuschreibung leicht.'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:585ba8a7ed843373
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243511
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19764
+    outputTokens: 1719
+    seconds: 43.6
+    calls: 8
+    chf: 0.00464
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«nicht aus der Schweiz weggewiesen werden»: Das Zitat aus der Begründung sagt das Gegenteil: Vorläufig Aufgenommene sind Personen, die AUS der Schweiz weggewiesen WURDEN, nicht dass sie nicht weggewiesen werden können.'
+    previous:
+      de.summaryEasy.2: Laut Begründung können vorläufig Aufgenommene nicht aus der Schweiz weggewiesen werden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

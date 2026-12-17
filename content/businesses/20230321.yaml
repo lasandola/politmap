@@ -1,0 +1,274 @@
+# KI-Texte zu Geschäft 23.321, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230321
+number: '23.321'
+title:
+  de: Ausdrückliche Sanktionierung der Praktik des Stealthing
+  fr: Sanctionner expressément la pratique du "stealthing"
+  it: Sanzionare espressamente la pratica dello "stealthing"
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Genf fordert eine ausdrückliche Strafbestimmung gegen Stealthing.
+      facts: [f2]
+    summary:
+    - text: Der Kanton Genf verlangt die Schaffung einer ausdrücklichen Strafbestimmung zum Stealthing, bei dem während des Geschlechtsverkehrs heimlich das Präservativ entfernt wird.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Beim Stealthing wird während des Geschlechtsverkehrs heimlich das Präservativ entfernt.
+      facts: [f1]
+    - text: Der Kanton Genf verlangt eine ausdrückliche Strafbestimmung gegen diese Praxis.
+      facts: [f2]
+  fr:
+    teaser:
+    - text: Genève demande une disposition pénale expresse contre le « stealthing ».
+      facts: [f2]
+    summary:
+    - text: Genève demande la création d'une disposition pénale expresse sur le « stealthing », pratique consistant à retirer furtivement un préservatif pendant la pénétration.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Le « stealthing » consiste à retirer furtivement un préservatif pendant la pénétration.
+      facts: [f1]
+    - text: Le canton de Genève demande une disposition pénale expresse contre cette pratique.
+      facts: [f2]
+  it:
+    teaser:
+    - text: Il Canton Ginevra chiede una norma penale esplicita contro lo «stealthing».
+      facts: [f2]
+    summary:
+    - text: Il Canton Ginevra chiede l'istituzione di una norma penale esplicita sullo «stealthing», pratica che consiste nello sfilare furtivamente il preservativo durante il rapporto sessuale.
+      facts: [f1, f2]
+    summaryEasy:
+    - text: Lo «stealthing» consiste nello sfilare furtivamente il preservativo durante il rapporto sessuale.
+      facts: [f1]
+    - text: Il Canton Ginevra chiede una norma penale esplicita contro questa pratica.
+      facts: [f2]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative befasst sich mit der Praktik des Stealthing, bei der während des Geschlechtsverkehrs heimlich das Präservativ entfernt wird.
+  quote: die Praktik des «Stealthing», bei der während des Geschlechtsverkehrs heimlich das Präservativ entfernt wird
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Grosse Rat des Kantons Genf fordert die Schaffung einer ausdrücklichen Strafbestimmung zum Stealthing.
+  quote: fordert der Grosse Rat des Kantons Genf die Bundesversammlung dazu auf, eine ausdrückliche Strafbestimmung zum «Stealthing» zu schaffen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Laut der Begründung betrachtet das Bundesgericht Stealthing nicht als sexuelle Handlung an einer urteilsunfähigen oder zum Widerstand unfähigen Person gemäss Artikel 191 StGB.
+  quote: das Bundesgericht es nicht als sexuelle Handlung an einer urteilsunfähigen oder einer zum Widerstand unfähigen Person (Art. 191 Strafgesetzbuch [StGB]) betrachtet, wenn während des Geschlechtsverkehrs das Präservativ heimlich und ohne Einwilligung der Partnerin oder des Partners entfernt wird
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass Stealthing auch keine Vergewaltigung im Sinne von Artikel 190 StGB darstellt.
+  quote: das «Stealthing» auch keine Vergewaltigung (Art. 190 StGB) darstellt
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung besteht bei Stealthing neben der Gefahr einer Schwangerschaft auch das Risiko einer Ansteckung mit sexuell übertragbaren Krankheiten.
+  quote: Es besteht nicht nur die Gefahr einer Schwangerschaft, sondern auch das Risiko einer Ansteckung mit sexuell übertragbaren Krankheiten
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung gibt an, dass das Parlament bei der Revision des Sexualstrafrechts auf eine eigene Strafbestimmung für das heimliche Entfernen des Präservativs verzichtet hat.
+  quote: Das Parlament hat allerdings darauf verzichtet, für das heimliche und ohne Einwilligung der Partnerin oder des Partners erfolgende Entfernen des Präservativs während des einvernehmlichen Geschlechtsverkehrs eine eigene Strafbestimmung vorzusehen
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 48.1, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 51.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: e41ebae58500
+    kindHashes:
+      teaser: 56372e04e617
+      summary: 63d79c516ecb
+      summaryEasy: c5f0fa824b49
+    sentences: 12
+    findings: []
+    usage:
+      inputTokens: 9599
+      outputTokens: 1249
+      seconds: 19.5
+      calls: 6
+      chf: 0.009506
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:33+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:d791c55d0d1616d5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230321
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 16884
+    outputTokens: 1149
+    seconds: 26.0
+    calls: 7
+    chf: 0.003836
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«eigene»: Das Zitat besagt, dass der Grosse Rat des Kantons Genf eine ''ausdrückliche'' Strafbestimmung fordert, nicht eine ''eigene''; ''eigene'' ist eine unzulässige Abweichung vom Zitat.'
+    previous:
+      de.summaryEasy.2: Der Kanton Genf verlangt eine eigene Strafbestimmung gegen diese Praxis.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

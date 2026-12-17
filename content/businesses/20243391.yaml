@@ -1,0 +1,278 @@
+# KI-Texte zu Geschäft 24.3391, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243391
+number: '24.3391'
+title:
+  de: Für eine stärkere Verlagerung auf mittlere Transportdistanzen
+  fr: Encouragement du transfert vers des distances de transport moyennes
+  it: Promuovere il trasferimento del traffico sulle medie distanze
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert zusätzliche Fördermittel für die Verlagerung auf mittlere Transportdistanzen.
+      facts: [f2]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat von einer Umlagerung von Fördermitteln von langen auf mittlere Transportdistanzen absieht und zusätzliche Mittel von 15 Millionen Franken bereitstellt.
+      facts: [f1, f2]
+    - text: Laut Begründung würde eine Umwidmung der Mittel auf den langen Distanzen eine Rückverlagerung auf die Strasse bewirken.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert mehr Geld für mittlere Transportdistanzen.
+      facts: [f2]
+    - text: Es sollen zusätzliche 15 Millionen Franken bereitgestellt werden.
+      facts: [f2]
+    - text: Geld von langen Distanzen soll nicht weggenommen werden.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande des fonds de promotion supplémentaires pour le transfert vers des distances de transport moyennes.
+      facts: [f2]
+    summary:
+    - text: La motion demande que le Conseil fédéral renonce à réaffecter des fonds de promotion des longues distances vers les distances de transport moyennes et qu'il mette à disposition des moyens supplémentaires de 15 millions de francs.
+      facts: [f1, f2]
+    - text: Selon le développement, une réaffectation des fonds sur les longues distances entraînerait un report modal vers la route.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande plus d'argent pour les distances de transport moyennes.
+      facts: [f2]
+    - text: 15 millions de francs supplémentaires doivent être mis à disposition.
+      facts: [f2]
+    - text: L'argent des longues distances ne doit pas être retiré.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede fondi supplementari per il trasferimento del traffico sulle medie distanze.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede che il Consiglio federale rinunci a destinare alle medie distanze di trasporto parte dei fondi previsti per le lunghe distanze e che stanzi ulteriori 15 milioni di franchi.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, una riassegnazione dei fondi sulle lunghe distanze provocherebbe un ritrasferimento sulla strada.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede più soldi per le medie distanze di trasporto.
+      facts: [f2]
+    - text: Devono essere stanziati ulteriori 15 milioni di franchi.
+      facts: [f2]
+    - text: Non si devono togliere soldi alle lunghe distanze.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, von einer Umlagerung von Fördermitteln von langen auf mittlere Transportdistanzen abzusehen.
+  quote: Der Bundesrat wird aufgefordert auf eine Umlagerung von Fördermitteln von den langen auf die mittleren Transportdistanzen zu verzichten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zur Stärkung der Verlagerung auf mittleren Transportdistanzen sollen zusätzliche Fördermittel in Höhe von 15 Millionen Franken bereitgestellt werden.
+  quote: Damit die mittleren Transportdistanzen stärker verlagert werden können, sind zusätzliche Fördermittel von 15 Millionen Franken bereitzustellen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird erwartet, dass mittelfristig eine weitere Verlagerungswirkung von circa 100'000 LKW-Sendungen pro Jahr erzielt wird.
+  quote: Mittelfristig darf eine weitere Verlagerungswirkung von etwa 100‘000 LKW-Sendungen pro Jahr erwartet werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Absenkung der Mittel für lange Distanzen zugunsten mittlerer Distanzen eine Rückverlagerung auf die Strasse bewirken würde.
+  quote: Der Nettoeffekt einer solchen Fördermittel-Umwidmung würde auf den langen Distanzen eine Rückverlagerung auf die Strasse bewirken.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die stärkere Förderung von Transporten im unbegleiteten kombinierten Verkehr über kürzere Distanzen ausgabenneutral erfolgen.
+  quote: Der Bundesrat hat mit dem Verlagerungsbericht 2023 entschieden, dass die stärkere Förderung von Transporten im unbegleiteten kombinierten Verkehr (UKV) über kürzere Distanzen ausgabenneutral umgesetzt werden soll.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat plant für die Förderung von Transporten über kürzere Distanzen jährlich maximal 3 Millionen Franken vor.
+  quote: Nach aktuellen Planungen sind für die Förderung von Transporten über kürzere Distanzen maximal 3 Millionen Franken pro Jahr vorgesehen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 57613ce40b33
+    kindHashes:
+      teaser: 3bc55809455d
+      summary: 29ebd993f846
+      summaryEasy: dc12e8a30ded
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5577
+      outputTokens: 1557
+      seconds: 25.3
+      calls: 3
+      chf: 0.008017
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«un report modal vers la route»: Der deutsche Satz sagt «Rückverlagerung auf die Strasse», die Übersetzung sagt «report modal vers la route» (Verlagerung auf die Strasse), also Verlagerung statt Rückverlagerung'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«rinunci a destinare alle medie distanze di trasporto parte dei fondi previsti per le lunghe distanze»: Der deutsche Satz sagt, der Bundesrat soll von einer Umlagerung von langen auf mittlere Distanzen absehen; die Übersetzung sagt, er soll auf eine Umlagerung von langen auf mittlere Distanzen verzichten (gleiche Bedeutung, aber ''rinunci a destinare'' ist missverständlich – korrekt wäre ''rinunci a una riassegnazione dei fondi dalle lunghe alle medie distanze''). Die Übersetzung ist inhaltlich falsch: Sie sagt, der Bundesrat solle auf die Zuweisung von Teil der langen Distanzen an die mittleren verzichten, was der deutschen Forderung entspricht. Warte: Nein, ''rinunci a destinare... parte dei fondi previsti per le lunghe distanze'' bedeutet, er solle darauf verzichten, Teil der für langen Distanzen vorgesehenen Mittel den mittleren zuzuweisen – das ist korrekt. Aber ''ulteriori 15 milioni'' statt ''zusätzliche Mittel von 15 Millionen'' – ''ulteriori'' passt. Tatsächlich: Die Übersetzung ist ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Devono essere stanziati»: Der deutsche Satz sagt ''Es sollen... bereitgestellt werden'' (sollen = sottinteso ''die Motion verlangt, dass''); die Übersetzung mit ''Devono essere'' behauptet als Tatsache, dass sie bereitgestellt werden müssen, was stärker ist als das deutsche ''sollen''.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:59+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7efc0ff4a3c95c55
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243391
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7939
+    outputTokens: 1520
+    seconds: 23.8
+    calls: 4
+    chf: 0.002196
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,380 @@
+# KI-Texte zu Geschäft 22.451, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220451
+number: '22.451'
+title:
+  de: Ein neues schlankes und wirksames CO2-Gesetz
+  fr: Nouvelle loi sur le CO2, concise et efficace
+  it: Una nuova legge sul CO2 più agile ed efficace
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Abgabe auf alle Treibhausgasemissionen in der Schweiz und auf Flüge.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass alle Treibhausgasemissionen auf Schweizer Staatsgebiet sowie in der Schweiz startende Flüge nach dem Verursacherprinzip mit einer Abgabe belegt werden.
+      facts: [f1]
+    - text: Die Höhe der Abgabe soll periodisch angepasst werden, abhängig davon, ob sich die Emissionen entlang dem Absenkpfad entwickeln, der bis spätestens 2050 zur Klimaneutralität führen soll.
+      facts: [f2]
+    - text: Die Einnahmen sollen nach Abzug der Kosten an die Wirtschaft und die Bevölkerung zurückerstattet werden.
+      facts: [f3]
+    - text: Importierte Produkte sollen basierend auf ihrem CO2-Fussabdruck mit einem inländischen Abgabesatz belegt werden.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Abgabe auf Treibhausgasemissionen.
+      facts: [f1]
+    - text: Das gilt für Emissionen in der Schweiz und für Flüge aus der Schweiz.
+      facts: [f1]
+    - text: Die Abgabe wird angepasst, wenn die Emissionen dem Plan bis 2050 folgen.
+      facts: [f2]
+    - text: Das Geld soll an die Bevölkerung und die Wirtschaft zurückgehen.
+      facts: [f3]
+    - text: Auch importierte Produkte sollen eine Abgabe bezahlen.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une taxe sur toutes les émissions de gaz à effet de serre en Suisse et sur les vols.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que toutes les émissions de gaz à effet de serre sur le territoire suisse ainsi que les vols au départ de la Suisse soient soumis à une taxe, conformément au principe du pollueur-payeur.
+      facts: [f1]
+    - text: Le montant de la taxe doit être adapté périodiquement, selon que les émissions évoluent le long de la trajectoire de réduction qui doit conduire à la neutralité climatique d'ici 2050 au plus tard.
+      facts: [f2]
+    - text: Les recettes doivent être restituées à l'économie et à la population après déduction des frais.
+      facts: [f3]
+    - text: Les produits importés doivent être soumis à un taux de taxe national basé sur leur empreinte carbone.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle taxe sur les émissions de gaz à effet de serre.
+      facts: [f1]
+    - text: Cela concerne les émissions en Suisse et les vols au départ de la Suisse.
+      facts: [f1]
+    - text: La taxe est adaptée si les émissions suivent le plan jusqu'en 2050.
+      facts: [f2]
+    - text: L'argent doit revenir à la population et à l'économie.
+      facts: [f3]
+    - text: Les produits importés doivent aussi payer une taxe.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede una tassa su tutte le emissioni di gas a effetto serra in Svizzera e sui voli.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che tutte le emissioni di gas a effetto serra sul territorio svizzero e i voli in partenza dalla Svizzera siano assoggettati a una tassa secondo il principio «chi inquina paga».
+      facts: [f1]
+    - text: L'importo del prelievo deve essere adeguato periodicamente, a seconda che le emissioni si sviluppino lungo il percorso di riduzione che deve condurre alla neutralità climatica al più tardi entro il 2050.
+      facts: [f2]
+    - text: I proventi della tassa devono essere restituiti all'economia e alla popolazione dopo la deduzione dei costi.
+      facts: [f3]
+    - text: I prodotti importati devono essere assoggettati a un'aliquota nazionale in base alla loro impronta di CO2.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova tassa sulle emissioni di gas a effetto serra.
+      facts: [f1]
+    - text: Questo vale per le emissioni in Svizzera e per i voli dalla Svizzera.
+      facts: [f1]
+    - text: Il prelievo viene adeguato se le emissioni seguono il piano fino al 2050.
+      facts: [f2]
+    - text: Il denaro deve tornare alla popolazione e all'economia.
+      facts: [f3]
+    - text: Anche i prodotti importati devono pagare una tassa.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert, dass alle Treibhausgasemissionen auf Schweizer Staatsgebiet sowie in der Schweiz startende Flüge nach dem Verursacherprinzip mit einer Abgabe belegt werden.
+  quote: Alle Treibhausgasessmissionen auf Schweizer Staatsgebiet sowie Flüge, die in der Schweiz starten, werden gemäss dem Verursacherprinzip unabhängig ihrer Quelle gemäss ihrer Treibhausgaswirksamkeit mit einer Abgabe belegt.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Höhe der Abgabe soll periodisch an den Absenkpfad zur Klimaneutralität bis spätestens 2050 angepasst werden.
+  quote: Die Höhe der Abgabe wird periodisch angepasst, abhängig davon, ob sich die Emissionen entlang dem Absenkpfad entwickeln, der bis spätestens 2050 zur Klimaneutralität 2050 führen soll.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Einnahmen aus den Abgaben sollen nach Abzug der Kosten an die Wirtschaft und die Bevölkerung zurückerstattet werden.
+  quote: Die Einnahmen aus den Treibhausabgaben werden nach Abzug der Erfassungs- und Verwaltungskosten an die Bevölkerung und die Wirtschaft zurückerstattet.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Importierte Produkte sollen basierend auf ihrem CO2-Fussabdruck inklusive Logistik mit einem inländischen Abgabesatz belegt werden.
+  quote: Alle importierten Produkte werden gemäss den ihnen zugeordneten Emissionen (CO2 Fussabdruck inkl. Logistik) mit einem inländischen Abgabesatz belegt.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Schweiz das Ziel verfolgt, die Emissionen bis 2030 gegenüber 1990 um 50 Prozent zu reduzieren und bis 2050 klimaneutral zu werden.
+  quote: Die Schweiz hat das Ziel, ihre Emissionen bis 2030 gegenüber 1990 um 50 Prozent zu reduzieren, bis 2050 klimaneutral zu werden.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Um die internationale Konkurrenzfähigkeit zu sichern, soll auf Exporten von emissionsintensiven Produkten eine Rückerstattung erfolgen, solange keine internationalen Lenkungsabgaben existieren.
+  quote: Solange Lenkungsabgaben sich nicht international durchgesetzt haben, soll auf Exporten von emissionsintensiven Produkten eine Rückerstattung erfolgen, um deren internationale Konkurrenzfähigkeit zu gewährleisten.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 603 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 618 Zeichen, Ziel 600
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 631 Zeichen, Ziel 600
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [''2''], nur fr: []'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: cf7e0ce854bc
+    kindHashes:
+      teaser: ca67e9b2a89b
+      summary: 1d0fd64c95dd
+      summaryEasy: 3ff0f68e829d
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 19464
+      outputTokens: 5238
+      seconds: 88.2
+      calls: 9
+      chf: 0.027392
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«si les émissions suivent le plan»: Der deutsche Satz sagt «wenn die Emissionen dem Plan bis 2050 folgen», die französische Übersetzung lässt «bis 2050» weg und suggeriert damit einen anderen zeitlichen Bezug für die Anpassung.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«aliquota nazionale»: Der deutsche Satz sagt «inländischer Abgabesatz», nicht «nationale Steuersatz/Aliquote». «Aliquota» bezeichnet typischerweise einen Steuersatz, nicht eine Abgabe. Zudem fehlt die Abgabe als solche in der Übersetzung.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:28+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:a8216734312acf94
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220451
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26554
+    outputTokens: 3185
+    seconds: 62.3
+    calls: 12
+    chf: 0.006585
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''2''], nur fr: []'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4]
+      changedSentences: 2
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«an den Absenkpfad zur Klimaneutralität bis spätestens 2050 angepasst werden»: Der Satz sagt «Die Höhe der Abgabe soll periodisch an den Absenkpfad zur Klimaneutralität bis spätestens 2050 angepasst werden», aber das Zitat sagt die Anpassung sei «abhängig davon, ob sich die Emissionen entlang dem Absenkpfad entwickeln» – der Satz lässt die Bedingung der Emissionsentwicklung weg und behauptet eine automatische Anpassung an den Pfad.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«sich an einem Plan bis spätestens 2050 orientieren»: Der Satz sagt «sich an einem Plan bis spätestens 2050 orientieren», aber das Zitat sagt die Anpassung erfolgt «abhängig davon, ob sich die Emissionen entlang dem Absenkpfad entwickeln» – der Satz lässt die Bedingung der Emissionsentwicklung weg und suggeriert eine reine Orientierung statt einer bedingten Anpassung.'
+    previous:
+      de.summary.2: Die Höhe der Abgabe soll periodisch an den Absenkpfad zur Klimaneutralität bis spätestens 2050 angepasst werden.
+      de.summaryEasy.3: Die Höhe der Abgabe soll sich an einem Plan bis spätestens 2050 orientieren.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt, dass alle Treibhausgasemissionen auf Schweizer Staatsgebiet sowie in der Schweiz startende Flüge nach dem Verursacherprinzip mit einer Abgabe belegt werden.
+      - Die Höhe der Abgabe soll periodisch angepasst werden, abhängig davon, ob sich die Emissionen entlang dem Absenkpfad entwickeln, der bis spätestens 2050 zur Klimaneutralität führen soll.
+      - Die Einnahmen sollen nach Abzug der Kosten an die Wirtschaft und die Bevölkerung zurückerstattet werden.
+      - Importierte Produkte sollen basierend auf ihrem CO2-Fussabdruck mit einem inländischen Abgabesatz belegt werden.
+    translationCorrection:
+      before:
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [''2''], nur fr: []'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4]
+      changedSentences: 1
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 8997
+        outputTokens: 943
+        seconds: 19.2
+        calls: 4
+        chf: 0.002177
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6476
+        outputTokens: 1523
+        seconds: 39.3
+        calls: 3
+        chf: 0.008455
+        structuredOutput: json_schema

@@ -1,0 +1,229 @@
+# KI-Texte zu Geschäft 24.3244, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243244
+number: '24.3244'
+title:
+  de: Nach 15 Jahren Sonderpädagogik-Konkordat braucht es eine Kurskorrektur
+  fr: Après 15 ans de concordat sur la pédagogie spécialisée, il faut corriger le tir
+  it: Dopo 15 anni di concordato sulla pedagogia speciale ora bisogna cambiare rotta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert die Aufhebung der obligatorischen Vollintegration aller Kinder in die Regelklasse.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass die obligatorische Vollintegration aller Kinder in die Regelklasse aufgehoben wird.
+      facts: [f1]
+    - text: Zudem soll geprüft werden, ob eine Einzelfall-Integration sowie die Wiedereinführung von Förderklassen sinnvoll sind.
+      facts: [f2]
+    - text: Laut Begründung bringe der integrative Unterricht selten den gewünschten Nutzen für Kinder mit besonderen Bedürfnissen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung beim Unterricht für Kinder mit besonderen Bedürfnissen.
+      facts: [f1, f3]
+    - text: Nicht alle Kinder sollen obligatorisch in die Regelklasse gehen.
+      facts: [f1]
+    - text: Die Wiedereinführung von Förderklassen soll geprüft werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande la suppression de l'intégration complète obligatoire de tous les enfants dans les classes régulières.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'intégration complète obligatoire de tous les enfants dans les classes régulières soit supprimée.
+      facts: [f1]
+    - text: En outre, il convient d'examiner si une intégration au cas par cas ainsi que la réintroduction des classes de soutien sont opportunes.
+      facts: [f2]
+    - text: Selon le développement, l'enseignement intégratif génère rarement les bénéfices escomptés pour les enfants ayant des besoins particuliers.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un changement pour l'enseignement des enfants ayant des besoins particuliers.
+      facts: [f1, f3]
+    - text: Tous les enfants ne doivent pas obligatoirement aller en classe régulière.
+      facts: [f1]
+    - text: La réintroduction des classes de soutien doit être examinée.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede l'abrogazione dell'obbligo di integrazione completa di tutti i bambini nelle classi ordinarie.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che venga abrogato l'obbligo di integrazione completa di tutti i bambini nelle classi ordinarie.
+      facts: [f1]
+    - text: Inoltre deve essere valutato se l'integrazione differenziata caso per caso e la reintroduzione delle classi speciali siano sensate.
+      facts: [f2]
+    - text: Secondo la motivazione, la didattica integrativa raramente raggiunge lo scopo previsto per gli alunni con bisogni speciali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un cambiamento per l'istruzione dei bambini con bisogni speciali.
+      facts: [f1, f3]
+    - text: Non tutti i bambini devono andare obbligatoriamente nelle classi ordinarie.
+      facts: [f1]
+    - text: Deve essere valutata la reintroduzione delle classi speciali.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass die obligatorische Vollintegration aller Kinder in die Regelklasse aufgehoben wird.
+  quote: Die obligatorische Vollintegration aller Kinder in die Regelklasse muss aufgehoben werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, ob eine Einzelfall-Integration sowie die Wiedereinführung von Förderklassen sinnvoll sind.
+  quote: Die Einzelfall-Integration sowie die Wiedereinführung bewährter Förderklassen zum Wohle aller Kinder ist zu prüfen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der integrative Unterricht selten den gewünschten Nutzen für Kinder mit besonderen Bedürfnissen bringe.
+  quote: Nach mehr als zehn Jahren Integration möglichst aller Schülerinnen und Schüler in die Regelklasse zeigt sich, dass der integrative Unterricht selten den erwünschten Nutzen für die Kinder mit besonderen Bedürfnissen bringt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung müssten Kinder mit markanten Verhaltensauffälligkeiten mindestens vorübergehend separat beschult werden.
+  quote: Doch Kinder mit markanten Verhaltensauffälligkeiten müssten mindestens vorübergehend separat beschult werden, da der Unterricht massiv gestört wird.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Sonderpädagogik hauptsächlich in der Zuständigkeit der Kantone.
+  quote: Vor diesem Hintergrund sieht der Bundesrat davon ab, in einem Bereich, der hauptsächlich in die Zuständigkeit der Kantone fällt, Forderungen an die Konferenz der kantonalen Erziehungsdirektorinnen und -direktoren zu stellen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: sinnvoll
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.2, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: sensat
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: d1734348d28d
+    kindHashes:
+      teaser: d8ceaf7f8d3b
+      summary: 2e60105132ae
+      summaryEasy: b7acda84fee7
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5331
+      outputTokens: 1164
+      seconds: 15.8
+      calls: 3
+      chf: 0.006691
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d9a612bced0bcfae
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243244
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9047
+    outputTokens: 1316
+    seconds: 20.4
+    calls: 4
+    chf: 0.002336
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 23.466, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230466
+number: '23.466'
+title:
+  de: Die Krankenkassenprämien sind dringend einzufrieren
+  fr: Un gel des primes maladie s'impose
+  it: Congelare i premi delle casse malati è ormai una necessità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein Moratorium zum Einfrieren der Krankenkassenprämien.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert Änderungen am KVG und KVAG, um ein Moratorium zum Einfrieren der Krankenkassenprämien zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung soll diese Übergangsmassnahme den Prämienanstieg stoppen und die Versicherten entlasten.
+      facts: [f2]
+    - text: Laut Begründung drängt die Initiative zudem zu einer nachhaltigen Reform des Gesundheitssystems und zur Eindämmung der Kosten.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will die Krankenkassenprämien einfrieren.
+      facts: [f1]
+    - text: Dafür sollen zwei Gesetze geändert werden.
+      facts: [f1]
+    - text: Laut Begründung soll dies den Prämienanstieg stoppen.
+      facts: [f2]
+    - text: Die Versicherten sollen laut Begründung entlastet werden.
+      facts: [f2]
+    - text: Laut Begründung soll dies zu einer Reform des Gesundheitssystems führen.
+      facts: [f3]
+    - text: Laut Begründung sollen die Kosten eingedämmt werden.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande un moratoire pour geler les primes d'assurance-maladie.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande des modifications de la LAMal et de la LSAMal pour permettre un moratoire visant à geler les primes d'assurance-maladie.
+      facts: [f1]
+    - text: Selon le développement, cette mesure transitoire doit stopper l'augmentation des primes et soulager les assurés.
+      facts: [f2]
+    - text: Selon le développement, l'initiative parlementaire pousse en outre à une réforme durable du système de santé et à la maîtrise des coûts.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut geler les primes d'assurance-maladie.
+      facts: [f1]
+    - text: Pour cela, deux lois doivent être modifiées.
+      facts: [f1]
+    - text: Selon le développement, cela doit stopper l'augmentation des primes.
+      facts: [f2]
+    - text: Les assurés doivent être soulagés selon le développement.
+      facts: [f2]
+    - text: Selon le développement, cela doit mener à une réforme du système de santé.
+      facts: [f3]
+    - text: Selon le développement, les coûts doivent être maîtrisés.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede una moratoria per congelare i premi delle casse malati.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede modifiche alla LAMal e alla LVAMal per consentire una moratoria per il congelamento dei premi delle casse malati.
+      facts: [f1]
+    - text: Secondo la motivazione, questa misura transitoria dovrebbe arrestare l'aumento dei premi e sgravare gli assicurati.
+      facts: [f2]
+    - text: Secondo la motivazione, l'iniziativa parlamentare spinge inoltre verso una riforma sostenibile del sistema sanitario e verso il contenimento dei costi.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole congelare i premi delle casse malati.
+      facts: [f1]
+    - text: Per questo dovrebbero essere modificate due leggi.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò dovrebbe arrestare l'aumento dei premi.
+      facts: [f2]
+    - text: Gli assicurati dovrebbero essere sgravati secondo la motivazione.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò dovrebbe portare a una riforma del sistema sanitario.
+      facts: [f3]
+    - text: Secondo la motivazione, i costi devono essere contenuti.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert ein Moratorium zum Einfrieren der Krankenkassenprämien durch Änderungen am KVG und KVAG.
+  quote: Durch eine Änderung des Bundesgesetzes über die Krankenversicherung (KVG) und des Krankenversicherungsaufsichtsgesetzes (KVAG) soll das Einfrieren der Krankenkassenprämien in Form eines Moratoriums ermöglicht werden.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Das geforderte Moratorium ist als Übergangsmassnahme zur Entlastung der Versicherten und zur Stoppung des Prämienanstiegs gedacht.
+  quote: Das mit diesem Vorstoss geforderte Einfrieren der Krankenkassenprämien in Form eines Moratoriums ist als Übergangsmassnahme gedacht. Sie zielt darauf ab, den Prämienanstieg zu stoppen, und will den Versicherten ein Instrument anbieten, das sie entlastet.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht im Moratorium einen Anreiz für eine nachhaltige Reform des Gesundheitssystems und die Eindämmung der Kosten.
+  quote: Zudem drängt sie zu einer nachhaltigen Reform des Gesundheitssystems und zur Eindämmung der Kosten.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führen systemische Fehlfunktionen wie Einzelleistungstarife und mangelnde Koordination zu steigenden Gesundheitskosten.
+  quote: 'aber auch, und vor allem, systemische Fehlfunktionen: Einzelleistungstarife, die dazu verleiten, überflüssige Leistungen zu erbringen, negative Anreize, teure Medikamente zu verschreiben, mangelnde Koordination unter den Akteuren, Hausärztemangel usw.'
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Das Moratorium soll verhindern, dass Versicherte und die öffentliche Hand allein für die Überschreitung finanzieller Ziele aufkommen.
+  quote: Durch die Einführung eines Moratoriums bei Überschreitung der finanziellen Ziele wären die Versicherten (und die öffentliche Hand) nicht mehr die einzigen, die für diese Überschreitungen aufkommen müssen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Aktivierung des Moratoriums könnte mit der Festlegung von Kostenzielen und Korrekturmassnahmen aus einer KVG-Revision verknüpft werden.
+  quote: Das Prämienmoratorium könnte insbesondere dann aktiviert werden, wenn Artikel 54b Absatz 1 der KVG-Revision angenommen wird (21.067). Dieser sieht nämlich die Festlegung von Kostenzielen und Korrekturmassnahmen vor, wenn dieses Ziel überschritten wird.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 02d3e76779ce
+    kindHashes:
+      teaser: 13b33b04c7cc
+      summary: 4d17bce96a08
+      summaryEasy: 68d223968af8
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 14691
+      outputTokens: 3362
+      seconds: 66.0
+      calls: 8
+      chf: 0.018901
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«inoltre»: Der deutsche Satz sagt nicht «zudem»/«ausserdem», sondern stellt die Forderung nach Reform und Kostendämmung als gleichrangig zur Moratoriumsforderung dar, nicht als zusätzlich.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«secondo la motivazione»: Im deutschen Satz steht «laut Begründung» vor «Die Versicherten», in der Übersetzung wird die Entlastung der Versicherten selbst als laut Begründung dargestellt, was die Zuschreibung verschiebt; die Entlastung steht im Deutschen als eigene Aussage im Konjunktiv, nicht als Begründungszuschreibung.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«portare a»: Der deutsche Satz sagt «soll zu einer Reform führen», die Übersetzung mit «dovrebbe portare a» suggeriert einen weniger direkten, eher zielgerichteten Weg, aber im Kontext ist «dovrebbe» für «soll» akzeptabel; jedoch fehlt «nachhaltig»/«sostenibile» nicht, sondern «dovrebbe portare a» impliziert stärker «soll dazu führen» als Ziel, während «soll zu einer Reform führen» direkter ist. Korrektur: Die Übersetzung lässt «nachhaltig»/«sostenibile» weg, was eine Tatsache aus dem deutschen Satz auslässt. Art ist «omission».'
+      kind: direction
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:90595b23c9b1a1d7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230466
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16540
+    outputTokens: 2022
+    seconds: 35.3
+    calls: 8
+    chf: 0.004117
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«soll das Moratorium ein Anreiz»: Das Zitat sagt ''drängt sie zu einer nachhaltigen Reform'', nicht dass das Moratorium selbst ein Anreiz sein soll. Der Satz behauptet eine Kausalität (''soll ... ein Anreiz sein''), die so im Zitat nicht steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«dadurch eingedämmt werden»: Das Zitat sagt ''drängt sie zu einer nachhaltigen Reform ... und zur Eindämmung der Kosten'', nicht dass die Kosten ''dadurch'' eingedämmt werden sollen. Der Satz behauptet eine direkte Kausalität, die so im Zitat nicht steht.'
+    previous:
+      de.summary.3: Laut Begründung soll das Moratorium ein Anreiz für eine nachhaltige Reform des Gesundheitssystems und die Eindämmung der Kosten sein.
+      de.summaryEasy.6: Laut Begründung sollen die Kosten dadurch eingedämmt werden.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.6, it.summary.3, it.summaryEasy.6]

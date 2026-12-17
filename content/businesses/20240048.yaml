@@ -1,0 +1,289 @@
+# KI-Texte zu Geschäft 24.048, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240048
+number: '24.048'
+title:
+  de: Verlängerung und Änderung der Übergangsfrist nach Art. 99 Abs. 1 BZG
+  fr: Prolongation et modification de la disposition transitoire selon l’art. 99, al. 1 LPPCi
+  it: Prolungamento del periodo transitorio e modifica della normativa sull’indennità secondo l’art. 99 cpv. 1
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Übergangsfrist für die Zuständigkeit der Sirenen verlängern und die Pauschalen erhöhen.
+      facts: [f2, f3]
+    summary:
+    - text: Der Bundesrat will die Übergangsfrist für die Übertragung der Zuständigkeit an den Bund um vier Jahre verlängern.
+      facts: [f2]
+    - text: Zudem sieht die Vorlage vor, die jährliche Pauschale für Betrieb und Unterhalt pro Sirene von maximal 400 Franken auf maximal 600 Franken zu erhöhen.
+      facts: [f3]
+    - text: Laut Bundesrat sollen die Zuständigkeiten und Finanzierungsmodelle für die Bewirtschaftung der Sirenen gemeinsam mit den Kantonen tiefergehend überarbeitet werden.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Bundesrat will die Übergangsfrist für die Sirenen verlängern.
+      facts: [f2]
+    - text: Die Frist für die Übertragung an den Bund soll um vier Jahre länger sein.
+      facts: [f2]
+    - text: Die jährliche Pauschale pro Sirene soll von maximal 400 Franken auf maximal 600 Franken steigen.
+      facts: [f3]
+    - text: Der Bundesrat will die Finanzierung gemeinsam mit den Kantonen überarbeiten.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut prolonger la période transitoire pour la compétence des sirènes et augmenter les forfaits.
+      facts: [f2, f3]
+    summary:
+    - text: Le Conseil fédéral veut prolonger de quatre ans la période transitoire pour le transfert des compétences à la Confédération.
+      facts: [f2]
+    - text: De plus, le projet prévoit d'augmenter le forfait annuel pour l'exploitation et l'entretien par sirène de 400 francs maximum à 600 francs maximum.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, les compétences et les modèles de financement relatifs à la gestion des sirènes doivent être revus en profondeur avec les cantons.
+      facts: [f1]
+    summaryEasy:
+    - text: Le Conseil fédéral veut prolonger la période transitoire pour les sirènes.
+      facts: [f2]
+    - text: Le délai pour le transfert à la Confédération doit être prolongé de quatre ans.
+      facts: [f2]
+    - text: Le forfait annuel par sirène doit passer de 400 francs maximum à 600 francs maximum.
+      facts: [f3]
+    - text: Le Conseil fédéral veut revoir le financement avec les cantons.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole prolungare il periodo transitorio per la competenza delle sirene e aumentare le indennità.
+      facts: [f2, f3]
+    summary:
+    - text: Il Consiglio federale vuole prolungare di quattro anni il periodo transitorio per il trasferimento delle competenze alla Confederazione.
+      facts: [f2]
+    - text: Inoltre, la proposta prevede di aumentare l'importo forfettario annuale per l'esercizio e la manutenzione per sirena da un massimo di 400 franchi a un massimo di 600 franchi.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, le competenze e i modelli di finanziamento per la gestione delle sirene devono essere rivisti in modo approfondito insieme ai Cantoni.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Consiglio federale vuole prolungare il periodo transitorio per le sirene.
+      facts: [f2]
+    - text: Il termine per il trasferimento alla Confederazione deve essere più lungo di quattro anni.
+      facts: [f2]
+    - text: L'importo forfettario annuale per sirena deve salire da massimo 400 a massimo 600 franchi.
+      facts: [f3]
+    - text: Il Consiglio federale vuole rivedere il finanziamento insieme ai Cantoni.
+      facts: [f1]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Zuständigkeiten und Finanzierungsmodelle für die Bewirtschaftung der Sirenen gemeinsam mit den Kantonen tiefergehend zu überarbeiten.
+  quote: Mit Blick auf eine zukunftsfähige Sicherheitsinfrastruktur will der Bundesrat mit den Kantonen für die Bewirtschaftung der Sirenen die Zuständigkeiten und Finanzierungsmodelle tiefergehend überarbeiten.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Übergangsfrist für die Übertragung der Zuständigkeit an den Bund um vier Jahre verlängert werden.
+  quote: Mit der Teilrevision des Bevölkerungs- und Zivilschutzgesetzes will der Bundesrat die Übergangsfrist daher um vier Jahre verlängern, um die Sireneninfrastruktur sorgfältig analysieren und optimieren zu können.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Vorlage sieht vor, die jährliche Pauschale für Betrieb und Unterhalt pro Sirene von maximal 400 Franken auf maximal 600 Franken zu erhöhen.
+  quote: Die Pauschale für Betrieb und Unterhalt wird von höchstens 400 Franken pro Jahr und Sirene auf maximal 600 Franken erhöht, um der Teuerung sowie den tatsächlichen Kosten Rechnung zu tragen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 6d229fa90247
+    kindHashes:
+      teaser: ad0cb268b19c
+      summary: 9126f12f1719
+      summaryEasy: c2b126c519e3
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12411
+      outputTokens: 2728
+      seconds: 34.0
+      calls: 6
+      chf: 0.015631
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«en profondeur»: Der deutsche Satz sagt ''tiefergehend'', nicht ''in die Tiefe'' oder ''gründlich'' im Sinne einer vollständigen Überarbeitung; ''en profondeur'' ist stärker als ''tiefergehend'' und fügt eine Nuance hinzu, die über den deutschen Text hinausgeht. Allerdings ist ''tiefergehend'' und ''en profondeur'' nah beieinander. Nach genauer Prüfung: ''tiefergehend'' = ''en profondeur'' ist akzeptable Übersetzung, keine neue Tatsache.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«il finanziamento»: Der deutsche Satz sagt ''die Finanzierung'', die Übersetzung sagt ''il finanziamento'' (die Finanzierung) – jedoch fehlt im Deutschen die Einschränkung ''tiefergehend'', die in summary.3 vorhanden war. Hier ist aber der deutsche Satz kürzer, also kein Fehler. Warte: Der deutsche Satz lautet ''Der Bundesrat will die Finanzierung gemeinsam mit den Kantonen überarbeiten'' – das ist korrekt übersetzt. Aber: Im Deutschen steht ''die Finanzierung'', im Italienischen ''il finanziamento'' – das ist korrekt. Allerdings: Im Deutschen des summaryEasy.4 fehlt ''Zuständigkeiten und'' sowie ''tiefergehend'', die im summary.3 vorhanden waren. Das ist aber eine Kürzung im Deutschen selbst, kein Fehler der Übersetzung. Prüfung: Der deutsche Satz sagt nur ''die Finanzierung'', die Übersetzung sagt ''il finanziamento'' – korrekt. Aber: Der deutsche Ausgangssatz in summary.3 enthielt ''Zuständigkeiten und Finanzierungsmodelle'', hier in summaryEasy.4 nur ''die Finanzierung''. Das ist eine beabsichtigte Vereinfachung. Kein Fehler.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:41+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:20fcf7d5d1c540db
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240048
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121005'
+    business: 20240043
+    de:
+      name: Bundesamt für Bevölkerungsschutz
+      abbreviation: BABS
+    fr:
+      name: Office fédéral de la protection de la population
+      abbreviation: OFPP
+    it:
+      name: Ufficio federale della protezione della popolazione
+      abbreviation: UFPP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13854
+    outputTokens: 1366
+    seconds: 21.0
+    calls: 7
+    chf: 0.003317
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«die Zuständigkeit für die Sirenen ändern»: Das Zitat spricht von der Verlängerung der Übergangsfrist und Optimierung der Sireneninfrastruktur, nicht von einer Änderung der Zuständigkeit selbst; der Satz behauptet eine Tatsache, die nicht in den Zitaten steht.'
+    previous:
+      de.summaryEasy.1: Der Bundesrat will die Zuständigkeit für die Sirenen ändern.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.1, it.summaryEasy.1]

@@ -1,0 +1,296 @@
+# KI-Texte zu Geschäft 24.3059, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243059
+number: '24.3059'
+title:
+  de: Datenaustausch bei illegalen Migranten systematisieren
+  fr: Systématiser l'échange des données concernant les immigrés illégaux
+  it: Rendere sistematico lo scambio di dati in caso di migranti illegali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat den Datenaustausch bei illegalen Migranten systematisiert.
+      facts: [f1, f2]
+    summary:
+    - text: Die Motion fordert Massnahmen für den Austausch und Abgleich relevanter Daten von illegalen Migranten zwischen Kantonen, Gemeinden, Sozialbehörden, Krankenkassen und Sozialversicherungen.
+      facts: [f1, f2]
+    - text: Laut Begründung soll dies dazu dienen, illegale Migranten zu ermitteln und auszuschaffen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert einen systematischen Datenaustausch über illegale Migranten.
+      facts: [f1, f2]
+    - text: Daten sollen zwischen Kantonen, Gemeinden, Krankenkassen und Sozialversicherungen fliessen.
+      facts: [f2]
+    - text: So sollen illegale Migranten laut Begründung gefunden und ausgeschafft werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral systématise l'échange des données concernant les immigrés illégaux.
+      facts: [f1, f2]
+    summary:
+    - text: La motion demande des mesures pour l'échange et la comparaison de données pertinentes sur les migrants illégaux entre les cantons, les communes, les autorités sociales, les caisses maladie et les assurances sociales.
+      facts: [f1, f2]
+    - text: Selon le développement, cela doit servir à identifier et à renvoyer les immigrés illégaux.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande un échange systématique de données sur les immigrés illégaux.
+      facts: [f1, f2]
+    - text: Les données doivent circuler entre cantons, communes, caisses maladie et assurances sociales.
+      facts: [f2]
+    - text: Selon le développement, cela doit permettre de trouver et renvoyer les immigrés illégaux.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale renda sistematico lo scambio di dati per i migranti illegali.
+      facts: [f1, f2]
+    summary:
+    - text: La mozione chiede misure per lo scambio e il confronto di dati rilevanti di migranti illegali tra Cantoni, Comuni, autorità sociali, casse malati e assicurazioni sociali.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, ciò dovrebbe servire a individuare ed espellere i migranti illegali.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede uno scambio sistematico di dati sui migranti illegali.
+      facts: [f1, f2]
+    - text: I dati devono fluire tra Cantoni, Comuni, casse malati e assicurazioni sociali.
+      facts: [f2]
+    - text: Secondo la motivazione, così i migranti illegali possono essere trovati ed espulsi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, Massnahmen für den Austausch und Abgleich relevanter Daten von illegalen Migranten zu treffen.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu treffen, dass sämtliche relevante Daten von illegalen Migranten betreffend Aufenthaltsstatus, Wohnort, Versicherungsstatus, Prämienzahlungen, Prämienvergünstigungen, Versicherungsleistungen von Krankenkassen, AHV, IV und weiteren Sozialversicherungen ausgetauscht und abgeglichen werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Datenaustausch soll zwischen Kantonen, Gemeinden, Sozialbehörden, Krankenkassen sowie AHV, IV und weiteren Sozialversicherungen systematisiert werden.
+  quote: Um die Anwesenheit von illegalen Migranten in der Schweiz dauerhaft zu bekämpfen und wenn immer möglich dauerhaft zu unterbinden, muss der Datenaustausch zwischen Kantonen, Gemeinden, Sozialbehörden, Krankenkassen, AHV, IV und weiteren Sozialversicherungen bezogen auf diese Personen systematisiert werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein systematischer Austausch dazu dienen soll, illegale Migranten zu ermitteln und auszuschaffen.
+  quote: Um die Attraktivität der Schweiz für illegale Migranten zu reduzieren, ist es wichtig, dass diese durch einen systematischen Austausch ermittelt und ausgeschafft werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre ein automatischer Datenaustausch in der Praxis nicht wirkungsvoll, da sich Sans-Papiers bei Befürchtung einer Entdeckung in der Regel nicht bei Behörden anmelden.
+  quote: Da sich Sans-Papiers in der Regel nicht bei den Behörden anmelden, wenn sie eine Entdeckung befürchten müssen, erachtet der Bundesrat einen automatischen Datenaustausch zwischen den mit dem Vollzug der Sozialversicherungsgesetze und den mit dem Vollzug des AIG betrauten Organen in der Praxis als nicht wirkungsvoll.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 24.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 8efb99b46e9b
+    kindHashes:
+      teaser: f09d067a95c3
+      summary: 112f20184d52
+      summaryEasy: 90f9eee1339b
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 7509
+      outputTokens: 1464
+      seconds: 26.8
+      calls: 4
+      chf: 0.008897
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«les autorités sociales»: Die deutsche Version nennt nur Kantonen, Gemeinden, Krankenkassen und Sozialversicherungen, nicht zusätzlich Sozialbehörden.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«autorità sociali»: Der deutsche Satz nennt ''Sozialbehörden'', die Übersetzung fügt ''autorità sociali'' als zusätzlichen Akteur ein, der im Deutschen nicht enthalten ist. Die deutsche Liste umfasst: Kantone, Gemeinden, Sozialbehörden, Krankenkassen und Sozialversicherungen. Die italienische Liste umfasst: Cantoni, Comuni, autorità sociali, casse malati e assicurazioni sociali – wobei ''autorità sociali'' zusätzlich zu ''casse malati'' und ''assicurazioni sociali'' erscheint, was ''Sozialbehörden'' nicht korrekt wiedergibt. ''Sozialbehörden'' ist ein eigener Akteur, nicht aufgeteilt in mehrere.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«devono»: Der deutsche Satz sagt ''sollen'' (Möglichkeit/Soll-Vorschrift), die Übersetzung sagt ''devono'' (Müssen/Zwang). Die Übersetzung behauptet einen stärkeren Zwang als im Deutschen ausgedrückt.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d11fb39b1653ebed
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243059
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9522
+    outputTokens: 1376
+    seconds: 22.8
+    calls: 4
+    chf: 0.002455
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

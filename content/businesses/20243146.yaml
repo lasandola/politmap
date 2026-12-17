@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 24.3146, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243146
+number: '24.3146'
+title:
+  de: Notmassnahmen für Stahl Gerlafingen
+  fr: Des mesures d'urgence pour Stahl Gerlafingen
+  it: Misure d'emergenza per Stahl Gerlafingen
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Sofortmassnahmen zur Rettung des Stahlwerks Gerlafingen, gegebenenfalls unter Anwendung von Notrecht.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Bundesrat gemeinsam mit dem Kanton Solothurn und der Unternehmensleitung des Stahlwerks Gerlafingen Sofortmassnahmen zur Rettung des Werks ergreift.
+      facts: [f1]
+    - text: Laut Begründung ist das Werk systemrelevant und bei einer Schliessung gingen über 500 Arbeitsplätze verloren.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will das Stahlwerk Gerlafingen retten.
+      facts: [f1]
+    - text: Der Bundesrat soll mit dem Kanton Solothurn und der Leitung des Werks Massnahmen nehmen.
+      facts: [f1]
+    - text: Das könnte auch mit Notrecht geschehen.
+      facts: [f1]
+    - text: Laut Begründung gehen sonst über 500 Arbeitsplätze verloren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures immédiates pour sauver l’aciérie de Gerlafingen, éventuellement via le droit de nécessité.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral prenne, conjointement avec le canton de Soleure et la direction de Stahl Gerlafingen, des mesures immédiates pour sauver l’aciérie.
+      facts: [f1]
+    - text: Selon le développement, l’usine est essentielle au système suisse et plus de 500 emplois disparaîtraient en cas de fermeture.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut sauver l’aciérie de Gerlafingen.
+      facts: [f1]
+    - text: Le Conseil fédéral doit agir avec le canton de Soleure et la direction.
+      facts: [f1]
+    - text: Cela pourrait se faire avec le droit de nécessité.
+      facts: [f1]
+    - text: Selon le développement, plus de 500 emplois seraient perdus.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede misure immediate per salvare l'acciaieria di Gerlafingen, eventualmente ricorrendo al diritto di necessità.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale, d'intesa con il Cantone di Soletta e la direzione dell'acciaieria di Gerlafingen, adotti misure immediate per salvare lo stabilimento.
+      facts: [f1]
+    - text: Secondo la motivazione, lo stabilimento riveste un'importanza sistemica e una chiusura comporterebbe la perdita di oltre 500 posti di lavoro.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole salvare l'acciaieria di Gerlafingen.
+      facts: [f1]
+    - text: Il Consiglio federale deve prendere misure con il Cantone di Soletta e la direzione.
+      facts: [f1]
+    - text: Questo potrebbe avvenire anche con il diritto di necessità.
+      facts: [f1]
+    - text: Secondo la motivazione, altrimenti andrebbero persi oltre 500 posti di lavoro.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll gemeinsam mit dem Kanton Solothurn und der Unternehmensleitung des Stahlwerks Gerlafingen Sofortmassnahmen zur Rettung des Werks ergreifen, gegebenenfalls unter Anwendung von Notrecht.
+  quote: Der Bundesrat wird beauftragt, gemeinsam mit der Unternehmensleitung des Stahlwerks Gerlafingen und der Regierung des Kantons Solothurn Sofortmassnahmen zu ergreifen, um das Stahlwerk zu retten, gegebenenfalls mit Notrecht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass bei einer Schliessung von Stahl Gerlafingen über 500 Arbeitsplätze verloren gingen.
+  quote: Sollte Stahl Gerlafingen geschlossen werden, gehen über 500 Arbeitsplätze verloren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist das Werk systemrelevant, da es Baustahl herstellt, Rohstoffe im Inland sichert und metallische Kreisläufe schliesst.
+  quote: Ausserdem verlöre die Schweiz ihr einziges Werk, welches die entsprechenden metallischen Kreisläufe schliesst, Baustahl herstellt und die Rohstoffe im Inland sichert.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat kann nicht von national geschlossenen metallischen Kreisläufen gesprochen werden, da grosse Mengen an Stahlschrott sowie Zwischen- und Endprodukten importiert und exportiert werden.
+  quote: Es kann deshalb nicht von (national) geschlossenen metallischen Kreisläufen gesprochen werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass im Falle der stahlproduzierenden Unternehmen keine Risiken bestehen, die eine Systemrelevanz im Sinne einer Bedrohung der gesamten Volkswirtschaft rechtfertigen würden.
+  quote: Im Falle der stahlproduzierenden Unternehmen kann nicht von solchen Risiken gesprochen werden.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die verfassungsmässigen Voraussetzungen für den Einsatz von Notrecht nicht erfüllt, da keine Bedrohung von Landesinteressen erkennbar ist.
+  quote: Angesichts der beschriebenen Entwicklung ist keine Bedrohung von Landesinteressen zu erkennen, welche den Einsatz von Notrecht rechtfertigen könnte.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 69708b8a1d8a
+    kindHashes:
+      teaser: eaf870c0f4dc
+      summary: 41a1ecf49e8c
+      summaryEasy: 54f86b009aa8
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5839
+      outputTokens: 1830
+      seconds: 27.8
+      calls: 3
+      chf: 0.008993
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«plus de 500 emplois disparaîtraient»: Der deutsche Satz sagt, die Arbeitsplätze gingen verloren (Konjunktiv II irrealis), die Übersetzung sagt sie würden verschwinden (Konditional/Futur), was einen anderen Faktizitätsgrad impliziert. Zudem fehlt «über»/«plus de» im Deutschen nicht, aber die Formulierung «disparaîtraient» statt «seraient perdus» ist eine Nuance. Hauptsächlich: Der deutsche Satz sagt «über 500», die Übersetzung «plus de 500» – das ist gleich. Die Zeitform ist aber anders: «gingen verloren» (irreal) vs. «disparaîtraient» (Konditional).'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«doit»: Der deutsche Satz sagt «soll Massnahmen nehmen», die Übersetzung sagt «doit agir» (muss handeln), was eine stärkere Verpflichtung behauptet als im deutschen Satz steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«seraient perdus»: Der deutsche Satz sagt «gehen sonst über 500 Arbeitsplätze verloren» (Konjunktiv II, irrealis, sicherer Verlust bei Schliessung), die Übersetzung sagt «seraient perdus» (Konditional, würden verloren gehen), was eine geringere Gewissheit ausdrückt. Zudem fehlt «sonst»/«autrement».'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e2a3a0c6983419f6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243146
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661018'
+    business: 20240302
+    de:
+      name: Solothurn
+      abbreviation: SO
+    fr:
+      name: Soleure
+      abbreviation: SO
+    it:
+      name: Soletta
+      abbreviation: SO
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9071
+    outputTokens: 1505
+    seconds: 30.6
+    calls: 4
+    chf: 0.002416
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

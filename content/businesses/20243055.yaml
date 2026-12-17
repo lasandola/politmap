@@ -1,0 +1,316 @@
+# KI-Texte zu Geschäft 24.3055, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243055
+number: '24.3055'
+title:
+  de: Erweiterung der "Klimastrategie Landwirtschaft und Ernährung 2050"
+  fr: Pour une stratégie Climat pour l'agriculture et l'alimentation 2050 plus large
+  it: Ampliamento della "Strategia climatica per l'agricoltura e l'alimentazione 2050"
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt einen Plan und Massnahmen zur Stärkung der landeseigenen Ernährungsbasis.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die landeseigene Ernährungsbasis durch Investitionen in Infrastrukturen und die Aufwertung von Böden zu stärken.
+      facts: [f1]
+    - text: Laut Begründung soll zudem der Zugang zu grossen Oberflächengewässern für die Wasserversorgung der Fruchtfolgeflächen geschaffen werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion will die eigene Lebensmittelproduktion in der Schweiz stärken.
+      facts: [f1]
+    - text: Der Bundesrat soll in die Infrastruktur und in bessere Böden investieren.
+      facts: [f1]
+    - text: Laut Begründung soll es einen besseren Zugang zu grossen Gewässern für die Felder geben.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande un plan et des mesures pour renforcer la base d'approvisionnement du pays.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de renforcer la base d'approvisionnement du pays par des investissements dans les infrastructures et la valorisation des sols.
+      facts: [f1]
+    - text: Selon le développement, l'accès aux grandes eaux de surface doit également être mis en place pour approvisionner les surfaces d'assolement en eau.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: La motion veut renforcer la production alimentaire en Suisse.
+      facts: [f1]
+    - text: Le Conseil fédéral doit investir dans l'infrastructure et les sols.
+      facts: [f1]
+    - text: Selon le développement, les champs doivent mieux accéder aux grandes eaux.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede un piano e misure per rafforzare la base per l’approvvigionamento alimentare del Paese.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di rafforzare la base per l’approvvigionamento alimentare del Paese attraverso investimenti nelle infrastrutture e la valorizzazione del suolo.
+      facts: [f1]
+    - text: Secondo la motivazione, occorre inoltre consentire l’accesso agli specchi d’acqua di grandi dimensioni per l’approvvigionamento idrico delle superfici per l’avvicendamento delle colture.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: La mozione vuole rafforzare la produzione di alimenti in Svizzera.
+      facts: [f1]
+    - text: Il Consiglio federale deve investire nelle infrastrutture e nei suoli.
+      facts: [f1]
+    - text: Secondo la motivazione, i campi devono avere un accesso migliore ai grandi specchi d’acqua.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen Plan und Massnahmen zur Stärkung der landeseigenen Ernährungsbasis zu erarbeiten, insbesondere durch Investitionen in Infrastrukturen und die Aufwertung von Böden.
+  quote: Der Bundesrat wird beauftragt, basierend auf Art. 185 BV i.v.m. Art. 104 a, einen Plan zu erarbeiten und Massnahmen zu definieren, welche die landeseigene Ernährungsbasis stärken, insbesondere im Bereich der Infrastrukturen und Aufwertung von Böden muss investiert werden, um die Ertragssicherheit der Fruchtfolgeflächen zu erhalten und zu verbessern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der aktuelle Nettoselbstversorgungsgrad von knapp 50% aus sicherheitspolitischen Gründen in Zukunft nicht mehr verantwortbar sein wird.
+  quote: Der Nettoselbstversorgungsgrad von aktuell knapp 50% wird sich in den kommenden Jahren auf ein Niveau senken, das aus sicherheitspolitischen Gründen nicht mehr verantwortbar ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll staatlicherseits der Zugang zu grossen Oberflächengewässern für die Wasserversorgung der Fruchtfolgeflächen geschaffen werden, um Hitze- und Dürrezeiten zu bewältigen.
+  quote: Für solche Perioden muss staatlicherseits der Zugang zu den nicht bereits anderweitig genutzten grossen Oberflächengewässern zur Wasserversorgung der FFF geschaffen werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung hält fest, dass zusätzliche finanzielle Mittel nötig sind, da die Aufgaben nicht aus dem aktuellen Agrarbudget finanziert werden können.
+  quote: Um die Werterhaltung der Bodenverbesserungsmassnahmen zu gewährleisten und neue nötige Investitionen zu tätigen, sind zusätzliche finanzielle Mittel unabdingbar. Die bevorstehenden Aufgaben können nicht aus dem aktuellen Agrarbudget finanziert werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hat ein Konzept für eine schweizweite Bodenkartierung verabschiedet und plant bis Ende 2025 eine Vernehmlassungsvorlage dazu.
+  quote: Der Bundesrat hat im März 2023 ein Konzept für eine schweizweite Bodenkartierung verabschiedet und die zuständigen Departemente beauftragt, dazu bis Ende 2025 eine Vernehmlassungsvorlage auszuarbeiten.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat sieht die Strategie Strukturverbesserungen 2030+ eine Stärkung von Massnahmen zur Aufwertung von Böden und im Bereich der Infrastrukturen vor.
+  quote: Diese Mittel sollen für die Umsetzung der Strategie «Strukturverbesserungen 2030+» eingesetzt werden, die unter anderem eine Stärkung der Massnahmen im Bereich der Infrastrukturen und Aufwertung von Böden vorsieht.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: c3e62c36a396
+    kindHashes:
+      teaser: 9a6033183112
+      summary: 2fccba6adbc2
+      summaryEasy: bd3e28997faa
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6873
+      outputTokens: 1244
+      seconds: 16.3
+      calls: 4
+      chf: 0.007856
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«les sols»: Der deutsche Satz sagt ''bessere Böden'', die Übersetzung lässt ''bessere'' weg und sagt nur ''les sols'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«deve investire»: Der deutsche Satz sagt «soll investieren», nicht «muss investieren».'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«migliore»: Der deutsche Satz sagt «einen Zugang schaffen», nicht «einen besseren Zugang».'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:40+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:298ae58259f7d7f0
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243055
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11813
+    outputTokens: 1653
+    seconds: 28.2
+    calls: 5
+    chf: 0.003024
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 24.081, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240081
+number: '24.081'
+title:
+  de: Erklärung des Nationalrates. Anerkennung des Völkermords an den Jesidinnen und Jesiden
+  fr: Déclaration du Conseil national. Reconnaissance du génocide des Yézidis
+  it: Dichiarazione del Consiglio nazionale. Riconoscimento del genocidio degli yazidi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Geschäft betrifft eine Erklärung des Nationalrates zur Anerkennung des Völkermords an den Jesidinnen und Jesiden.
+      facts: [f1]
+    summary:
+    - text: Der Nationalrat erkennt den Überfall des IS auf die Jesidinnen und Jesiden im Irak ab dem 3. August 2014 als Völkermord an.
+      facts: [f3]
+    summaryEasy:
+    - text: Das Geschäft betrifft eine Erklärung des Nationalrates.
+      facts: [f1]
+    - text: Der Nationalrat erkennt einen Völkermord an.
+      facts: [f3]
+    - text: Der IS griff Jesidinnen und Jesiden im Irak an.
+      facts: [f3]
+    - text: Dies geschah ab dem 3. August 2014.
+      facts: [f3]
+    - text: Der Nationalrat verurteilt die Ermordung und Vertreibung des Volkes.
+      facts: [f2]
+    - text: Er verurteilt auch die Vergewaltigung und die Zerstörung von Kulturstätten.
+      facts: [f2]
+    - text: Das Büro des Nationalrates soll die Erklärung international verbreiten.
+      facts: [f4]
+    - text: Dafür nutzt es das Netzwerk des EDA.
+      facts: [f4]
+    - text: Der Bundesrat wird gebeten, sich für eine Wiedergutmachung einzusetzen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: L'objet concerne une Déclaration du Conseil national sur la reconnaissance du génocide des Yézidis.
+      facts: [f1]
+    summary:
+    - text: Le Conseil national reconnaît l'agression par l'État islamique de la communauté religieuse des Yézidis en Irak à partir du 3 août 2014 comme un acte de génocide.
+      facts: [f3]
+    summaryEasy:
+    - text: L'objet concerne une Déclaration du Conseil national.
+      facts: [f1]
+    - text: Le Conseil national reconnaît un génocide.
+      facts: [f3]
+    - text: L'État islamique a attaqué les Yézidis en Irak.
+      facts: [f3]
+    - text: Cela s'est produit à partir du 3 août 2014.
+      facts: [f3]
+    - text: Le Conseil national condamne le meurtre et l'expulsion du peuple.
+      facts: [f2]
+    - text: Il condamne aussi le viol et la destruction de lieux de culte.
+      facts: [f2]
+    - text: Le bureau du Conseil national doit diffuser la déclaration à l'international.
+      facts: [f4]
+    - text: Pour cela, il utilise le réseau du DFAE.
+      facts: [f4]
+    - text: Le Conseil fédéral est prié de s'engager pour une réparation.
+      facts: [f5]
+  it:
+    teaser:
+    - text: L'oggetto riguarda una Dichiarazione del Consiglio nazionale sul riconoscimento del genocidio degli yazidi.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio nazionale riconosce come atto di genocidio l'attacco da parte dello Stato islamico contro la comunità religiosa degli yazidi in Iraq a partire dal 3 agosto 2014.
+      facts: [f3]
+    summaryEasy:
+    - text: L'oggetto riguarda una Dichiarazione del Consiglio nazionale.
+      facts: [f1]
+    - text: Il Consiglio nazionale riconosce un genocidio.
+      facts: [f3]
+    - text: Lo Stato islamico ha attaccato gli yazidi in Iraq.
+      facts: [f3]
+    - text: Questo è accaduto a partire dal 3 agosto 2014.
+      facts: [f3]
+    - text: Il Consiglio nazionale condanna l'omicidio e la deportazione del popolo.
+      facts: [f2]
+    - text: Condanna anche lo stupro e la distruzione di luoghi di culto.
+      facts: [f2]
+    - text: L'Ufficio del Consiglio nazionale deve diffondere la dichiarazione a livello internazionale.
+      facts: [f4]
+    - text: Per fare ciò utilizza la rete del DFAE.
+      facts: [f4]
+    - text: Viene chiesto al Consiglio federale di impegnarsi per una riparazione.
+      facts: [f5]
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Es geht um eine Erklärung des Nationalrates zur Anerkennung des Völkermords an den Jesidinnen und Jesiden.
+  quote: Erklärung des Nationalrates. Anerkennung des Völkermords an den Jesidinnen und Jesiden
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Nationalrat verurteilt die systematische Vertreibung, Vergewaltigung und Ermordung des jesidischen Volkes sowie die Zerstörung ihrer Kulturstätten.
+  quote: verurteilt die systematische und mit genozidaler Absicht begangene Vertreibung, Vergewaltigung und Ermordung des jesidischen Volkes und die Zerstörung jesidischer Kulturstätten aufs Schärfste
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Überfall des IS auf die Jesidinnen und Jesiden im Irak ab dem 3. August 2014 wird als Völkermord anerkannt.
+  quote: anerkennt den Überfall des IS auf die Glaubensgemeinschaft der Jesidinnen und Jesiden im Irak ab dem 3. August 2014 als Akt des Völkermordes
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Büro des Nationalrates soll die Erklärung über das diplomatische Netzwerk des EDA verbreiten.
+  quote: beauftragt sein Büro, die Erklärung des Nationalrates über das diplomatische Netzwerk des EDA der internationalen Gemeinschaft zu verbreiten
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat wird gebeten, sich international für die Wiedergutmachung der Verbrechen einzusetzen.
+  quote: bittet den Bundesrat, sich international für die Wiedergutmachung der begangenen Verbrechen einzusetzen
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: 9 Sätze, erlaubt 2 bis 8
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.9, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: 9 Sätze, erlaubt 2 bis 8
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: 9 Sätze, erlaubt 2 bis 8
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 115866b4953a
+    kindHashes:
+      teaser: 522e88386aea
+      summary: f5b2a7bf2813
+      summaryEasy: 49cde75b9cbc
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5807
+      outputTokens: 1947
+      seconds: 27.0
+      calls: 3
+      chf: 0.009325
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«lieux de culte»: Der deutsche Satz sagt «Kulturstätten», nicht «Kultstätten» (lieux de culte). «Kulturstätten» bezeichnet kulturelle Stätten, nicht religiöse Kultstätten.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«del popolo»: Der deutsche Satz sagt ''des Volkes'' (der Jesidinnen und Jesiden), die Übersetzung sagt ''del popolo'' (des Volkes) – aber im Kontext des Geschäfts ist dies unpräzise, da ''das Volk'' im Deutschen die Jesidinnen und Jesiden meint. Jedoch: Prüfung zeigt, ''del popolo'' ist korrekt für ''des Volkes''. Warte – der deutsche Satz sagt ''des Volkes'', nicht ''der Jesidinnen und Jesiden''. Der deutsche Satz lautet ''die Ermordung und Vertreibung des Volkes''. Die Übersetzung ''del popolo'' ist korrekt. Aber: Fehlt der Bezug zu Jesidinnen und Jesiden? Nein, der deutsche Satz hat ihn auch nicht explizit. Erneute Prüfung: Der deutsche Satz ist ''Der Nationalrat verurteilt die Ermordung und Vertreibung des Volkes.'' – ''des Volkes'' ist im Kontext nach dem vorherigen Satz verständlich. Die Übersetzung ist korrekt. Doch: ''omicidio'' für ''Ermordung'' ist etwas schwächer (Mord/Tötung vs. Ermordung), aber keine Tatsachenänderung. Verdict: ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«luoghi di culto»: Der deutsche Satz sagt ''Kulturstätten'' (Kulturgüter, kulturelle Stätten), die Übersetzung sagt ''luoghi di culto'' (Kultstätten, Gotteshäuser). ''Kulturstätten'' sind kulturelle Denkmäler/Stätten, ''luoghi di culto'' sind Orte der Verehrung/Anbetung. Das ist ein anderer Gegenstand.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:44+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:ca7d6944543c0d18
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240081
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESPARLAMEN
+    business: 20260024
+    de:
+      name: Geschäft des Parlaments
+      abbreviation: PAG
+    fr:
+      name: Objet du Parlement
+      abbreviation: OP
+    it:
+      name: Oggetto del Parlamento
+      abbreviation: OP
+  - field: subType
+    key: ERKLAERUNGDESNATIONA
+    business: 20260024
+    de:
+      name: Erklärung des Nationalrates
+    fr:
+      name: Déclaration du Conseil national
+    it:
+      name: Dichiarazione del Consiglio nazionale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 6844
+    outputTokens: 1463
+    seconds: 30.3
+    calls: 4
+    chf: 0.001954
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

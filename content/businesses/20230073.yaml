@@ -1,0 +1,334 @@
+# KI-Texte zu Geschäft 23.073, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230073
+number: '23.073'
+title:
+  de: Bundesgesetz über den elektronischen Identitätsnachweis und andere elektronische Nachweise
+  fr: Loi fédérale sur l'identité électronique et d'autres moyens de preuves électroniques
+  it: Legge federale sul mezzo d’identificazione elettronico e altri mezzi di autenticazione elettronici
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will eine kostenlose und freiwillige elektronische Identität (E-ID) einführen, die vom Bund herausgegeben wird.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat will eine kostenlose und freiwillige elektronische Identität (E-ID) einführen, die vom Bund herausgegeben wird.
+      facts: [f1]
+    - text: Der Bund soll die Verantwortung für die Herausgabe tragen sowie die Infrastruktur und eine App bereitstellen.
+      facts: [f2]
+    - text: Laut Bundesrat soll die staatliche Infrastruktur auch kantonalen und kommunalen Behörden sowie Privaten zur Verfügung stehen.
+      facts: [f3]
+    - text: Die Infrastruktur soll die Verwaltung digitaler Nachweise wie Diplome auf dem Smartphone ermöglichen, wobei der Datenschutz durch eine dezentrale Speicherung gewährleistet werden soll.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Der Bundesrat will eine elektronische Identität (E-ID) einführen.
+      facts: [f1]
+    - text: Die E-ID ist kostenlos und freiwillig.
+      facts: [f1]
+    - text: Der Bund gibt die E-ID heraus.
+      facts: [f1]
+    - text: Der Bund stellt eine App und die Technik bereit.
+      facts: [f2]
+    - text: Auch Kantone, Gemeinden und Private sollen die Technik nutzen können.
+      facts: [f3]
+    - text: Man kann damit digitale Nachweise wie Diplome auf dem Smartphone speichern.
+      facts: [f4]
+    - text: Die E-ID wird nur auf dem Smartphone der Nutzer gespeichert.
+      facts: [f5]
+    - text: Das soll den Datenschutz sichern.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut introduire une identité électronique (e-ID) gratuite et facultative, émise par la Confédération.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral veut introduire une identité électronique (e-ID) gratuite et facultative, émise par la Confédération.
+      facts: [f1]
+    - text: La Confédération doit assumer la responsabilité de l'émission et mettre à disposition l'infrastructure ainsi qu'une application.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'infrastructure étatique doit également être mise à la disposition des autorités cantonales et communales ainsi que du secteur privé.
+      facts: [f3]
+    - text: L'infrastructure doit permettre la gestion de preuves numériques, telles que des diplômes, sur le smartphone, tandis que la protection des données doit être garantie par une sauvegarde décentralisée.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut introduire une identité électronique (e-ID).
+      facts: [f1]
+    - text: L'e-ID est gratuite et facultative.
+      facts: [f1]
+    - text: La Confédération émet l'e-ID.
+      facts: [f1]
+    - text: La Confédération fournit une application et la technique.
+      facts: [f2]
+    - text: Les cantons, les communes et les privés doivent aussi pouvoir utiliser cette technique.
+      facts: [f3]
+    - text: On peut y enregistrer des preuves numériques comme des diplômes sur le smartphone.
+      facts: [f4]
+    - text: L'e-ID est enregistrée uniquement sur le smartphone de l'utilisateur ou de l'utilisatrice.
+      facts: [f5]
+    - text: Cela doit garantir la protection des données.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole introdurre un'identità elettronica (Id-e) gratuita e facoltativa, emessa dalla Confederazione.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale vuole introdurre un'identità elettronica (Id-e) gratuita e facoltativa, emessa dalla Confederazione.
+      facts: [f1]
+    - text: La Confederazione deve assumersi la responsabilità dell'emissione e mettere a disposizione l'infrastruttura e un'applicazione.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, l'infrastruttura statale deve essere a disposizione anche delle autorità cantonali e comunali e dei privati.
+      facts: [f3]
+    - text: L'infrastruttura deve consentire la gestione di attestazioni digitali, come i diplomi, sullo smartphone, mentre la protezione dei dati deve essere garantita da un salvataggio decentralizzato.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole introdurre un'identità elettronica (Id-e).
+      facts: [f1]
+    - text: L'Id-e è gratuita e facoltativa.
+      facts: [f1]
+    - text: La Confederazione emette l'Id-e.
+      facts: [f1]
+    - text: La Confederazione mette a disposizione un'app e la tecnica.
+      facts: [f2]
+    - text: Anche Cantoni, Comuni e privati devono poter usare la tecnica.
+      facts: [f3]
+    - text: Si possono salvare attestazioni digitali, come i diplomi, sullo smartphone.
+      facts: [f4]
+    - text: L'Id-e è salvata solo sullo smartphone dell'utente.
+      facts: [f5]
+    - text: Questo deve garantire la protezione dei dati.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Mit dem E-ID-Gesetz soll eine kostenlose und freiwillige elektronische Identität eingeführt werden, die vom Bund herausgegeben wird.
+  quote: Mit der neuen kostenlosen und freiwilligen elektronischen Identität (E-ID) sollen sich Nutzerinnen und Nutzer künftig sicher, schnell und unkompliziert digital ausweisen können. Die E-ID soll vom Bund herausgegeben werden
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bund soll die Verantwortung für die Herausgabe der E-ID tragen und die notwendige Infrastruktur sowie eine App bereitstellen.
+  quote: Der Bund soll, für die Herausgabe der E-ID verantwortlich sein und die für den Betrieb notwendige Infrastruktur anbieten. So stellt er die notwendige App bereit, damit die Nutzerinnen und Nutzer ihre E-ID auf ihrem Smartphone speichern können.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die staatliche Infrastruktur auch kantonalen und kommunalen Behörden sowie Privaten zur Verfügung stehen.
+  quote: Der Bundesrat schlägt mit seinem Entwurf weiter vor, dass die zum Zweck der E-ID geschaffene staatliche Infrastruktur auch kantonalen und kommunalen Behörden sowie Privaten zur Verfügung steht (Ökosystem).
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die staatliche Infrastruktur soll es ermöglichen, Dokumente wie Diplome oder Wohnsitzbestätigungen als digitale Nachweise auf dem Smartphone zu verwalten.
+  quote: So sollen Dokumente wie Wohnsitzbestätigungen, Betriebsregisterauszüge, Diplome, Tickets oder Mitgliederausweise, die heute meist physisch oder allenfalls als PDF-Dokument ausgestellt werden, künftig auch als digitale Nachweise auf dem Smartphone verwaltet werden können.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Datenschutz soll unter anderem durch eine dezentrale Speicherung der E-ID auf dem Smartphone der Nutzer gewährleistet werden.
+  quote: Der Datenschutz soll erstens durch das System selber (Privacy by Design), zweitens durch die Minimierung der nötigen Datenflüsse (Prinzip der Datensparsamkeit) und drittens durch die ausschliessliche Speicherung der E-ID auf dem Smartphone der Nutzerin oder des Nutzers (dezentrale Datenspeicherung) gewährleistet werden.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 610 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 50.8, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 45bbd7ec6e8e
+    kindHashes:
+      teaser: 8dda8314f3f7
+      summary: 28ab1497e5d3
+      summaryEasy: 248d8c102056
+    sentences: 39
+    findings: []
+    usage:
+      inputTokens: 8586
+      outputTokens: 1951
+      seconds: 18.6
+      calls: 4
+      chf: 0.011005
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 4
+      detail: '«tandis que»: Der deutsche Satz sagt nicht, dass der Datenschutz ''währenddessen'' oder als Gegensatz zur Verwaltung gewährleistet wird, sondern stellt beides gleichwertig dar mit ''wobei''.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«uniquement sur le smartphone»: Der deutsche Satz sagt ''nur auf dem Smartphone der Nutzer'', nicht ''nur auf dem Smartphone der Nutzer oder der Nutzerin''. Die französische Übersetzung mit ''uniquement'' suggeriert fälschlicherweise, dass die E-ID ausschliesslich auf dem Smartphone gespeichert wird, was im Deutschen nicht steht; allerdings ist ''nur'' im Deutschen tatsächlich vorhanden. Prüfung: Der deutsche Satz sagt ''nur auf dem Smartphone der Nutzer'' – die französische Übersetzung ''uniquement sur le smartphone de l''utilisateur ou de l''utilisatrice'' fügt lediglich die geschlechtergerechte Form hinzu. Tatsächlich ist dies ok.'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:33+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:fd3b2c4e7c041ed8
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230073
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: drafts.competentOffices.office
+    key: '1121054'
+    business: 20230039
+    de:
+      name: Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter
+      abbreviation: EDÖB
+    fr:
+      name: Préposé fédéral à la protection des données et à la transparence
+      abbreviation: PFPDT
+    it:
+      name: Incaricato federale della protezione dei dati e della trasparenza
+      abbreviation: IFPDT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8773
+    outputTokens: 1841
+    seconds: 33.5
+    calls: 4
+    chf: 0.002491
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

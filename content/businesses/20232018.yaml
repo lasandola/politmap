@@ -1,0 +1,168 @@
+# KI-Texte zu Geschäft 23.2018, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20232018
+number: '23.2018'
+title:
+  de: Gerichtliche Kontrolle von Notrecht stärken
+  fr: Renforcer le contrôle exercé par les tribunaux sur le droit de nécessité
+  it: Rafforzare il controllo giudiziario del diritto di necessità
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts: {}
+facts:
+- id: f1
+  field: title
+  lang: de
+  statement: Die Petition befasst sich mit der Stärkung der gerichtlichen Kontrolle von Notrecht.
+  quote: Gerichtliche Kontrolle von Notrecht stärken
+checks:
+  status: fail
+  rules:
+  - check: missing_text
+    level: fail
+    lang: de
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: de
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: teaser
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summary
+    detail: Text fehlt
+  - check: missing_text
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: Text fehlt
+  ai: null
+error: nur 1 geprüfte Fakten
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:35+00:00'
+  fields: [title]
+  hash: sha256:8e09a2b9d56e5357
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20232018
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PETITION
+    business: 20262001
+    de:
+      name: Petition
+      abbreviation: Pet.
+    fr:
+      name: Pétition
+      abbreviation: Pét.
+    it:
+      name: Petizione
+      abbreviation: Pet.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 567
+    outputTokens: 54
+    seconds: 1.7
+    calls: 1
+    chf: 0.000135
+    structuredOutput: json_schema

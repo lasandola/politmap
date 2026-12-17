@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 17.493, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20170493
+number: '17.493'
+title:
+  de: Beweisbare Kriterien für die Orts- und Quartierüblichkeit der Mieten schaffen
+  fr: Loyers usuels dans la localité ou dans le quartier. Instaurer des critères à valeur probante
+  it: Criteri comprovabili per determinare le pigioni in uso in una località o in un quartiere
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt beweisbare Kriterien für die Orts- und Quartierüblichkeit der Mieten.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative will das Obligationenrechts ergänzen, um Kriterien für die Ermittlung orts- und quartierüblicher Mietzinse festzulegen.
+      facts: [f1]
+    - text: Dabei sollen Lage, Grösse, Ausstattung, Zustand und Bauperiode massgeblich sein, wobei Zustand und Ausstattung in drei Kategorien bewertet werden.
+      facts: [f1, f3]
+    - text: Der Nachweis soll durch drei vergleichbare Objekte oder differenzierte Statistiken möglich sein.
+      facts: [f4, f5]
+    - text: Laut Begründung stellen die Gerichte derzeit zu hohe Anforderungen an diesen Beweis.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will neue Regeln für die Mietpreise.
+      facts: [f1]
+    - text: Es geht um die Orts- und Quartierüblichkeit der Mieten.
+      facts: [f1]
+    - text: Lage, Grösse, Ausstattung, Zustand und Bauperiode sollen massgeblich sein.
+      facts: [f1]
+    - text: Zustand und Ausstattung sollen in drei Kategorien bewertet werden.
+      facts: [f3]
+    - text: Man soll den Preis mit drei Objekten oder Statistiken beweisen können.
+      facts: [f4, f5]
+    - text: Laut Begründung sind die Anforderungen der Gerichte derzeit zu hoch.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des critères à valeur probante pour les loyers usuels dans la localité ou le quartier.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire veut compléter le Code des obligations afin de fixer des critères pour déterminer les loyers usuels dans la localité ou dans le quartier.
+      facts: [f1]
+    - text: L'emplacement, la dimension, l'équipement, l'état et l'année de construction doivent être déterminants, l'état et l'équipement étant évalués selon trois catégories.
+      facts: [f1, f3]
+    - text: La preuve doit pouvoir être apportée à l'aide de trois objets comparables ou de statistiques suffisamment différenciées.
+      facts: [f4, f5]
+    - text: Selon le développement, les tribunaux imposent actuellement des exigences trop élevées pour cette preuve.
+      facts: [f6]
+    summaryEasy:
+    - text: Une initiative parlementaire veut de nouvelles règles pour les loyers.
+      facts: [f1]
+    - text: Il s'agit des loyers usuels dans la localité ou dans le quartier.
+      facts: [f1]
+    - text: L'emplacement, la dimension, l'équipement, l'état et la période de construction doivent être déterminants.
+      facts: [f1]
+    - text: L'état et l'équipement doivent être évalués en trois catégories.
+      facts: [f3]
+    - text: Le prix doit pouvoir être prouvé avec trois objets ou des statistiques.
+      facts: [f4, f5]
+    - text: Selon le développement, les exigences des tribunaux sont actuellement trop élevées.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede criteri comprovabili per determinare le pigioni in uso in una località o in un quartiere.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare vuole integrare il Codice delle obbligazioni per stabilire i criteri per la determinazione delle pigioni in uso nella località o nel quartiere.
+      facts: [f1]
+    - text: In tal senso, devono essere determinanti l'ubicazione, la dimensione, l'attrezzatura, lo stato e l'epoca di costruzione, valutando lo stato e l'attrezzatura in tre categorie.
+      facts: [f1, f3]
+    - text: La prova dovrebbe essere possibile tramite tre oggetti locativi paragonabili o statistiche differenziate.
+      facts: [f4, f5]
+    - text: Secondo la motivazione, i tribunali pongono attualmente requisiti troppo severi per questa prova.
+      facts: [f6]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole nuove regole per i prezzi degli affitti.
+      facts: [f1]
+    - text: Riguarda le pigioni in uso in una località o in un quartiere.
+      facts: [f1]
+    - text: Ubicazione, dimensione, attrezzatura, stato ed epoca di costruzione devono essere determinanti.
+      facts: [f1]
+    - text: Stato e attrezzatura devono essere valutati in tre categorie.
+      facts: [f3]
+    - text: Il prezzo deve essere provabile con tre oggetti o statistiche.
+      facts: [f4, f5]
+    - text: Secondo la motivazione, i requisiti dei tribunali sono attualmente troppo alti.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative will Artikel 269a des Obligationenrechts ergänzen, um Kriterien für die Ermittlung orts- und quartierüblicher Mietzinse festzulegen.
+  quote: Massgeblich für die Ermittlung der orts- und quartierüblichen Mietzinse im Sinne von Absatz 1 Buchstabe a sind die Mietzinse für Wohn- und Geschäftsräume, die nach Lage, Grösse, Ausstattung, Zustand und Bauperiode mit der Mietsache vergleichbar sind
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Vergleichbarkeit der Bauperiode soll für Gebäude vor 1930 sowie für Gebäude mit einer Differenz von 20 Jahren definiert werden.
+  quote: Hinsichtlich der Bauperiode von Mietobjekten sind solche in vor 1930 erstellten Gebäuden vergleichbar; solche in nach 1930 erstellten Gebäuden sind mit Gebäuden, die 20 Jahre früher oder später erstellt wurden, vergleichbar.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Zustand und Ausstattung sollen in drei Kategorien bewertet werden.
+  quote: Zustand und Ausstattung sind mit drei Kategorien (einfach, gut, sehr gut) zu bewerten.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Amtliche oder branchenetablierte Statistiken sollen als Nachweis zugelassen werden.
+  quote: Genügend differenzierte amtliche oder branchenetablierte Statistiken sind zum Nachweis zuzulassen.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Der Nachweis der Orts- und Quartierüblichkeit soll durch drei vergleichbare Objekte möglich sein.
+  quote: Der Nachweis der Orts- und Quartierüblichkeit des Mietzinses kann mittels drei zum Vergleich tauglichen Objekten erbracht werden.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Gerichte derzeit zu hohe Anforderungen an den Beweis der Orts- und Quartierüblichkeit stellen.
+  quote: Die Gerichte haben allerdings übertriebene, praxisferne Anforderungen an den Beweis der Orts- und Quartierüblichkeit aufgestellt.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: c9c34a643fca
+    kindHashes:
+      teaser: b0d47b822ceb
+      summary: 45b84e41d0a1
+      summaryEasy: 60c351a4ceee
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 13190
+      outputTokens: 3400
+      seconds: 60.7
+      calls: 6
+      chf: 0.018114
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Le prix»: Der deutsche Satz sagt, man soll den Preis beweisen können; die Übersetzung sagt, der Preis soll bewiesen werden können, lässt aber ''mit drei Objekten oder Statistiken'' ohne ''vergleichbar'' und ''differenziert''. Zudem ist ''Le prix'' eine Vereinfachung, die nicht im deutschen Satz steht – dort steht ''den Preis'' als Objekt des Beweisens, nicht als Subjekt. Die Hauptabweichung: Der deutsche Satz hat ''Man soll'' als Subjekt, die Übersetzung macht ''Le prix'' zum Subjekt. Das ist keine Tatsachenänderung. Jedoch fehlt ''vergleichbar'' bei ''Objekten'' und ''differenziert'' bei ''Statistiken'' nicht – die Übersetzung ist vereinfacht. Kein Befund nach den Regeln. Warte: ''Le prix'' als Subjekt statt ''Man'' ist nur Satzbau. Kein Befund.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:28:56+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:ee0ddfa345ad9418
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20170493
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  usage:
+    inputTokens: 19624
+    outputTokens: 2061
+    seconds: 35.8
+    calls: 9
+    chf: 0.004749
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 269'
+    - check: banned_term
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: wichtig
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Lage, Grösse und Bauperiode»: Das Zitat nennt fünf Kriterien: Lage, Grösse, Ausstattung, Zustand und Bauperiode; der Satz erwähnt nur drei davon und lässt Ausstattung und Zustand weg, was eine unzulässige Auslassung ist, da der Satz mit ''Dabei sollen'' suggeriert, dies seien die relevanten Kriterien.'
+    previous:
+      de.summaryEasy.3: Dabei sollen Lage, Grösse und Bauperiode massgeblich sein.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

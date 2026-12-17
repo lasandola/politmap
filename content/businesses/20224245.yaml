@@ -1,0 +1,348 @@
+# KI-Texte zu Geschäft 22.4245, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224245
+number: '22.4245'
+title:
+  de: Medikamentenverschwendung stoppen
+  fr: Halte au gaspillage des médicaments!
+  it: Fermare lo spreco di medicamenti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt einen Bericht über das Ausmass der Medikamentenverschwendung und Vorschläge für Massnahmen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert vom Bundesrat einen Bericht über die Art und das Ausmass der Medikamentenverschwendung sowie Massnahmen dagegen.
+      facts: [f1]
+    - text: Laut Begründung wurden gemäss Sonderabfallstatistik des Bundesamtes für Umwelt im Jahr 2020 schweizweit etwa 4200 Tonnen Altmedikamente und Zytostatika-Abfälle entsorgt.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert einen Bericht über verschwendete Medikamente.
+      facts: [f1]
+    - text: Der Bundesrat soll auch Massnahmen gegen die Verschwendung vorschlagen.
+      facts: [f1]
+    - text: Laut Begründung wurden 2020 etwa 4200 Tonnen Altmedikamente und Zytostatika-Abfälle entsorgt.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un rapport sur l'ampleur du gaspillage des médicaments et des propositions de mesures.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral un rapport sur la nature et l'ampleur du gaspillage des médicaments ainsi que des mesures pour y remédier.
+      facts: [f1]
+    - text: Selon le développement, environ 4200 tonnes de vieux médicaments et de déchets cytostatiques ont été éliminées en 2020 dans l'ensemble de la Suisse, selon la statistique des déchets spéciaux tenue par l'Office fédéral de l'environnement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un rapport sur les médicaments gaspillés.
+      facts: [f1]
+    - text: Le Conseil fédéral doit aussi proposer des mesures contre ce gaspillage.
+      facts: [f1]
+    - text: Selon le développement, environ 4200 tonnes de vieux médicaments et de déchets cytostatiques ont été éliminées en 2020.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un rapporto sull'entità dello spreco di medicamenti e proposte di misure.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale un rapporto sul tipo e l'entità dello spreco di medicamenti e misure per contrastarlo.
+      facts: [f1]
+    - text: Secondo la motivazione, secondo la Statistica dei rifiuti speciali dell'Ufficio federale dell'ambiente, nel 2020 sono state smaltite circa 4200 tonnellate di medicamenti scaduti e di residui di citostatici sull'intero territorio nazionale.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un rapporto sui medicamenti sprecati.
+      facts: [f1]
+    - text: Il Consiglio federale deve proporre anche misure contro lo spreco.
+      facts: [f1]
+    - text: Secondo la motivazione, nel 2020 sono state smaltite circa 4200 tonnellate di medicamenti scaduti e residui di citostatici.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht über das Ausmass der Medikamentenverschwendung erstellen und Massnahmen dagegen vorschlagen.
+  quote: Der Bundesrat wird beauftragt, über die Art und das Ausmass der Medikamentenverschwendung (Rückgabe von abgegebenen Medikamenten nach Kanal, Packungsart, Ablaufdatum, Kassenpflicht, etc.) einen Bericht zu erstellen sowie Massnahmen dagegen vorzuschlagen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass im Jahr 2020 schweizweit etwa 4200 Tonnen Altmedikamente und Zytostatika-Abfälle entsorgt wurden.
+  quote: Gemäss Sonderabfallstatistik des Bundesamtes für Umwelt (BAFU wurden im Jahr 2020 schweizweit etwa 4200 Tonnen Altmedikamente und Zytostatika-Abfälle aus dem ambulanten und stationären Bereich entsorgt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung fehlen in der Schweiz präzise Zahlen zum Ausmass der Medikamentenverschwendung und zum Einsparpotential.
+  quote: Zum Ausmass der Medikamentenverschwendung und des damit verbundenen Einsparpotentials gibt es in der Schweiz keine präzisen Zahlen, da verlässliche Statistiken oder empirisch breit angelegte Studien zur Thematik fehlen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind weder national noch international verlässliche Statistiken oder breit angelegte Studien zur Arzneimittelverschwendung vorhanden.
+  quote: Der Bericht kommt weiter zum Schluss, dass weder international noch national verlässliche Statistiken oder empirisch breit angelegte Studien zur Arzneimittelverschwendung vorhanden sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass der Handlungsbedarf bereits erkannt und angegangen wird.
+  quote: Vor diesem Hintergrund ist der Bundesrat der Ansicht, dass der Handlungsbedarf bereits erkannt und angegangen wird und die Kernanliegen der Motion aufgenommen sind.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 35.9, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: f590eaa50ece
+    kindHashes:
+      teaser: f0a376b0ab76
+      summary: a2da44944488
+      summaryEasy: 6f24c18b13a9
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 13032
+      outputTokens: 2710
+      seconds: 49.8
+      calls: 7
+      chf: 0.015949
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sull''intero territorio nazionale»: Der deutsche Satz sagt nur ''schweizweit'', nicht ''auf dem gesamten Staatsgebiet'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:21:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:11d2f355260e5184
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224245
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18856
+    outputTokens: 1824
+    seconds: 44.4
+    calls: 8
+    chf: 0.004501
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Laut Begründung»: Die Begründung nennt das Bundesamt für Umwelt (BAFU) als Quelle, nicht sich selbst; der Satz schreibt die Aussage fälschlich der Begründung selbst zu statt dem BAFU.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«Altmedikamente»: Das Zitat nennt «Altmedikamente und Zytostatika-Abfälle», der Satz lässt «und Zytostatika-Abfälle» weg; dies ist eine unzulässige Verkürzung, da die Menge beides zusammen betrifft.'
+    previous:
+      de.summary.2: Laut Begründung wurden im Jahr 2020 schweizweit etwa 4200 Tonnen Altmedikamente und Zytostatika-Abfälle entsorgt.
+      de.summaryEasy.3: Laut Begründung wurden 2020 etwa 4200 Tonnen Altmedikamente entsorgt.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.3, it.summary.2, it.summaryEasy.3]

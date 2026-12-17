@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 24.021, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240021
+number: '24.021'
+title:
+  de: «Für eine verantwortungsvolle Wirtschaft innerhalb der planetaren Grenzen (Umweltverantwortungsinitiative)». Volksinitiative
+  fr: « Pour une économie responsable respectant les limites planétaires (initiative pour la responsabilité environnementale) ». Initiative populaire
+  it: «Per un’economia responsabile entro i limiti del pianeta (Iniziativa per la responsabilità ambientale)». Iniziativa popolare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Volksinitiative will den Ressourcenverbrauch und die Schadstoffemissionen der Schweizer Wirtschaft begrenzen.
+      facts: [f1]
+    summary:
+    - text: Die Volksinitiative «Für eine verantwortungsvolle Wirtschaft innerhalb der planetaren Grenzen (Umweltverantwortungsinitiative)» verlangt, dass wirtschaftliche Tätigkeiten die natürlichen Lebensgrundlagen nicht gefährden dürfen.
+      facts: [f1]
+    summaryEasy:
+    - text: Die Volksinitiative will die Natur schützen.
+      facts: [f1]
+    - text: Die Wirtschaft darf nur so viele Ressourcen verbrauchen, dass die Lebensgrundlagen erhalten bleiben.
+      facts: [f1]
+    - text: Die Umweltbelastung müsste innerhalb von zehn Jahren stark sinken.
+      facts: [f2]
+    - text: Dies betrifft etwa das Klima und die Biodiversität.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: L'initiative populaire veut limiter la consommation de ressources et les émissions de polluants de l'économie suisse.
+      facts: [f1]
+    summary:
+    - text: L'initiative populaire « Pour une économie responsable respectant les limites planétaires (initiative pour la responsabilité environnementale) » demande que les activités économiques ne puissent pas mettre en danger les bases naturelles de la vie.
+      facts: [f1]
+    summaryEasy:
+    - text: L'initiative populaire veut protéger la nature.
+      facts: [f1]
+    - text: L'économie ne doit consommer que les ressources nécessaires pour préserver les bases de la vie.
+      facts: [f1]
+    - text: La pollution de l'environnement devrait fortement baisser en dix ans.
+      facts: [f2]
+    - text: Cela concerne par exemple le climat et la biodiversité.
+      facts: [f3]
+  it:
+    teaser:
+    - text: L'iniziativa popolare vuole limitare il consumo di risorse e le emissioni di sostanze nocive dell'economia svizzera.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa popolare «Per un’economia responsabile entro i limiti del pianeta (Iniziativa per la responsabilità ambientale)» chiede che le attività economiche non mettano a rischio le basi naturali della vita.
+      facts: [f1]
+    summaryEasy:
+    - text: L'iniziativa popolare vuole proteggere la natura.
+      facts: [f1]
+    - text: L'economia può consumare risorse solo se le basi della vita restano conservate.
+      facts: [f1]
+    - text: L'impatto sull'ambiente dovrebbe diminuire molto entro dieci anni.
+      facts: [f2]
+    - text: Questo riguarda ad esempio il clima e la biodiversità.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Volksinitiative möchte festlegen, dass der Ressourcenverbrauch und die Schadstoffemissionen der Schweizer Wirtschaft die natürlichen Lebensgrundlagen nicht gefährden dürfen.
+  quote: Die Volksinitiative «Für eine verantwortungsvolle Wirtschaft innerhalb der planetaren Grenzen (Umweltverantwortungsinitiative)» will in der Verfassung verankern, dass die wirtschaftlichen Tätigkeiten der Schweiz nur so viele Ressourcen verbrauchen und Schadstoffe freisetzen dürfen, dass die natürlichen Lebensgrundlagen erhalten bleiben.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Im Falle einer Annahme müsste die durch den inländischen Konsum verursachte Umweltbelastung innerhalb von zehn Jahren stark reduziert werden.
+  quote: Bei Annahme der Initiative müsste die Schweiz ihre durch den inländischen Konsum verursachte Umweltbelastung innerhalb von zehn Jahren stark reduzieren.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Reduktion der Umweltbelastung betrifft insbesondere die Bereiche Biodiversitätsverlust, Klimaveränderung, Bodennutzung, Wasserverbrauch sowie Stickstoff- und Phosphoreintrag.
+  quote: Diese müsste so reduziert werden, dass die Belastbarkeitsgrenzen des Planeten eingehalten werden. Es gilt namentlich in den Bereichen Klimaveränderung, Biodiversitätsverlust, Wasserverbrauch, Bodennutzung sowie Stickstoff- und Phosphoreintrag.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat würde die Umsetzung der Initiative zu massiven Kosten für die Gesellschaft und die Wirtschaft führen.
+  quote: Die Initiative wäre mit massiven Kosten für Wirtschaft und Gesellschaft verbunden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat sieht weitreichende Folgen für die Bereiche Mobilität, Energieversorgung, Ernährung, Landwirtschaft sowie Wohnen und Kleidung.
+  quote: Dies würde vor allem die Bereiche Ernährung, Landwirtschaft, Energieversorgung, Mobilität sowie Kleidung und Wohnen betreffen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt, die Initiative ohne einen Gegenentwurf oder Gegenvorschlag abzulehnen.
+  quote: Der Bundesrat beantragt dem Parlament, die Volksinitiative ohne direkten Gegenentwurf oder indirekten Gegenvorschlag zur Ablehnung zu empfehlen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: nécessaire
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: cada5512e86e
+    kindHashes:
+      teaser: b2d7efe01f32
+      summary: 2ec73cb4c16d
+      summaryEasy: 8ae6f3698051
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 5929
+      outputTokens: 869
+      seconds: 7.0
+      calls: 3
+      chf: 0.006164
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:28+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:c594143f87a2ad39
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240021
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121024'
+    business: 20240080
+    de:
+      name: Bundesamt für Umwelt
+      abbreviation: BAFU
+    fr:
+      name: Office fédéral de l'environnement
+      abbreviation: OFEV
+    it:
+      name: Ufficio federale dell'ambiente
+      abbreviation: UFAM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8148
+    outputTokens: 1156
+    seconds: 16.7
+    calls: 4
+    chf: 0.002092
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

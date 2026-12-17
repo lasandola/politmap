@@ -1,0 +1,377 @@
+# KI-Texte zu Geschäft 24.403, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240403
+number: '24.403'
+title:
+  de: Automatischer Informationsaustausch über die Finanzkonten im Inland
+  fr: Échange automatique de renseignements relatifs aux comptes financiers à l'intérieur du pays
+  it: '"Scambio automatico di informazioni relative ai conti finanziari nazionali"'
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt einen automatischen Informationsaustausch über Finanzkonten im Inland.
+      facts: [f2, f4, f5]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass Banken Finanzdaten an die kantonalen Steuerverwaltungen weitergeben, wobei diese Auskünfte nicht mehr unter Strafe stehen sollen.
+      facts: [f2, f5]
+    - text: Laut Begründung würde dies das Veranlagungsverfahren vereinfachen und die Ungleichbehandlung zwischen ausländischen und inländischen Bankkunden beheben.
+      facts: [f4, f6]
+    - text: Laut Begründung versprechen sich Experten durch die Aufhebung des Bankkundengeheimnisses jährlich ca. 5-10 Milliarden Franken Einnahmen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will den Datenaustausch über Bankkonten im Inland ändern.
+      facts: [f2, f4, f5]
+    - text: Laut Begründung sollen Banken Daten an die kantonalen Steuerverwaltungen geben.
+      facts: [f5]
+    - text: Diese Auskünfte sollen nicht mehr unter Strafe stehen.
+      facts: [f2]
+    - text: Laut Begründung wird das Steuerverfahren dadurch einfacher.
+      facts: [f4]
+    - text: Laut Begründung soll die Ungleichbehandlung von ausländischen und inländischen Kunden enden.
+      facts: [f6]
+    - text: Laut Begründung versprechen sich Experten jährlich ca. 5-10 Milliarden Franken Einnahmen.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande un échange automatique de renseignements relatifs aux comptes financiers à l'intérieur du pays.
+      facts: [f2, f4, f5]
+    summary:
+    - text: L'initiative parlementaire demande que les banques transmettent des données financières aux administrations fiscales cantonales, et que ces renseignements ne soient plus punissables.
+      facts: [f2, f5]
+    - text: Selon le développement, cela simplifierait la procédure de taxation et remédierait à l'inégalité de traitement entre les clients bancaires étrangers et nationaux.
+      facts: [f4, f6]
+    - text: Selon le développement, des experts espèrent des recettes annuelles d'environ 5 à 10 milliards de francs grâce à la levée du secret bancaire.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier l'échange de données sur les comptes bancaires à l'intérieur du pays.
+      facts: [f2, f4, f5]
+    - text: Selon le développement, les banques doivent donner des données aux administrations fiscales cantonales.
+      facts: [f5]
+    - text: Ces renseignements ne doivent plus être punissables.
+      facts: [f2]
+    - text: Selon le développement, la procédure fiscale devient ainsi plus simple.
+      facts: [f4]
+    - text: Selon le développement, l'inégalité de traitement entre clients étrangers et nationaux doit cesser.
+      facts: [f6]
+    - text: Selon le développement, des experts espèrent environ 5 à 10 milliards de francs par an.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede uno scambio automatico di informazioni relative ai conti finanziari nazionali.
+      facts: [f2, f4, f5]
+    summary:
+    - text: L'iniziativa parlamentare chiede che le banche trasmettano i dati finanziari alle amministrazioni fiscali cantonali e che tali informazioni non siano più punibili.
+      facts: [f2, f5]
+    - text: Secondo la motivazione, ciò semplificherebbe le procedure di imposizione e risolverebbe la disparità di trattamento tra i clienti bancari stranieri e quelli svizzeri.
+      facts: [f4, f6]
+    - text: Secondo la motivazione, gli esperti si aspettano entrate annue di circa 5-10 miliardi di franchi grazie all'abolizione del segreto bancario.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare lo scambio di dati sui conti bancari in Svizzera.
+      facts: [f2, f4, f5]
+    - text: Secondo la motivazione, le banche devono dare i dati alle amministrazioni fiscali cantonali.
+      facts: [f5]
+    - text: Queste informazioni non devono più essere punibili.
+      facts: [f2]
+    - text: Secondo la motivazione, così la procedura fiscale diventa più semplice.
+      facts: [f4]
+    - text: Secondo la motivazione, deve finire la disparità di trattamento tra clienti stranieri e svizzeri.
+      facts: [f6]
+    - text: Secondo la motivazione, gli esperti prevedono entrate annue di circa 5-10 miliardi di franchi.
+      facts: [f3]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Auskünfte der Banken an die kantonalen Steuerbehörden sollen nicht mehr unter Strafe gestellt werden.
+  quote: Entsprechende Auskünfte der Banken an die Steuerbehörde der Kantone würden nicht mehr unter Strafe gestellt (Art. 47 Abs. 5 des Bundesgesetzes über die Banken und Sparkassen; SR 952.0).
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass durch die Aufhebung des Bankkundengeheimnisses jährlich etwa 5 bis 10 Milliarden Franken Einnahmen erwartet werden.
+  quote: Experten versprechen sich durch die Aufhebung des Bankkundengeheimnisses jährlich ca. 5-10 Milliarden chf Einnahmen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung würde der Finanzdatenaustausch im Inland das Veranlagungsverfahren vereinfachen, da Steuerpflichtige Daten nicht mehr selbst zusammenstellen müssten.
+  quote: Mit dem Finanzdatenaustausch im Inland würde eine Vereinfachung des Veranlagungsverfahrens geleistet. Finanzdaten, die von auskunftspflichtigen Banken geliefert werden, müssten von den steuerpflichtigen Personen nicht mehr zusammengetragen und deklariert werden.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass Bankdaten nur an die dem Steuergeheimnis unterstehenden kantonalen Steuerverwaltungen weitergegeben würden.
+  quote: Bankdaten würden einzig an die kt. Steuerverwaltungen weitergegeben, welche ihrerseits dem Steuergeheimnis unterstehen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Ziel ist es zudem, die Ungleichbehandlung zwischen ausländischen Bankkunden und Bankkunden mit schweizerischer Provenienz im Inland zu beheben.
+  quote: Weiter soll die Ungleichbehandlung ausländischer Bankkunden mit Sitz im Ausland gegenüber Bankkunden mit schweizerischer Provenienz mit Sitz im Inland behoben werden.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 39.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 0daa7d049235
+    kindHashes:
+      teaser: 71ff981762f8
+      summary: 77ee96f6bf49
+      summaryEasy: e571bdc8721b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 18448
+      outputTokens: 10300
+      seconds: 195.4
+      calls: 9
+      chf: 0.041969
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«grâce à la levée du secret bancaire»: Der deutsche Satz nennt nicht die Aufhebung des Bankkundengeheimnisses als Ursache/Ursprung der Einnahmen, sondern als Kontext, in dem Experten Einnahmen erwarten.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement». Im Französischen ist zwar «développement» die amtliche Bezeichnung für Begründung, aber «Selon» (Gemäss) ist nicht gleichwertig mit «Laut» (Laut). Das ist aber kein Faktenunterschied. Tatsächlicher Befund: Die Übersetzung sagt «espèrent» (hoffen) statt «versprechen sich» (sich etwas versprechen/erwarten), was eine andere Bedeutung hat. Aber der echte Faktenunterschied ist: Die Übersetzung lässt «Einnahmen» weg und sagt nur «5 à 10 milliards de francs» ohne dass klar ist, dass es um Einnahmen geht. Das ist eine «omission» von «Einnahmen». Warte, die Frage ist: Fehlt «Einnahmen»? Der deutsche Satz sagt «5-10 Milliarden Franken Einnahmen», die Übersetzung sagt «5 à 10 milliards de francs» ohne «Einnahmen». Das ist eine «omission» und zugleich «subject», weil nicht klar ist, worum es geht. Aber eigentlich ist «Einnahmen» eine wesentliche Angabe. Ich prüfe nochmals: «versprechen sich» vs «espèrent» – «sich etwas versprechen» bedeutet «etwas erwarten/erhoffen», «espérer» ist «hoffen». Das ist Nuance, kein Faktenunterschied. Das Fehlen von «Einnahmen» ist aber eine Tatsachenänderung: Es könnten auch Kosten oder etwas anderes sein. Aber im Kontext ist es wahrscheinlich klar. Nein, streng genommen fehlt die Angabe, dass es um Einnahmen geht. Das ist «omission».'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«amministrazioni fiscali cantonali»: Der deutsche Satz sagt ''kantonale Steuerverwaltungen'', nicht ''cantonali'' (kantonal), sondern die Steuerverwaltungen sind kantonal – aber ''amministrazioni fiscali cantonali'' entspricht ''kantonalen Steuerverwaltungen''. Prüfung: Der deutsche Satz sagt ''kantonale Steuerverwaltungen'', die Übersetzung sagt ''amministrazioni fiscali cantonali'' – das ist korrekt. Aber: Die Übersetzung sagt ''le banche trasmettano i dati finanziari'' (Daten übermitteln), der deutsche Satz sagt ''Finanzdaten weitergeben'' – korrekt. ''non siano più punibili'' vs ''nicht mehr unter Strafe stehen sollen'' – korrekt. Warte: ''amministrazioni fiscali cantonali'' = kantonale Steuerverwaltungen, korrekt. Aber: Der deutsche Satz hat ''wobei diese Auskünfte nicht mehr unter Strafe stehen sollen'' – die Übersetzung hat ''e tali informazioni non siano più punibili''. Das ist korrekt. Aber: ''wobei'' ist ein Nebensatz, ''e'' ist eine Aufzählung. Keine Tatsachenänderung. Verdict: ok'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«grazie all''abolizione del segreto bancario»: Der deutsche Satz erwähnt die Aufhebung des Bankkundengeheimnisses nicht als Ursache, sondern als Kontext, unter dem die Einnahmen erwartet werden. Die Übersetzung sagt explizit ''grazie all''abolizione del segreto bancario'' (dank der Abschaffung des Bankgeheimnisses), was eine kausale Verknüpfung behauptet, die im deutschen Satz nicht steht. Der deutsche Satz sagt ''durch die Aufhebung des Bankkundengeheimnisses'', was Modalität/Instrument bedeutet, nicht Kausalität. Aber: ''durch'' kann kausal sein. Prüfung: ''versprechen sich Experten durch die Aufhebung'' = ''si aspettano... grazie all''abolizione''. ''durch'' = ''grazie a'' ist eine leichte Nuance, aber ''durch'' ist instrumental/kausal. Eigentlich ok. Aber warte: Der deutsche Satz sagt ''durch die Aufhebung des Bankkundengeheimnisses'', die Übersetzung ''grazie all''abolizione del segreto bancario''. ''Bankkundengeheimnis'' = ''segreto bancario'' ist eine leichte Ungenauigkeit, aber kein Befund. Tatsächlich: ''segreto bancario'' ist die übliche Übersetzung. Verdict: ok. Warte nochmal: ''gli esperti si aspettano'' = ''Experten versprechen sich'' – ''sich etwas versprechen'' = ''sich Erwartungen machen'', ''aspettarsi'' = ''erwarten''. Das ist korrekt. ''entrate annue di circa 5-10 miliardi'' = ''jährlich ca. 5-10 Milliarden Franken Einnahmen''. Korrekt. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«prevedono entrate annue»: Der deutsche Satz sagt ''versprechen sich Experten jährlich ca. 5-10 Milliarden Franken Einnahmen'' (Experten versprechen sich Einnahmen), die Übersetzung sagt ''gli esperti prevedono entrate annue'' (Experten prognostizieren jährliche Einnahmen). ''versprechen sich'' impliziert eine Hoffnung/Erwartung der Experten selbst, ''prevedono'' ist eine neutrale Prognose. Aber das ist Nuance. Warte: Der deutsche Satz hat keine ''Aufhebung des Bankkundengeheimnisses'' in summaryEasy.6! In summary.3 war es drin, hier nicht. Prüfung: ''Laut Begründung versprechen sich Experten jährlich ca. 5-10 Milliarden Franken Einnahmen'' vs ''Secondo la motivazione, gli esperti prevedono entrate annue di circa 5-10 miliardi di franchi''. ''versprechen sich'' vs ''prevedono'' – ''sich etwas versprechen'' = ''sich Erwartungen machen'', ''prevedere'' = ''vorhersehen/prognostizieren''. Das ist eine Nuance, aber keine Tatsachenänderung. ''entrate annue'' = ''jährlich... Einnahmen''. Korrekt. Verdict: ok. Warte, ich muss nochmals summary.3 prüfen: ''durch die Aufhebung des Bankkundengeheimnisses'' fehlt in summaryEasy.6, aber das ist ein anderer Satz. Für summary.3: ''durch die Aufhebung'' = ''grazie all''abolizione''. ''durch'' ist kausal-instrumental, ''grazie a'' ist kausal. Das ist akzeptabel. Aber: ''Bankkundengeheimnis'' = ''segreto bancario''. ''Bankgeheimnis'' ist die übliche Kurzform. Verdict: ok.'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Einführung eines automatischen Informationsaustausches über Finanzkonten im Inland in den bundesrechtlichen Steuerbestimmungen.
+  quote: Das Parlament wird beauftragt in den bundesrechtlichen Bestimmungen zum Steuerrecht (Bundesgesetz über die direkte Bundessteuer [DBG; SR 642.11], Bundesgesetz über die Harmonisierung der direkten Steuern der Kantone und Gemeinden [StHG; SR 642.14]) und allfälligen weiteren Erlassen eines automatischen Informationsaustausches über Finanzkonten im Inland vorzusehen, wie er bereits im Verhältnis zum Ausland besteht.
+  reason: Zitat hat 416 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:44+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:888c260fd22e1b30
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240403
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  usage:
+    inputTokens: 16887
+    outputTokens: 2248
+    seconds: 34.9
+    calls: 8
+    chf: 0.004277
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Laut Begründung»: Das Zitat aus der Begründung sagt, dass ''Experten'' sich diese Einnahmen versprechen, nicht dass die Einnahmen ''laut Begründung'' erwartet werden. Die Begründung berichtet über Expertenmeinungen, behauptet die Einnahmen nicht selbst.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«werden jährlich etwa 5 bis 10 Milliarden Franken Einnahmen erwartet»: Das Zitat sagt, dass sich Experten Einnahmen versprechen, nicht dass Einnahmen erwartet werden.'
+    previous:
+      de.summary.3: Laut Begründung werden durch die Aufhebung des Bankkundengeheimnisses jährlich etwa 5 bis 10 Milliarden Franken Einnahmen erwartet.
+      de.summaryEasy.6: Laut Begründung werden jährlich etwa 5 bis 10 Milliarden Franken Einnahmen erwartet.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.6, it.summary.3, it.summaryEasy.6]

@@ -1,0 +1,369 @@
+# KI-Texte zu Geschäft 24.071, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240071
+number: '24.071'
+title:
+  de: Bundesgesetz über das Verbot der Hamas sowie verwandter Organisationen
+  fr: Loi fédérale interdisant le Hamas et les organisations apparentées
+  it: Legge federale che vieta Hamas e le organizzazioni associate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Gesetz verbietet die Hamas sowie verwandte Organisationen und Gruppierungen.
+      facts: [f1]
+    summary:
+    - text: Das Bundesgesetz über das Verbot der Hamas sowie verwandter Organisationen verbietet die Hamas sowie Gruppierungen, die in ihrem Namen oder Auftrag handeln.
+      facts: [f1]
+    - text: Laut Bundesrat sollen damit die innere Sicherheit der Schweiz gestärkt und das Völkerrecht geachtet werden.
+      facts: [f2]
+    - text: Das Gesetz sieht keine eigene Strafbestimmung vor, sondern stützt sich auf das Strafgesetzbuch.
+      facts: [f3]
+    - text: Die Geltungsdauer ist auf fünf Jahre befristet, wobei das Parlament eine Verlängerung prüfen kann.
+      facts: [f8]
+    summaryEasy:
+    - text: Das Gesetz verbietet die Hamas.
+      facts: [f1]
+    - text: Auch Gruppen, die im Namen der Hamas handeln, sollen verboten werden.
+      facts: [f1]
+    - text: Das soll die Sicherheit in der Schweiz stärken.
+      facts: [f2]
+    - text: Das Gesetz nutzt bestehende Strafregeln aus dem Strafgesetzbuch.
+      facts: [f3]
+    - text: Humanitäre Hilfe bleibt weiterhin ohne Strafe möglich.
+      facts: [f7]
+    - text: Das Gesetz gilt für fünf Jahre.
+      facts: [f8]
+    - text: Das Parlament kann die Dauer verlängern.
+      facts: [f8]
+  fr:
+    teaser:
+    - text: La loi interdit le Hamas ainsi que les organisations et groupements apparentés.
+      facts: [f1]
+    summary:
+    - text: La loi fédérale interdisant le Hamas et les organisations apparentées interdit le Hamas ainsi que les groupements qui agissent en son nom ou sur son ordre.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, cela doit renforcer la sécurité intérieure de la Suisse et promouvoir le droit international.
+      facts: [f2]
+    - text: La loi ne prévoit pas de disposition pénale propre, mais se fonde sur le code pénal.
+      facts: [f3]
+    - text: La durée de validité est limitée à cinq ans, le Parlement pouvant examiner une prolongation.
+      facts: [f8]
+    summaryEasy:
+    - text: La loi interdit le Hamas.
+      facts: [f1]
+    - text: Les groupes agissant au nom du Hamas doivent aussi être interdits.
+      facts: [f1]
+    - text: Cela doit renforcer la sécurité en Suisse.
+      facts: [f2]
+    - text: La loi utilise les règles pénales du code pénal.
+      facts: [f3]
+    - text: L'aide humanitaire reste possible sans être sanctionnée.
+      facts: [f7]
+    - text: La loi est valable pour cinq ans.
+      facts: [f8]
+    - text: Le Parlement peut prolonger cette durée.
+      facts: [f8]
+  it:
+    teaser:
+    - text: La legge vieta Hamas e le organizzazioni e i gruppi associati.
+      facts: [f1]
+    summary:
+    - text: La legge federale che vieta Hamas e le organizzazioni associate vieta Hamas e i gruppi che operano in suo nome o su suo mandato.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, l'obiettivo è rafforzare la sicurezza interna della Svizzera e far rispettare il diritto internazionale pubblico.
+      facts: [f2]
+    - text: La legge non prevede alcuna disposizione penale indipendente, ma rimanda al Codice penale.
+      facts: [f3]
+    - text: La validità della legge è limitata a cinque anni, con la possibilità per il Parlamento di prorogarne la durata.
+      facts: [f8]
+    summaryEasy:
+    - text: La legge vieta Hamas.
+      facts: [f1]
+    - text: Devono essere vietati anche i gruppi che agiscono in nome di Hamas.
+      facts: [f1]
+    - text: Questo deve rafforzare la sicurezza in Svizzera.
+      facts: [f2]
+    - text: La legge usa le regole penali esistenti del Codice penale.
+      facts: [f3]
+    - text: Gli aiuti umanitari restano possibili senza essere puniti.
+      facts: [f7]
+    - text: La legge vale per cinque anni.
+      facts: [f8]
+    - text: Il Parlamento può prolungare la durata.
+      facts: [f8]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Gesetz sieht ein Verbot der Hamas, ihrer Tarn- und Nachfolgegruppierungen sowie Organisationen vor, die im Namen oder Auftrag der Hamas handeln.
+  quote: Das Gesetz verbietet die Hamas, Tarn- und Nachfolgegruppierungen sowie Organisationen und Gruppierungen, die im Auftrag oder im Namen der Hamas handeln.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll das Verbot die innere Sicherheit der Schweiz stärken und einen Beitrag zur Achtung des Völkerrechts leisten.
+  quote: Das «Bundesgesetz über das Verbot der Hamas sowie verwandter Organisationen» stärkt die innere Sicherheit der Schweiz und leistet einen Beitrag zur Achtung des Völkerrechts.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Gesetz sieht keine eigene Strafbestimmung vor, sondern stützt sich auf Artikel 260ter des Strafgesetzbuches.
+  quote: 'Er sieht keine eigenständige Strafbestimmung vor, sondern knüpft an das Strafgesetzbuch (StGB) an: Der Artikel 260ter stellt die Beteiligung und Unterstützung krimineller und terroristischer Organisationen unter Strafe.'
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Bundesanwaltschaft ist für die Strafverfolgung bei Erwachsenen zuständig.
+  quote: Zuständig für die Strafverfolgung bei Erwachsenen ist die Bundesanwaltschaft.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Organisationen gelten als verwandt, wenn sie eine besondere Nähe zur Hamas haben und in Zielsetzung, Führung oder Mitteln übereinstimmen.
+  quote: Als «verwandt» gelten terroristische Organisationen oder Gruppierungen, die eine besondere Nähe zur Hamas haben und mit deren Zielsetzung, Führungspersonen oder Mitteln übereinstimmen.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Bevor der Bundesrat verwandte Organisationen verbietet, müssen die zuständigen Sicherheitspolitik-Kommissionen des Parlaments konsultiert werden.
+  quote: Bevor der Bundesrat mit der Hamas verwandte Organisationen und Gruppierungen verbietet, muss er die für die Sicherheitspolitik zuständigen Kommissionen des Parlaments konsultieren.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Humanitäre Hilfe bleibt aufgrund einer Ausnahmeregelung in Artikel 260ter des StGB straffrei möglich.
+  quote: 'Die humanitäre Hilfe soll weiterhin ohne Strafe möglich sein: Der Artikel 260ter des StGB enthält eine Ausnahmeregelung für humanitäre Dienste.'
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die Geltungsdauer des Gesetzes ist auf fünf Jahre befristet, wobei eine Verlängerung durch das Parlament möglich ist.
+  quote: Deshalb ist die Geltungsdauer des Gesetzes auf fünf Jahre befristet. Das Parlament hat die Möglichkeit, es im ordentlichen Gesetzgebungsverfahren zu verlängern.
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: renforc
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: rafforz
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: rafforz
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: b5327b347665
+    kindHashes:
+      teaser: c12fcfd64105
+      summary: 012e1f79cc51
+      summaryEasy: 3934080cc50e
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 12644
+      outputTokens: 4030
+      seconds: 66.4
+      calls: 6
+      chf: 0.019676
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«promouvoir le droit international»: Der deutsche Satz sagt ''das Völkerrecht geachtet werden'', nicht ''promuoviert/gefördert werden'''
+      kind: direction
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«far rispettare il diritto internazionale pubblico»: Der deutsche Satz sagt ''das Völkerrecht geachtet werden'', nicht ''das Völkerrecht durchgesetzt/Respekt erzwungen werden'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«prorogarne la durata»: Der deutsche Satz sagt ''eine Verlängerung prüfen'', nicht ''die Dauer verlängern'''
+      kind: proposal
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:43+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:6af73a91c924a62f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240071
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121016'
+    business: 20240086
+    de:
+      name: Bundesamt für Polizei
+      abbreviation: fedpol
+    fr:
+      name: Office fédéral de la police
+      abbreviation: fedpol
+    it:
+      name: Ufficio federale di polizia
+      abbreviation: fedpol
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16603
+    outputTokens: 1975
+    seconds: 41.4
+    calls: 7
+    chf: 0.004111
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Der Bundesrat will»: Der Satz sagt, der Bundesrat will die Hamas verbieten, aber das Zitat aus der Ausgangslage beschreibt nur, was das Gesetz verbietet, ohne den Bundesrat als Akteur zu nennen; die Ausgangslage bei einem Geschäft des Bundesrats beschreibt meist seine Vorlage, aber die Zuschreibung ''will'' ist eine Behauptung über den Bundesrat, die nicht explizit im Zitat steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Der Bundesrat will»: Der Satz sagt, der Bundesrat will die Hamas verbieten, aber das Zitat nennt nur, was das Gesetz verbietet, ohne den Bundesrat als Akteur; die Zuschreibung ''will'' an den Bundesrat ist nicht im Zitat belegt.'
+    previous:
+      de.teaser.1: Der Bundesrat will die Hamas sowie verwandte Organisationen und Gruppierungen verbieten.
+      de.summaryEasy.1: Der Bundesrat will die Hamas verbieten.
+    changedSentences: 2
+    retranslated: [fr.teaser.1, fr.summaryEasy.1, it.teaser.1, it.summaryEasy.1]

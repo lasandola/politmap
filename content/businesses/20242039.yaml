@@ -82,9 +82,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.19.1
-  promptVersion: '11'
-  promptHash: 9a9f3c01ebac
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -101,7 +101,7 @@ generated:
       abbreviation: Pet.
   - field: drafts.competentOrgans.organ
     key: '10012'
-    business: 20260061
+    business: 20260424
     de:
       name: Kommission für Rechtsfragen Nationalrat
       abbreviation: RK-N
@@ -113,7 +113,7 @@ generated:
       abbreviation: CAG-N
   - field: drafts.competentOrgans.organ
     key: '10025'
-    business: 20260061
+    business: 20260424
     de:
       name: Kommission für Rechtsfragen Ständerat
       abbreviation: RK-S
@@ -162,7 +162,7 @@ generated:
   usage:
     inputTokens: 597
     outputTokens: 72
-    seconds: 0.9
+    seconds: 2.5
     calls: 1
     chf: 0.000148
     structuredOutput: json_schema

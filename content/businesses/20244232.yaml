@@ -1,0 +1,255 @@
+# KI-Texte zu Geschäft 24.4232, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244232
+number: '24.4232'
+title:
+  de: Besetzung Palästinas. Entsprechend dem Gutachten des Internationalen Gerichtshofs der Besetzung und der Gewalt durch Siedlerinnen und Siedler mit Massnahmen ein Ende setzen
+  fr: Occupation de la Palestine. La Suisse doit adopter des mesures pour mettre fin à l'occupation et à la violence des colons en application de l'avis de la Cour internationale de justice
+  it: Occupazione della Palestina. La Svizzera deve adottare misure per porre fine all'occupazione e alla violenza dei coloni, in conformità con il parere della Corte internazionale di giustizia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt Massnahmen gegen Völkerrechtsverletzungen im besetzten palästinensischen Gebiet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert konkrete Massnahmen gegen Verletzungen des humanitären Völkerrechts sowie Sanktionen gegen gewalttätige israelische Siedlerinnen und Siedler. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Eine Motion fordert Massnahmen gegen Völkerrechtsverletzungen in Palästina.
+      facts: [f1]
+    - text: Sie verlangt Sanktionen gegen gewalttätige israelische Siedler.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande des mesures contre les violations du droit international dans le Territoire palestinien occupé.
+      facts: [f1]
+    summary:
+    - text: La motion demande des mesures concrètes contre les violations du droit international humanitaire ainsi que des sanctions à l'encontre des colons israéliens violents. Le Conseil fédéral propose le rejet.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Une motion demande des mesures contre les violations du droit international en Palestine.
+      facts: [f1]
+    - text: Elle demande des sanctions contre les colons israéliens violents.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede misure contro le violazioni del diritto internazionale nel Territorio palestinese occupato.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede misure concrete contro le violazioni del diritto internazionale umanitario e sanzioni contro i coloni israeliani violenti. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f2, f6]
+    summaryEasy:
+    - text: Una mozione chiede misure contro le violazioni del diritto internazionale in Palestina.
+      facts: [f1]
+    - text: Chiede sanzioni contro i coloni israeliani violenti.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll konkrete Massnahmen ergreifen, um Verletzungen des humanitären Völkerrechts im besetzten palästinensischen Gebiet zu beenden und neue Verstösse zu verhindern.
+  quote: Der Bundesrat wird beauftragt, im Rahmen seiner völkerrechtlichen Verpflichtungen, an welche der Internationale Gerichtshof in seinem Gutachten vom 14. Juli 2024 erinnert hat, konkrete Massnahmen zu ergreifen, um den Verletzungen des humanitären Völkerrechts ein Ende zu setzen und die Begehung neuerlicher Verstösse im besetzten palästinensischen Gebiet zu verhindern.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geforderten Massnahmen sollen Sanktionen gegen gewalttätige israelische Siedlerinnen und Siedler beinhalten, analog zu Vorgehensweisen der EU, des Vereinigten Königreichs und der USA.
+  quote: Die Massnahmen sollen auch Sanktionen gegen gewalttätige israelische Siedlerinnen und Siedler umfassen, wie sie die Europäische Union, das Vereinigte Königreich und die USA verhängt haben.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass zwischen dem 7. Oktober 2023 und dem 23. September 2024 rund 1390 Angriffe israelischer Siedler auf Palästinenser registriert wurden.
+  quote: Zwischen dem 7. Oktober 2023 und dem 23. September 2024 registrierte das Büro der Vereinten Nationen für die Koordinierung humanitärer Angelegenheiten (OCHA) rund 1390 Angriffe israelischer Siedlerinnen und Siedler auf Palästinenserinnen und Palästinenser.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat verhindern die Bewilligungskriterien des Kriegsmaterialgesetzes bereits die definitive Ausfuhr von Kriegsmaterial aus der Schweiz nach Israel.
+  quote: Wie der Bundesrat bereits in seinen Antworten auf die Motion 24.3350, die Interpellation 23.4467 und die Dringliche Anfrage 21.1039 festgehalten hat, verhindern die Bewilligungskriterien des Bundesgesetzes vom 13. Dezember 1996 über das Kriegsmaterial (KMG; SR 514.51) bereits heute die definitive Ausfuhr von Kriegsmaterial aus der Schweiz nach Israel.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die Schweiz thematische EU-Sanktionen gegen extremistische israelische Siedler entsprechend ihrer bisherigen Praxis nicht übernommen hat.
+  quote: Die EU hat am 19. April 2024 und am 15. Juli 2024 thematische Sanktionen im Menschenrechtsbereich gegen extremistische israelische Siedler ergriffen. Die Schweiz entscheidet im Einzelfall, ob sie neu erlassene EU-Sanktionen übernimmt. Entsprechend ihrer bisherigen Praxis hat sie diese thematischen Sanktionen nicht übernommen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 26.4, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: a8294708ed84
+    kindHashes:
+      teaser: 958b3f2795a1
+      summary: 49c71bb4248b
+      summaryEasy: daa5f37d5a58
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 5001
+      outputTokens: 1171
+      seconds: 18.9
+      calls: 3
+      chf: 0.006514
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Palestine»: Der deutsche Satz sagt ''in Palästina'', der amtliche Titel und der Kontext beziehen sich auf das ''besetzte palästinensische Gebiet'' bzw. ''Territoire palestinien occupé'', aber die Übersetzung von ''Palästina'' als ''Palestine'' ohne ''besetzt/occupé'' ist eine andere geographische/politische Bezeichnung als im deutschen Satz.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«violazioni del diritto internazionale umanitario»: Der deutsche Satz sagt ''Verletzungen des humanitären Völkerrechts'', die Übersetzung sagt ''violazioni del diritto internazionale umanitario'' (Verletzungen des humanitären Völkerrechts) – das ist korrekt. Aber: Der deutsche Satz sagt ''Verletzungen des humanitären Völkerrechts'', die Übersetzung sagt ''violazioni del diritto internazionale umanitario''. Das ist korrekt. Warte, ich prüfe nochmals: Der deutsche Satz sagt ''Verletzungen des humanitären Völkerrechts'', die Übersetzung sagt ''violazioni del diritto internazionale umanitario'' – beides bedeutet dasselbe. Aber: Der deutsche Satz sagt ''gewalttätige israelische Siedlerinnen und Siedler'', die Übersetzung sagt ''coloni israeliani violenti'' – die weibliche Form ''Siedlerinnen'' fehlt. Das ist jedoch keine Tatsachenänderung. Der Rest stimmt überein. Verdict: ok'
+      kind: subject
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f06850c7ef87e688
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244232
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11835
+    outputTokens: 1383
+    seconds: 23.2
+    calls: 5
+    chf: 0.00292
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

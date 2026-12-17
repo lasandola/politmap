@@ -17,7 +17,7 @@ facts:
 - id: f1
   field: title
   lang: de
-  statement: Die Petition befasst sich mit der Illegalität von Strassenverkehrssteuern und Parkgebühren im Bereich des öffentlichen Strassenverkehrsnetzes.
+  statement: Die Petition macht geltend, dass Strassenverkehrssteuern und Parkgebühren im Bereich des öffentlichen Strassenverkehrsnetzes illegal seien.
   quote: Strassenverkehrssteuern und Parkgebühren im Raum vom öffentlichen Strassenverkehrsnetz sind illegal
 checks:
   status: fail
@@ -82,9 +82,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.19.1
-  promptVersion: '11'
-  promptHash: 9a9f3c01ebac
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -161,8 +161,8 @@ generated:
       abbreviation: DATEC
   usage:
     inputTokens: 610
-    outputTokens: 79
-    seconds: 1.4
+    outputTokens: 78
+    seconds: 2.3
     calls: 1
-    chf: 0.000154
+    chf: 0.000153
     structuredOutput: json_schema

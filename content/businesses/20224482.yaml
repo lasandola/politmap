@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 22.4482, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224482
+number: '22.4482'
+title:
+  de: Reduktion der ausserparlamentarischen Verwaltungskommissionen
+  fr: Réduction du nombre de commissions consultatives extraparlementaires
+  it: Ridurre le commissioni consultive extraparlamentari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Anzahl der Ausserparlamentarischen Verwaltungskommissionen deutlich reduziert.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Anzahl der Ausserparlamentarischen Verwaltungskommissionen deutlich reduziert.
+      facts: [f1]
+    - text: Laut Begründung erbringen einige Kommissionen Leistungen, für die in der Bundesverwaltung kein Bedarf besteht.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert weniger Ausserparlamentarische Verwaltungskommissionen.
+      facts: [f1]
+    - text: Einige Kommissionen leisten laut Begründung Dinge ohne Bedarf in der Verwaltung.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral réduise nettement le nombre de commissions consultatives extraparlementaires.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral réduise nettement le nombre de commissions consultatives extraparlementaires.
+      facts: [f1]
+    - text: Selon le développement, certaines commissions fournissent des prestations pour lesquelles il n'y a aucun besoin dans l'administration fédérale.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande moins de commissions consultatives extraparlementaires.
+      facts: [f1]
+    - text: Selon le développement, certaines commissions travaillent sans besoin dans l'administration.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale riduca significativamente il numero delle commissioni consultive extraparlamentari.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale riduca significativamente il numero delle commissioni consultive extraparlamentari.
+      facts: [f1]
+    - text: Secondo la motivazione, alcune commissioni forniscono prestazioni per le quali non vi è alcuna necessità nell'Amministrazione federale.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede meno commissioni consultive extraparlamentari.
+      facts: [f1]
+    - text: Secondo la motivazione, alcune commissioni fanno cose non necessarie per l'amministrazione.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, die Anzahl der Ausserparlamentarischen Verwaltungskommissionen deutlich zu reduzieren.
+  quote: Der Bundesrat wird aufgefordert, die Anzahl der Ausserparlamentarischen Verwaltungskommissionen deutlich zu reduzieren.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung erbringen einige Kommissionen Leistungen, für die in der Bundesverwaltung kein Bedarf besteht.
+  quote: Zudem gebe es Kommissionen die keine Leistungen zuhanden des Bundesrates und der Bundesverwaltung erbringen oder sogar solche, die zwar Leistungen erbringen, für die jedoch kein Bedürfnis in der Bundesverwaltung besteht.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat kommen ausserparlamentarische Verwaltungskommissionen in der Regel recht- und zweckmässig zum Einsatz.
+  quote: Der Bericht "Ausserparlamentarische Verwaltungskommissionen" der Geschäftsprüfungskommission des Ständerates (GPK-S) vom 15. November 2022 (BBl 2022 3006) kommt zum Schluss, dass ausserparlamentarische Verwaltungskommissionen nach Artikel 8a Absatz 2 der Regierungs- und Verwaltungsorganisationsverordnung (RVOV; SR 172.010.1) in der Regel recht- und zweckmässig eingesetzt werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: de
+    text: teaser
+    sentence: 1
+    detail: deutlich
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: deutlich
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 22.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: nettement
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nettement
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 33.7, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: necessari
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 53.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 1c7bc6cb35e5
+    kindHashes:
+      teaser: 9f0cdf651508
+      summary: e63bafd61447
+      summaryEasy: 4fa93cd07eff
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 6688
+      outputTokens: 5999
+      seconds: 68.1
+      calls: 4
+      chf: 0.02201
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«dans l''administration»: Der deutsche Satz sagt ''ohne Bedarf in der Verwaltung'', die Übersetzung fügt ''in der Verwaltung'' als Ort hinzu, wo der Bedarf fehlt, was im Deutschen nicht explizit steht'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es von den 86 bestehenden Ausserparlamentarischen Verwaltungskommissionen solche gibt, die kaum oder gar nicht tagen.
+  quote: gemäss einer Evaluation der Parlamentarischen Verwaltungskontrolle (PVK) und eines Berichts der Geschäftsprüfungskommission des Ständerates (GPK-S) gibt es von den heute 86 Ausserparlamentarischen Verwaltungskommissionen solche, die nie, nur selten oder nur deshalb tagen, weil es sie gibt.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:33+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a2a061be5599840f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224482
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10016'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Ständerat
+      abbreviation: GPK-S
+    fr:
+      name: Commission de gestion Conseil des États
+      abbreviation: CdG-E
+    it:
+      name: Commissione della gestione Consiglio degli Stati
+      abbreviation: CdG-S
+  - field: drafts.competentOrgans.organ
+    key: '10003'
+    business: 20254411
+    de:
+      name: Geschäftsprüfungskommission Nationalrat
+      abbreviation: GPK-N
+    fr:
+      name: Commission de gestion Conseil national
+      abbreviation: CdG-N
+    it:
+      name: Commissione della gestione Consiglio nazionale
+      abbreviation: CdG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8902
+    outputTokens: 1194
+    seconds: 21.6
+    calls: 4
+    chf: 0.002258
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

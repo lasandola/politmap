@@ -1,0 +1,286 @@
+# KI-Texte zu Geschäft 24.3012, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243012
+number: '24.3012'
+title:
+  de: Fokussierung auf die verfassungsmässigen Aufgaben der Armee. Keine Teilnahme an Nato-Bündnisfallübungen!
+  fr: Se recentrer sur les attributions constitutionnelles de l'armée. Pas de participation aux exercices d'alliance de l'Otan!
+  it: Concentrarsi sui compiti attribuiti all'esercito dalla Costituzione. Non partecipare alle esercitazioni di reciproca difesa della NATO!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein Verbot von gemeinsamen Verteidigungsübungen mit der Nato, welche den Bündnisfall simulieren.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert eine Anpassung der Rechtsgrundlagen, um gemeinsame Verteidigungsübungen mit der Nato, welche den Bündnisfall simulieren, zu verbieten.
+      facts: [f1]
+    - text: Laut Begründung solle sich die Armee auf ihre verfassungsmässigen Aufgaben konzentrieren, da eine Teilnahme an Übungen an der Nato-Aussengrenze ein Eskalationsrisiko berge.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert ein Verbot für bestimmte Übungen mit der Nato.
+      facts: [f1]
+    - text: Es geht um Übungen, die einen Angriff auf ein Nato-Land simulieren.
+      facts: [f1]
+    - text: Die Armee soll sich laut Begründung auf ihre Aufgaben in der Verfassung konzentrieren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande l'interdiction d'exercices de défense communs avec l'OTAN simulant le cas d'alliance.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'adapter les bases légales afin d'interdire les exercices de défense communs avec l'OTAN qui simulent le cas d'alliance.
+      facts: [f1]
+    - text: Selon le développement, l'armée devrait se concentrer sur ses tâches constitutionnelles, car une participation à des exercices à la frontière extérieure de l'OTAN comporterait un risque d'escalade.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande l'interdiction de certains exercices avec l'OTAN.
+      facts: [f1]
+    - text: Il s'agit d'exercices simulant une attaque contre un pays de l'OTAN.
+      facts: [f1]
+    - text: L'armée doit se concentrer sur ses tâches constitutionnelles selon le développement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede il divieto di esercitazioni di difesa congiunte con la NATO che simulano il caso di alleanza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di adeguare le basi legali per vietare le esercitazioni di difesa congiunte con la NATO che simulano lo scenario di reciproca difesa.
+      facts: [f1]
+    - text: Secondo la motivazione, l'esercito dovrebbe concentrarsi sui suoi compiti costituzionali, poiché la partecipazione a esercitazioni al confine esterno della NATO comporterebbe un rischio di escalation.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede il divieto di certe esercitazioni con la NATO.
+      facts: [f1]
+    - text: Si tratta di esercitazioni che simulano un attacco a un paese NATO.
+      facts: [f1]
+    - text: L'esercito deve concentrarsi sui compiti della Costituzione secondo la motivazione.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung der Rechtsgrundlagen, um gemeinsame Verteidigungsübungen mit der Nato, welche den Bündnisfall simulieren, zu verbieten.
+  quote: Der Bundesrat wird beauftragt, die entsprechenden Rechtsgrundlagen dahingehend anzupassen, dass gemeinsame Verteidigungsübungen mit der Nato, die gemäss Art. 5 des Nato-Vertrages den Bündnisfall simulieren, verboten sind.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Armee sich auf ihre verfassungsmässigen Aufgaben konzentrieren solle, statt an Verteidigungsübungen an der Nato-Aussengrenze teilzunehmen.
+  quote: Die Armee sollte auf diese verfassungsmässigen Aufgaben fokussieren, nicht an der Nato-Aussengrenze an gross angelegten Verteidigungsübungen teilnehmen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung würde eine Teilnahme an Verteidigungsübungen an der Nato-Aussengrenze die Schweiz als Teil der Nato erscheinen lassen und ein Eskalationsrisiko bergen.
+  quote: Die Schweiz würde damit als Teil der Nato wahrgenommen, was ein bedeutendes Eskalationsrisiko birgt, ohne dass sie ihrerseits von deren Beistandspflicht profitieren könnte.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Teilnahme an Verteidigungsbündnisübungen an den Nato-Aussengrenzen nicht vorgesehen.
+  quote: Eine Teilnahme an Verteidigungsbündinsübungen an den Nato-Aussengrenzen ist nicht vorgesehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein Verbot der Teilnahme an Nato-Verteidigungsübungen die Kooperations- und Übungsmöglichkeiten der Armee einschränken würde.
+  quote: Ein Verbot der Schweiz zur Teilnahme an Verteidigungsübungen der Nato, wie es die Motion fordert, würde die Kooperations- und Übungsmöglichkeiten der Schweizer Armee zum vornherein einschränken.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: ebc309e89a70
+    kindHashes:
+      teaser: eb90f2312c6b
+      summary: 1ec8d35e100c
+      summaryEasy: c534341a3184
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5954
+      outputTokens: 1501
+      seconds: 13.4
+      calls: 3
+      chf: 0.008075
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«à la frontière extérieure de l''OTAN»: Der deutsche Satz erwähnt nicht die Nato-Aussengrenze, sondern spricht nur allgemein von Übungen mit der Nato bzw. dem Bündnisfall.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«contre un pays de l''OTAN»: Der deutsche Satz spricht von einem Angriff auf ein Nato-Land, nicht von einem Angriff ''gegen'' ein Nato-Land; ''contre'' impliziert eine Richtung, die im Deutschen nicht explizit steht. Zudem: Der deutsche Satz sagt ''einen Angriff auf ein Nato-Land'', die französische Übersetzung sagt ''une attaque contre un pays de l''OTAN'' – dies ist inhaltlich äquivalent.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«al confine esterno della NATO»: Der deutsche Satz sagt ''an der Nato-Aussengrenze'' nicht; es fehlt die Spezifizierung ''äusserer Rand/Aussengrenze'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«un attacco a un paese NATO»: Der deutsche Satz sagt ''den Bündnisfall'', nicht ''einen Angriff auf ein Nato-Land''. Der Bündnisfall kann auch andere Szenarien umfassen als nur Angriffe.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d725352a91befaaa
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243012
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9080
+    outputTokens: 1418
+    seconds: 20.8
+    calls: 4
+    chf: 0.002383
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

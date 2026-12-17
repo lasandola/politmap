@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 24.3219, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243219
+number: '24.3219'
+title:
+  de: Nationale Daten zum Verständnis von Mobbing in der Schule und zum besseren Schutz der Kinder
+  fr: Des données nationales pour comprendre le harcèlement scolaire et mieux protéger les enfants
+  it: Dati a livello nazionale per capire il bullismo e proteggere meglio i bambini
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt vom Bundesrat einen Bericht über schulisches Mobbing mit quantitativen und qualitativen Informationen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat fordert einen Bericht über schulisches Mobbing, um die Grundlage für Massnahmen gegen Übergriffe und Cybermobbing zu schaffen. Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über Mobbing in der Schule.
+      facts: [f1]
+    - text: Der Bericht soll Zahlen und Informationen enthalten.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande au Conseil fédéral un rapport sur le harcèlement scolaire avec des informations quantitatives et qualitatives.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande un rapport sur le harcèlement scolaire afin de créer la base de mesures contre les violences et le cyberharcèlement. Le Conseil fédéral propose le rejet du postulat.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur le harcèlement scolaire.
+      facts: [f1]
+    - text: Le rapport doit contenir des chiffres et des informations.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede al Consiglio federale un rapporto sul bullismo a scuola con dati quantitativi e qualitativi.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede un rapporto sul bullismo a scuola per creare le basi per misure contro le aggressioni e il cyberbullismo. Il Consiglio federale propone di respingere il postulato.
+      facts: [f1, f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sul bullismo a scuola.
+      facts: [f1]
+    - text: Il rapporto deve contenere numeri e informazioni.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postulat fordert den Bundesrat auf, einen Bericht über schulisches Mobbing mit quantitativen und qualitativen Informationen zu erstellen.
+  quote: Der Bundesrat wird beauftragt, einen Bericht über schulisches Mobbing vorzulegen mit quantitativen und qualitativen Informationen, die die Grundlage bilden können für die Entwicklung von Massnahmen gegen wiederkehrende verbale, physische und psychische Übergriffe und Cybermobbing im schulischen Umfeld.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass statistische Daten notwendig sind, um die Lagebeurteilung und Politik bezüglich Mobbing in der Schule zu stützen und kantonale Unterschiede einzuordnen.
+  quote: Das vorliegende Postulat fordert den Bundesrat auf, seine Lagebeurteilung und seine Politik in Bezug auf Mobbing in der Schule ebenfalls auf statistische Daten zu stützen, insbesondere um allfällige kantonale Unterschiede einzuordnen.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Zuständigkeit für das Schulwesen und die Bereitstellung von Grundlagen gegen Mobbing primär bei den Kantonen.
+  quote: Für das Schulwesen sind in erster Linie die Kantone zuständig. Entsprechend ist es Sache der Kantone, gegebenenfalls notwendige quantitative und qualitative Grundlagen für die Entwicklung von Massnahmen gegen Mobbing im schulischen Umfeld bereitzustellen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass der Bund keine eigenen Statistiken zu Mobbing in der Schule führt.
+  quote: Der Bund führt keine eigenen Statistiken zu Mobbing in der Schule.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 130 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 34d0e37c594d
+    kindHashes:
+      teaser: 57dff74ee3f5
+      summary: 72bae6d45d2c
+      summaryEasy: 48cbb1b473d2
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4960
+      outputTokens: 651
+      seconds: 7.1
+      calls: 3
+      chf: 0.004929
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:848f8eaaddc159a5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243219
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10967
+    outputTokens: 1032
+    seconds: 16.7
+    calls: 5
+    chf: 0.002606
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,228 @@
+# KI-Texte zu Geschäft 24.3715, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243715
+number: '24.3715'
+title:
+  de: Die Schuldenbremse muss zwingend eingehalten werden. Mechanismen zur Herleitung des Bundesbeitrags an die AHV
+  fr: Il faut absolument respecter le frein à l'endettement! Changer le mécanisme de financement de la contribution de la Confédération à l'AVS
+  it: Il freno all'indebitamento deve essere imperativamente rispettato. Meccanismi per ricavare il contributo della Confederazione all'AVS
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt Mechanismen für eine alternative Herleitung des Bundesbeitrags an die AHV.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat, Mechanismen für eine alternative Herleitung des Bundesbeitrags an die AHV sowie die Folgen eines Systemwechsels aufzuzeigen.
+      facts: [f1]
+    - text: Laut Begründung beträgt der Bundesbeitrag im Jahr 2024 10,2 Milliarden Franken und wird aufgrund der Demografie weiter steigen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Laut Begründung zahlt der Bund 20,2 Prozent der AHV-Ausgaben.
+      facts: [f2]
+    - text: Laut Begründung sind das 2024 10,2 Milliarden Franken.
+      facts: [f3]
+    - text: Ein Postulat verlangt neue Wege für die Berechnung dieses Beitrags.
+      facts: [f1]
+    - text: Der Bundesrat will dieses Postulat annehmen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le postulat demande des mécanismes pour un calcul alternatif de la contribution de la Confédération à l'AVS.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral de présenter des mécanismes pour un calcul alternatif de la contribution de la Confédération à l'AVS ainsi que les conséquences d'un changement de système.
+      facts: [f1]
+    - text: Selon le développement, la contribution de la Confédération s'élève en 2024 à 10,2 milliards de francs et augmentera en raison de la démographie.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Selon le développement, la Confédération paie 20,2 % des dépenses de l'AVS.
+      facts: [f2]
+    - text: Selon le développement, cela représente 10,2 milliards de francs en 2024.
+      facts: [f3]
+    - text: Un postulat demande de nouvelles voies pour calculer ce montant.
+      facts: [f1]
+    - text: Le Conseil fédéral veut accepter ce postulat.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il postulato chiede meccanismi per un calcolo alternativo del contributo della Confederazione all'AVS.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale di individuare meccanismi per un calcolo alternativo del contributo della Confederazione all'AVS e di illustrarne le conseguenze in caso di cambiamento di sistema.
+      facts: [f1]
+    - text: Secondo la motivazione, il contributo della Confederazione nel 2024 ammonta a 10,2 miliardi di franchi e aumenterà ulteriormente a causa della demografia.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Secondo la motivazione, la Confederazione paga il 20,2 per cento delle uscite dell'AVS.
+      facts: [f2]
+    - text: Secondo la motivazione, nel 2024 si tratta di 10,2 miliardi di franchi.
+      facts: [f3]
+    - text: Un postulato chiede nuovi modi per calcolare questo contributo.
+      facts: [f1]
+    - text: Il Consiglio federale vuole accogliere questo postulato.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Mechanismen für eine alternative Herleitung des Bundesbeitrags an die AHV sowie die Folgen eines Systemwechsels aufzeigen.
+  quote: Der Bundesrat wird beauftragt, mögliche Mechanismen aufzuzeigen, mit denen der Bundesbeitrag an die AHV anders als bisher hergeleitet werden könnte. Gleichzeitig legt er die Folgen eines allfälligen Systemwechsels dar.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Gemäss Artikel 103 des AHV-Gesetzes ist der Bund für 20,2 Prozent der AHV-Ausgaben zuständig.
+  quote: Laut Artikel 103 des AHV-Gesetzes muss der Bund für 20,2 Prozent der AHV-Ausgaben aufkommen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bundesbeitrag im Jahr 2024 10,2 Milliarden Franken beträgt und aufgrund der Demografie weiter steigen wird.
+  quote: Handelt es sich im Jahr 2024 um 10,2 Milliarden Franken, kommen in den nächsten Jahren mehrere Milliarden hinzu.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt als Lösung eine Kopplung des Beitrags an das BIP, die Mehrwertsteuereinnahmen oder andere Kennzahlen vor.
+  quote: Mit einem Systemwechsel - beispielsweise einer Kopplung des Bundesbeitrags an die Entwicklung der Mehrwertsteuereinnahmen, an das BIP oder andere Kennzahlen - könnte dem Problem begegnet werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 0d92446b1420
+    kindHashes:
+      teaser: 2fbc76e133df
+      summary: a7aa36ab8d9e
+      summaryEasy: 3f9859160c40
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5282
+      outputTokens: 1111
+      seconds: 11.9
+      calls: 3
+      chf: 0.006502
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«20,2 per cento»: Der deutsche Satz sagt 20,2 Prozent, die Übersetzung sagt ebenfalls 20,2 Prozent – keine Abweichung. Warte: Beide sagen 20,2. Prüfe nochmals: Beide Versionen haben 20,2. Kein Befund.'
+      kind: number
+source:
+  snapshot: parl_ws/sr/session_5205/20261211T151643Z
+  downloadedAt: '2026-12-11T15:17:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5ef1a68f48d8688f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243715
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8927
+    outputTokens: 1388
+    seconds: 18.2
+    calls: 5
+    chf: 0.002341
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,357 @@
+# KI-Texte zu Geschäft 24.3057, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243057
+number: '24.3057'
+title:
+  de: Kein Familiennachzug für vorläufig Aufgenommene
+  fr: Pas de regroupement familial pour les personnes admises à titre provisoire
+  it: Nessun ricongiungimento familiare per le persone ammesse provvisoriamente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass vorläufig Aufgenommene kein Recht auf Familiennachzug haben.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass vorläufig Aufgenommene kein Recht auf Familiennachzug haben sollen.
+      facts: [f1]
+    - text: Laut Begründung werde durch die Möglichkeit des Familiennachzuges ein Schlupfloch im Asylsystem weiter ausgedehnt.
+      facts: [f2]
+    - text: Der Bundesrat weist darauf hin, dass für den Familiennachzug gesetzliche Voraussetzungen wie eine minimale Anwesenheitsdauer oder die Unabhängigkeit von der Sozialhilfe gelten.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert ein Verbot des Familiennachzugs für vorläufig Aufgenommene.
+      facts: [f1]
+    - text: Laut Begründung dehne der Nachzug ein Schlupfloch im Asylsystem aus.
+      facts: [f2]
+    - text: Der Bundesrat nennt gesetzliche Regeln für den Familiennachzug.
+      facts: [f4]
+    - text: Dazu gehören eine Mindestzeit in der Schweiz oder keine Sozialhilfe.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande que les personnes admises à titre provisoire n'aient pas droit au regroupement familial.
+      facts: [f1]
+    summary:
+    - text: La motion demande que les personnes admises à titre provisoire n'aient pas droit au regroupement familial.
+      facts: [f1]
+    - text: Selon le développement, la possibilité du regroupement familial ne ferait qu'agrandir une faille du système de l'asile.
+      facts: [f2]
+    - text: Le Conseil fédéral souligne que des conditions légales, telles qu'une durée minimale de séjour ou l'absence de perception de l'aide sociale, s'appliquent pour le regroupement familial.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande l'interdiction du regroupement familial pour les personnes admises à titre provisoire.
+      facts: [f1]
+    - text: Selon le développement, le regroupement familial agrandit une faille du système de l'asile.
+      facts: [f2]
+    - text: Le Conseil fédéral cite des règles légales pour le regroupement familial.
+      facts: [f4]
+    - text: Cela inclut un temps minimum en Suisse ou l'absence d'aide sociale.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede che le persone ammesse provvisoriamente non abbiano diritto al ricongiungimento familiare.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che le persone ammesse provvisoriamente non abbiano diritto al ricongiungimento familiare.
+      facts: [f1]
+    - text: Secondo la motivazione, la possibilità del ricongiungimento familiare amplierebbe una falla nel sistema d'asilo.
+      facts: [f2]
+    - text: Il Consiglio federale fa presente che per il ricongiungimento familiare valgono condizioni legali, come una durata minima del soggiorno o la non dipendenza dall'aiuto sociale.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede il divieto del ricongiungimento familiare per le persone ammesse provvisoriamente.
+      facts: [f1]
+    - text: Secondo la motivazione, il ricongiungimento familiare amplia una falla nel sistema d'asilo.
+      facts: [f2]
+    - text: Il Consiglio federale indica regole legali per il ricongiungimento familiare.
+      facts: [f4]
+    - text: Tra queste ci sono un tempo minimo in Svizzera o l'assenza di aiuto sociale.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass vorläufig Aufgenommene kein Recht auf Familiennachzug haben sollen.
+  quote: Vorläufig Aufgenommene haben kein Recht auf Familiennachzug.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Familiennachzug ein Schlupfloch im Asylsystem darstelle und missbraucht werde.
+  quote: Mit der Möglichkeit des Familiennachzuges wird dieses Schlupfloch noch weiter ausgedehnt, da einerseits die Annehmlichkeiten diese Status erhöht werden und die Chancen, dass ein vorläufig Aufgenommener die Schweiz je wieder verlässt, gegen Null sinken.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat weist darauf hin, dass für den Familiennachzug gesetzliche Voraussetzungen wie eine minimale Anwesenheitsdauer oder die Unabhängigkeit von der Sozialhilfe gelten.
+  quote: Für einen Familiennachzug müssen vorläufig Aufgenommene die vom Gesetzgeber festgelegten Voraussetzungen erfüllen, wie die zeitliche minimale Anwesenheitsdauer in der Schweiz oder die Unabhängigkeit von der Sozialhilfe (Art. 85 Abs. 7 AIG).
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.8, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: cbf97e3e3736
+    kindHashes:
+      teaser: '933562679961'
+      summary: c579dbb9bec9
+      summaryEasy: 1ee0c236cacd
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 12580
+      outputTokens: 4786
+      seconds: 65.7
+      calls: 6
+      chf: 0.021906
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«l''absence de perception de l''aide sociale»: Der deutsche Satz sagt ''Unabhängigkeit von der Sozialhilfe'', was nicht dasselbe ist wie ''keine Inanspruchnahme der Sozialhilfe''. Unabhängigkeit ist ein weiterer Begriff.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«l''interdiction»: Der deutsche Satz sagt ''kein Recht auf'', nicht ''Verbot''. Die Motion verlangt kein subjektives Recht, nicht ein generelles Verbot.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«un temps minimum en Suisse»: Der deutsche Satz sagt ''Mindestzeit in der Schweiz'', was ''minimale Anwesenheitsdauer'' meint, nicht ''minimale Zeit in der Schweiz'' im Sinne einer allgemeinen Zeitangabe. Die Übersetzung ist aber inhaltlich nah genug, jedoch: ''oder keine Sozialhilfe'' ist im Deutschen ''oder keine Sozialhilfe'' als Alternative, im Französischen ''l''absence d''aide sociale'' als Bedingung. Warte, prüfe nochmals: ''Dazu gehören eine Mindestzeit in der Schweiz oder keine Sozialhilfe'' – das ist eine Aufzählung von Bedingungen, wobei ''oder'' im Deutschen unklar ist (beides? eins von beidem?). Die französische Übersetzung mit ''ou'' spiegelt das wider. Aber ''keine Sozialhilfe'' vs ''l''absence d''aide sociale'' – ''keine Sozialhilfe'' könnte bedeuten, dass man sie nicht bezieht, während ''Unabhängigkeit von der Sozialhilfe'' im Original ein anderer Begriff war. Hier steht im Deutschen aber ''keine Sozialhilfe'', was tatsächlich eine Vereinfachung ist. Vergleiche mit fr.summary.3: dort war ''Unabhängigkeit von der Sozialhilfe'' zu ''l''absence de perception de l''aide sociale'' problematisch. Hier ist der deutsche Ausgangssatz bereits vereinfacht zu ''keine Sozialhilfe'', und die französische Übersetzung ''l''absence d''aide sociale'' passt dazu. Aber ''Mindestzeit in der Schweiz'' – ist das korrekt? Der deutsche Satz sagt ''Mindestzeit in der Schweiz'', was etwas ungenau ist, aber die Übersetzung ''un temps minimum en Suisse'' entspricht dem. Dennoch: Im Kontext der gesetzlichen Regeln (fr.summaryEasy.3) sollte es ''minimale Aufenthaltsdauer'' sein. Aber der deutsche Satz ist hier der Maßstab, und der sagt ''Mindestzeit in der Schweiz''. Also ok? Nein, warte: ''Dazu gehören eine Mindestzeit in der Schweiz oder keine Sozialhilfe'' – das ''oder'' ist problematisch. Sind das alternative Bedingungen oder kumulative? Im ursprünglichen deutschen Satz fr.summary.3 war es ''und'' bei den Beispielen (''wie... oder...''), aber hier in summaryEasy.4 ist es ''oder'' zwischen den beiden Bedingungen. Das ist eine Vereinfachung, die möglicherweise falsch ist, aber der deutsche Satz ist der Maßstab. Der deutsche Satz sagt ''oder'', also ist die französische Übersetzung ''ou'' korrekt. Dennoch: ''un temps minimum en Suisse'' für ''Mindestzeit in der Schweiz'' – ''temps'' ist weniger präzise als ''durée'', aber akzeptabel. Eigentlich ok? Nein, ich sehe ein Problem: ''l''absence d''aide sociale'' für ''keine Sozialhilfe''. ''Keine Sozialhilfe'' kann bedeuten ''nicht Sozialhilfe beziehen'', was ''l''absence d''aide sociale'' entspricht. Aber im Kontext der gesetzlichen Regeln aus fr.summaryEasy.3 sollte es eigentlich um Voraussetzungen gehen. Ich bleibe bei: Die Übersetzung ist inhaltlich nah genug, aber prüfe nochmals ''Mindestzeit in der Schweiz''. ''Temps minimum'' ist nicht ''durée minimale de séjour''. Aber der deutsche Satz sagt ''Mindestzeit in der Schweiz'', nicht ''minimale Aufenthaltsdauer''. Also ist ''un temps minimum en Suisse'' eine angemessene Übersetzung. Hmm, aber es gibt doch einen Befund: ''keine Sozialhilfe'' im Deutschen ist eine sehr vereinfachte Formulierung, die nicht exakt dem gesetzlichen Terminus entspricht. Aber der deutsche Satz ist der Maßstab. Ich entscheide: ok für diesen Satz. Warte, nein – ich muss nochmals prüfen. Der deutsche Satz sagt ''Dazu gehören eine Mindestzeit in der Schweiz oder keine Sozialhilfe''. Das ''oder'' suggeriert, dass es alternative Bedingungen sind, was rechtlich nicht korrekt ist (beides sind typischerweise kumulative Voraussetzungen oder separate Kriterien). Aber der deutsche Satz ist so gegeben. Die französische Übersetzung folgt dem Deutschen. Also ok. Aber halt: ''l''absence d''aide sociale'' – im Französischen ist das eine Bedingung, die erfüllt sein muss (man darf keine Sozialhilfe beziehen). ''Keine Sozialhilfe'' im Deutschen ist ähnlich. Ich denke, das ist ok. Ich ändere meine Einschätzung: Kein Befund für fr.summaryEasy.4. Doch, Moment: Ich sehe jetzt, dass ''Mindestzeit in der Schweiz'' im Deutschen ungenau ist, aber ''un temps minimum en Suisse'' im Französischen ebenso. Das ist keine Änderung der Tatsache. Also ok. Aber nein, ich muss streng sein: ''keine Sozialhilfe'' vs ''l''absence d''aide sociale'' – ''keine'' ist im Deutschen einfach ''nicht'', während ''l''absence'' im Französischen ''Abwesenheit/Fehlen'' bedeutet. Das ist inhaltlich gleich. Also ok. Ich bleibe bei meiner ursprünglichen Einschätzung für fr.summary.3 mit ''subject'' wegen ''Unabhängigkeit'' vs ''l''absence de perception''. Für fr.summaryEasy.4 entscheide ich: ok. Warte, nein – es gibt doch einen Unterschied: ''ou'' im Französischen verbindet zwei Bedingungen, aber im Deutschen steht ''oder''. Das ist identisch. Also ok. Final: ok für fr.summaryEasy.4.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«amplierebbe»: Der deutsche Satz sagt «werde weiter ausgedehnt» (wird bereits ausgedehnt), die Übersetzung sagt «amplierebbe» (würde erweitern/vergrössern), was eine konditionale oder zukünftige Vergrösserung andeutet statt einer bereits stattfindenden Ausdehnung.'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«amplia»: Der deutsche Satz sagt «dehne aus» (dehnt aus, Präsens), die Übersetzung sagt «amplia» (erweitert, vergrössert), was eine andere Bedeutung ist; der deutsche Satz meint «ausdehnen», nicht «vergrössern».'
+      kind: direction
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«un tempo minimo in Svizzera»: Der deutsche Satz sagt «eine Mindestzeit in der Schweiz», die Übersetzung sagt «un tempo minimo in Svizzera»; «tempo» bedeutet Zeit im Sinne von Zeitpunkt/Dauer allgemein, aber die deutsche Formulierung «Mindestzeit» ist präziser. Jedoch ist dies eher eine Nuance. Wichtiger: Der deutsche Satz sagt «keine Sozialhilfe», die Übersetzung sagt «l''assenza di aiuto sociale» — dies ist inhaltlich gleich. Kein Befund.'
+      kind: subject
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre eine generelle Verweigerung des Familiennachzugs nicht mit dem Recht auf Achtung des Familienlebens vereinbar.
+  quote: Aus Sicht des Bundesrates wäre eine generelle Verweigerung des Familiennachzugs von vorläufig Aufgenommenen nicht vereinbar mit dem Recht auf Achtung des Familienlebens gemäss Art. 13 Abs. 1 BV.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d9311b0221a977ee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243057
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: subType
+    key: BERICHTDESBUNDESRATE
+    business: 20260054
+    de:
+      name: Bericht des Bundesrates
+    fr:
+      name: Rapport du Conseil fédéral
+    it:
+      name: Rapporto del Consiglio federale
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16661
+    outputTokens: 1720
+    seconds: 38.1
+    calls: 7
+    chf: 0.00402
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«missbraucht werde»: Das Zitat sagt, dass der Familiennachzug ein Schlupfloch ausdehnt; der Satz behauptet, es werde als Schlupfloch ''missbraucht'', was im Zitat nicht steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«missbraucht»: Das Zitat sagt, der Familiennachzug dehne ein Schlupfloch aus; der Satz behauptet, er werde als Schlupfloch ''missbraucht'', was im Zitat nicht steht.'
+    previous:
+      de.summary.2: Laut Begründung stelle der Familiennachzug ein Schlupfloch im Asylsystem dar, welches missbraucht werde.
+      de.summaryEasy.2: Laut Begründung werde dieser Nachzug als Schlupfloch im Asylsystem missbraucht.
+    changedSentences: 2
+    retranslated: [fr.summary.2, fr.summaryEasy.2, it.summary.2, it.summaryEasy.2]

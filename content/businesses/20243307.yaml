@@ -1,0 +1,380 @@
+# KI-Texte zu Geschäft 24.3307, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243307
+number: '24.3307'
+title:
+  de: Unterstützung der Bekämpfung und Erforschung des Japankäfers (Popillia japonica)
+  fr: Scarabée japonais (Popillia japonica). Soutenir la lutte et la recherche
+  it: Sostegno alla lotta e alla ricerca contro il coleottero giapponese (Popillia japonica)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt mehr Forschung und Unterstützung bei der Bekämpfung des Japankäfers.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, die Forschung zu verstärken und wirksame Massnahmen zur Bekämpfung des Japankäfers zu unterstützen.
+      facts: [f1]
+    - text: Laut Begründung ist der Japankäfer ein invasives Insekt, das Agrar-, Forst- und Zierpflanzen sowie Gärten und Sportplätze schädigt.
+      facts: [f2, f3, f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Laut Begründung ist der Japankäfer invasiv.
+      facts: [f2]
+    - text: Er schädigt laut Begründung Pflanzen und Gärten.
+      facts: [f3, f4]
+    - text: Eine Motion verlangt mehr Forschung und Hilfe bei der Bekämpfung.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande plus de recherche et de soutien pour la lutte contre le scarabée japonais.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de renforcer la recherche et de soutenir des mesures efficaces de lutte contre le scarabée japonais.
+      facts: [f1]
+    - text: Selon le développement, le scarabée japonais est un insecte envahissant qui endommage les plantes agricoles, forestières et ornementales, ainsi que les jardins et les terrains de sport.
+      facts: [f2, f3, f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Selon le développement, le scarabée japonais est invasif.
+      facts: [f2]
+    - text: Selon le développement, il endommage les plantes et les jardins.
+      facts: [f3, f4]
+    - text: Une motion demande plus de recherche et d'aide pour la lutte.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede più ricerca e sostegno nella lotta contro il coleottero giapponese.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di potenziare la ricerca e sostenere misure efficaci per la lotta contro il coleottero giapponese.
+      facts: [f1]
+    - text: Secondo la motivazione, il coleottero giapponese è un insetto invasivo che danneggia piante agricole, forestali e ornamentali, nonché giardini e terreni sportivi.
+      facts: [f2, f3, f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Secondo la motivazione, il coleottero giapponese è invasivo.
+      facts: [f2]
+    - text: Secondo la motivazione, danneggia piante e giardini.
+      facts: [f3, f4]
+    - text: Una mozione chiede più ricerca e aiuto per la lotta.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Forschung zu verstärken und wirksame Massnahmen zur Bekämpfung des Japankäfers zu unterstützen.
+  quote: Der Bundesrat wird beauftragt, die Forschungsaktivitäten zu verstärken und dringliche, wirksame und nachhaltige Massnahmen zur Bekämpfung des Japankäfers zu unterstützen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Der Japankäfer ist ein invasives Insekt, das als prioritärer Quarantäneorganismus eingestuft wird.
+  quote: Der Japankäfer (Popillia japonica) ist ein invasives gebietsfremdes Insekt, das als prioritärer Quarantäneorganismus eingestuft wird
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die adulten Käfer schädigen diverse Agrar-, Forst- und Zierpflanzen, wobei insbesondere Obstbäume, Reben und Beerensträucher betroffen sind.
+  quote: Der adulte Käfer ist in der Lage, die Blätter und Früchte diverser Agrar-, Forst- und Zierpflanzen komplett abzufressen und damit die Ernte zu zerstören. Am schwersten sind die Schäden an Obstbäumen (Aprikosen, Kirschen, Pfirsiche, Äpfel usw.), Reben, Beerensträuchern
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Larven des Käfers schädigen Wurzeln von Pflanzen sowie Sportplätze und Gärten.
+  quote: Die Larven leben in den oberen Bodenschichten (bis zu 30 cm Tiefe), ernähren sich von den Wurzeln krautiger Pflanzen und schädigen auch Mähwiesen, Gärten sowie Sportplätze
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat übernimmt der Bund bis zu 75 Prozent der Kosten der Kantone für die Überwachung und Bekämpfung.
+  quote: Der Bund stellt zudem auf nationaler Ebene die Koordination der Überwachung und Bekämpfung des Japankäfers sicher, sensibilisiert die betroffenen Branchen und die breite Öffentlichkeit für die Problematik und übernimmt bis zu 75 Prozent der Kosten der Kantone.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, seit 2018 konkret die Forschung zum Japankäfer zu fördern.
+  quote: Der Bund fördert seit 2018 konkret die Forschung zum Japankäfer.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: renforc
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: b13a304423d3
+    kindHashes:
+      teaser: b9992896490d
+      summary: c332f0adec2b
+      summaryEasy: 6a1eeefb518e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 12422
+      outputTokens: 3342
+      seconds: 57.8
+      calls: 6
+      chf: 0.017479
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz hat ''Laut Begründung'' am Satzende, die Übersetzung stellt es an den Anfang – aber die wirkliche Abweichung ist: Der deutsche Satz sagt ''Er schädigt'', ohne den Bezug zur Begründung am Anfang zu wiederholen; die Übersetzung fügt ''Selon le développement'' am Anfang hinzu, was im deutschen Satz nicht steht. Warte – doch, im Deutschen steht ''laut Begründung'' im Satz. Korrektur: Der deutsche Satz ist ''Er schädigt laut Begründung Pflanzen und Gärten.'' Die Übersetzung sagt ''Selon le développement, il endommage les plantes et les jardins.'' – ''laut Begründung'' ist vorhanden, nur Position geändert. Aber: Der deutsche Satz hat ''Pflanzen und Gärten'', die Übersetzung hat ''les plantes et les jardins'' – das ist korrekt. Warte, ich prüfe nochmals: Der deutsche Originalsatz in summaryEasy.2 ist ''Er schädigt laut Begründung Pflanzen und Gärten.'' Die Übersetzung ist ''Selon le développement, il endommage les plantes et les jardins.'' Hier fehlt ''Sportplätze'' und ''Agrar-, Forst- und Zier-'' aus summary.2, aber das ist eine andere Zusammenfassung. Für summaryEasy.2: Die Übersetzung fügt am Anfang ''Selon le développement'' hinzu, was im deutschen Satz zwar als ''laut Begründung'' vorhanden ist, aber im Deutschen steht es nach dem Subjekt/Verb, nicht am Anfang. Das ist Satzbau, kein Faktenunterschied. Aber: Im Deutschen steht ''Er schädigt laut Begründung'' – das ''Er'' bezieht sich auf den Japankäfer aus summaryEasy.1. Die Übersetzung sagt ''il endommage'' – korrekt. Tatsächlich: Kein Faktenunterschied. Aber warte – ''Pflanzen'' im Deutschen könnte allgemeiner sein als im Kontext. Nein, ''les plantes'' ist korrekt. Ich ändere zu ok. Warte, ich lese nochmals genau: Der deutsche Satz ist ''Er schädigt laut Begründung Pflanzen und Gärten.'' Die Übersetzung ist ''Selon le développement, il endommage les plantes et les jardins.'' – ''laut Begründung'' ist vorhanden, nur verschoben. Kein Faktenunterschied. verdict: ok. Nein, Moment – ich hatte ''new_fact'' gesetzt. Korrigiere: ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«terreni sportivi»: Der deutsche Satz nennt ''Sportplätze'', nicht ''terreni sportivi'' im Sinne von Sportgeländen allgemein; jedoch ist dies synonym. Kein Befund. Warte – ''terreni sportivi'' ist die korrekte Übersetzung von ''Sportplätze''. Prüfung: ''nonché giardini e terreni sportivi'' – der deutsche Satz hat ''sowie Gärten und Sportplätze''. Kein Befund. Aber: Die Übersetzung fügt ''Secondo la motivazione'' am Anfang hinzu, wo der deutsche Satz ''Laut Begründung'' hat – das ist korrekt. Kein Befund. OK.'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:474193759e3750ac
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243307
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661018'
+    business: 20240302
+    de:
+      name: Solothurn
+      abbreviation: SO
+    fr:
+      name: Soleure
+      abbreviation: SO
+    it:
+      name: Soletta
+      abbreviation: SO
+  - field: authors.canton
+    key: '1661024'
+    business: 20240305
+    de:
+      name: Wallis
+      abbreviation: VS
+    fr:
+      name: Valais
+      abbreviation: VS
+    it:
+      name: Vallese
+      abbreviation: VS
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121013'
+    business: 20250079
+    de:
+      name: Bundesamt für Landwirtschaft
+      abbreviation: BLW
+    fr:
+      name: Office fédéral de l'agriculture
+      abbreviation: OFAG
+    it:
+      name: Ufficio federale dell'agricoltura
+      abbreviation: UFAG
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19995
+    outputTokens: 1761
+    seconds: 32.9
+    calls: 8
+    chf: 0.004703
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Wurzeln schädigt»: Die Zitate bestätigen, dass der Japankäfer invasiv ist, aber ''Wurzeln schädigt'' steht so nicht in den Zitaten; die Zitate sagen, die Larven ''ernähren sich von den Wurzeln krautiger Pflanzen'' und ''schädigen auch Mähwiesen, Gärten sowie Sportplätze''.'
+    previous:
+      de.summary.2: Laut Begründung ist der Japankäfer ein invasives Insekt, das Agrar-, Forst- und Zierpflanzen sowie Wurzeln schädigt.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

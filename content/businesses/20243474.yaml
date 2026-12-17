@@ -1,0 +1,265 @@
+# KI-Texte zu Geschäft 24.3474, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243474
+number: '24.3474'
+title:
+  de: Beitritt zur European Sky Shield Initiative
+  fr: Adhésion à European Sky Shield Initiative
+  it: Adesione alla «European Sky Shield Initiative»
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass der Bundesrat den Beitritt zur European Sky Shield Initiative dem Parlament vorlegt.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Bundesrat den Beitritt zur European Sky Shield Initiative dem Parlament zur Genehmigung vorlegt.
+      facts: [f1]
+    - text: Die Initiative zielt auf eine verbesserte Koordination bei der Beschaffung, Ausbildung und Logistik der bodengestützten Luftverteidigung ab.
+      facts: [f2]
+    - text: Laut Bundesrat ist das Memorandum of Understanding rechtlich nicht verbindlich.
+      facts: [f3]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert einen Beitritt zur European Sky Shield Initiative.
+      facts: [f1]
+    - text: Der Bundesrat soll diesen Beitritt dem Parlament zur Genehmigung vorlegen.
+      facts: [f1]
+    - text: Die Initiative will die bodengestützte Luftverteidigung besser koordinieren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt, die Motion abzulehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande que le Conseil fédéral soumette l'adhésion à l'European Sky Shield Initiative au Parlement.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral soumette l'adhésion à l'European Sky Shield Initiative au Parlement pour approbation.
+      facts: [f1]
+    - text: L'initiative vise une meilleure coordination de l'acquisition, de l'instruction et de la logistique de la défense sol-air.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, le protocole d'accord n'est pas juridiquement contraignant.
+      facts: [f3]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande l'adhésion à l'European Sky Shield Initiative.
+      facts: [f1]
+    - text: Le Conseil fédéral doit soumettre cette adhésion au Parlement pour approbation.
+      facts: [f1]
+    - text: L'initiative veut mieux coordonner la défense sol-air.
+      facts: [f2]
+    - text: Le Conseil fédéral propose de rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede che il Consiglio federale sottoponga l'adesione alla «European Sky Shield Initiative» al Parlamento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sottoponga l'adesione alla «European Sky Shield Initiative» al Parlamento per l'approvazione.
+      facts: [f1]
+    - text: L'iniziativa mira a un migliore coordinamento dell'acquisto, dell'istruzione e della logistica della difesa terra-aria.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, il Memorandum of Understanding non è giuridicamente vincolante.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede l'adesione alla «European Sky Shield Initiative».
+      facts: [f1]
+    - text: Il Consiglio federale deve sottoporre l'adesione al Parlamento per l'approvazione.
+      facts: [f1]
+    - text: L'iniziativa vuole coordinare meglio la difesa terra-aria.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass der Bundesrat den Beitritt zur European Sky Shield Initiative dem Parlament zur Genehmigung vorlegt.
+  quote: Der Bundesrat wird beauftragt, den Beitritt zur European Sky Shield Initiative dem Parlament zur Genehmigung zu unterbreiten.
+- id: f2
+  field: response
+  lang: de
+  statement: Die Initiative zielt auf eine verbesserte Koordination bei der Beschaffung, Ausbildung und Logistik der bodengestützten Luftverteidigung ab.
+  quote: Im Vordergrund dieser Initiative steht eine bessere Koordination von Beschaffungsvorhaben, der Ausbildung sowie logistischer Aspekte im Bereich der bodengestützten Luftverteidigung (Bodluv).
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das Memorandum of Understanding rechtlich nicht verbindlich und stellt keinen Vertrag gemäss dem Wiener Übereinkommen dar.
+  quote: Das vorliegende MOU stellt keinen Vertrag gemäss Art. 2 des Wiener Übereinkommens über das Recht der Verträge (WVK; SR 0.111) dar und ist somit rechtlich nicht verbindlich.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die Beitrittserklärung aufgrund der Bundesverfassung nicht der Bundesversammlung zur Genehmigung unterbreitet werden kann.
+  quote: Das MOU kann nach geltendem Recht nicht der Bundesversammlung zur Genehmigung unterbreitet werden.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt, die Motion abzulehnen.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: verbessert
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 37.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: miglior
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 740b6729b78b
+    kindHashes:
+      teaser: '488739115737'
+      summary: 41e9cc2c8dba
+      summaryEasy: 67c5957d30ad
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5461
+      outputTokens: 1268
+      seconds: 10.6
+      calls: 3
+      chf: 0.007081
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:51+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:758f25b1cc86c52f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243474
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7388
+    outputTokens: 1281
+    seconds: 18.4
+    calls: 4
+    chf: 0.00199
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

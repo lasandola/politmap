@@ -1,0 +1,262 @@
+# KI-Texte zu Geschäft 24.3603, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243603
+number: '24.3603'
+title:
+  de: Ein neuer Status für ukrainische Staatsangehörige
+  fr: Un nouveau statut pour les ressortissants ukrainiens
+  it: Un nuovo statuto per i cittadini ucraini
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt Aufenthaltsgenehmigungen und eine bessere Arbeitsmarktintegration für ukrainische Staatsangehörige.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, Massnahmen zu ergreifen oder einen Erlass vorzulegen, um Aufenthaltsgenehmigungen für ukrainische Staatsangehörige zu ermöglichen und deren Integration in den Arbeitsmarkt zu erleichtern.
+      facts: [f1]
+    - text: Laut Begründung ist der Schutzstatus S für diese Personen bis zum 5. März 2025 gültig.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion fordert Aufenthaltsgenehmigungen für ukrainische Staatsangehörige.
+      facts: [f1]
+    - text: Sie will auch die Integration in den Arbeitsmarkt erleichtern.
+      facts: [f1]
+    - text: Laut Begründung gilt der Schutzstatus S bis zum 5. März 2025.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande des autorisations de séjour et une meilleure intégration professionnelle pour les Ukrainiens.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de prendre des mesures ou de déposer un projet d’acte pour permettre la délivrance d'autorisation de séjour aux ressortissants ukrainiens et faciliter leur intégration professionnelle.
+      facts: [f1]
+    - text: Selon le développement, le statut de protection S pour ces personnes est valable jusqu'au 5 mars 2025.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion demande des autorisations de séjour pour les Ukrainiens.
+      facts: [f1]
+    - text: Elle veut aussi faciliter l'intégration sur le marché du travail.
+      facts: [f1]
+    - text: Selon le développement, le statut S est valable jusqu'au 5 mars 2025.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede permessi di dimora e una migliore integrazione professionale per i cittadini ucraini.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di adottare misure o di presentare un progetto d'atto normativo per consentire il rilascio di permessi di dimora ai cittadini ucraini e facilitarne l’integrazione professionale.
+      facts: [f1]
+    - text: Secondo la motivazione, lo statuto di protezione S per queste persone è valido fino al 5 marzo 2025.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione chiede permessi di dimora per i cittadini ucraini.
+      facts: [f1]
+    - text: Vuole anche facilitare l’integrazione nel mercato del lavoro.
+      facts: [f1]
+    - text: Secondo la motivazione, lo statuto di protezione S vale fino al 5 marzo 2025.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, einen Entwurf für einen Erlass vorzulegen oder Massnahmen zu ergreifen, um Aufenthaltsgenehmigungen für ukrainische Staatsangehörige zu ermöglichen und deren Arbeitsmarktintegration zu erleichtern.
+  quote: Der Bundesrat wird beauftragt, dem Parlament einen Entwurf für einen Erlass vorzulegen oder entsprechende Massnahmen zu ergreifen mit dem Ziel, die Erteilung von Aufenthaltsgenehmigungen an ukrainische Staatsangehörige zu ermöglichen und deren Integration in den Arbeitsmarkt zu erleichtern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist der Schutzstatus S für ukrainische Staatsangehörige bis zum 5. März 2025 gültig.
+  quote: Ukrainische Staatsangehörige erhalten den Schutzstatus S, der Schutzbedürftigen (Art. 66-79a AsylG) gewährt wird und bis zum 5. März 2025 gültig ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der Bundesrat das Ziel verfolgt, die Erwerbsquote ukrainischer Staatsangehöriger auf 40 Prozent zu steigern.
+  quote: Der Bundesrat hat sich das Ziel gesetzt, die Arbeitsmarktintegration der ukrainischen Staatsangehörigen zu fördern und die Erwerbsquote auf 40 Prozent zu erhöhen.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat erhalten Schutzbedürftige eine Aufenthaltsbewilligung (B), sofern der vorübergehende Schutz nach fünf Jahren noch nicht aufgehoben wurde.
+  quote: Hat der Bundesrat den vorübergehenden Schutz nach fünf Jahren noch nicht aufgehoben, so erhalten Schutzbedürftige eine Aufenthaltsbewilligung (B).
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 3adcabdfee73
+    kindHashes:
+      teaser: 2dc6d1fba5fe
+      summary: 409061f2d3d3
+      summaryEasy: f2979790250f
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5539
+      outputTokens: 1101
+      seconds: 15.1
+      calls: 3
+      chf: 0.006626
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«le statut S»: Der deutsche Satz sagt «der Schutzstatus S», die Übersetzung lässt «Schutz» weg.'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:26:02+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:142aaf815589acd1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243603
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9061
+    outputTokens: 1356
+    seconds: 25.0
+    calls: 4
+    chf: 0.002355
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

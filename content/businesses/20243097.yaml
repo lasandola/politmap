@@ -1,0 +1,214 @@
+# KI-Texte zu Geschäft 24.3097, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243097
+number: '24.3097'
+title:
+  de: Die Schweiz muss die Sanktionen ihrer europäischen Partner gegen israelische Siedler, die der schweren Gewalt gegen palästinensische Zivilpersonen beschuldigt werden, übernehmen
+  fr: La Suisse doit reprendre les sanctions de ses partenaires européens à l'encontre des colons israéliens accusés de violences graves contre des civils palestiniens
+  it: La Svizzera deve riprendere le sanzioni dei suoi partner europei nei confronti dei coloni israeliani accusati di gravi violenze contro civili palestinesi
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Schweiz Sanktionen gegen 28 israelische Siedler übernimmt.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die von Frankreich beschlossenen Sanktionen gegen 28 israelische Siedler übernimmt, die der schweren Gewalt gegen palästinensische Zivilpersonen im Westjordanland beschuldigt werden.
+      facts: [f1]
+    - text: Laut Begründung sei die Übernahme durch das Embargogesetz berechtigt.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert Sanktionen gegen 28 israelische Siedler.
+      facts: [f1]
+    - text: Diese Personen werden der schweren Gewalt gegen palästinensische Zivilpersonen beschuldigt.
+      facts: [f1]
+    - text: Die Schweiz soll die Sanktionen von Frankreich übernehmen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que la Suisse reprenne des sanctions contre 28 colons israéliens.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral reprenne les sanctions adoptées par la France à l'encontre de 28 colons israéliens accusés de violences graves contre des civils palestiniens en Cisjordanie.
+      facts: [f1]
+    - text: Selon le développement, la reprise serait justifiée par la loi sur les embargos.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande des sanctions contre 28 colons israéliens.
+      facts: [f1]
+    - text: Ces personnes sont accusées de violences graves contre des civils palestiniens.
+      facts: [f1]
+    - text: La Suisse doit reprendre les sanctions de la France.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che la Svizzera riprenda le sanzioni contro 28 coloni israeliani.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale riprenda le sanzioni adottate dalla Francia nei confronti di 28 coloni israeliani accusati di gravi violenze contro civili palestinesi in Cisgiordania.
+      facts: [f1]
+    - text: Secondo la motivazione, la ripresa sarebbe giustificata dalla legge sugli embarghi.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede sanzioni contro 28 coloni israeliani.
+      facts: [f1]
+    - text: Queste persone sono accusate di gravi violenze contro civili palestinesi.
+      facts: [f1]
+    - text: La Svizzera dovrebbe riprendere le sanzioni della Francia.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die von Frankreich beschlossenen Sanktionen gegen 28 israelische Siedler übernehmen, die der schweren Gewalt gegen palästinensische Zivilpersonen im Westjordanland beschuldigt werden.
+  quote: Der Bundesrat wird beauftragt, die von Frankreich beschlossenen Sanktionen gegen 28 israelische Siedler, die der schweren Gewalt gegen palästinensische Zivilpersonen im Westjordanland beschuldigt werden, zu übernehmen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Übernahme der Sanktionen durch das Embargogesetz berechtigt sei.
+  quote: Durch die Übernahme der Sanktionen unserer wichtigsten Partner, zu der uns das Embargogesetz berechtigt, würde die Schweiz die Botschaft aussenden, dass sie sich der bedingungslosen und universellen Einhaltung des humanitären Völkerrechts verpflichtet.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat hat die Schweiz bisher keine Sanktionen übernommen, die von einem einzelnen Mitgliedstaat im Alleingang verhängt wurden.
+  quote: Allerdings hat sie bisher noch nie Sanktionen übernommen, die von einem einzelnen Mitgliedstaat im Alleingang verhängt wurden, unter anderem, weil Sanktionen nur dann wirksam sind, wenn sie auf breiter Basis umgesetzt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat behält sich vor, im Rahmen der thematischen Sanktionen der EU in spezifischen Fällen Massnahmen punktuell und gezielt zu übernehmen.
+  quote: Was die thematischen Sanktionen der EU anbelangt, behält sich der Bundesrat die Möglichkeit vor, in bestimmten sehr spezifischen Fällen von der EU erlassene Massnahmen punktuell und gezielt zu übernehmen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: dcf4832bac5d
+    kindHashes:
+      teaser: 0558e3c159bd
+      summary: 79a66c23dc6f
+      summaryEasy: a95b75da62a2
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5282
+      outputTokens: 1369
+      seconds: 20.4
+      calls: 3
+      chf: 0.007276
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«adoptées par la France»: Der deutsche Satz sagt ''von Frankreich beschlossenen'', die Übersetzung sagt ''adoptées par la France'' – das ist korrekt, aber die Übersetzung fügt ''en Cisjordanie'' hinzu, was im deutschen Satz nicht steht. Allerdings prüfe ich genauer: Der deutsche Satz sagt ''im Westjordanland'', nicht ''en Cisjordanie''. Warte, ''Cisjordanie'' ist die französische Entsprechung von ''Westjordanland''. Das ist korrekt. Nein, ich prüfe nochmals: Der deutsche Satz hat ''im Westjordanland'', die französische Übersetzung hat ''en Cisjordanie''. Das ist dieselbe Information. Aber der deutsche Satz sagt ''die von Frankreich beschlossenen Sanktionen'', die französische Übersetzung sagt ''les sanctions adoptées par la France''. Das ist korrekt. Ich sehe keinen Fehler. Warte – ''reprende'' vs ''reprendre'' – ''reprendre'' ist korrekt. Ich ändere auf ok.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sarebbe»: Der deutsche Satz sagt ''sei... berechtigt'' (Indikativ, Fakt), die Übersetzung sagt ''sarebbe giustificata'' (Konditional, wäre gerechtfertigt), was Zweifel einführt, die im Deutschen nicht stehen.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fa19e379e065a0b4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243097
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8873
+    outputTokens: 1284
+    seconds: 19.2
+    calls: 4
+    chf: 0.002288
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

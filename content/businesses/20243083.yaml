@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 24.3083, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243083
+number: '24.3083'
+title:
+  de: Moratorium betreffend landwirtschaftliche Vorschriften
+  fr: Moratoire sur les prescriptions agricoles
+  it: Moratoria sulle prescrizioni in ambito agricolo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert ein Moratorium für weitere massgebende Änderungen landwirtschaftlicher Vorschriften bis zur AP 2030.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat bis zur Umsetzung der AP 2030 keine weiteren massgebenden Änderungen landwirtschaftlicher Vorschriften beschliesst.
+      facts: [f1]
+    - text: Laut Begründung sei Planungssicherheit für die Betriebe notwendig, da der bürokratische Aufwand für Bauernfamilien unerträglich sei.
+      facts: [f2, f3]
+    - text: Der Bundesrat erachtet ein solches Moratorium nicht als zielführend und beantragt die Ablehnung der Motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert einen Stopp für weitere massgebende Landwirtschafts-Regeln bis zur AP 2030.
+      facts: [f1]
+    - text: Laut Begründung brauchen die Bauern mehr Planungssicherheit.
+      facts: [f2]
+    - text: Laut Begründung ist der bürokratische Aufwand für Bauernfamilien zu hoch.
+      facts: [f3]
+    - text: Der Bundesrat sieht diesen Stopp nicht als sinnvoll an.
+      facts: [f4]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande un moratoire sur toute nouvelle modification des prescriptions agricoles jusqu'à la PA 2030.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral ne décide aucune nouvelle modification des prescriptions agricoles jusqu'à la mise en œuvre de la politique agricole 2030.
+      facts: [f1]
+    - text: Selon le développement, une sécurité de planification est nécessaire pour les exploitations, car la charge bureaucratique est devenue insupportable pour les familles paysannes.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral juge un tel moratoire inopportun et propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande un stop pour les règles agricoles jusqu'à la PA 2030.
+      facts: [f1]
+    - text: Selon le développement, les agriculteurs ont besoin de plus de sécurité de planification.
+      facts: [f2]
+    - text: Selon le développement, la charge bureaucratique est trop élevée pour les familles paysannes.
+      facts: [f3]
+    - text: Le Conseil fédéral ne juge pas ce stop utile.
+      facts: [f4]
+    - text: Il propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede una moratoria per ulteriori modifiche determinanti alle prescrizioni in ambito agricolo fino alla PA 2030.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale non decida ulteriori modifiche determinanti alle prescrizioni in ambito agricolo fino all'attuazione della PA 2030.
+      facts: [f1]
+    - text: Secondo la motivazione, è necessaria la sicurezza della pianificazione per le aziende, poiché l'onere burocratico per le famiglie contadine sarebbe insostenibile.
+      facts: [f2, f3]
+    - text: Il Consiglio federale ritiene che una tale moratoria non sia opportuna e propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede lo stop a ulteriori regole agricole determinanti fino alla PA 2030.
+      facts: [f1]
+    - text: Secondo la motivazione, i contadini hanno bisogno di più sicurezza nella pianificazione.
+      facts: [f2]
+    - text: Secondo la motivazione, l'onere burocratico per le famiglie contadine è troppo alto.
+      facts: [f3]
+    - text: Il Consiglio federale non ritiene utile questo stop.
+      facts: [f4]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, bis zur Umsetzung der AP 2030 ein Moratorium für weitere massgebende Änderungen landwirtschaftlicher Vorschriften zu erlassen.
+  quote: Der Bundesrat wird beauftragt, bis zur Umsetzung der AP 2030 ein Moratorium zu erlassen und keine weiteren massgebenden Änderungen betreffend landwirtschaftliche Vorschriften zu beschliessen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Stabilität und Planungssicherheit für die Betriebe notwendig seien, um bürokratische Hürden zu vermeiden.
+  quote: Die Bauern brauchen vor allem Planungssicherheit, damit man den Verfassungsauftrag in Zukunft ohne grosse, bürokratische Hürden erfüllen kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung ist der bürokratische Aufwand für Bauernfamilien unerträglich und geht zu Lasten der Produktion.
+  quote: Der bürokratische Aufwand nimmt weiterhin jährlich zu und wird für die Bauernfamilien unerträglich. Überregulierung und das von der Agrarpolitik gelebte Mikro Management erfordern von den Bauern einen unverhältnismässigen Zeitaufwand und dies auf Kosten der Produktion.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet ein Moratorium für landwirtschaftliche Vorschriften bis 2030 nicht als zielführend.
+  quote: Ein Moratorium für Änderungen landwirtschaftlicher Vorschriften bis 2030 erachtet der Bundesrat indes nicht als zielführend.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat könnten Anpassungen von Vorschriften aufgrund sich ändernder Rahmenbedingungen notwendig werden, um delegierte Aufgaben zu erfüllen.
+  quote: Es kann nicht ausgeschlossen werden, dass aufgrund sich ändernder Rahmenbedingungen Anpassungen von landwirtschaftlichen Vorschriften notwendig werden, ohne die der Bundesrat die im Landwirtschaftsgesetz (SR 910.1) an ihn delegierten Aufgaben nicht erfüllen kann.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summary
+    sentence: 2
+    detail: notwendig
+  - check: caution_term
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 4
+    detail: sinnvoll
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 7f94eead00a8
+    kindHashes:
+      teaser: 20bcbf99289a
+      summary: 5e376f789f2b
+      summaryEasy: af785fb0c5db
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 11370
+      outputTokens: 3124
+      seconds: 51.0
+      calls: 6
+      chf: 0.016194
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«plus»: Der deutsche Satz sagt nicht ''mehr'', sondern nur dass Planungssicherheit notwendig ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«sarebbe insostenibile»: Der deutsche Satz sagt der bürokratische Aufwand sei unerträglich (Indikativ), nicht dass er unerträglich wäre (Konditional).'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:45+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d6df89019f761bbc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243083
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16018
+    outputTokens: 1778
+    seconds: 28.1
+    calls: 8
+    chf: 0.003915
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: banned_term
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: wichtig
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«Stabilität»: Die Zitate erwähnen ''Planungssicherheit'' und ''unerträglich'' bzw. ''bürokratische Hürden'', aber nicht ''Stabilität'' als eigenständigen Begriff, und die Zuschreibung ''da'' als Kausalbeziehung ist stärker als die getrennten Aussagen in den Zitaten; ''Stabilität'' steht nicht in den Zitaten.'
+    previous:
+      de.summary.2: Laut Begründung seien Stabilität und Planungssicherheit für die Betriebe notwendig, da der bürokratische Aufwand für Bauernfamilien unerträglich sei.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

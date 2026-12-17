@@ -1,0 +1,293 @@
+# KI-Texte zu Geschäft 24.032, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240032
+number: '24.032'
+title:
+  de: Freihandelsabkommen zwischen den EFTA-Staaten und der Republik Moldau. Genehmigung
+  fr: Accord de libre-échange entre les États de l'AELE et la République de Moldova. Approbation
+  it: Accordo di libero scambio tra gli Stati dell'AELS e la Repubblica di Moldova. Approvazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt die Genehmigung des Freihandelsabkommens zwischen den EFTA-Staaten und der Republik Moldau.
+      facts: [f1]
+    summary:
+    - text: Das am 27. Juni 2023 unterzeichnete Abkommen umfasst Bestimmungen zu Bereichen wie Industriegütern, Landwirtschaftsprodukten, Dienstleistungen und Investitionen.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Der Bundesrat will ein Handelsabkommen mit Moldau genehmigen.
+      facts: [f1]
+    - text: Das Abkommen regelt den Handel mit Waren und Dienstleistungen.
+      facts: [f2]
+    - text: Es enthält Regeln zum elektronischen Handel.
+      facts: [f3]
+    - text: Die Schweiz und Moldau handelten 2022 für gut 50 Millionen Schweizer Franken.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose l'approbation de l'Accord de libre-échange entre les États de l'AELE et la République de Moldova.
+      facts: [f1]
+    summary:
+    - text: L'accord signé le 27 juin 2023 comprend des dispositions sur des domaines tels que les produits industriels, les produits agricoles, les services et les investissements.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut approuver un accord commercial avec la Moldova.
+      facts: [f1]
+    - text: L'accord règle le commerce des marchandises et des services.
+      facts: [f2]
+    - text: Il contient des règles sur le commerce électronique.
+      facts: [f3]
+    - text: La Suisse et la Moldova ont commercé pour plus de 50 millions de francs suisses en 2022.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale propone di approvare l'Accordo di libero scambio tra gli Stati dell'AELS e la Repubblica di Moldova.
+      facts: [f1]
+    summary:
+    - text: L'accordo firmato il 27 giugno 2023 comprende disposizioni su settori quali beni industriali, prodotti agricoli, servizi e investimenti.
+      facts: [f2, f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole approvare un accordo commerciale con la Moldova.
+      facts: [f1]
+    - text: L'accordo regola il commercio di beni e servizi.
+      facts: [f2]
+    - text: Contiene regole sul commercio elettronico.
+      facts: [f3]
+    - text: Nel 2022 Svizzera e Moldova hanno commerciato per oltre 50 milioni di franchi svizzeri.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat am 21. Februar 2024 die Botschaft zum Freihandelsabkommen zwischen den EFTA-Staaten und Moldau verabschiedet.
+  quote: Der Bundesrat hat am 21. Februar 2024 die Botschaft zum Freihandelsabkommen zwischen den EFTA-Staaten und Moldau verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen umfasst Bestimmungen zu verschiedenen Bereichen wie Industriegütern, Landwirtschaftsprodukten, Dienstleistungen und Investitionen.
+  quote: Dieser umfasst Bestimmungen zu Handel mit Industriegütern, zu verarbeiteten und unverarbeiteten Landwirtschaftsprodukten, technischen Handelshemmnissen, sanitären und phytosanitären Massnahmen, Ursprungsregeln, Handelserleichterungen, Handel mit Dienstleistungen, Investitionen, Schutz des geistigen Eigentums, zu Wettbewerb, öffentlichem Beschaffungswesen und Streitschlichtung.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Moldau ist der erste Partnerstaat, mit dem die EFTA ein umfassendes Kapitel über elektronischen Handel sowie ein Modellkapitel zu Handel und nachhaltiger Entwicklung vereinbart hat.
+  quote: Moldau ist der erste Partnerstaat, mit dem die EFTA ein umfassendes Kapitel über elektronischen Handel sowie ihr neues Modellkapitel zu Handel und nachhaltigen Entwicklung vereinbart hat.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das bilaterale Handelsvolumen zwischen der Schweiz und Moldau betrug im Jahr 2022 gut 50 Millionen Schweizer Franken.
+  quote: Das bilaterale Handelsvolumen zwischen der Schweiz und Moldau von gut 50 Millionen Schweizer Franken (2022) besitzt weiteres Entwicklungspotenzial.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Freihandelsabkommen wurde am 27. Juni 2023 in Schaan, Liechtenstein unterzeichnet.
+  quote: Das Freihandelsabkommen (FHA) zwischen den EFTA-Staaten (Island, Liechtenstein, Norwegen und Schweiz) und Moldau wurde am 27. Juni 2023 in Schaan, Liechtenstein unterzeichnet.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 124 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 61fa9416bf8c
+    kindHashes:
+      teaser: 3dcf64b3f6ba
+      summary: 17aa2718d42c
+      summaryEasy: aa9b2f447dfa
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 5480
+      outputTokens: 1055
+      seconds: 13.8
+      calls: 3
+      chf: 0.006453
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«plus de 50 millions»: Der deutsche Satz sagt ''gut 50 Millionen'', die Übersetzung sagt ''plus de 50 millions'' (mehr als 50 Millionen). ''Gut'' bedeutet etwa/annähernd, ''plus de'' bedeutet über/more than.'
+      kind: number
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«oltre 50 milioni»: Der deutsche Satz sagt ''gut 50 Millionen'', die Übersetzung sagt ''über 50 Millionen'' – das ist eine andere Zahl.'
+      kind: number
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:32+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:f5a724959a490579
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240032
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7171
+    outputTokens: 1175
+    seconds: 17.7
+    calls: 4
+    chf: 0.001904
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

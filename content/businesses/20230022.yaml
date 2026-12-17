@@ -1,0 +1,335 @@
+# KI-Texte zu Geschäft 23.022, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230022
+number: '23.022'
+title:
+  de: Bundesgesetz über die Plattformen für die elektronische Kommunikation in der Justiz
+  fr: Loi fédérale sur les plateformes de communication électronique dans le domaine judiciaire
+  it: Legge federale concernente le piattaforme per la comunicazione elettronica nella giustizia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Rechtsverkehr über eine digitale Kommunikationsplattform ermöglichen.
+      facts: [f1]
+    summary:
+    - text: Das Bundesgesetz über die Plattformen für die elektronische Kommunikation in der Justiz sieht vor, dass der Rechtsverkehr digital erfolgen kann.
+      facts: [f1]
+    - text: Für professionelle Anwender wie Behörden, Gerichte oder die Anwaltschaft soll dies verpflichtend werden.
+      facts: [f3]
+    - text: Bund und Kantone sollen die Plattform gemeinsam aufbauen und finanzieren, wobei der Bund 25 Prozent der geschätzten Aufbaukosten von 28 Millionen Franken übernehmen soll.
+      facts: [f2, f5]
+    - text: Das Gesetz regelt zudem die Finanzierung, Gebühren, Haftung, Datenschutz sowie technische Minimalstandards.
+      facts: [f4, f7]
+    summaryEasy:
+    - text: Der Bundesrat will eine digitale Plattform für die Justiz schaffen.
+      facts: [f1]
+    - text: Über diese Plattform kann der Rechtsverkehr digital ablaufen.
+      facts: [f1]
+    - text: Für Gerichte, Behörden und Anwälte soll dies Pflicht werden.
+      facts: [f3]
+    - text: Bund und Kantone bauen die Plattform gemeinsam auf.
+      facts: [f2]
+    - text: Die Kosten für den Aufbau betragen schätzungsweise 28 Millionen Franken.
+      facts: [f5]
+    - text: Der Bund soll 25 Prozent dieser Kosten bezahlen.
+      facts: [f5]
+    - text: Gebühren sollen den Betrieb und die Weiterentwicklung finanzieren.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut permettre la communication judiciaire via une plateforme numérique.
+      facts: [f1]
+    summary:
+    - text: La Loi fédérale sur les plateformes de communication électronique dans le domaine judiciaire prévoit que la communication judiciaire puisse s'effectuer par voie numérique.
+      facts: [f1]
+    - text: Cela doit devenir obligatoire pour les utilisateurs professionnels tels que les autorités, les tribunaux ou les avocats.
+      facts: [f3]
+    - text: La Confédération et les cantons doivent mettre en place et financer la plateforme conjointement, la Confédération devant assumer 25 % des coûts de conception estimés à 28 millions de francs.
+      facts: [f2, f5]
+    - text: La loi règle en outre le financement, les émoluments, la responsabilité, la protection des données ainsi que les normes techniques minimales.
+      facts: [f4, f7]
+    summaryEasy:
+    - text: Le Conseil fédéral veut créer une plateforme numérique pour la justice.
+      facts: [f1]
+    - text: La communication judiciaire peut se faire via cette plateforme.
+      facts: [f1]
+    - text: Cela doit devenir obligatoire pour les tribunaux, les autorités et les avocats.
+      facts: [f3]
+    - text: La Confédération et les cantons créent la plateforme ensemble.
+      facts: [f2]
+    - text: Les coûts de conception sont estimés à 28 millions de francs.
+      facts: [f5]
+    - text: La Confédération doit payer 25 % de ces coûts.
+      facts: [f5]
+    - text: Des émoluments doivent financer l'exploitation et le développement.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole consentire il traffico giuridico tramite una piattaforma di comunicazione digitale.
+      facts: [f1]
+    summary:
+    - text: La Legge federale concernente le piattaforme per la comunicazione elettronica nella giustizia prevede che il traffico giuridico possa avvenire digitalmente.
+      facts: [f1]
+    - text: Per gli utenti professionali, come autorità, tribunali o avvocati, ciò dovrebbe diventare obbligatorio.
+      facts: [f3]
+    - text: Confederazione e Cantoni dovrebbero allestire e finanziare congiuntamente la piattaforma, wobei la Confederazione dovrebbe assumere il 25 per cento dei costi preventivati per l'allestimento di 28 milioni di franchi.
+      facts: [f2, f5]
+    - text: La legge disciplina inoltre il finanziamento, gli emolumenti, la responsabilità, la protezione dei dati e gli standard tecnici minimi.
+      facts: [f4, f7]
+    summaryEasy:
+    - text: Il Consiglio federale vuole creare una piattaforma digitale per la giustizia.
+      facts: [f1]
+    - text: Il traffico giuridico può avvenire digitalmente tramite questa piattaforma.
+      facts: [f1]
+    - text: Per tribunali, autorità e avvocati ciò dovrebbe diventare un obbligo.
+      facts: [f3]
+    - text: Confederazione e Cantoni allestiscono la piattaforma congiuntamente.
+      facts: [f2]
+    - text: I costi per l'allestimento ammontano a circa 28 milioni di franchi.
+      facts: [f5]
+    - text: La Confederazione dovrebbe pagare il 25 per cento di questi costi.
+      facts: [f5]
+    - text: Gli emolumenti dovrebbero finanziare l'esercizio e lo sviluppo.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das neue Bundesgesetz über die Plattformen für die elektronische Kommunikation in der Justiz (BEKJ) sieht vor, dass der Rechtsverkehr über eine digitale Kommunikationsplattform erfolgen kann.
+  quote: Künftig soll der Rechtsverkehr über eine digitale Kommunikationsplattform erfolgen können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die digitale Kommunikationsplattform soll gemeinsam von Bund und Kantonen aufgebaut und finanziert werden, wobei die Kantone auch eigene Plattformen nutzen dürfen.
+  quote: Die digitale Kommunikationsplattform soll von Bund und Kantonen gemeinsam aufgebaut und finanziert werden. Die Kantone sollen auch eigenständige Plattformen benutzen dürfen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Für professionelle Anwender wie Behörden, Gerichte oder die Anwaltschaft soll der elektronische Rechtsverkehr verpflichtend werden.
+  quote: Für professionelle Anwenderinnen und Anwender, wie beispielsweise die Anwaltschaft, Gerichte oder Behörden, soll der elektronische Rechtsverkehr obligatorisch werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das BEKJ regelt primär die Finanzierung, Gebühren, Haftung und den Datenschutz.
+  quote: Wegen des raschen technologischen Wandels enthält das BEKJ nur die notwendigsten Bestimmungen, die zwingend auf Gesetzesstufe national geregelt werden müssen, namentlich die Finanzierung, die Gebühren, den Datenschutz und die Haftung.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Kosten für den Aufbau der Plattform werden auf 28 Millionen Franken geschätzt, wovon der Bund 25 Prozent übernehmen soll.
+  quote: Die Kosten für den Aufbau der Plattform werden mit 28 Millionen Franken veranschlagt. Vorgesehen ist, dass sich der Bund daran mit 25 Prozent beteiligt.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Betrieb sowie die Weiterentwicklung der Plattform sollen durch Gebühren finanziert werden.
+  quote: Betrieb und Weiterentwicklung der Plattform werden über Gebühren finanziert.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Das BEKJ legt technische Minimalstandards fest, um die Interoperabilität zwischen verschiedenen Plattformen sicherzustellen.
+  quote: Das BEKJ regelt für diesen Fall technische Minimalstandards, damit die Interoperabilität zwischen allen Plattformen gewährleistet wird.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.1, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 625 Zeichen, Ziel 600
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 611 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 645cc4cb5b1b
+    kindHashes:
+      teaser: e07674ebd984
+      summary: 0d9f28d03234
+      summaryEasy: d1cd2b212d20
+    sentences: 36
+    findings: []
+    usage:
+      inputTokens: 6644
+      outputTokens: 1913
+      seconds: 21.0
+      calls: 3
+      chf: 0.009725
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«dovrebbe assumere»: Der deutsche Satz sagt ''übernehmen soll'', nicht ''dovrebbe assumere'' (sollte übernehmen). ''Dovrebbe'' ist Konditional, aber ''soll'' ist hier obligatorischer Modus.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«allestiscono»: Der deutsche Satz sagt ''sollen ... aufbauen'' (obligatorischer Modus), die Übersetzung sagt ''allestiscono'' (Indikativ Präsens, sie bauen auf). Das ist eine Tatsachenbehauptung, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:32+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d6b288a615c1b2dd
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230022
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8064
+    outputTokens: 1768
+    seconds: 26.3
+    calls: 4
+    chf: 0.00232
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

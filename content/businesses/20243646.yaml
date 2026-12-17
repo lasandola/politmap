@@ -1,0 +1,437 @@
+# KI-Texte zu Geschäft 24.3646, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243646
+number: '24.3646'
+title:
+  de: Nein zu einem "Abgeordnetenhaus" am Bundesplatz 2 in Bern
+  fr: Non à l'installation d'une "maison des députés" au 2 de la Place fédérale de Berne
+  it: No alla "casa dei deputati" al numero 2 di Piazza federale a Berna
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt, dass die Verwaltungsdelegation auf die Schaffung eines Abgeordnetenhauses am Bundesplatz 2 verzichtet.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Verzicht auf ein Abgeordnetenhaus am Bundesplatz 2 in Bern.
+      facts: [f1]
+    - text: Laut Begründung betragen die Finanzplan-Defizite des Bundeshaushalts bis 2032 jährlich bis zu vier Milliarden Franken.
+      facts: [f2]
+    - text: Die Verwaltungsdelegation plant stattdessen ein Besucher- und Informationszentrum ohne Arbeitsplätze für Ratsmitglieder und führt Verhandlungen mit der Eigentümerin der Liegenschaft.
+      facts: [f4, f5]
+    - text: Die Verwaltungsdelegation beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert den Verzicht auf ein Abgeordnetenhaus am Bundesplatz 2 in Bern.
+      facts: [f1]
+    - text: Laut Begründung hat der Bundeshaushalt hohe Defizite.
+      facts: [f2]
+    - text: Diese betragen bis 2032 jährlich bis zu vier Milliarden Franken.
+      facts: [f2]
+    - text: Die Verwaltungsdelegation plant stattdessen ein Informationszentrum für Besucher.
+      facts: [f4]
+    - text: Dort gibt es keine Arbeitsplätze für Ratsmitglieder.
+      facts: [f4]
+    - text: Die Verwaltungsdelegation beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande que la Délégation administrative renonce à l'installation d'une « maison des députés » au 2 de la Place fédérale.
+      facts: [f1]
+    summary:
+    - text: La motion demande de renoncer à l'installation d'une « maison des députés » au 2 de la Place fédérale de Berne.
+      facts: [f1]
+    - text: Selon le développement, les déficits du budget de la Confédération pourraient atteindre quatre milliards de francs par an jusqu'en 2032.
+      facts: [f2]
+    - text: La Délégation administrative prévoit plutôt un centre d'information et d'accueil des visiteurs sans postes de travail pour les membres du Parlement et mène des négociations avec la propriétaire de l'immeuble.
+      facts: [f4, f5]
+    - text: La Délégation administrative propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de renoncer à une « maison des députés » au 2 de la Place fédérale de Berne.
+      facts: [f1]
+    - text: Selon le développement, le budget de la Confédération présente des déficits élevés.
+      facts: [f2]
+    - text: Selon le développement, ceux-ci s'élèvent à jusqu'à quatre milliards de francs par an jusqu'en 2032.
+      facts: [f2]
+    - text: La Délégation administrative prévoit plutôt un centre d'information pour les visiteurs.
+      facts: [f4]
+    - text: Il n'y aura pas de postes de travail pour les membres du Conseil.
+      facts: [f4]
+    - text: La Délégation administrative propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che la Delegazione amministrativa rinunci a creare una «casa dei deputati» in Piazza federale 2.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di rinunciare a insediare una «casa dei deputati» al numero 2 di Piazza federale a Berna.
+      facts: [f1]
+    - text: Secondo la motivazione, i deficit del piano finanziario del bilancio federale potrebbero raggiungere i quattro miliardi di franchi all'anno fino al 2032.
+      facts: [f2]
+    - text: La Delegazione amministrativa pianifica invece un centro visitatori e d'informazione senza postazioni di lavoro per i membri del Consiglio e conduce trattative con la proprietaria dell'immobile.
+      facts: [f4, f5]
+    - text: La Delegazione amministrativa propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede di rinunciare a una «casa dei deputati» al numero 2 di Piazza federale a Berna.
+      facts: [f1]
+    - text: Secondo la motivazione, il bilancio federale ha alti deficit.
+      facts: [f2]
+    - text: Secondo la motivazione, questi ammontano fino a 4 miliardi di franchi all'anno fino al 2032.
+      facts: [f2]
+    - text: La Delegazione amministrativa pianifica invece un centro informazioni per i visitatori.
+      facts: [f4]
+    - text: Lì non ci sono postazioni di lavoro per i membri del Consiglio.
+      facts: [f4]
+    - text: La Delegazione amministrativa propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Verwaltungsdelegation auf, auf die Schaffung eines Abgeordnetenhauses am Bundesplatz 2 in Bern zu verzichten.
+  quote: Die Verwaltungsdelegation wird beauftragt auf die Schaffung eines «Abgeordnetenhauses» am Bundesplatz 2, Bern zu verzichten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Finanzplan-Defizite des Bundeshaushalts bis 2032 jährlich bis zu vier Milliarden Franken betragen.
+  quote: Die Zahlen des Bundeshaushalts sind tiefrot – mit Finanzplan-Defiziten von jährlich bis zu vier Milliarden Franken in den Jahren bis 2032.
+- id: f4
+  field: response
+  lang: de
+  statement: Die Verwaltungsdelegation hat die Parlamentsdienste beauftragt, ein Konzept für ein externes Besucher- und Informationszentrum zu erstellen, wobei keine Arbeitsplätze für Ratsmitglieder vorgesehen sind.
+  quote: Die Verwaltungsdelegation hat den Parlamentsdiensten deshalb den Auftrag erteilt, ein Konzept für ein externes, einfach zugängliches Besucher- und Informationszentrum zu erarbeiten. Es sind keine Arbeitsplätze für Ratsmitglieder im Besucher- und Informationszentrum vorgesehen.
+- id: f5
+  field: response
+  lang: de
+  statement: Das Bundesamt für Bauten und Logistik wurde beauftragt, Verhandlungen mit der Eigentümerin der Liegenschaft am Bundesplatz 2 zu führen.
+  quote: Gleichzeitig eröffnet sich in der Nähe des Parlamentsgebäudes, am Bundesplatz 2, die Möglichkeit geeignete Flächen für ein derartiges Informationszentrum anzumieten. Das Bundesamt für Bauten und Logistik (BBL) wurde deshalb beauftragt mit der Liegenschaftseigentümerin Verhandlungen zu führen.
+- id: f6
+  field: response
+  lang: de
+  statement: Die Verwaltungsdelegation beantragt die Ablehnung der Motion.
+  quote: Die Verwaltungsdelegation beantragt die Ablehnung der Motion.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 131 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 18 Wörter, Ziel 15
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: 18 Wörter, Ziel 15
+  - check: unit_not_in_quotes
+    level: fail
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 'Zahl mit Einheit ohne Beleg: 4 billion'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: it
+    text: summaryEasy
+    detail: 'nur de: [], nur it: [''4 billion'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: ba03e1870d4c
+    kindHashes:
+      teaser: d6b22da2a7aa
+      summary: 8e0dcc990e87
+      summaryEasy: 373ea4f91f72
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 16131
+      outputTokens: 3510
+      seconds: 36.1
+      calls: 8
+      chf: 0.020209
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Il n''y aura pas»: Der deutsche Satz sagt ''Dort gibt es keine'' (gegenwärtig/als Tatsache), die Übersetzung sagt ''Il n''y aura pas'' (Zukunft, es wird nicht geben)'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«potrebbero raggiungere»: Der deutsche Satz sagt definitiv ''betragen'', nicht ''könnten erreichen''.'
+      kind: wording
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+rejectedFacts:
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Verwaltungsdelegation gibt es aufgrund der hohen Besuchernachfrage und räumlichen Engpässe Gründe, Alternativen zum bisherigen Modell zu prüfen.
+  quote: Die permanent grosse Nachfrage für Besuche im Parlamentsgebäude, die beengten räumlichen Verhältnisse beim Besuchereingang, die Sicherheitsanforderungen mit erheblichen Wartezeiten und die Ansprüche der Bevölkerung an eine zeitgemässe Vermittlung staatspolitischer Inhalte sind aus Sicht der Verwaltungsdelegation gewichtige Gründe, um für die Zukunft Verbesserungen und Alternativen zum bisherigen Modell zu prüfen.
+  reason: Zitat hat 416 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:53+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:a36c5ea2e329c626
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243646
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661006'
+    business: 20250305
+    de:
+      name: Bern
+      abbreviation: BE
+    fr:
+      name: Berne
+      abbreviation: BE
+    it:
+      name: Berna
+      abbreviation: BE
+  - field: drafts.competentOrgans.organ
+    key: '10001'
+    business: 20250500
+    de:
+      name: Büro Nationalrat
+      abbreviation: Bü-N
+    fr:
+      name: Bureau Conseil national
+      abbreviation: Bu-N
+    it:
+      name: Ufficio Consiglio nazionale
+      abbreviation: Uf-N
+  - field: drafts.competentOrgans.organ
+    key: '10027'
+    business: 20250003
+    de:
+      name: Verwaltungsdelegation
+      abbreviation: VD
+    fr:
+      name: Délégation administrative
+      abbreviation: DA
+    it:
+      name: Delegazione amministrativa
+      abbreviation: VD
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121004'
+    business: 20260040
+    de:
+      name: Bundesamt für Bauten und Logistik
+      abbreviation: BBL
+    fr:
+      name: Office fédéral des constructions et de la logistique
+      abbreviation: OFCL
+    it:
+      name: Ufficio federale delle costruzioni e della logistica
+      abbreviation: UFCL
+  usage:
+    inputTokens: 30507
+    outputTokens: 3497
+    seconds: 54.9
+    calls: 12
+    chf: 0.0075
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Die Verwaltungsdelegation beantragt»: Der Satz behauptet, die Verwaltungsdelegation beantragt die Ablehnung, aber das Zitat stammt aus der Stellungnahme des Bundesrats. Die Zuschreibung an die Verwaltungsdelegation statt des Bundesrats ist falsch.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Die Verwaltungsdelegation beantragt»: Der Satz behauptet, die Verwaltungsdelegation beantragt die Ablehnung, aber das Zitat stammt aus der Stellungnahme des Bundesrats. Die Zuschreibung ist falsch.'
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.3: unverändert, der Befund verlangt eine Änderung)'
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 3
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    previous:
+      summary:
+      - Die Motion fordert den Verzicht auf ein Abgeordnetenhaus am Bundesplatz 2 in Bern, da die Finanzplan-Defizite des Bundeshaushalts bis 2032 jährlich bis zu vier Milliarden Franken betragen könnten.
+      - Die Verwaltungsdelegation plant stattdessen ein externes Besucher- und Informationszentrum ohne Arbeitsplätze für Ratsmitglieder und verhandelt dazu mit der Eigentümerin der Liegenschaft.
+      - Die Verwaltungsdelegation beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Die Motion fordert den Verzicht auf ein Abgeordnetenhaus am Bundesplatz 2.
+      - Laut Begründung gibt es im Bundeshaushalt hohe Defizite.
+      - Laut Begründung betragen diese bis 2032 jährlich bis zu vier Milliarden Franken.
+      - Die Verwaltungsdelegation will stattdessen ein Informationszentrum für Besucher.
+      - Dort soll es keine Arbeitsplätze für Ratsmitglieder geben.
+      - Die Verwaltungsdelegation beantragt die Ablehnung der Motion.
+    translationCorrection:
+      before:
+      - check: unit_not_in_quotes
+        level: fail
+        lang: it
+        text: summaryEasy
+        sentence: 3
+        detail: 'Zahl mit Einheit ohne Beleg: 4 billion'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [''2''], nur fr: []'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: it
+        text: summaryEasy
+        detail: 'nur de: [''2''], nur it: [''4 billion'']'
+      sentences: [fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5, fr.summaryEasy.6, it.summaryEasy.1, it.summaryEasy.2, it.summaryEasy.3, it.summaryEasy.4, it.summaryEasy.5, it.summaryEasy.6]
+      changedSentences: 7
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 14307
+        outputTokens: 1522
+        seconds: 22.9
+        calls: 5
+        chf: 0.00347
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 8078
+        outputTokens: 1715
+        seconds: 16.8
+        calls: 4
+        chf: 0.009992
+        structuredOutput: json_schema

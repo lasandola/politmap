@@ -1,0 +1,356 @@
+# KI-Texte zu Geschäft 21.505, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210505
+number: '21.505'
+title:
+  de: Anwendungsbereich des Postgesetzes. Präzisierung
+  fr: Préciser le champ d'application de la loi sur la poste
+  it: Precisare il campo d'applicazione della legge sulle poste
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Lieferdienste von schnell verderblichen Produkten nicht unter das Postgesetz fallen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt, dass das Postgesetz so präzisiert wird, dass Lieferdienste von schnell verderblichen Produkten wie Essens- oder Blumenlieferungen nicht unter die Postgesetzgebung fallen.
+      facts: [f1]
+    - text: Laut Begründung unterstellt die PostCom derzeit solche Lieferdienste, Kurierdienste und Vermittlungsplattformen dem Postgesetz.
+      facts: [f3]
+    - text: Die Begründung führt an, dass Lieferungen von verderblichen Waren nicht zu den traditionellen Postdiensten gehören und nicht zum Grundversorgungsauftrag der Post zählen.
+      facts: [f4]
+    - text: Laut Begründung bestehe eine Meldepflicht von Postdienst-Anbietern gegenüber der PostCom, um einen wirksamen Wettbewerb zu ermöglichen.
+      facts: [f2]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Postgesetz ändern.
+      facts: [f1]
+    - text: Lieferdienste für schnell verderbliche Waren sollen nicht mehr unter dieses Gesetz fallen.
+      facts: [f1]
+    - text: Das betrifft zum Beispiel Lieferungen von Essen oder Blumen.
+      facts: [f1]
+    - text: Laut Begründung gehören diese Dienste nicht zu den traditionellen Postdiensten.
+      facts: [f4]
+    - text: Laut Begründung gehören sie nicht zum Grundversorgungsauftrag der Post.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les services de livraison de produits rapidement périssables ne tombent pas sous la loi sur la poste.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande que la loi sur la poste soit précisée de façon à ce que les services de livraison de produits rapidement périssables, comme les livraisons de repas ou de fleurs, ne tombent pas sous la législation postale.
+      facts: [f1]
+    - text: Selon le développement, la PostCom soumet actuellement de tels services de livraison, les services de coursier et les plateformes de mise en relation à la loi sur la poste.
+      facts: [f3]
+    - text: Selon le développement, les livraisons de produits périssables n'appartiennent pas aux services postaux classiques et ne relèvent pas du mandat de service universel de la Poste.
+      facts: [f4]
+    - text: Selon le développement, il existe une obligation d'annoncer l'activité des prestataires de services postaux à la PostCom afin de permettre une concurrence efficace.
+      facts: [f2]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier la loi sur la poste.
+      facts: [f1]
+    - text: Les services de livraison de marchandises rapidement périssables ne doivent plus tomber sous cette loi.
+      facts: [f1]
+    - text: Cela concerne par exemple les livraisons de repas ou de fleurs.
+      facts: [f1]
+    - text: Selon le développement, ces services n'appartiennent pas aux services postaux traditionnels.
+      facts: [f4]
+    - text: Selon le développement, elles ne relèvent pas du mandat de service universel de la Poste.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i servizi di consegna di prodotti rapidamente deperibili non ricadano nella legge sulle poste.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede che la legge sulle poste venga precisata in modo che i servizi di consegna di prodotti rapidamente deperibili, come le forniture di pasti o di fiori, non ricadano nella legislazione postale.
+      facts: [f1]
+    - text: Secondo la motivazione, la PostCom assoggetta attualmente tali servizi di consegna, i servizi di corriere e le piattaforme di intermediazione alla legge sulle poste.
+      facts: [f3]
+    - text: Secondo la motivazione, le consegne di merci deperibili non appartengono ai servizi postali tradizionali e non rientrano nel mandato di servizio universale della Posta.
+      facts: [f4]
+    - text: Secondo la motivazione, esiste un obbligo di notifica dei fornitori di servizi postali alla PostCom per consentire una concorrenza efficace.
+      facts: [f2]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare la legge sulle poste.
+      facts: [f1]
+    - text: I servizi di consegna di merci rapidamente deperibili non devono più ricadere in questa legge.
+      facts: [f1]
+    - text: Questo riguarda, per esempio, le consegne di cibo o di fiori.
+      facts: [f1]
+    - text: Secondo la motivazione, questi servizi non appartengono ai servizi postali tradizionali.
+      facts: [f4]
+    - text: Secondo la motivazione, queste non fanno parte del mandato di servizio universale della Posta.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Postgesetz soll so präzisiert werden, dass Lieferdienste von schnell verderblichen Produkten wie Essens- oder Blumenlieferungen nicht unter die Postgesetzgebung fallen.
+  quote: Das geltende Postgesetz soll dahingehend präzisiert werden, dass Lieferdienste von schnell verderblichen Produkten wie beispielsweise Essens- oder Blumenlieferungen eindeutig nicht den Bestimmungen der Postgesetzgebung unterstehen
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine Meldepflicht von Postdienst-Anbietern gegenüber der PostCom besteht, um einen wirksamen Wettbewerb zu ermöglichen.
+  quote: Zu diesem Zweck ist eine Meldepflicht von Anbieterinnen von Postdiensten gegenüber der PostCom vorgesehen, um zwischen der Post und privaten Anbietern im Rahmen des Grundversorgungsauftrags gleich lange Spiesse zu schaffen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung unterstellt die PostCom derzeit Lieferdienste von verderblichen Produkten sowie Kurierdienste und Vermittlungsplattformen dem Postgesetz.
+  quote: Dieser Umstand führt derzeit dazu, dass die Postcom solche Lieferdienste, Kurierdienste und sogar Plattformen, die Auslieferungen zwischen Anbietern solcher Waren und entsprechenden Kurierdiensten vermitteln, dem Postgesetz unterstellt.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung argumentiert, dass Lieferungen von verderblichen Waren nicht zu den traditionellen Postdiensten gehören und nicht den Grundversorgungsauftrag konkurrenzieren.
+  quote: Kurierdienste resp. Lieferungen von verderblichen Waren gehören zählen nicht zu den traditionellen Postdiensten und gehören eindeutig nicht zum Grundversorgungsauftrag der Post.
+checks:
+  status: fail
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: de
+    text: summary
+    detail: 647 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 142 Zeichen, Ziel 120
+  - check: too_long
+    level: warn
+    lang: fr
+    text: summary
+    detail: 758 Zeichen, höchstens 750 (Ziel 600)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 132 Zeichen, Ziel 120
+  - check: over_target
+    level: warn
+    lang: it
+    text: summary
+    detail: 700 Zeichen, Ziel 600
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 1fce03f47a52
+    kindHashes:
+      teaser: a570f3154a91
+      summary: 84090ade17c5
+      summaryEasy: 606e1ecb9b32
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«um einen wirksamen Wettbewerb zu ermöglichen»: Das Zitat aus der Begründung nennt als Zweck ''gleich lange Spiesse zu schaffen'' zwischen Post und privaten Anbietern im Rahmen des Grundversorgungsauftrags, nicht ''einen wirksamen Wettbewerb zu ermöglichen''.'
+    usage:
+      inputTokens: 13292
+      outputTokens: 2818
+      seconds: 38.8
+      calls: 6
+      chf: 0.016429
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5207/20261211T152759Z
+  downloadedAt: '2026-12-11T15:28:58+00:00'
+  fields: [title, initialSituation, submittedText, statementOfReasons]
+  hash: sha256:db29331a0a40b9e4
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210505
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentOffices.office
+    key: '1121010'
+    business: 20240060
+    de:
+      name: Bundesamt für Kommunikation
+      abbreviation: BAKOM
+    fr:
+      name: Office fédéral de la communication
+      abbreviation: OFCOM
+    it:
+      name: Ufficio federale delle comunicazioni
+      abbreviation: UFCOM
+  usage:
+    inputTokens: 17805
+    outputTokens: 2424
+    seconds: 46.9
+    calls: 9
+    chf: 0.004531
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«nicht den Grundversorgungsauftrag konkurrenzieren»: Das Zitat sagt, dass Lieferungen von verderblichen Waren ''nicht zum Grundversorgungsauftrag der Post'' gehören, nicht dass sie diesen ''nicht konkurrenzieren''. Der Satz behauptet eine stärkere Aussage als im Zitat steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«konkurrenzieren sie nicht den Grundversorgungsauftrag»: Das Zitat sagt, dass die Lieferungen ''nicht zum Grundversorgungsauftrag der Post'' gehören, nicht dass sie diesen ''nicht konkurrenzieren''. Der Satz behauptet eine andere Tatsache als im Zitat steht.'
+    previous:
+      de.summary.3: Die Begründung führt an, dass Lieferungen von verderblichen Waren nicht zu den traditionellen Postdiensten gehören und nicht den Grundversorgungsauftrag konkurrenzieren.
+      de.summaryEasy.5: Laut Begründung konkurrenzieren sie nicht den Grundversorgungsauftrag der Post.
+    changedSentences: 2
+    retranslated: [fr.summary.3, fr.summaryEasy.5, it.summary.3, it.summaryEasy.5]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 4
+    previous:
+      summary:
+      - Eine parlamentarische Initiative verlangt, dass das Postgesetz so präzisiert wird, dass Lieferdienste von schnell verderblichen Produkten wie Essens- oder Blumenlieferungen nicht unter die Postgesetzgebung fallen.
+      - Laut Begründung unterstellt die PostCom derzeit solche Lieferdienste, Kurierdienste und Vermittlungsplattformen dem Postgesetz.
+      - Die Begründung führt an, dass Lieferungen von verderblichen Waren nicht zu den traditionellen Postdiensten gehören und nicht zum Grundversorgungsauftrag der Post zählen.
+      - Laut Begründung bestehe eine Meldepflicht von Postdienst-Anbietern gegenüber der PostCom, um einen wirksamen Wettbewerb zu ermöglichen.
+    stopped: deutsche Fassung mit Befund fail in summary
+    accepted: false
+    released: [teaser, summaryEasy]
+    usage:
+      writer:
+        inputTokens: 1845
+        outputTokens: 423
+        seconds: 7.3
+        calls: 1
+        chf: 0.000538
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

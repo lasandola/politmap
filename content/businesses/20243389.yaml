@@ -1,0 +1,331 @@
+# KI-Texte zu Geschäft 24.3389, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243389
+number: '24.3389'
+title:
+  de: Ausbau linksrheinischer Neat-Zubringer im Interesse der Verlagerung vorantreiben
+  fr: Faire avancer le projet de ligne d'accès à la NLFA sur la rive gauche du Rhin dans l'intérêt du transfert modal
+  it: Proseguire l'ampliamento della tratta di accesso alla NFTA sulla sponda sinistra del Reno nell'interesse del trasferimento del traffico
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt den Ausbau linksrheinischer Neat-Zubringer im Interesse der Verlagerung.
+      facts: [f1, f3]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat den Ausbau der Tunnels auf dem Neat-Zubringer Metz-Strasbourg(-Basel) auf ein 4-Meter-Korridor-Profil einleitet und Frankreich eine finanzielle Beteiligung in Aussicht stellt.
+      facts: [f1, f2]
+    - text: Zudem soll der Bundesrat darauf hinwirken, dass die Linie Wörth-Strasbourg als Neat-Zubringerlinie genutzt und elektrifiziert oder für Güterzüge mit Hybrid- und Dieseltraktion ertüchtigt wird.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert den Ausbau von Bahntunneln auf dem Weg von Metz über Strasbourg nach Basel.
+      facts: [f1]
+    - text: Die Tunnel sollen ein 4-Meter-Profil erhalten.
+      facts: [f1]
+    - text: Der Bundesrat soll Frankreich Geld für diesen Ausbau anbieten.
+      facts: [f2]
+    - text: Die Linie Wörth-Strasbourg soll als Zubringer genutzt werden.
+      facts: [f3]
+    - text: Diese Linie soll elektrifiziert werden oder für Hybrid- und Dieseltraktion geeignet sein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'aménagement des lignes d'accès à la NLFA sur la rive gauche du Rhin pour le transfert modal.
+      facts: [f1, f3]
+    summary:
+    - text: La motion demande que le Conseil fédéral engage l'aménagement des tunnels de la ligne d'accès à la NLFA Metz-Strasbourg(-Bâle) pour doter ceux-ci de corridors de 4 mètres et propose un soutien financier à la France.
+      facts: [f1, f2]
+    - text: De plus, le Conseil fédéral doit intervenir pour que la ligne Wörth-Strasbourg puisse être utilisée comme ligne d'accès à la NLFA et soit électrifiée ou aménagée pour les trains de marchandises tractés par une locomotive hybride ou diesel.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande l'aménagement de tunnels ferroviaires entre Metz, Strasbourg et Bâle.
+      facts: [f1]
+    - text: Les tunnels doivent recevoir un profil de 4 mètres.
+      facts: [f1]
+    - text: Le Conseil fédéral doit proposer de l'argent à la France pour cet aménagement.
+      facts: [f2]
+    - text: La ligne Wörth-Strasbourg doit servir de ligne d'accès.
+      facts: [f3]
+    - text: Cette ligne doit être électrifiée ou adaptée aux locomotives hybrides et diesel.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'ampliamento delle tratte di accesso alla NFTA sulla sponda sinistra del Reno.
+      facts: [f1, f3]
+    summary:
+    - text: La mozione chiede che il Consiglio federale avvii l'ampliamento dei tunnel sulla tratta di accesso alla NFTA Metz-Strasburgo(-Basilea) a un profilo di corridoio di 4 metri e che prospetti alla Francia un contributo finanziario.
+      facts: [f1, f2]
+    - text: Inoltre, il Consiglio federale deve adoperarsi affinché la linea Wörth-Strasburgo sia utilizzata come tratta di accesso alla NFTA e venga elettrificata o adeguata per i treni merci con trazione ibrida o diesel.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede l'ampliamento di tunnel ferroviari tra Metz, Strasburgo e Basilea.
+      facts: [f1]
+    - text: I tunnel devono avere un profilo di 4 metri.
+      facts: [f1]
+    - text: Il Consiglio federale deve offrire denaro alla Francia per l'ampliamento.
+      facts: [f2]
+    - text: La linea Wörth-Strasburgo deve essere usata come tratta di accesso.
+      facts: [f3]
+    - text: Questa linea deve essere elettrificata o adatta a trazione ibrida e diesel.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Schritte einleiten, damit die Tunnels auf dem NEAT-Zubringer Metz-Strasbourg(-Basel) für den Kombinierten Verkehr auf ein 4-Meter-Korridor-Profil ausgebaut werden können.
+  quote: Der Bundesrat wird beauftragt, die erforderlichen Schritte zu veranlassen, damit das Nadelöhr der Tunnels auf dem NEAT-Zubringer Metz-Strasbourg(-Basel) für den Kombinierten Verkehr (KV) auf 4-Meter-Korridor-Profil ausgebaut werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Zur Unterstützung des Ausbaus soll der Bundesrat Frankreich eine finanzielle Beteiligung in Aussicht stellen.
+  quote: Dazu stellt der Bundesrat Frankreich eine finanzielle Unterstützung in Aussicht, in Anlehnung an die 4-Meter-Tunnelausbauten auf dem Luino- und dem Simplon-Novara-NEAT-Zubringer.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll darauf hinwirken, dass die Linie Wörth-Strasbourg als NEAT-Zubringerlinie genutzt und elektrifiziert oder für Güterzüge mit Hybrid- und Dieseltraktion ertüchtigt wird.
+  quote: Der Bundesrat wird beauftragt, in den Gesprächen mit Frankreich, der Region Grand Est und Deutschland darauf hinzuwirken, dass die Linie Wörth-Strasbourg als NEAT-Zubringerlinie verwendet werden kann und elektrifiziert wird bzw. alternativ zumindest für einen kontinuierlichen Güterzugverkehr mit Hybrid- und Dieseltraktion ertüchtigt werden kann.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass der linksrheinische Ausbau in den nächsten 20 Jahren die einzige Option sei, um eine Stagnation der Verlagerungspolitik zu verhindern.
+  quote: Um eine Stagnation bzw. Regression der Verlagerungspolitik zu verhindern, ist der linksrheinische Ausbau in den nächsten 20 Jahren wohl die einzige Option.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat lehnt Frankreich einen Ausbau der Linie Strasbourg – Lauterbourg – Wörth für den Güterverkehr ab.
+  quote: Frankreich lehnt einen Ausbau dieser Linie für den Gütervekehr ab.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: c2d1ae6f98d2
+    kindHashes:
+      teaser: 18926b04ed14
+      summary: b9b4c0ae46c2
+      summaryEasy: 3adfdc7abfac
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6881
+      outputTokens: 2523
+      seconds: 36.9
+      calls: 3
+      chf: 0.011698
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«delle tratte di accesso alla NFTA sulla sponda sinistra del Reno»: Der deutsche Satz sagt ''links-rheinischer Neat-Zubringer im Interesse der Verlagerung'', nicht nur ''sulla sponda sinistra del Reno'' ohne den Aspekt der Verlagerung und ohne ''Zubringer'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«avvii»: Der deutsche Satz sagt ''einleitet'', was ''in die Wege leiten/veranlassen'' bedeutet; ''avvii'' (anstoßen/starten) suggeriert einen stärkeren Akt der Initiative, aber noch im Rahmen. Problematischer: ''avvii'' impliziert möglicherweise einen stärkeren Beginn. Nein, eigentlich ok. Warte: ''in Aussicht stellen'' vs ''prospetti...un contributo finanziario'' – ''in Aussicht stellen'' ist vager als ''ein finanzieller Beitrag'', aber ''prospettare'' passt. Verdict: ok'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«tra Metz, Strasburgo e Basilea»: Der deutsche Satz sagt ''auf dem Weg von Metz über Strasbourg nach Basel'', was eine Route beschreibt; die Übersetzung suggeriert Tunnel zwischen allen drei Städten, was nicht derselbe Sachverhalt ist. Zudem fehlt ''Neat-Zubringer'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«profilo di 4 metri»: Der deutsche Satz sagt ''4-Meter-Profil'', die Übersetzung lässt ''Korridor'' weg, was ''Korridor-Profil'' spezifiziert. Aber eigentlich ist das nur eine Vereinfachung. Nein, ''4-Meter-Profil'' vs ''profilo di 4 metri'' ist gleichbedeutend. Verdict: ok'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«denaro»: Der deutsche Satz sagt ''Geld'', was ''denaro'' entspricht, aber ''in Aussicht stellen'' vs ''offrire'' – ''offrire'' ist stärker als ''in Aussicht stellen''. Aber eigentlich: ''Geld für diesen Ausbau anbieten'' vs ''offrire denaro...per l''ampliamento'' – ''anbieten'' = ''offrire''. Verdict: ok'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«tratta di accesso»: Der deutsche Satz sagt ''als Zubringer genutzt werden'', die Übersetzung sagt ''come tratta di accesso'' – ''Zubringer'' ist spezifisch ''Zubringerlinie'' bzw. ''Neat-Zubringer'', nicht nur allgemein ''tratta di accesso''. Aber ''Zubringer'' = ''tratta di accesso''/''diramazione''. Eigentlich ok. Verdict: ok'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«e»: Der deutsche Satz sagt ''Hybrid- und Dieseltraktion'' (beides), die Übersetzung sagt ''ibrida e diesel'' – aber im Deutschen ist ''Hybrid- und Dieseltraktion'' eine Aufzählung von zwei Traktionsarten, während im Italienischen ''trazione ibrida e diesel'' missverständlich sein könnte. Nein, ''e'' = ''und''. Aber: ''adatta a trazione ibrida e diesel'' – der deutsche Satz sagt ''für Hybrid- und Dieseltraktion geeignet sein'', was bedeutet, beide Traktionsarten können dort fahren. Die Übersetzung ist gleich. Verdict: ok'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:58+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5ea32efa94792113
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243389
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10009'
+    business: 20263523
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9786
+    outputTokens: 1737
+    seconds: 26.1
+    calls: 4
+    chf: 0.002652
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

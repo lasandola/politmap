@@ -1,0 +1,340 @@
+# KI-Texte zu Geschäft 24.029, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240029
+number: '24.029'
+title:
+  de: Förderung der Forschung und der Innovation (Sachplan und Plangenehmigungsverfahren)
+  fr: Encouragement de la recherche et de l'innovation (Plan sectoriel et procédure d’approbation des plans)
+  it: Promozione della ricerca e dell’innovazione (Piano settoriale e procedura di approvazione dei piani)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Projekte des CERN durch einen neuen Sachplan und ein Plangenehmigungsverfahren besser begleiten.
+      facts: [f1, f5]
+    summary:
+    - text: Der Bundesrat beabsichtigt, einen Sachplan zu erarbeiten, um die Vereinbarkeit der CERN-Vorhaben mit der Schweizer Forschungspolitik, den Gaststaat-Aufgaben sowie Umwelt- und Raumplanungs-Vorgaben sicherzustellen.
+      facts: [f1, f3]
+    summaryEasy:
+    - text: Der Bundesrat will die Projekte des CERN besser begleiten.
+      facts: [f1]
+    - text: Dafür soll es einen neuen Sachplan geben.
+      facts: [f1]
+    - text: Er soll die Vereinbarkeit mit der Forschungspolitik sicherstellen.
+      facts: [f3]
+    - text: Auch Umwelt- und Raumplanungs-Vorgaben sollen beachtet werden.
+      facts: [f3]
+    - text: Der Bund soll Pläne für strategisch bedeutende CERN-Bauten genehmigen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut mieux accompagner les projets du CERN via un nouveau plan sectoriel et une procédure d'approbation.
+      facts: [f1, f5]
+    summary:
+    - text: Le Conseil fédéral a l'intention d'élaborer un plan sectoriel afin de garantir la compatibilité des projets du CERN avec la politique suisse de la recherche, les tâches d'État hôte ainsi que les prescriptions environnementales et d'aménagement du territoire.
+      facts: [f1, f3]
+    summaryEasy:
+    - text: Le Conseil fédéral veut mieux accompagner les projets du CERN.
+      facts: [f1]
+    - text: Pour cela, il doit y avoir un nouveau plan sectoriel.
+      facts: [f1]
+    - text: Il doit assurer la compatibilité avec la politique de la recherche.
+      facts: [f3]
+    - text: Les prescriptions environnementales et d'aménagement du territoire doivent aussi être respectées.
+      facts: [f3]
+    - text: La Confédération doit approuver les plans pour les constructions du CERN d'importance stratégique.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sostenere meglio i progetti del CERN con un nuovo piano settoriale e una procedura di approvazione.
+      facts: [f1, f5]
+    summary:
+    - text: Il Consiglio federale intende elaborare un piano settoriale per garantire la compatibilità dei progetti del CERN con la politica di ricerca svizzera, i compiti di Stato ospitante e le prescrizioni in materia di ambiente e pianificazione del territorio.
+      facts: [f1, f3]
+    summaryEasy:
+    - text: Il Consiglio federale vuole sostenere meglio i progetti del CERN.
+      facts: [f1]
+    - text: Per questo serve un nuovo piano settoriale.
+      facts: [f1]
+    - text: Deve garantire la compatibilità con la politica della ricerca.
+      facts: [f3]
+    - text: Devono essere rispettate anche le norme sull'ambiente e sulla pianificazione del territorio.
+      facts: [f3]
+    - text: La Confederazione deve approvare i piani per le costruzioni strategiche del CERN.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, einen Sachplan zu erarbeiten, um die Projekte des CERN besser zu begleiten.
+  quote: Nun will der Bundesrat einen Sachplan des Bundes erarbeiten, um eine bessere Begleitung der Projekte des CERN durch die Schweiz zu ermöglichen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Änderung des Bundesgesetzes über die Förderung der Forschung und der Innovation soll die gesetzliche Grundlage für diesen Sachplan schaffen.
+  quote: Mit der vom Bundesrat am 14. Februar 2024 angenommenen Änderung des Bundesgesetzes über die Förderung der Forschung und der Innovation (FIFG) soll die dazu notwendige Gesetzesgrundlage geschaffen werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Sachplan soll die Vereinbarkeit der CERN-Vorhaben mit der Schweizer Forschungspolitik, den Gaststaat-Aufgaben sowie Umwelt- und Raumplanungs-Vorgaben sicherstellen.
+  quote: Um die Vereinbarkeit der Vorhaben des CERN mit den Zielen der Schweizer Forschungspolitik, den Aufgaben als Gaststaat sowie den Vorgaben im Bereich Umwelt und Raumplanung sicherzustellen, soll ein Sachplan erarbeitet werden.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Das Verfahren zur Erarbeitung des Sachplans erfolgt in Absprache mit dem Kanton Genf.
+  quote: Dieses Verfahren, das ausnahmsweise für den Sonderfall CERN zur Anwendung kommt, wird in Absprache mit dem Kanton Genf durchgeführt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bund soll künftig für die Genehmigung von Plänen für CERN-Bauten und -Anlagen zuständig sein, die strategisch bedeutend sind oder eine räumliche Entwicklung bewirken.
+  quote: Der Bund ist dabei zuständig für die Genehmigung von Plänen für Bauten und Anlagen des CERN, die eine räumliche Entwicklung mit sich bringen oder von strategischer Bedeutung sind.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt beim Parlament, einen neuen Abschnitt mit den Schritten des Plangenehmigungsverfahrens auf Bundesebene in das Gesetz einzufügen.
+  quote: Der Bundesrat schlägt dem Parlament vor, im Gesetz einen neuen Abschnitt mit den einzelnen Schritten des Plangenehmigungsverfahrens auf Bundesebene einzufügen.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 53.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 123 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.0, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: b9185794cc03
+    kindHashes:
+      teaser: 6761b9c54c14
+      summary: 375a306de869
+      summaryEasy: 08a64977a2a5
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 11821
+      outputTokens: 1998
+      seconds: 23.3
+      calls: 6
+      chf: 0.013087
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«La Confederazione»: Der deutsche Satz sagt «Der Bund», nicht «Die Eidgenossenschaft»'
+      kind: actor
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:31+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:74f33460ee7701f2
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240029
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 14465
+    outputTokens: 1512
+    seconds: 29.9
+    calls: 7
+    chf: 0.003498
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«sichern»: Das Zitat sagt, die Vereinbarkeit mit den Zielen der Schweizer Forschungspolitik soll sichergestellt werden, nicht dass die Ziele selbst gesichert werden sollen; der Satz verschiebt die Bedeutung leicht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«erfüllen»: Das Zitat sagt, die Vereinbarkeit mit den Vorgaben im Bereich Umwelt und Raumplanung soll sichergestellt werden, nicht dass der Plan selbst Vorgaben erfüllen soll; der Satz verschiebt die Bedeutung.'
+    previous:
+      de.summaryEasy.3: Dieser Plan soll die Ziele der Schweizer Forschungspolitik sichern.
+      de.summaryEasy.4: Er soll auch Vorgaben für Umwelt und Raumplanung erfüllen.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.3, fr.summaryEasy.4, it.summaryEasy.3, it.summaryEasy.4]

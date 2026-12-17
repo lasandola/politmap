@@ -1,0 +1,253 @@
+# KI-Texte zu Geschäft 23.483, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230483
+number: '23.483'
+title:
+  de: Wer Steuern zahlt, soll auch seine Steuerakten zugestellt erhalten
+  fr: Quiconque paie des impôts doit également pouvoir obtenir son dossier fiscal
+  it: Chi paga le tasse dovrebbe anche ricevere il proprio incarto fiscale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt, dass Steuerzahlende ihre Steuerakten auf Antrag jederzeit zugestellt bekommen.
+      facts: [f1]
+    summary:
+    - text: Eine parlamentarische Initiative verlangt eine Anpassung des Bundesrechts, damit Steuerzahlende ihre Steuerakten auf Antrag jederzeit und umgehend zugestellt bekommen.
+      facts: [f1]
+    - text: Laut Begründung verweigern einige Steuerämter die Zustellung und verlangen stattdessen eine Einsichtnahme vor Ort.
+      facts: [f2]
+    - text: Laut Begründung solle die schriftliche Zustellung es Bürgern und Unternehmen ermöglichen, die Rechtfertigung ihrer Steuerrechnung einfacher zu prüfen.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Steuerzahlende sollen ihre Steuerakten auf Antrag schnell zugeschickt bekommen.
+      facts: [f1]
+    - text: Laut Begründung wollen einige Steuerämter Akten nur vor Ort zeigen.
+      facts: [f2]
+    - text: Laut Begründung machen schriftliche Unterlagen die Prüfung einfacher.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande que les contribuables reçoivent leurs dossiers fiscaux sur demande à tout moment.
+      facts: [f1]
+    summary:
+    - text: Une initiative parlementaire demande une adaptation du droit fédéral pour que les contribuables puissent obtenir leurs dossiers fiscaux sur demande à tout moment et sans délai.
+      facts: [f1]
+    - text: Selon le développement, certaines administrations fiscales refusent l'envoi et exigent en revanche une consultation sur place.
+      facts: [f2]
+    - text: Selon le développement, l'envoi écrit devrait permettre aux citoyens et aux entreprises de vérifier plus facilement le bien-fondé de leur bordereau d'impôt.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut un changement de la loi.
+      facts: [f1]
+    - text: Les contribuables doivent recevoir leurs dossiers fiscaux rapidement sur demande.
+      facts: [f1]
+    - text: Selon le développement, certains bureaux fiscaux veulent montrer les dossiers seulement sur place.
+      facts: [f2]
+    - text: Selon le développement, des documents écrits rendent le contrôle plus simple.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede che i contribuenti ricevano i propri incarti fiscali su richiesta in ogni momento.
+      facts: [f1]
+    summary:
+    - text: Un'iniziativa parlamentare chiede un adeguamento del diritto federale affinché i contribuenti possano ricevere i propri incarti fiscali su richiesta in qualunque momento e senza indugio.
+      facts: [f1]
+    - text: Secondo la motivazione, alcuni uffici delle contribuzioni rifiutano l'invio e richiedono invece una consultazione sul posto.
+      facts: [f2]
+    - text: Secondo la motivazione, l'invio per iscritto dovrebbe permettere a cittadini e imprese di verificare più facilmente la giustificazione della propria fattura fiscale.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole un cambiamento della legge.
+      facts: [f1]
+    - text: I contribuenti devono ricevere i propri incarti fiscali su richiesta in modo rapido.
+      facts: [f1]
+    - text: Secondo la motivazione, alcuni uffici delle contribuzioni mostrano gli incarti solo sul posto.
+      facts: [f2]
+    - text: Secondo la motivazione, i documenti scritti rendono il controllo più semplice.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert eine Anpassung des Bundesrechts, damit Steuerzahlende ihre Steuerakten auf Antrag jederzeit und umgehend zugestellt bekommen.
+  quote: Das Bundesrecht sei derart zu ergänzen resp. abzuändern, dass Steuerzahlerinnen und Steuerzahler jederzeit und umgehend ihre Steuerakten zugestellt erhalten, sofern sie dies beantragen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es Steuerämter gibt, welche die Zustellung der Akten verweigern und stattdessen eine Einsichtnahme vor Ort verlangen.
+  quote: Anscheinend gibt es im Jahr 2023 immer noch Steuerämter, die Steuerzahlerinnen und Steuerzahlern auf entsprechenden Antrag ihre eigenen Steuerakten zur Einsicht und Prüfung nicht zustellen wollen. Die Steuerzahler werden aufgefordert, die Akten im Steueramt einzusehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung soll die schriftliche Zustellung der Unterlagen es Bürgern und Unternehmen ermöglichen, die Rechtfertigung ihrer Steuerrechnung einfacher zu prüfen.
+  quote: In Zeiten leerer privater Haushaltkassen wollen aber verständlicherweise immer mehr Bürger und Unternehmen auf einfachem Wege durch schriftliche Zustellung ihrer Steuerunterlagen prüfen können, wie sich ihre Steuerrechnung rechtfertigen lässt.
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 34.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: ad5b52fa8093
+    kindHashes:
+      teaser: ee3fbc7a2d12
+      summary: 6e5a8411a7b1
+      summaryEasy: 5cc76c656dd2
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5853
+      outputTokens: 1158
+      seconds: 20.0
+      calls: 3
+      chf: 0.006986
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:35+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:557e3c9b58a9e0fc
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230483
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  usage:
+    inputTokens: 9061
+    outputTokens: 1330
+    seconds: 28.7
+    calls: 5
+    chf: 0.002344
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

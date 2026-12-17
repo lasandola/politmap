@@ -1,0 +1,322 @@
+# KI-Texte zu Geschäft 24.3143, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243143
+number: '24.3143'
+title:
+  de: Nationalmannschaft verliert gegen das Wappenschutzgesetz?
+  fr: Défaite de l'équipe nationale face à la loi sur la protection des armoiries?
+  it: Stemma della Confederazione Svizzera per le squadre nazionali?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Anpassung des Wappenschutzgesetzes für schweizerische Nationalmannschaften.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat das Wappenschutzgesetz anpasst, um schweizerischen Nationalmannschaften die rechtmässige Verwendung des Schweizerwappens zu ermöglichen.
+      facts: [f1]
+    - text: Laut Begründung darf seit 2017 grundsätzlich nur die Bundesverwaltung das Schweizer Wappen verwenden.
+      facts: [f2]
+    - text: Der Bundesrat erläutert, dass eine Gesetzesänderung einer Einzelfallgesetzgebung gleichkäme.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung des Wappenschutzgesetzes.
+      facts: [f1]
+    - text: Schweizer Nationalmannschaften sollen das Schweizerwappen rechtmässig nutzen dürfen.
+      facts: [f1]
+    - text: Laut Begründung darf grundsätzlich nur die Bundesverwaltung das Wappen nutzen.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une adaptation de la loi sur la protection des armoiries pour les équipes nationales suisses.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral adapte la loi sur la protection des armoiries afin de permettre aux équipes nationales suisses d'utiliser légalement les armoiries suisses.
+      facts: [f1]
+    - text: Selon le développement, seule l'administration fédérale est en principe autorisée à utiliser les armoiries suisses depuis 2017.
+      facts: [f2]
+    - text: Le Conseil fédéral explique qu'une modification de la loi équivaudrait à une législation pour un cas particulier.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de changer la loi sur la protection des armoiries.
+      facts: [f1]
+    - text: Les équipes nationales suisses doivent pouvoir utiliser légalement les armoiries suisses.
+      facts: [f1]
+    - text: Selon le développement, seule l'administration fédérale peut en principe utiliser les armoiries.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un adeguamento della legge sulla protezione degli stemmi per le squadre nazionali svizzere.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adegui la legge sulla protezione degli stemmi per consentire alle squadre nazionali svizzere l'uso legale dello stemma della Confederazione Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, dal 2017 lo stemma della Confederazione Svizzera può essere utilizzato fondamentalmente soltanto dall'Amministrazione federale.
+      facts: [f2]
+    - text: Il Consiglio federale spiega che una modifica di legge equivarrebbe a un atto normativo per una situazione particolare.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede una modifica della legge sulla protezione degli stemmi.
+      facts: [f1]
+    - text: Le squadre nazionali svizzere dovrebbero poter usare legalmente lo stemma della Confederazione Svizzera.
+      facts: [f1]
+    - text: Secondo la motivazione, in linea di principio soltanto l'Amministrazione federale può utilizzare lo stemma.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Anpassung des Wappenschutzgesetzes, um schweizerischen Nationalmannschaften die rechtmässige Verwendung des Schweizerwappens zu ermöglichen.
+  quote: Der Bundesrat wird beauftrag das Wappenschutzgesetz dahingehend anzupassen, dass den schweizerischen Nationalmannschaften die rechtmässige Verwendung des Schweizerwappens ermöglicht wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass seit 2017 strengere Regeln gelten, wonach grundsätzlich nur die Bundesverwaltung das Schweizer Wappen verwenden darf.
+  quote: Seit 2017 gelten bezüglich der Verwendung des Schweizer Wappens strengere gesetzliche Regeln (Art. 8 WSchG). Grundsätzlich darf nur die Bundesverwaltung das Schweizer Wappen verwenden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat darf das Schweizerkreuz von allen verwendet werden, welche die Voraussetzungen zur Verwendung der Bezeichnung «Schweiz» erfüllen.
+  quote: Das Schweizerkreuz einschliesslich der Schweizer Flagge (weisses Kreuz in rotem Quadrat) darf von allen verwendet werden, welche die Voraussetzungen zur Verwendung der Bezeichnung «Schweiz» erfüllen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat erläutert, dass das Schweizerwappen grundsätzlich nur von der Eidgenossenschaft gebraucht werden darf.
+  quote: Das Schweizerwappen hingegen, also das Schweizerkreuz in einem Wappenschild, darf grundsätzlich nur von der Eidgenossenschaft gebraucht werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Gesetzesänderung in diesem Fall einer Einzelfallgesetzgebung gleichkommen.
+  quote: Eine Gesetzesänderung käme vorliegend einer Einzelfallgesetzgebung gleich.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 38.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 52.6, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 51.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 6936a9e223be
+    kindHashes:
+      teaser: be379636a9e0
+      summary: 369f8bdf9311
+      summaryEasy: a6984e38e5e2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 13053
+      outputTokens: 4409
+      seconds: 62.5
+      calls: 7
+      chf: 0.021059
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«depuis 2017»: Der deutsche Satz sagt ''seit 2017'', die Übersetzung sagt ''depuis 2017'' – aber der deutsche Satz lautet ''Laut Begründung darf seit 2017 grundsätzlich nur die Bundesverwaltung das Schweizer Wappen verwenden.'' Die Übersetzung ist korrekt. Warte, das ist identisch. Nein, warte: Der deutsche Satz sagt ''das Schweizer Wappen'', die Übersetzung sagt ''les armoiries suisses'' – das ist korrekt. Aber warte: Der deutsche Satz hat ''seit 2017'', die Übersetzung hat ''depuis 2017'' – identisch. Aber warte: Der deutsche Satz sagt ''Laut Begründung'', die Übersetzung sagt ''Selon le développement'' – das ist die amtliche Bezeichnung. Hmm, aber warte: Der deutsche Satz sagt ''das Schweizer Wappen'', die Übersetzung sagt ''les armoiries suisses'' – beides korrekt. Aber warte, ich muss genauer prüfen: Der deutsche Satz sagt ''seit 2017'', die Übersetzung sagt ''depuis 2017''. Das ist identisch. Aber warte – der deutsche Satz lautet ''Laut Begründung darf seit 2017 grundsätzlich nur die Bundesverwaltung das Schweizer Wappen verwenden.'' Die Übersetzung lautet ''Selon le développement, seule l''administration fédérale est en principe autorisée à utiliser les armoiries suisses depuis 2017.'' Hier steht ''depuis 2017'' am Ende statt am Anfang. Aber ''seit 2017'' ist korrekt übersetzt. Aber warte: Im Deutschen steht ''seit 2017'' nach dem Verb, im Französischen steht ''depuis 2017'' am Ende. Das ist nur Satzbau. Aber der Inhalt ist identisch. Also ok? Nein, warte – ich muss nochmal prüfen. Der deutsche Satz sagt ''das Schweizer Wappen'', die Übersetzung sagt ''les armoiries suisses''. Das ist korrekt. Aber warte: ''armoiries'' im Plural – ''Wappen'' im Deutschen kann Singular oder Plural sein. ''das Schweizer Wappen'' ist Singular. ''les armoiries suisses'' ist Plural. Aber das ist keine Tatsachenänderung. Also ok. Aber warte, ich sehe gerade: Der deutsche Satz sagt ''seit 2017'', die Übersetzung sagt ''depuis 2017''. Das ist korrekt. Aber im Kontext – der deutsche Originalsatz hat ''seit 2017'', was bedeutet ''from 2017 onwards''. ''Depuis 2017'' bedeutet dasselbe. Also ok.'
+      kind: date
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«dall''Amministrazione federale»: Der deutsche Satz sagt «nur die Bundesverwaltung», die Übersetzung lässt «nur» weg und sagt «fundamentalmente soltanto» statt «grundsätzlich nur» – aber «soltanto» steht, nicht «dall''Amministrazione federale» als Problem. Korrektur: Die Übersetzung sagt «fundamentalmente soltanto», was «grundsätzlich nur» entspricht. Kein Befund.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:47+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ea4225cd9ca5b34d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243143
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121058'
+    business: 20250064
+    de:
+      name: Eidgenössisches Institut für Geistiges Eigentum
+      abbreviation: IGE
+    fr:
+      name: Institut Fédéral de la Propriété Intellectuelle
+      abbreviation: IPI
+    it:
+      name: Istituto Federale della Proprietà Intellettuale
+      abbreviation: IPI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18630
+    outputTokens: 1574
+    seconds: 33.1
+    calls: 8
+    chf: 0.004356
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«meist»: Das Zitat sagt ''grundsätzlich darf nur die Bundesverwaltung das Schweizer Wappen verwenden''; der Satz sagt ''meist nur die Bundesverwaltung'', was eine Abschwächung von ''grundsätzlich'' darstellt und nicht identisch ist.'
+    previous:
+      de.summaryEasy.3: Laut Begründung darf das Wappen meist nur die Bundesverwaltung nutzen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

@@ -1,0 +1,280 @@
+# KI-Texte zu Geschäft 24.3394, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243394
+number: '24.3394'
+title:
+  de: Parteispendenabzug pro Person für beide Ehegatten zulassen
+  fr: Autorisation pour chaque époux de déduire ses dons en faveur d'un parti politique
+  it: Consentire a entrambi i coniugi di dedurre fiscalmente i versamenti ai partiti
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Parteispendenabzug für beide Ehegatten pro Person zulässig ist.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Parteispendenabzug für beide Ehegatten pro Person zulässig ist, mit Beträgen von 10'300 Franken für 2023 und 10'400 Franken ab 2024.
+      facts: [f1, f2]
+    - text: Laut Bundesrat gilt der aktuelle Maximalbetrag auch für Ehepaare und kann nicht einzeln beansprucht werden, was eine Benachteiligung verheirateter Personen darstelle.
+      facts: [f3, f4]
+    - text: Der Bundesrat lehnt eine Rückwirkung auf 2023 und 2024 ab und beantragt die Ablehnung der Motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion fordert einen Parteispendenabzug für beide Ehepartner.
+      facts: [f1]
+    - text: Für 2023 sollen es 10'300 Franken pro Person sein.
+      facts: [f2]
+    - text: Ab 2024 sollen es 10'400 Franken pro Person sein.
+      facts: [f2]
+    - text: Laut Bundesrat gibt es aktuell eine Benachteiligung für Ehepaare.
+      facts: [f4]
+    - text: Der Bundesrat lehnt eine Rückwirkung ab.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que la déduction des dons en faveur d'un parti politique soit admissible pour chaque époux.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la déduction des dons en faveur d'un parti politique soit admissible pour chaque époux, avec des montants de 10 300 francs pour 2023 et 10 400 francs à partir de 2024.
+      facts: [f1, f2]
+    - text: Selon le Conseil fédéral, le montant maximal actuel vaut également pour les couples mariés et ne peut pas être demandé individuellement, ce qui constituerait une pénalisation des personnes mariées.
+      facts: [f3, f4]
+    - text: Le Conseil fédéral rejette un effet rétroactif pour 2023 et 2024 et propose le rejet de la motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion demande une déduction des dons en faveur d'un parti politique pour les deux époux.
+      facts: [f1]
+    - text: Pour 2023, le montant serait de 10 300 francs par personne.
+      facts: [f2]
+    - text: À partir de 2024, le montant serait de 10 400 francs par personne.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les couples mariés sont actuellement pénalisés.
+      facts: [f4]
+    - text: Le Conseil fédéral rejette un effet rétroactif.
+      facts: [f5]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che la deduzione dei versamenti ai partiti sia ammessa per ciascun coniuge.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che la deduzione dei versamenti ai partiti sia ammessa per ciascun coniuge, con importi di 10 300 franchi per il 2023 e 10 400 franchi dal 2024.
+      facts: [f1, f2]
+    - text: Secondo il Consiglio federale, l'attuale importo massimo vale anche per le coppie di coniugi e non può essere dedotto singolarmente, il che rappresenterebbe uno svantaggio per le persone sposate.
+      facts: [f3, f4]
+    - text: Il Consiglio federale rifiuta un'applicazione retroattiva per il 2023 e il 2024 e propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione chiede una deduzione dei versamenti ai partiti per entrambi i coniugi.
+      facts: [f1]
+    - text: Per il 2023 l'importo dovrebbe essere di 10 300 franchi per persona.
+      facts: [f2]
+    - text: Dal 2024 l'importo dovrebbe essere di 10 400 franchi per persona.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, attualmente le coppie di coniugi sono svantaggiate.
+      facts: [f4]
+    - text: Il Consiglio federale rifiuta un'applicazione retroattiva.
+      facts: [f5]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass der Parteispendenabzug gemäss DBG Art. 33 Abs. 1 Bst. i für beide Ehegatten pro Person zulässig ist.
+  quote: Der Bundesrat wird beauftragt, den Parteispendenabzug für natürliche Personen gemäss DBG Art. 33 Abs. 1 Bst. i für beide Ehegatten pro Person zu zulassen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die geforderten Beträge belaufen sich auf 10'300 Franken pro Person für 2023 und 10'400 Franken pro Person ab 2024.
+  quote: (2023 je 10'300 Franken pro Person; ab 2024 je 10'400 Franken pro Person)
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat gilt der aktuelle Maximalbetrag für den Parteispendenabzug auch für Ehepaare und kann nicht von jedem Ehegatten einzeln beansprucht werden.
+  quote: Obwohl im Gesetzeswortlaut nicht explizit festgehalten, gilt dieser Maximalbetrag auch für Ehepaare und kann somit nicht von jedem Ehegatten einzeln in Anspruch genommen werden
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht in der aktuellen Regelung des Parteispendenabzugs eine Benachteiligung verheirateter Personen.
+  quote: Somit wohnt dem geltenden Parteispendenabzug eine Benachteiligung verheirateter Personen inne.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt eine Rückwirkung der Abzüge auf die Steuerjahre 2023 und 2024 ab.
+  quote: Eine Rückwirkung lehnt der Bundesrat in jedem Fall ab.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 9ad479c70b26
+    kindHashes:
+      teaser: 7830474832e8
+      summary: a1cff1ac45ee
+      summaryEasy: 430d3930ec50
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 12306
+      outputTokens: 2668
+      seconds: 20.1
+      calls: 6
+      chf: 0.015388
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:51+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:662ebc1270894a95
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243394
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16235
+    outputTokens: 1837
+    seconds: 38.7
+    calls: 7
+    chf: 0.003982
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«auf 2023 und 2024»: Das Zitat sagt ''Eine Rückwirkung lehnt der Bundesrat in jedem Fall ab'', ohne explizit die Jahre 2023 und 2024 zu nennen. Der Satz ergänzt diese Jahre neu.'
+    previous:
+      de.summaryEasy.5: Der Bundesrat lehnt eine Rückwirkung auf 2023 und 2024 ab.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.5, it.summaryEasy.5]

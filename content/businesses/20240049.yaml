@@ -1,0 +1,404 @@
+# KI-Texte zu Geschäft 24.049, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240049
+number: '24.049'
+title:
+  de: Strategie der internationalen Zusammenarbeit 2025-2028
+  fr: Stratégie de coopération internationale 2025-2028
+  it: Strategia di cooperazione internazionale 2025–2028
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt 11,27 Milliarden Franken für die Strategie der internationalen Zusammenarbeit 2025-2028.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt Verpflichtungskredite in der Höhe von 11,27 Milliarden Franken für die internationale Zusammenarbeit 2025–28.
+      facts: [f1]
+    - text: Die Strategie setzt auf Armutsbekämpfung, nachhaltige Entwicklung und die Reaktion auf aktuelle Krisen.
+      facts: [f2]
+    - text: Die Finanzierung erfolgt über die Pfeiler humanitäre Hilfe, Entwicklungszusammenarbeit sowie die Förderung von Frieden, Demokratie und Menschenrechten.
+      facts: [f7]
+    - text: Der Bundesrat sieht dabei 1,5 Milliarden Franken zur Unterstützung der Ukraine vor und erhöht den Anteil der humanitären Hilfe auf ein Viertel des Gesamtbudgets.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Der Bundesrat will 11,27 Milliarden Franken für die internationale Zusammenarbeit 2025–28.
+      facts: [f1]
+    - text: Das Geld fliesst in Hilfe, Entwicklung sowie Frieden und Menschenrechte.
+      facts: [f7]
+    - text: Ziele sind die Bekämpfung von Armut und der Schutz der Umwelt.
+      facts: [f2, f4]
+    - text: Die Ukraine soll 1,5 Milliarden Franken erhalten.
+      facts: [f6]
+    - text: Ein Viertel des Budgets ist für die humanitäre Hilfe vorgesehen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose 11,27 milliards de francs pour la Stratégie de coopération internationale 2025-2028.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose l'adoption de crédits d'engagement d'un montant de 11,27 milliards de francs pour la coopération internationale 2025-28.
+      facts: [f1]
+    - text: La stratégie mise sur la lutte contre la pauvreté, le développement durable et la réponse aux crises actuelles.
+      facts: [f2]
+    - text: Le financement s'effectue via les piliers de l'aide humanitaire, de la coopération au développement ainsi que de la promotion de la paix, de la démocratie et des droits de l'homme.
+      facts: [f7]
+    - text: Le Conseil fédéral prévoit à cet effet 1,5 milliard de francs pour le soutien à l'Ukraine et augmente la part de l'aide humanitaire à un quart du budget total.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut 11,27 milliards de francs pour la coopération internationale 2025-28.
+      facts: [f1]
+    - text: L'argent va à l'aide, au développement ainsi qu'à la paix et aux droits de l'homme.
+      facts: [f7]
+    - text: Les buts sont la lutte contre la pauvreté et la protection de l'environnement.
+      facts: [f2, f4]
+    - text: L'Ukraine doit recevoir 1,5 milliard de francs.
+      facts: [f6]
+    - text: Un quart du budget est prévu pour l'aide humanitaire.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede 11,27 miliardi di franchi per la Strategia di cooperazione internazionale 2025–2028.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di approvare i crediti d'impegno per un importo di 11,27 miliardi di franchi per la cooperazione internazionale 2025–28.
+      facts: [f1]
+    - text: La strategia punta sulla lotta alla povertà, lo sviluppo sostenibile e la risposta alle crisi attuali.
+      facts: [f2]
+    - text: Il finanziamento avviene attraverso i pilastri dell’aiuto umanitario, la cooperazione allo sviluppo e la promozione della pace, della democrazia e dei diritti umani.
+      facts: [f7]
+    - text: Il Consiglio federale prevede 1,5 miliardi di franchi per il sostegno all’Ucraina e aumenta la quota dell’aiuto umanitario a un quarto del budget totale.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole 11,27 miliardi di franchi per la cooperazione internazionale 2025–28.
+      facts: [f1]
+    - text: I fondi sono destinati all'aiuto, allo sviluppo, alla pace e ai diritti umani.
+      facts: [f7]
+    - text: Gli obiettivi sono la lotta alla povertà e la protezione dell’ambiente.
+      facts: [f2, f4]
+    - text: L’Ucraina dovrebbe ricevere 1,5 miliardi di franchi.
+      facts: [f6]
+    - text: Un quarto del budget è previsto per l'aiuto umanitario.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament Verpflichtungskredite in der Höhe von 11,27 Milliarden Franken für die internationale Zusammenarbeit 2025–28.
+  quote: Der Bundesrat beantragt dem Parlament die Annahme von Verpflichtungskrediten über insgesamt 11,27 Milliarden Franken
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Strategie verfolgt langfristige Ziele wie die Armutsbekämpfung und nachhaltige Entwicklung sowie eine flexible Ausgestaltung zur Reaktion auf aktuelle Krisen.
+  quote: Angesichts der sich ständig verändernden Welt ist die Strategie nicht nur langfristig ausgerichtet (Armutsbekämpfung und nachhaltige Entwicklung), sondern auch flexibel ausgestaltet, damit auf die zahlreichen aktuellen Krisen reagiert werden kann.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Auswahl der geografischen Fokusregionen erfolgt basierend auf den lokalen Bedürfnissen, den Interessen der Schweiz und dem Mehrwert der Zusammenarbeit.
+  quote: 'Die Auswahl erfolgt aufgrund von drei Analysekriterien: den Bedürfnissen vor Ort, den langfristigen Interessen der Schweiz und dem Mehrwert ihrer internationalen Zusammenarbeit.'
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Strategie behält vier bestehende Ziele bei, darunter die Sicherstellung der Grundversorgung, die Förderung von Wirtschaftswachstum, Klimaschutz sowie Frieden und Menschenrechte.
+  quote: 'Da sich die vier Ziele der Strategie 2021–24 bei den aktuellen Krisen und Konflikten bewährt haben, werden sie beibehalten: Leben retten und den Zugang zur Grundversorgung sicherstellen; zu einem nachhaltigen Wirtschaftswachstum beitragen; die Umwelt schützen und den Klimawandel bekämpfen; Frieden und Menschenrechte fördern sowie Demokratie und Rechtsstaatlichkeit stärken.'
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Verpflichtungskredit für die humanitäre Hilfe wird auf ein Viertel des Gesamtbudgets erhöht.
+  quote: So wird der Verpflichtungskredit für humanitäre Hilfe auf ein Viertel des IZA-Gesamtbudgets 2025–28 erhöht.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat sieht Mittel von 1,5 Milliarden Franken zur Unterstützung der Ukraine vor.
+  quote: Im Rahmen der IZA-Strategie 2025–28 stellt der Bundesrat Mittel in der Höhe von 1,5 Milliarden Franken zur Unterstützung der Ukraine bereit
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: 'Die Finanzierung erfolgt über drei Pfeiler: humanitäre Hilfe, Entwicklungszusammenarbeit sowie die Förderung von Frieden, Demokratie und Menschenrechten.'
+  quote: Aus diesem Globalbudget werden die drei Pfeiler der internationalen Zusammenarbeit (humanitäre Hilfe, Entwicklungszusammenarbeit sowie Förderung von Frieden, Demokratie und Menschenrechten) finanziert.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 1eff9e9dcd01
+    kindHashes:
+      teaser: 68e5d604724d
+      summary: 60d3ba635f59
+      summaryEasy: fd17854d9ed5
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 18081
+      outputTokens: 8563
+      seconds: 190.8
+      calls: 8
+      chf: 0.036538
+      structuredOutput: none
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«la protection de l''environnement»: Der deutsche Satz sagt «der Schutz der Umwelt», nicht «der Umweltschutz» als Ziel; «Schutz der Umwelt» ist Teil der nachhaltigen Entwicklung in fr.summary.2, nicht eigenes Ziel'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«la protezione dell''ambiente»: Der deutsche Satz nennt nur «Armutsbekämpfung» und «Schutz der Umwelt» als Ziele, aber «Nachhaltige Entwicklung» und «Reaktion auf aktuelle Krisen» aus dem Original fehlen. Die Übersetzung behauptet, diese beiden seien die Ziele, was eine neue Tatsache ist (Einschränkung/Omission der anderen Ziele).'
+      kind: addition
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:41+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:4db2f6da3099b24f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240049
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121034'
+    business: 20240049
+    de:
+      name: Direktion für Entwicklung und Zusammenarbeit
+      abbreviation: DEZA
+    fr:
+      name: Direction du développement et de la coopération
+      abbreviation: DDC
+    it:
+      name: Direzione dello sviluppo e della cooperazione
+      abbreviation: DSC
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19124
+    outputTokens: 2150
+    seconds: 30.6
+    calls: 7
+    chf: 0.004685
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Das Geld fliesst in die Hilfe in Notlagen und die Entwicklung»: Das Zitat nennt drei Pfeiler, der Satz reduziert sie auf zwei (''Hilfe in Notlagen'' für humanitäre Hilfe und ''Entwicklung'' für Entwicklungszusammenarbeit), lässt aber den dritten Pfeiler (Förderung von Frieden, Demokratie und Menschenrechten) vollständig weg.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«neu»: Das Zitat sagt, der Verpflichtungskredit für humanitäre Hilfe wird auf ein Viertel erhöht, nicht dass ein Viertel ''neu'' vorgesehen ist; die Erhöhung impliziert nicht, dass vorher weniger oder nichts dafür bestimmt war. ''neu'' ist nicht im Zitat belegt.'
+    previous:
+      de.summaryEasy.2: Das Geld fliesst in die Hilfe in Notlagen und die Entwicklung.
+      de.summaryEasy.5: Ein Viertel des Budgets ist neu für die humanitäre Hilfe vorgesehen.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.2, fr.summaryEasy.5, it.summaryEasy.2, it.summaryEasy.5]

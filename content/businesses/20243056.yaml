@@ -1,0 +1,320 @@
+# KI-Texte zu Geschäft 24.3056, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243056
+number: '24.3056'
+title:
+  de: Asylsuchende, die ein sicheres Land durchqueren, sind keine Flüchtlinge
+  fr: Les requérants d'asile qui transitent par un pays sûr ne sont pas des réfugiés
+  it: I richiedenti l'asilo che transitano attraverso un Paese sicuro non sono rifugiati
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert, dass Personen, die einen sicheren Staat durchquert haben, nicht als Flüchtlinge gelten.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Ergänzung des Asylgesetzes, wonach Personen, die einen sicheren Staat durchquert haben, in dem sie ein Asylgesuch hätten einreichen können, nicht als Flüchtlinge gelten.
+      facts: [f1]
+    - text: Laut Begründung lassen sich viele Asylsuchende von wirtschaftlichen Aspekten leiten und wählen ein Land, in dem sie sich ein weniger hartes Leben aufbauen können.
+      facts: [f2]
+    - text: Der Bundesrat hält das Anliegen für nicht vereinbar mit den völkerrechtlichen Verpflichtungen der Schweiz und der Flüchtlingskonvention und beantragt die Ablehnung der Motion.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Die Motion fordert eine Ergänzung des Asylgesetzes.
+      facts: [f1]
+    - text: Personen sollen nicht als Flüchtlinge gelten, wenn sie einen sicheren Staat durchquert haben.
+      facts: [f1]
+    - text: Dort hätten sie ein Asylgesuch einreichen können.
+      facts: [f1]
+    - text: Laut Begründung lassen sich viele Asylsuchende von wirtschaftlichen Aspekten leiten.
+      facts: [f2]
+    - text: Der Bundesrat lehnt die Motion ab.
+      facts: [f4]
+    - text: Das Anliegen widerspricht laut Bundesrat völkerrechtlichen Verpflichtungen der Schweiz.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: La motion demande que les personnes ayant transité par un État sûr ne soient pas considérées comme des réfugiés.
+      facts: [f1]
+    summary:
+    - text: La motion demande un complément à la loi sur l'asile, selon lequel les personnes ayant transité par un État sûr dans lequel elles auraient pu déposer une demande d'asile ne sont pas des réfugiés.
+      facts: [f1]
+    - text: Selon le développement, nombre de requérants d'asile sont guidés par des motifs économiques et choisissent un pays où ils peuvent se bâtir une vie moins dure.
+      facts: [f2]
+    - text: Le Conseil fédéral considère que la demande n'est pas compatible avec les obligations internationales de la Suisse et la Convention relative au statut des réfugiés et propose le rejet de la motion.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: La motion demande un complément à la loi sur l'asile.
+      facts: [f1]
+    - text: Les personnes ne seraient plus des réfugiés si elles ont transité par un État sûr.
+      facts: [f1]
+    - text: Elles auraient pu y déposer une demande d'asile.
+      facts: [f1]
+    - text: Selon le développement, nombre de requérants d'asile sont guidés par des motifs économiques.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    - text: Selon le Conseil fédéral, la demande contredit les obligations internationales de la Suisse.
+      facts: [f3]
+  it:
+    teaser:
+    - text: La mozione chiede che le persone che hanno attraversato uno Stato sicuro non siano considerate rifugiati.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede un'integrazione della legge sull'asilo, secondo cui non sono rifugiati le persone transitate attraverso uno Stato sicuro nel quale avrebbero potuto depositare una domanda d'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, molti richiedenti l'asilo sono guidati da aspetti economici e scelgono un Paese in cui possono costruirsi una vita meno dura.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che la richiesta non sia compatibile con gli impegni internazionali della Svizzera e con la Convenzione sullo statuto dei rifugiati e propone di respingere la mozione.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: La mozione chiede un'integrazione della legge sull'asilo.
+      facts: [f1]
+    - text: Le persone non devono essere considerate rifugiati se hanno attraversato uno Stato sicuro.
+      facts: [f1]
+    - text: Lì avrebbero potuto depositare una domanda d'asilo.
+      facts: [f1]
+    - text: Secondo la motivazione, molti richiedenti l'asilo sono guidati da aspetti economici.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    - text: Secondo il Consiglio federale, la richiesta contraddice gli impegni internazionali della Svizzera.
+      facts: [f3]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Ergänzung des Asylgesetzes, wonach Personen, die einen sicheren Staat durchquert haben, in dem sie ein Asylgesuch hätten einreichen können, nicht als Flüchtlinge gelten.
+  quote: Keine Flüchtlinge sind Personen, die einen sicheren Staat durchquert haben, in dem sie ein Asylgesuch einreichen konnten oder hätten einreichen können.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass viele Asylsuchende aus wirtschaftlichen Aspekten ein Land wählen, in dem sie sich ein weniger hartes Leben aufbauen können.
+  quote: Diese Asylsuchenden lassen sich dabei vor allem von wirtschaftlichen Aspekten leiten; es handelt sich also häufig nicht mehr um eine letzte Möglichkeit, um das Überleben zu sichern, sondern darum, dass Asylsuchende ein Land wählen, in dem sie sich ein weniger hartes Leben aufbauen können als in ihrem Herkunftsstaat.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist das Anliegen der Motion nicht mit den völkerrechtlichen Verpflichtungen der Schweiz und der Flüchtlingskonvention vereinbar.
+  quote: Folglich ist das Anliegen der vorliegenden Motion nicht mit den Vorgaben der FK und damit den völkerrechtlichen Verpflichtungen der Schweiz vereinbar.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.1, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 8aa1793a97cd
+    kindHashes:
+      teaser: 9c08b14abcda
+      summary: 5cebf5759771
+      summaryEasy: d1bd14c70791
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Ergänzung des Asylgesetzes»: Der Satz behauptet eine Ergänzung des Asylgesetzes, was weder im Zitat noch in den amtlichen Angaben steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Ergänzung des Asylgesetzes»: Der Satz behauptet eine Ergänzung des Asylgesetzes, was weder im Zitat noch in den amtlichen Angaben steht.'
+    usage:
+      inputTokens: 18485
+      outputTokens: 4560
+      seconds: 78.1
+      calls: 9
+      chf: 0.024771
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«ne seraient plus»: Der deutsche Satz sagt ''sollen nicht als Flüchtlinge gelten'' (Zukunft/Vorschrift), die Übersetzung sagt ''ne seraient plus'' (wären nicht mehr, hypothetisch/Konjunktiv), was eine andere Bedeutung hat.'
+      kind: negation
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cbdb93a6e6a136bf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243056
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '20004'
+    business: 20254588
+    de:
+      name: Fraktion der Schweizerischen Volkspartei
+      abbreviation: Fraktion V
+    fr:
+      name: Groupe de l'Union démocratique du Centre
+      abbreviation: Groupe V
+    it:
+      name: Gruppo dell'Unione democratica di Centro
+      abbreviation: Gruppo V
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 24882
+    outputTokens: 2858
+    seconds: 53.0
+    calls: 10
+    chf: 0.00612
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«aus wirtschaftlichen Aspekten»: Das Zitat sagt, Asylsuchende wählen ein Land, in dem sie sich ein weniger hartes Leben aufbauen können; der Satz behauptet, sie wählten ein Land ''aus wirtschaftlichen Aspekten'', was eine Interpretation ist, die im Zitat nicht explizit steht – das Zitat nennt ''wirtschaftlichen Aspekten'' als Leitmotiv, aber nicht als direkten Grund für die Länderwahl.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Änderung im Asylgesetz»: Das Zitat enthält einen konkreten Gesetzesartikel, der Asylsuchende unter bestimmten Bedingungen als keine Flüchtlinge definieren würde; der Satz behauptet eine ''Änderung im Asylgesetz'', was eine Interpretation ist, die im Zitat nicht explizit steht.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«aus wirtschaftlichen Gründen»: Das Zitat sagt, Asylsuchende lassen sich ''vor allem von wirtschaftlichen Aspekten leiten'' und wählen ein Land, in dem sie sich ein weniger hartes Leben aufbauen können; der Satz behauptet, sie wählten ''aus wirtschaftlichen Gründen'', was eine Interpretation ist, die im Zitat nicht explizit steht.'
+    previous:
+      de.summary.2: Laut Begründung wählen viele Asylsuchende aus wirtschaftlichen Aspekten ein Land, in dem sie sich ein weniger hartes Leben aufbauen können.
+      de.summaryEasy.1: Die Motion will eine Änderung im Asylgesetz.
+      de.summaryEasy.4: Laut Begründung wählen viele Asylsuchende ein Land aus wirtschaftlichen Gründen.
+    changedSentences: 3
+    retranslated: [fr.summary.2, fr.summaryEasy.1, fr.summaryEasy.4, it.summary.2, it.summaryEasy.1, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summary:
+      - Die Motion verlangt eine Ergänzung des Asylgesetzes, wonach Personen, die einen sicheren Staat durchquert haben, in dem sie ein Asylgesuch hätten einreichen können, nicht als Flüchtlinge gelten.
+      - Laut Begründung lassen sich viele Asylsuchende von wirtschaftlichen Aspekten leiten und wählen ein Land, in dem sie sich ein weniger hartes Leben aufbauen können.
+      - Der Bundesrat hält das Anliegen für nicht vereinbar mit den völkerrechtlichen Verpflichtungen der Schweiz und der Flüchtlingskonvention und beantragt die Ablehnung der Motion.
+      summaryEasy:
+      - Die Motion fordert eine Ergänzung des Asylgesetzes.
+      - Personen sollen nicht als Flüchtlinge gelten, wenn sie einen sicheren Staat durchquert haben.
+      - Dort hätten sie ein Asylgesuch einreichen können.
+      - Laut Begründung lassen sich viele Asylsuchende von wirtschaftlichen Aspekten leiten.
+      - Der Bundesrat lehnt die Motion ab.
+      - Das Anliegen widerspricht laut Bundesrat völkerrechtlichen Verpflichtungen der Schweiz.
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 7744
+        outputTokens: 988
+        seconds: 16.0
+        calls: 3
+        chf: 0.001944
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6065
+        outputTokens: 1496
+        seconds: 26.0
+        calls: 3
+        chf: 0.008127
+        structuredOutput: json_schema

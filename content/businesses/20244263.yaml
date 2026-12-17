@@ -1,0 +1,267 @@
+# KI-Texte zu Geschäft 24.4263, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244263
+number: '24.4263'
+title:
+  de: Die Hisbollah verbieten
+  fr: Interdire le Hezbollah
+  it: Vietare Hezbollah
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Hisbollah verbietet.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Hisbollah verbietet.
+      facts: [f1]
+    - text: Laut Begründung ist die Hisbollah eine radikalislamische terroristische Organisation, die von mehreren Staaten und Organisationen als solche eingestuft wird.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine Motion verlangt ein Verbot der Hisbollah.
+      facts: [f1]
+    - text: Laut Begründung ist die Hisbollah eine terroristische Organisation.
+      facts: [f2]
+    - text: Laut Begründung stufen mehrere Staaten sie als terroristische Vereinigung ein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral interdise le Hezbollah.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral interdise le Hezbollah.
+      facts: [f1]
+    - text: Selon le développement, le Hezbollah est une organisation terroriste islamiste radicale, classée comme telle par plusieurs États et organisations.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+    summaryEasy:
+    - text: Une motion demande l'interdiction du Hezbollah.
+      facts: [f1]
+    - text: Selon le développement, le Hezbollah est une organisation terroriste.
+      facts: [f2]
+    - text: Selon le développement, plusieurs États la classent comme organisation terroriste.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale vieti Hezbollah.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale vieti Hezbollah.
+      facts: [f1]
+    - text: Secondo la motivazione, Hezbollah è un’organizzazione terroristica radicale islamica, classificata come tale da diversi Stati e organizzazioni.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+    summaryEasy:
+    - text: Una mozione chiede il divieto di Hezbollah.
+      facts: [f1]
+    - text: Secondo la motivazione, Hezbollah è un’organizzazione terroristica.
+      facts: [f2]
+    - text: Secondo la motivazione, diversi Stati la considerano un'organizzazione terroristica.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird beauftragt, die Hisbollah zu verbieten.
+  quote: Der Bundesrat wird beauftragt, die Hisbollah zu verbieten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung bezeichnet die Hisbollah als radikalislamische terroristische Organisation, die für Gewaltakte und Menschenrechtsverletzungen verantwortlich sei.
+  quote: Die Hisbollah ist, ebenso wie die Hamas, eine radikalislamische terroristische Organisation, die für zahlreiche Gewaltakte und Menschenrechtsverletzungen verantwortlich ist.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung wird die Hisbollah von mehreren Staaten und Organisationen, darunter den USA, Deutschland, Kanada, der EU und den meisten arabischen Staaten, als terroristische Vereinigung eingestuft.
+  quote: Sie agiert als paramilitärische und politische Macht im Libanon und wird von mehreren Staaten und Organisationen, darunter den USA, Deutschland, Kanada, der EU und den meisten arabischen Staaten, als terroristische Vereinigung eingestuft.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist ein Organisationsverbot nach Artikel 74 NDG nicht möglich, da kein entsprechender UNO-Beschluss vorliegt.
+  quote: Betreffend die Hisbollah liegt kein entsprechender UNO-Beschluss vor, womit zumindest eine der beiden grundlegenden Voraussetzungen für ein Organisationsverbot nach Artikel 74 NDG nicht erfüllt ist.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet es derzeit nicht als angebracht, die Hisbollah mittels eines weiteren Spezialgesetzes zu verbieten.
+  quote: Der Bundesrat erachtet es daher derzeit nicht als angebracht, mit einem weiteren Spezialgesetz die Hisbollah zu verbieten.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 44.7, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: d4414dc0cb83
+    kindHashes:
+      teaser: b3ff92528756
+      summary: d56fd4881e64
+      summaryEasy: 7faff394dc1c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6317
+      outputTokens: 1272
+      seconds: 25.0
+      calls: 4
+      chf: 0.007606
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«terroristica»: Der deutsche Satz sagt «terroristische Organisation», die Übersetzung lässt «radikalislamische» weg.'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«diversi Stati la considerano»: Der deutsche Satz sagt auch «und Organisationen»; die Übersetzung lässt die Organisationen weg.'
+      kind: omission
+    followUp:
+      rounds: 1
+      sentences: 2
+      unquoted: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:56+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6e4e2fb4b8b6d063
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244263
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10008'
+    business: 20263520
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10890
+    outputTokens: 1209
+    seconds: 19.0
+    calls: 5
+    chf: 0.002662
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

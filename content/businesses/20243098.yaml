@@ -1,0 +1,208 @@
+# KI-Texte zu Geschäft 24.3098, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243098
+number: '24.3098'
+title:
+  de: Förderung des Tierwohls im Anbindestall
+  fr: Promouvoir le bien-être des animaux en stabulation entravée
+  it: Promozione del benessere degli animali nelle stalle a stabulazione fissa
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt Anreizbeiträge für Anbindeställe, die die rechtlichen Tierschutzvorgaben wesentlich übertreffen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass der Bundesrat Anreizbeiträge zur Förderung des Tierwohls in Anbindeställen ausrichtet, sofern diese die rechtlichen Tierschutzvorgaben wesentlich übertreffen.
+      facts: [f1]
+    - text: Laut Bundesrat werden Tierhaltungen, welche die Ansprüche der Nutztiere stärker berücksichtigen, bereits über bestehende Tierwohlprogramme und den Weidebeitrag gefördert.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert Geld vom Bund für Anbindeställe.
+      facts: [f1]
+    - text: Das Geld gibt es für Ställe mit sehr gutem Tierschutz.
+      facts: [f1]
+    - text: Der Bundesrat sagt, es gibt bereits Programme für das Tierwohl.
+      facts: [f3]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande des contributions incitatives pour les étables en stabulation entravée dépassant largement les prescriptions légales.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral verse des contributions incitatives pour promouvoir le bien-être des animaux en stabulation entravée, pour autant que celles-ci dépassent largement les prescriptions légales en matière de protection des animaux.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, les modes d'élevage qui tiennent davantage compte des besoins des animaux d'élevage sont déjà encouragés par des programmes de bien-être animal existants et par la contribution à la mise au pâturage.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de l'argent à la Confédération pour les étables en stabulation entravée.
+      facts: [f1]
+    - text: Cet argent est pour les étables avec une très bonne protection des animaux.
+      facts: [f1]
+    - text: Le Conseil fédéral dit qu'il existe déjà des programmes pour le bien-être animal.
+      facts: [f3]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede contributi di incentivazione per le stalle a stabulazione fissa che superano le norme legali.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale versi contributi di incentivazione per promuovere il benessere degli animali nelle stalle a stabulazione fissa, a condizione che queste superino in modo essenziale le prescrizioni legali in materia di protezione degli animali.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, le detenzioni di animali che tengono maggiormente conto delle esigenze degli animali da reddito sono già sostenute tramite i programmi per il benessere degli animali esistenti e il contributo per il pascolo.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede soldi alla Confederazione per le stalle a stabulazione fissa.
+      facts: [f1]
+    - text: I soldi servono per stalle con una protezione degli animali molto buona.
+      facts: [f1]
+    - text: Il Consiglio federale dice che esistono già programmi per il benessere animale.
+      facts: [f3]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass der Bundesrat Anreizbeiträge zur Förderung des Tierwohls in Anbindeställen ausrichtet, sofern diese die rechtlichen Tierschutzvorgaben wesentlich übertreffen.
+  quote: Der Bundesrat ist aufgefordert über Anreizbeiträge das Tierwohl in Anbindeställen zu fördern. Die Anreizbeiträge werden ausgerichtet für die Tierhaltung in Anbindeställen, die in wesentlichen Punkten über die rechtlich verankerten Tierschutzvorgaben hinausgeht.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Anbindeställe insbesondere im Berggebiet sowie bei Mehrstufen- und Alpbetrieben aus wirtschaftlichen, ökologischen oder topografischen Gründen weiterhin verbreitet sind.
+  quote: Gerade im Berggebiet, bei Mehrstufen- und Alpbetrieben, ist daher der Anbindestall noch verbreitet und es werden auch neue Anbindeställe gebaut.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Tierhaltungen, welche die Ansprüche der Nutztiere stärker berücksichtigen, bereits über bestehende Tierwohlprogramme und den Weidebeitrag gefördert.
+  quote: Eine Tierhaltung, welche die Ansprüche der Nutztiere noch stärker berücksichtigt, wird vom Bund durch die Tierwohlprogramme «Besonders tierfreundliche Stallhaltungssysteme» (BTS-Programm), «Regelmässiger Auslauf im Freien» (RAUS-Programm) und mit dem Weidebeitrag gefördert.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass ein weiteres Direktzahlungsprogramm die Komplexität des Systems sowie den administrativen Aufwand für die Landwirtschaft erhöhen würde.
+  quote: Ein zusätzliches Direktzahlungsprogramm würde das Direktzahlungssystem nochmals komplexer machen, zu mehr Kontrollpunkten und Kontrollen führen und den administrativen Aufwand für die Landwirtschaft weiter erhöhen.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 135 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: ad8b9b8f2b3d
+    kindHashes:
+      teaser: bd82f0331a56
+      summary: 229995674f11
+      summaryEasy: 4fa667c89cd5
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5547
+      outputTokens: 1160
+      seconds: 18.9
+      calls: 3
+      chf: 0.006808
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«une très bonne protection des animaux»: Der deutsche Satz sagt ''sehr gutem Tierschutz'', die Übersetzung fügt aber implizit den Bezug zur rechtlichen Übertreffung hinzu, der in diesem Satz nicht steht; zudem ist ''très bonne'' stärker als die ursprüngliche Bedingung des wesentlichen Übertretens'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:8287f04a4936535e
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243098
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7640
+    outputTokens: 1406
+    seconds: 27.0
+    calls: 4
+    chf: 0.00209
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

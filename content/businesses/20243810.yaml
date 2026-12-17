@@ -1,0 +1,292 @@
+# KI-Texte zu Geschäft 24.3810, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243810
+number: '24.3810'
+title:
+  de: Durchführung dringend notwendiger Cybersicherheitsprüfungen
+  fr: Réalisation de contrôles de cybersécurité urgents et nécessaires
+  it: Svolgimento di controlli di cibersicurezza urgentemente necessari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat Lücken bei Cybersicherheitsprüfungen schliesst.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, gesetzliche Grundlagen und finanzielle Mittel für Cybersicherheitsprüfungen zu schaffen. Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Eine Motion fordert neue Gesetze für Cybersicherheitsprüfungen.
+      facts: [f1]
+    - text: Der Bundesrat soll dafür auch Geld bereitstellen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral comble les lacunes en matière de contrôles de cybersécurité.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de créer les bases légales et les moyens financiers nécessaires pour des contrôles de cybersécurité. Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Une motion demande de nouvelles lois pour des contrôles de cybersécurité.
+      facts: [f1]
+    - text: Le Conseil fédéral doit aussi fournir de l'argent pour cela.
+      facts: [f1]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede al Consiglio federale di colmare le lacune nei controlli di cibersicurezza.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di creare basi legali e mezzi finanziari per i controlli di cibersicurezza. Il Consiglio federale propone di accogliere la mozione.
+      facts: [f1, f7]
+    summaryEasy:
+    - text: Una mozione chiede nuove leggi per i controlli di cibersicurezza.
+      facts: [f1]
+    - text: Il Consiglio federale deve anche fornire i soldi.
+      facts: [f1]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die Lücke bei fehlenden Cybersicherheitsprüfungen durch gesetzliche Grundlagen und finanzielle Mittel zu schliessen.
+  quote: Der Bundesrat wird beauftragt, die kritische Lücke bezüglich fehlender Cybersicherheitsprüfungen zu schliessen. Dazu sind die notwendigen gesetzlichen Grundlagen zu schaffen und die finanziellen Mittel bereitzustellen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass es im Bereich digitaler Produkte und Infrastrukturen kaum Gesetze, verbindliche Standards oder eine gesetzliche Produkthaftung für Software gibt.
+  quote: Im Bereich der digitalen Produkte und Infrastrukturen gibt es derzeit jedoch kaum Gesetze oder verbindliche Standards, keine verbindlichen flächendeckenden Mindestanforderungen und keine gesetzlich verankerte Produkthaftung für Software.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung fehlt dem Bundesamt für Cybersicherheit (BACS) ein Mandat, insbesondere für die Einbindung von Kompetenzen aus der Privatwirtschaft.
+  quote: Dem Bundesamt für Cybersicherheit (BACS) fehlt ein entsprechendes Mandat, insbesondere für den Einbezug von bestehenden Kompetenzen der Privatwirtschaft.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung sieht vor, dass kritische Produkte und Komponenten vernetzter Infrastrukturen regelmässig durch unabhängige Organisationen geprüft werden müssen.
+  quote: Diese sind regelmässig durch unabhängige Organisationen auf ihre Cybersicherheit zu prüfen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat möchte prüfen, in welchem Umfang seine Kompetenzen reichen, falls die Prüfungen auch Dritte ausserhalb der Bundesverwaltung betreffen.
+  quote: Soweit die von der Motion geforderten Cybersicherheitsprüfungen auch ausserhalb der Bundesverwaltung stehende Dritte betreffen würden, wird der Umfang der Bundeskompetenzen für die Umsetzung der Motion noch eingehend zu analysieren sein.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll eine mögliche neue Bundesaufgabe vollständig durch die Bedarfsträger, beispielsweise über Gebühren, finanziert werden.
+  quote: Die Finanzierung einer allfällig daraus resultierenden Bundesaufgabe soll vollständig durch die Bedarfsträger sichergestellt werden, z.B. über die Erhebung von Gebühren.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: cbf3a737c4a6
+    kindHashes:
+      teaser: 132e7d373d3c
+      summary: 3fc1ea6b3dcf
+      summaryEasy: 00d6211eaf38
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 5102
+      outputTokens: 676
+      seconds: 6.9
+      calls: 3
+      chf: 0.005089
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:7ec853a694f5255f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243810
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9986
+    outputTokens: 1182
+    seconds: 18.1
+    calls: 5
+    chf: 0.00247
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

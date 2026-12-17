@@ -1,0 +1,313 @@
+# KI-Texte zu Geschäft 17.400, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20170400
+number: '17.400'
+title:
+  de: Systemwechsel bei der Wohneigentumsbesteuerung
+  fr: Imposition du logement. Changement de système
+  it: Cambio di sistema nell'ambito dell'imposizione della proprietà abitativa
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Abschaffung des Eigenmietwerts für den Hauptwohnsitz.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative sieht vor, den Eigenmietwert für den Hauptwohnsitz bei selbstgenutztem Wohneigentum abzuschaffen, jedoch nicht für Zweitwohnungen.
+      facts: [f1]
+    - text: Laut Bundesrat ist nur ein vollständiger Systemwechsel bei der Besteuerung des Eigenmietwerts überzeugend.
+      facts: [f3]
+    - text: Er unterstützt die Schaffung einer Verfassungsbestimmung für eine besondere Liegenschaftssteuer auf selbst genutzte Zweitliegenschaften, falls ein vollständiger Systemwechsel erfolgt.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will den Eigenmietwert für den Hauptwohnsitz abschaffen.
+      facts: [f1]
+    - text: Für Zweitwohnungen soll dies nicht gelten.
+      facts: [f1]
+    - text: Der Bundesrat will nur einen vollständigen Systemwechsel.
+      facts: [f3]
+    - text: Er will dann eine besondere Steuer für selbst genutzte Zweitliegenschaften.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande la suppression de la valeur locative pour le logement principal.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire prévoit de supprimer la valeur locative pour le logement principal destiné à l'usage personnel, mais pas pour les résidences secondaires.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, seul un changement de système général est envisageable s'agissant de l'imposition de la valeur locative.
+      facts: [f3]
+    - text: Il soutient la création d'une disposition constitutionnelle pour un impôt immobilier spécial sur les résidences secondaires occupées par leur propriétaire, à condition qu'un changement de système intégral soit effectué.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut supprimer la valeur locative pour le logement principal.
+      facts: [f1]
+    - text: Cela ne doit pas s'appliquer aux résidences secondaires.
+      facts: [f1]
+    - text: Le Conseil fédéral veut seulement un changement de système général.
+      facts: [f3]
+    - text: Il veut alors un impôt spécial pour les résidences secondaires occupées par leur propriétaire.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'abolizione del valore locativo per l'abitazione principale.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare prevede di abolire il valore locativo per l'abitazione principale nel caso di proprietà abitativa a uso proprio, ma non per le abitazioni secondarie.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, è convincente soltanto un cambiamento completo del sistema di imposizione del valore locativo.
+      facts: [f3]
+    - text: Il Consiglio federale appoggia la creazione di una disposizione costituzionale per un'imposta immobiliare speciale sulle abitazioni secondarie a uso proprio, nel caso in cui avvenga un cambiamento totale di sistema.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole abolire il valore locativo per l'abitazione principale.
+      facts: [f1]
+    - text: Questo non deve valere per le abitazioni secondarie.
+      facts: [f1]
+    - text: Il Consiglio federale vuole solo un cambiamento totale di sistema.
+      facts: [f3]
+    - text: Vuole quindi un'imposta speciale per le abitazioni secondarie a uso proprio.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative sieht vor, den Eigenmietwert für den Hauptwohnsitz bei selbstgenutztem Wohneigentum abzuschaffen, jedoch nicht für Zweitwohnungen.
+  quote: Bei selbstgenutztem Wohneigentum soll für den Hauptwohnsitz - nicht jedoch für Zweitwohnungen - ein genereller Systemwechsel bei der Wohneigentumsbesteuerung vollzogen und der Eigenmietwert abgeschafft werden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist nur ein vollständiger Systemwechsel bei der Besteuerung des Eigenmietwerts überzeugend.
+  quote: Aus Sicht des Bundesrats überzeugt nur ein vollständiger Systemwechsel bei der Besteuerung des Eigenmietwerts.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat unterstützt die Schaffung einer Verfassungsbestimmung für eine besondere Liegenschaftssteuer auf selbst genutzte Zweitliegenschaften, falls ein vollständiger Systemwechsel erfolgt.
+  quote: Er unterstützt deshalb das Vorhaben, mittels einer Verfassungsbestimmung die Möglichkeit zur Erhebung einer besonderen Liegenschaftssteuer auf selbst genutzte Zweitliegenschaften zu schaffen, sofern sich dieser vollständige Systemwechsel bei der Besteuerung des Eigenmietwerts durchsetzt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Das Parlament hat ein Bundesgesetz über den Systemwechsel bei der Wohneigentumsbesteuerung angenommen, welches die vollständige Abschaffung des Eigenmietwerts vorsieht.
+  quote: Im letzten Moment vollzog der Ständerat jedoch eine Kehrtwende und schloss sich schliesslich der von der Einigungskonferenz vorgeschlagenen Lösung eines vollständigen Systemwechsels an. Das Bundesgesetz über den Systemwechsel bei der Wohneigentumsbesteuerung wurde in der Schlussabstimmung vom 20. Dezember 2024 von beiden Räten angenommen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 57.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: b2c035069207
+    kindHashes:
+      teaser: f5cc8a3e3b4d
+      summary: 2e2c2345dec6
+      summaryEasy: 2bae9da89168
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5981
+      outputTokens: 2264
+      seconds: 35.9
+      calls: 3
+      chf: 0.010381
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«envisageable»: Der deutsche Satz sagt ''überzeugend'', nicht ''envisageable'' (möglich/denkbar). Ein Systemwechsel ist nicht nur ''envisageable'', sondern ''nur überzeugend'' – das ist stärker.'
+      kind: wording
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«à condition qu''un changement de système intégral soit effectué»: Der deutsche Satz sagt ''falls ein vollständiger Systemwechsel erfolgt'', was eine Bedingung ist. Die französische Übersetzung mit ''à condition que'' entspricht dem Sinne, aber der deutsche Satz sagt nicht ausdrücklich, dass der Bundesrat diese Bedingung stellt – ''falls'' ist neutraler. Doch ''à condition que'' impliziert stärker, dass dies die Voraussetzung des Bundesrats ist. Prüfung: ''falls'' = ''si'', nicht ''à condition que''. ''À condition que'' ist eine stärkere Bedingungsformulierung als ''falls''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«la creazione di una disposizione costituzionale»: Der deutsche Satz sagt nur ''die Schaffung einer Verfassungsbestimmung'', nicht ''die Schaffung einer Verfassungsbestimmung für eine besondere Liegenschaftssteuer'' – aber die Übersetzung fügt ''creazione'' hinzu, was im Deutschen nicht explizit steht. Nein, warte: ''Schaffung'' = ''creazione'' ist korrekt. Prüfung: Der deutsche Satz sagt ''Er unterstützt die Schaffung einer Verfassungsbestimmung für eine besondere Liegenschaftssteuer''. Die Übersetzung sagt ''appoggia la creazione di una disposizione costituzionale per un''imposta immobiliare speciale''. ''Disposizione costituzionale'' ist etwas anderes als ''Verfassungsbestimmung''? Nein, das ist korrekt. Aber: ''per un''imposta immobiliare speciale sulle abitazioni secondarie a uso proprio'' – im Deutschen steht ''für eine besondere Liegenschaftssteuer auf selbst genutzte Zweitliegenschaften''. ''Liegenschaftssteuer'' = ''imposta immobiliare''. Korrekt. Aber: Die Übersetzung sagt ''nel caso in cui avvenga un cambiamento totale di sistema'' – ''falls ein vollständiger Systemwechsel erfolgt''. ''Falls'' = ''nel caso in cui''. Korrekt. Hmm, aber ''disposizione costituzionale'' – im Deutschen ''Verfassungsbestimmung''. Ist das korrekt? Ja. Aber warte: ''appoggia'' = ''unterstützt''. Der deutsche Satz beginnt mit ''Er'', nicht ''Der Bundesrat''. Aber das ist kein Befund. Neuer Blick: Die Übersetzung sagt ''la creazione di una disposizione costituzionale'' – ''creazione'' für ''Schaffung'' ist korrekt. Aber: ''per un''imposta immobiliare speciale'' – ''für eine besondere Liegenschaftssteuer''. ''Imposta immobiliare'' ist ''Grundsteuer'' oder ''Liegenschaftssteuer''. Korrekt. Ich sehe keinen Befund mehr. Aber warte: ''sulle abitazioni secondarie a uso proprio'' – ''auf selbst genutzte Zweitliegenschaften''. ''A uso proprio'' = ''selbst genutzt''. Korrekt. ''nel caso in cui avvenga'' = ''falls ... erfolgt''. Korrekt. verdict: ok? Nein, Moment: ''disposizione costituzionale'' vs ''Verfassungsbestimmung''. In der Schweiz ist ''Verfassungsbestimmung'' = ''disposizione costituzionale''. Korrekt. Aber: Die Übersetzung hat ''creazione'' hinzugefügt, wo im Deutschen ''Schaffung'' steht. ''Schaffung'' = ''creazione''. Das ist keine Hinzufügung. verdict: ok. NEIN! Ich muss genauer hinsehen. Der deutsche Satz: ''Er unterstützt die Schaffung einer Verfassungsbestimmung für eine besondere Liegenschaftssteuer auf selbst genutzte Zweitliegenschaften, falls ein vollständiger Systemwechsel erfolgt.'' Die Übersetzung: ''Il Consiglio federale appoggia la creazione di una disposizione costituzionale per un''imposta immobiliare speciale sulle abitazioni secondarie a uso proprio, nel caso in cui avvenga un cambiamento totale di sistema.'' ''Appoggia'' = ''unterstützt''. ''Creazione'' = ''Schaffung''. ''Disposizione costituzionale'' = ''Verfassungsbestimmung''. ''Per'' = ''für''. ''Imposta immobiliare speciale'' = ''besondere Liegenschaftssteuer''. ''Sulle abitazioni secondarie a uso proprio'' = ''auf selbst genutzte Zweitliegenschaften''. ''Nel caso in cui avvenga'' = ''falls ... erfolgt''. ''Un cambiamento totale di sistema'' = ''ein vollständiger Systemwechsel''. Alles korrekt. verdict: ok.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das neue System soll möglichst haushaltneutral wirken, keine unzulässigen Disparitäten zwischen Mietern und Wohneigentümern schaffen und das Wohneigentum fördern.
+  quote: Dabei sind die gesetzlichen Grundlagen (DBG, StHG) so anzupassen, dass das neue System unter Berücksichtigung eines langfristigen Durchschnittszinses möglichst haushaltneutral wirkt, im Rahmen der verfassungsrechtlichen Vorgaben keine unzulässigen Disparitäten zwischen Mieterinnen und Mietern und Wohneigentümerinnen und Wohneigentümern entstehen und nach Massgabe der Verfassungsbestimmungen das Wohneigentum gefördert wird.
+  reason: Zitat hat 426 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:26+00:00'
+  fields: [title, initialSituation, submittedText]
+  hash: sha256:4c8bf58797def3a5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20170400
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12461
+    outputTokens: 1506
+    seconds: 24.2
+    calls: 4
+    chf: 0.003095
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

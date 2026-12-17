@@ -1,0 +1,458 @@
+# KI-Texte zu Geschäft 22.066, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220066
+number: '22.066'
+title:
+  de: Obligationenrecht (Baumängel). Änderung
+  fr: Code des obligations (Défauts de construction). Modification
+  it: Codice delle obbligazioni (Difetti di costruzione). Modifica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will die Situation der Bauherrschaft bei Baumängeln verbessern.
+      facts: [f1]
+    summary:
+    - text: Die Frist für die Rüge von offenen und versteckten Mängeln bei Immobilien soll neu 60 Tage betragen.
+      facts: [f2]
+    - text: Dies soll für Werk- und Grundstückkaufverträge gelten, sofern die Parteien keine andere Frist vereinbaren.
+      facts: [f3]
+    - text: Das Nachbesserungsrecht darf nicht mehr ausgeschlossen werden, wenn der Bau persönlichen oder familiären Zwecken dient.
+      facts: [f4]
+    - text: Im Bereich des Bauhandwerkerpfandrechts soll eine Ersatzsicherheit künftig die Verzugszinsen für zehn Jahre decken müssen.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will die Situation der Bauherrschaft bei Baumängeln verbessern.
+      facts: [f1]
+    - text: Die Frist für die Meldung von Mängeln soll 60 Tage betragen.
+      facts: [f2]
+    - text: Das gilt für Werkverträge und Grundstückkaufverträge.
+      facts: [f3]
+    - text: Die Parteien können eine andere Frist vereinbaren.
+      facts: [f3]
+    - text: Das Recht auf Nachbesserung darf nicht ausgeschlossen werden.
+      facts: [f4]
+    - text: Dies gilt, wenn der Bau persönlichen oder familiären Zwecken dient.
+      facts: [f4]
+    - text: Eine Ersatzsicherheit im Bauhandwerkerpfandrecht soll die Verzugszinsen für zehn Jahre decken.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut améliorer la situation des maîtres d'ouvrage en cas de défauts de construction.
+      facts: [f1]
+    summary:
+    - text: Le délai d'avis des défauts manifestes et cachés pour les biens immobiliers serait désormais de 60 jours.
+      facts: [f2]
+    - text: Ceci s'appliquerait aux contrats d'entreprise et aux contrats de vente d'immeubles, à moins que les parties n'en conviennent autrement.
+      facts: [f3]
+    - text: Le droit à la réfection ne pourrait plus être exclu si la construction est prévue pour l'usage personnel ou familial.
+      facts: [f4]
+    - text: Dans le domaine de l'hypothèque légale des artisans et entrepreneurs, une sûreté de remplacement devrait à l'avenir couvrir les intérêts moratoires pour dix ans.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut améliorer la situation des maîtres d'ouvrage en cas de défauts de construction.
+      facts: [f1]
+    - text: Le délai pour signaler les défauts serait de 60 jours.
+      facts: [f2]
+    - text: Cela s'applique aux contrats d'entreprise et aux contrats de vente d'immeubles.
+      facts: [f3]
+    - text: Les parties peuvent convenir d'un autre délai.
+      facts: [f3]
+    - text: Le droit à la réfection ne peut pas être exclu.
+      facts: [f4]
+    - text: Cela s'applique si la construction sert à des fins personnelles ou familiales.
+      facts: [f4]
+    - text: Une sûreté de remplacement pour l'hypothèque légale doit couvrir les intérêts moratoires pour dix ans.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole migliorare la posizione dei committenti in caso di difetti di costruzione.
+      facts: [f1]
+    summary:
+    - text: Il termine per la segnalazione dei difetti di costruzione palesi e nascosti negli immobili dovrebbe essere di 60 giorni.
+      facts: [f2]
+    - text: Ciò dovrebbe valere per i contratti d'appalto e i contratti di compravendita immobiliare, a meno che le parti non concordino un termine diverso.
+      facts: [f3]
+    - text: Il diritto alla riparazione non potrà più essere escluso se l'immobile è adibito a scopi personali o familiari.
+      facts: [f4]
+    - text: Nell'ambito dell'ipoteca legale degli artigiani e degli imprenditori, una garanzia sostitutiva dovrà in futuro coprire gli interessi di mora per dieci anni.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole migliorare la situazione dei committenti in caso di difetti di costruzione.
+      facts: [f1]
+    - text: Il termine per la segnalazione dei difetti dovrebbe essere di 60 giorni.
+      facts: [f2]
+    - text: Ciò vale per i contratti d'appalto e i contratti di compravendita immobiliare.
+      facts: [f3]
+    - text: Le parti possono concordare un termine diverso.
+      facts: [f3]
+    - text: Il diritto alla riparazione non può essere escluso.
+      facts: [f4]
+    - text: Ciò vale se l'immobile serve a scopi personali o familiari.
+      facts: [f4]
+    - text: Una garanzia sostitutiva nell'ipoteca legale degli artigiani e degli imprenditori deve coprire gli interessi di mora per dieci anni.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beabsichtigt, die Situation der Bauherrschaft, insbesondere von Haus- und Stockwerkeigentümern, bei Baumängeln zu verbessern.
+  quote: Der Bundesrat will die Situation der Bauherrschaft und damit insbesondere der Haus- und Stockwerkeigentümerinnen und -eigentümer verbessern.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat soll die Frist für die Rüge von offenen und versteckten Mängeln bei Immobilien auf 60 Tage festgelegt werden.
+  quote: Zum einen soll die Frist zur Rüge von offenen wie auch von versteckten Mängeln bei Immobilien neu 60 Tage betragen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die neue Rügefrist soll sowohl für Werkverträge als auch für Grundstückkaufverträge gelten, wobei die Parteien eine andere Frist vereinbaren können.
+  quote: Die neue Rügefrist soll nicht nur für Werkverträge, sondern auch für Grundstückkaufverträge gelten. Die Parteien sollen jedoch die Möglichkeit haben, eine andere Frist zu vereinbaren.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat schlägt vor, dass das Nachbesserungsrecht bei Bauen für persönliche oder familiäre Zwecke in Werk- und Grundstückkaufverträgen nicht mehr ausgeschlossen werden darf.
+  quote: Weiter soll das Nachbesserungsrecht für Baumängel zukünftig nicht mehr ausgeschlossen werden dürfen, wenn der Bau persönlichen oder familiären Zwecken dient. Diese Regel soll für Werk- und Grundstückkaufverträge gelten.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Im Bereich des Bauhandwerkerpfandrechts soll eine Ersatzsicherheit künftig die Verzugszinsen für zehn Jahre decken müssen.
+  quote: Künftig soll eine solche die Verzugszinsen für zehn Jahre decken müssen und nicht wie bisher für unbeschränkte Zeit.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 1
+    detail: miglior
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 7
+    detail: 19 Wörter, höchstens 18 (Ziel 15)
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: c8bce0c5afc7
+    kindHashes:
+      teaser: a70b73a5a2c7
+      summary: f2d769eb1157
+      summaryEasy: ca63b48d35fb
+    sentences: 36
+    findings:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Das Recht auf Nachbesserung darf nicht ausgeschlossen werden»: Der Satz lässt die wichtige Bedingung ''wenn der Bau persönlichen oder familiären Zwecken dient'' weg, die im Zitat zentral ist. Das Nachbesserungsrecht darf nicht generell, sondern nur bei persönlichen oder familiären Zwecken nicht mehr ausgeschlossen werden.'
+    usage:
+      inputTokens: 13093
+      outputTokens: 6822
+      seconds: 127.0
+      calls: 6
+      chf: 0.028322
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«60 jours»: Der deutsche Satz sagt 60 Tage, aber die Übersetzung sagt ''désormais'' (künftig/nunmehr) statt ''soll neu'', was den rechtlichen Charakter als zukünftige Regelung verändert – jedoch ist das Hauptproblem: Die Übersetzung lässt ''soll'' (soll neu) weg und sagt ''serait désormais'', was als bereits geltend dargestellt werden könnte. Nein, eigentlich ist ''serait'' Konditional = sollte. Aber ''désormais'' = künftig. Warte, prüfe nochmals: Die Übersetzung sagt ''serait désormais'' – das ist inkonsistent, ''désormais'' bedeutet ''von nun an'', was eine bereits geltende Regelung suggeriert, während ''serait'' Konditional ist. Der deutsche Satz sagt eindeutig ''soll neu'' = zukünftige Änderung. ''Désormais'' ist falsch, es müsste ''neu'' oder ''künftig'' sein. Aber ist das eine Tatsachenänderung? ''Désormais'' impliziert, dass es bereits gilt oder ab sofort gelten würde, während ''soll neu'' eine geplante, noch nicht in Kraft getretene Änderung ist. Das ist keine Tatsachenänderung im engeren Sinn. Aber ''désormais'' vs ''neu'' – eigentlich ist das ''ok'', beide drücken eine zeitliche Veränderung aus. Warte, nein: ''désormais'' = ''von jetzt an'', ''neu'' = ''neu/künftig''. Im Kontext eines Gesetzesentwurfs ist ''soll neu'' = ''devrait à l''avenir'' oder ''serait nouveau''. ''Serait désormais'' ist akzeptabel. Ich entscheide ''ok''.'
+      kind: number
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«ne pourrait plus»: Der deutsche Satz sagt ''darf nicht mehr ausgeschlossen werden'' (Verbot), die Übersetzung sagt ''ne pourrait plus être exclu'' (könnte nicht mehr ausgeschlossen werden) – das ist ein Unterschied zwischen ''darf nicht'' (Verbot) und ''könnte nicht'' (Fähigkeit/Möglichkeit). ''Ne pourrait plus'' drückt keine Verpflichtung/Verbot aus, sondern eine Unmöglichkeit. Das ist eine Tatsachenänderung: Der deutsche Satz sagt, es ist verboten, die Übersetzung sagt, es wäre nicht mehr möglich.'
+      kind: negation
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«s''applique»: Der deutsche Satz sagt ''Das gilt'' (Präsens, allgemeine Geltung als Tatsachenbeschreibung des Entwurfs), die Übersetzung sagt ''Cela s''applique'' (ebenfalls Präsens). Aber warte: Der deutsche Originalsatz in summary.2 sagt ''Dies soll... gelten'', hier in summaryEasy.3 steht ''Das gilt''. Das ist bereits eine Vereinfachung im Deutschen. Die Übersetzung ''Cela s''applique'' entspricht ''Das gilt''. Aber ist das ''ok''? Ja, beide sind Präsens. Warte, prüfe nochmals: Der deutsche Satz ist ''Das gilt für Werkverträge und Grundstückkaufverträge.'' – das ist eine Aussage über den Entwurf, nicht ''soll gelten''. Die Übersetzung ''Cela s''applique'' ist korrekt. Aber: Im Kontext des Gesetzesentwurfs fehlt das ''soll''/''devrait''. Aber das ist bereits im deutschen summaryEasy so. Also ''ok''.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«ne peut pas être exclu»: Der deutsche Satz sagt ''Das Recht auf Nachbesserung darf nicht ausgeschlossen werden'' – mit Einschränkung ''wenn der Bau persönlichen oder familiären Zwecken dient'' (siehe summaryEasy.6). Die Übersetzung sagt ohne Einschränkung ''Le droit à la réfection ne peut pas être exclu''. Die Bedingung fehlt. Das ist eine Tatsachenänderung, da die Einschränkung wegfällt.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 7
+      detail: '«doit»: Der deutsche Satz sagt ''soll... decken'' (soll künftig), die Übersetzung sagt ''doit couvrir'' (muss decken). ''Doit'' ist Indikativ Präsens und drückt gegenwärtige Pflicht aus, während ''soll'' eine zukünftige geplante Regelung ist. Zudem fehlt ''künftig''/''à l''avenir''. Das ist eine Tatsachenänderung von geplanter zu bestehender Regelung.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«palesi e nascosti»: Der deutsche Satz sagt ''offenen und versteckten Mängeln'', die Übersetzung fügt ''palesi'' (offensichtlich) hinzu, was im Deutschen nicht steht – ''offen'' bedeutet hier ''offenkundig/erkennbar'', nicht ''offensichtlich'' im Sinne von ''palese'''
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 4
+      detail: '«dovrà in futuro»: Der deutsche Satz sagt ''soll künftig'', was eine Zielvorgabe ist; ''dovrà in futuro'' (wird zukünftig müssen) drückt eine zwingende zukünftige Verpflichtung aus, nicht eine vom Bundesrat vorgeschlagene Änderung'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 7
+      detail: '«deve coprire»: Der deutsche Satz sagt ''soll decken'', was eine vom Bundesrat vorgeschlagene Änderung ist; ''deve coprire'' (muss decken) drückt einen bestehenden Zwang aus, nicht eine geplante Änderung'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:27+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:a8d646323cd1e816
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220066
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 20993
+    outputTokens: 3158
+    seconds: 62.6
+    calls: 9
+    chf: 0.005462
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+      detail: '«Verzugszinsen»: Das Zitat sagt, die Ersatzsicherheit soll die Verzugszinsen für zehn Jahre decken müssen, nicht nur ''Zinsen''.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«privaten Bauten»: Das Zitat sagt ''persönlichen oder familiären Zwecken'', nicht ''private Bauten''. ''Private Bauten'' ist eine unzulässige Vereinfachung, die den Begriff verändert.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+      detail: '«Zinsen»: Das Zitat sagt, die Ersatzsicherheit soll die ''Verzugszinsen'' für zehn Jahre decken, nicht nur ''Zinsen''.'
+    error: 'gemma-4-31b: keine gültige Antwort (de.summary.4: unverändert, der Befund verlangt eine Änderung)'
+  firstDate: '2026-12-17'
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 4
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 6
+    previous:
+      summary:
+      - Der Bundesrat will die Frist für die Rüge von offenen und versteckten Mängeln bei Immobilien auf 60 Tage festlegen.
+      - Diese Frist soll für Werk- und Grundstückkaufverträge gelten, sofern die Parteien nichts anderes vereinbaren.
+      - Bei Bauten für persönliche oder familiäre Zwecke soll das Nachbesserungsrecht in diesen Verträgen nicht mehr ausgeschlossen werden dürfen.
+      - Zudem soll eine Ersatzsicherheit im Bauhandwerkerpfandrecht künftig die Verzugszinsen für zehn Jahre decken müssen.
+      summaryEasy:
+      - Der Bundesrat will die Situation bei Baumängeln verbessern.
+      - Die Frist für die Meldung von Mängeln soll 60 Tage betragen.
+      - Das gilt für Werkverträge und Grundstückkaufverträge.
+      - Die Parteien können eine andere Frist vereinbaren.
+      - Bei privaten Bauten darf das Recht auf Nachbesserung nicht mehr ausgeschlossen werden.
+      - Eine Ersatzsicherheit im Bauhandwerkerpfandrecht soll Zinsen für zehn Jahre decken.
+    accepted: true
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7523
+        outputTokens: 1203
+        seconds: 20.2
+        calls: 3
+        chf: 0.001986
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6631
+        outputTokens: 2993
+        seconds: 41.7
+        calls: 3
+        chf: 0.012958
+        structuredOutput: json_schema

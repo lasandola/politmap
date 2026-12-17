@@ -1,0 +1,314 @@
+# KI-Texte zu Geschäft 23.4008, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234008
+number: '23.4008'
+title:
+  de: Einführung einer Regelung für Kronzeuginnen und Kronzeugen der Mafia
+  fr: Création d'une loi sur les repentis de la mafia
+  it: Introduzione di una norma sui pentiti di mafia
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Schaffung einer Regelung für Kronzeuginnen und Kronzeugen der Mafia.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht über die Schaffung einer Regelung für Kronzeuginnen und Kronzeugen der Mafia.
+      facts: [f1]
+    - text: Die Begründung führt an, dass eine solche Regelung nötig sei, da die organisierte Kriminalität in der Schweiz zunehme.
+      facts: [f3]
+    - text: Laut Bundesrat würde eine solche Regelung dem Grundgedanken der Rechtsgleichheit und des Schuldstrafrechts widersprechen und das Risiko der Irreführung der Justiz erhöhen.
+      facts: [f5, f6]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f4]
+    summaryEasy:
+    - text: Das Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um eine Regelung für Kronzeuginnen und Kronzeugen der Mafia.
+      facts: [f1]
+    - text: Laut Begründung nehme die organisierte Kriminalität in der Schweiz zu.
+      facts: [f3]
+    - text: Der Bundesrat sieht Risiken für die Justiz.
+      facts: [f6]
+    - text: Er beantragt die Ablehnung des Postulates.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le postulat demande un rapport au Conseil fédéral sur la création d'une loi sur les repentis de la mafia.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande un rapport au Conseil fédéral sur la création d'une loi sur les repentis de la mafia.
+      facts: [f1]
+    - text: Selon le développement, une telle réglementation serait nécessaire car la criminalité organisée augmente en Suisse.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, une telle réglementation contredirait le principe de l'égalité et l'esprit du droit pénal basé sur la faute et augmenterait le risque d'induire la justice en erreur.
+      facts: [f5, f6]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Le postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'une loi sur les repentis de la mafia.
+      facts: [f1]
+    - text: Selon le développement, la criminalité organisée augmente en Suisse.
+      facts: [f3]
+    - text: Le Conseil fédéral voit des risques pour la justice.
+      facts: [f6]
+    - text: Il propose le rejet du postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla creazione di una norma sui pentiti di mafia.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto sulla creazione di una norma sui pentiti di mafia.
+      facts: [f1]
+    - text: Secondo la motivazione, tale norma sarebbe necessaria poiché la criminalità organizzata in Svizzera è in aumento.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, una simile norma contraddirebbe il principio dell'uguaglianza giuridica e dello spirito del diritto penale basato sulla colpa, aumentando il rischio di sviamento della giustizia.
+      facts: [f5, f6]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda una norma sui pentiti di mafia.
+      facts: [f1]
+    - text: Secondo la motivazione, la criminalità organizzata in Svizzera aumenta.
+      facts: [f3]
+    - text: Il Consiglio federale vede dei rischi per la giustizia.
+      facts: [f6]
+    - text: Propone di respingere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll in einem Bericht die Schaffung einer Regelung für Kronzeuginnen und Kronzeugen der Mafia prüfen.
+  quote: Der Bundesrat wird beauftragt, in einem Bericht die Schaffung einer Regelung für Kronzeuginnen und Kronzeugen der Mafia zu prüfen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine solche Regelung nötig sei, da die organisierte Kriminalität in der Schweiz zunehme.
+  quote: Sie ist insofern nötig, als die organisierte Kriminalität in der Schweiz immer mehr an Boden gewinnt.
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine Kronzeugenregelung dem Grundgedanken der Rechtsgleichheit und des Schuldstrafrechts widersprechen.
+  quote: So würde eine Kronzeugenregelung den Grundgedanken der Rechtsgleichheit und des Schuldstrafrechts zuwiderlaufen.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht ein erhöhtes Risiko der Irreführung der Justiz bei einer solchen Regelung.
+  quote: 'Eine Kronzeugenregelung würde auch das Risiko der Irreführung der Justiz erhöhen: So fragt sich, wie sich erkennen lässt, ob die in Aussicht gestellten Informationen tatsächlich wahre Tatsachen wiedergeben.'
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: de
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.1, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 2
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 2
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 60e6161f5a03
+    kindHashes:
+      teaser: b94a4cce02bf
+      summary: f64754e33424
+      summaryEasy: b85c7084a1be
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5771
+      outputTokens: 1608
+      seconds: 13.5
+      calls: 3
+      chf: 0.008287
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«Le postulat demande un rapport au Conseil fédéral»: Der deutsche Satz sagt ''vom Bundesrat'', die Übersetzung lässt ''sur la création d''une loi sur les repentis de la mafia'' weg, was aber nicht falsch macht; jedoch fehlt der Inhalt des Berichts vollständig, was eine wesentliche Angabe ist'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«loi sur les repentis de la mafia»: Der deutsche Satz sagt ''Regelung'', die Übersetzung sagt ''loi'' (Gesetz), was spezifischer ist'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«dello spirito del diritto penale basato sulla colpa»: Der deutsche Satz sagt ''Schuldstrafrechts'', nicht ''diritto penale basato sulla colpa'' (strafrecht basiert auf Schuld); die Übersetzung fügt ''spirito'' (Geist) hinzu, was im Deutschen nicht steht.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«dei»: Der deutsche Satz sagt ''Risiken für die Justiz'', die Übersetzung sagt ''dei rischi'' (einige/verschiedene Risiken), was eine Einschränkung/eine bestimmte Menge hinzufügt, die im Deutschen nicht steht.'
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der geforderte Bericht soll unter anderem einen Vergleich mit Lösungen anderer Länder, insbesondere Italiens, enthalten.
+  quote: 'Der Bericht soll insbesondere folgende Elemente beinhalten: [...] einen Vergleich der von anderen Ländern gewählten Lösungen (insbesondere Italien);'
+  reason: Zitat steht nicht wörtlich im Feld
+- id: f7
+  field: response
+  lang: de
+  statement: Nach Ansicht des Bundesrats ist ein Vergleich mit Italien aufgrund unterschiedlicher sozioökonomischer und politischer Verhältnisse nicht zielführend.
+  quote: Schliesslich erscheint dem Bundesrat auch der Blick nach Italien für die Beurteilung nicht zielführend, ob auch in der Schweiz eine Kronzeugenregelung eingeführt werden soll. Zu stark unterscheiden sich Entstehung, sozioökonomische Bedingungen und politische Verhältnisse, aus beziehungsweise unter denen sich die Mafia in unserem südlichen Nachbarland entwickelte und heute bewegt, von jenen in der Schweiz.
+  reason: Zitat hat 408 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:21+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1b88b67ac002a5f7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234008
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11257
+    outputTokens: 1589
+    seconds: 29.1
+    calls: 5
+    chf: 0.002887
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

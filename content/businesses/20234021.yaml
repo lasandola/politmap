@@ -1,0 +1,379 @@
+# KI-Texte zu Geschäft 23.4021, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234021
+number: '23.4021'
+title:
+  de: Asylsuchende in Chiasso. Das Militär soll zur Unterstützung der Polizei und der Grenzwache eingesetzt werden, um die Sicherheit der Einwohnerinnen und Einwohner wiederherzustellen
+  fr: Requérants d'asile à Chiasso. Soutien de l'armée à la police et aux gardes-frontière en vue de garantir la sécurité des citoyens
+  it: Asilanti a Chiasso. Si attivi l'esercito in supporto alle forze di polizia e alle guardie di confine per ripristinare la sicurezza dei cittadini
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt mehr Ressourcen in Chiasso, um die Sicherheit der Bevölkerung zu verbessern.
+      facts: [f2]
+    summary:
+    - text: Die Motion fordert mehr Ressourcen, um die Sicherheit in Chiasso zu verbessern, Registrierungsverfahren zu beschleunigen und die Rücksendung abgelehnter Asylsuchender sicherzustellen.
+      facts: [f2]
+    - text: Zudem wird eine Anpassung der rechtlichen Rahmenbedingungen verlangt, damit Kantone Migranten bei Delikten sanktionieren können.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion will mehr Sicherheit in Chiasso.
+      facts: [f2]
+    - text: Es sollen mehr Ressourcen eingesetzt werden.
+      facts: [f2]
+    - text: Die Registrierung von Asylsuchenden soll schneller gehen.
+      facts: [f2]
+    - text: Abgelehnte Asylsuchende sollen konsequent zurückgesendet werden.
+      facts: [f2]
+    - text: Kantone sollen Migranten bei Delikten besser bestrafen können.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande plus de ressources à Chiasso pour améliorer la sécurité de la population.
+      facts: [f2]
+    summary:
+    - text: La motion demande plus de ressources pour améliorer la sécurité à Chiasso, accélérer les procédures d'enregistrement et garantir le renvoi des requérants d'asile dont la demande a été rejetée.
+      facts: [f2]
+    - text: Une adaptation du cadre juridique est également demandée pour que les cantons puissent sanctionner les migrants en cas d'infractions.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion veut plus de sécurité à Chiasso.
+      facts: [f2]
+    - text: Il faut utiliser plus de ressources.
+      facts: [f2]
+    - text: L'enregistrement des requérants d'asile doit être plus rapide.
+      facts: [f2]
+    - text: Les requérants dont la demande est rejetée doivent être renvoyés.
+      facts: [f2]
+    - text: Les cantons doivent mieux punir les migrants en cas d'infractions.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede più risorse a Chiasso per migliorare la sicurezza della popolazione.
+      facts: [f2]
+    summary:
+    - text: La mozione chiede più risorse per migliorare la sicurezza a Chiasso, accelerare le procedure di registrazione e garantire il rinvio dei richiedenti l'asilo con domanda rifiutata.
+      facts: [f2]
+    - text: Viene inoltre richiesta un'adeguamento del quadro giuridico affinché i Cantoni possano sanzionare i migranti in caso di reati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione vuole più sicurezza a Chiasso.
+      facts: [f2]
+    - text: Si chiede di impiegare più risorse.
+      facts: [f2]
+    - text: La registrazione dei richiedenti l'asilo deve essere più rapida.
+      facts: [f2]
+    - text: I richiedenti l'asilo respinti devono essere rinviati in modo conseguente.
+      facts: [f2]
+    - text: I Cantoni devono poter punire meglio i migranti per i reati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das geforderte Sicherheitsdispositiv soll unter anderem die Sicherheit in Chiasso verbessern, Registrierungsverfahren beschleunigen und die konsequente Rücksendung abgelehnter Asylsuchender sicherstellen.
+  quote: Die Sicherheit für die Bevölkerung in der Gemeinde Chiasso und in den am stärksten betroffenen Gebieten soll verbessert werden. 2. Es sollen mehr Ressourcen eingesetzt werden, damit die Registrierungsverfahren schneller durchgeführt werden können. 3. Asylsuchende, deren Gesuch abgelehnt wurde, sollen konsequent zurückgesendet werden.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es wird eine dringliche Anpassung der rechtlichen Rahmenbedingungen verlangt, damit Kantone Migranten bei Delikten sanktionieren können.
+  quote: Die rechtlichen Rahmenbedingungen sollen dringlich angepasst werden, damit die Kantone Migrantinnen und Migranten, die Delikte begehen, bestrafen und sanktionieren können.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Gewaltfälle und Diebstähle im Mendrisiotto und insbesondere in Chiasso mehr als verdoppelt worden seien.
+  quote: Im Mendrisiotto und insbesondere in der Gemeinde Chiasso haben sich die Fälle von Gewalt und die Diebstähle mehr als verdoppelt
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat wurde die Zusammenarbeit mit Polizeibehörden sowie die Kontrollen in und um die Bundesasylzentren im Kanton Tessin verstärkt.
+  quote: Aufgrund der angespannten Migrationslage hat das Staatssekretariat für Migration (SEM) insbesondere die Zusammenarbeit und den Informationsaustausch mit den kantonalen und kommunalen Polizeibehörden sowie die Kontrollen in und um die Bundesasylzentren (BAZ) im Kanton Tessin verstärkt.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat hält den aktuellen strafrechtlichen Rahmen auf Bundes- und Kantonsebene für ausreichend.
+  quote: Der Bundesrat erachtet den strafrechtlichen Rahmen auf Bundes- und Kantonsebene derzeit als ausreichend, da er unterschiedslos auf alle anwendbar ist.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 40.5, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: teaser
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: teaser
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 18ac7216d3ff
+    kindHashes:
+      teaser: 256fc8a35206
+      summary: 33448e7d387f
+      summaryEasy: 391e6428a739
+    sentences: 30
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«besser»: Das Zitat nennt ''bestrafen und sanktionieren''; der Satz sagt ''besser bestrafen können'', was eine nicht belegte Steigerung (''besser'') hinzufügt, die im Zitat nicht steht.'
+    usage:
+      inputTokens: 18305
+      outputTokens: 6064
+      seconds: 45.9
+      calls: 9
+      chf: 0.029175
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«également»: Der deutsche Satz sagt nicht ''zudem'' oder ''auch'', die Übersetzung fügt ''également'' hinzu.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«dont la demande est rejetée»: Der deutsche Satz sagt ''Abgelehnte Asylsuchende'', nicht explizit ''deren Antrag abgelehnt wurde'' – obwohl im Kontext gleichbedeutend, fügt die Übersetzung eine zusätzliche Relativsatz-Konstruktion hinzu, die im Deutschen nicht steht. Allerdings: ''abgelehnt'' = ''dont la demande est rejetée'' ist inhaltlich identisch. Prüfung: Der deutsche Satz enthält ''abgelehnte'' als Adjektiv, die französische Übersetzung macht daraus einen Relativsatz mit derselben Bedeutung. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«mieux»: Der deutsche Satz sagt ''besser bestrafen können'', die Übersetzung fügt ''mieux'' (besser) hinzu – aber ''besser'' steht auch im Deutschen. Warte: Der deutsche Satz ist ''Kantone sollen Migranten bei Delikten besser bestrafen können.'' Die Übersetzung sagt ''Les cantons doivent mieux punir les migrants en cas d''infractions.'' ''mieux'' = ''besser''. Das ist korrekt. Aber: ''pouvoir'' fehlt in der Übersetzung. Der deutsche Satz hat ''können'', die französische Übersetzung sagt ''doivent... punir'' statt ''doivent pouvoir punir''. Das ist ein Unterschied: ''sollen... können'' vs. ''doivent... punir''. Die Übersetzung lässt das ''können'' weg und macht daraus einen direkten Imperativ. Das ist eine neue Tatsache: Die Übersetzung sagt, Kantone müssen tatsächlich besser bestrafen, nicht nur die Möglichkeit dazu haben.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«doivent mieux punir»: Der deutsche Satz sagt ''sollen... besser bestrafen können'' (Möglichkeit, Fähigkeit), die Übersetzung sagt ''doivent mieux punir'' (sollen besser bestrafen, ohne ''können''). Das ''können'' fehlt, was den Sinn ändert: Es geht nicht mehr um die Ermöglichung, sondern um die Pflicht zur Bestrafung.'
+      kind: negation
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«meglio»: Der deutsche Satz sagt ''besser bestrafen können'' nicht; ''meglio'' (besser) ist eine Zusatzinformation, die im Deutschen nicht steht'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, ein Sicherheitsdispositiv zur Unterstützung des Kantons Tessin zu schaffen, wobei das Militär eingesetzt werden soll.
+  quote: Der Bundesrat wird beauftragt, dringlich ein Sicherheitsdispositiv zur Unterstützung des Kantons Tessin zu schaffen. [...] Um diese Ziele zu erreichen, soll der Bundesrat das Militär einsetzen.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:23+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e1ab3cf79373e9bf
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234021
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.canton
+    key: '1661020'
+    business: 20240318
+    de:
+      name: Tessin
+      abbreviation: TI
+    fr:
+      name: Tessin
+      abbreviation: TI
+    it:
+      name: Ticino
+      abbreviation: TI
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 25945
+    outputTokens: 2731
+    seconds: 49.9
+    calls: 10
+    chf: 0.006281
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Militäreinsatz»: Der Satz behauptet einen Militäreinsatz, aber das Zitat aus dem eingereichten Text erwähnt das Militär nicht; es spricht nur von ''mehr Ressourcen'' ohne Spezifizierung des Militärs.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«Einsatz des Militärs zur Unterstützung der Polizei und Grenzwache»: Der Satz behauptet den Einsatz des Militärs zur Unterstützung der Polizei und Grenzwache, aber das Zitat erwähnt das Militär nicht; es spricht nur von ''mehr Ressourcen''.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Das Militär soll die Polizei und die Grenzwache unterstützen»: Der Satz behauptet einen Militäreinsatz zur Unterstützung, aber das Zitat erwähnt das Militär nicht; es spricht nur von ''mehr Ressourcen''.'
+    previous:
+      de.teaser.1: Eine Motion verlangt den Militäreinsatz in Chiasso, um die Sicherheit der Einwohnerinnen und Einwohner wiederherzustellen.
+      de.summary.1: Die Motion fordert den Einsatz des Militärs zur Unterstützung der Polizei und Grenzwache, um die Sicherheit in Chiasso zu verbessern, Registrierungsverfahren zu beschleunigen und die Rücksendung abgelehnter Asylsuchender sicherzustellen.
+      de.summaryEasy.2: Das Militär soll die Polizei und die Grenzwache unterstützen.
+    changedSentences: 3
+    retranslated: [fr.teaser.1, fr.summary.1, fr.summaryEasy.2, it.teaser.1, it.summary.1, it.summaryEasy.2]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+    previous:
+      summaryEasy:
+      - Eine Motion will mehr Sicherheit in Chiasso.
+      - Es sollen mehr Ressourcen eingesetzt werden.
+      - Die Registrierung von Asylsuchenden soll schneller gehen.
+      - Abgelehnte Asylsuchende sollen konsequent zurückgesendet werden.
+      - Kantone sollen Migranten bei Delikten besser bestrafen können.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 7797
+        outputTokens: 673
+        seconds: 13.0
+        calls: 3
+        chf: 0.001829
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 6077
+        outputTokens: 2131
+        seconds: 14.3
+        calls: 3
+        chf: 0.010039
+        structuredOutput: json_schema

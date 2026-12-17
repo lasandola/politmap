@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 24.050, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240050
+number: '24.050'
+title:
+  de: IWF. Genehmigung der 16. Allgemeinen Quotenreform
+  fr: FMI. Approbation de la 16ème révision générale des quotes-parts
+  it: FMI. Approvazione della Sedicesima revisione generale delle quote
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat beantragt die Zustimmung zur Anpassung der Schweizer Beiträge an den Internationalen Währungsfonds.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt die Zustimmung zur Anpassung der Schweizer Beiträge an die Mittel des Internationalen Währungsfonds (IWF).
+      facts: [f1]
+    - text: Die Gouverneure des IWF haben beschlossen, die Quoten der Mitgliedstaaten und die Eigenmittel proportional um 50 Prozent zu erhöhen.
+      facts: [f2]
+    - text: Die Schweizer Quote wird voraussichtlich etwa 10 Milliarden Franken betragen, während der Quotenanteil bei 1,21 Prozent bleibt.
+      facts: [f3]
+    - text: Die Schweizerische Nationalbank stellt die Mittel ohne Garantie des Bundes bereit.
+      facts: [f5]
+    summaryEasy:
+    - text: Der Bundesrat will die Beiträge der Schweiz an den IWF anpassen.
+      facts: [f1]
+    - text: Der IWF erhöht die Quoten der Mitgliedstaaten um 50 Prozent.
+      facts: [f2]
+    - text: Die Schweizer Quote wird voraussichtlich etwa 10 Milliarden Franken betragen.
+      facts: [f3]
+    - text: Die Schweizerische Nationalbank stellt dieses Geld bereit.
+      facts: [f5]
+    - text: Der Bund gibt dafür keine Garantie.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral propose d'approuver l'adaptation des contributions de la Suisse au FMI.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose d'approuver l'adaptation des contributions de la Suisse aux ressources du Fonds monétaire international (FMI).
+      facts: [f1]
+    - text: Le Conseil des gouverneurs du FMI a décidé de relever proportionnellement de 50 % les quotes-parts des États membres et les fonds propres.
+      facts: [f2]
+    - text: La quote-part de la Suisse avoisinera vraisemblablement les 10 milliards de francs, tandis que la part relative restera à 1,21 %.
+      facts: [f3]
+    - text: La Banque nationale suisse fournit les moyens sans garantie de la Confédération.
+      facts: [f5]
+    summaryEasy:
+    - text: Le Conseil fédéral veut adapter les contributions de la Suisse au FMI.
+      facts: [f1]
+    - text: Le FMI augmente les quotes-parts des États membres de 50 %.
+      facts: [f2]
+    - text: La quote-part de la Suisse avoisinera vraisemblablement les 10 milliards de francs.
+      facts: [f3]
+    - text: La Banque nationale suisse fournit cet argent.
+      facts: [f5]
+    - text: La Confédération ne donne pas de garantie pour cela.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale chiede l'approvazione dell'adeguamento dei contributi della Svizzera al FMI.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale chiede l'approvazione dell'adeguamento dei contributi della Svizzera alle risorse del Fondo monetario internazionale (FMI).
+      facts: [f1]
+    - text: Il Consiglio dei governatori del FMI ha deciso di aumentare in maniera proporzionale le quote dei Paesi membri e i fondi propri del 50 per cento.
+      facts: [f2]
+    - text: La quota della Svizzera ammonterà probabilmente a circa 10 miliardi di franchi, mentre la partecipazione relativa rimarrà all'1,21 per cento.
+      facts: [f3]
+    - text: La Banca nazionale svizzera mette a disposizione le risorse senza garanzia della Confederazione.
+      facts: [f5]
+    summaryEasy:
+    - text: Il Consiglio federale vuole adeguare i contributi della Svizzera al FMI.
+      facts: [f1]
+    - text: Il FMI aumenta le quote dei Paesi membri del 50 per cento.
+      facts: [f2]
+    - text: La quota della Svizzera ammonterà probabilmente a circa 10 miliardi di franchi.
+      facts: [f3]
+    - text: La Banca nazionale svizzera mette a disposizione questo denaro.
+      facts: [f5]
+    - text: La Confederazione non fornisce alcuna garanzia.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament die Zustimmung zur Anpassung der Schweizer Beiträge an die Mittel des Internationalen Währungsfonds (IWF).
+  quote: Er beantragt dem Parlament, der entsprechenden Anpassung der Beiträge der Schweiz an die IWF-Mittel zuzustimmen.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Die Gouverneure des IWF haben beschlossen, die Quoten der Mitgliedstaaten und die Eigenmittel des IWF proportional um 50 Prozent zu erhöhen.
+  quote: Im Dezember 2023 haben die Gouverneurinnen und Gouverneure des IWF beschlossen, die Quoten der Mitgliedstaaten und damit die Eigenmittel des IWF proportional um 50 Prozent zu erhöhen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Schweizer Quote wird voraussichtlich etwa 10 Milliarden Franken betragen, während der Quotenanteil bei 1,21 Prozent bleibt.
+  quote: Neu wird die Schweizer Quote ca. 10 Milliarden Franken betragen, bei einem Quotenanteil von unverändert 1,21 Prozent.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Schweiz stellt dem IWF insgesamt rund 20 Milliarden Franken über die Quoten und die Neuen Kreditvereinbarungen zur Verfügung.
+  quote: Insgesamt wird die Schweiz dem IWF über die Quoten und die NKV weiterhin finanzielle Mittel im Umfang von rund 20 Milliarden Franken zur Verfügung stellen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Die Mittel werden durch die Schweizerische Nationalbank ohne Garantie des Bundes bereitgestellt.
+  quote: Diese Mittel werden durch die Schweizerische Nationalbank (SNB) ohne Garantie des Bundes bereitgestellt, sodass sich für den Bund weder aus der bestehenden Quote noch aus deren Erhöhung finanzielle Verpflichtungen ergeben.
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 612b8997df2d
+    kindHashes:
+      teaser: bd1ed265d93f
+      summary: 4af302a0d5bc
+      summaryEasy: 375c9b20b98b
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6118
+      outputTokens: 1894
+      seconds: 29.7
+      calls: 3
+      chf: 0.009353
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Le FMI»: Der deutsche Satz sagt, der IWF erhöht die Quoten; die Übersetzung sagt, der FMI erhöht die Quoten. Der IWF/FMI erhöht nicht selbst, sondern die Gouverneure des IWF haben beschlossen, die Quoten zu erhöhen. Der deutsche Satz in summaryEasy.2 ist bereits verkürzt gegenüber summary.2, aber ''Der IWF'' als Akteur ist im Deutschen gegeben.'
+      kind: actor
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«cet argent»: Der deutsche Satz sagt ''dieses Geld'', was sich auf die Mittel/Beiträge bezieht; ''cet argent'' ist keine Tatsachenänderung, sondern nur eine andere Formulierung. Warte – beide beziehen sich auf dasselbe. Nein, ''dieses Geld'' vs ''cet argent'' ist gleichbedeutend. Aber: Der deutsche Satz in summary.4 sagt ''die Mittel'', in summaryEasy.4 ''dieses Geld''. Die Übersetzung ist korrekt. Doch ''cet argent'' könnte als ''dieses Geld'' interpretiert werden. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«Il FMI aumenta»: Der deutsche Satz sagt, der IWF erhöht die Quoten, nicht dass der FMI es tut – aber eigentlich ist FMI = IWF. Korrektur: Der deutsche Satz sagt ''Der IWF erhöht'', die italienische Übersetzung sagt ''Il FMI aumenta''. Das ist derselbe Akteur. Aber: Der deutsche Originalsatz in summary.2 sagt ''Die Gouverneure des IWF haben beschlossen'', nicht ''Der IWF''. In summaryEasy.2 ist der deutsche Satz ''Der IWF erhöht'', also ist ''Il FMI'' korrekt. Warte, ich prüfe neu: In summaryEasy.2 steht deutsch ''Der IWF erhöht die Quoten'' und italienisch ''Il FMI aumenta le quote''. Das ist korrekt. Aber in summary.2 war der Akteur ''Die Gouverneure'', hier in summaryEasy.2 ist es ''Der IWF''. Das ist eine andere Aussage, aber der deutsche Satz ist eben anders. Für summaryEasy.2: deutsch ''Der IWF'', italienisch ''Il FMI'' – derselbe Akteur, korrekt.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:36+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:96f1c108bae7410f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240050
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121104'
+    business: 20260059
+    de:
+      name: Staatssekretariat für internationale Finanzfragen
+      abbreviation: SIF
+    fr:
+      name: Secrétariat d'État aux questions financières internationales
+      abbreviation: SFI
+    it:
+      name: Segreteria di Stato per le questioni finanziarie internazionali
+      abbreviation: SFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7824
+    outputTokens: 1490
+    seconds: 20.4
+    calls: 4
+    chf: 0.002161
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

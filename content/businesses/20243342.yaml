@@ -1,0 +1,254 @@
+# KI-Texte zu Geschäft 24.3342, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243342
+number: '24.3342'
+title:
+  de: Gewährleistung des Rechts, in der Freizeit nicht erreichbar zu sein
+  fr: Garantir le droit à l'indisponibilité pendant le temps libre
+  it: Garantire il diritto all'indisponibilità nel tempo libero
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert ein Recht für Arbeitnehmende, in ihrer Freizeit für den Arbeitgeber nicht erreichbar zu sein.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Änderung des Arbeitsgesetzes, um Arbeitnehmenden das Recht zu geben, in ihrer Freizeit nicht erreichbar zu sein. Der Bundesrat beantragt die Ablehnung.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Die Motion will eine Änderung des Arbeitsgesetzes.
+      facts: [f1]
+    - text: Arbeitnehmende sollen in ihrer Freizeit nicht erreichbar sein müssen.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande un droit pour les travailleurs de ne pas être joignables pendant leur temps libre.
+      facts: [f1]
+    summary:
+    - text: La motion demande une modification de la loi sur le travail afin de garantir aux travailleurs le droit de ne pas être joignables pendant leur temps libre. Le Conseil fédéral propose le rejet.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La motion veut modifier la loi sur le travail.
+      facts: [f1]
+    - text: Les travailleurs ne doivent pas être joignables pendant leur temps libre.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede un diritto per i lavoratori di non essere reperibili per il datore di lavoro nel tempo libero.
+      facts: [f1]
+    summary:
+    - text: La mozione richiede una modifica della legge sul lavoro per garantire ai lavoratori il diritto di non essere reperibili nel tempo libero. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: La mozione vuole una modifica della legge sul lavoro.
+      facts: [f1]
+    - text: I lavoratori non devono essere reperibili nel tempo libero.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung des Arbeitsgesetzes, um Arbeitnehmenden das Recht zu geben, in ihrer Freizeit für den Arbeitgeber nicht erreichbar zu sein.
+  quote: Der Bundesrat wird beauftragt, eine Änderung des Arbeitsgesetzes (ArG) auszuarbeiten, die für die Arbeitnehmenden das Recht vorsieht, in ihrer Freizeit (ausserhalb der Arbeitszeit) für den Arbeitgeber nicht erreichbar zu sein.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Grenze zwischen Privat- und Berufsleben durch Telearbeit zunehmend verschwimmt.
+  quote: Die Grenze zwischen Privat- und Berufsleben verschwimmt zunehmend, sodass es immer schwieriger wird, zur Ruhe zu kommen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung könnte die psychische Gesundheit der Arbeitnehmenden ohne ein solches Recht durch Stress oder Überlastung beeinträchtigt werden.
+  quote: Andernfalls könnte ihre Gesundheit, insbesondere ihre psychische Gesundheit, aufgrund von Stress, Überlastung, familiären Konflikten usw. beeinträchtigt werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat bestehen bereits ausreichende gesetzliche Schranken, wonach Arbeitnehmende während der Ruhezeit das Recht haben, nicht erreichbar zu sein.
+  quote: Demnach besteht während der Ruhezeit kein Anspruch des Arbeitgebers, die Arbeitnehmenden erreichen zu können, und diese haben das Recht, nicht erreichbar zu sein.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass die Erreichbarkeit im Rahmen einer bereits in Vorbereitung befindlichen Gesetzesrevision diskutiert werden sollte.
+  quote: Der Bundesrat ist der Meinung, dass die Frage der Erreichbarkeit im Rahmen dieser Revisionsarbeiten zu diskutieren ist, und es daher nicht angezeigt ist, ein paralleles Revisionsprojekt in Angriff zu nehmen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.8, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 839cb8bf0d01
+    kindHashes:
+      teaser: dcc951bb7870
+      summary: 12559f6d2e04
+      summaryEasy: 24a94b351d7e
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 4779
+      outputTokens: 638
+      seconds: 6.9
+      calls: 3
+      chf: 0.004781
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:92e6fa3bcd4e6ffa
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243342
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9596
+    outputTokens: 1082
+    seconds: 23.5
+    calls: 5
+    chf: 0.002352
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

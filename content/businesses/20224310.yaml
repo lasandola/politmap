@@ -1,0 +1,302 @@
+# KI-Texte zu Geschäft 22.4310, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224310
+number: '22.4310'
+title:
+  de: Stresstest für die Energiestrategie 2050 bei Schwankungen
+  fr: Stratégie énergétique 2050. Test de résistance en cas de fluctuations
+  it: Stress test della Strategia energetica 2050 in caso di fluttuazioni
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Stresstest für die Energiestrategie 2050 bei Schwankungen.
+      facts: [f2]
+    summary:
+    - text: Das Postulat verlangt einen Bericht über die Energiestrategie 2050, da Photovoltaik und Windkraft bis 2050 mehr als die Hälfte der Stromproduktion leisten sollen, aber erhebliche Schwankungen aufweisen.
+      facts: [f2]
+    - text: Laut Bundesrat werden Schwankungen von Produktion und Verbrauch in den Energieperspektiven 2050+ bereits durch eine stündliche Modellierung abgebildet.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f5]
+    summaryEasy:
+    - text: Ein Postulat fordert einen Bericht über die Energiestrategie 2050.
+      facts: [f2]
+    - text: Windkraft und Photovoltaik sollen bis 2050 mehr als die Hälfte des Stroms liefern.
+      facts: [f2]
+    - text: Diese Energiequellen schwanken aber stark.
+      facts: [f2]
+    - text: Der Bundesrat sagt, dass diese Schwankungen bereits abgebildet werden.
+      facts: [f3]
+    - text: Der Bundesrat will, dass das Postulat abgelehnt wird.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Un postulat demande un test de résistance pour la Stratégie énergétique 2050 en cas de fluctuations.
+      facts: [f2]
+    summary:
+    - text: Le postulat demande un rapport sur la Stratégie énergétique 2050, car le photovoltaïque et l'éolien doivent fournir plus de la moitié de la production d'électricité d'ici 2050, mais présentent des fluctuations considérables.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, les fluctuations de la production et de la consommation sont déjà représentées dans les Perspectives énergétiques 2050+ par une modélisation horaire.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulat demande un rapport sur la Stratégie énergétique 2050.
+      facts: [f2]
+    - text: L'éolien et le photovoltaïque doivent fournir plus de la moitié du courant d'ici 2050.
+      facts: [f2]
+    - text: Mais ces sources d'énergie fluctuent fortement.
+      facts: [f2]
+    - text: Le Conseil fédéral dit que ces fluctuations sont déjà prises en compte.
+      facts: [f3]
+    - text: Le Conseil fédéral veut que le postulat soit rejeté.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Un postulato chiede uno stress test della Strategia energetica 2050 in caso di fluttuazioni.
+      facts: [f2]
+    summary:
+    - text: Il postulato chiede un rapporto sulla Strategia energetica 2050, poiché il fotovoltaico e l'eolico dovrebbero garantire più della metà della produzione di elettricità entro il 2050, ma presentano fluttuazioni considerevoli.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, le fluttuazioni di produzione e consumo sono già rappresentate nelle Prospettive energetiche 2050+ attraverso una modellizzazione oraria.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f5]
+    summaryEasy:
+    - text: Un postulato chiede un rapporto sulla Strategia energetica 2050.
+      facts: [f2]
+    - text: Eolico e fotovoltaico devono fornire più della metà dell'elettricità entro il 2050.
+      facts: [f2]
+    - text: Queste fonti di energia però fluttuano molto.
+      facts: [f2]
+    - text: Il Consiglio federale afferma che queste fluttuazioni sono già rappresentate.
+      facts: [f3]
+    - text: Il Consiglio federale vuole che il postulato sia respinto.
+      facts: [f5]
+facts:
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Begründung führt an, dass Photovoltaik und Windkraft im Jahr 2050 mehr als die Hälfte der Stromproduktion leisten sollen, jedoch erhebliche Schwankungen aufweisen.
+  quote: Nun weisen Photovoltaik und Windkraft, welche im Jahr 2050 zusammen mehr als die halbe Stromproduktion leisten sollen, erhebliche Schwankungen auf.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden Schwankungen von Produktion und Verbrauch in den Energieperspektiven 2050+ bereits durch eine stündliche Modellierung der Stromnachfrage und -produktion abgebildet.
+  quote: Schwankungen der Produktion und des Verbrauchs werden in den Szenarien der EP 2050+ durch stündliche Modellierung der Stromnachfrage und -produktion abgebildet.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 20862a5d871d
+    kindHashes:
+      teaser: b1ecdfdc0a33
+      summary: 0ed57e88935b
+      summaryEasy: bb1b2e4d9405
+    sentences: 27
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Bericht über die Energiestrategie 2050»: Das Zitat beschreibt die Schwankungen bei erneuerbaren Energien, aber es steht weder im Zitat noch in den amtlichen Angaben, dass ein Bericht über die Energiestrategie 2050 gefordert wird. Der amtliche Titel spricht von einem ''Stresstest'', nicht von einem ''Bericht über die Energiestrategie 2050''.'
+    usage:
+      inputTokens: 17147
+      outputTokens: 4350
+      seconds: 60.2
+      calls: 9
+      chf: 0.023338
+      structuredOutput: json_schema
+    rounds: 2
+rejectedFacts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Urheberschaft des Postulats fordert eine Analyse stündlicher Energielücken im Zieljahr 2050 für die schlechtesten von 20 bzw. 50 Winterhalbjahren unter der Annahme blockierter Strom- und Gasimporte.
+  quote: Durch stochastische Fachexperten soll ein stochastisches Modell erstellt werden, welches mit den Angebots- und Nachfrageannahmen aus der Energiestrategie 2050 für das Zieljahr 2050 berechnet, wie gross die stündlichen Energielücken im schlechtesten von 20 respektive im schlechtesten von 50 Winterhalbjahren (den "Stressjahren") sind und wie häufig sie auftreten, unter der Annahme, dass im Winterhalbjahr sowohl Strom- wie Gasimporte blockiert sind.
+  reason: Zitat hat 450 Zeichen
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass das Bundesamt für Energie regelmässig systemische Analysen zur Stromversorgungssicherheit durchführt, welche auch ungünstige Wetterkonditionen und Einschränkungen bei Importmöglichkeiten berücksichtigen.
+  quote: Ergänzend zu den Energieperspektiven werden periodisch systemische Analysen (Stresstests) zur kurz-, mittel- und langfristigen Stromversorgungssicherheit durchgeführt (System Adequacy). Hier werden insbesondere auch ungünstige Wetterkonditionen (z.B. trockenes Jahr, Dunkelflaute) sowie verschiedene nationale und internationale Entwicklungen bezüglich Stromproduktion, -verbrauch und -austausch berücksichtigt.
+  reason: Zitat hat 411 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:31+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:764bb9a62f301fc5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224310
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121006'
+    business: 20260052
+    de:
+      name: Bundesamt für Energie
+      abbreviation: BFE
+    fr:
+      name: Office fédéral de l'énergie
+      abbreviation: OFEN
+    it:
+      name: Ufficio federale dell'energia
+      abbreviation: UFE
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 26616
+    outputTokens: 2344
+    seconds: 42.3
+    calls: 10
+    chf: 0.006261
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: '«berechnet»: Das Zitat sagt, Schwankungen werden ''durch stündliche Modellierung abgebildet'', nicht dass der Bundesrat sie ''berechnet''; ''abbilden'' und ''berechnen'' sind unterschiedliche Tätigkeiten.'
+    previous:
+      de.summaryEasy.4: Der Bundesrat sagt, dass er diese Schwankungen bereits berechnet.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.4, it.summaryEasy.4]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Ein Postulat fordert einen Bericht über die Energiestrategie 2050.
+      - Windkraft und Photovoltaik sollen bis 2050 mehr als die Hälfte des Stroms liefern.
+      - Diese Energiequellen schwanken aber stark.
+      - Der Bundesrat sagt, dass diese Schwankungen bereits abgebildet werden.
+      - Der Bundesrat will, dass das Postulat abgelehnt wird.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 8155
+        outputTokens: 624
+        seconds: 12.5
+        calls: 3
+        chf: 0.001881
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5688
+        outputTokens: 1594
+        seconds: 21.5
+        calls: 3
+        chf: 0.008195
+        structuredOutput: json_schema

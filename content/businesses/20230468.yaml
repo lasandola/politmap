@@ -1,0 +1,454 @@
+# KI-Texte zu Geschäft 23.468, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230468
+number: '23.468'
+title:
+  de: Einreiseabgabe für Ausländerinnen und Ausländer
+  fr: Taxe d'entrée sur le territoire suisse pour les étrangers
+  it: Tassa di entrata per gli stranieri
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Einführung einer Einreiseabgabe für Ausländerinnen und Ausländer.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Verfassungsänderung, um von volljährigen Ausländerinnen und Ausländern pro Einreise pauschal fünfundzwanzig Franken zu erheben.
+      facts: [f1, f2]
+    - text: Die Einnahmen sollen der Alters- und Hinterlassenenversicherung zugutekommen.
+      facts: [f3]
+    - text: Ausgenommen sind Grenzgänger sowie Personen mit Wohnsitz innerhalb eines dreissig-Kilometer-Radius von der Grenze.
+      facts: [f4]
+    - text: Laut Begründung würde die Abgabe Transitverkehr und Overtourism in Tourismus-Hotspots reduzieren.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Gebühr für Ausländer.
+      facts: [f1]
+    - text: Volljährige Ausländer sollen bei jeder Einreise fünfundzwanzig Franken bezahlen.
+      facts: [f2]
+    - text: Das Geld soll in die Alters- und Hinterlassenenversicherung fliessen.
+      facts: [f3]
+    - text: Grenzgänger und Personen in einem dreissig-Kilometer-Radius zur Grenze zahlen nicht.
+      facts: [f4]
+    - text: Laut Begründung soll dies den Transitverkehr und Overtourism reduzieren.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'introduction d'une taxe d'entrée pour les étrangers.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une modification de la Constitution pour prélever une taxe forfaitaire de 25 francs par entrée auprès des étrangers majeurs.
+      facts: [f1, f2]
+    - text: Le produit doit bénéficier à l'assurance-vieillesse et survivants.
+      facts: [f3]
+    - text: Sont exemptés les frontaliers ainsi que les personnes ayant leur domicile dans un rayon de 30 kilomètres de la frontière.
+      facts: [f4]
+    - text: Selon le développement, la taxe réduirait le trafic de transit et le surtourisme dans les hauts lieux touristiques.
+      facts: [f6]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle taxe pour les étrangers.
+      facts: [f1]
+    - text: Les étrangers majeurs doivent payer 25 francs à chaque entrée.
+      facts: [f2]
+    - text: L'argent doit aller à l'assurance-vieillesse et survivants.
+      facts: [f3]
+    - text: Les frontaliers et les personnes à 30 kilomètres de la frontière ne paient pas.
+      facts: [f4]
+    - text: Selon le développement, cela doit réduire le trafic de transit et le surtourisme.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'introduzione di una tassa di entrata per gli stranieri.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede una modifica della Costituzione federale per riscuotere dai cittadini stranieri maggiorenni una tassa forfettaria di venticinque franchi per ogni entrata.
+      facts: [f1, f2]
+    - text: Il prodotto della tassa è destinato all'assicurazione per la vecchiaia e i superstiti.
+      facts: [f3]
+    - text: Sono esenti i frontalieri e le persone che risiedono entro un raggio di trenta chilometri dal confine.
+      facts: [f4]
+    - text: Secondo la motivazione, la tassa ridurrebbe il traffico di transito e l'overtourism nelle località turistiche.
+      facts: [f6]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova tassa per gli stranieri.
+      facts: [f1]
+    - text: Gli stranieri maggiorenni devono pagare venticinque franchi per ogni entrata.
+      facts: [f2]
+    - text: Il denaro deve andare all'assicurazione per la vecchiaia e i superstiti.
+      facts: [f3]
+    - text: I frontalieri e chi vive entro trenta chilometri dal confine non pagano.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò deve ridurre il traffico di transito e l'overtourism.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert die Einführung einer Einreiseabgabe für Ausländerinnen und Ausländer durch eine Änderung der Bundesverfassung.
+  quote: Die Bundesversammlung wird eingeladen, durch Änderung der Bundesverfassung die Einführung einer Einreiseabgabe für Ausländerinnen und Ausländer umzusetzen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Volljährige Ausländerinnen und Ausländer sollen bei jeder Einreise in die Schweiz eine pauschale Abgabe von 25 Franken bezahlen.
+  quote: Der Bund erhebt von volljährigen Ausländerinnen und Ausländern, die in die Schweiz einreisen, pauschal pro Einreise eine Abgabe von fünfundzwanzig Franken unabhängig vom Kostenanlastungsprinzip.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Einnahmen aus der Einreiseabgabe sollen der Alters- und Hinterlassenenversicherung zugutekommen.
+  quote: Der Ertrag fliesst in die Alters- und Hinterlassenenversicherung.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Grenzgänger sowie Personen mit Wohnsitz innerhalb eines Radius von 30 Kilometern zur Grenze sind von der Abgabe ausgenommen.
+  quote: Von der Einreiseabgabe ausgenommen sind Grenzgängerinnen und Grenzgänger und Ausländerinnen und Ausländer, die ihren Wohnsitz innerhalb eines dreissig-Kilometer-Radius von der Schweizer Grenze haben.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Sollte der Bundesrat die Abgabe für unvereinbar mit einem internationalen Abkommen halten, muss er dieses neu verhandeln oder nach einem Jahr kündigen.
+  quote: Erachtet der Bundesrat Art. 133a als unvereinbar mit einem internationalen Abkommen, verhandelt er die entsprechenden Bestimmungen dieses Abkommens neu. Gelingt dies innerhalb eines Jahres seit Annahme von Art. 133a durch Volk und Stände nicht, kündigt die Schweiz dieses Abkommen auf den nächstmöglichen Termin.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Abgabe dazu beitragen würde, Transitverkehr und Overtourism in Tourismus-Hotspots zu reduzieren.
+  quote: Eine solche Abgabe für volljährige Ausländerinnen und Ausländer würde zu weniger Transitverkehr als auch zu weniger Overtourism in den Tourismus-Hotspots führen.
+checks:
+  status: fail
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 30.9, Richtwert 60
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: 'Zahl ohne Beleg: 25'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: 'Zahl ohne Beleg: 30'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 'Zahl ohne Beleg: 25'
+  - check: number_not_in_quotes
+    level: fail
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 'Zahl ohne Beleg: 30'
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.2, Richtwert 60
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summary
+    detail: 'nur de: [], nur fr: [''25'', ''30'']'
+  - check: numbers_differ_between_languages
+    level: fail
+    lang: fr
+    text: summaryEasy
+    detail: 'nur de: [], nur fr: [''25'', ''30'']'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 7b0e5e6b6c9d
+    kindHashes:
+      teaser: 4b613d544667
+      summary: a6aa4bd163a8
+      summaryEasy: 79e956b0dd8a
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6220
+      outputTokens: 1356
+      seconds: 22.4
+      calls: 3
+      chf: 0.0078
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«devono pagare»: Der deutsche Satz sagt «sollen bezahlen» (Zukunft/Möglichkeit), die Übersetzung sagt «devono pagare» (müssen zahlen/Verpflichtung), was den modus verändert.'
+      kind: negation
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:97e52d0a512db8ed
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230468
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661012'
+    business: 20220310
+    de:
+      name: Luzern
+      abbreviation: LU
+    fr:
+      name: Lucerne
+      abbreviation: LU
+    it:
+      name: Lucerna
+      abbreviation: LU
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17393
+    outputTokens: 2514
+    seconds: 41.3
+    calls: 7
+    chf: 0.004484
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 1
+      detail: 'Zahl ohne Beleg: 25'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: 'Zahl ohne Beleg: 30'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 25'
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: 'Zahl ohne Beleg: 30'
+    changedSentences: 4
+  translation:
+    from: de
+    languages: [fr, it]
+    correction:
+      before:
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 1
+        detail: 'Zahl ohne Beleg: 25'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summary
+        sentence: 3
+        detail: 'Zahl ohne Beleg: 30'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 2
+        detail: 'Zahl ohne Beleg: 25'
+      - check: number_not_in_quotes
+        level: fail
+        lang: fr
+        text: summaryEasy
+        sentence: 4
+        detail: 'Zahl ohne Beleg: 30'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summary
+        detail: 'nur de: [], nur fr: [''25'', ''30'']'
+      - check: numbers_differ_between_languages
+        level: fail
+        lang: fr
+        text: summaryEasy
+        detail: 'nur de: [], nur fr: [''25'', ''30'']'
+      sentences: [fr.summary.1, fr.summary.2, fr.summary.3, fr.summary.4, fr.summaryEasy.1, fr.summaryEasy.2, fr.summaryEasy.3, fr.summaryEasy.4, fr.summaryEasy.5]
+      changedSentences: 2
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summary, summaryEasy]
+    before:
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 1
+    - check: number_not_in_quotes
+      lang: fr
+      text: summary
+      sentence: 3
+    - check: number_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+    - check: number_not_in_quotes
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summary
+    - check: numbers_differ_between_languages
+      lang: fr
+      text: summaryEasy
+    previous:
+      summary:
+      - Die parlamentarische Initiative fordert eine Verfassungsänderung, um von volljährigen Ausländerinnen und Ausländern pro Einreise pauschal fünfundzwanzig Franken zu erheben.
+      - Die Einnahmen sollen der Alters- und Hinterlassenenversicherung zugutekommen.
+      - Ausgenommen sind Grenzgänger sowie Personen mit Wohnsitz innerhalb eines dreissig-Kilometer-Radius von der Grenze.
+      - Laut Begründung würde die Abgabe Transitverkehr und Overtourism in Tourismus-Hotspots reduzieren.
+      summaryEasy:
+      - Eine parlamentarische Initiative will eine neue Gebühr für Ausländer.
+      - Volljährige Ausländer sollen bei jeder Einreise fünfundzwanzig Franken bezahlen.
+      - Das Geld soll in die Alters- und Hinterlassenenversicherung fliessen.
+      - Grenzgänger und Personen in einem dreissig-Kilometer-Radius zur Grenze zahlen nicht.
+      - Laut Begründung soll dies den Transitverkehr und Overtourism reduzieren.
+    stopped: deutsche Fassung mit Befund fail in summary, summaryEasy
+    accepted: false
+    released: [teaser]
+    usage:
+      writer:
+        inputTokens: 2144
+        outputTokens: 344
+        seconds: 5.9
+        calls: 1
+        chf: 0.000566
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

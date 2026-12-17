@@ -1,0 +1,300 @@
+# KI-Texte zu Geschäft 24.3720, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243720
+number: '24.3720'
+title:
+  de: Die Patrouille Suisse ist kein Hobby, sie stärkt die Verteidigungsfähigkeit der Schweiz
+  fr: La Patrouille Suisse n’est pas un simple hobby, elle participe à la capacité de défense de notre pays
+  it: La Patrouille Suisse non è un hobby, rafforza la capacità di difesa della Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Patrouille Suisse als Jet-Team beibehält.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Patrouille Suisse als Jet-Team erhält.
+      facts: [f1]
+    - text: Laut Begründung präsentiert das Team die Einsatzbereitschaft der Schweizer Armee und trägt zur Verteidigungsfähigkeit bei.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da der F-5 Tiger veraltet sei und keine militärische Eignung mehr besitze.
+      facts: [f8, f4]
+    summaryEasy:
+    - text: Eine Motion verlangt, dass es die Patrouille Suisse als Jet-Team weiter gibt.
+      facts: [f1]
+    - text: Laut Begründung zeigt das Team die Einsatzbereitschaft der Armee.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f8]
+    - text: Laut Bundesrat ist das Flugzeug F-5 Tiger veraltet.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral maintienne la Patrouille Suisse en tant que formation de jets.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral maintienne la Patrouille Suisse en tant que formation de jets.
+      facts: [f1]
+    - text: Selon le développement, l'équipe présente la disponibilité opérationnelle de l'Armée suisse et contribue à la capacité de défense.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car le F-5 Tiger serait obsolète et ne posséderait plus d'aptitude militaire.
+      facts: [f8, f4]
+    summaryEasy:
+    - text: Une motion demande de maintenir la Patrouille Suisse comme équipe de jets.
+      facts: [f1]
+    - text: Selon le développement, l'équipe montre la disponibilité de l'armée.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f8]
+    - text: Selon le Conseil fédéral, l'avion F-5 Tiger est obsolète.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale mantenga la Patrouille Suisse come team di jet.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale mantenga la Patrouille Suisse come team di jet.
+      facts: [f1]
+    - text: Secondo la motivazione, il team presenta la prontezza all'impiego dell'Esercito svizzero e contribuisce alla capacità di difesa.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché l'F-5 Tiger sarebbe obsoleto e non possedesse più idoneità militare.
+      facts: [f8, f4]
+    summaryEasy:
+    - text: Una mozione chiede di mantenere la Patrouille Suisse come team di jet.
+      facts: [f1]
+    - text: Secondo la motivazione, il team mostra la prontezza all'impiego dell'esercito.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f8]
+    - text: Secondo il Consiglio federale, l'aereo F-5 Tiger è obsoleto.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Patrouille Suisse als Jet-Team beibehalten.
+  quote: Der Bundesrat wird beauftragt, die Patrouille Suisse als Jet-Team zu erhalten.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Patrouille Suisse durch ihre Vorführungen die Einsatzbereitschaft der Schweizer Armee präsentiert.
+  quote: Mit ihren Vorführungen, geflogen in sechs überschallfähigen Kampfflugzeugen, präsentiert die Patrouille Suisse die Leistungsfähigkeit, die Präzision und die Einsatzbereitschaft der Schweizer Armee.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung tragen die F-5 Tiger zur Verteidigungsfähigkeit der Schweiz und zur Abschreckung bei.
+  quote: Deshalb ist der Betrieb einer minimalen Anzahl Tiger F-5 kein Luxus, sondern ein Beitrag zur Verteidigungsfähigkeit der Schweiz und ein Beitrag zur Dissuasion.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist der F-5 Tiger veraltet und besitzt keine militärische Eignung mehr für den Luftraumschutz oder den Luftpolizeidienst bei Nacht und schlechtem Wetter.
+  quote: 'Der F-5 TIGER ist in jeder Hinsicht veraltet: Seit einem Jahrzehnt ist weder die militärische Eignung für den Schutz des Luftraums noch für den Luftpolizeidienst bei Nacht und schlechtem Wetter gegeben.'
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass die jährlichen Betriebskosten für Unterhalt, Treibstoff und Personal etwa 40 Millionen Franken betragen.
+  quote: Jährlich fallen Betriebskosten für Unterhalt, Treibstoff und Personal von etwa 40 Millionen Franken an.
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat wäre für den Weiterbetrieb von 12 Flugzeugen nach 2027 eine Investition zwischen 9 und 15 Millionen Franken für Avionik und Schleudersitze erforderlich.
+  quote: Nach 2027 wird für den Weiterbetrieb von 12 Flugzeugen eine Investition für Schleudersitze und Avionik zwischen 9 und 15 Millionen Franken nötig.
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat schätzt die Kosten für einen Weiterbetrieb des F-5 im bisherigen Rahmen für die nächsten 10 Jahre auf knapp eine halbe Milliarde Franken.
+  quote: Die Kosten für einen Weiterbetrieb des F-5 im bisherigen Rahmen für die nächsten 10 Jahre dürften sich auf etwas unter einer halben Milliarde Franken belaufen.
+- id: f8
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: d380fac0850e
+    kindHashes:
+      teaser: 2ebe424e0c09
+      summary: 91f8cb43ba21
+      summaryEasy: 247b2151dd81
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5622
+      outputTokens: 3005
+      seconds: 32.3
+      calls: 3
+      chf: 0.012388
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«disponibilité de l''armée»: Der deutsche Satz sagt ''Einsatzbereitschaft der Armee'', die Übersetzung sagt nur ''disponibilité de l''armée'' ohne ''opérationnelle'', was ''Verfügbarkeit der Armee'' bedeutet – ein anderer Begriff mit anderer Bedeutung'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«mantenga»: Der deutsche Satz sagt ''erhält'' (bekommt/erhält), nicht ''beibehält'' (beibehält).'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«svizzero»: Der deutsche Satz sagt ''Schweizer Armee'', die Übersetzung sagt ''Esercito svizzero'' – dies ist korrekt, aber die Übersetzung fügt explizit ''svizzero'' hinzu, wo im Deutschen ''Schweizer'' steht. Warte – ''Schweizer'' ist im Deutschen enthalten. Nein, das ist korrekt. Prüfung: ''prontezza all''impiego'' vs ''Einsatzbereitschaft'' – ''prontezza all''impiego'' ist ''Einsatzbereitschaft''. Aber ''l''Esercito svizzero'' – im Deutschen steht ''der Schweizer Armee''. ''Armee'' = ''Esercito''. ''Schweizer'' = ''svizzero''. Das ist korrekt. Aber warte: ''presenta'' vs ''präsentiert'' – ''presenta'' kann ''präsentiert'' oder ''stellt dar'' bedeuten. Im Kontext ''präsentiert die Einsatzbereitschaft'' – ''presenta'' ist korrekt. Aber ''prontezza all''impiego'' = ''Einsatzbereitschaft''. Hmm, aber ''presenta'' vs ''präsentiert'' – das ist gleich. Warte, ich muss nochmals prüfen: ''contribuisce alla capacità di difesa'' – im Deutschen steht ''trägt zur Verteidigungsfähigkeit bei''. Das ist korrekt. Aber ''presenta'' – im Deutschen ''präsentiert''. ''Presenta'' = ''präsentiert''. Alles ok? Nein, warte: ''prontezza all''impiego'' – ''impiego'' = ''Einsatz'', ''prontezza'' = ''Bereitschaft''. Das ist korrekt. Aber im Deutschen steht ''Einsatzbereitschaft'' als ein Wort. Hmm, eigentlich scheint alles ok. Aber warte – ''presenta'' kann auch ''stellt dar'' heissen, was in diesem Kontext fast gleichbedeutend ist. Ich denke, das ist ok. Nein, Moment – ich sehe: ''il team presenta la prontezza all''impiego'' – ''präsentiert die Einsatzbereitschaft''. Aber ''presenta'' im Italienischen kann auch ''stellt vor'' oder ''zeigt'' bedeuten. Im militärischen Kontext ''präsentieren'' ist aber korrekt. Ich ändere zu ok. Warte, nein – ich muss genauer hinsehen. ''Laut Begründung'' = ''Secondo la motivazione''. ''präsentiert'' = ''presenta''. ''die Einsatzbereitschaft'' = ''la prontezza all''impiego''. ''der Schweizer Armee'' = ''dell''Esercito svizzero''. ''trägt bei'' = ''contribuisce''. ''zur Verteidigungsfähigkeit'' = ''alla capacità di difesa''. Alles korrekt. Verdict: ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«non possedesse»: Der deutsche Satz sagt ''veraltet sei und keine militärische Eignung mehr besitze'' (Konjunktiv I der indirekten Rede). Die Übersetzung sagt ''sarebbe obsoleto e non possedesse più idoneità militare'' – ''sarebbe'' ist Konditional, nicht Konjunktiv zur Wiedergabe indirekter Rede. ''Non possedesse'' ist Konjunktiv Imperfekt. Aber ''sarebbe obsoleto'' ist Konditional und nicht Konjunktiv. Der deutsche Satz verwendet Konjunktiv I (''sei'', ''besitze'') für indirekte Rede. Die Übersetzung mischt Konditional (''sarebbe'') und Konjunktiv (''possedesse''). Das ist in der italienischen Grammatik für indirekte Rede unüblich – normalerweise würde man ''sia obsoleto'' und ''non possieda'' verwenden. Aber ändert das eine Tatsache? ''Sarebbe obsoleto'' impliziert eher eine Vermutung oder Bedingung als eine wiedergegebene Aussage. Das ist ein Modus-Unterschied, der die Tatsachenwiedergabe verändert. Der Bundesrat sagt es als Tatsache (in indirekter Rede), die Übersetzung macht daraus eine Vermutung. Das ist ''new_fact'' oder ''contradiction''? Es ist keine neue Tatsache, aber eine veränderte Darstellung der Tatsachenbehauptung. Ich denke, das ist ''wording'' oder ''contradiction''. Warte, die Anweisung sagt: ''anderer Modus'' ist kein Befund. ''Stil, Zeitform oder Modus'' sind kein Befund. Also ok. Aber warte – ''non possedesse'' ist Konjunktiv, der deutsche Satz hat ''besitze'' (Konjunktiv). ''Sarebbe'' vs ''sei'' – beides sind verschiedene Modi, aber laut Anweisung ist Modus kein Befund. Also ok. Aber Moment – ''possedesse'' ist Konjunktiv Imperfekt, ''besitze'' ist Konjunktiv Präsens. Das ist Zeitform, auch kein Befund. Also ok? Nein, warte – ich muss nochmals prüfen. ''Der F-5 Tiger veraltet sei'' – ''l''F-5 Tiger sarebbe obsoleto''. ''Sarebbe'' ist Konditional, nicht Konjunktiv. Im Italienischen wird für indirekte Rede normalerweise der Congiuntivo verwendet, nicht der Condizionale. ''Sarebbe'' bedeutet ''wäre'' im Sinne von ''würde sein'', was eine andere Nuance ist. Aber laut Anweisung ist Modus kein Befund. Hmm. Ich bleibe bei ok für Modus. Aber warte – gibt es einen inhaltlichen Unterschied? ''Non possedesse più idoneità militare'' – ''keine militärische Eignung mehr besitze''. Das ist korrekt. ''Propone di respingere'' – ''beantragt die Ablehnung''. Korrekt. ''Poiché'' – ''da''. Korrekt. Ich denke, es ist ok, trotz der Modus-Abweichung, da Modus explizit ausgenommen ist. Verdict: ok. Nein, Moment – ich muss nochmals lesen. Die Anweisung sagt: ''anderer Satzbau, Stil, Zeitform oder Modus («doit» oder «devrait» für «soll»), amtliche Bezeichnungen und Abkürzungen aus den amtlichen Angaben oder der Begriffsliste sind kein Befund.'' Also ist Modus kein Befund. Aber ''sarebbe'' vs ''sei'' – ist das nur Modus? Ja, Konditional vs Konjunktiv. Kein Befund. Ok.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«esercito»: Der deutsche Satz sagt ''der Armee'', die Übersetzung sagt ''dell''esercito'' (des Heeres). ''Armee'' umfasst in der Schweiz auch die Luftwaffe und die Marine, ''Esercito'' ist nur das Landheer. Das ist ein anderer Akteur/Begriff.'
+      kind: actor
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:48+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f9bbbb144ea0876f
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243720
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11787
+    outputTokens: 1547
+    seconds: 21.2
+    calls: 5
+    chf: 0.002976
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

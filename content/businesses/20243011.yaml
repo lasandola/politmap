@@ -1,0 +1,277 @@
+# KI-Texte zu Geschäft 24.3011, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243011
+number: '24.3011'
+title:
+  de: Die Chance der UEFA Women's EURO 2025 nachhaltig nutzen
+  fr: Utiliser durablement les chances qu'offre l'Euro féminin de l'UEFA 2025
+  it: Sfruttare in modo sostenibile le opportunità offerte dall'UEFA Women's EURO 2025
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert eine Unterstützung der UEFA Women's EURO 2025 mit 15 Millionen Franken.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die UEFA Women's EURO 2025 mit 15 Millionen Franken in den Bereichen Sportförderung, Landeskommunikation und öV-Ticketintegration unterstützt.
+      facts: [f1]
+    - text: In den betroffenen Verwaltungseinheiten soll eine Kompensation von mindestens 20% angestrebt werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert Geld für die UEFA Women's EURO 2025.
+      facts: [f1]
+    - text: Der Bundesrat soll 15 Millionen Franken einsetzen.
+      facts: [f1]
+    - text: Das Geld soll für Sportförderung, Kommunikation und ÖV-Tickets sein.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un soutien de 15 millions de francs pour l'Euro féminin de l'UEFA 2025.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral soutienne l'Euro féminin de l'UEFA 2025 à hauteur de 15 millions de francs dans les domaines de la promotion du sport, de la communication internationale et de l'intégration des transports publics dans les billets.
+      facts: [f1]
+    - text: Une compensation d'au moins 20 % doit être visée dans les unités administratives concernées.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande de l'argent pour l'Euro féminin de l'UEFA 2025.
+      facts: [f1]
+    - text: Le Conseil fédéral devrait engager 15 millions de francs.
+      facts: [f1]
+    - text: L'argent doit servir à la promotion du sport, à la communication et aux billets de transports publics.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un sostegno di 15 milioni di franchi per l'UEFA Women's EURO 2025.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sostenga l'UEFA Women's EURO 2025 con 15 milioni di franchi nei settori della promozione dello sport, della comunicazione internazionale e dell'integrazione dei biglietti per i mezzi di trasporto pubblici.
+      facts: [f1]
+    - text: In ognuna delle unità amministrative interessate si dovrebbe puntare a una compensazione di almeno il 20%.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede fondi per l'UEFA Women's EURO 2025.
+      facts: [f1]
+    - text: Il Consiglio federale dovrebbe impiegare 15 milioni di franchi.
+      facts: [f1]
+    - text: I soldi servirebbero per lo sport, la comunicazione e i biglietti dei trasporti pubblici.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, die UEFA Women’s EURO 2025 mit 15 Millionen Franken in den Bereichen Sportförderung, Landeskommunikation und öV-Ticketintegration zu unterstützen.
+  quote: Der Bundesrat wird beauftragt, die Durchführung der UEFA Women’s EURO 2025 mit 15 Millionen Franken zu unterstützen und diese in den Bereichen Sportförderung, Landeskommunikation und öV-Ticketintegration einzusetzen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: In den betroffenen Verwaltungseinheiten soll eine Kompensation von mindestens 20% angestrebt werden.
+  quote: In den betroffenen Verwaltungseinheiten ist eine Kompensation von je mindestens 20% anzustreben.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hat am 31. Januar 2024 beschlossen, das Projekt WEURO25 mit 4 Millionen Franken zu unterstützen, wobei der Fokus auf der Sportförderung liegt.
+  quote: Der Bundesrat hat unter Berücksichtigung der angespannten Finanzlage des Bundes am 31. Januar 2024 beschlossen, das Gesamtprojekt WEURO25 im Umfang von 4 Millionen Franken zu unterstützen. Dabei richtet er den Fokus auf die Unterstützung von Massnahmen zur Förderung des Sports.
+- id: f5
+  field: response
+  lang: de
+  statement: Aus finanzpolitischen Gründen lehnt der Bundesrat Beiträge für die Landeskommunikation sowie für die Vergünstigung des öffentlichen Verkehrs ab.
+  quote: Aus finanzpolitischen Gründen lehnt der Bundesrat Beiträge an die Vergünstigung der Nutzung des öffentlichen Verkehrs sowie für die spezifische Landeskommunikation (Zusatzauftrag an Schweiz Tourismus) ab.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 3
+    detail: 17 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: e823485ae0ab
+    kindHashes:
+      teaser: fafa817ac47f
+      summary: ed0e8a755417
+      summaryEasy: 7b32a6838e88
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11355
+      outputTokens: 2169
+      seconds: 28.3
+      calls: 6
+      chf: 0.01332
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«servirebbero»: Der deutsche Satz sagt ''soll für... sein'' (Zweckbestimmung), nicht ''würde dienen für'' (hypothetische Nutzung). ''Servirebbero'' fügt eine irrealisierende Bedingung hinzu, die im Deutschen nicht steht.'
+      kind: addition
+    rounds: 2
+rejectedFacts:
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ohne finanzielle Unterstützung des Bundes keine spezifische Landeskommunikation und keine öV-Ticketintegration für die WEURO25 umgesetzt werden können.
+  quote: Ohne finanzielle Unterstützung seitens Bund wird es aber keine spezifische Landeskommunikation mit der WEURO25 geben. [...] Ohne finanzielle Unterstützung des Bundes kann die öV-Ticketintegration nicht umgesetzt werden.
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:46+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:fb92c1ad90aabb90
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243011
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10018'
+    business: 20250434
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16589
+    outputTokens: 1548
+    seconds: 21.8
+    calls: 7
+    chf: 0.003937
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«bezahlen»: Das Zitat des eingereichten Texts sagt ''unterstützen'' und ''einsetzen'', nicht ''bezahlen''. Der Bundesrat soll das Geld einsetzen, nicht unbedingt selbst bezahlen.'
+    previous:
+      de.summaryEasy.2: Der Bundesrat soll 15 Millionen Franken bezahlen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

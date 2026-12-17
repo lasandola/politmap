@@ -1,0 +1,251 @@
+# KI-Texte zu Geschäft 24.3456, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243456
+number: '24.3456'
+title:
+  de: Schutzstatus S. Erwerbsanreize und Perspektiven schaffen
+  fr: Statut S. Créer des incitations à l'emploi et des perspectives d'avenir
+  it: Statuto di protezione S. Incentivare l'attività lucrativa e offrire prospettive
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion verlangt ein Anreizsystem zur Erhöhung der Erwerbstätigkeit von Personen mit Schutzstatus S.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, ein Anreizsystem zu schaffen, um die finanzielle Eigenständigkeit von Personen mit Schutzstatus S zu erhöhen und die Fürsorgeabhängigkeit zu verringern.
+      facts: [f1]
+    - text: In der Begründung wird vorgeschlagen, die Einführung von Drittstaatkontingenten für diese Personen zu prüfen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Die Motion will mehr Arbeit für Personen mit Schutzstatus S.
+      facts: [f1]
+    - text: Sie fordert ein System mit Anreizen für die Erwerbstätigkeit.
+      facts: [f1]
+    - text: Das Ziel ist eine geringere Abhängigkeit von der Fürsorge.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: La motion demande un système d'incitation pour augmenter l'activité lucrative des personnes bénéficiant du statut S.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral de créer un système d'incitation afin d'augmenter l'autonomie financière des personnes bénéficiant du statut S et de réduire leur dépendance à l'aide sociale.
+      facts: [f1]
+    - text: Selon le développement, il est proposé d'examiner l'introduction de contingents d'État tiers pour ces personnes.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: La motion veut plus de travail pour les personnes bénéficiant du statut S.
+      facts: [f1]
+    - text: Elle demande un système d'incitation pour l'activité lucrative.
+      facts: [f1]
+    - text: Le but est une moins grande dépendance à l'aide sociale.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: La mozione chiede un sistema di incentivi per aumentare l'attività lucrativa delle persone con statuto di protezione S.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di creare un sistema di incentivi per aumentare l'autonomia finanziaria delle persone con statuto di protezione S e ridurne la dipendenza dall'aiuto sociale.
+      facts: [f1]
+    - text: Secondo la motivazione, si propone di esaminare l'introduzione di contingenti per Stati terzi per queste persone.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: La mozione vuole più lavoro per le persone con statuto di protezione S.
+      facts: [f1]
+    - text: Chiede un sistema di incentivi per l'attività lucrativa.
+      facts: [f1]
+    - text: L'obiettivo è una minore dipendenza dall'aiuto sociale.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, ein Anreizsystem zur Erhöhung der Erwerbstätigkeit von Personen mit Schutzstatus S zu schaffen.
+  quote: Der Bundesrat wird beauftragt, ein Anreizsystem für die Erwerbstätigkeit von Personen mit Schutzstatus S zu schaffen mit dem Ziel, die finanzielle Eigenständigkeit der Schutzsuchenden zu erhöhen und die Fürsorgeabhängigkeit zu verringern.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, die Einführung von Drittstaatkontingenten für Personen mit Schutzstatus S zu prüfen.
+  quote: Zu prüfen ist in diesem Rahmen etwa die Einführung von Drittstaatkontingenten für Personen mit Schutzstatus S.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll die Erwerbstätigenquote bei Personen mit Schutzstatus S bis Ende 2024 von 24 Prozent auf 40 Prozent gesteigert werden.
+  quote: Der Bundesrat hat am 1. November 2023 beschlossen, dass bis Ende 2024 die Erwerbstätigenquote bei Personen mit Schutzstatus S von aktuell 24 Prozent auf 40 Prozent erhöht werden soll.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat hat das EJPD beauftragt zu prüfen, ob Anreize bei den Ausreisefristen nach Beendigung des Schutzstatus die Erwerbsintegration steigern können.
+  quote: Gleichzeitig wurde das EJPD, nebst weiteren Massnahmen, damit beauftragt zu prüfen, ob mit Anreizen bei den Ausreisefristen nach Beendigung des Schutzstatus die Erwerbsintegration von Schutzsuchenden aus der Ukraine weiter gesteigert werden kann.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 6add91c43cb4
+    kindHashes:
+      teaser: 0dac85a20bc3
+      summary: f811e46373bf
+      summaryEasy: 563d62a96309
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5507
+      outputTokens: 1061
+      seconds: 12.1
+      calls: 3
+      chf: 0.006487
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«si propone»: Der deutsche Satz sagt, die Begründung schlägt etwas vor, nicht dass sich jemand selbst vorschlägt. «Si propone» ist unpersönlich und verschleiert, dass die Begründung (nicht ein Akteur) den Vorschlag macht.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:42cc7230193c45bb
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243456
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8966
+    outputTokens: 1285
+    seconds: 25.0
+    calls: 4
+    chf: 0.002307
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

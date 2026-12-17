@@ -77,9 +77,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.19.1
-  promptVersion: '11'
-  promptHash: 9a9f3c01ebac
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -157,7 +157,7 @@ generated:
   usage:
     inputTokens: 1199
     outputTokens: 12
-    seconds: 0.7
+    seconds: 1.8
     calls: 2
     chf: 0.000245
     structuredOutput: json_schema

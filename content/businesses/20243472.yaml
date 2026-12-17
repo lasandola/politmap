@@ -1,0 +1,279 @@
+# KI-Texte zu Geschäft 24.3472, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243472
+number: '24.3472'
+title:
+  de: Sexueller Missbrauch in Organisationen mit einem Auftrag in der Betreuung von vulnerablen Personen in der Schweiz
+  fr: Abus sexuels dans les structures d'accompagnement des personnes vulnérables en Suisse
+  it: Abusi sessuali in organizzazioni preposte all'assistenza di persone vulnerabili in Svizzera
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt einen Bericht über die Aufarbeitung von sexuellem Missbrauch in Betreuungsorganisationen.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat einen Bericht darüber, wie Organisationen zur Betreuung vulnerabler Personen vergangene Fälle von sexuellem Missbrauch aufarbeiten und Strafbehörden einschalten.
+      facts: [f1]
+    - text: Zudem sollen Massnahmen zur Verhinderung künftiger Fälle untersucht und ein gesetzgeberischer Handlungsbedarf geprüft werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f4]
+    summaryEasy:
+    - text: Das Postulat verlangt einen Bericht vom Bundesrat.
+      facts: [f1]
+    - text: Es geht um sexuellen Missbrauch in Organisationen für vulnerable Personen.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wie alte Fälle aufgearbeitet wurden.
+      facts: [f1]
+    - text: Es soll geprüft werden, wie man neue Fälle verhindert.
+      facts: [f2]
+    - text: Es soll geprüft werden, ob Gesetze nötig sind.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le postulat demande un rapport sur le traitement des abus sexuels dans les structures d'accompagnement.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un rapport sur la manière dont les structures d'accompagnement des personnes vulnérables traitent les cas passés d'abus sexuels et font intervenir les autorités pénales.
+      facts: [f1]
+    - text: En outre, les mesures pour prévenir de futurs cas doivent être examinées et la nécessité de légiférer doit être vérifiée.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f4]
+    summaryEasy:
+    - text: Le postulat demande un rapport au Conseil fédéral.
+      facts: [f1]
+    - text: Il s'agit d'abus sexuels dans des organisations pour personnes vulnérables.
+      facts: [f1]
+    - text: Le rapport doit montrer comment les anciens cas ont été traités.
+      facts: [f1]
+    - text: Il faut examiner comment éviter de nouveaux cas.
+      facts: [f2]
+    - text: Il s'agit d'examiner si des lois sont nécessaires.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il postulato richiede un rapporto sull'elaborazione degli abusi sessuali nelle organizzazioni di assistenza.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un rapporto su come le organizzazioni preposte all'assistenza di persone vulnerabili trattino i casi passati di abusi sessuali e coinvolgano le autorità penali.
+      facts: [f1]
+    - text: Inoltre devono essere esaminate le misure per impedire casi futuri e verificata l'eventuale necessità di intervenire a livello legislativo.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f4]
+    summaryEasy:
+    - text: Il postulato chiede un rapporto al Consiglio federale.
+      facts: [f1]
+    - text: Riguarda gli abusi sessuali in organizzazioni per persone vulnerabili.
+      facts: [f1]
+    - text: Il rapporto deve mostrare come sono stati trattati i casi passati.
+      facts: [f1]
+    - text: Deve essere esaminato come prevenire nuovi casi.
+      facts: [f2]
+    - text: Deve essere verificato se sono necessarie delle leggi.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll berichten, wie Organisationen zur Betreuung vulnerabler Personen vergangene Fälle von sexuellem Missbrauch aufarbeiten und Strafbehörden einschalten.
+  quote: inwiefern Organisationen mit einem Auftrag in der Betreuung von vulnerablen Personen wie etwa Jugendlichen oder Personen, die der Seelsorge bedürfen (z.B. Kirchen, Sportverbände oder Religionsgemeinschaften etc.) in der Schweiz vergangene interne Fälle von sexuellem Missbrauch aufarbeiten und die zuständigen Strafbehörden einschalten
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll untersucht werden, welche Massnahmen zur Verhinderung künftiger Missbrauchsfälle getroffen wurden.
+  quote: welche Massnahmen getroffen wurden, um künftige Missbrauchsfälle zu verhindern
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Auf Basis der Untersuchung soll geprüft werden, ob es gesetzgeberischen Handlungsbedarf und entsprechende Optionen gibt.
+  quote: ob gesetzgeberischer Handlungsbedarf zur Verbesserung der Verhältnisse besteht und welche Handlungsoptionen zu diesem Zweck zur Verfügung stehen
+- id: f4
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: nécessaire
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 5
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: f3fba599d490
+    kindHashes:
+      teaser: c784f412e9ea
+      summary: 2de4b1601b9e
+      summaryEasy: d4d0d36cee5f
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11994
+      outputTokens: 3489
+      seconds: 44.6
+      calls: 6
+      chf: 0.017663
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«la nécessité de légiférer doit être vérifiée»: Der deutsche Satz sagt nur, dass ein gesetzgeberischer Handlungsbedarf geprüft werden soll, nicht dass die Notwendigkeit zu gesetzgeben verifiziert werden muss'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«elaborazione degli abusi sessuali»: Der deutsche Satz sagt ''Aufarbeitung von sexuellem Missbrauch'', die Übersetzung sagt ''Elaboration/Entwicklung von sexuellem Missbrauch'' – das ist ein ganz anderer Gegenstand.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:57+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:b4488a51f43d4c11
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243472
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10012'
+    business: 20263516
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12609
+    outputTokens: 1844
+    seconds: 31.3
+    calls: 8
+    chf: 0.003259
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: '«Der Bundesrat prüft»: Das Zitat sagt ''ob gesetzgeberischer Handlungsbedarf... besteht und welche Handlungsoptionen... zur Verfügung stehen''; der Satz sagt ''Der Bundesrat prüft, ob neue Gesetze nötig sind''. Das Zitat stammt aber aus dem eingereichten Text, nicht vom Bundesrat. Der Satz schreibt dem Bundesrat eine Prüfung zu, die das Postulat verlangt, aber die Zuschreibung an den Bundesrat als Prüfenden ist irreführend, da das Postulat diese Prüfung verlangt, der Bundesrat aber selbst nicht prüft, sondern die Annahme beantragt. Allerdings: Bei Annahme würde der Bundesrat umsetzen. Die Zuschreibung ''Der Bundesrat prüft'' ist nicht korrekt, da das Zitat aus dem eingereichter Text stammt und vom Urheber des Postulates verlangt wird, nicht vom Bundesrat selbst.'
+    previous:
+      de.summaryEasy.5: Der Bundesrat prüft, ob neue Gesetze nötig sind.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.5, it.summaryEasy.5]

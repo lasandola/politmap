@@ -1,0 +1,318 @@
+# KI-Texte zu Geschäft 22.454, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220454
+number: '22.454'
+title:
+  de: Einführung einer Objektsteuer auf Zweitliegenschaften
+  fr: Introduction d'un impôt réel sur les résidences secondaires
+  it: Introdurre un'imposta reale sulle abitazioni secondarie
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt eine Verfassungsgrundlage für die Besteuerung von Zweitliegenschaften.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative der Kommission für Wirtschaft und Abgaben Nationalrat will den Kantonen die Erhebung einer Objektsteuer auf Liegenschaften ermöglichen.
+      facts: [f1, f4]
+    - text: Bei überwiegend selbstgenutzten Zweitliegenschaften kann diese Steuer unabhängig vom Kostenanlastungsprinzip höher ausfallen.
+      facts: [f5]
+    - text: Der Bundesrat unterstützt das Vorhaben unter der Bedingung eines vollständigen Systemwechsels bei der Besteuerung des Eigenmietwerts.
+      facts: [f3]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine neue Steuer auf Zweitliegenschaften.
+      facts: [f1]
+    - text: Die Kantone sollen diese Objektsteuer erheben dürfen.
+      facts: [f4]
+    - text: Bei selbst genutzten Zweitliegenschaften kann die Steuer höher sein.
+      facts: [f5]
+    - text: Der Bundesrat unterstützt dies nur bei einem Systemwechsel beim Eigenmietwert.
+      facts: [f3]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande une base constitutionnelle pour l'imposition des résidences secondaires.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire de la Commission de l'économie et des redevances Conseil national veut permettre aux cantons de percevoir un impôt réel sur les biens immobiliers.
+      facts: [f1, f4]
+    - text: Pour les résidences secondaires destinées essentiellement à l'usage de leur propriétaire, cet impôt peut être plus élevé, indépendamment du principe d'imputation des coûts.
+      facts: [f5]
+    - text: Le Conseil fédéral soutient le projet à condition qu'un changement de système complet soit opéré pour l'imposition de la valeur locative.
+      facts: [f3]
+    summaryEasy:
+    - text: Une initiative parlementaire veut une nouvelle taxe sur les résidences secondaires.
+      facts: [f1]
+    - text: Les cantons devraient pouvoir percevoir cet impôt réel.
+      facts: [f4]
+    - text: L'impôt peut être plus élevé pour les résidences secondaires occupées par leur propriétaire.
+      facts: [f5]
+    - text: Le Conseil fédéral soutient cela seulement en cas de changement de système pour la valeur locative.
+      facts: [f3]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede una base costituzionale per l'imposizione delle abitazioni secondarie.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare della Commissione dell'economia e dei tributi Consiglio nazionale vuole consentire ai Cantoni di prelevare un'imposta reale sulle abitazioni.
+      facts: [f1, f4]
+    - text: Per le abitazioni secondarie utilizzate prevalentemente dal proprietario, tale imposta può essere più elevata, indipendentemente dal principio dell'imputazione dei costi.
+      facts: [f5]
+    - text: Il Consiglio federale appoggia il progetto a condizione di un cambiamento completo del sistema di imposizione del valore locativo.
+      facts: [f3]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole una nuova imposta sulle abitazioni secondarie.
+      facts: [f1]
+    - text: I Cantoni dovrebbero poter prelevare questa imposta reale.
+      facts: [f4]
+    - text: Per le abitazioni secondarie a uso proprio l'imposta può essere più alta.
+      facts: [f5]
+    - text: Il Consiglio federale lo appoggia solo con un cambio di sistema del valore locativo.
+      facts: [f3]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Die Kommission für Wirtschaft und Abgaben des Nationalrates lancierte die Initiative, um eine Verfassungsgrundlage für die Besteuerung von Zweitliegenschaften zu schaffen.
+  quote: Damit wollte sie eine Verfassungsgrundlage schaffen, die es den betroffenen Kantonen und Gemeinden ermöglicht, Zweitliegenschaften so zu besteuern, dass sie ihre durch den vollständigen Systemwechsel bedingten Mindereinnahmen weitgehend ausgleichen können.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist ein vollständiger Systemwechsel bei der Besteuerung des Eigenmietwerts die einzige überzeugende Lösung.
+  quote: Aus Sicht des Bundesrats überzeugt nur ein vollständiger Systemwechsel bei der Besteuerung des Eigenmietwerts.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat unterstützt die Einführung einer besonderen Liegenschaftssteuer auf selbst genutzten Zweitliegenschaften unter der Bedingung eines vollständigen Systemwechsels.
+  quote: Er unterstützt deshalb das Vorhaben, mittels einer Verfassungsbestimmung die Möglichkeit zur Erhebung einer besonderen Liegenschaftssteuer auf selbst genutzte Zweitliegenschaften zu schaffen, sofern sich dieser vollständige Systemwechsel bei der Besteuerung des Eigenmietwerts durchsetzt.
+- id: f4
+  field: submittedText
+  lang: de
+  statement: Die vorgeschlagene Verfassungsänderung erlaubt den Kantonen die Erhebung einer Objektsteuer auf Liegenschaften.
+  quote: Die Kantone können auf Liegenschaften eine Objektsteuer erheben.
+- id: f5
+  field: submittedText
+  lang: de
+  statement: Die Objektsteuer kann bei überwiegend selbstgenutzten Zweitliegenschaften unabhängig vom Kostenanlastungsprinzip höher ausfallen.
+  quote: Diese kann auf überwiegend selbstgenutzten Zweitliegenschaften unabhängig vom Kostenanlastungsprinzip höher ausfallen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.5, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 4
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.0, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 290693ab37f6
+    kindHashes:
+      teaser: de95b870503e
+      summary: 2e08cf95a4a6
+      summaryEasy: 432c88728b45
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6037
+      outputTokens: 1308
+      seconds: 23.3
+      calls: 3
+      chf: 0.007546
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«destinées essentiellement à l''usage de leur propriétaire»: Der deutsche Satz sagt «überwiegend selbstgenutzt», nicht «essentiellement/haupsächlich»; «überwiegend» bedeutet mehr als 50%, «essentiellement» ist schwächer und lässt andere Nutzungen mehr zu'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«indipendentemente dal principio dell''imputazione dei costi»: Der deutsche Satz sagt ''unabhängig vom Kostenanlastungsprinzip'', nicht ''Kostenanlastungsprinzip'' allgemein. Die Übersetzung mit ''principio dell''imputazione dei costi'' ist eine verzerrte Wiedergabe; das deutsche ''Kostenanlastungsprinzip'' bezieht sich auf die steuerliche Belastung, nicht auf die Kostenverrechnung im allgemeinen Sinne.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:29+00:00'
+  fields: [title, initialSituation, submittedText]
+  hash: sha256:1b5bb2fe2f54f254
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220454
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10010'
+    business: 20220405
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: authors.organ
+    key: '10023'
+    business: 20253020
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121051'
+    business: 20260026
+    de:
+      name: Eidgenössische Steuerverwaltung
+      abbreviation: ESTV
+    fr:
+      name: Administration fédérale des contributions
+      abbreviation: AFC
+    it:
+      name: Amministrazione federale delle contribuzioni
+      abbreviation: AFC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12224
+    outputTokens: 1345
+    seconds: 40.0
+    calls: 4
+    chf: 0.002983
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

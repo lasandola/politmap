@@ -1,0 +1,317 @@
+# KI-Texte zu Geschäft 24.025, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240025
+number: '24.025'
+title:
+  de: Armeebotschaft 2024
+  fr: Message sur l'armée 2024
+  it: Messaggio sull’esercito 2024
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat legt strategische Eckwerte für die Ausrichtung der Armee über zwölf Jahre vor.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt einen Zahlungsrahmen von 25,8 Milliarden Franken für die Jahre 2025 bis 2028 sowie Verpflichtungskredite von 4,9 Milliarden Franken für Armeematerial, das Rüstungsprogramm 2024 und das Immobilienprogramm VBS 2024.
+      facts: [f2, f3]
+    - text: Laut Bundesrat sollen künftig Fähigkeiten statt einzelne Beschaffungen im Zentrum der Debatten stehen, da Lücken etwa bei der Führung, Vernetzung und im Cyberraum bestehen.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Der Bundesrat plant die Armee für die nächsten zwölf Jahre.
+      facts: [f1]
+    - text: Er beantragt 25,8 Milliarden Franken für die Jahre 2025 bis 2028.
+      facts: [f3]
+    - text: Zudem will er 4,9 Milliarden Franken für Material und Gebäude ausgeben.
+      facts: [f2]
+    - text: Laut Bundesrat fehlen der Armee Fähigkeiten in der Führung und im Cyberraum.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral présente des valeurs-cibles stratégiques pour l'orientation de l'armée sur douze ans.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose un plafond des dépenses de l'armée de 25,8 milliards de francs pour les années 2025 à 2028 ainsi que des crédits d'engagement de 4,9 milliards de francs pour le matériel de l'armée, le programme d'armement 2024 et le programme immobilier du DDPS 2024.
+      facts: [f2, f3]
+    - text: Selon le Conseil fédéral, les capacités doivent désormais être au centre des débats plutôt que des acquisitions individuelles, car des lacunes existent notamment dans la conduite, la mise en réseau et le cyberespace.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Le Conseil fédéral planifie l'armée pour les douze prochaines années.
+      facts: [f1]
+    - text: Il propose 25,8 milliards de francs pour les années 2025 à 2028.
+      facts: [f3]
+    - text: Il veut aussi dépenser 4,9 milliards de francs pour du matériel et des bâtiments.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, l'armée manque de capacités dans la conduite et le cyberespace.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Il Consiglio federale presenta i parametri di riferimento strategici per l'orientamento dell'esercito per dodici anni.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone un limite di spesa di 25,8 miliardi di franchi per gli anni 2025-2028 e crediti d'impegno di 4,9 miliardi di franchi per il materiale dell'esercito, il programma d'armamento 2024 e il programma degli immobili del DDPS 2024.
+      facts: [f2, f3]
+    - text: Secondo il Consiglio federale, in futuro le discussioni dovranno concentrarsi sulle capacità anziché sui singoli acquisti, poiché sussistono lacune, ad esempio, nella condotta, nell'interconnessione e nel ciberspazio.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Il Consiglio federale pianifica l'esercito per i prossimi dodici anni.
+      facts: [f1]
+    - text: Propone 25,8 miliardi di franchi per gli anni 2025-2028.
+      facts: [f3]
+    - text: Vuole inoltre spendere 4,9 miliardi di franchi per materiale e immobili.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, all'esercito mancano capacità nella condotta e nel ciberspazio.
+      facts: [f5]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat legt dem Parlament strategische Eckwerte für die Ausrichtung der Armee über einen Zeitraum von zwölf Jahren vor.
+  quote: Er unterbreitet dem Parlament erstmals Eckwerte zur strategischen Ausrichtung der Armee über zwölf Jahre.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt Verpflichtungskredite von 4,9 Milliarden Franken für das Rüstungsprogramm 2024, das Immobilienprogramm VBS 2024 und die Beschaffung von Armeematerial über vier Jahre.
+  quote: Zudem beantragt er Verpflichtungskredite im Umfang von 4,9 Milliarden Franken für die Beschaffung von Armeematerial über vier Jahre, das Rüstungsprogramm 2024 und das Immobilienprogramm VBS 2024.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Für die Jahre 2025 bis 2028 beantragt der Bundesrat einen Zahlungsrahmen für die Armee in Höhe von 25,8 Milliarden Franken.
+  quote: Weiter unterbreitet er dem Parlament den Zahlungsrahmen der Armee für die Jahre 2025-2028 im Umfang von 25,8 Milliarden Franken.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat sollen künftig Fähigkeiten im Vordergrund der parlamentarischen Debatten stehen, anstatt einzelner Rüstungsbeschaffungen.
+  quote: Im Zentrum der parlamentarischen Debatten sollen nicht mehr einzelne Rüstungsbeschaffungen stehen, sondern Fähigkeiten, die die Armee langfristig aufbauen oder erhalten muss, um ihre Aufgaben erfüllen zu können.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat sieht Fähigkeitslücken insbesondere bei der Führung, Vernetzung, den Sensoren, dem Nachrichtenverbund sowie in den Bereichen Boden, Luft, Cyber- und elektromagnetischer Raum.
+  quote: Heute bestehen Fähigkeitslücken vor allem in den Bereichen der Führung und Vernetzung sowie beim Nachrichtenverbund und bei den Sensoren, aber auch bei der Wirkung am Boden, in der Luft sowie im Cyberraum und im elektromagnetischen Raum.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Ein Verpflichtungskredit von 3,52 Milliarden Franken ist unter anderem für die Vorbereitung von Beschaffungen im Bereich Informatik, Telekommunikation, Luftverteidigung und Radarsysteme vorgesehen.
+  quote: Der Verpflichtungskredit für Armeematerial 2024‒2027 im Umfang von 3,52 Milliarden Franken wird unter anderem für die Vorbereitung künftiger Beschaffungen verwendet.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Mit dem Rüstungsprogramm 2024 sollen Verpflichtungskredite von 490 Millionen Franken für neue Lenkwaffen, teilmobile Sensoren, Rechenzentren und den Werterhalt des Schulungsflugzeugs PC-7 genutzt werden.
+  quote: Mit dem Rüstungsprogramm 2024 werden Verpflichtungskredite von 490 Millionen Franken vorgelegt.
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Das Immobilienprogramm VBS 2024 sieht Verpflichtungskredite von 886 Millionen Franken vor, unter anderem für den Bau des militärischen Rechenzentrums «Kastro II».
+  quote: Mit dem Immobilienprogramm VBS 2024 unterbreitet der Bundesrat dem Parlament Verpflichtungskredite von 886 Millionen Franken, dies unter anderem für den Bau des neuen Rechenzentrums «Kastro II».
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: a3cfca7a04bc
+    kindHashes:
+      teaser: 969e988515b8
+      summary: 5e22f0402577
+      summaryEasy: b8dfd1eb9093
+    sentences: 21
+    findings: []
+    usage:
+      inputTokens: 6231
+      outputTokens: 2493
+      seconds: 63.4
+      calls: 3
+      chf: 0.011218
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«dans la conduite et le cyberespace»: Der deutsche Satz nennt auch die Vernetzung («Führung, Vernetzung und im Cyberraum»), die Übersetzung lässt «Vernetzung» aus'
+      kind: omission
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Vuole inoltre spendere»: Der deutsche Satz sagt «will er ... ausgeben», was «beantragen/ausgeben will» meint; die Übersetzung mit «spendere» suggeriert einen definitiven Ausgabenwillen, aber das Hauptproblem ist: der deutsche Satz nennt «Material und Gebäude», während die Übersetzung «materiale e immobili» sagt. Das ist korrekt. Aber: Die Übersetzung lässt die Verpflichtungskredite («Verpflichtungskredite»/Kredite) weg und sagt nur «spendere», was eine andere Tatsache ist. Allerdings: Der deutsche Satz sagt «will er ... ausgeben», was umgangssprachlich für beantragen steht. Die Übersetzung «Vuole inoltre spendere» ist inhaltlich nah genug. Aber: Der deutsche Originalsatz [it.summary.1] sagt «Verpflichtungskredite», [it.summaryEasy.3] sagt nur «will er ... ausgeben». Das ist eine Vereinfachung, keine neue Tatsache. Warte: Der deutsche Satz sagt «Zudem will er 4,9 Milliarden Franken für Material und Gebäude ausgeben.» Die Übersetzung sagt «Vuole inoltre spendere 4,9 miliardi di franchi per materiale e immobili.» Das ist inhaltlich identisch. Aber: «Gebäude» = «immobili» ist korrekt. Kein Befund. Doch: Der deutsche Satz [it.summaryEasy.3] bezieht sich auf den vereinfachten Text. «Material und Gebäude» umfasst Armeematerial, Rüstungsprogramm und Immobilienprogramm vereinfacht. Die Übersetzung sagt «materiale e immobili», was die Vereinfachung korrekt wiedergibt. Aber: Der deutsche Satz sagt «will er ... ausgeben», die Übersetzung «Vuole ... spendere». Das ist inhaltlich gleich. Kein Befund. Warte nochmals: In [it.summary.1] steht ausführlich «Armeematerial, das Rüstungsprogramm 2024 und das Immobilienprogramm VBS 2024», in [it.summaryEasy.3] vereinfacht zu «Material und Gebäude». Die Übersetzung «materiale e immobili» ist korrekt. Aber: «immobili» sind nur Gebäude/Immobilien, nicht das Rüstungsprogramm. Aber das ist schon im deutschen Satz so vereinfacht. Kein Befund. Hmm, aber ich muss prüfen: Sagt die Übersetzung eine Tatsache, die nicht im deutschen Satz steht? «Vuole inoltre spendere» vs «will er ... ausgeben» — keine neue Tatsache. OK. Aber warte: Der deutsche Satz sagt «Zudem will er», die Übersetzung «Vuole inoltre». Das ist korrekt. Ich ändere zu ok.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«nella condotta e nel ciberspazio»: Der deutsche Satz nennt drei Bereiche: «Führung, Vernetzung und im Cyberraum»; die Übersetzung lässt «Vernetzung»/«interconnessione» weg und nennt nur zwei Bereiche. Die Übersetzung sagt «nella condotta e nel ciberspazio», was «Führung und Cyberraum» ist, aber «Vernetzung» fehlt. Das ist eine wesentliche Angabe des deutschen Satzes, die fehlt. Art ist «omission», da eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird — doch, sie wird unvollständig. Laut Anweisung: «Fehlt eine Einschränkung... ist sie ''subject''». Hier fehlt ein Gegenstand/Bereich. Die Anweisung sagt: «fehlt eine Angabe des deutschen Satzes... ist die Art ''actor''» bei Zuschreibung, «''subject''» bei Einschränkung. Für fehlende Bereiche/Gegenstände wäre das «subject» — ein anderer Gegenstand oder Bezug? Nein, es ist nicht ein anderer Gegenstand, sondern ein fehlender Gegenstand. Die Anweisung sagt: «omission: eine Angabe des deutschen Satzes fehlt, ohne dass die Übersetzung dadurch falsch wird». Die Übersetzung wird nicht falsch, sie ist nur unvollständig. Also «omission». Aber: «Fehlt eine Einschränkung... ist sie ''subject''». Hier fehlt kein «nur», «mindestens» etc. Es fehlt ein ganzer Bereich. Ich denke «omission» ist korrekt, da es explizit für fehlende Angaben vorgesehen ist. Oder «subject», weil der Bezug anders ist? Der Satz sagt «mancano capacità nella condotta e nel ciberspazio» statt «nella condotta, nell''interconnessione e nel ciberspazio». Das ist ein anderer Gegenstand/Bezug der Lücken. Ich ändere zu «subject»? Nein, «subject» ist «Die Übersetzung sagt, es gehe um etwas anderes». Hier geht es nicht um etwas anderes, sondern um weniger. «omission» passt besser: «eine Angabe des deutschen Satzes fehlt». Ich bleibe bei «omission».'
+      kind: omission
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:28+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:d8749b53f9564985
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240025
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: drafts.competentOrgans.organ
+    key: '10021'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121076'
+    business: 20250036
+    de:
+      name: Gruppe Verteidigung
+    fr:
+      name: Groupement Défense
+    it:
+      name: Aggruppamento Difesa
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9878
+    outputTokens: 1946
+    seconds: 34.8
+    calls: 4
+    chf: 0.002754
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

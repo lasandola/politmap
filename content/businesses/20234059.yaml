@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 23.4059, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234059
+number: '23.4059'
+title:
+  de: Dem Tode geweihte Vereinstombolas und Lotterien vor Überregulierung retten
+  fr: La surréglementation condamne à mort les tombolas associatives et les loteries
+  it: Salvare le tombole e le lotterie da un disciplinamento eccessivo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Prüfung der Regelung von Gutscheinen als Sachpreise im Kleinspielbereich.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, im Rahmen der Evaluierung des Geldspielgesetzes die Regelung von Gutscheinen als Sachpreise im Kleinspielbereich zu prüfen. Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Prüfung von Gutscheinen bei Tombolas.
+      facts: [f1]
+    - text: Die Geltung von Gutscheinen als Sachpreise soll geprüft werden.
+      facts: [f1]
+    - text: Die Umsetzung des Gesetzes soll in allen Kantonen praxistauglich sein.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'examen de la réglementation des bons comme lots en nature dans le domaine des petits jeux.
+      facts: [f1]
+    summary:
+    - text: La motion demande au Conseil fédéral d'examiner, dans le cadre de l'évaluation de la loi fédérale sur les jeux d'argent, la réglementation des bons comme lots en nature dans le domaine des petits jeux. Le Conseil fédéral propose le rejet de la motion.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Une motion demande un examen des bons pour les tombolas.
+      facts: [f1]
+    - text: La question de savoir si les bons sont des lots en nature doit être examinée.
+      facts: [f1]
+    - text: La mise en œuvre de la loi doit être pragmatique dans tous les cantons.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'esame della disciplina dei buoni come premi in natura nei giochi di piccola estensione.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede al Consiglio federale di esaminare, nel quadro della valutazione della legge sui giochi in denaro, la disciplina dei buoni come premi in natura nei giochi di piccola estensione. Il Consiglio federale propone di respingere la mozione.
+      facts: [f1, f6]
+    summaryEasy:
+    - text: Una mozione chiede un esame dei buoni per le tombole.
+      facts: [f1]
+    - text: Deve essere esaminata la validità dei buoni come premi in natura.
+      facts: [f1]
+    - text: L'applicazione della legge deve essere praticabile in tutti i Cantoni.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert den Bundesrat auf, im Rahmen der Evaluierung des Geldspielgesetzes die Regelung von Gutscheinen als Sachpreise im Kleinspielbereich zu prüfen.
+  quote: Der Bundesrat wird beauftragt in der kommenden Evaluierung des Geldspielgesetzes die Situation im "Kleinspielbereich" dahingehend zu prüfen, dass in "tombola-freundlicher" Weise die kontroverse Auslegungsfrage über die Geltung von Gutscheinen als Sachpreise geregelt wird.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Ziel ist es, die Praxistauglichkeit der kantonalen Vollzugsbestimmungen zu prüfen und eine einheitliche Umsetzung des Geldspielgesetzes im Sinne des Vereinswesens sicherzustellen.
+  quote: Dadurch sollen ebenfalls die unterschiedlichen kantonalen Vollzugsbestimmungen auf ihre Praxistauglichkeit hin geprüft und im Sinne des Vereinswesens eine praxistaugliche Umsetzung des Geldspielgesetzes in allen Kantonen sichergestellt werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Geldspielaufsicht die Kantone darüber informiert habe, dass Gutscheine bei Tombolas unzulässig seien.
+  quote: die Geldspielaufsicht die Kantone darauf hingewiesen hat, dass Gutscheine bei Tombolas unzulässig seien.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Evaluation des Geldspielgesetzes derzeit in Erarbeitung und wird fachlich durch eine Gruppe aus verschiedenen Behörden und Spielveranstaltern begleitet.
+  quote: Die Evaluation des Geldspielgesetzes ist in Erarbeitung. Unter der Federführung des Bundesamtes für Justiz (BJ) wird dabei eine Gruppe eingesetzt, die den Prozess in fachlicher Hinsicht begleitet.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass es zum jetzigen Zeitpunkt noch offen ist, ob Kleinspiele in die Evaluation einbezogen werden.
+  quote: Ob Kleinspiele ebenfalls im Rahmen der Evaluation diskutiert und als Thema berücksichtigt werden, ist zum aktuellen Zeitpunkt noch offen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: de
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: several_sentences
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: vermutlich mehrere Sätze
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 8b5664c8ed42
+    kindHashes:
+      teaser: bef342773b9d
+      summary: 04756a2ec884
+      summaryEasy: 98f33a971506
+    sentences: 18
+    findings: []
+    usage:
+      inputTokens: 10758
+      outputTokens: 1738
+      seconds: 32.7
+      calls: 6
+      chf: 0.011669
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:24+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:054e7c97c6d5c813
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234059
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10005'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Nationalrat
+      abbreviation: WBK-N
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil national
+      abbreviation: CSEC-N
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio nazionale
+      abbreviation: CSEC-N
+  - field: drafts.competentOrgans.organ
+    key: '10018'
+    business: 20260054
+    de:
+      name: Kommission für Wissenschaft, Bildung und Kultur Ständerat
+      abbreviation: WBK-S
+    fr:
+      name: Commission de la science, de l'éducation et de la culture Conseil des États
+      abbreviation: CSEC-E
+    it:
+      name: Commissione della scienza, dell'educazione e della cultura Consiglio degli Stati
+      abbreviation: CSEC-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17978
+    outputTokens: 1482
+    seconds: 29.0
+    calls: 8
+    chf: 0.004188
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: federal_council_position_missing
+      level: fail
+      lang: de
+      text: summary
+      detail: Antrag des Bundesrats fehlt (Fakt aus responseProposal oder response)
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Gutscheine sollen als Sachpreise im Kleinspielbereich gelten»: Der Satz behauptet, Gutscheine sollen als Sachpreise gelten, aber das Zitat fordert nur eine Prüfung der Auslegungsfrage, nicht deren Festlegung.'
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«gleich sein»: Der Satz behauptet, die Umsetzung solle in allen Kantonen gleich sein, aber das Zitat spricht von einer praxistauglichen Umsetzung, nicht von Gleichheit oder Gleichförmigkeit.'
+    previous:
+      de.summaryEasy.2: Gutscheine sollen als Sachpreise im Kleinspielbereich gelten.
+      de.summaryEasy.3: Die Umsetzung des Gesetzes soll in allen Kantonen gleich sein.
+    changedSentences: 2
+    retranslated: [fr.summaryEasy.2, fr.summaryEasy.3, it.summaryEasy.2, it.summaryEasy.3]

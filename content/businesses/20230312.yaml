@@ -1,0 +1,263 @@
+# KI-Texte zu Geschäft 23.312, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230312
+number: '23.312'
+title:
+  de: Revision des Bundesgesetzes über die Raumplanung (Solar- und Kleinwindanlagen ausserhalb der Bauzonen)
+  fr: Révision de la loi fédérale sur l'aménagement du territoire (Installations solaires et petites éoliennes en dehors des zones à bâtir)
+  it: Revisione della legge federale sulla pianificazione del territorio (impianti solari e piccoli impianti eolici fuori delle zone edificabili)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Kanton Appenzell A.-Rh. verlangt, den Bau von Solar- und Kleinwindanlagen ausserhalb der Bauzonen zu forcieren.
+      facts: [f1]
+    summary:
+    - text: Die Standesinitiative fordert eine Änderung des Raumplanungsgesetzes, um den Bau von Solar- und Kleinwindanlagen ausserhalb der Bauzonen zu forcieren.
+      facts: [f1]
+    summaryEasy:
+    - text: Der Kanton Appenzell A.-Rh. will eine Änderung des Gesetzes.
+      facts: [f1]
+    - text: Es geht um Solar- und Kleinwindanlagen ausserhalb der Bauzonen.
+      facts: [f1]
+    - text: Der Bau dieser Anlagen soll forciert werden.
+      facts: [f1]
+  fr:
+    teaser:
+    - text: Le canton d'Appenzell Rh.-Ext. demande de forcer la construction d'installations solaires et de petites éoliennes hors zones à bâtir.
+      facts: [f1]
+    summary:
+    - text: L'initiative déposée par un canton demande une modification de la loi sur l'aménagement du territoire afin de forcer la construction d'installations solaires et de petites éoliennes en dehors des zones à bâtir.
+      facts: [f1]
+    summaryEasy:
+    - text: Le canton d'Appenzell Rh.-Ext. veut modifier une loi.
+      facts: [f1]
+    - text: Il s'agit d'installations solaires et de petites éoliennes hors zones à bâtir.
+      facts: [f1]
+    - text: La construction de ces installations doit être accélérée.
+      facts: [f1]
+  it:
+    teaser:
+    - text: Il Cantone Appenzello Esterno chiede di intensificare la costruzione di impianti solari e di piccoli impianti eolici fuori delle zone edificabili.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa cantonale chiede una modifica della legge federale sulla pianificazione del territorio per intensificare la costruzione di impianti solari e di piccoli impianti eolici fuori delle zone edificabili.
+      facts: [f1]
+    summaryEasy:
+    - text: Il Cantone Appenzello Esterno vuole una modifica della legge.
+      facts: [f1]
+    - text: Riguarda impianti solari e piccoli impianti eolici fuori delle zone edificabili.
+      facts: [f1]
+    - text: La costruzione di questi impianti deve essere intensificata.
+      facts: [f1]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Standesinitiative fordert eine Änderung des Raumplanungsgesetzes, um den Bau von Solar- und Kleinwindanlagen ausserhalb der Bauzonen zu forcieren.
+  quote: Die Bundesversammlung wird eingeladen, die Bestimmungen des Bundesgesetzes über die Raumplanung (Raumplanungsgesetz; SR 700) dahingehend zu ändern, dass der Bau von Solar- und Kleinwindanlagen ausserhalb der Bauzonen forciert werden kann.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung sind Solar- und Kleinwindanlagen bis 30 m Höhe ausserhalb der Bauzonen bewilligungspflichtig, sofern sie nicht auf Dächern erstellt werden und dem Dach genügend angepasst sind.
+  quote: Das gilt auch für die Bewilligungsfähigkeit von Solar- und Kleinwindanlagen bis 30 m Höhe ausserhalb der Bauzonen. Ausserhalb der Bauzonen sind Solaranlagen bewilligungsfrei, wenn sie auf Dächern erstellt werden und dem Dach genügend angepasst sind. Andere Solaranlagen sowie auch Kleinwindanlagen sind hingegen bewilligungspflichtig.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuellen Hürden für die Bewilligung solcher Anlagen ausserhalb der Bauzonen sehr hoch seien.
+  quote: Sie können ausserhalb der Bauzonen nur bewilligt werden, wenn nachgewiesen wird, dass sie für die bodenabhängige Bewirtschaftung oder für die innere Aufstockung erforderlich sind oder wenn sie standortgebunden sind. Diese Hürden sind sehr hoch.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Der Kanton Appenzell Ausserrhoden sieht die aktuelle Bundesgesetzgebung als bremsend für den Ausbau der Stromerzeugung mittels erneuerbaren Energien an.
+  quote: Der Ausbau der Stromerzeugung mittels erneuerbaren Energien wird durch die sehr restriktive Bundesgesetzgebung gebremst.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut dem Kanton Appenzell Ausserrhoden ist eine Anpassung des Bundesrechts notwendig, um Solar- und Kleinwindanlagen ausserhalb der Bauzonen zu forcieren.
+  quote: Um sowohl Solar- als auch Kleinwindanlagen ausserhalb der Bauzonen zu forcieren, ist eine Anpassung des Bundesrechts nötig.
+checks:
+  status: warn
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 146 Zeichen, Ziel 120
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.4, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: f1844c6e520f
+    kindHashes:
+      teaser: 7da9d59c9228
+      summary: ec2dc7f5ae73
+      summaryEasy: 26bc0c405dac
+    sentences: 15
+    findings: []
+    usage:
+      inputTokens: 10627
+      outputTokens: 1579
+      seconds: 16.6
+      calls: 6
+      chf: 0.011113
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:33+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:8741db5d57d784ae
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230312
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: STANDESINITIATIVE
+    business: 20250317
+    de:
+      name: Standesinitiative
+      abbreviation: Kt.Iv.
+    fr:
+      name: Initiative déposée par un canton
+      abbreviation: Iv.ct.
+    it:
+      name: Iniziativa cantonale
+      abbreviation: Iv.ct.
+  - field: authors.canton
+    key: '1661002'
+    business: 20230312
+    de:
+      name: Appenzell A.-Rh.
+      abbreviation: AR
+    fr:
+      name: Appenzell Rh.-Ext.
+      abbreviation: AR
+    it:
+      name: Appenzello Esterno
+      abbreviation: AR
+  - field: drafts.competentOrgans.organ
+    key: '10007'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Nationalrat
+      abbreviation: UREK-N
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil national
+      abbreviation: CEATE-N
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio nazionale
+      abbreviation: CAPTE-N
+  - field: drafts.competentOrgans.organ
+    key: '10020'
+    business: 20260023
+    de:
+      name: Kommission für Umwelt, Raumplanung und Energie Ständerat
+      abbreviation: UREK-S
+    fr:
+      name: Commission de l'environnement, de l'aménagement du territoire et de l'énergie Conseil des États
+      abbreviation: CEATE-E
+    it:
+      name: Commissione dell'ambiente, della pianificazione del territorio e dell'energia Consiglio degli Stati
+      abbreviation: CAPTE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  usage:
+    inputTokens: 14899
+    outputTokens: 1243
+    seconds: 24.3
+    calls: 7
+    chf: 0.003477
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: '«gefördert»: Das Zitat sagt ''forciert werden können'', nicht ''gefördert werden''. ''Forcieren'' bedeutet beschleunigen/durchsetzen, ''fördern'' bedeutet unterstützen/hilfreich sein; das sind unterschiedliche Bedeutungen.'
+    previous:
+      de.summaryEasy.3: Der Bau dieser Anlagen soll gefördert werden.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.3, it.summaryEasy.3]

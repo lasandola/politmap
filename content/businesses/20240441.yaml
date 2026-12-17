@@ -1,0 +1,260 @@
+# KI-Texte zu Geschäft 24.441, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240441
+number: '24.441'
+title:
+  de: Anpassung des Geschäftsreglementes des Ständerates (Verfahren bei Erklärungen und Vaterschaftsurlaub als Entschuldigungsgrund)
+  fr: Modification du règlement du Conseil des Etats (Procédure en matière de déclarations et congé de paternité comme motif d'excuse)
+  it: Modifica del regolamento del Consiglio degli Stati (procedura relativa alle dichiarazioni e congedo di paternità come motivo di impedimento)
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt Anpassungen am Geschäftsreglement des Ständerates.
+      facts: [f1, f2]
+    summary:
+    - text: Die parlamentarische Initiative verlangt, dass Anträge auf Abgabe einer Erklärung zum gleichen Thema gegeneinander ausgemehrt werden.
+      facts: [f1]
+    - text: Zudem soll die Abwesenheit bei Abstimmungen im Ständerat wegen Vaterschaftsurlaub als Entschuldigungsgrund vorgesehen werden.
+      facts: [f2]
+    - text: Laut Begründung führen mehrere Anträge für Erklärungen zum gleichen Thema derzeit zu Unklarheiten.
+      facts: [f3]
+    - text: Laut Begründung wurde der Vaterschaftsurlaub im Nationalrat bereits als Entschuldigungsgrund aufgenommen.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will das Reglement des Ständerates ändern.
+      facts: [f1, f2]
+    - text: Gleiche Themen bei Anträgen für Erklärungen sollen gegeneinander ausgemehrt werden.
+      facts: [f1]
+    - text: Vaterschaftsurlaub soll ein Grund für eine Entschuldigung bei Abstimmungen sein.
+      facts: [f2]
+    - text: Laut Begründung gibt es dies im Nationalrat bereits.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande des adaptations du règlement du Conseil des États.
+      facts: [f1, f2]
+    summary:
+    - text: L'initiative parlementaire demande que les propositions de déclaration portant sur le même sujet soient opposées l'une à l'autre.
+      facts: [f1]
+    - text: En outre, l'absence lors de votes au Conseil des États en raison d'un congé de paternité doit être prévue comme motif d'excuse.
+      facts: [f2]
+    - text: Selon le développement, plusieurs propositions de déclaration sur le même sujet sont actuellement source de confusion.
+      facts: [f3]
+    - text: Selon le développement, le congé de paternité a déjà été inclus comme motif d'excuse au Conseil national.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut modifier le règlement du Conseil des États.
+      facts: [f1, f2]
+    - text: Les propositions de déclaration sur le même sujet doivent être opposées.
+      facts: [f1]
+    - text: Le congé de paternité doit être un motif d'excuse pour les votes.
+      facts: [f2]
+    - text: Selon le développement, cela existe déjà au Conseil national.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare richiede modifiche al regolamento del Consiglio degli Stati.
+      facts: [f1, f2]
+    summary:
+    - text: L'iniziativa parlamentare richiede che le proposte di dichiarazione sullo stesso argomento siano opposte le une alle altre.
+      facts: [f1]
+    - text: Inoltre, l'assenza per congedo di paternità dovrebbe essere prevista come motivo di impedimento per le votazioni nel Consiglio degli Stati.
+      facts: [f2]
+    - text: Secondo la motivazione, diverse proposte di dichiarazione sullo stesso argomento portano attualmente a confusione.
+      facts: [f3]
+    - text: Secondo la motivazione, il congedo di paternità è già stato inserito come motivo di impedimento nel Consiglio nazionale.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare il regolamento del Consiglio degli Stati.
+      facts: [f1, f2]
+    - text: Proposte di dichiarazione sullo stesso tema devono essere opposte tra loro.
+      facts: [f1]
+    - text: Il congedo di paternità deve essere un motivo di impedimento per le votazioni.
+      facts: [f2]
+    - text: Secondo la motivazione, ciò esiste già nel Consiglio nazionale.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Das Geschäftsreglement des Ständerates soll so geändert werden, dass Anträge auf Abgabe einer Erklärung nach Art. 27 GRS zum gleichen Thema gegeneinander ausgemehrt werden.
+  quote: Das Geschäftsreglement des Ständerates ist so anzupassen, dass mehrere Anträge auf Abgabe einer Erklärung nach Art. 27 GRS zum gleichen Thema gegeneinander ausgemehrt werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Abwesenheit bei Abstimmungen im Ständerat wegen Vaterschaftsurlaub soll als Entschuldigungsgrund gemäss Art. 44a Abs.6 GRS vorgesehen werden.
+  quote: Zudem ist auch im Ständerat die Abwesenheit bei Abstimmungen im Rat wegen Vaterschaftsurlaub als Entschuldigungsgrund gemäss Art. 44a Abs.6 GRS vorzusehen.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass das Verfahren zur Behandlung von Anträgen für Erklärungen im Ständerat bei mehreren Anträgen zum gleichen Thema zu Unklarheiten führt.
+  quote: Das Verfahren ist in beiden Räten gleich geregelt und führt im Ständerat zu Unklarheiten, wenn mehrere Anträge auf Abgabe von Erklärungen zum gleichen Thema vorliegen.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung soll das Reglement des Ständerates angepasst werden, da der Vaterschaftsurlaub im Nationalrat bereits als Entschuldigungsgrund aufgenommen wurde.
+  quote: Im Nationalrat wurde auch das Reglement angepasst, um den Vaterschaftsurlaub neu als Entschuldigungsgrund aufzunehmen (Art. 57 Abs.4 Bst.e GRN). Im Ständerat wurde das Reglement nicht angepasst. Dies soll nun erfolgen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 36.4, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 57.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 9f98226d2e1b
+    kindHashes:
+      teaser: 5aeb33fc3b69
+      summary: aba241b272e5
+      summaryEasy: 91983f220807
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5872
+      outputTokens: 1643
+      seconds: 31.8
+      calls: 3
+      chf: 0.008452
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«Les propositions de déclaration sur le même sujet»: Der deutsche Satz sagt, dass gleiche Themen bei Anträgen gegeneinander ausgemehrt werden sollen, nicht dass die Anträge selbst gegeneinander opponiert werden sollen. Die Übersetzung lässt den Bezug zu Anträgen für Erklärungen fallen und präzisiert nicht, dass es um das Thema bei Anträgen geht.'
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Le congé de paternité doit être un motif d''excuse pour les votes»: Der deutsche Satz sagt, der Vaterschaftsurlaub soll ein Grund für eine Entschuldigung bei Abstimmungen sein. Die Übersetzung lässt die wichtige Einschränkung weg, dass es sich um Abwesenheit bei Abstimmungen handelt (impliziert durch ''pour les votes'' zwar den Kontext, aber ''Abwesenheit'' fehlt als zentrales Element).'
+      kind: omission
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«sullo stesso tema»: Der deutsche Satz sagt ''Gleiche Themen bei Anträgen für Erklärungen'', die Übersetzung sagt ''sullo stesso tema'' beim Substantiv ''proposte di dichiarazione'', also Erklärungsanträge zum gleichen Thema statt gleiche Themen bei Erklärungsanträgen. Die Struktur ist verschoben: ''proposte di dichiarazione sullo stesso tema'' = Erklärungsanträge zum gleichen Thema, während der Deutsche ''Gleiche Themen bei Anträgen für Erklärungen'' = gleiche Themen bei Erklärungsanträgen meint. Die Übersetzung lässt ''bei''/''bei Anträgen'' weg und macht aus ''gleiche Themen bei Anträgen'' ''Anträge zum gleichen Thema''.'
+      kind: subject
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:45+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:e23edc767e45806d
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240441
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.organ
+    key: '10014'
+    business: 20240441
+    de:
+      name: Büro Ständerat
+      abbreviation: Bü-S
+    fr:
+      name: Bureau Conseil des États
+      abbreviation: Bu-E
+    it:
+      name: Ufficio Consiglio degli Stati
+      abbreviation: Uf-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 9025
+    outputTokens: 1448
+    seconds: 24.0
+    calls: 5
+    chf: 0.002384
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

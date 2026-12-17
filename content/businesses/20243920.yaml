@@ -1,0 +1,321 @@
+# KI-Texte zu Geschäft 24.3920, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243920
+number: '24.3920'
+title:
+  de: Berücksichtigung der Care-Arbeit endlich auch in der zweiten Säule
+  fr: Prendre en compte le travail d'éducation et d'assistance dans le deuxième pilier
+  it: Tenere finalmente conto del lavoro di cura anche nel secondo pilastro
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert rentenbildende Erziehungs- und Betreuungsgutschriften in der beruflichen Vorsorge.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass unbezahlte Sorge-Arbeit in der beruflichen Vorsorge durch Erziehungs- und Betreuungsgutschriften nach dem Vorbild der AHV anerkannt wird.
+      facts: [f1, f2]
+    - text: Die Finanzierung soll zentral über den Sicherheitsfonds durch einen Anteil an den Freizügigkeitsleistungen erfolgen.
+      facts: [f3]
+    - text: Laut Begründung sollen so Rentenlücken bei Frauen geschlossen werden.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert Gutschriften für die Betreuung von Kindern und Angehörigen.
+      facts: [f1]
+    - text: Diese sollen in der beruflichen Vorsorge versichert werden.
+      facts: [f1]
+    - text: Die Höhe soll sich an der AHV orientieren.
+      facts: [f2]
+    - text: Die Finanzierung soll über den Sicherheitsfonds laufen.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande des bonifications pour tâches éducatives et d'assistance dans la prévoyance professionnelle.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le travail d'éducation et d'assistance non rémunéré soit reconnu dans la prévoyance professionnelle par l'introduction de bonifications pour tâches éducatives et pour tâches d'assistance, sur le modèle de l'AVS.
+      facts: [f1, f2]
+    - text: Le financement doit s'effectuer de manière centralisée par l'intermédiaire du fonds de garantie via un pourcentage sur les prestations de libre passage.
+      facts: [f3]
+    - text: Selon le développement, cela permettrait de combler les écarts de rente chez les femmes.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande des bonifications pour l'éducation et l'assistance.
+      facts: [f1]
+    - text: Celles-ci doivent être assurées dans la prévoyance professionnelle.
+      facts: [f1]
+    - text: Le montant doit s'inspirer de l'AVS.
+      facts: [f2]
+    - text: Le financement doit passer par le fonds de garantie.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede l'introduzione di accrediti per compiti educativi e assistenziali nella previdenza professionale.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il lavoro di cura non retribuito sia riconosciuto nella previdenza professionale mediante l'introduzione di accrediti per compiti educativi e assistenziali sul modello dell'AVS.
+      facts: [f1, f2]
+    - text: Il finanziamento dovrebbe avvenire in modo centralizzato attraverso il fondo di garanzia tramite una parte percentuale sulle prestazioni di libero passaggio.
+      facts: [f3]
+    - text: Secondo la motivazione, l'obiettivo è colmare le lacune pensionistiche delle donne.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede accrediti per la cura di figli e familiari.
+      facts: [f1]
+    - text: Questi devono essere assicurati nella previdenza professionale.
+      facts: [f1]
+    - text: L'importo deve basarsi sul modello dell'AVS.
+      facts: [f2]
+    - text: Il finanziamento deve passare per il fondo di garanzia.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Einführung von rentenbildenden Erziehungs- und Betreuungsgutschriften in der beruflichen Vorsorge.
+  quote: Die unbezahlte Sorge-Arbeit soll in der beruflichen Vorsorge mittels der Einführung von Erziehungs- und Betreuungsgutschriften anerkannt und versichert werden.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Höhe der Gutschriften soll sich an der Praxis der AHV orientieren und einkommensabhängig sein.
+  quote: Die Festlegung der Höhe der Erziehungs- und Betreuungsgutschriften soll an die Praktik der Gutschriften in der AHV anknüpfen, wo gemäss Art. 29sexies und Art. 29septies AHVG und den Bestimmungen in der Verordnung über die AHV die Gutschriften je Kind bzw. betreutem Angehörigen festgelegt sind.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Finanzierung soll zentral über den Sicherheitsfonds durch einen Anteil an den Freizügigkeitsleistungen erfolgen.
+  quote: Die Finanzierung soll über eine dauerhafte Umlagekomponente zentral über den Sicherheitsfonds erfolgen. Sie soll durch einen prozentualen Anteil an den Freizügigkeitsleistungen aller Vorsorgeleistungen sichergestellt werden.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung sollen durch die Anerkennung der Care-Arbeit Rentenlücken bei Frauen geschlossen werden.
+  quote: Sie bietet eine Lösung für das Problem der Rentenlücken, durch welche Frauen in unserem Land nach der Erwerbszeit gegenüber Männern finanziell massiv benachteiligt sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Umsetzung nicht möglich, da die berufliche Vorsorge gemäss Bundesverfassung eine Versicherung für Erwerbseinkommen ist.
+  quote: Gemäss Bundesverfassung ist die berufliche Vorsorge eine Versicherung für die Erwerbseinkommen von Erwerbstätigen. Daher ist es nicht möglich, unbezahlte Tätigkeiten wie die Betreuung von Angehörigen zu versichern oder Zeiten ohne Erwerbstätigkeit abzudecken.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat führt an, dass die Einführung solcher Gutschriften sehr kostspielig wäre und komplexe Ausgleichsmechanismen erfordern würde.
+  quote: Darüber hinaus wären solche Erziehungs- und Betreuungsgutschriften sehr kostspielig und ihre Finanzierung könnte nicht über das bestehende System geregelt werden, insbesondere was Personen ohne Erwerbseinkommen anbelangt, die keiner Pensionskasse angeschlossen sind.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 57.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 7e63e733e4cf
+    kindHashes:
+      teaser: 247d8198a9f1
+      summary: d83a50fd552d
+      summaryEasy: 3d526eed7437
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 12131
+      outputTokens: 3058
+      seconds: 36.9
+      calls: 6
+      chf: 0.016453
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«l''éducation et l''assistance»: Der deutsche Satz nennt explizit ''Kinder und Angehörige'', die französische Übersetzung lässt diese Spezifizierung weg und bleibt allgemeiner bei ''éducation et assistance''.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«la cura di figli e familiari»: Der deutsche Satz sagt ''Betreuung von Kindern und Angehörigen'', nicht ''cura'' (Pflege/Sorgearbeit). ''Betreuung'' ist enger als ''cura'', es geht um Erziehungs- und Betreuungsgutschriften, nicht um allgemeine Pflegearbeit.'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«L''importo»: Der deutsche Satz sagt ''Die Höhe soll sich an der AHV orientieren'', nicht dass ein ''importo'' (Betrag) festgelegt wird. Die Übersetzung suggeriert einen konkreten Geldbetrag, während es um das Modell/Prinzip geht.'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0d12c5b1b78f6536
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243920
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18033
+    outputTokens: 1925
+    seconds: 38.7
+    calls: 7
+    chf: 0.004377
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summary
+      sentence: 1
+      detail: '«einkommensabhängige»: Das Zitat nennt Erziehungs- und Betreuungsgutschriften, nicht einkommensabhängige Gutschriften; die Gutschriften sollen an die Praktik der AHV anknüpfen, wo sie je Kind bzw. betreutem Angehörigen festgelegt sind, nicht einkommensabhängig.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«die Rente in der beruflichen Vorsorge erhöhen»: Das Zitat sagt, die Gutschriften sollen anerkannt und versichert werden, nicht dass sie die Rente erhöhen; ''erhöhen'' ist eine neue Behauptung.'
+    previous:
+      de.summary.1: Die Motion verlangt, dass unbezahlte Sorge-Arbeit in der beruflichen Vorsorge durch einkommensabhängige Gutschriften nach dem Vorbild der AHV anerkannt wird.
+      de.summaryEasy.2: Diese sollen die Rente in der beruflichen Vorsorge erhöhen.
+    changedSentences: 2
+    retranslated: [fr.summary.1, fr.summaryEasy.2, it.summary.1, it.summaryEasy.2]

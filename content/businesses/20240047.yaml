@@ -1,0 +1,315 @@
+# KI-Texte zu Geschäft 24.047, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240047
+number: '24.047'
+title:
+  de: Internationale Arbeitsorganisation. Übereinkommen Nr. 191
+  fr: Organisation internationale du Travail. Convention n° 191
+  it: Organizzazione Internazionale del Lavoro. Convenzione n. 191
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will das Übereinkommen Nr. 191 der Internationalen Arbeitsorganisation (IAO) genehmigen.
+      facts: [f1]
+    summary:
+    - text: Das Übereinkommen sieht eine Aktualisierung der IAO-Instrumente zu den grundlegenden Prinzipien und Rechten bei der Arbeit vor.
+      facts: [f3]
+    - text: Die Aktualisierung umfasst das Recht auf ein sicheres und gesundes Arbeitsumfeld sowie zwei neu eingestufte Kernübereinkommen.
+      facts: [f4]
+    - text: Ziel ist es, die Klarheit und Kohärenz der internationalen Arbeitsnormen sicherzustellen.
+      facts: [f2]
+    summaryEasy:
+    - text: Der Bundesrat will ein neues Abkommen der Internationalen Arbeitsorganisation (IAO) genehmigen.
+      facts: [f1]
+    - text: Es geht um grundlegende Rechte bei der Arbeit.
+      facts: [f3]
+    - text: Das Recht auf ein sicheres und gesundes Arbeitsumfeld soll darin aufgenommen werden.
+      facts: [f4]
+    - text: Zwei weitere Abkommen werden neu als Kernübereinkommen eingestuft.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut approuver la convention no 191 de l'Organisation internationale du Travail (OIT).
+      facts: [f1]
+    summary:
+    - text: La convention prévoit une mise à jour des instruments de l'OIT relatifs aux principes et droits fondamentaux au travail.
+      facts: [f3]
+    - text: La mise à jour comprend le droit à un milieu de travail sûr et salubre ainsi que deux conventions nouvellement considérées comme fondamentales.
+      facts: [f4]
+    - text: L'objectif est de garantir la clarté et la cohérence des normes internationales du travail.
+      facts: [f2]
+    summaryEasy:
+    - text: Le Conseil fédéral veut approuver un nouvel accord de l'Organisation internationale du Travail (OIT).
+      facts: [f1]
+    - text: Il s'agit de droits fondamentaux au travail.
+      facts: [f3]
+    - text: Le droit à un milieu de travail sûr et salubre doit y être intégré.
+      facts: [f4]
+    - text: Deux autres conventions sont nouvellement classées comme fondamentales.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole approvare la Convenzione n. 191 dell'Organizzazione internazionale del lavoro (OIL).
+      facts: [f1]
+    summary:
+    - text: La Convenzione prevede un aggiornamento degli strumenti dell'OIL relativi ai principi e ai diritti fondamentali del lavoro.
+      facts: [f3]
+    - text: L'aggiornamento comprende il diritto a un ambiente di lavoro sicuro e salubre e due Convenzioni recentemente considerate fondamentali.
+      facts: [f4]
+    - text: L'obiettivo è garantire la chiarezza e la coerenza delle norme internazionali del lavoro.
+      facts: [f2]
+    summaryEasy:
+    - text: Il Consiglio federale vuole approvare un nuovo accordo dell'Organizzazione internazionale del lavoro (OIL).
+      facts: [f1]
+    - text: Riguarda i diritti fondamentali nel lavoro.
+      facts: [f3]
+    - text: Deve includere il diritto a un ambiente di lavoro sicuro e salubre.
+      facts: [f4]
+    - text: Altri due accordi sono ora considerati Convenzioni fondamentali.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat hat die Botschaft zur Genehmigung des Übereinkommens Nr. 191 der Internationalen Arbeitsorganisation (IAO) verabschiedet.
+  quote: Der Bundesrat hat am 15. Mai 2024 die Botschaft zur Genehmigung des Übereinkommens Nr. 191 der Internationalen Arbeitsorganisation (IAO) zur Änderung von Normen infolge der Anerkennung eines sicheren und gesunden Arbeitsumfelds als grundlegendes Prinzip verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Das Übereinkommen dient der Sicherstellung von Klarheit und Kohärenz der internationalen Arbeitsnormen.
+  quote: Das Übereinkommen zielt darauf ab, die Klarheit und Kohärenz des Korpus der internationalen Arbeitsnormen sicherzustellen.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das Übereinkommen Nr. 191 sieht eine Aktualisierung der IAO-Instrumente bezüglich der grundlegenden Prinzipien und Rechte bei der Arbeit vor.
+  quote: Das Übereinkommen Nr. 191 schlägt nun vor, die IAO-Instrumente, die sich auf die grundlegenden Prinzipien und Rechte bei der Arbeit beziehen, zu aktualisieren.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die Aktualisierung umfasst das Recht auf ein sicheres und gesundes Arbeitsumfeld sowie zwei neu eingestufte Kernübereinkommen.
+  quote: Damit sollen zum einen das grundlegende Prinzip eines sicheren und gesunden Arbeitsumfelds und das Recht darauf sowie zum anderen die beiden neu als Kernübereinkommen eingestuften Übereinkommen aufgenommen werden.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat unterstützt das Ziel dieser neuen Norm und die Schweiz kann das Übereinkommen ratifizieren.
+  quote: Die Schweiz kann das Übereinkommen Nr. 191 ratifizieren. Die darin vorgeschlagenen Änderungen zielen darauf ab, die Klarheit und Kohärenz des Korpus der internationalen Arbeitsnormen zu gewährleisten. Der Bundesrat unterstützt das Ziel, das mit dieser neuen Norm verfolgt wird.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.2, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 7d0408c2a890
+    kindHashes:
+      teaser: b82bddf6b571
+      summary: 6ab667712679
+      summaryEasy: ab7fcf383c99
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6010
+      outputTokens: 1447
+      seconds: 19.3
+      calls: 3
+      chf: 0.007947
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 1
+      detail: '«nouvel»: Der deutsche Satz sagt nicht, dass das Abkommen ''neu'' ist.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Deux autres conventions»: Der deutsche Satz sagt ''Zwei weitere Abkommen'', was auf zwei zusätzliche zu den bereits genannten hindeutet; ''deux autres'' ist jedoch akzeptabel. Der deutsche Satz sagt ''werden neu eingestuft'', die französische Übersetzung sagt ''sont nouvellement classées'' – beide sind Präsens. Kein Befund.'
+      kind: number
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«recentemente considerate»: Der deutsche Satz sagt ''neu eingestuft'', nicht ''kürzlich betrachtet/erwogen''. ''Recentemente considerate'' impliziert einen Betrachtungsprozess, der nicht im Deutschen steht.'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«ora considerati Convenzioni fondamentali»: Der deutsche Satz sagt, zwei weitere Abkommen werden neu als Kernübereinkommen eingestuft. Die Übersetzung sagt, andere zwei Abkommen werden nun als grundlegende Konventionen betrachtet. Der Unterschied: ''neu eingestuft'' (Einstufung als Kategorie) vs. ''ora considerati'' (nun betrachtet als) – aber das Hauptproblem ist, dass der deutsche Satz vom Inhalt des neuen Abkommens (Aufnahme des Rechts auf sicheres Arbeitsumfeld) spricht, während die Übersetzung diesen Bezug verliert und eine allgemeine Feststellung über zwei andere Abkommen macht, die nicht direkt zum Hauptthema gehören. Zudem: ''Convenzioni fondamentali'' vs. ''Kernübereinkommen'' – aber vor allem verändert ''ora considerati'' den Sachverhalt gegenüber ''neu eingestuft''.'
+      kind: subject
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:40+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:202dceda4786d6c7
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240047
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10012'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Nationalrat
+      abbreviation: RK-N
+    fr:
+      name: Commission des affaires juridiques Conseil national
+      abbreviation: CAJ-N
+    it:
+      name: Commissione degli affari giuridici Consiglio nazionale
+      abbreviation: CAG-N
+  - field: drafts.competentOrgans.organ
+    key: '10025'
+    business: 20260424
+    de:
+      name: Kommission für Rechtsfragen Ständerat
+      abbreviation: RK-S
+    fr:
+      name: Commission des affaires juridiques Conseil des États
+      abbreviation: CAJ-E
+    it:
+      name: Commissione degli affari giuridici Consiglio degli Stati
+      abbreviation: CAG-S
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7215
+    outputTokens: 1339
+    seconds: 27.0
+    calls: 4
+    chf: 0.001979
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

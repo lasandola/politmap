@@ -1,0 +1,306 @@
+# KI-Texte zu Geschäft 24.018, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240018
+number: '24.018'
+title:
+  de: Aufbau einer Swiss Government Cloud (SGC). Verpflichtungskredit
+  fr: Mise en place d’un Swiss Government Cloud (SGC). Crédit d’engagement
+  it: Sviluppo di uno Swiss Government Cloud (SGC). Credito d’impegno
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will eine neue Cloud-Infrastruktur für die Bundesverwaltung aufbauen.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat beantragt einen Verpflichtungskredit von 246,9 Millionen Franken für den Aufbau einer Swiss Government Cloud (SGC).
+      facts: [f2]
+    - text: Das Bundesamt für Informatik und Telekommunikation soll eine Hybrid-Multi-Cloud-Infrastruktur schaffen, welche die veraltete Private-Cloud-Infrastruktur ersetzt.
+      facts: [f3, f4]
+    - text: Das Vorhaben umfasst zudem Investitionen in die Netzwerkinfrastruktur, Cybersicherheit sowie Beratungs- und Ausbildungsangebote.
+      facts: [f5]
+    - text: Die Gesamtkosten belaufen sich auf 319,4 Millionen Franken, wobei das Projekt für den Zeitraum von 2025 bis 2032 geplant ist.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Der Bundesrat will eine neue Cloud-Infrastruktur für die Bundesverwaltung aufbauen.
+      facts: [f1]
+    - text: Das Bundesamt für Informatik und Telekommunikation soll diese erstellen.
+      facts: [f3]
+    - text: Die neue Lösung ersetzt eine veraltete Technik.
+      facts: [f4]
+    - text: Der Bundesrat beantragt dafür einen Kredit von 246,9 Millionen Franken.
+      facts: [f2]
+    - text: Die Gesamtkosten betragen 319,4 Millionen Franken.
+      facts: [f7]
+    - text: Das Projekt läuft von 2025 bis 2032.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut mettre en place une nouvelle infrastructure en nuage pour l'administration fédérale.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral propose un crédit d'engagement de 246,9 millions de francs pour la mise en place d'un Swiss Government Cloud (SGC).
+      facts: [f2]
+    - text: L'Office fédéral de l'informatique et de la télécommunication doit créer une infrastructure hybride multi-cloud qui remplacera l'infrastructure de nuage privé obsolète.
+      facts: [f3, f4]
+    - text: Le projet comprend également des investissements dans l'infrastructure réseau, la cybersécurité ainsi que des offres de conseil et de formation.
+      facts: [f5]
+    - text: Les coûts totaux s'élèvent à 319,4 millions de francs, le projet étant prévu pour la période de 2025 à 2032.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Le Conseil fédéral veut créer un nouveau nuage informatique pour l'administration fédérale.
+      facts: [f1]
+    - text: L'Office fédéral de l'informatique et de la télécommunication doit le réaliser.
+      facts: [f3]
+    - text: La nouvelle solution remplace une technique obsolète.
+      facts: [f4]
+    - text: Le Conseil fédéral propose un crédit de 246,9 millions de francs.
+      facts: [f2]
+    - text: Les coûts totaux sont de 319,4 millions de francs.
+      facts: [f7]
+    - text: Le projet dure de 2025 à 2032.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole creare una nuova infrastruttura cloud per l'Amministrazione federale.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale propone di accogliere un credito d'impegno di 246,9 milioni di franchi per lo sviluppo di uno Swiss Government Cloud (SGC).
+      facts: [f2]
+    - text: L'Ufficio federale dell'informatica e della telecomunicazione deve creare un'infrastruttura multicloud ibrido che sostituisca l'obsoleta struttura cloud privata.
+      facts: [f3, f4]
+    - text: Il progetto comprende inoltre investimenti nell'infrastruttura di rete, nella cibersicurezza e in offerte di consulenza e formazione.
+      facts: [f5]
+    - text: I costi complessivi ammontano a 319,4 milioni di franchi e il progetto è pianificato per il periodo dal 2025 al 2032.
+      facts: [f6, f7]
+    summaryEasy:
+    - text: Il Consiglio federale vuole creare una nuova infrastruttura cloud per l'Amministrazione federale.
+      facts: [f1]
+    - text: L'Ufficio federale dell'informatica e della telecomunicazione deve crearla.
+      facts: [f3]
+    - text: La nuova soluzione sostituisce una tecnica obsoleta.
+      facts: [f4]
+    - text: Il Consiglio federale chiede per questo un credito di 246,9 milioni di franchi.
+      facts: [f2]
+    - text: I costi complessivi sono di 319,4 milioni di franchi.
+      facts: [f7]
+    - text: Il progetto dura dal 2025 al 2032.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Mit der Swiss Government Cloud (SGC) soll im Bundesamt für Informatik und Telekommunikation eine neue Cloud-Infrastruktur aufgebaut werden, die auf die Bedürfnisse der Bundesverwaltung zugeschnitten ist.
+  quote: Mit der Swiss Government Cloud (SGC) soll im Bundesamt für Informatik und Telekommunikation (BIT) eine neue, auf die zukünftigen Anforderungen und Bedürfnisse der Bundesverwaltung zugeschnittene Cloud-Infrastruktur aufgebaut werden.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt dem Parlament einen Verpflichtungskredit in Höhe von 246,9 Millionen Franken.
+  quote: An seiner Sitzung vom 22. Mai 2024 hat der Bundesrat die entsprechende Botschaft zu einem Verpflichtungskredit in Höhe von 246,9 Millionen Franken an das Parlament verabschiedet.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Das BIT soll eine Hybrid-Multi-Cloud-Infrastruktur schaffen, die sowohl Public-Cloud- als auch Private-Cloud-Angebote vereint.
+  quote: In Einklang mit der Cloud-Strategie der Bundesverwaltung wird das BIT damit beauftragt, eine Hybrid-Multi-Cloud-Infrastruktur für die Bundesbehörden aufzubauen. Diese soll sowohl Public-Cloud- als auch Private-Cloud-Angebote in sich vereinen
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Die SGC dient dazu, die veraltete Private-Cloud-Infrastruktur des BIT zu ersetzen.
+  quote: Mit der SGC wird auch die zunehmend veraltete Private-Cloud-Infrastruktur des BIT abgelöst.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Neben der Infrastruktur umfasst das Vorhaben Investitionen in die Netzwerkinfrastruktur, Cybersicherheit sowie Beratungs- und Ausbildungsangebote.
+  quote: Einerseits werden Ausbauten im Bereich der Netzwerkinfrastruktur und der Cybersicherheit vorgenommen, andererseits wird die Begleitung interessierter Stellen durch den Aufbau eines Beratungs- und Ausbildungsangebots sichergestellt.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Das Projekt ist für den Zeitraum von 2025 bis 2032 geplant, wobei erste Funktionen ab 2026 nutzbar sein sollen.
+  quote: Das Vorhaben ist für die Jahre 2025 bis 2032 angelegt. Erste Funktionalitäten sollen bereits ab 2026 produktiv nutzbar sein.
+- id: f7
+  field: initialSituation
+  lang: de
+  statement: Die Gesamtkosten des Vorhabens belaufen sich auf 319,4 Millionen Franken.
+  quote: Insgesamt fallen für das Vorhaben Kosten von 319,4 Millionen Franken an
+- id: f8
+  field: initialSituation
+  lang: de
+  statement: Die SGC ist für Bundesbehörden konzipiert, kann technisch aber auch von Kantonen, Städten und Gemeinden genutzt werden, jedoch nicht vom privaten Sektor.
+  quote: Die SGC ist für die Anforderungen und Bedürfnisse der Bundesbehörden konzipiert. Technisch wird sie jedoch so aufgebaut, dass auch Kantone, Städte und Gemeinden sie nutzen könnten. Für den privaten Sektor wird die SGC hingegen keine Dienstleistungen erbringen.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 83b31696ca42
+    kindHashes:
+      teaser: 0a1ac14ff268
+      summary: '712355424065'
+      summaryEasy: fe87785a81f1
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6554
+      outputTokens: 1499
+      seconds: 17.9
+      calls: 3
+      chf: 0.008429
+      structuredOutput: json_schema
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:27+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:56b079e07dd5f3c1
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240018
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121008'
+    business: 20240018
+    de:
+      name: Bundesamt für Informatik und Telekommunikation
+      abbreviation: BIT
+    fr:
+      name: Office fédéral de l'informatique et de la télécommunication
+      abbreviation: OFIT
+    it:
+      name: Ufficio federale dell'informatica e della telecomunicazione
+      abbreviation: UFIT
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9824
+    outputTokens: 2211
+    seconds: 35.3
+    calls: 4
+    chf: 0.002849
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

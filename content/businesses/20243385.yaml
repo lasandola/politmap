@@ -1,0 +1,276 @@
+# KI-Texte zu Geschäft 24.3385, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243385
+number: '24.3385'
+title:
+  de: Stärkung der Schweizer Brotgetreideproduktion
+  fr: Renforcement de la production suisse de céréales panifiables
+  it: Rafforzare la produzione svizzera di cereali panificabili
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Anpassung des Maximalzolls für Brotgetreide an das WTO-Übereinkommen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, den Maximalzoll für Brotgetreide dem vereinbarten Maximalzoll gemäss WTO-Übereinkommen gleichzusetzen.
+      facts: [f1]
+    - text: Laut Begründung ist die Anbaufläche von Brotgetreide zwischen 2000 und 2020 um rund 20% gesunken.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung beim Zoll für Brotgetreide.
+      facts: [f1]
+    - text: Der Zoll soll dem WTO-Übereinkommen entsprechen.
+      facts: [f1]
+    - text: Laut Begründung sank die Anbaufläche von Brotgetreide von 2000 bis 2020 um rund 20%.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande l'adaptation du droit de douane maximal pour les céréales panifiables à l'accord de l'OMC.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'assimiler le droit de douane maximal pour les céréales panifiables au droit de douane maximal figurant dans l'accord de l'OMC.
+      facts: [f1]
+    - text: Selon le développement, les cultures de céréales panifiables ont diminué d'environ 20 % entre 2000 et 2020.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un changement du douane pour les céréales panifiables.
+      facts: [f1]
+    - text: Le douane doit correspondre à l'accord de l'OMC.
+      facts: [f1]
+    - text: Selon le développement, la surface cultivée a baissé d'environ 20 % entre 2000 et 2020.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede l'adeguamento del dazio massimo per i cereali panificabili all'accordo OMC.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di equiparare il dazio massimo per i cereali panificabili al dazio massimo stabilito dall'accordo OMC.
+      facts: [f1]
+    - text: Secondo la motivazione, la superficie coltivata a cereali panificabili è diminuita di circa il 20 per cento tra il 2000 e il 2020.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un cambiamento del dazio per i cereali panificabili.
+      facts: [f1]
+    - text: Il dazio deve corrispondere all'accordo OMC.
+      facts: [f1]
+    - text: Secondo la motivazione, la superficie di cereali panificabili è calata del 20% tra il 2000 e il 2020.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, den Maximalzoll für Brotgetreide an den vereinbarten Maximalzoll gemäss WTO-Übereinkommen anzupassen.
+  quote: Der Bundesrat wird beauftragt, den Maximalzoll für Brotgetreide gemäss Art. 6 Ziff. 3 Agrareinfuhrverordnung dem vereinbarten Maximalzoll gemäss WTO-Übereinkommen gleichzusetzen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Anbaufläche von Brotgetreide zwischen 2000 und 2020 um rund 20% abgenommen hat.
+  quote: Die Anbaufläche von Brotgetreide hat zwischen den Jahren 2000 und 2020 um mehr als 20'000 ha abgenommen, was einem Rückgang von rund 20% entspricht.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung führt die Begrenzung des Maximalzolls dazu, dass Importpreise für Getreide und Mehl weit unter dem Referenzpreis liegen.
+  quote: Die Begrenzung des Maxi-malzolls beeinflusst die Importpreise von Getreide und Mehl massgeblich, welche aktuelle weit unter dem Referenzpreis liegen.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat gibt an, dass der im Zolltarifgesetz festgelegte maximale Zollansatz für Importe innerhalb des Kontingents Fr. 35 je 100 kg beträgt.
+  quote: Der 1994 bei der WTO hinterlegte und im Zolltarifgesetz (SR 632.10) festgelegte maximale Zollansatz für Importe innerhalb des Zollkontingents Brotgetreide beträgt Fr. 35 je 100 kg.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde ein höherer Grenzschutz für Brotgetreide die Rohstoffe für Schweizer Backwarenhersteller stärker verteuern als importierte Backwaren aus der EU.
+  quote: Dadurch würde ein höherer Grenzschutz für Brotgetreide den Rohstoff für Schweizer Backwarenhersteller stärker verteuern als aus der EU importierte Backwaren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 3
+    detail: 18 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 66d051152b01
+    kindHashes:
+      teaser: 9492befe97eb
+      summary: 33c6fb26e79f
+      summaryEasy: 40fee503907e
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6840
+      outputTokens: 1228
+      seconds: 12.2
+      calls: 4
+      chf: 0.007788
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«les cultures de céréales panifiables»: Der deutsche Satz sagt ''Anbaufläche von Brotgetreide'', die Übersetzung sagt ''Kulturen von Brotgetreide'' (die Pflanzen selbst, nicht die Fläche).'
+      kind: subject
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:51+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:cdf0259f85d9aeea
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243385
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 12609
+    outputTokens: 1522
+    seconds: 33.0
+    calls: 5
+    chf: 0.003131
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,372 @@
+# KI-Texte zu Geschäft 24.4255, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244255
+number: '24.4255'
+title:
+  de: Die Hisbollah verbieten
+  fr: Interdire le Hezbollah
+  it: Vietare Hezbollah
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat die Hisbollah verbietet.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Hisbollah verbietet.
+      facts: [f1]
+    - text: Laut Begründung schlägt die Sicherheitspolitische Kommission Ständerat ein separates Vorgehen vor, um den Gesetzgebungsprozess zum Hamas-Verbot nicht zu verlangsamen.
+      facts: [f3]
+    - text: Laut Bundesrat liegt kein UNO-Beschluss vor, womit eine der Voraussetzungen für ein Organisationsverbot nach Artikel 74 NDG nicht erfüllt ist.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion verlangt ein Verbot der Hisbollah.
+      facts: [f1]
+    - text: Laut Begründung will die Kommission ein eigenes Verfahren.
+      facts: [f3]
+    - text: Dies soll den Prozess zum Hamas-Verbot nicht verlangsamen.
+      facts: [f3]
+    - text: Laut Bundesrat fehlt ein Beschluss der Vereinten Nationen.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral interdise le Hezbollah.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral interdise le Hezbollah.
+      facts: [f1]
+    - text: Selon le développement, la Commission de la politique de sécurité Conseil des États propose une démarche distincte afin de ne pas ralentir le processus législatif concernant l'interdiction du Hamas.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, il n'existe pas de décision des Nations Unies, ce qui signifie que l'une des conditions pour une interdiction d'organisation selon l'art. 74 LRens n'est pas remplie.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande l'interdiction du Hezbollah.
+      facts: [f1]
+    - text: Selon le développement, la commission veut une procédure propre.
+      facts: [f3]
+    - text: Selon le développement, cela ne doit pas ralentir le processus pour l'interdiction du Hamas.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, il manque une décision des Nations Unies.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale vieti Hezbollah.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale vieti Hezbollah.
+      facts: [f1]
+    - text: Secondo la motivazione, la Commissione della politica di sicurezza Consiglio degli Stati propone una procedura separata per non rallentare il processo legislativo relativo al divieto di Hamas.
+      facts: [f3]
+    - text: Secondo il Consiglio federale non esiste una decisione dell'ONU, pertanto una delle condizioni per il divieto di un'organizzazione secondo l'articolo 74 LAIn non è adempiuta.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede il divieto di Hezbollah.
+      facts: [f1]
+    - text: Secondo la motivazione, la Commissione vuole un procedimento separato.
+      facts: [f3]
+    - text: Secondo la motivazione, ciò non deve rallentare il divieto di Hamas.
+      facts: [f3]
+    - text: Secondo il Consiglio federale manca una decisione delle Nazioni Unite.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll beauftragt werden, die Hisbollah zu verbieten.
+  quote: Der Bundesrat wird beauftragt, die Hisbollah zu verbieten.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Kommission schlägt ein separates Vorgehen vor, um den Gesetzgebungsprozess zum Hamas-Verbot nicht zu verlangsamen.
+  quote: Um den laufenden Gesetzgebungsprozess zum Hamas-Verbot indes nicht zu verlangsamen, wurde das Hisbollah-Verbot nicht in das Geschäft 24.071 (BG über das Verbot der Hamas sowie verwandter Organisationen), aufgenommen. Die Kommission schlägt mit dieser Motion ein separates Vorgehen vor.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat fehlt für ein Organisationsverbot nach Artikel 74 NDG ein erforderlicher Verbots- oder Sanktionsbeschluss der Vereinten Nationen.
+  quote: Betreffend die Hisbollah liegt kein entsprechender UNO-Beschluss vor, womit zumindest eine der beiden grundlegenden Voraussetzungen für ein Organisationsverbot nach Artikel 74 NDG nicht erfüllt ist.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält es derzeit nicht für angebracht, die Hisbollah mittels eines weiteren Spezialgesetzes zu verbieten.
+  quote: Der Bundesrat erachtet es daher derzeit nicht als angebracht, mit einem weiteren Spezialgesetz die Hisbollah zu verbieten.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: fail
+  rules:
+  - check: missing_attribution
+    level: fail
+    lang: de
+    text: summaryEasy
+    sentence: 3
+    detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 58.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: a430559643c5
+    kindHashes:
+      teaser: b3ff92528756
+      summary: 78d6c05ae08f
+      summaryEasy: c9c329c26085
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 11682
+      outputTokens: 2891
+      seconds: 35.7
+      calls: 6
+      chf: 0.015682
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«Selon le développement»: Der deutsche Satz enthält keine Quellenangabe «Laut Begründung».'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«la Commissione»: Der deutsche Satz sagt «die Kommission», ohne zu spezifizieren welche; die Übersetzung fügt den Zusatz «della politica di sicurezza» aus dem Kontext hinzu, der im deutschen Satz nicht steht.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«Secondo la motivazione»: Der deutsche Satz enthält keinen Hinweis auf die Begründung («Laut Begründung» fehlt); die Übersetzung fügt diese Zuschreibung hinzu.'
+      kind: actor
+    rounds: 2
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:5536d7b417615aec
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244255
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: drafts.competentOrgans.organ
+    key: '10008'
+    business: 20260051
+    de:
+      name: Sicherheitspolitische Kommission Nationalrat
+      abbreviation: SiK-N
+    fr:
+      name: Commission de la politique de sécurité Conseil national
+      abbreviation: CPS-N
+    it:
+      name: Commissione della politica di sicurezza Consiglio nazionale
+      abbreviation: CPS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 18700
+    outputTokens: 2098
+    seconds: 30.0
+    calls: 9
+    chf: 0.004579
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«erforderlicher Verbots- oder Sanktionsbeschluss»: Die Stellungnahme des Bundesrats besagt, dass kein UNO-Beschluss vorliegt und damit ''zumindest eine der beiden grundlegenden Voraussetzungen'' nicht erfüllt ist; der Satz behauptet aber, dass dieser Beschluss ''erforderlich'' sei und allein fehle, was das Zitat nicht sagt – es gibt zwei Voraussetzungen.'
+    previous:
+      de.summary.3: Laut Bundesrat fehlt ein erforderlicher Verbots- oder Sanktionsbeschluss der Vereinten Nationen für ein Organisationsverbot nach Artikel 74 NDG.
+    changedSentences: 1
+    retranslated: [fr.summary.3, it.summary.3]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: missing_attribution
+      lang: de
+      text: summaryEasy
+      sentence: 3
+    previous:
+      summaryEasy:
+      - Eine Motion verlangt ein Verbot der Hisbollah.
+      - Laut Begründung will die Kommission ein eigenes Verfahren.
+      - Dies soll den Prozess zum Hamas-Verbot nicht verlangsamen.
+      - Laut Bundesrat fehlt ein Beschluss der Vereinten Nationen.
+      - Der Bundesrat beantragt die Ablehnung der Motion.
+    stopped: deutsche Fassung mit Befund fail in summaryEasy
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 1788
+        outputTokens: 280
+        seconds: 4.7
+        calls: 1
+        chf: 0.00047
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 0
+        outputTokens: 0
+        seconds: 0.0
+        calls: 0
+        chf: 0.0

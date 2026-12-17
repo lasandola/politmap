@@ -1,0 +1,276 @@
+# KI-Texte zu Geschäft 22.497, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20220497
+number: '22.497'
+title:
+  de: Schluss mit Werbung auf dem Rücken der Versicherten!
+  fr: Pour en finir avec la publicité effectuée sur le dos des assurés!
+  it: Porre fine alla pubblicità effettuata sulle spalle degli assicurati!
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein Verbot von Werbung für Grundversicherungs-Dienstleistungen.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert eine Änderung des KVG, um Werbung für Grundversicherungs-Dienstleistungen zu verbieten, sofern diese über die Prämien der Versicherten finanziert wird.
+      facts: [f1]
+    - text: Laut Begründung bietet diese Werbung keinen Mehrwert und dient oft als Mittel, um Zusatzversicherungen zu verkaufen.
+      facts: [f2, f3]
+    - text: Laut Begründung hätten alle Kassen für Werbung im Zusammenhang mit der obligatorischen Krankenversicherung im Jahr 2021 insgesamt rund 62 Millionen Franken aufgewendet.
+      facts: [f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will Werbung für die Grundversicherung verbieten.
+      facts: [f1]
+    - text: Das gilt, wenn die Werbung über die Prämien der Versicherten bezahlt wird.
+      facts: [f1]
+    - text: Laut Begründung bringt diese Werbung keinen Nutzen.
+      facts: [f2]
+    - text: Laut Begründung dient sie oft dazu, Zusatzversicherungen zu verkaufen.
+      facts: [f3]
+    - text: Laut Begründung gaben alle Kassen 2021 dafür rund 62 Millionen Franken aus.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande l'interdiction de la publicité pour les prestations de l'assurance de base.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande une modification de la LAMAL afin d'interdire la publicité pour les prestations de l'assurance de base, pour autant que celle-ci soit financée par les primes des assuré.e.s.
+      facts: [f1]
+    - text: Selon le développement, cette publicité n'offre aucune plus-value et sert souvent de moyen pour vendre des assurances complémentaires.
+      facts: [f2, f3]
+    - text: Selon le développement, toutes les caisses ont dépensé au total environ 62 millions de francs en 2021 pour la publicité liée à l'assurance obligatoire.
+      facts: [f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut interdire la publicité pour l'assurance de base.
+      facts: [f1]
+    - text: Cela s'applique si la publicité est payée par les primes des assuré.e.s.
+      facts: [f1]
+    - text: Selon le développement, cette publicité n'est pas utile.
+      facts: [f2]
+    - text: Selon le développement, elle sert souvent à vendre des assurances complémentaires.
+      facts: [f3]
+    - text: Selon le développement, toutes les caisses y ont dépensé environ 62 millions de francs en 2021.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede il divieto della pubblicità per i servizi dell'assicurazione di base.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede una modifica della LAMal per vietare la pubblicità per i servizi dell'assicurazione di base, a condizione che questa sia finanziata tramite i premi degli assicurati.
+      facts: [f1]
+    - text: Secondo la motivazione, tale pubblicità non offre alcun valore aggiunto e serve spesso come mezzo per vendere le assicurazioni complementari.
+      facts: [f2, f3]
+    - text: Secondo la motivazione, nel 2021 tutte le casse hanno speso complessivamente circa 62 milioni di franchi per la pubblicità legata all'assicurazione obbligatoria.
+      facts: [f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole vietare la pubblicità per l'assicurazione di base.
+      facts: [f1]
+    - text: Questo vale se la pubblicità è pagata con i premi degli assicurati.
+      facts: [f1]
+    - text: Secondo la motivazione, questa pubblicità non è utile.
+      facts: [f2]
+    - text: Secondo la motivazione, serve spesso a vendere assicurazioni complementari.
+      facts: [f3]
+    - text: Secondo la motivazione, tutte le casse hanno speso circa 62 milioni di franchi nel 2021.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert eine Änderung des KVG, um Werbung für Grundversicherungs-Dienstleistungen zu verbieten, sofern diese über die Prämien der Versicherten finanziert wird.
+  quote: Das Bundesgesetz über die Krankenversicherung (KVG) wird dahingehend geändert, dass Krankenkassen, die für die Grundversicherung zuständig sind, für ihre Dienstleistungen keine Werbung mehr machen dürfen, wenn diese über Krankenkassenprämien finanziert wird, für welche die Versicherten aufkommen müssen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Werbung für die obligatorische Grundversicherung keinen Mehrwert bietet.
+  quote: Diese müssen, ohne sich dessen bewusst zu sein, mit ansehen, wie ihre Prämien in Spots, Plakate und Botschaften auf Grossbildschirmen investiert werden, was für die Grundversicherung keinen Mehrwert hat.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung dient Werbung oft als Mittel, um Zusatzversicherungen zu verkaufen.
+  quote: In Wirklichkeit ist [die Werbung] oft ein Lockmittel, um lukrativere Produkte, insbesondere Zusatzversicherungen, zu verkaufen
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: In der Begründung wird angegeben, dass alle Kassen im Zusammenhang mit der obligatorischen Krankenversicherung im Jahr 2021 insgesamt etwa 62 Millionen Franken für Werbung aufgewendet haben.
+  quote: Allein im Jahr 2021 habe alle Kassen in Verbindung mit der obligatorischen Krankenversicherung insgesamt rund 62 Millionen Franken für Werbung ausgegeben
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 52.0, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 5
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: d7360e3ff640
+    kindHashes:
+      teaser: d95b9c6b4f61
+      summary: 2f32a801f1cb
+      summaryEasy: e09423c23fd5
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 7336
+      outputTokens: 1481
+      seconds: 20.3
+      calls: 4
+      chf: 0.008845
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 3
+      detail: '«62 milioni»: Der deutsche Satz sagt ''rund 62 Millionen'', die Übersetzung lässt ''rund''/''circa'' weg und behauptet damit einen exakten Betrag statt eines gerundeten.'
+      kind: number
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:29+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:6d558ef127c959ec
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20220497
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  usage:
+    inputTokens: 9662
+    outputTokens: 1573
+    seconds: 29.8
+    calls: 5
+    chf: 0.002562
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 3
+  translation:
+    from: de
+    languages: [fr, it]

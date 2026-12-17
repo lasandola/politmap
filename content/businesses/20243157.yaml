@@ -1,0 +1,283 @@
+# KI-Texte zu Geschäft 24.3157, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243157
+number: '24.3157'
+title:
+  de: Schädigen administrierte Preise die Kaufkraft?
+  fr: Les prix administrés, ennemi du pouvoir d'achat?
+  it: I prezzi amministrati comportano un'erosione del potere d'acquisto?
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt einen Bericht über direkt und indirekt administrierte Preise in der Schweiz.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat ein regelmässig aktualisiertes Inventar über direkt und indirekt administrierte Preise sowie Massnahmen für mehr Wettbewerb und tiefere Preise.
+      facts: [f1, f2]
+    - text: Laut Begründung gehören Medikamente, Elektrizität, Fernwärme, der öffentliche Verkehr und die Krankenkassenprämien zu den Positionen administrierter Preise.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat fordert eine Liste von staatlich festgelegten Preisen in der Schweiz.
+      facts: [f1]
+    - text: Die Liste soll regelmässig aktualisiert werden.
+      facts: [f1]
+    - text: Der Bericht soll zeigen, wo tiefere Preise möglich sind.
+      facts: [f2]
+    - text: Der Bundesrat will dieses Postulat ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande un rapport sur les prix administrés directs et indirects en Suisse.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un inventaire régulièrement mis à jour des prix administrés directs et indirects, ainsi que des mesures pour plus de concurrence et des prix plus bas.
+      facts: [f1, f2]
+    - text: Selon le développement, les médicaments, l'électricité, le chauffage à distance, les transports publics et les primes d'assurance maladie figurent parmi les postes de prix administrés.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande une liste des prix fixés par l'État en Suisse.
+      facts: [f1]
+    - text: Cette liste doit être mise à jour régulièrement.
+      facts: [f1]
+    - text: Le rapport doit montrer où des prix plus bas sont possibles.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter ce postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede un rapporto sui prezzi amministrati direttamente e indirettamente in Svizzera.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale un inventario aggiornato regolarmente dei prezzi amministrati direttamente e indirettamente, nonché misure per una maggiore concorrenza e prezzi più bassi.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, i farmaci, l'elettricità, il teleriscaldamento, i trasporti pubblici e i premi delle casse malati rientrano tra le voci dei prezzi amministrati.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede una lista dei prezzi fissati dallo Stato in Svizzera.
+      facts: [f1]
+    - text: La lista deve essere aggiornata regolarmente.
+      facts: [f1]
+    - text: Il rapporto deve mostrare dove sono possibili prezzi più bassi.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere questo postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Bericht vorlegen, der ein regelmässig aktualisiertes Inventar über direkt und indirekt administrierte Preise in der Schweiz enthält.
+  quote: 'Der Bundesrat wird deshalb beauftragt, einen Bericht vorzulegen, der folgende Punkte zusammenstellt: Ein Inventar über die direkt und indirekt administrierten Preise in der Schweiz, das regelmässig aktualisiert wird.'
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Bericht soll aufzeigen, bei welchen Gütern und Dienstleistungen mehr Wettbewerb und tiefere Preise möglich sind sowie mit welchen Massnahmen dies erreicht werden könnte.
+  quote: Der Bericht soll aufzeigen, mit welchen Massnahmen bei welchen Gütern und Dienstleistungen mehr Wettbewerb ermöglicht werden könnte, damit dank tieferen Preisen die Kaufkraft gesteigert werden kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Medikamente, Elektrizität, Fernwärme, der öffentliche Verkehr und die Krankenkassenprämien zu den wichtigsten Positionen administrierter Preise gehören.
+  quote: Zu den wichtigsten Positionen administrierter Preise, welche das Portemonnaie von Schweizer Familien belasten, gehören Medikamente, Elektrizität, Fernwärme, der öffentliche Verkehr und die Krankenkassenprämien.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist eine Analyse aller administrierten Preise auf Gemeindeebene aufgrund des sehr hohen Aufwands unrealistisch.
+  quote: Insbesondere wäre eine Analyse aller administrierten Preise auf Gemeindeebene mit sehr hohem Aufwand verbunden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält eine regelmässige Aktualisierung des vorgeschlagenen Inventars für nicht zielführend.
+  quote: Schliesslich erachtet der Bundesrat eine «regelmässige» Aktualisierung des vorgeschlagenen Inventars als nicht zielführend.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung des Postulates.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 58.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 8c74eef6f10f
+    kindHashes:
+      teaser: 9c22aaa44aa7
+      summary: fb97e62056ff
+      summaryEasy: 25c41b9a06e1
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5673
+      outputTokens: 1511
+      seconds: 30.3
+      calls: 3
+      chf: 0.007937
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«des prix plus bas sont possibles»: Der deutsche Satz sagt nur, der Bericht soll zeigen, wo tiefere Preise möglich sind; die Übersetzung behauptet aber, der Bericht soll zeigen, wo tiefere Preise möglich sind – das ist inhaltlich gleich. Warte: Der deutsche Satz sagt ''Der Bericht soll zeigen, wo tiefere Preise möglich sind'' und die Übersetzung sagt ''Le rapport doit montrer où des prix plus bas sont possibles''. Das ist identisch. Kein Befund.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«fissati dallo Stato»: Der deutsche Satz sagt ''staatlich festgelegt'', nicht ''vom Staat festgesetzt'' – ''fissati dallo Stato'' impliziert eine direktere staatliche Festsetzung, während ''staatlich'' im Deutschen auch regulatorisch induzierte Preise umfassen kann'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«dove sono possibili»: Der deutsche Satz sagt ''wo tiefere Preise möglich sind'', nicht ''wo niedrigere Preise möglich sind'' – aber die Übersetzung sagt ''dove sono possibili prezzi più bassi'', was korrekt ist. Warte: Der deutsche Satz ist ''Der Bericht soll zeigen, wo tiefere Preise möglich sind.'' Die Übersetzung ''Il rapporto deve mostrare dove sono possibili prezzi più bassi.'' ist korrekt. Nein, ich prüfe nochmals: ''tiefere Preise'' = ''prezzi più bassi'', ''möglich'' = ''possibili''. Das ist ok.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:49+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:ad8c65ec0c214937
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243157
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121022'
+    business: 20243212
+    de:
+      name: Bundesamt für Statistik
+      abbreviation: BFS
+    fr:
+      name: Office fédéral de la statistique
+      abbreviation: OFS
+    it:
+      name: Ufficio federale di statistica
+      abbreviation: UST
+  - field: drafts.competentOffices.office
+    key: '1121106'
+    business: 20260064
+    de:
+      name: Staatssekretariat für Wirtschaft
+      abbreviation: SECO
+    fr:
+      name: Secrétariat d'État à l'économie
+      abbreviation: SECO
+    it:
+      name: Segreteria di Stato dell'economia
+      abbreviation: SECO
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10674
+    outputTokens: 1516
+    seconds: 34.4
+    calls: 5
+    chf: 0.002741
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: banned_term
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: wichtig
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

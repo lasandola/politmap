@@ -1,0 +1,356 @@
+# KI-Texte zu Geschäft 23.465, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20230465
+number: '23.465'
+title:
+  de: Gemeinnützigen Wohnungsbau fördern. Vorkaufsrecht für Gemeinden einführen
+  fr: Encourager la construction de logements d'utilité publique en accordant un droit de préemption aux communes
+  it: Introdurre un diritto di prelazione per i Comuni al fine di promuovere la costruzione di abitazioni di utilità pubblica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt ein Vorkaufsrecht für Gemeinden zur Förderung des gemeinnützigen Wohnungsbaus.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert gesetzliche Grundlagen für ein fakultatives Vorkaufsrecht von Gemeinden unter bestimmten Bedingungen.
+      facts: [f1]
+    - text: Laut Begründung sollen Gemeinden so Land sichern und gemeinnützigen Wohnbauträgern zur Verfügung stellen können.
+      facts: [f5]
+    - text: Laut Begründung ist bezahlbarer Wohnraum in Städten und Agglomerationen immer knapper.
+      facts: [f3]
+    - text: Gemäss Begründung soll das Vorkaufsrecht eng definiert werden, etwa durch eine zeitliche Begrenzung oder eine Mindestgrösse der Grundstücke.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will ein Vorkaufsrecht für Gemeinden.
+      facts: [f1]
+    - text: Laut Begründung sollen Gemeinden so Land sichern.
+      facts: [f5]
+    - text: Laut Begründung soll dieses Land an gemeinnützige Bauträger gehen.
+      facts: [f5]
+    - text: Laut Begründung gibt es in Städten zu wenig bezahlbare Wohnungen.
+      facts: [f3]
+    - text: Laut Begründung soll das Recht nur unter Bedingungen gelten.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande un droit de préemption pour les communes afin de favoriser le logement d'utilité publique.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande des bases légales pour un droit de préemption facultatif des communes sous certaines conditions.
+      facts: [f1]
+    - text: Selon le développement, les communes devraient ainsi pouvoir sécuriser des terrains et les mettre à la disposition de maîtres d'ouvrage d'utilité publique.
+      facts: [f5]
+    - text: Selon le développement, les logements abordables se font de plus en plus rares dans les villes et les agglomérations.
+      facts: [f3]
+    - text: Selon le développement, le droit de préemption doit être défini étroitement, par exemple par une limitation dans le temps ou une taille minimale des terrains.
+      facts: [f6]
+    summaryEasy:
+    - text: Une initiative parlementaire veut un droit de préemption pour les communes.
+      facts: [f1]
+    - text: Selon le développement, les communes doivent ainsi sécuriser des terrains.
+      facts: [f5]
+    - text: Selon le développement, ces terrains doivent aller à des maîtres d'ouvrage d'utilité publique.
+      facts: [f5]
+    - text: Selon le développement, il y a trop peu de logements abordables en ville.
+      facts: [f3]
+    - text: Selon le développement, ce droit ne doit valoir que sous conditions.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede un diritto di prelazione per i Comuni per promuovere l'edilizia di utilità pubblica.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede basi legali per un diritto di prelazione facoltativo dei Comuni a determinate condizioni.
+      facts: [f1]
+    - text: Secondo la motivazione, i Comuni dovrebbero così poter assicurarsi terreni per metterli a disposizione dei committenti di abitazioni di utilità pubblica.
+      facts: [f5]
+    - text: Secondo la motivazione, la disponibilità di alloggi a prezzi accessibili è sempre più scarsa nelle città e negli agglomerati.
+      facts: [f3]
+    - text: Secondo la motivazione, il diritto di prelazione deve essere definito in modo restrittivo, ad esempio attraverso una limitazione temporale o una superficie minima dei terreni.
+      facts: [f6]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole un diritto di prelazione per i Comuni.
+      facts: [f1]
+    - text: Secondo la motivazione, i Comuni dovrebbero così assicurarsi dei terreni.
+      facts: [f5]
+    - text: Secondo la motivazione, questi terreni devono andare a committenti di utilità pubblica.
+      facts: [f5]
+    - text: Secondo la motivazione, nelle città ci sono troppi pochi alloggi a prezzi accessibili.
+      facts: [f3]
+    - text: Secondo la motivazione, questo diritto deve valere solo a determinate condizioni.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Initiative fordert gesetzliche Grundlagen, um Gemeinden unter bestimmten Bedingungen ein fakultatives Vorkaufsrecht zur Förderung des gemeinnützigen Wohnungsbaus zu ermöglichen.
+  quote: Es seien die gesetzlichen Grundlagen zu schaffen, um den Gemeinden ein fakultatives Vorkaufsrecht zur Förderung des gemeinnützigen Wohnungsbaus unter gewissen Bedingungen zu ermöglichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Regelungen könnten im Wohnraumförderungsgesetz, einem anderen Gesetz oder einem neuen Spezialerlass verankert werden.
+  quote: Die Regelungen über das Vorkaufsrecht könnten im Wohnraumförderungsgesetz WFG, in einem anderen bestehenden Gesetz oder in einem neuen Spezialerlass zum Vorkaufsrecht aufgenommen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung ist bezahlbarer Wohnraum insbesondere in Städten und Agglomerationen immer knapper.
+  quote: Insbesondere in den Städten und Agglomerationen wird bezahlbarer Wohnraum immer knapper.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass gemeinnützige Bauträger ohne Gewinnabsichten wirtschaften und ihre Wohnungen langfristig günstiger sind als renditeorientierte Vermietungen.
+  quote: Die gemeinnützigen Bauträger - Wohnbaugenossenschaften, Stiftungen, gemeinnützige Aktiengesellschaften und Vereine - orientieren sich an der Kostenmiete und wirtschaften ohne Gewinnabsichten.
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Das Ziel ist, dass Gemeinden Land sichern und dieses gemeinnützigen Wohnbauträgern zur Verfügung stellen können.
+  quote: Gemeinden sollen deshalb dazu ermächtigt werden, zur Förderung des gemeinnützigen Wohnungsbaus für sich ein Vorkaufsrecht für Grundstücke einzuführen. So können sie Land sichern und es gemeinnützigen Wohnbauträgern zur Verfügung stellen.
+- id: f6
+  field: statementOfReasons
+  lang: de
+  statement: Das Vorkaufsrecht soll eng definiert werden, etwa durch eine zeitliche Begrenzung, eine Mindestgrösse der Grundstücke und den Ausschluss von Erbgängen.
+  quote: So soll es etwa zeitlich begrenzt und preislich unlimitiert sein, auf Grundstücke beschränkt sein, die über eine gewisse Mindestgrösse verfügen, und Erbgänge sollten nicht betroffen sein.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 50.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.6, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: e6fe3597c3cd
+    kindHashes:
+      teaser: d8d8877a7e56
+      summary: 9d6e79df16c9
+      summaryEasy: 8dbf1754c2bd
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6456
+      outputTokens: 1429
+      seconds: 19.2
+      calls: 3
+      chf: 0.008161
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«metterli a disposizione»: Der deutsche Satz sagt nur ''zur Verfügung stellen können'', nicht dass die Gemeinden die Grundstücke erst ''zur Verfügung stellen'' müssen (impliziert Vermittlung/Weitergabe), während das Deutsche ''sichern und ... zur Verfügung stellen'' als direkte Handlung der Gemeinde beschreibt. Die italienische Formulierung ''metterli a disposizione dei committenti'' suggeriert eine zusätzliche Vermittlungsschicht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:34+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:516c588a57c19a38
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20230465
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: authors.canton
+    key: '1661008'
+    business: 20240328
+    de:
+      name: Genf
+      abbreviation: GE
+    fr:
+      name: Genève
+      abbreviation: GE
+    it:
+      name: Ginevra
+      abbreviation: GE
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentOffices.office
+    key: '1121009'
+    business: 20250100
+    de:
+      name: Bundesamt für Justiz
+      abbreviation: BJ
+    fr:
+      name: Office fédéral de la justice
+      abbreviation: OFJ
+    it:
+      name: Ufficio federale di giustizia
+      abbreviation: UFG
+  - field: drafts.competentOffices.office
+    key: '1121027'
+    business: 20250065
+    de:
+      name: Bundesamt für Wohnungswesen
+      abbreviation: BWO
+    fr:
+      name: Office fédéral du logement
+      abbreviation: OFL
+    it:
+      name: Ufficio federale delle abitazioni
+      abbreviation: UFAB
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13996
+    outputTokens: 2090
+    seconds: 33.3
+    calls: 6
+    chf: 0.003635
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 5
+  translation:
+    from: de
+    languages: [fr, it]

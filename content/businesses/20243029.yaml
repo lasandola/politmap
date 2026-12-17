@@ -1,0 +1,307 @@
+# KI-Texte zu Geschäft 24.3029, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243029
+number: '24.3029'
+title:
+  de: Interkantonale Spitalplanung für eine bessere und effizientere Versorgung
+  fr: Renforcer la planification hospitalière intercantonale pour améliorer les soins et les rendre plus efficaces
+  it: Pianificazione ospedaliera intercantonale per un'assistenza migliore e più efficiente
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Postulat verlangt Vorschläge für eine zeitgemässe interkantonale Spitalplanung.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat Vorschläge für eine zeitgemässe interkantonale Spitalplanung, wobei Modelle wie eine verbindliche interkantonale, eine regionale oder eine koordinierte nationale Planung geprüft werden sollen.
+      facts: [f1, f2]
+    - text: Laut Begründung führt eine rein kantonale Planung zu Fehlversorgungen in Fachbereichen, was die Qualität mindere und Kosten erhöhe.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Das Postulat verlangt Vorschläge für eine bessere Planung von Spitälern zwischen den Kantonen.
+      facts: [f1]
+    - text: Es sollen verschiedene Modelle geprüft werden.
+      facts: [f2]
+    - text: Laut Begründung gibt es bei einer rein kantonalen Planung Probleme in Fachbereichen.
+      facts: [f4]
+    - text: Laut Begründung senke dies die Qualität und erhöhe die Kosten.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le postulat demande des propositions pour une planification hospitalière intercantonale moderne.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral des propositions pour une planification hospitalière intercantonale moderne, en examinant des modèles tels qu'une planification intercantonale contraignante, régionale ou coordonnée au niveau national.
+      facts: [f1, f2]
+    - text: Selon le développement, une planification purement cantonale entraîne des carences dans certains domaines, ce qui diminuerait la qualité et augmenterait les coûts.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Le postulat demande des propositions pour mieux planifier les hôpitaux entre les cantons.
+      facts: [f1]
+    - text: Différents modèles doivent être examinés.
+      facts: [f2]
+    - text: Selon le développement, une planification purement cantonale pose problème dans certains domaines.
+      facts: [f4]
+    - text: Selon le développement, cela diminue la qualité et augmente les coûts.
+      facts: [f4]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il postulato chiede proposte per una pianificazione ospedaliera intercantonale moderna.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale proposte per una pianificazione ospedaliera intercantonale moderna, esaminando modelli come una pianificazione intercantonale vincolante, regionale o una pianificazione nazionale coordinata.
+      facts: [f1, f2]
+    - text: Secondo la motivazione, una pianificazione puramente cantonale porta a carenze di offerta in alcuni settori specializzati, riducendo la qualità e aumentando i costi.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Il postulato chiede proposte per una migliore pianificazione degli ospedali tra i Cantoni.
+      facts: [f1]
+    - text: Devono essere esaminati diversi modelli.
+      facts: [f2]
+    - text: Secondo la motivazione, una pianificazione solo cantonale crea problemi in alcuni settori.
+      facts: [f4]
+    - text: Secondo la motivazione, ciò riduce la qualità e aumenta i costi.
+      facts: [f4]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Vorschläge für eine zeitgemässe interkantonale Spitalplanung ausarbeiten.
+  quote: Der Bundesrat wird beauftragt, Vorschläge zu unterbreiten, wie eine bessere zeitgemässe interkantonale Spitalplanung ausgestaltet werden kann.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Im Rahmen der Prüfung sollen Modelle wie eine verbindliche interkantonale Planung, eine Planung nach Gesundheitsregionen oder eine koordinierte nationale Planung betrachtet werden.
+  quote: |-
+    Dabei sollen im Besonderen folgende Modelle geprüft werden:
+    - Verbindliche interkantonale Planung (Art. 39)
+    - Planung nach Gesundheitsregionen
+    - Koordinierte nationale Planung (analog hochspezialisierte Medizin)
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Planung der stationären Grundversorgung trotz hoher Patientenmobilität meist kantonal geregelt ist.
+  quote: Die bedarfsgerechte Planung in der stationären Grundversorgung (anders als die hochspezialisierte Medizin gemäss Art. 39, Abs. 2) ist noch immer mehrheitlich kantonal geregelt - trotz der offensichtlichen Patientenmobilität.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung führt eine rein kantonale Planung zu einer Fehlversorgung in Fachbereichen, was die Qualität mindert und Kosten erhöht.
+  quote: Eine rein kantonal geplante Versorgung führt mittelfristig zu unterversorgten und überversorgten Fachbereichen. Dies schadet der Versorgungsqualität und verursacht höhere Kosten - ohne medizinischem Mehrwert.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hat die Kantone bereits durch eine Verordnungsänderung vom 23. Juni 2021 dazu angehalten, die Spitalplanung stärker zu koordinieren.
+  quote: So hat er mit der Änderung vom 23. Juni 2021 der Verordnung über die Krankenversicherung (KVV; SR 832.102) die Planungskriterien weiterentwickelt und die Kantone angehalten, ihre Spitalplanung stärker zu koordinieren.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 51.0, Richtwert 60
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 48.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: e6b2042e0d72
+    kindHashes:
+      teaser: 003478f34316
+      summary: 576c276b93f2
+      summaryEasy: a193e30f5832
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5894
+      outputTokens: 1817
+      seconds: 17.0
+      calls: 3
+      chf: 0.008987
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«des carences dans certains domaines»: Der deutsche Satz sagt ''Fehlversorgungen in Fachbereichen'', nicht allgemeine ''carences/Mängel in bestimmten Bereichen'''
+      kind: subject
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«pose problème dans certains domaines»: Der deutsche Satz sagt ''Probleme in Fachbereichen'', nicht allgemein ''in bestimmten Bereichen'''
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«Secondo la motivazione»: Der deutsche Satz sagt «Laut Begründung», nicht «Secondo la motivazione». Die amtliche Bezeichnung im Italienischen ist «motivazione», aber der deutsche Satz hat «Laut Begründung» – hier liegt ein Fehler vor: Es sollte «Secondo la Begründung» oder korrekterweise die Entsprechung zu «Laut Begründung» sein. Warte – die Begriffsliste sagt: «développement»/«motivazione» für «Begründung». Die Übersetzung verwendet «motivazione» als Entsprechung für «Begründung», was laut Begriffsliste korrekt ist. Aber der deutsche Satz sagt «Laut Begründung», nicht «Secondo la motivazione»? Nein, «Secondo la motivazione» ist die korrekte Übersetzung. Warte, ich prüfe nochmals: Die Begriffsliste sagt nicht explizit «Begründung» = «motivazione», aber im Hinweis steht: «Im Französischen heisst die Begründung eines Vorstosses amtlich «développement», im Italienischen «motivazione»». Das heisst, «motivazione» ist die amtliche Bezeichnung für «Begründung». Also ist «Secondo la motivazione» korrekt für «Laut Begründung». Aber warte – der Hinweis sagt, das ist die «Begründung eines Vorstosses», nicht unbedingt die Übersetzung von «Laut Begründung». Trotzdem ist die Übersetzung korrekt. Ich prüfe den Inhalt: «carenze di offerta» vs «Fehlversorgungen» – «Fehlversorgungen» sind Unterversorgungen/Mangelversorgungen, also «carenze di offerta» passt. «riducendo la qualità e aumentando i costi» vs «was die Qualität mindere und Kosten erhöhe» – hier ist der Modus: Der deutsche Satz hat Konjunktiv «mindere», «erhöhe», die Übersetzung hat Indikativ/Gerundiv «riducendo», «aumentando». Das ist ein Stilunterschied, kein Faktenunterschied. Also ok.'
+      kind: actor
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:39+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:b9baa997204c23d9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243029
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.canton
+    key: '1661026'
+    business: 20230325
+    de:
+      name: Zürich
+      abbreviation: ZH
+    fr:
+      name: Zurich
+      abbreviation: ZH
+    it:
+      name: Zurigo
+      abbreviation: ZH
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: drafts.competentOffices.office
+    key: '1121007'
+    business: 20260031
+    de:
+      name: Bundesamt für Gesundheit
+      abbreviation: BAG
+    fr:
+      name: Office fédéral de la santé publique
+      abbreviation: OFSP
+    it:
+      name: Ufficio federale della sanità pubblica
+      abbreviation: UFSP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10259
+    outputTokens: 1529
+    seconds: 23.6
+    calls: 5
+    chf: 0.002663
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,259 @@
+# KI-Texte zu Geschäft 24.3615, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243615
+number: '24.3615'
+title:
+  de: Weniger Bürokratie für kleine Genossenschaften
+  fr: Moins de bureaucratie pour les petites coopératives
+  it: Meno burocrazia per le piccole società cooperative
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert, dass kleine Genossenschaften bei Statutenänderungen keine öffentliche Beurkundung mehr benötigen.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass bei Genossenschaften mit maximal 10 Vollzeitstellen im Jahresdurchschnitt keine öffentliche Beurkundung bei Statutenänderungen erforderlich ist.
+      facts: [f1]
+    - text: Laut Begründung führt die Pflicht zu finanziellen Belastungen von oft 1'000 CHF oder mehr für kleine Genossenschaften.
+      facts: [f2]
+    - text: Der Bundesrat ist der Ansicht, dass sich die Anzahl Vollzeitstellen nicht als Schwellenwert für diese Pflicht eignet, und beantragt die Ablehnung der Motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Eine Motion will weniger Regeln für kleine Genossenschaften.
+      facts: [f1]
+    - text: Genossenschaften mit maximal 10 Vollzeitstellen sollen keine öffentliche Beurkundung bei Statutenänderungen mehr brauchen.
+      facts: [f1]
+    - text: Laut Begründung kosten diese Beurkundungen oft 1'000 CHF oder mehr.
+      facts: [f2]
+    - text: Der Bundesrat lehnt die Motion ab.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que les petites coopératives n'aient plus besoin de forme authentique pour modifier leurs statuts.
+      facts: [f1]
+    summary:
+    - text: La motion demande que la forme authentique ne soit pas requise pour les modifications des statuts des coopératives ne comptant pas plus de 10 emplois à plein temps en moyenne annuelle.
+      facts: [f1]
+    - text: Selon le développement, cette obligation entraîne des charges financières s'élevant souvent à 1000 francs ou plus pour les petites coopératives.
+      facts: [f2]
+    - text: Le Conseil fédéral est d'avis que le nombre d'emplois à plein temps ne convient pas comme valeur seuil pour cette obligation et propose le rejet de la motion.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Une motion veut moins de règles pour les petites coopératives.
+      facts: [f1]
+    - text: Les coopératives avec maximum 10 emplois à plein temps ne devraient plus avoir besoin de forme authentique pour modifier leurs statuts.
+      facts: [f1]
+    - text: Selon le développement, ces actes authentiques coûtent souvent 1000 francs ou plus.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che le piccole società cooperative non abbiano più bisogno dell'atto pubblico per le modifiche dello statuto.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che per le società cooperative con un massimo di 10 posti a tempo pieno in media annua non sia necessario un atto pubblico per modificare lo statuto.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obbligo comporta oneri finanziari spesso pari o superiori a 1000 franchi per le piccole società cooperative.
+      facts: [f2]
+    - text: Il Consiglio federale ritiene che il numero di posti a tempo pieno non sia un valore soglia adeguato per questo obbligo e propone di respingere la mozione.
+      facts: [f4, f5]
+    summaryEasy:
+    - text: Una mozione vuole meno regole per le piccole società cooperative.
+      facts: [f1]
+    - text: Le società cooperative con massimo 10 posti a tempo pieno non devono più fare l'atto pubblico per cambiare lo statuto.
+      facts: [f1]
+    - text: Secondo la motivazione, questi atti costano spesso 1000 franchi o più.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass bei Genossenschaften mit maximal 10 Vollzeitstellen im Jahresdurchschnitt keine öffentliche Beurkundung bei Statutenänderungen mehr erforderlich ist.
+  quote: Bei Genossenschaften, die nicht mehr als 10 Vollzeitstellen im Jahresdurchschnitt haben, ist bei Statutenänderungen keine öffentliche Beurkundung erforderlich.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die öffentliche Beurkundungspflicht seit dem 1. Januar 2023 zu unverhältnismässigen finanziellen Belastungen von oft 1'000 CHF oder mehr für kleine Genossenschaften führt.
+  quote: Kosten von 1'000 CHF oder mehr sind nicht ungewöhnlich, was insbesondere für kleine Genossenschaften eine unverhältnismässige Belastung darstellt.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die vorgeschlagene Grenze von 10 Vollzeitstellen orientiert sich an der eingeschränkten Revisionspflicht.
+  quote: Diese Grenze orientiert sich an der eingeschränkten Revisionspflicht gemäss Artikel 906 OR in Verbindung mit Artikel 727a OR.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat eignet sich die Anzahl der Vollzeitstellen nicht als Schwellenwert für die Pflicht zur öffentlichen Beurkundung von Statutenänderungen.
+  quote: Inhaltlich ist der Bundesrat zudem der Ansicht, dass sich die Anzahl Vollzeitstellen nicht als Schwellenwert für die Pflicht zur öffentlichen Beurkundung von Statutenänderungen eignet.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 42.7, Richtwert 60
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 21 Wörter, höchstens 18 (Ziel 15)
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 128 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  - check: sentence_too_long
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 20 Wörter, höchstens 18 (Ziel 15)
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: e9830381cfe5
+    kindHashes:
+      teaser: 04311564739f
+      summary: e83ee7b6e90c
+      summaryEasy: d34892696419
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5449
+      outputTokens: 1109
+      seconds: 11.5
+      calls: 3
+      chf: 0.006596
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«propose le rejet»: Der deutsche Satz sagt, der Bundesrat lehnt die Motion ab (tatsächliche Ablehnung), nicht dass er nur den Rejet beantragt/proponiert.'
+      kind: proposal
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«propone di respingere»: Der deutsche Satz sagt, der Bundesrat lehnt die Motion ab, nicht dass er nur deren Ablehnung beantragt/vorschlägt.'
+      kind: proposal
+source:
+  snapshot: parl_ws/sr/session_5205/20261211T151643Z
+  downloadedAt: '2026-12-11T15:17:41+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:f292bff6d2620405
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243615
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10643
+    outputTokens: 1445
+    seconds: 23.9
+    calls: 5
+    chf: 0.002707
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: number_not_in_quotes
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: 'Zahl ohne Beleg: 1.1.2023'
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

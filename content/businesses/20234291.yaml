@@ -1,0 +1,290 @@
+# KI-Texte zu Geschäft 23.4291, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234291
+number: '23.4291'
+title:
+  de: Der Transportpolizei die Hilfsmittel bieten, damit sie ihre Reaktion der konkreten Situation anpassen kann
+  fr: Offrir à la police des transports les moyens d'adapter sa réponse aux situations concrètes
+  it: Offrire alla polizia dei trasporti i mezzi per rispondere adeguatamente a seconda della situazione concreta
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass die Transportpolizei Elektroschockpistolen verwenden darf.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Massnahmen ergreift, damit die Transportpolizei Elektroschockpistolen verwenden darf.
+      facts: [f1]
+    - text: Laut Begründung ermöglichen diese Hilfsmittel, in einer bestimmten Situation flexibler zu reagieren.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert neue Regeln für die Transportpolizei.
+      facts: [f1]
+    - text: Die Polizei soll Elektroschockpistolen benutzen dürfen.
+      facts: [f1]
+    - text: Das soll laut Begründung flexiblere Reaktionen ermöglichen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande que la police des transports puisse utiliser des pistolets à impulsion électrique.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral prenne des mesures afin que la police des transports soit autorisée à utiliser des pistolets à impulsion électrique.
+      facts: [f1]
+    - text: Selon le développement, ces moyens auxiliaires permettent de réagir avec plus de flexibilité dans une situation donnée.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de nouvelles règles pour la police des transports.
+      facts: [f1]
+    - text: La police doit pouvoir utiliser des pistolets à impulsion électrique.
+      facts: [f1]
+    - text: Cela doit permettre des réactions plus flexibles selon le développement.
+      facts: [f2]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede che la polizia dei trasporti possa usare le pistole a impulsi elettrici.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale adotti le misure necessarie affinché la polizia dei trasporti sia autorizzata a usare le pistole a impulsi elettrici.
+      facts: [f1]
+    - text: Secondo la motivazione, questi mezzi ausiliari consentono di reagire con maggiore flessibilità in determinate situazioni.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede nuove regole per la polizia dei trasporti.
+      facts: [f1]
+    - text: La polizia dovrebbe poter usare le pistole a impulsi elettrici.
+      facts: [f1]
+    - text: Secondo la motivazione, ciò permetterebbe reazioni più flessibili.
+      facts: [f2]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen ergreifen, damit die Transportpolizei Elektroschockpistolen verwenden darf.
+  quote: Der Bundesrat wird beauftragt, alle nötigen Massnahmen zu ergreifen, damit die Transportpolizei neben den anderen Hilfsmitteln und Waffen, die nach Artikel 4 der Verordnung über die Sicherheitsorgane der Transportunternehmen im öffentlichen Verkehr (VST) zulässig sind, Elektroschockpistolen verwenden dürfen.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Elektroschockpistolen eine flexiblere Reaktion in undurchsichtigen Situationen ermöglichen.
+  quote: 'Die Elektroschockpistole hat einen offensichtlichen Vorteil: Polizeikräfte haben mit ihr ein neues Hilfsmittel zur Verfügung, und können so in einer bestimmten Situation flexibler reagieren.'
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Umsetzung könnte beispielsweise durch eine Änderung von Artikel 4 VST erfolgen.
+  quote: Mit dieser Motion wird der Bundesrat aufgefordert, der Transportpolizei diese Möglichkeit, die einer Forderung aus der Praxis entspricht, zu bieten, beispielsweise mit einer Änderung von Artikel 4 VST.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat soll im Rahmen der Motion geprüft werden, in welchen Einsatzgebieten ein Destabilisierungsgerät geeignet wäre.
+  quote: Es soll ausgearbeitet werden, in welchen Einsatzgebieten der Transportpolizei ein Destabilisierungsgerät geeignet und sinnvollerweise einsetzbar wäre.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 41.4, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: necessari
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 4565f4e18111
+    kindHashes:
+      teaser: a5ce2aa8f6a3
+      summary: c51cdf395f2c
+      summaryEasy: a15e559e088c
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11426
+      outputTokens: 2604
+      seconds: 57.4
+      calls: 6
+      chf: 0.014668
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«La police»: Der deutsche Satz sagt ''Die Polizei'' allgemein, aber im Kontext der Transportpolizei; die Übersetzung lässt den Bezug zur Transportpolizei fallen und verallgemeinert auf ''La police'''
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«con maggiore flessibilità»: Der deutsche Satz sagt ''flexibler'', nicht ''mit grösserer Flexibilität'' – die Übersetzung fügt einen Grad der Flexibilität hinzu, der im Deutschen nicht ausgedrückt ist'
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:34+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:4105195942051078
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234291
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10009'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Nationalrat
+      abbreviation: KVF-N
+    fr:
+      name: Commission des transports et des télécommunications Conseil national
+      abbreviation: CTT-N
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio nazionale
+      abbreviation: CTT-N
+  - field: drafts.competentOrgans.organ
+    key: '10022'
+    business: 20260023
+    de:
+      name: Kommission für Verkehr und Fernmeldewesen Ständerat
+      abbreviation: KVF-S
+    fr:
+      name: Commission des transports et des télécommunications Conseil des États
+      abbreviation: CTT-E
+    it:
+      name: Commissione dei trasporti e delle telecomunicazioni Consiglio degli Stati
+      abbreviation: CTT-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 13623
+    outputTokens: 1296
+    seconds: 29.7
+    calls: 7
+    chf: 0.003243
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 2
+      detail: '«undurchsichtigen Situationen»: Das Zitat spricht von «flexibler reagieren» in «einer bestimmten Situation», der Satz sagt «flexiblere Reaktion in undurchsichtigen Situationen». «Undurchsichtig» steht nicht im Zitat.'
+    previous:
+      de.summary.2: Laut Begründung ermöglichen diese Hilfsmittel eine flexiblere Reaktion in undurchsichtigen Situationen.
+    changedSentences: 1
+    retranslated: [fr.summary.2, it.summary.2]

@@ -1,0 +1,326 @@
+# KI-Texte zu Geschäft 24.016, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240016
+number: '24.016'
+title:
+  de: Bundesgesetz über die Massnahmen zur Entlastung des Haushaltes ab 2025
+  fr: Loi fédérale sur des mesures d’allégement budgétaire à partir de 2025
+  it: Legge federale concernente le misure di sgravio del bilancio della Confederazione applicabili dal 2025
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat will den Bundeshaushalt durch Änderungen am AVIG und am RVOG entlasten.
+      facts: [f1]
+    summary:
+    - text: Der Bundesrat plant, den Bundesbeitrag an die ALV im Zeitraum 2025 bis 2029 um insgesamt 1,25 Milliarden zu reduzieren.
+      facts: [f3]
+    - text: Für das Jahr 2025 sieht er eine vollständige Kürzung des Beitrags vor, was den Haushalt um knapp 600 Millionen entlastet.
+      facts: [f5]
+    - text: Laut Bundesrat ist dies ohne Anpassungen bei den Leistungen möglich, da die ALV über ausreichend Eigenkapital verfügt.
+      facts: [f4]
+    - text: Zudem sollen im RVOG die Vorgaben zu Struktur und Inhalt der schriftlichen Leistungsvereinbarungen entfallen.
+      facts: [f6]
+    summaryEasy:
+    - text: Der Bundesrat will den Bundeshaushalt entlasten.
+      facts: [f1]
+    - text: Er will weniger Geld an die Arbeitslosenversicherung (ALV) zahlen.
+      facts: [f3]
+    - text: Von 2025 bis 2029 soll dies insgesamt 1,25 Milliarden sparen.
+      facts: [f3]
+    - text: Laut Bundesrat bleiben die Leistungen für die Menschen gleich.
+      facts: [f4]
+    - text: Die ALV hat genug eigenes Geld.
+      facts: [f4]
+    - text: Zudem will der Bundesrat weniger Vorgaben für schriftliche Leistungsvereinbarungen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral veut alléger le budget fédéral par des modifications de la LACI et de la LOGA.
+      facts: [f1]
+    summary:
+    - text: Le Conseil fédéral prévoit de réduire la contribution de la Confédération à l'AC de 1,25 milliard au total sur la période 2025-2029.
+      facts: [f3]
+    - text: Pour l'année 2025, il prévoit une réduction complète de la contribution, ce qui allégera le budget de près de 600 millions.
+      facts: [f5]
+    - text: Selon le Conseil fédéral, cela est possible sans modifier les prestations, car l'AC dispose d'un capital propre suffisant.
+      facts: [f4]
+    - text: En outre, les prescriptions concernant la structure et le contenu des conventions de prestations doivent être supprimées dans la LOGA.
+      facts: [f6]
+    summaryEasy:
+    - text: Le Conseil fédéral veut alléger le budget fédéral.
+      facts: [f1]
+    - text: Il veut verser moins d'argent à l'assurance-chômage (AC).
+      facts: [f3]
+    - text: Cela doit permettre d'économiser 1,25 milliard entre 2025 et 2029.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, les prestations restent les mêmes.
+      facts: [f4]
+    - text: L'AC a assez d'argent propre.
+      facts: [f4]
+    - text: Le Conseil fédéral veut aussi moins de prescriptions pour les conventions de prestations.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Il Consiglio federale vuole sgravare il bilancio della Confederazione modificando la LADI e la LOGA.
+      facts: [f1]
+    summary:
+    - text: Il Consiglio federale intende ridurre il contributo federale all'assicurazione contro la disoccupazione di 1,25 miliardi complessivamente nel periodo 2025–2029.
+      facts: [f3]
+    - text: Per l'anno 2025 prevede una riduzione integrale del contributo, sgravando il bilancio di circa 600 milioni.
+      facts: [f5]
+    - text: Secondo il Consiglio federale, ciò è possibile senza adeguamenti delle prestazioni, poiché l'assicurazione contro la disoccupazione dispone di sufficiente capitale proprio.
+      facts: [f4]
+    - text: Inoltre, nella LOGA dovrebbero essere eliminate le prescrizioni concernenti la strutturazione e il contenuto delle convenzioni sulle prestazioni.
+      facts: [f6]
+    summaryEasy:
+    - text: Il Consiglio federale vuole sgravare il bilancio della Confederazione.
+      facts: [f1]
+    - text: Vuole versare meno soldi all'assicurazione contro la disoccupazione.
+      facts: [f3]
+    - text: Dal 2025 al 2029 ciò dovrebbe far risparmiare 1,25 miliardi.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, le prestazioni per le persone restano uguali.
+      facts: [f4]
+    - text: L'assicurazione contro la disoccupazione ha abbastanza capitale proprio.
+      facts: [f4]
+    - text: Inoltre, il Consiglio federale vuole meno prescrizioni per le convenzioni sulle prestazioni.
+      facts: [f6]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat plant Änderungen am Arbeitslosenversicherungsgesetz (AVIG) und am Regierungs- und Verwaltungsorganisationsgesetz (RVOG).
+  quote: Der Bundesrat hat an seiner Sitzung vom 1. März 2024 die Botschaft zu einer Änderung des Arbeitslosenversicherungsgesetzes (AVIG) sowie des Regierungs- und Verwaltungsorganisationsgesetzes (RVOG) verabschiedet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Durch die Änderung des AVIG soll der Bundeshaushalt in den nächsten Jahren insgesamt um 1,25 Milliarden entlastet werden.
+  quote: Die Änderung des AVIG entlastet den Bundeshaushalt in den kommenden Jahren um insgesamt 1,25 Milliarden.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die geplante Reduktion des Bundesbeitrages an die ALV über 1,25 Milliarden Franken soll im Zeitraum von 2025 bis 2029 erfolgen.
+  quote: Im Zentrum der Vorlage steht die Reduktion des Bundesbeitrages an die ALV um 1,25 Milliarden im Zeitraum 2025–2029.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ist die Kürzung ohne Anpassungen bei den Leistungen möglich, da die ALV über ausreichend Eigenkapital verfügt.
+  quote: Diese Kürzung ist ohne leistungsseitige Anpassungen umsetzbar, weil die ALV über genügend Eigenkapital verfügt.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Für das Jahr 2025 sieht der Bundesrat eine komplette Kürzung des Bundesbeitrages an die ALV vor, was den Haushalt um fast 600 Millionen entlastet.
+  quote: Für den Voranschlag 2025 sieht der Bundesrat eine vollständige Kürzung des Bundesbeitrages an die ALV vor. Der Bundeshaushalt wird damit 2025 um knapp 600 Millionen entlastet.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Zur administrativen Entlastung sollen im RVOG die Vorgaben zu Struktur und Inhalt der schriftlichen Leistungsvereinbarung zwischen Departementsvorstehern und Amtsdirektoren entfallen.
+  quote: Für die schriftliche Leistungsvereinbarung, welche die Grundlage für das Führungsgespräch zwischen Departementsvorsteherin oder -vorsteher und Amtsdirektorin oder -direktor bildet, soll es künftig keine Vorgaben zur Struktur und zum Inhalt mehr geben.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 59.3, Richtwert 60
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 55.9, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 69cdb39b2c20
+    kindHashes:
+      teaser: 7a55b408be97
+      summary: a0a3f4c2eb5f
+      summaryEasy: 6a6937ced1fd
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 6562
+      outputTokens: 1632
+      seconds: 11.9
+      calls: 3
+      chf: 0.008833
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: it
+      text: teaser
+      sentence: 1
+      detail: '«modificando la LADI e la LOGA»: Der deutsche Satz nennt AVIG und RVOG, nicht LADI und LOGA'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 6
+      detail: '«il Consiglio federale vuole»: Der deutsche Satz sagt nicht, dass der Bundesrat dies will; es ist eine allgemeine Feststellung ohne Akteurszuweisung im Deutschen'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:26+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:70add83cfb8f3538
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240016
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: drafts.competentOrgans.organ
+    key: '10015'
+    business: 20260051
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121043'
+    business: 20260042
+    de:
+      name: Eidgenössische Finanzverwaltung
+      abbreviation: EFV
+    fr:
+      name: Administration fédérale des finances
+      abbreviation: AFF
+    it:
+      name: Amministrazione federale delle finanze
+      abbreviation: AFF
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9304
+    outputTokens: 1984
+    seconds: 25.8
+    calls: 4
+    chf: 0.002654
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

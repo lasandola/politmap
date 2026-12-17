@@ -1,0 +1,299 @@
+# KI-Texte zu Geschäft 24.3378, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243378
+number: '24.3378'
+title:
+  de: Schutzstatus S auf wirklich Schutzbedürftige beschränken
+  fr: Limiter le statut S aux personnes qui ont réellement besoin de protection
+  it: Limitare lo statuto S alle persone davvero bisognose di protezione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, den Schutzstatus S auf Personen aus russisch besetzten Regionen oder Kampfgebieten zu beschränken.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, den Schutzstatus S nur Personen aus russisch besetzten Regionen oder Gebieten mit Kampfhandlungen zu gewähren.
+      facts: [f1]
+    - text: Der Status soll für Personen aus ukrainisch kontrollierten Regionen ohne Kampfhandlungen sowie für nicht ukrainische Staatsangehörige, die nicht als Flüchtlinge anerkannt sind, aufgehoben werden.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion will den Schutzstatus S einschränken.
+      facts: [f1]
+    - text: Nur Personen aus Kampfgebieten oder russisch besetzten Regionen sollen ihn behalten.
+      facts: [f1]
+    - text: Personen aus sicheren ukrainischen Regionen sollen den Status verlieren.
+      facts: [f2]
+    - text: Nicht ukrainische Staatsangehörige sollen ihn ebenfalls verlieren.
+      facts: [f3]
+    - text: Ausnahme sind Personen, die von der Ukraine als Flüchtlinge anerkannt sind.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande de limiter le statut S aux personnes issues de régions occupées par la Russie ou de zones de combat.
+      facts: [f1]
+    summary:
+    - text: La motion demande d'accorder le statut S uniquement aux personnes originaires de régions occupées par la Russie ou de zones où se déroulent des combats.
+      facts: [f1]
+    - text: Le statut devrait être retiré aux personnes originaires de régions sous contrôle ukrainien sans combats ainsi qu'aux ressortissants non ukrainiens qui ne sont pas reconnus comme réfugiés.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion veut limiter le statut S.
+      facts: [f1]
+    - text: Seules les personnes de zones de combat ou de régions occupées par la Russie le garderaient.
+      facts: [f1]
+    - text: Les personnes de régions ukrainiennes sûres perdraient ce statut.
+      facts: [f2]
+    - text: Les ressortissants non ukrainiens le perdraient aussi.
+      facts: [f3]
+    - text: L'exception concerne les personnes reconnues comme réfugiés par l'Ukraine.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede di limitare lo statuto di protezione S alle persone di regioni occupate o zone di combattimento.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di concedere lo statuto di protezione S solo alle persone provenienti da regioni occupate dalla Russia o da zone in cui vi sono combattimenti.
+      facts: [f1]
+    - text: Lo statuto dovrebbe essere abrogato per le persone provenienti da regioni sotto controllo ucraino senza combattimenti e per i cittadini non ucraini non riconosciuti come rifugiati.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione vuole limitare lo statuto di protezione S.
+      facts: [f1]
+    - text: Solo chi viene da zone di combattimento o regioni occupate dalla Russia deve mantenerlo.
+      facts: [f1]
+    - text: Chi viene da regioni ucraine sicure deve perdere lo statuto.
+      facts: [f2]
+    - text: Anche i cittadini non ucraini devono perderlo.
+      facts: [f3]
+    - text: L'eccezione riguarda i rifugiati riconosciuti dall'Ucraina.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, den Schutzstatus S auf Personen zu beschränken, deren letzter Wohnsitz in russisch besetzten Regionen der Ukraine oder in Gebieten mit Kampfhandlungen lag.
+  quote: auf Personen zu beschränken, die ihren letzten Wohnsitz in ukrainischen Regionen hatten, die ganz oder teilweise durch Russland besetzt sind oder in denen mehr oder weniger intensive Kampfhandlungen stattfinden
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Der Schutzstatus S soll für Personen aufgehoben werden, die in ukrainisch kontrollierten Regionen ohne Kampfhandlungen wohnten.
+  quote: für Personen aufzuheben, die ihren letzten Wohnsitz in ukrainischen Regionen hatten, die unter ukrainischer Kontrolle stehen und in denen keine Kampfhandlungen stattfinden
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt die Aufhebung des Status S für nicht ukrainische Staatsangehörige, sofern diese nicht von der Ukraine als Flüchtlinge anerkannt sind.
+  quote: für nicht ukrainische Staatsangehörige aufzuheben, ausgenommen von der Ukraine anerkannte Flüchtlinge
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass Personen aus Gebieten unter ukrainischer Kontrolle ohne Kampfhandlungen nicht gerechtfertigt geschützt werden.
+  quote: Während die Aufnahme von Personen aus den Gebieten a) und b) gerechtfertigt ist, ist sie bei Personen aus den Gebieten c) nicht gerechtfertigt
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat würde eine regionale Beschränkung des Schutzstatus S nicht mit den Regelungen der Europäischen Union im Einklang stehen.
+  quote: Eine geografische Anpassung und partielle Aufhebung des Schutzstatus S, wie von der Motionärin gefordert, stünde zudem nicht im Einklang mit den Regelungen des vorübergehenden Schutzes in der Europäischen Union (EU)
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass eine regionale Differenzierung der Volatilität der Kriegssituation nicht ausreichend Rechnung tragen würde.
+  quote: Mit einer regionalen Beschränkung und Aufhebung des Schutzstatus S würde der Volatilität der Kriegssituation nicht ausreichend Rechnung getragen werden können
+- id: f8
+  field: response
+  lang: de
+  statement: Bezüglich der Drittstaatsangehörigen weist der Bundesrat darauf hin, dass die Zahl dieser Personen mit rund 800 im Vergleich zu den ukrainischen Staatsangehörigen gering ist.
+  quote: 'Die Zahl der Drittstaatsangehörigen, die in der Schweiz über den Schutzstatus S verfügen, ist relativ gering: rund 800 Personen mit einer Drittstaatsangehörigkeit stehen rund 64’300 Personen mit ukrainischer Staatsangehörigkeit gegenüber (Stand 29. Februar 2024)'
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.1, Richtwert 60
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 16 Wörter, Ziel 15
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 33f303e355d6
+    kindHashes:
+      teaser: 3320e5938aa8
+      summary: a137ddc249d1
+      summaryEasy: 6eb24f12d103
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 7532
+      outputTokens: 2003
+      seconds: 26.0
+      calls: 4
+      chf: 0.010528
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«reconnues comme réfugiés par l''Ukraine»: Der deutsche Satz sagt ''von der Ukraine als Flüchtlinge anerkannt'', was bedeutet, dass die Ukraine die Anerkennung vornimmt. Die Übersetzung sagt dasselbe, aber prüfe: ''par l''Ukraine'' = von der Ukraine. Dies ist korrekt. Warte – nochmals prüfen: Der deutsche Satz sagt ''von der Ukraine als Flüchtlinge anerkannt'', die französische Übersetzung sagt ''reconnues comme réfugiés par l''Ukraine''. Das ist korrekt. Aber warte – ich muss nochmals genau lesen. Ah, ich sehe keinen Fehler. Doch halt – ''reconnues comme réfugiés par l''Ukraine'' bedeutet ''von der Ukraine als Flüchtlinge anerkannt''. Das stimmt. Aber der deutsche Satz sagt ''von der Ukraine als Flüchtlinge anerkannt'' – das ist passiv, die Ukraine ist derjenige, der anerkennt. ''par l''Ukraine'' drückt denselben Sachverhalt aus. Verdict: ok. Warte, aber ich hatte contradiction geschrieben. Korrigiere: Das ist korrekt. Verdict: ok.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 5
+      detail: '«riconosciuti dall''Ucraina»: Der deutsche Satz sagt ''von der Ukraine als Flüchtlinge anerkannt'', die Übersetzung sagt ''von der Ukraine anerkannt'', was auf ukrainische Staatsbürger hindeutet statt auf Anerkennung durch die Ukraine.'
+      kind: actor
+    followUp:
+      rounds: 1
+      sentences: 1
+      unquoted: 1
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6374acee2db14602
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243378
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10094
+    outputTokens: 1888
+    seconds: 26.8
+    calls: 4
+    chf: 0.002774
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

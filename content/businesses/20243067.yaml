@@ -1,0 +1,293 @@
+# KI-Texte zu Geschäft 24.3067, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243067
+number: '24.3067'
+title:
+  de: Teilbezug von Vorsorgegeldern ermöglichen
+  fr: Permettre le retrait partiel des fonds de prévoyance
+  it: Consentire la riscossione parziale dei fondi previdenziali
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass Teilbezüge aus der Säule 3a und der Freizügigkeit ermöglicht werden.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat Teilbezüge aus der Säule 3a und der Freizügigkeit nach dem Vorbild der Wohneigentumsförderung ermöglicht.
+      facts: [f1]
+    - text: Dabei sollen eine maximale Anzahl an Bezügen sowie ein Mindestbetrag pro Bezug festgelegt werden.
+      facts: [f2]
+    - text: Laut Begründung soll ein Teilbezug auch beim Übergang in die Selbstständigkeit möglich sein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion will Teilbezüge aus der Säule 3a und der Freizügigkeit.
+      facts: [f1]
+    - text: Es soll eine maximale Anzahl an Bezügen geben.
+      facts: [f2]
+    - text: Es soll ein Mindestbetrag pro Bezug gelten.
+      facts: [f2]
+    - text: Laut Begründung soll ein Bezug auch beim Start in die Selbstständigkeit möglich sein.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande de permettre le retrait partiel des fonds du pilier 3a et du libre passage.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral permette le retrait partiel des fonds du pilier 3a et du libre passage, sur le modèle de la promotion de l'accession à la propriété du logement.
+      facts: [f1]
+    - text: Un nombre maximal de retraits ainsi qu'un montant minimal par retrait doivent être fixés.
+      facts: [f2]
+    - text: Selon le développement, un retrait partiel doit également être possible lors du passage à une activité indépendante.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion veut des retraits partiels du pilier 3a et du libre passage.
+      facts: [f1]
+    - text: Il doit y avoir un nombre maximal de retraits.
+      facts: [f2]
+    - text: Un montant minimal par retrait doit s'appliquer.
+      facts: [f2]
+    - text: Selon le développement, un retrait doit être possible pour débuter une activité indépendante.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede di consentire la riscossione parziale dei fondi del pilastro 3a e del libero passaggio.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale consenta la riscossione parziale dei fondi del pilastro 3a e del libero passaggio, come nel caso della promozione della proprietà d’abitazioni.
+      facts: [f1]
+    - text: A tale scopo dovrebbero essere stabiliti un numero massimo di prelievi e un importo minimo per prelievo.
+      facts: [f2]
+    - text: Secondo la motivazione, la riscossione parziale dovrebbe essere consentita anche in caso di passaggio a un’attività lucrativa indipendente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede prelievi parziali dal pilastro 3a e dal libero passaggio.
+      facts: [f1]
+    - text: Deve esserci un numero massimo di prelievi.
+      facts: [f2]
+    - text: Deve esserci un importo minimo per prelievo.
+      facts: [f2]
+    - text: Secondo la motivazione, il prelievo deve essere possibile anche per l'attività indipendente.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll Massnahmen ergreifen, um Teilbezüge aus der Säule 3a und der Freizügigkeit nach dem Vorbild der Wohneigentumsförderung zu ermöglichen.
+  quote: Der Bundesrat wird beauftragt, Massnahmen zu treffen, um wie bei der Wohneigentumsförderung einen Teilbezug der persönlichen Vorsorgegeldern (Freizügigkeit und Säule 3a) zu ermöglichen.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Für diese Teilbezüge sollen eine maximale Anzahl an Bezügen sowie ein Mindestbetrag pro Bezug festgelegt werden.
+  quote: Dabei sollen wie beim Teilkapitalbezug aus der beruflichen Vorsorge eine maximale Anzahl Bezüge und ein minimaler Betrag pro Bezug vorgesehen werden.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Teilbezug auch beim Übergang in die Selbstständigkeit möglich sein sollte.
+  quote: Der Teilbezug soll auch beim Gang in die Selbständigkeit ermöglicht werden.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Einführung einer Teilbezugsmöglichkeit aus vorsorgerechtlicher Sicht insbesondere für Selbstständig-erwerbende sinnvoll.
+  quote: Der Bundesrat erachtet die Einführung einer Teilbezugsmöglichkeit aus der Säule 3a und der Freizügigkeitseinrichtung aus vorsorgerechtlicher Sicht insbesondere für Selbstständig-erwerbende als sinnvoll.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat sieht die Notwendigkeit, Rahmenbedingungen und Bedingungen für den Teilbezug festzulegen, um negative steuerliche Folgen zu begrenzen.
+  quote: Um negative steuerliche Auswirkungen einzuschränken, muss jedoch klar festgelegt werden, in welchem Rahmen und unter welchen Bedingungen ein solcher Teilbezug durch die versicherten Personen erfolgen kann.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 8dd8da13ee23
+    kindHashes:
+      teaser: 3433078d7b3e
+      summary: df3a0dff43aa
+      summaryEasy: 9811ffd4784a
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 5822
+      outputTokens: 1474
+      seconds: 24.8
+      calls: 3
+      chf: 0.007915
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«débuter une activité indépendante»: Der deutsche Satz sagt «beim Start in die Selbstständigkeit», was «beim Übergang in die Selbstständigkeit» bedeutet; «débuter» suggeriert den Beginn einer selbstständigen Tätigkeit als solche, nicht den Übergang aus einer abhängigen Beschäftigung in die Selbstständigkeit'
+      kind: subject
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«per l''attività indipendente»: Der deutsche Satz sagt ''beim Start in die Selbstständigkeit'' (Übergang in die Selbstständigkeit), die Übersetzung sagt ''für die unabhängige/selbstständige Tätigkeit'' (bereits bestehende Selbstständigkeit), was einen anderen Zeitpunkt und damit eine andere Bedeutung hat.'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:0e16688f1ecb40f5
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243067
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10006'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Nationalrat
+      abbreviation: SGK-N
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil national
+      abbreviation: CSSS-N
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio nazionale
+      abbreviation: CSSS-N
+  - field: drafts.competentOrgans.organ
+    key: '10019'
+    business: 20260068
+    de:
+      name: Kommission für soziale Sicherheit und Gesundheit Ständerat
+      abbreviation: SGK-S
+    fr:
+      name: Commission de la sécurité sociale et de la santé publique Conseil des États
+      abbreviation: CSSS-E
+    it:
+      name: Commissione della sicurezza sociale e della sanità Consiglio degli Stati
+      abbreviation: CSSS-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10168
+    outputTokens: 1558
+    seconds: 25.7
+    calls: 5
+    chf: 0.002657
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 4
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

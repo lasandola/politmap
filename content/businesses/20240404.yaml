@@ -1,0 +1,261 @@
+# KI-Texte zu Geschäft 24.404, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240404
+number: '24.404'
+title:
+  de: Aufhebung des Teuerungsausgleichs für die Mitglieder des Bundesrates
+  fr: Supprimer la compensation du renchérissement pour les membres du Conseil fédéral
+  it: Abolizione dell'adeguamento al rincaro per i membri del Consiglio federale
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine parlamentarische Initiative verlangt die Aufhebung des Teuerungsausgleichs für die Mitglieder des Bundesrates.
+      facts: [f1]
+    summary:
+    - text: Die parlamentarische Initiative fordert die Aufhebung von Artikel 1 Absatz 2 der Verordnung der Bundesversammlung über die Besoldung und berufliche Vorsorge der Magistratspersonen per Ende 2024.
+      facts: [f1]
+    - text: Aktuell wird die Jahresbesoldung der Mitglieder des Bundesrates analog zu den Löhnen des Bundespersonals an die Teuerung angepasst.
+      facts: [f2]
+    - text: Laut Begründung erhalten die Mitglieder des Bundesrates per 1. Januar 2024 ein Bruttojahreseinkommen von 472'958 Franken sowie eine jährliche Spesenpauschale von 30'000 Franken.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Eine parlamentarische Initiative will eine Regelung ändern.
+      facts: [f1]
+    - text: Die Mitglieder des Bundesrates erhalten derzeit einen Teuerungsausgleich.
+      facts: [f2]
+    - text: Dieser Ausgleich soll per Ende 2024 aufgehoben werden.
+      facts: [f1]
+    - text: Laut Begründung verdienen sie per 1. Januar 2024 472'958 Franken brutto pro Jahr.
+      facts: [f3]
+    - text: Laut Begründung erhalten sie jährlich 30'000 Franken als Spesenpauschale.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Une initiative parlementaire demande la suppression de la compensation du renchérissement pour les membres du Conseil fédéral.
+      facts: [f1]
+    summary:
+    - text: L'initiative parlementaire demande l'abrogation de l'art. 1, al. 2, de l'ordonnance de l'Assemblée fédérale concernant les traitements et la prévoyance professionnelle des magistrats à la fin de 2024.
+      facts: [f1]
+    - text: Actuellement, le traitement annuel des membres du Conseil fédéral est adapté au renchérissement comme les salaires du personnel de la Confédération.
+      facts: [f2]
+    - text: Selon le développement, les membres du Conseil fédéral percevront au 1er janvier 2024 un revenu annuel brut de 472 958 francs ainsi qu'un montant forfaitaire annuel de 30 000 francs.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Une initiative parlementaire veut changer une règle.
+      facts: [f1]
+    - text: Les membres du Conseil fédéral reçoivent actuellement une compensation du renchérissement.
+      facts: [f2]
+    - text: Cette compensation doit être supprimée à la fin de 2024.
+      facts: [f1]
+    - text: Selon le développement, ils gagnent 472 958 francs brut par an au 1er janvier 2024.
+      facts: [f3]
+    - text: Selon le développement, ils reçoivent 30 000 francs par an comme montant forfaitaire.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Un'iniziativa parlamentare chiede l'abolizione dell'adeguamento al rincaro per i membri del Consiglio federale.
+      facts: [f1]
+    summary:
+    - text: L'iniziativa parlamentare chiede l'abrogazione dell'articolo 1 capoverso 2 dell'ordinanza dell'Assemblea federale concernente la retribuzione e la previdenza professionale dei magistrati per la fine del 2024.
+      facts: [f1]
+    - text: Attualmente l'onorario annuo dei membri del Consiglio federale è adeguato al rincaro analogamente ai salari del personale federale.
+      facts: [f2]
+    - text: Secondo la motivazione, i membri del Consiglio federale ricevono dal 1° gennaio 2024 un reddito annuo lordo di 472 958 franchi e un rimborso spese forfettario annuo di 30 000 franchi.
+      facts: [f3, f4]
+    summaryEasy:
+    - text: Un'iniziativa parlamentare vuole cambiare una regola.
+      facts: [f1]
+    - text: I membri del Consiglio federale ricevono attualmente un adeguamento al rincaro.
+      facts: [f2]
+    - text: Questo adeguamento deve essere abolito per la fine del 2024.
+      facts: [f1]
+    - text: Secondo la motivazione, guadagnano 472 958 franchi lordi all'anno dal 1° gennaio 2024.
+      facts: [f3]
+    - text: Secondo la motivazione, ricevono ogni anno 30 000 franchi come rimborso spese forfettario.
+      facts: [f4]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die parlamentarische Initiative fordert die Aufhebung von Artikel 1 Absatz 2 der Verordnung der Bundesversammlung über die Besoldung und berufliche Vorsorge der Magistratspersonen per Ende 2024.
+  quote: ist Artikel 1 Absatz 2 der Verordnung der Bundesversammlung über die Besoldung und berufliche Vorsorge der Magistratspersonen per Ende 2024 aufzuheben.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Aktuell wird die Jahresbesoldung der Mitglieder des Bundesrates analog zu den Löhnen des Bundespersonals an die Teuerung angepasst.
+  quote: Gemäss Artikel 1 Absatz 2 wird sie wie die Löhne des Bundespersonals an die Teuerung angepasst.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Mitglieder des Bundesrates per 1. Januar 2024 ein Bruttojahreseinkommen von 472'958 Franken erhalten.
+  quote: erhalten die Mitglieder des Bundesrates per 1. Januar 2024 ein Bruttojahreseinkommen von 472'958 Franken, das wie die anderen Löhne des Bundespersonals an die Teuerung angepasst wird.
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Laut der Begründung erhalten die Mitglieder der Landesregierung zudem eine jährliche Spesenpauschale von 30'000 Franken.
+  quote: Zusätzlich wird den Mitgliedern der Landesregierung eine Spesenpauschale von jährlich 30'000 Franken ausgerichtet
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 47.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 126 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 58.8, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: ebb73fceb10e
+    kindHashes:
+      teaser: c442891da63d
+      summary: 8bb31fc971ba
+      summaryEasy: a200ae4dd820
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 7835
+      outputTokens: 6260
+      seconds: 120.7
+      calls: 4
+      chf: 0.023481
+      structuredOutput: none
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:45+00:00'
+  fields: [title, submittedText, statementOfReasons]
+  hash: sha256:f76828a1a47158ee
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240404
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: PARLAMENTARISCHEINIT
+    business: 20260425
+    de:
+      name: Parlamentarische Initiative
+      abbreviation: pa. Iv.
+    fr:
+      name: Initiative parlementaire
+      abbreviation: Iv.pa.
+    it:
+      name: Iniziativa parlamentare
+      abbreviation: Iv.pa.
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9503
+    outputTokens: 1615
+    seconds: 32.6
+    calls: 5
+    chf: 0.002547
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 5
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,308 @@
+# KI-Texte zu Geschäft 24.3078, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243078
+number: '24.3078'
+title:
+  de: Aufhebung der Pflicht zur Verwendung von Digiflux für Landwirtschaftsbetriebe
+  fr: Suppression de l'obligation du système Digiflux pour les exploitations agricoles
+  it: Soppressione dell'obbligo per le aziende agricole di impiegare il sistema Digiflux
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt die Aufhebung der Pflicht für Landwirtschaftsbetriebe, die digitale Plattform Digiflux zu nutzen.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert, dass die Pflicht für Landwirtschaftsbetriebe zur Nutzung der digitalen Plattform Digiflux aufgehoben wird.
+      facts: [f1]
+    - text: Laut Begründung gilt diese Pflicht ab dem 1. Januar 2025 und muss aufgeschoben werden.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Eine Motion fordert eine Änderung.
+      facts: [f1]
+    - text: Landwirtschaftsbetriebe sollen die Plattform Digiflux nicht mehr nutzen müssen.
+      facts: [f1]
+    - text: Diese Pflicht gilt laut Begründung ab dem 1. Januar 2025.
+      facts: [f2]
+    - text: Der Bundesrat will die Motion ablehnen.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande la suppression de l'obligation d'utiliser la plateforme numérique Digiflux pour les exploitations agricoles.
+      facts: [f1]
+    summary:
+    - text: La motion demande que l'obligation d'utiliser la plateforme numérique Digiflux pour les exploitations agricoles soit supprimée.
+      facts: [f1]
+    - text: Selon le développement, cette obligation s'applique dès le 1er janvier 2025 et doit être suspendue.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Une motion demande un changement.
+      facts: [f1]
+    - text: Les exploitations agricoles ne devraient plus devoir utiliser Digiflux.
+      facts: [f1]
+    - text: Cette obligation commence le 1er janvier 2025 selon le développement.
+      facts: [f2]
+    - text: Le Conseil fédéral veut rejeter la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede la soppressione dell'obbligo per le aziende agricole di usare la piattaforma Digiflux.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che venga soppresso l'obbligo per le aziende agricole di impiegare la piattaforma digitale Digiflux.
+      facts: [f1]
+    - text: Secondo la motivazione, questo obbligo vige dal 1° gennaio 2025 e deve essere sospeso.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Una mozione chiede un cambiamento.
+      facts: [f1]
+    - text: Le aziende agricole non devono più usare la piattaforma Digiflux.
+      facts: [f1]
+    - text: Secondo la motivazione, l'obbligo inizia il 1° gennaio 2025.
+      facts: [f2]
+    - text: Il Consiglio federale vuole respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Aufhebung der Pflicht für Landwirtschaftsbetriebe, die digitale Plattform Digiflux zu nutzen.
+  quote: Mit dieser Motion verlange ich, dass die Pflicht für Landwirtschaftsbetriebe, die digitale Plattform Digiflux zu verwenden, aufgehoben wird.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Pflicht zur Verwendung der Plattform Digiflux ab dem 1. Januar 2025 gilt und aufgeschoben werden muss.
+  quote: Die neuen Pflichten, die den Landwirtinnen und Landwirten ab dem 1. Januar 2025 auferlegt werden, darunter die Pflicht, die Plattform Digiflux zu verwenden, müssen umgehend aufgeschoben werden.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat dient die Plattform digiFLUX der Umsetzung eines Parlamentsauftrags zur Errichtung eines zentralen Informationssystems für Pflanzenschutzmittel und Nährstoffverschiebungen.
+  quote: Mit der digitalen Plattform digiFLUX setzt der Bundesrat diesen Parlamentsauftrag um.
+- id: f4
+  field: response
+  lang: de
+  statement: Die erfassten Daten werden laut Bundesrat für die regionale Bilanzierung von Nährstoffüberschüssen und die Bestimmung von Risiken im Pflanzenschutz genutzt.
+  quote: Die mit digiFLUX erfassten Daten dienen der regionalen Bilanzierung von Nährstoffüberschüssen und der Bestimmung der Risiken des Pflanzenschutzes in verschiedenen Anwendungsbereichen.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat unterliegen sämtliche professionellen Anwender von Pflanzenschutzmitteln, einschliesslich der Landwirtschaft, Gartenbau und Forstwirtschaft, der Mitteilungspflicht in digiFLUX.
+  quote: Dieser Mitteilungspflicht unterliegen sämtliche professionellen Anwenderinnen und Anwender von Pflanzenschutzmitteln (Landwirtschaft, Gartenbau, Gemeinden, Forstwirtschaft, Bahnbetreiber etc.).
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 127 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: fr
+    text: summaryEasy
+    detail: Lesbarkeit 54.3, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 4f0410f92107
+    kindHashes:
+      teaser: f5db2c24572f
+      summary: 889fb5e8e2f1
+      summaryEasy: 89f2152c8191
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 5477
+      outputTokens: 1327
+      seconds: 31.5
+      calls: 3
+      chf: 0.007267
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«suspendue»: Der deutsche Satz sagt ''aufgeschoben'' (verschoben auf später), die Übersetzung sagt ''suspendue'' (ausgesetzt/gesperrt)'
+      kind: direction
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«commence»: Der deutsche Satz sagt ''gilt ab'' (ist gültig ab), die Übersetzung sagt ''commence'' (beginnt), was eine zusätzliche Bedeutung von Anfang/Start impliziert, die ''gilt ab'' nicht hat'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«deve essere sospeso»: Der deutsche Satz sagt ''aufgeschoben'' (verschoben), nicht ''sospeso'' (ausgesetzt)'
+      kind: direction
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:37ff8abcdd6be8a6
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243078
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentOrgans.organ
+    key: '10010'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Nationalrat
+      abbreviation: WAK-N
+    fr:
+      name: Commission de l'économie et des redevances Conseil national
+      abbreviation: CER-N
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio nazionale
+      abbreviation: CET-N
+  - field: drafts.competentOrgans.organ
+    key: '10023'
+    business: 20260023
+    de:
+      name: Kommission für Wirtschaft und Abgaben Ständerat
+      abbreviation: WAK-S
+    fr:
+      name: Commission de l'économie et des redevances Conseil des États
+      abbreviation: CER-E
+    it:
+      name: Commissione dell'economia e dei tributi Consiglio degli Stati
+      abbreviation: CET-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 9398
+    outputTokens: 1284
+    seconds: 21.7
+    calls: 4
+    chf: 0.002393
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

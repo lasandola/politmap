@@ -1,0 +1,295 @@
+# KI-Texte zu Geschäft 24.4191, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20244191
+number: '24.4191'
+title:
+  de: Festlegung einer guten Gouvernanz. Für eine von der Atomindustrie unabhängige Nagra
+  fr: Définir une bonne gouvernance pour une Nagra indépendante
+  it: Definire una buona governance. Per una Nagra indipendente dall'industria nucleare
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine unabhängige Führung der Nagra von den Betreibern der Atomkraftwerke.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt eine Änderung der gesetzlichen Bestimmungen, damit die Führung der Nagra unabhängig von den Betreibern der Atomkraftwerke zusammengesetzt ist und Diversität aufweist.
+      facts: [f1]
+    - text: Laut Begründung sucht die Nagra einen Standort für ein geologisches Tiefenlager zur langfristigen Sicherung radioaktiver Abfälle.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Laut Begründung sucht die Nagra einen Ort für ein Tiefenlager für radioaktive Abfälle.
+      facts: [f2]
+    - text: Eine Motion fordert eine gesetzliche Änderung der Nagra-Führung.
+      facts: [f1]
+    - text: Diese Führung soll unabhängig von den Betreibern der Atomkraftwerke sein.
+      facts: [f1]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: La motion demande une direction de la Nagra indépendante des exploitants des centrales nucléaires.
+      facts: [f1]
+    summary:
+    - text: La motion demande de modifier les dispositions légales afin que la direction de la Nagra soit composée de manière indépendante des exploitants des centrales nucléaires et présente la diversité nécessaire.
+      facts: [f1]
+    - text: Selon le développement, la Nagra cherche un site pour un dépôt en couches géologiques profondes pour la sécurisation à long terme des déchets radioactifs.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+    summaryEasy:
+    - text: Selon le développement, la Nagra cherche un lieu pour un dépôt profond pour les déchets radioactifs.
+      facts: [f2]
+    - text: Une motion demande une modification légale de la direction de la Nagra.
+      facts: [f1]
+    - text: Cette direction doit être indépendante des exploitants des centrales nucléaires.
+      facts: [f1]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: La mozione chiede che la direzione della Nagra sia indipendente dai gestori delle centrali nucleari.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede di modificare le disposizioni di legge affinché la direzione della Nagra sia composta in modo indipendente dai gestori delle centrali nucleari e presenti diversità.
+      facts: [f1]
+    - text: Secondo la motivazione, la Nagra cerca un sito per un deposito in strati geologici profondi per la messa in sicurezza a lungo termine delle scorie radioattive.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+    summaryEasy:
+    - text: Secondo la motivazione, la Nagra cerca un luogo per un deposito di scorie radioattive.
+      facts: [f2]
+    - text: Una mozione chiede una modifica legale della direzione della Nagra.
+      facts: [f1]
+    - text: Questa direzione deve essere indipendente dai gestori delle centrali nucleari.
+      facts: [f1]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Änderung der gesetzlichen Bestimmungen, damit die Führung der Nagra unabhängig von den Betreibern der Atomkraftwerke zusammengesetzt ist und Diversität aufweist.
+  quote: Der Bundesrat wird beauftragt, die gesetzlichen Bestimmungen so zu ändern, dass die Führung (Verwaltungsrat und Geschäftsleitung) der Nagra unabhängig von den Betreibern der Atomkraftwerke zusammengesetzt ist und die nötige Diversität aufweist.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Aufgabe der Nagra ist die Suche nach einem Standort für ein geologisches Tiefenlager zur langfristigen Sicherung radioaktiver Abfälle.
+  quote: Ihre Aufgabe ist es, zum Schutz von Mensch und Umwelt in der Schweiz einen Standort für ein geologisches Tiefenlager zu finden, das radioaktive Abfälle aufnehmen und langfristig sichern kann.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Nagra derzeit von den Betreibern der Kernkraftwerke abhängig ist, da diese die Mehrheit im Verwaltungsrat stellen.
+  quote: Heute ist die Nagra jedoch abhängig von den Betreibern der Kernkraftwerke. Diese stellen die Mehrheit im Verwaltungsrat der nationalen Genossenschaft.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat liegt die Entsorgungspflicht und Verantwortung gemäss Verursacherprinzip bei den Erzeugern von radioaktiven Abfällen.
+  quote: Aus Sicht des Bundesrates ist es der richtige Ansatz, dass die Entsorgungspflicht und die Verantwortung bei den Erzeugern von radioaktiven Abfällen liegen.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat hält fest, dass die Vorgaben zur Geschlechtervertretung aus dem Obligationenrecht nicht auf Genossenschaften wie die Nagra anwendbar sind.
+  quote: Der erwähnte Artikel 734f des Obligationenrechts vom 30. März 1911 (OR; SR 220) bezieht sich auf die Vertretung der Geschlechter in Verwaltungsräten und Geschäftsleitungen von börsenkotierten Aktiengesellschaften und nicht in Verwaltungen oder Geschäftsleitungen von Genossenschaften.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.9, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: nécessaire
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 16 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 18e8eef71289
+    kindHashes:
+      teaser: 9b7a38899f17
+      summary: 6d843d7d9edb
+      summaryEasy: 18435fac0cec
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11064
+      outputTokens: 2488
+      seconds: 34.9
+      calls: 6
+      chf: 0.014102
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in strati geologici profondi»: Der deutsche Satz sagt nur ''geologisches Tiefenlager'', nicht explizit ''in tiefen geologischen Schichten'' als zusätzliche Ortsangabe'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«deposito di scorie radioattive»: Der deutsche Satz sagt ''Tiefenlager für radioaktive Abfälle'', die Übersetzung lässt ''Tiefen-'' weg und sagt nur ''deposito'' (Lager/Depot), was den spezifischen Lagertyp ändert'
+      kind: subject
+    rounds: 2
+source:
+  snapshot: parl_ws/sr/session_5206/20261211T151745Z
+  downloadedAt: '2026-12-11T15:18:50+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:6cf8dab296c1aea9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20244191
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19238
+    outputTokens: 1602
+    seconds: 29.8
+    calls: 8
+    chf: 0.004488
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«eine neue Führung»: Das Zitat fordert eine gesetzliche Änderung zur Zusammensetzung der Führung, nicht eine «neue Führung» im Sinne von Personalaustausch; es geht um Unabhängigkeit und Diversität, nicht um neue Personen.'
+    previous:
+      de.summaryEasy.2: Eine Motion fordert eine neue Führung für die Nagra.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]

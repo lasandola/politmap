@@ -1,0 +1,355 @@
+# KI-Texte zu Geschäft 24.3008, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243008
+number: '24.3008'
+title:
+  de: Schutz von Afghaninnen. Einzelfallprüfung und Sicherheitsüberprüfung
+  fr: Protection des Afghanes. Examen au cas par cas et contrôle de sécurité
+  it: Protezione delle cittadine afghane. Esame del singolo caso e controllo di sicurezza
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Die Motion fordert eine Einzelfallprüfung für Asylgesuche von Afghaninnen sowie Sicherheitsprüfungen bei Ehemännern.
+      facts: [f1, f3]
+    summary:
+    - text: Die Motion verlangt, dass Asyl für Afghaninnen nur nach einer Einzelfallprüfung mit umfassender Kognition gewährt wird.
+      facts: [f1]
+    - text: Zudem fordert sie die Beurteilung der Verfolgungssituation nach dem letzten Drittstaat sowie Sicherheitsüberprüfungen für nachziehende Ehemänner.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Annahme des Buchstabens b und die Ablehnung der Buchstaben a und c der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Die Motion will strengere Regeln für Asylgesuche von Frauen aus Afghanistan.
+      facts: [f1]
+    - text: Asyl soll nur nach einer Prüfung jedes Einzelfalls gegeben werden.
+      facts: [f1]
+    - text: Ehemänner sollen bei einem Familiennachzug eine Sicherheitsprüfung durchlaufen.
+      facts: [f3]
+    - text: Der Bundesrat will einen Teil der Motion annehmen und den Rest ablehnen.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: La motion demande un examen au cas par cas des demandes d'asile des Afghanes et des contrôles de sécurité pour les époux.
+      facts: [f1, f3]
+    summary:
+    - text: La motion demande que l'asile ne soit accordé aux Afghanes qu'après un examen du cas précis et en toute connaissance de cause.
+      facts: [f1]
+    - text: Elle demande en outre que le motif de persécution soit évalué selon les critères du dernier pays tiers et que les maris qui rejoignent leur épouse soient soumis à un contrôle de sécurité.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose d'accepter la lettre b et de rejeter les lettres a et c de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: La motion veut des règles plus strictes pour l'asile des femmes d'Afghanistan.
+      facts: [f1]
+    - text: L'asile doit être donné seulement après un examen de chaque cas.
+      facts: [f1]
+    - text: Les maris doivent passer un contrôle de sécurité lors du regroupement familial.
+      facts: [f3]
+    - text: Le Conseil fédéral veut accepter une partie de la motion et rejeter le reste.
+      facts: [f7]
+  it:
+    teaser:
+    - text: La mozione chiede l'esame del singolo caso per l'asilo delle afghane e controlli di sicurezza per i mariti.
+      facts: [f1, f3]
+    summary:
+    - text: La mozione chiede che l'asilo per le cittadine afghane sia concesso soltanto dopo l'esame del singolo caso e con piena cognizione di causa.
+      facts: [f1]
+    - text: Inoltre chiede che il motivo di persecuzione sia valutato in funzione dell'ultimo Stato terzo di soggiorno e che i coniugi che raggiungono le afghane siano sottoposti a un controllo di sicurezza.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di accogliere la lettera b e di respingere le lettere a e c della mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: La mozione vuole regole più strette per l'asilo delle donne afghane.
+      facts: [f1]
+    - text: L'asilo deve essere dato solo dopo l'esame di ogni singolo caso.
+      facts: [f1]
+    - text: I mariti devono fare un controllo di sicurezza per il ricongiungimento familiare.
+      facts: [f3]
+    - text: Il Consiglio federale vuole accogliere in parte la mozione e respingere il resto.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert, dass Asyl für Afghaninnen nur nach einer Einzelfallprüfung mit umfassender Kognition gewährt wird.
+  quote: in jedem Fall Asyl nur nach Durchführung einer Einzelfallprüfung mit umfassender Kognition gewährt werden kann
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion verlangt, dass bei Afghaninnen, die zuvor in einem Drittstaat waren, die Verfolgungssituation nach diesem Land beurteilt wird.
+  quote: für Afghaninnen, die sich zuletzt in einem Drittstaat aufgehalten haben, die Verfolgungssituation gemäss Art. 3 Abs. 1 AsylG nach diesem Land beurteilt wird
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert eine Sicherheitsüberprüfung der nachziehenden Ehemänner von Afghaninnen im Rahmen des Familiennachzugs.
+  quote: bei Afghaninnen im Fall der Gewährung des Familiennachzugs aufgrund einer Gewährung des Flüchtlingsstatus oder nach Ablauf der Fristen für den Familiennachzug für vorläufig aufgenommene Flüchtlinge oder Ausländer eine Sicherheitsüberprüfung der nachziehenden Ehemänner erfolgt
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat werden sämtliche Asylgesuche von Afghaninnen auch seit der Praxisanpassung einzelfallspezifisch geprüft.
+  quote: Sämtliche Asylgesuche von Afghaninnen werden – genauso wie die Asylgesuche von Perso-nen aus anderen Staaten – auch seit der Praxisanpassung einzelfallspezifisch geprüft
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist bereit, die Schutzmöglichkeiten für afghanische Frauen in einem Drittstaat unter Berücksichtigung der Flüchtlingskonvention vertieft zu prüfen.
+  quote: Der Bundesrat ist einverstanden, die Schutzmöglichkeiten für afghanische Frauen in einem Drittstaat, in dem sie sich vor ihrer Einreise in die Schweiz zuletzt aufhielten, unter Berücksichtigung der Flüchtlingskonvention vertieft zu prüfen
+- id: f6
+  field: response
+  lang: de
+  statement: Laut Bundesrat findet bereits jetzt für alle Personen im Rahmen von Familiennachzugsgesuchen in der Regel ab 14 Jahren eine umfassende Sicherheitsprüfung statt.
+  quote: Im Rahmen von Familiennachzugsgesuchen findet bereits jetzt für alle Personen – in der Regel ab 14 Jahren – eine umfassende Sicherheitsprüfung statt
+- id: f7
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Buchstabens b und die Ablehnung der Buchstaben a und c der Motion.
+  quote: Der Bundesrat beantragt die Annahme des Buchstabens b und die Ablehnung der Buchstaben a und c der Motion.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 48.5, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Ablehnung»: amtlich «Rejet»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Annahme»: amtlich «Adoption»'
+  - check: glossary_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: '«Annahme (teilweise)»: amtlich «Adoption (partielle)»'
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 45d7d9534fdc
+    kindHashes:
+      teaser: d89fd4f73d35
+      summary: b5fedbfd2fcc
+      summaryEasy: 8f4299dcec90
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 6184
+      outputTokens: 1294
+      seconds: 11.8
+      calls: 3
+      chf: 0.007592
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«selon les critères du dernier pays tiers»: Der deutsche Satz sagt ''nach dem letzten Drittstaat'', nicht ''nach den Kriterien des letzten Drittstaats'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«in funzione dell''ultimo Stato terzo di soggiorno»: Der deutsche Satz sagt ''nach dem letzten Drittstaat'', nicht ''in Abhängigkeit vom letzten Drittstaat'' oder ''in Funktion des letzten Drittstaats''; ''in funzione di'' impliziert eine funktionale Abhängigkeit, die im Deutschen nicht steht'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«accogliere in parte»: Der deutsche Satz sagt ''einen Teil annehmen und den Rest ablehnen'', nicht ''teilweise annehmen''; der Bundesrat nimmt Buchstabe b an und lehnt a und c ab, was nicht ''in parte'' (teilweise) ist, sondern eine selektive Annahme einzelner Teile'
+      kind: proposal
+source:
+  snapshot: parl_ws/nr/session_5204/20261211T151953Z
+  downloadedAt: '2026-12-11T15:22:50+00:00'
+  fields: [title, submittedText, responseProposal, response]
+  hash: sha256:0bc261084d9651ba
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243008
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10011'
+    business: 20264063
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151007'
+    business: 20260048
+    de:
+      name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
+      abbreviation: EJPD
+    fr:
+      name: Département fédéral de justice et police (DFJP)
+      abbreviation: DFJP
+    it:
+      name: Dipartimento federale di giustizia e polizia (DFGP)
+      abbreviation: DFGP
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121101'
+    business: 20260023
+    de:
+      name: Staatssekretariat
+      abbreviation: STS
+    fr:
+      name: Secrétariat d'État
+      abbreviation: SEE
+    it:
+      name: Segreteria di Stato
+      abbreviation: STS
+  - field: drafts.competentOffices.office
+    key: '1121105'
+    business: 20260048
+    de:
+      name: Staatssekretariat für Migration
+      abbreviation: SEM
+    fr:
+      name: Secrétariat d'État aux migrations
+      abbreviation: SEM
+    it:
+      name: Segreteria di Stato della migrazione
+      abbreviation: SEM
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 8968
+    outputTokens: 1551
+    seconds: 20.6
+    calls: 4
+    chf: 0.002414
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

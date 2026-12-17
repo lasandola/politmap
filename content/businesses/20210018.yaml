@@ -1,0 +1,364 @@
+# KI-Texte zu Geschäft 21.018, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20210018
+number: '21.018'
+title:
+  de: UNO-Migrationspakt
+  fr: Pacte mondial des Nations Unies sur les migrations
+  it: Patto globale ONU sulla migrazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Der Bundesrat unterbreitet den Antrag auf Zustimmung zum UNO-Migrationspakt.
+      facts: [f3]
+    summary:
+    - text: Der UNO-Migrationspakt dient als Handlungsrahmen zur Verbesserung der internationalen Zusammenarbeit bei grenzüberschreitender Migration.
+      facts: [f1]
+    - text: Ziel ist eine sicherere und geordnetere Steuerung der weltweiten Migration sowie die Reduktion irregulärer Migration.
+      facts: [f2]
+    - text: Der Bundesrat unterbreitet den Antrag auf Zustimmung in Form eines einfachen Bundesbeschlusses.
+      facts: [f3]
+    - text: Laut Bundesrat ist das rechtlich nicht verbindliche Instrument mit der Schweizer Rechtsordnung kompatibel und schafft keine neuen finanziellen Verpflichtungen.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Der Bundesrat beantragt die Zustimmung zum UNO-Migrationspakt.
+      facts: [f3]
+    - text: Der Pakt soll die internationale Zusammenarbeit bei der Migration verbessern.
+      facts: [f1]
+    - text: Die weltweite Migration soll sicherer und geordneter werden.
+      facts: [f2]
+    - text: Irreguläre Migration soll verringert werden.
+      facts: [f2]
+    - text: Der Pakt ist rechtlich nicht verbindlich.
+      facts: [f6]
+    - text: Laut Bundesrat entstehen keine neuen Kosten oder Aufgaben.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: Le Conseil fédéral soumet la demande d'acceptation du Pacte mondial sur les migrations.
+      facts: [f3]
+    summary:
+    - text: Le Pacte mondial sur les migrations sert de cadre d'action pour améliorer la coopération internationale en matière de migrations transnationales.
+      facts: [f1]
+    - text: L'objectif est une gestion plus sûre et plus ordonnée de la migration mondiale ainsi que la réduction de la migration irrégulière.
+      facts: [f2]
+    - text: Le Conseil fédéral soumet la demande d'acceptation sous la forme d'un arrêté fédéral simple.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, cet instrument juridiquement non contraignant est compatible avec l'ordre juridique suisse et ne crée aucune nouvelle obligation financière.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Le Conseil fédéral demande l'acceptation du Pacte mondial sur les migrations.
+      facts: [f3]
+    - text: Le pacte doit améliorer la coopération internationale sur la migration.
+      facts: [f1]
+    - text: La migration mondiale doit devenir plus sûre et plus ordonnée.
+      facts: [f2]
+    - text: La migration irrégulière doit être réduite.
+      facts: [f2]
+    - text: Le pacte n'est pas juridiquement contraignant.
+      facts: [f6]
+    - text: Selon le Conseil fédéral, il n'y a pas de nouveaux coûts ou tâches.
+      facts: [f4]
+  it:
+    teaser:
+    - text: Il Consiglio federale presenta la proposta di accettazione del Patto globale ONU sulla migrazione.
+      facts: [f3]
+    summary:
+    - text: Il Patto globale ONU sulla migrazione funge da quadro d'azione per migliorare la cooperazione internazionale nella gestione dei flussi migratori transfrontalieri.
+      facts: [f1]
+    - text: L'obiettivo è una gestione della migrazione globale più sicura e ordinata, nonché la riduzione della migrazione irregolare.
+      facts: [f2]
+    - text: Il Consiglio federale presenta la proposta di accettazione sotto forma di decreto federale semplice.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, lo strumento non giuridicamente vincolante è compatibile con l'ordinamento giuridico svizzero e non comporta nuovi impegni finanziari.
+      facts: [f4, f5, f6]
+    summaryEasy:
+    - text: Il Consiglio federale chiede di accettare il Patto globale ONU sulla migrazione.
+      facts: [f3]
+    - text: Il Patto deve migliorare la cooperazione internazionale sulla migrazione.
+      facts: [f1]
+    - text: La migrazione globale deve diventare più sicura e ordinata.
+      facts: [f2]
+    - text: La migrazione irregolare deve essere ridotta.
+      facts: [f2]
+    - text: Il Patto non è giuridicamente vincolante.
+      facts: [f6]
+    - text: Secondo il Consiglio federale non nascono nuovi costi o compiti.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Der UNO-Migrationspakt dient als Handlungsrahmen zur Verbesserung der internationalen Zusammenarbeit bei grenzüberschreitender Migration.
+  quote: Mit dem UNO-Migrationspakt, den die UNO-Generalversammlung im Dezember 2018 verabschiedet hat, wurde ein umfassender Handlungsrahmen zur besseren internationalen Zusammenarbeit im Bereich grenzüberschreitender Migration erarbeitet.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Ziel des Paktes ist eine sicherere und geordnetere Steuerung der weltweiten Migration sowie die Reduktion irregulärer Migration.
+  quote: Ziel des UNO-Migrationspaktes ist es, mittels gemeinsam getragener Prinzipien und Zielsetzungen die weltweite Migration künftig sicherer und geordneter zu steuern und irreguläre Migration zu verringern.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat beantragt die Zustimmung zum UNO-Migrationspakt in Form eines einfachen Bundesbeschlusses.
+  quote: In der Wintersession 2018 beauftragte das Parlament den Bundesrat, ihm den Antrag auf Zustimmung zum UNO-Migrationspakt in Form eines einfachen Bundesbeschlusses zu unterbreiten.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat entstehen durch die Zustimmung keine neuen finanziellen Verpflichtungen, Aufgaben oder ein innenpolitischer Handlungsbedarf.
+  quote: Durch die Zustimmung zum UNO-Migrationspakt würden für die Schweiz weder ein innenpolitischer Handlungsbedarf noch neue finanzielle Verpflichtungen oder Aufgaben entstehen.
+- id: f5
+  field: initialSituation
+  lang: de
+  statement: Der Bundesrat führt aus, dass der Pakt mit der Schweizer Rechtsordnung und Praxis kompatibel ist und die nationale Souveränität bekräftigt.
+  quote: Die Analyse des UNO-Migrationspakts zeigt, dass dieser mit der geltenden Schweizer Rechtsordnung und Praxis kompatibel ist. Durch die Zustimmung zum UNO-Migrationspakt entstehen für die Schweiz keine politischen oder finanziellen Verpflichtungen oder Aufgaben. Die nationale Souveränität der Staaten in der Migrationspolitik wird im Migrationspakt ausdrücklich bekräftigt.
+- id: f6
+  field: initialSituation
+  lang: de
+  statement: Der UNO-Migrationspakt ist als Soft-Law-Instrument rechtlich nicht verbindlich.
+  quote: Als Soft-Law-Instrument ist der UNO-Migrationspakt rechtlich nicht verbindlich.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 43.7, Richtwert 60
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 1
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: amélior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summary
+    sentence: 1
+    detail: miglior
+  - check: caution_term
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: miglior
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: d67eddbcf5b7
+    kindHashes:
+      teaser: bed6f5aed47e
+      summary: 0394b2ddf5e0
+      summaryEasy: 690fbed5c581
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 13148
+      outputTokens: 3117
+      seconds: 39.3
+      calls: 6
+      chf: 0.01724
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 6
+      detail: '«ou tâches»: Der deutsche Satz sagt nur ''keine neuen Kosten'', nicht ''keine neuen Kosten oder Aufgaben'''
+      kind: addition
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:26+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:9b4a8d7edd849088
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20210018
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151002'
+    business: 20260425
+    de:
+      name: Eidgenössisches Departement für auswärtige Angelegenheiten (EDA)
+      abbreviation: EDA
+    fr:
+      name: Département fédéral des affaires étrangères (DFAE)
+      abbreviation: DFAE
+    it:
+      name: Dipartimento federale degli affari esteri (DFAE)
+      abbreviation: DFAE
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 17237
+    outputTokens: 1946
+    seconds: 30.9
+    calls: 7
+    chf: 0.004226
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«Der Bundesrat beantragt»: Das Zitat besagt, dass das Parlament den Bundesrat beauftragte, den Antrag zu unterbreiten; es besagt nicht, dass der Bundesrat selbst beantragt. Der Bundesrat handelt hier auf parlamentarischen Auftrag.'
+    - check: ai_new_fact
+      lang: de
+      text: summary
+      sentence: 3
+      detail: '«Der Bundesrat beantragt»: Wie bei de.teaser.1: Das Zitat besagt, dass das Parlament den Bundesrat beauftragte, den Antrag zu unterbreiten; der Satz behauptet, der Bundesrat beantrage selbst.'
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«Der Bundesrat will»: Wie bei den vorherigen Sätzen: Das Zitat besagt, dass das Parlament den Bundesrat beauftragte, den Antrag zu unterbreiten; der Satz behauptet, der Bundesrat wolle selbst die Zustimmung.'
+    previous:
+      de.teaser.1: Der Bundesrat beantragt die Zustimmung zum UNO-Migrationspakt.
+      de.summary.3: Der Bundesrat beantragt die Zustimmung in Form eines einfachen Bundesbeschlusses.
+      de.summaryEasy.1: Der Bundesrat will die Zustimmung zum UNO-Migrationspakt.
+    changedSentences: 3
+    retranslated: [fr.teaser.1, fr.summary.3, fr.summaryEasy.1, it.teaser.1, it.summary.3, it.summaryEasy.1]

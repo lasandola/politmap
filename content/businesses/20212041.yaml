@@ -17,7 +17,7 @@ facts:
 - id: f1
   field: title
   lang: de
-  statement: Die Petition betrifft den Beitritt der Schweiz zur Wellbeing Economy Governments Partnership (Wego).
+  statement: Das Geschäft betrifft den Beitritt der Schweiz zur Wellbeing Economy Governments Partnership (Wego).
   quote: Beitritt der Schweiz zur Wellbeing Economy Governments Partnership (Wego)
 checks:
   status: fail
@@ -82,9 +82,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.19.1
-  promptVersion: '11'
-  promptHash: 9a9f3c01ebac
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -162,7 +162,7 @@ generated:
   usage:
     inputTokens: 592
     outputTokens: 59
-    seconds: 1.9
+    seconds: 1.3
     calls: 1
     chf: 0.000142
     structuredOutput: json_schema

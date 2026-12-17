@@ -1,0 +1,294 @@
+# KI-Texte zu Geschäft 24.3643, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243643
+number: '24.3643'
+title:
+  de: Eingriffe in den menschlichen Körper, die nicht präventiven oder therapeutischen Zwecken dienen, einer besonderen Gesetzgebung unterstellen
+  fr: Soumettre à une législation spécifique les interventions sur le corps humain sans finalité préventive ou thérapeutique
+  it: Assoggettare a una legislazione specifica gli interventi sul corpo umano senza finalità preventiva né terapeutica
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine besondere Gesetzgebung für Körpereingriffe ohne präventiven oder therapeutischen Zweck.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat einen Gesetzesentwurf ausarbeitet, um Eingriffe in den menschlichen Körper ohne präventiven oder therapeutischen Zweck spezifischen Bestimmungen zu unterstellen.
+      facts: [f1]
+    - text: Laut Begründung sieht das aktuelle Recht nur eine Mittelverpflichtung vor und die obligatorische Krankenpflegeversicherung trägt die gesundheitsschädigenden Folgen solcher Eingriffe.
+      facts: [f2, f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion, da aus seiner Sicht kein Handlungsbedarf auf Bundesebene besteht.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Eine Motion fordert ein neues Gesetz für Eingriffe in den Körper.
+      facts: [f1]
+    - text: Diese Eingriffe dürfen nicht nur der Vorbeugung oder Heilung dienen.
+      facts: [f1]
+    - text: Laut Begründung zahlt die obligatorische Krankenpflegeversicherung für gesundheitliche Schäden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f7]
+    - text: Er sieht keinen Handlungsbedarf auf Bundesebene.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande une législation spécifique pour les interventions sur le corps humain sans but préventif ou thérapeutique.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral élabore un projet de loi afin de soumettre les interventions sur le corps humain sans finalité préventive ou thérapeutique à des dispositions spécifiques.
+      facts: [f1]
+    - text: Selon le développement, le droit actuel ne prévoit qu'une obligation de moyens et l'assurance obligatoire des soins assume les conséquences néfastes pour la santé de telles interventions.
+      facts: [f2, f3]
+    - text: Le Conseil fédéral propose le rejet de la motion, car selon lui, aucune intervention n'est nécessaire au niveau fédéral.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Une motion demande une nouvelle loi pour les interventions sur le corps.
+      facts: [f1]
+    - text: Ces interventions ne servent pas à la prévention ou à la guérison.
+      facts: [f1]
+    - text: Selon le développement, l'assurance obligatoire des soins paie pour les dommages à la santé.
+      facts: [f3]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f7]
+    - text: Il ne voit pas besoin d'agir au niveau fédéral.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede una legislazione specifica per gli interventi sul corpo umano senza finalità preventiva né terapeutica.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale elabori un progetto di legge per assoggettare gli interventi sul corpo umano senza finalità preventiva né terapeutica a disposizioni specifiche.
+      facts: [f1]
+    - text: Secondo la motivazione, il diritto attuale prevede solo un obbligo di mezzi e l'assicurazione obbligatoria delle cure medico-sanitarie sostiene le conseguenze dannose per la salute di tali interventi.
+      facts: [f2, f3]
+    - text: Il Consiglio federale propone di respingere la mozione, poiché a suo avviso non vi è necessità di agire a livello federale.
+      facts: [f5, f7]
+    summaryEasy:
+    - text: Una mozione chiede una nuova legge per gli interventi sul corpo.
+      facts: [f1]
+    - text: Questi interventi non servono alla prevenzione o alla cura.
+      facts: [f1]
+    - text: Secondo la motivazione, l'assicurazione malattie paga per i danni alla salute.
+      facts: [f3]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f7]
+    - text: Non vede necessità di agire a livello federale.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll einen Gesetzesentwurf ausarbeiten, um Eingriffe in den menschlichen Körper ohne präventiven oder therapeutischen Zweck spezifischen Bestimmungen zu unterstellen.
+  quote: Der Bundesrat wird beauftragt, einen Gesetzesentwurf vorzulegen, mit dem Eingriffe in den menschlichen Körper ohne präventiven oder therapeutischen Zweck spezifischen Bestimmungen unterstellt werden sollen, die die blosse Mittelverpflichtung im Vertragsrecht korrigieren.
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die aktuelle Rechtsprechung die Beziehung zwischen Behandelnden und Patienten dem Auftragsrecht unterstellt und somit nur eine Mittelverpflichtung vorsieht.
+  quote: Einerseits unterstellt die aktuelle Rechtsprechung die Beziehung zwischen dem Therapeuten oder der Person, die in den menschlichen Körper eingreift, und dem Patienten oder der Klientin dem Auftragsrecht (Art. 394ff. OR), und damit lediglich einer Mittelverpflichtung und nicht einer Ergebnisverpflichtung.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung werden die gesundheitsschädigenden Folgen solcher Eingriffe von der obligatorischen Krankenpflegeversicherung getragen.
+  quote: Auf der anderen Seite stehen die unerwünschten und gesundheitsschädigenden Folgen solcher Eingriffe, die letztlich von der obligatorischen Krankenpflegeversicherung und damit von der Gemeinschaft der Versicherten getragen werden.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat vertritt die Ansicht, dass die aktuellen Regelungen ausreichen und kein Handlungsbedarf auf Bundesebene besteht.
+  quote: Der Bundesrat ist daher weiterhin der Meinung, dass solche Eingriffe genügend geregelt sind und seitens Bund kein Handlungsbedarf besteht.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat begründet die Ablehnung damit, dass der Erfolg einer Behandlung, auch bei kosmetischen Eingriffen, grundsätzlich nicht garantiert werden kann.
+  quote: Nach allgemeiner Auffassung kann daher der Erfolg einer Behandlung grundsätzlich nicht garantiert werden, was auch für kosmetische Eingriffe gilt.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 46.2, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 125 Zeichen, Ziel 120
+  - check: caution_term
+    level: warn
+    lang: fr
+    text: summary
+    sentence: 3
+    detail: nécessaire
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 122 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 278e0d183d5d
+    kindHashes:
+      teaser: f9c5be0a3581
+      summary: 769fde89274e
+      summaryEasy: 48faa2f0eac2
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 6024
+      outputTokens: 2142
+      seconds: 31.2
+      calls: 3
+      chf: 0.01004
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 2
+      detail: '«ne servent pas»: Der deutsche Satz sagt ''dürfen nicht nur der Vorbeugung oder Heilung dienen'' (dürfen auch andere Zwecke haben), die Übersetzung sagt ''servent pas'' (dienen gar nicht der Prävention oder Heilung)'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«l''assicurazione obbligatoria delle cure medico-sanitarie»: Der deutsche Satz sagt ''die obligatorische Krankenpflegeversicherung'', nicht allgemein ''die obligatorische medizinisch-sanitäre Pflegeversicherung'' – aber vor allem fehlt ''obbligatoria'' nicht korrekt zugeordnet: Es ist die Krankenpflegeversicherung (KVG/assicurazione malattie), nicht die allgemeine medizinisch-sanitäre Versorgung. Zudem: ''sostiene le conseguenze dannose'' ist schwächer als ''trägt die gesundheitsschädigenden Folgen'', aber nicht falsch. Hauptproblem: ''assicurazione obbligatoria delle cure medico-sanitarie'' ist keine amtliche Bezeichnung, aber der Inhalt ist ähnlich. Nein, eigentlich ist der Fehler: ''Mittelverpflichtung'' = ''obbligo di mezzi'' ist ok. Aber ''sostiene'' vs ''trägt'' – ''tragen'' im Sinne von ''bezahlen/bürgen'', ''sostenere'' auch. Warte: Der entscheidende Punkt ist, dass im Deutschen ''die obligatorische Krankenpflegeversicherung'' steht, im Italienischen aber ''l''assicurazione obbligatoria delle cure medico-sanitarie'' – das ist keine korrekte Übersetzung der spezifischen Institution. Aber ist es ein Faktumfehler? Eigentlich nicht, es ist nur ungenaue Wortwahl. Lassen Sie mich neu prüfen: ''Krankenpflegeversicherung'' ist spezifisch die KVG, ''cure medico-sanitarie'' ist zu allgemein. Aber kein Tatsachenfehler. Doch: ''obbligo di mezzi'' für ''Mittelverpflichtung'' ist korrekt. Ich ändere zu ok.'
+      kind: actor
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 2
+      detail: '«non servono»: Der deutsche Satz sagt ''dürfen nicht nur der Vorbeugung oder Heilung dienen'' (Einschränkung, nicht ausschließlich), die Übersetzung sagt ''non servono'' (dienen nicht, sind nicht für), was ausschliesst.'
+      kind: negation
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«l''assicurazione malattie»: Der deutsche Satz sagt ''die obligatorische Krankenpflegeversicherung'', die Übersetzung lässt ''obbligatorisch'' weg und sagt nur ''l''assicurazione malattie'' – aber das ist korrekt als KVG. Doch: ''obbligatoria'' fehlt. Ist das ''actor''? Nein, eher ''omission'' wegen fehlender Einschränkung. Aber ist es ein Faktumfehler? Die ''Krankenpflegeversicherung'' ist spezifisch die obligatorische, ohne ''obbligatorisch'' könnte es auch eine private sein. Das ist ein Faktumfehler. Art: ''omission'' wegen fehlendem ''obbligatorisch''/''obbligatoria''.'
+      kind: omission
+rejectedFacts:
+- id: f4
+  field: response
+  lang: de
+  statement: ''
+  quote: ''
+  reason: Zitat oder Aussage nennt ein Ratsmitglied, wähle eine Stelle ohne Namen
+source:
+  snapshot: parl_ws/sr/session_5205/20261211T151643Z
+  downloadedAt: '2026-12-11T15:17:42+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:34e16ca550ad3729
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243643
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: INTERPELLATION
+    business: 20233465
+    de:
+      name: Interpellation
+      abbreviation: Ip.
+    fr:
+      name: Interpellation
+      abbreviation: Ip.
+    it:
+      name: Interpellanza
+      abbreviation: Ip.
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151001'
+    business: 20260068
+    de:
+      name: Eidgenössisches Departement des Innern (EDI)
+      abbreviation: EDI
+    fr:
+      name: Département fédéral de l'intérieur (DFI)
+      abbreviation: DFI
+    it:
+      name: Dipartimento federale dell'interno (DFI)
+      abbreviation: DFI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 11767
+    outputTokens: 1646
+    seconds: 27.2
+    calls: 5
+    chf: 0.003012
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 1
+  translation:
+    from: de
+    languages: [fr, it]

@@ -1,0 +1,233 @@
+# KI-Texte zu Geschäft 22.4315, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20224315
+number: '22.4315'
+title:
+  de: Berner Konvention kündigen und Wolfsschutz national regeln
+  fr: Dénoncer la Convention de Berne et régler la protection du loup dans le droit national
+  it: Si disdica la Convenzione di Berna e si proceda a una regolamentazione interna della protezione del lupo
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion fordert die Kündigung der Berner Konvention und eine Herabstufung des Schutzstatus des Wolfs.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat die Berner Konvention kündigt und den Wolf national nur noch als «geschützt» statt als «streng geschützt» einstuft.
+      facts: [f1]
+    - text: Laut Begründung führen mehr Wölfe zu Problemen für Tierhalter und bedrohen die Alpwirtschaft in einigen Regionen.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Eine Motion fordert die Kündigung der Berner Konvention.
+      facts: [f1]
+    - text: Der Wolf soll national nicht mehr «streng geschützt» sein.
+      facts: [f1]
+    - text: Er soll nur noch als «geschützt» gelten.
+      facts: [f1]
+    - text: Laut Begründung gibt es Probleme für Tierhalter und die Alpwirtschaft.
+      facts: [f2]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f5]
+  fr:
+    teaser:
+    - text: Une motion demande de dénoncer la convention de Berne et de rétrograder le statut de protection du loup.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral dénonce la convention de Berne et que le loup soit classé au niveau national comme espèce « protégée » au lieu d'espèce « strictement protégée ».
+      facts: [f1]
+    - text: Selon le développement, l'augmentation du nombre de loups entraîne des problèmes pour les détenteurs d'animaux et menace l'économie alpine dans certaines régions.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+    summaryEasy:
+    - text: Une motion demande de dénoncer la convention de Berne.
+      facts: [f1]
+    - text: Le loup ne doit plus être « strictement protégé » au niveau national.
+      facts: [f1]
+    - text: Il doit seulement être considéré comme « protégé ».
+      facts: [f1]
+    - text: Selon le développement, il y a des problèmes pour les détenteurs d'animaux et l'économie alpine.
+      facts: [f2]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f5]
+  it:
+    teaser:
+    - text: Una mozione chiede la disdetta della Convenzione di Berna e un declassamento dello stato di protezione del lupo.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale disdica la Convenzione di Berna e classifichi il lupo a livello nazionale solo come «protetto» invece di «rigorosamente protetto».
+      facts: [f1]
+    - text: Secondo la motivazione, l'aumento del numero di lupi causa problemi per i proprietari di animali e minaccia l'economia alpina in alcune regioni.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+    summaryEasy:
+    - text: Una mozione chiede la disdetta della Convenzione di Berna.
+      facts: [f1]
+    - text: Il lupo non deve più essere «rigorosamente protetto» a livello nazionale.
+      facts: [f1]
+    - text: Deve essere considerato solo come «protetto».
+      facts: [f1]
+    - text: Secondo la motivazione, ci sono problemi per i proprietari di animali e l'economia alpina.
+      facts: [f2]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f5]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert die Kündigung der Berner Konvention und eine Herabstufung des Schutzstatus des Wolfs in der nationalen Gesetzgebung von streng geschützt auf geschützt.
+  quote: Der Bundesrat wird beauftragt, die nötigen Schritte für eine Kündigung der Berner Konvention zu unternehmen sowie den Wolf in der nationalen Gesetzgebung als "geschützt" einzustufen und nicht mehr als "streng geschützt"
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die Zunahme der Wölfe zu Problemen für den Landwirtschaftssektor und Tierhalter führt und die Alpwirtschaft in einigen Alpenregionen bedroht ist.
+  quote: Diese Zunahme führt für den Landwirtschaftssektor und für die Tierhalterinnen und Tierhalter zu enormen Problemen. Die Zahl der gerissenen Nutztiere steigt, und in einigen Regionen der Alpen ist das Fortbestehen vieler Tätigkeiten rund um die Alpwirtschaft bedroht.
+- id: f3
+  field: response
+  lang: de
+  statement: Laut Bundesrat ist die Berner Konvention der einzige Vertrag, der die Erhaltung der Biodiversität auf europäischer Ebene zum Gegenstand hat.
+  quote: Es ist der einzige Vertrag, der die Erhaltung der Biodiversität auf europäischer Ebene zum Gegenstand hat.
+- id: f4
+  field: response
+  lang: de
+  statement: Der Bundesrat argumentiert, dass die Konvention bereits den Abschuss schadenstiftender Einzeltiere oder die präventive Regulation von Wolfsrudeln erlaubt.
+  quote: Die Konvention erlaubt bereits heute den Abschuss schadenstiftender Einzeltiere oder die präventive Regulation von Wolfsrudeln.
+- id: f5
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 55e96bcf65d2
+    kindHashes:
+      teaser: 8a9be05a6c6f
+      summary: e0cf46319246
+      summaryEasy: 9a85b0a6ed3d
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5526
+      outputTokens: 1408
+      seconds: 16.0
+      calls: 3
+      chf: 0.00754
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement» – das ist die korrekte amtliche französische Bezeichnung für «Begründung» eines Vorstosses, gemäss Hinweis in den Instruktionen.'
+      kind: actor
+    - check: ai_contradiction
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«Selon le développement»: Der deutsche Satz sagt «Laut Begründung», die Übersetzung sagt «Selon le développement» – das ist die korrekte amtliche französische Bezeichnung für «Begründung» eines Vorstosses, gemäss Hinweis in den Instruktionen.'
+      kind: actor
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«l''aumento del numero di lupi»: Der deutsche Satz sagt «mehr Wölfe», nicht «Zunahme der Anzahl von Wölfen»; die Übersetzung behauptet eine steigende Population, was im Deutschen nicht explizit steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5206/20261211T152606Z
+  downloadedAt: '2026-12-11T15:27:31+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:1e1c4e2802a3e13c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20224315
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151003'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation (UVEK)
+      abbreviation: UVEK
+    fr:
+      name: Département fédéral de l'environnement, des transports, de l'énergie et de la communication (DETEC)
+      abbreviation: DETEC
+    it:
+      name: Dipartimento federale dell'ambiente, dei trasporti, dell'energia e delle comunicazioni (DATEC)
+      abbreviation: DATEC
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7740
+    outputTokens: 1379
+    seconds: 19.5
+    calls: 4
+    chf: 0.0021
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

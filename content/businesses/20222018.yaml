@@ -17,7 +17,7 @@ facts:
 - id: f1
   field: title
   lang: de
-  statement: Die Petition schlägt vor, die Schweiz in 10 Regionen anstatt 26 Kantone zu gliedern.
+  statement: Die Petition fordert eine Neuorganisation der Schweiz mit 10 Regionen anstelle von 26 Kantonen.
   quote: Eine neue Schweiz – 10 Regionen statt 26 Kantone
 checks:
   status: fail
@@ -82,9 +82,9 @@ generated:
     model: google/gemma-4-31B-it
     family: gemma
     endpoint: infomaniak
-  configVersion: 0.19.1
-  promptVersion: '11'
-  promptHash: 9a9f3c01ebac
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
   glossaryVersion: 0.1.0
   glossary:
   - field: type
@@ -149,7 +149,7 @@ generated:
       abbreviation: CS
   - field: drafts.competentAuthorities.authority
     key: '1151007'
-    business: 20260045
+    business: 20260048
     de:
       name: Eidgenössisches Justiz- und Polizeidepartement (EJPD)
       abbreviation: EJPD
@@ -161,7 +161,7 @@ generated:
       abbreviation: DFGP
   - field: drafts.competentOffices.office
     key: '1121009'
-    business: 20260061
+    business: 20250100
     de:
       name: Bundesamt für Justiz
       abbreviation: BJ
@@ -173,8 +173,8 @@ generated:
       abbreviation: UFG
   usage:
     inputTokens: 595
-    outputTokens: 68
-    seconds: 3.1
+    outputTokens: 66
+    seconds: 1.4
     calls: 1
-    chf: 0.000146
+    chf: 0.000145
     structuredOutput: json_schema

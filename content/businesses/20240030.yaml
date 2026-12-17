@@ -1,0 +1,325 @@
+# KI-Texte zu Geschäft 24.030, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20240030
+number: '24.030'
+title:
+  de: Abkommen zwischen der Schweiz und dem Vereinigten Königreich über die Anerkennung von Berufsqualifikationen sowie zur Kompetenzdelegation an den Bundesrat zum Abschluss völkerrechtlicher Verträge. Genehmigung und Umsetzung
+  fr: Accord entre la Suisse et le Royaume-Uni en matière de reconnaissance des qualifications professionnelles ainsi que la délégation de compétence en faveur du Conseil fédéral en matière de traités internationaux. Approbation et mise en œuvre
+  it: Accordo tra la Svizzera e il Regno Unito sul riconoscimento delle qualifiche professionali e sulla delega al Consiglio federale della competenza di concludere trattati internazionali. Autorizzazione e attuazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Das Abkommen regelt die Anerkennung von Berufsqualifikationen zwischen der Schweiz und dem Vereinigten Königreich.
+      facts: [f1]
+    summary:
+    - text: Das Abkommen regelt die Anerkennung von Berufsqualifikationen zwischen der Schweiz und dem Vereinigten Königreich und ersetzt eine Übergangsregelung.
+      facts: [f1]
+    summaryEasy:
+    - text: Die Schweiz und das Vereinigte Königreich wollen ein Abkommen abschliessen.
+      facts: [f1]
+    - text: Es geht um die Anerkennung von Berufsqualifikationen.
+      facts: [f1]
+    - text: Laut Bundesrat ermöglicht dies den Zugang zu reglementierten Berufen in beiden Ländern.
+      facts: [f2]
+    - text: Das Abkommen tritt nicht vor Januar 2025 in Kraft.
+      facts: [f4]
+  fr:
+    teaser:
+    - text: L'accord règle la reconnaissance des qualifications professionnelles entre la Suisse et le Royaume-Uni.
+      facts: [f1]
+    summary:
+    - text: L'accord règle la reconnaissance des qualifications professionnelles entre la Suisse et le Royaume-Uni et remplace un régime transitoire.
+      facts: [f1]
+    summaryEasy:
+    - text: La Suisse et le Royaume-Uni veulent conclure un accord.
+      facts: [f1]
+    - text: Il s'agit de la reconnaissance des qualifications professionnelles.
+      facts: [f1]
+    - text: Selon le Conseil fédéral, cela permet l'accès aux professions réglementées dans les deux pays.
+      facts: [f2]
+    - text: L'accord n'entrera pas en vigueur avant janvier 2025.
+      facts: [f4]
+  it:
+    teaser:
+    - text: L'Accordo disciplina il riconoscimento delle qualifiche professionali tra la Svizzera e il Regno Unito.
+      facts: [f1]
+    summary:
+    - text: L'Accordo disciplina il riconoscimento delle qualifiche professionali tra la Svizzera e il Regno Unito e sostituisce una regolamentazione transitoria.
+      facts: [f1]
+    summaryEasy:
+    - text: La Svizzera e il Regno Unito vogliono concludere un accordo.
+      facts: [f1]
+    - text: Riguarda il riconoscimento delle qualifiche professionali.
+      facts: [f1]
+    - text: Secondo il Consiglio federale, ciò consente l'accesso alle professioni regolamentate in entrambi i Paesi.
+      facts: [f2]
+    - text: L'Accordo non entrerà in vigore prima di gennaio 2025.
+      facts: [f4]
+facts:
+- id: f1
+  field: initialSituation
+  lang: de
+  statement: Das Abkommen regelt die Anerkennung von Berufsqualifikationen zwischen der Schweiz und dem Vereinigten Königreich.
+  quote: Das Abkommen regelt die Anerkennung von Berufsqualifikationen zwischen der Schweiz und dem Vereinigten Königreich und ersetzt die Übergangsregelung, die seit dem Austritt des Vereinigten Königreiches aus der EU und bis zum 31. Dezember 2024 gilt.
+- id: f2
+  field: initialSituation
+  lang: de
+  statement: Laut Bundesrat ermöglicht das Abkommen den Zugang zu reglementierten Berufen in beiden Ländern.
+  quote: Das Abkommen ermöglicht den Zugang zu reglementierten Berufen in beiden Ländern und bringt Vorteile für Schweizer Berufsleute und Unternehmen, die ihre Dienstleistungen weiterhin im Vereinigten Königreich anbieten können.
+- id: f3
+  field: initialSituation
+  lang: de
+  statement: Die Botschaft sieht eine Kompetenzdelegation vor, damit der Bundesrat künftig Anerkennungsabkommen für die meisten reglementierten Berufe abschliessen kann.
+  quote: Die Botschaft sieht zudem eine Kompetenzdelegation an den Bundesrat vor. Diese soll es dem Bundesrat ermöglichen, in Zukunft für die meisten reglementierten Berufe Abkommen über die Anerkennung von Berufsqualifikationen abzuschliessen.
+- id: f4
+  field: initialSituation
+  lang: de
+  statement: Aufgrund der Referendumsunterständigkeit treten das Abkommen und die gesetzlichen Anpassungen nicht vor Januar 2025 in Kraft.
+  quote: Da das Abkommen mit dem Vereinigten Königreich und die damit verbundenen gesetzlichen Anpassungen dem Referendum unterstehen, werden sie nicht vor Januar 2025 in Kraft treten.
+checks:
+  status: fail
+  rules:
+  - check: sentence_count
+    level: warn
+    lang: de
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 56.6, Richtwert 60
+  - check: sentence_count
+    level: warn
+    lang: fr
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: sentence_count
+    level: warn
+    lang: it
+    text: summary
+    detail: 1 Sätze, erlaubt 2 bis 4
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 59.5, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 9f0b416796a4
+    kindHashes:
+      teaser: e0700f8ea6cb
+      summary: a5e10845a16e
+      summaryEasy: 49047e42ad07
+    sentences: 18
+    findings:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+      detail: '«wollen ein Abkommen abschliessen»: Das Zitat beschreibt ein bestehendes Abkommen, nicht eine künftige Absicht; es steht nicht, dass die Länder es ''abschliessen wollen''.'
+    usage:
+      inputTokens: 18466
+      outputTokens: 2941
+      seconds: 39.8
+      calls: 10
+      chf: 0.019903
+      structuredOutput: json_schema
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:31+00:00'
+  fields: [title, initialSituation]
+  hash: sha256:5fb2ea03f31db583
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240030
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: GESCHAEFTDESBUNDESRA
+    business: 20260068
+    de:
+      name: Geschäft des Bundesrats
+      abbreviation: BRG
+    fr:
+      name: Objet du Conseil fédéral
+      abbreviation: OCF
+    it:
+      name: Oggetto del Consiglio federale
+      abbreviation: OCF
+  - field: subType
+    key: ERLASSENTWURFDESBUND
+    business: 20260068
+    de:
+      name: Erlassentwurf des Bundesrates
+    fr:
+      name: Projet d’acte du Conseil fédéral
+    it:
+      name: Disegno del Consiglio federale
+  - field: drafts.competentOrgans.organ
+    key: '10004'
+    business: 20260425
+    de:
+      name: Aussenpolitische Kommission Nationalrat
+      abbreviation: APK-N
+    fr:
+      name: Commission de politique extérieure Conseil national
+      abbreviation: CPE-N
+    it:
+      name: Commissione della politica estera Consiglio nazionale
+      abbreviation: CPE-N
+  - field: drafts.competentOrgans.organ
+    key: '10017'
+    business: 20260023
+    de:
+      name: Aussenpolitische Kommission Ständerat
+      abbreviation: APK-S
+    fr:
+      name: Commission de politique extérieure Conseil des États
+      abbreviation: CPE-E
+    it:
+      name: Commissione della politica estera Consiglio degli Stati
+      abbreviation: CPE-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: drafts.competentOffices.office
+    key: '1121103'
+    business: 20260032
+    de:
+      name: Staatssekretariat für Bildung, Forschung und Innovation
+      abbreviation: SBFI
+    fr:
+      name: Secrétariat d'État à la formation, à la recherche et à l'innovation
+      abbreviation: SEFRI
+    it:
+      name: Segreteria di Stato per la formazione, la ricerca e l’innovazione
+      abbreviation: SEFRI
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 19403
+    outputTokens: 1760
+    seconds: 31.7
+    calls: 10
+    chf: 0.004585
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: teaser
+      sentence: 1
+      detail: '«will»: Der Satz sagt, der Bundesrat will ein Abkommen schliessen; das Zitat aus der Ausgangslage beschreibt ein bestehendes Abkommen, das eine Übergangsregelung ersetzt, nicht einen Wunsch des Bundesrats. Zudem ist das Geschäft bereits ein Geschäft des Bundesrats, also liegt ein vorliegender Erlassentwurf vor, nicht bloss ein Wunsch.'
+    previous:
+      de.teaser.1: Der Bundesrat will ein Abkommen über die Anerkennung von Berufsqualifikationen mit dem Vereinigten Königreich.
+    changedSentences: 1
+    retranslated: [fr.teaser.1, it.teaser.1]
+  rewrite:
+    date: '2026-12-17'
+    kinds: [summaryEasy]
+    before:
+    - check: ai_new_fact
+      lang: de
+      text: summaryEasy
+      sentence: 1
+    previous:
+      summaryEasy:
+      - Die Schweiz und das Vereinigte Königreich wollen ein Abkommen abschliessen.
+      - Es geht um die Anerkennung von Berufsqualifikationen.
+      - Laut Bundesrat ermöglicht dies den Zugang zu reglementierten Berufen in beiden Ländern.
+      - Das Abkommen tritt nicht vor Januar 2025 in Kraft.
+    accepted: false
+    released: [teaser, summary]
+    usage:
+      writer:
+        inputTokens: 6164
+        outputTokens: 636
+        seconds: 11.8
+        calls: 3
+        chf: 0.001487
+        structuredOutput: json_schema
+      checker:
+        inputTokens: 5716
+        outputTokens: 1143
+        seconds: 17.7
+        calls: 3
+        chf: 0.006859
+        structuredOutput: json_schema

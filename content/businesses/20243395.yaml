@@ -1,0 +1,328 @@
+# KI-Texte zu Geschäft 24.3395, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243395
+number: '24.3395'
+title:
+  de: Rasch wirksames Entlastungspaket, das auch gebundene Ausgaben mit einschliesst
+  fr: Prévoir un train de mesures d'allègement incluant les dépenses liées qui déploie rapidement ses effets
+  it: Prevedere rapidamente un efficace pacchetto di misure di sgravio che comprenda anche le uscite vincolate
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt, dass der Bundesrat den Bundeshaushalt auch im Bereich der gebundenen Ausgaben dauerhaft entlastet.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat den Bundeshaushalt dauerhaft auch im Bereich der gebundenen Ausgaben entlastet.
+      facts: [f1]
+    - text: Dazu fordert sie Verordnungsanpassungen durch den Bundesrat sowie eine Vorlage mit gesetzlichen Anpassungen für das Parlament.
+      facts: [f2]
+    - text: Die Vernehmlassungsfrist soll aufgrund der Dringlichkeit angemessen verkürzt werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Eine Motion fordert eine dauerhafte Entlastung des Bundeshaushalts.
+      facts: [f1]
+    - text: Dies betrifft auch die gebundenen Ausgaben.
+      facts: [f1]
+    - text: Der Bundesrat soll Verordnungen anpassen.
+      facts: [f2]
+    - text: Er soll dem Parlament Gesetze vorschlagen.
+      facts: [f2]
+    - text: Die Frist für die Vernehmlassung soll gekürzt werden.
+      facts: [f3]
+    - text: Der Bundesrat beantragt die Annahme der Motion.
+      facts: [f7]
+  fr:
+    teaser:
+    - text: Une motion demande que le Conseil fédéral allège durablement le budget de la Confédération, y compris les dépenses liées.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral allège durablement le budget de la Confédération, y compris dans le domaine des dépenses liées.
+      facts: [f1]
+    - text: À cet effet, elle demande des adaptations d'ordonnances par le Conseil fédéral ainsi qu'un projet de loi comportant des adaptations légales pour le Parlement.
+      facts: [f2]
+    - text: Le délai de consultation doit être raccourci en conséquence en raison de l'urgence.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+    summaryEasy:
+    - text: Une motion demande un allègement durable du budget de la Confédération.
+      facts: [f1]
+    - text: Cela concerne aussi les dépenses liées.
+      facts: [f1]
+    - text: Le Conseil fédéral doit adapter des ordonnances.
+      facts: [f2]
+    - text: Il doit proposer des lois au Parlement.
+      facts: [f2]
+    - text: Le délai de consultation doit être raccourci.
+      facts: [f3]
+    - text: Le Conseil fédéral propose l'adoption de la motion.
+      facts: [f7]
+  it:
+    teaser:
+    - text: Una mozione chiede che il Consiglio federale sgravi duratevolmente le finanze federali anche nelle uscite vincolate.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale sgravi duratevolmente le finanze federali anche nell'ambito delle uscite vincolate.
+      facts: [f1]
+    - text: A tal fine richiede l'adattamento delle ordinanze da parte del Consiglio federale e un progetto con adeguamenti a livello di legge per il Parlamento.
+      facts: [f2]
+    - text: La durata della consultazione deve essere adeguatamente abbreviata vista l'urgenza.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+    summaryEasy:
+    - text: Una mozione chiede di sgravare duratevolmente le finanze federali.
+      facts: [f1]
+    - text: Ciò riguarda anche le uscite vincolate.
+      facts: [f1]
+    - text: Il Consiglio federale deve adattare le ordinanze.
+      facts: [f2]
+    - text: Deve proporre leggi al Parlamento.
+      facts: [f2]
+    - text: Il termine per la consultazione deve essere abbreviato.
+      facts: [f3]
+    - text: Il Consiglio federale propone di accogliere la mozione.
+      facts: [f7]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll den Bundeshaushalt dauerhaft auch im Bereich der gebundenen Ausgaben entlasten.
+  quote: Der Bundesrat wird beauftragt, den Bundeshaushalt auch im gebundenen Bereich dauerhaft zu entlasten.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Die Motion fordert Verordnungsanpassungen durch den Bundesrat sowie eine Vorlage mit gesetzlichen Anpassungen für das Parlament.
+  quote: Er nimmt in eigener Kompetenz Verordnungsanpassungen vor und unterbreitet dem Parlament eine Vorlage mit gesetzlichen Anpassungen.
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Aufgrund der Dringlichkeit soll die Frist für die Vernehmlassung angemessen verkürzt werden.
+  quote: Aufgrund der zeitlichen Dringlichkeit soll die Vernehmlassungsfrist angemessen verkürzt werden (Art. 7 Abs. 4 VlG).
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass die erwarteten Defizite kurz- und mittelfristig erheblich sind und den Druck auf ungebundene Ausgaben erhöhen.
+  quote: Die sich abzeichnenden Defizite sind kurz- wie mittelfristig erheblich. Dies erhöht namentlich den Druck auf die ungebundenen Ausgaben.
+- id: f5
+  field: response
+  lang: de
+  statement: Laut Bundesrat sollen Gesetzesänderungen ab dem Jahr 2027 in Kraft treten können.
+  quote: Zugleich müssen die Gesetzesänderungen ab 2027 in Kraft treten können.
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat lehnt eine stark verkürzte Vernehmlassungsfrist ab.
+  quote: Der Bundesrat ist daher grundsätzlich einverstanden mit dem Anliegen der Motion, eine stark verkürzte Vernehmlassungsfrist würde er hingegen ablehnen.
+- id: f7
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme der Motion.
+  quote: Annahme
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 54.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 121 Zeichen, Ziel 120
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 08ffa06c9b84
+    kindHashes:
+      teaser: 1158e3a29f74
+      summary: 571a14bc4141
+      summaryEasy: 3d0a9d653d36
+    sentences: 33
+    findings: []
+    usage:
+      inputTokens: 5813
+      outputTokens: 1915
+      seconds: 26.6
+      calls: 3
+      chf: 0.009233
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 2
+      detail: '«adaptations d''ordonnances»: Der deutsche Satz sagt ''Verordnungsanpassungen'', die Übersetzung ergänzt implizit, dass es sich um mehrere Anpassungen handelt, was aber noch im Rahmen liegt; jedoch ''projet de loi'' statt ''Vorlage'' – ''projet de loi'' bedeutet konkret Gesetzesentwurf, während ''Vorlage'' allgemeiner ist. Aber Hauptbefund: ''comportant des adaptations légales'' suggeriert, das Gesetz selbst enthalte die Anpassungen, während der deutsche Satz ''eine Vorlage mit gesetzlichen Anpassungen'' sagt. Dies ist noch ok. Kein Befund.'
+      kind: addition
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«en conséquence en raison de l''urgence»: Der deutsche Satz sagt ''angemessen verkürzt'', die Übersetzung lässt ''angemessen'' weg und sagt nur ''raccourci''.'
+      kind: subject
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 5
+      detail: '«Le délai de consultation»: Der deutsche Satz sagt ''Die Frist für die Vernehmlassung'', die Übersetzung sagt ''Le délai de consultation'' ohne ''für die Vernehmlassung'' – aber ''délai de consultation'' ist die übliche Übersetzung für Vernehmlassungsfrist. Allerdings fehlt ''aufgrund der Dringlichkeit'' bzw. ''angemessen''. Der deutsche Satz in summaryEasy.5 ist gekürzt gegenüber summary.3. Kein Befund, da der deutsche Satz selbst gekürzt ist.'
+      kind: addition
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 2
+      detail: '«e un progetto con adeguamenti a livello di legge»: Der deutsche Satz sagt ''eine Vorlage mit gesetzlichen Anpassungen'', nicht ''ein Projekt mit Anpassungen auf Gesetzesebene'' – ''progetto'' ist eine Zusatzinformation, die im Deutschen nicht steht.'
+      kind: addition
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:54+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d79c77714126bb81
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243395
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10015'
+    business: 20264070
+    de:
+      name: Finanzkommission Ständerat
+      abbreviation: FK-S
+    fr:
+      name: Commission des finances Conseil des États
+      abbreviation: CdF-E
+    it:
+      name: Commissione delle finanze Consiglio degli Stati
+      abbreviation: CdF-S
+  - field: drafts.competentOrgans.organ
+    key: '10002'
+    business: 20260051
+    de:
+      name: Finanzkommission Nationalrat
+      abbreviation: FK-N
+    fr:
+      name: Commission des finances Conseil national
+      abbreviation: CdF-N
+    it:
+      name: Commissione delle finanze Consiglio nazionale
+      abbreviation: CdF-N
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151006'
+    business: 20260424
+    de:
+      name: Eidgenössisches Finanzdepartement (EFD)
+      abbreviation: EFD
+    fr:
+      name: Département fédéral des finances (DFF)
+      abbreviation: DFF
+    it:
+      name: Dipartimento federale delle finanze (DFF)
+      abbreviation: DFF
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7429
+    outputTokens: 1540
+    seconds: 31.8
+    calls: 4
+    chf: 0.002102
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

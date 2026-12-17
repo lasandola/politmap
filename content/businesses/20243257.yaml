@@ -1,0 +1,238 @@
+# KI-Texte zu Geschäft 24.3257, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243257
+number: '24.3257'
+title:
+  de: Deklaration von Werbung bei Influencern in der Schweiz
+  fr: Encadrer la publicité faite par les influenceurs en Suisse
+  it: 'Influencer in Svizzera: dichiarazione del carattere pubblicitario dei loro contenuti'
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt eine gesetzliche Grundlage für mehr Transparenz und Fairness bei der Influencer-Werbung.
+      facts: [f1]
+    summary:
+    - text: Die Motion verlangt, dass der Bundesrat eine gesetzliche Grundlage für mehr Transparenz und Fairness bei der Influencer-Werbung schafft.
+      facts: [f1]
+    - text: Laut Begründung solle eine staatliche Behörde proaktiv bei nicht eindeutig deklarierter Werbung handeln.
+      facts: [f3]
+    - text: Laut Bundesrat ist die aktuelle Gesetzeslage ausreichend, weshalb er die Ablehnung der Motion beantragt.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Eine Motion will mehr Regeln für Werbung von Influencern.
+      facts: [f1]
+    - text: Die Werbung soll klarer erkennbar sein.
+      facts: [f1]
+    - text: Laut Begründung soll eine Behörde die Werbung kontrollieren.
+      facts: [f3]
+    - text: Der Bundesrat findet die aktuellen Gesetze ausreichend.
+      facts: [f5]
+    - text: Er beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande une base légale pour plus de transparence et d'équité dans la publicité faite par les influenceurs.
+      facts: [f1]
+    summary:
+    - text: La motion demande que le Conseil fédéral crée une base légale pour plus de transparence et d'équité dans la publicité faite par les influenceurs.
+      facts: [f1]
+    - text: Selon le développement, une autorité publique devrait agir de manière proactive en cas de publicité non signalée clairement.
+      facts: [f3]
+    - text: Selon le Conseil fédéral, la législation actuelle est suffisante, c'est pourquoi il propose le rejet de la motion.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Une motion veut plus de règles pour la publicité des influenceurs.
+      facts: [f1]
+    - text: La publicité doit être plus facile à reconnaître.
+      facts: [f1]
+    - text: Selon le développement, une autorité doit contrôler la publicité.
+      facts: [f3]
+    - text: Le Conseil fédéral trouve les lois actuelles suffisantes.
+      facts: [f5]
+    - text: Il propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede una base legale per maggiore trasparenza e correttezza nella pubblicità degli influencer.
+      facts: [f1]
+    summary:
+    - text: La mozione chiede che il Consiglio federale crei una base legale per maggiore trasparenza e correttezza nella pubblicità degli influencer.
+      facts: [f1]
+    - text: Secondo la motivazione, un'autorità statale dovrebbe intervenire proattivamente in caso di pubblicità non dichiarata in modo univoco.
+      facts: [f3]
+    - text: Secondo il Consiglio federale, la situazione giuridica attuale è sufficiente, motivo per cui propone di respingere la mozione.
+      facts: [f5, f6]
+    summaryEasy:
+    - text: Una mozione vuole più regole per la pubblicità degli influencer.
+      facts: [f1]
+    - text: La pubblicità deve essere più riconoscibile.
+      facts: [f1]
+    - text: Secondo la motivazione, un'autorità deve controllare la pubblicità.
+      facts: [f3]
+    - text: Il Consiglio federale ritiene sufficienti le leggi attuali.
+      facts: [f5]
+    - text: Propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll eine gesetzliche Grundlage schaffen, um die Transparenz und Fairness bei der Influencer-Werbung in der Schweiz zu fördern.
+  quote: Der Bundesrat wird beauftragt eine gesetzliche Grundlage zu schaffen, welche die Transparenz und Fairness im Bereich der Influencer-Werbung in der Schweiz fördert.
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung schlägt vor, eine staatliche Behörde zu schaffen oder zu beauftragen, die proaktiv bei nicht eindeutig deklarierter Werbung handelt.
+  quote: Des Weiteren sollte eine staatliche Behörde ins Leben gerufen oder eine bereits Bestehende beauftragt werden, proaktiv zu handeln, wenn Werbung nicht eindeutig deklariert wird.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat fällt die Werbung von Influencern grundsätzlich unter das Bundesgesetz gegen den unlauteren Wettbewerb (UWG).
+  quote: Der Bundesrat weist darauf hin, dass Werbung von Influencerinnen und Influencern grundsätzlich in den Anwendungsbereich des Bundesgesetzes gegen den unlauteren Wettbewerb (UWG, SR 241) fällt.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat erachtet die aktuelle Gesetzeslage als ausreichend und hält eine spezialgesetzliche Regelung sowie eine staatliche Kontrolle für unverhältnismässig.
+  quote: Der Bundesrat erachtet daher die aktuell geltende Gesetzeslage als ausreichend, weswegen es unverhältnismässig wäre, eine spezialgesetzliche Regelung zu erlassen und eine staatliche Behörde mit einer proaktiven Kontrolle der Werbung von Influencerinnen und Influencern zu beauftragen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules: []
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: c9738b462289
+    kindHashes:
+      teaser: 7bb79150da8f
+      summary: 272f61a36020
+      summaryEasy: d386288d9a6c
+    sentences: 27
+    findings: []
+    usage:
+      inputTokens: 5401
+      outputTokens: 1282
+      seconds: 12.6
+      calls: 3
+      chf: 0.007087
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 3
+      detail: '«contrôler la publicité»: Der deutsche Satz sagt, eine Behörde solle ''proaktiv handeln bei nicht eindeutig deklarierter Werbung'', nicht generell die Werbung kontrollieren'
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«controllare»: Der deutsche Satz sagt ''handeln'', nicht ''kontrollieren'''
+      kind: addition
+rejectedFacts:
+- id: f2
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass eine gesetzliche Grundlage klare Linien für die Werbedeklaration festlegen und Massnahmen zur Aufklärung von Influencern und Auftraggebern enthalten sollte.
+  quote: Konkret ist eine gesetzliche Grundlage zu schaffen, um klare Linien für die Werbedeklaration durch Influencer festzulegen. Dies sollte zeitnah erfolgen, um der zunehmenden Unübersichtlichkeit in der Branche entgegenzuwirken. Im Gesetz sollen Massnahmen enthalten sein, um Influencer:innen und Auftraggeber:innen über die bestehenden Regeln aufzuklären und ihre Sensibilisierung für die Bedeutung transparenter Werbedeklaration zu fördern.
+  reason: Zitat hat 438 Zeichen
+source:
+  snapshot: parl_ws/nr/session_5205/20261211T152304Z
+  downloadedAt: '2026-12-11T15:25:52+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:e9655014de976932
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243257
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentAuthorities.authority
+    key: '1151005'
+    business: 20260023
+    de:
+      name: Eidgenössisches Departement für Wirtschaft, Bildung und Forschung (WBF)
+      abbreviation: WBF
+    fr:
+      name: Département fédéral de l'économie, de la formation et de la recherche (DEFR)
+      abbreviation: DEFR
+    it:
+      name: Dipartimento federale dell'economia, della formazione e della ricerca (DEFR)
+      abbreviation: DEFR
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 10633
+    outputTokens: 1558
+    seconds: 25.2
+    calls: 5
+    chf: 0.00275
+    structuredOutput: json_schema
+  correction:
+    rounds: 1
+    before:
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summary
+      sentence: 2
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    - check: missing_attribution
+      level: fail
+      lang: de
+      text: summaryEasy
+      sentence: 3
+      detail: stützt sich auf die Begründung, nennt aber nicht, wer das sagt
+    changedSentences: 2
+  translation:
+    from: de
+    languages: [fr, it]

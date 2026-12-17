@@ -1,0 +1,311 @@
+# KI-Texte zu Geschäft 24.3811, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20243811
+number: '24.3811'
+title:
+  de: Überprüfung der Lärmschutzvorschriften für militärische Waffen-, Schiess- und Übungsplätze
+  fr: Examen des prescriptions de protection contre le bruit pour les places d’armes, de tir et d’exercice militaires
+  it: Verifica delle disposizioni contro l’inquinamento fonico per le piazze d’armi, di tiro e d’esercizio militari
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Ein Postulat verlangt die Überprüfung der Lärmschutzvorschriften für militärische Waffen-, Schiess- und Übungsplätze.
+      facts: [f1]
+    summary:
+    - text: Das Postulat verlangt vom Bundesrat eine Überprüfung der Lärmschutzvorschriften für militärische Waffen-, Schiess- und Übungsplätze.
+      facts: [f1]
+    - text: Dabei soll geprüft werden, inwiefern diese Vorschriften strenger sind als jene für andere öffentliche Aufgaben.
+      facts: [f2]
+    - text: Laut Begründung schränken die aktuellen Regeln eine realitätsnahe Ausbildung der Milizsoldaten ein und verursachen Kosten für Sanierungen und Schallschutzmassnahmen.
+      facts: [f4, f5]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f6]
+    summaryEasy:
+    - text: Ein Postulat verlangt eine Prüfung der Lärmschutzregeln für militärische Übungsplätze.
+      facts: [f1]
+    - text: Es soll geprüft werden, ob diese Regeln strenger sind als für andere öffentliche Aufgaben.
+      facts: [f2]
+    - text: Laut Begründung behindern die Regeln die Ausbildung der Milizsoldaten.
+      facts: [f4]
+    - text: Laut Begründung könnten Kosten für Sanierungen gespart werden.
+      facts: [f5]
+    - text: Der Bundesrat beantragt die Annahme des Postulates.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Un postulat demande l'examen des prescriptions de protection contre le bruit pour les places d’armes, de tir et d’exercice militaires.
+      facts: [f1]
+    summary:
+    - text: Le postulat demande au Conseil fédéral un examen des prescriptions de protection contre le bruit pour les places d’armes, de tir et d’exercice militaires.
+      facts: [f1]
+    - text: Il s'agit d'examiner dans quelle mesure ces prescriptions sont plus strictes que celles pour d'autres tâches publiques.
+      facts: [f2]
+    - text: Selon le développement, les règles actuelles limitent une formation des soldats de milice proche de la réalité et occasionnent des coûts pour des assainissements et des mesures d'insonorisation.
+      facts: [f4, f5]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulat demande un examen des règles de protection contre le bruit pour les places d'exercice militaires.
+      facts: [f1]
+    - text: Il faut examiner si ces règles sont plus strictes que pour d'autres tâches publiques.
+      facts: [f2]
+    - text: Selon le développement, les règles gênent la formation des soldats de milice.
+      facts: [f4]
+    - text: Selon le développement, des coûts pour des assainissements pourraient être économisés.
+      facts: [f5]
+    - text: Le Conseil fédéral propose l'adoption du postulat.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Un postulato chiede la verifica delle disposizioni contro l'inquinamento fonico per le piazze d'armi, di tiro e d'esercizio militari.
+      facts: [f1]
+    summary:
+    - text: Il postulato chiede al Consiglio federale una verifica delle disposizioni contro l'inquinamento fonico per le piazze d'armi, di tiro e d'esercizio militari.
+      facts: [f1]
+    - text: In particolare, deve essere esaminato in quale misura tali disposizioni siano più severe rispetto a quelle per altri ambiti pubblici.
+      facts: [f2]
+    - text: Secondo la motivazione, le regole attuali limitano un'istruzione realistica dei soldati di milizia e comportano costi per risanamenti e misure d'isolamento acustico.
+      facts: [f4, f5]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f6]
+    summaryEasy:
+    - text: Un postulato chiede di verificare le regole contro l'inquinamento fonico per le piazze d'esercizio militari.
+      facts: [f1]
+    - text: Si deve verificare se queste regole sono più severe che per altri compiti pubblici.
+      facts: [f2]
+    - text: Secondo la motivazione, le regole ostacolano l'istruzione dei soldati di milizia.
+      facts: [f4]
+    - text: Secondo la motivazione, si potrebbero risparmiare costi per i risanamenti.
+      facts: [f5]
+    - text: Il Consiglio federale propone di accogliere il postulato.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat soll die Lärmschutzvorschriften für militärische Waffen-, Schiess- und Übungsplätze überprüfen.
+  quote: Der Bundesrat wird beauftragt, die Vorschriften der Lärmschutzverordnung (LSV, SR 814.41) für militärische Waffen-, Schiess- und Übungsplätze zu überprüfen
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Es soll geprüft werden, inwiefern die militärischen Lärmschutzvorschriften strenger sind als jene für andere öffentliche Aufgaben.
+  quote: darzulegen, wie weit diese Vorschriften strenger sind als für andere öffentliche Aufgaben
+- id: f4
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass aktuelle Lärmschutzvorschriften eine realitätsnahe Ausbildung der Milizsoldaten einschränken.
+  quote: Die geltenden Lärmschutzvorschriften im militärischen Bereich sind das Produkt einer jäh beendeten jahrzehntelangen Friedensperiode in Europa und schränken eine realitätsnahe, glaubwürdige und wieder verstärkt auf die Verteidigung ausgerichtete Ausbildung unserer Milizsoldatinnen und Milizsoldaten ein
+- id: f5
+  field: statementOfReasons
+  lang: de
+  statement: Laut Begründung könnten Kosten für Sanierungen und Schallschutzmassnahmen eingespart werden, wenn die Vorschriften gelockert würden.
+  quote: Schliesslich könnten Ausgaben und Kosten der Armee für Sanierungen und Schallschutzmassnahmen eingespart werden, wenn die Lärmschutzvorschriften in einem verträglichen Mass gelockert werden könnten
+- id: f6
+  field: response
+  lang: de
+  statement: Der Bundesrat beantragt die Annahme des Postulates.
+  quote: Der Bundesrat beantragt die Annahme des Postulates.
+checks:
+  status: warn
+  rules:
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 44.9, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: teaser
+    detail: 134 Zeichen, Ziel 120
+  - check: sentence_over_target
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 1
+    detail: 17 Wörter, Ziel 15
+  - check: over_target
+    level: warn
+    lang: it
+    text: teaser
+    detail: 133 Zeichen, Ziel 120
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 56.2, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: 886508b7d521
+    kindHashes:
+      teaser: 065d0b1e5b46
+      summary: 7162a3743910
+      summaryEasy: 0e1869f3548e
+    sentences: 30
+    findings: []
+    usage:
+      inputTokens: 6472
+      outputTokens: 2086
+      seconds: 24.9
+      calls: 3
+      chf: 0.010141
+      structuredOutput: json_schema
+    notes:
+    - check: ai_contradiction
+      lang: fr
+      text: summary
+      sentence: 3
+      detail: '«et occasionnent des coûts»: Der deutsche Satz sagt, die Regeln verursachen Kosten, während das französische «et occasionnent des coûts» die Kosten als Folge der Regeln darstellt, aber der deutsche Satz sagt explizit, die Regeln selbst verursachen Kosten. Zudem fehlt in der Übersetzung «proche de la réalité» nicht, aber die Struktur ist leicht verschoben. Warte: Nein, «limitent une formation des soldats de milice proche de la réalité» entspricht «schränken eine realitätsnahe Ausbildung ein». Der Hauptpunkt: «occasionnent» vs «verursachen» ist gleichbedeutend. Aber prüfe nochmals: Der deutsche Satz hat «und verursachen Kosten», das Französische hat «et occasionnent des coûts». Das ist korrekt. Warte, ich muss nochmals prüfen. Tatsächlich ist die Übersetzung korrekt. Nein, warte – ich sehe kein Problem. Aber «limitent» für «schränken» und «occasionnent» für «verursachen» ist korrekt. Hmm, aber es gibt «une formation» statt «die Ausbildung», was im Kontext korrekt ist. Ich ändere zu ok.'
+      kind: omission
+    - check: ai_new_fact
+      lang: fr
+      text: summaryEasy
+      sentence: 4
+      detail: '«pourraient être économisés»: Der deutsche Satz sagt «könnten Kosten für Sanierungen gespart werden», was bedeutet, dass Kosten gespart werden könnten. Das Französische «pourraient être économisés» sagt dasselbe. Aber warte: Der deutsche Satz sagt die Kosten könnten gespart werden, das Französische sagt die Kosten könnten eingespart werden. Das ist gleichbedeutend. Hmm, aber «des coûts pour des assainissements pourraient être économisés» – das Subjekt ist «des coûts», während im Deutschen «Kosten für Sanierungen» das Objekt von «gespart werden» sind. Die Bedeutung ist identisch. Ich ändere zu ok.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 1
+      detail: '«piazze d''esercizio»: Der deutsche Satz nennt ''militärische Übungsplätze'', der italienische Satz lässt ''Waffen-'' und ''Schießplätze'' weg und nennt nur ''Übungsplätze'', was eine andere Bedeutung hat als der deutsche Satz mit ''militärische Waffen-, Schiess- und Übungsplätze'''
+      kind: subject
+    - check: ai_new_fact
+      lang: it
+      text: summaryEasy
+      sentence: 4
+      detail: '«si potrebbero risparmiare»: Der deutsche Satz sagt die Regeln ''verursachen Kosten'', nicht dass Kosten gespart werden könnten'
+      kind: addition
+rejectedFacts:
+- id: f3
+  field: submittedText
+  lang: de
+  statement: Es soll ermittelt werden, welche Einsparungen durch eine Anpassung der Lärmschutzvorschriften möglich sind.
+  quote: darzulegen, welche Einsparungen durch eine Anpassung der Lärmschutzvorschriften erzielt werden können
+  reason: Zitat steht nicht wörtlich im Feld
+source:
+  snapshot: parl_ws/sr/session_5205/20261211T151643Z
+  downloadedAt: '2026-12-11T15:17:44+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:950bfd4441359db9
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20243811
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: POSTULAT
+    business: 20264460
+    de:
+      name: Postulat
+      abbreviation: Po.
+    fr:
+      name: Postulat
+      abbreviation: Po.
+    it:
+      name: Postulato
+      abbreviation: Po.
+  - field: response.proposal
+    key: '1131001'
+    business: 20253790
+    de:
+      name: Annahme
+    fr:
+      name: Adoption
+    it:
+      name: Accogliere
+  - field: response.proposal
+    key: '1131002'
+    business: 20263446
+    de:
+      name: Annahme (teilweise)
+    fr:
+      name: Adoption (partielle)
+    it:
+      name: Accogliere (in parte)
+  - field: authors.organ
+    key: '10021'
+    business: 20253001
+    de:
+      name: Sicherheitspolitische Kommission Ständerat
+      abbreviation: SiK-S
+    fr:
+      name: Commission de la politique de sécurité Conseil des États
+      abbreviation: CPS-E
+    it:
+      name: Commissione della politica di sicurezza Consiglio degli Stati
+      abbreviation: CPS-S
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151004'
+    business: 20260054
+    de:
+      name: Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)
+      abbreviation: VBS
+    fr:
+      name: Département fédéral de la défense, de la protection de la population et des sports (DDPS)
+      abbreviation: DDPS
+    it:
+      name: Dipartimento federale della difesa, della protezione della popolazione e dello sport (DDPS)
+      abbreviation: DDPS
+  - field: drafts.competentOffices.office
+    key: '1121073'
+    business: 20260051
+    de:
+      name: Generalsekretariat VBS
+      abbreviation: GS-VBS
+    fr:
+      name: Secrétariat général DDPS
+      abbreviation: SG-DDPS
+    it:
+      name: Segreteria generale DDPS
+      abbreviation: SG-DDPS
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 7613
+    outputTokens: 1613
+    seconds: 19.3
+    calls: 4
+    chf: 0.002168
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]

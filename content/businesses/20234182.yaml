@@ -1,0 +1,332 @@
+# KI-Texte zu Geschäft 23.4182, erzeugt mit `monitor texts generate`.
+# Review: Texte lesen, bei Bedarf korrigieren, dann review.status auf reviewed setzen
+# und `uv run monitor texts check` laufen lassen. Anleitung: docs/texte-lokal.md
+id: 20234182
+number: '23.4182'
+title:
+  de: Bürokratieabbau und Deregulierung auch innerhalb der Verwaltung
+  fr: Réduire la paperasserie administrative et déréglementer, y compris dans l’administration
+  it: Ridurre la burocrazia e favorire la deregolamentazione anche all'interno della pubblica amministrazione
+review:
+  status: unreviewed
+  date: null
+  languages: []
+  note: null
+texts:
+  de:
+    teaser:
+    - text: Eine Motion verlangt ein Programm zum Abbau von Bürokratie und administrativen Aufwänden innerhalb der Verwaltung.
+      facts: [f1]
+    summary:
+    - text: Die Motion fordert den Bundesrat auf, ein Programm zum Abbau von Bürokratie, übermässigen Regulierungen und administrativen Aufwänden bei staatlichen Tätigkeiten und Abläufen in der Verwaltung einzuleiten.
+      facts: [f1]
+    - text: Das Programm soll sich insbesondere auf die Bereiche Gesundheit und Medizin, Bildung und Forschung, Polizei und Militär, Soziales sowie Bau konzentrieren.
+      facts: [f2]
+    - text: Laut Bundesrat sind diese Rechtsbereiche vorwiegend kantonale Kompetenzen, weshalb er die Ablehnung der Motion beantragt.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Eine Motion fordert weniger Bürokratie in der Verwaltung.
+      facts: [f1]
+    - text: Das Programm soll vor allem Gesundheit und Medizin, Bildung und Forschung, Polizei und Militär, Soziales und Bau betreffen.
+      facts: [f2]
+    - text: Laut Bundesrat sind diese Bereiche meist Sache der Kantone.
+      facts: [f4]
+    - text: Der Bundesrat beantragt die Ablehnung der Motion.
+      facts: [f6]
+  fr:
+    teaser:
+    - text: Une motion demande un programme pour réduire la bureaucratie et les charges administratives dans l'administration.
+      facts: [f1]
+    summary:
+    - text: La motion invite le Conseil fédéral à mettre en place un programme visant à réduire la paperasserie bureaucratique, les réglementations d’une lourdeur excessive et les coûts administratifs, y compris dans les activités et processus de l’administration.
+      facts: [f1]
+    - text: Le programme doit se concentrer notamment sur les domaines de la santé et de la médecine, de la formation et de la recherche, de la police et de l'armée, des affaires sociales ainsi que de la construction.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, ces domaines juridiques relèvent principalement des compétences cantonales, c'est pourquoi il propose le rejet de la motion.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Une motion demande moins de bureaucratie dans l'administration.
+      facts: [f1]
+    - text: Le programme doit surtout concerner la santé et la médecine, la formation et la recherche, la police et l'armée, les affaires sociales et la construction.
+      facts: [f2]
+    - text: Selon le Conseil fédéral, ces domaines sont surtout l'affaire des cantons.
+      facts: [f4]
+    - text: Le Conseil fédéral propose le rejet de la motion.
+      facts: [f6]
+  it:
+    teaser:
+    - text: Una mozione chiede un programma per ridurre la burocrazia e il carico amministrativo nell'amministrazione.
+      facts: [f1]
+    summary:
+    - text: La mozione invita il Consiglio federale ad avviare un programma finalizzato a ridurre la burocrazia, l'iper-regolamentazione e il carico amministrativo nell'ambito dell'attività statale e dei processi interni alla pubblica amministrazione.
+      facts: [f1]
+    - text: Il programma dovrebbe concentrarsi in particolare sui settori sanità e medicina, formazione e ricerca, polizia ed esercito, affari sociali e costruzioni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, questi settori giuridici riguardano in prevalenza competenze cantonali, motivo per cui propone di respingere la mozione.
+      facts: [f4, f6]
+    summaryEasy:
+    - text: Una mozione chiede meno burocrazia nell'amministrazione.
+      facts: [f1]
+    - text: Il programma deve riguardare soprattutto sanità e medicina, formazione e ricerca, polizia ed esercito, affari sociali e costruzioni.
+      facts: [f2]
+    - text: Secondo il Consiglio federale, questi settori sono mostly competenza dei Cantoni.
+      facts: [f4]
+    - text: Il Consiglio federale propone di respingere la mozione.
+      facts: [f6]
+facts:
+- id: f1
+  field: submittedText
+  lang: de
+  statement: Der Bundesrat wird aufgefordert, ein Programm zum Abbau von Bürokratie, übermässigen Regulierungen und administrativen Aufwänden bei staatlichen Tätigkeiten und Abläufen in der Verwaltung einzuleiten.
+  quote: Der Bundesrat wird aufgefordert, auch bei staatlichen Tätigkeiten und Abläufen in der Verwaltung ein Programm einzuleiten, welches Bürokratie, übermässige Regulierungen, administrative Aufwände abbaut.
+- id: f2
+  field: submittedText
+  lang: de
+  statement: Das Programm soll insbesondere die Bereiche Gesundheit und Medizin, Bildung und Forschung, Polizei und Militär, Soziales sowie Bau fokussieren.
+  quote: |-
+    Er soll sich dabei insbesondere auf folgende fünf Bereich konzentrieren:
+    - Gesundheit und Medizin
+    - Bildung und Forschung
+    - Polizei und Militär
+    - Soziales
+    - Bau
+- id: f3
+  field: statementOfReasons
+  lang: de
+  statement: Die Begründung führt an, dass ein Abbau der internen Bürokratie die Leistungsfähigkeit der Mitarbeiter steigern und dem Fachkräftemangel entgegenwirken könne.
+  quote: Schlussendlich kann mit einem Abbau der internen Bürokratie der Mitarbeiter auch mehr leisten, was dem Fachkräftemangel entgegenwirkt.
+- id: f4
+  field: response
+  lang: de
+  statement: Laut Bundesrat sind die in der Motion genannten Rechtsbereiche vorwiegend in kantonale Kompetenzen gefasst, was die Handlungsmöglichkeiten des Bundes einschränkt.
+  quote: Er stellt jedoch fest, dass die in der Motion erwähnten Rechtsbereiche vorwiegend kantonale Kompetenzen beschlagen und die Handlungsmöglichkeiten des Bundes entsprechend beschränkt sind.
+- id: f5
+  field: response
+  lang: de
+  statement: Der Bundesrat ist der Ansicht, dass ein spezifisches Programm nicht geeignet ist und die Ziele besser durch kontinuierliche Rechtsetzungstätigkeit und Revisionsvorhaben erreicht werden können.
+  quote: Hinsichtlich Regulierungen, die in die Zuständigkeit des Bundes fallen, ist der Bundesrat der Ansicht, dass ein Programm, wie von der Motion verlangt, sich nicht zur Umsetzung ihres Anliegens eignet. Dieses lässt sich besser im Rahmen der kontinuierlichen Rechtsetzungstätigkeit und bei konkreten Revisionsvorhaben verwirklichen.
+- id: f6
+  field: responseProposal
+  lang: de
+  statement: Der Bundesrat beantragt die Ablehnung der Motion.
+  quote: Ablehnung
+checks:
+  status: warn
+  rules:
+  - check: sentence_over_target
+    level: warn
+    lang: de
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: de
+    text: summaryEasy
+    detail: Lesbarkeit 55.3, Richtwert 60
+  - check: over_target
+    level: warn
+    lang: fr
+    text: summary
+    detail: 609 Zeichen, Ziel 600
+  - check: sentence_too_long
+    level: warn
+    lang: fr
+    text: summaryEasy
+    sentence: 2
+    detail: 25 Wörter, höchstens 18 (Ziel 15)
+  - check: sentence_over_target
+    level: warn
+    lang: it
+    text: summaryEasy
+    sentence: 2
+    detail: 18 Wörter, Ziel 15
+  - check: readability
+    level: warn
+    lang: it
+    text: summaryEasy
+    detail: Lesbarkeit 52.7, Richtwert 60
+  ai:
+    model:
+      key: kimi-k2.6
+      model: moonshotai/Kimi-K2.6
+      family: kimi
+      endpoint: infomaniak
+    date: '2026-12-17'
+    promptVersion: '12'
+    textsHash: f88e82c4b063
+    kindHashes:
+      teaser: fedcf9de3138
+      summary: 627a6bf458f0
+      summaryEasy: daa1167c4300
+    sentences: 24
+    findings: []
+    usage:
+      inputTokens: 11626
+      outputTokens: 2725
+      seconds: 37.2
+      calls: 6
+      chf: 0.015151
+      structuredOutput: json_schema
+    notes:
+    - check: ai_new_fact
+      lang: fr
+      text: summary
+      sentence: 1
+      detail: '«y compris dans les activités et processus de l''administration»: Der deutsche Satz sagt «bei staatlichen Tätigkeiten und Abläufen in der Verwaltung» als Ort, wo abgebaut werden soll; die Übersetzung mit «y compris» (einschliesslich) suggeriert, die Verwaltung sei nur ein Teilbereich zusätzlich zu anderen, während der deutsche Satz die Verwaltung als den konkreten Handlungsort bestimmt.'
+      kind: wording
+    - check: ai_new_fact
+      lang: it
+      text: summary
+      sentence: 1
+      detail: '«iper-regolamentazione»: Der deutsche Satz sagt «übermässige Regulierungen», nicht «Hyper-Regulierung»; «iper-regolamentazione» ist eine stärkere, nicht im Deutschen stehende Aussage'
+      kind: addition
+    - check: ai_contradiction
+      lang: it
+      text: summaryEasy
+      sentence: 3
+      detail: '«mostly»: Der deutsche Satz sagt «meist», nicht «mostly» – es steht ein englisches Wort im italienischen Text'
+      kind: wording
+    rounds: 2
+source:
+  snapshot: parl_ws/nr/session_5203/20261211T151836Z
+  downloadedAt: '2026-12-11T15:19:43+00:00'
+  fields: [title, submittedText, statementOfReasons, responseProposal, response]
+  hash: sha256:d30db9bf2fae574c
+  url: https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20234182
+generated:
+  date: '2026-12-17'
+  writer:
+    key: gemma-4-31b
+    model: google/gemma-4-31B-it
+    family: gemma
+    endpoint: infomaniak
+  configVersion: 0.19.6
+  promptVersion: '12'
+  promptHash: d3ff7333037e
+  glossaryVersion: 0.1.0
+  glossary:
+  - field: type
+    key: MOTION
+    business: 20264710
+    de:
+      name: Motion
+      abbreviation: Mo.
+    fr:
+      name: Motion
+      abbreviation: Mo.
+    it:
+      name: Mozione
+      abbreviation: Mo.
+  - field: response.proposal
+    key: '1131000'
+    business: 20264710
+    de:
+      name: Ablehnung
+    fr:
+      name: Rejet
+    it:
+      name: Respingere
+  - field: drafts.competentOrgans.organ
+    key: '10011'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Nationalrat
+      abbreviation: SPK-N
+    fr:
+      name: Commission des institutions politiques Conseil national
+      abbreviation: CIP-N
+    it:
+      name: Commissione delle istituzioni politiche Consiglio nazionale
+      abbreviation: CIP-N
+  - field: drafts.competentOrgans.organ
+    key: '10024'
+    business: 20260425
+    de:
+      name: Staatspolitische Kommission Ständerat
+      abbreviation: SPK-S
+    fr:
+      name: Commission des institutions politiques Conseil des États
+      abbreviation: CIP-E
+    it:
+      name: Commissione delle istituzioni politiche Consiglio degli Stati
+      abbreviation: CIP-S
+  - field: organ.council
+    key: '1311000'
+    business: 20260425
+    de:
+      name: Nationalrat
+      abbreviation: NR
+    fr:
+      name: Conseil national
+      abbreviation: CN
+    it:
+      name: Consiglio nazionale
+      abbreviation: CN
+  - field: organ.council
+    key: '1311001'
+    business: 20260425
+    de:
+      name: Ständerat
+      abbreviation: SR
+    fr:
+      name: Conseil des États
+      abbreviation: CE
+    it:
+      name: Consiglio degli Stati
+      abbreviation: CS
+  - field: drafts.competentAuthorities.authority
+    key: '1151000'
+    business: 20264400
+    de:
+      name: Bundeskanzlei
+      abbreviation: BK
+    fr:
+      name: Chancellerie fédérale
+      abbreviation: ChF
+    it:
+      name: Cancelleria federale
+      abbreviation: Caf
+  - field: drafts.competentAuthorities.authority
+    key: '1401004'
+    business: 20250500
+    de:
+      name: Parlament
+      abbreviation: Parl
+    fr:
+      name: Parlement
+      abbreviation: Parl
+    it:
+      name: Parlamento
+      abbreviation: Parl
+  - field: config/glossary.yaml
+    key: bundesrat
+    version: 0.1.0
+    de:
+      name: Bundesrat
+    fr:
+      name: Conseil fédéral
+    it:
+      name: Consiglio federale
+  usage:
+    inputTokens: 16965
+    outputTokens: 1648
+    seconds: 28.4
+    calls: 7
+    chf: 0.004052
+    structuredOutput: json_schema
+  translation:
+    from: de
+    languages: [fr, it]
+  aiCorrection:
+    rounds: 1
+    before:
+    - check: ai_contradiction
+      lang: de
+      text: summaryEasy
+      sentence: 2
+      detail: '«Polizei»: Das Zitat nennt ''Gesundheit und Medizin'', ''Bildung und Forschung'', ''Polizei und Militär'', ''Soziales'' und ''Bau''; der Satz kürzt zu ''Gesundheit'', ''Bildung'', ''Polizei'', ''Soziales'' und ''Bau'', was bei ''Polizei'' eine ungenaue Verkürzung darstellt, da das Zitat ''Polizei und Militär'' nennt, nicht nur ''Polizei''.'
+    previous:
+      de.summaryEasy.2: Das Programm soll vor allem die Bereiche Gesundheit, Bildung, Polizei, Soziales und Bau betreffen.
+    changedSentences: 1
+    retranslated: [fr.summaryEasy.2, it.summaryEasy.2]
