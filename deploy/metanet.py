@@ -975,7 +975,8 @@ def termine(status: dict | None, abruf: dict | None, s: Settings, now: datetime)
     if not status or not status.get("readable") or not isinstance(abruf, dict):
         return None
     window = timedelta(minutes=s.slot_minutes)
-    hits = []
+    hits: list[str] = []
+    windows: list[str] = []
     for slot, councils in slots(abruf, now, s.horizon_days):
         if slot + window <= now:
             continue
@@ -985,15 +986,32 @@ def termine(status: dict | None, abruf: dict | None, s: Settings, now: datetime)
             start, end = _when(m.get("start")), _when(m.get("end"))
             if start is None or (end is not None and end <= slot) or start >= slot + window:
                 continue
-            day = slot.astimezone(ZONE).strftime("%d.%m. %H:%M")
+            day = slot.astimezone(ZONE).strftime("%d.%m., %H:%M")
             who = ", ".join(COUNCIL_TEXT[c] for c in councils)
-            hits.append(f"Fester Termin {day} ({who}): Wartung angekündigt")
+            hits.append(f"{day} Uhr ({who})")
+            text = window_text(start, end)
+            if text not in windows:
+                windows.append(text)
             break
+    label = " und ".join(windows[:2]) + (" und weitere" if len(windows) > 2 else "")
     return {
         "scope": "metanet-termin",
         "state": "hint" if hits else "ok",
         "reason": "metanet_termin",
-        "label": "",
+        "label": label,
         "details": hits[:10],
         "retry_inputs": {},
     }
+
+
+def window_text(start: datetime, end: datetime | None) -> str:
+    """Zeitfenster einer Wartung in Zürcher Zeit für den Titel des Hinweises:
+    «am 17.12., 20:00–23:00 Uhr», über Mitternacht «vom 17.12., 23:00 bis 18.12., 02:00 Uhr»,
+    ohne Ende «am 17.12. ab 20:00 Uhr»."""
+    s = start.astimezone(ZONE)
+    if end is None:
+        return f"am {s:%d.%m.} ab {s:%H:%M} Uhr"
+    e = end.astimezone(ZONE)
+    if s.date() == e.date():
+        return f"am {s:%d.%m.}, {s:%H:%M}–{e:%H:%M} Uhr"
+    return f"vom {s:%d.%m.}, {s:%H:%M} bis {e:%d.%m.}, {e:%H:%M} Uhr"

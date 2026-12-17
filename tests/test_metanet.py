@@ -608,8 +608,8 @@ def test_hint_opens_once_without_comments_and_closes(tmp_path):
         "scope": "metanet-termin",
         "state": "hint",
         "reason": "metanet_termin",
-        "label": "",
-        "details": ["Fester Termin 15.12. 20:30 (Nationalrat): Wartung angekündigt"],
+        "label": "am 15.12., 20:00–23:00 Uhr",
+        "details": ["15.12., 20:30 Uhr (Nationalrat)"],
         "retry_inputs": {},
     }
     api = Api()
@@ -617,19 +617,20 @@ def test_hint_opens_once_without_comments_and_closes(tmp_path):
     assert obs.state == "hint" and obs.klass(CFG) == "C"
     st.report(CFG, api, [obs], _run(workflow="zeitplan.yml"))
     ((number, issue),) = api.issues.items()
-    assert issue["title"] == (
-        "Hinweis: Wartung bei Metanet in einem festen Termin "
-        "(Metanet kündigt eine Wartung in einem festen Termin an)"
-    )
+    assert issue["title"] == "Hinweis: Wartung bei Metanet am 15.12., 20:00–23:00 Uhr"
+    assert "**Was:** Betroffene feste Termine: 15.12., 20:30 Uhr (Nationalrat)." in issue["body"]
+    assert "Einzelheiten" not in issue["body"]
     assert "Klasse C (Hinweis, kein Fehler)" in issue["body"] and "Fehlläufe" not in issue["body"]
     assert '"key": "metanet-termin:C"' in issue["body"]
     # derselbe Hinweis: nichts; ein weiterer Termin: Text nachgeführt, nie ein Kommentar
     st.report(CFG, api, [obs], _run(workflow="zeitplan.yml", now=NOW + timedelta(hours=7)))
-    hint["details"].append("Fester Termin 16.12. 07:00 (Nationalrat): Wartung angekündigt")
+    hint["details"].append("16.12., 07:00 Uhr (Nationalrat)")
+    hint["label"] = "vom 15.12., 20:00 bis 16.12., 08:00 Uhr"
     (obs,) = _observe(_befunde(tmp_path / "2", hint), workflow="zeitplan.yml")
     st.report(CFG, api, [obs], _run(workflow="zeitplan.yml", now=NOW + timedelta(hours=8)))
     assert len(api.issues) == 1 and api.comments == [] and api.updates == [number]
-    assert "16.12. 07:00" in api.issues[number]["body"]
+    assert "16.12., 07:00" in api.issues[number]["body"]
+    assert api.issues[number]["title"].endswith("vom 15.12., 20:00 bis 16.12., 08:00 Uhr")
     ok = {**hint, "state": "ok", "details": []}
     (obs,) = _observe(_befunde(tmp_path / "3", ok), workflow="zeitplan.yml")
     st.report(CFG, api, [obs], _run(workflow="zeitplan.yml"))
@@ -723,9 +724,8 @@ def test_termine_hits_fixed_slot_of_running_session():
         now,
     )
     assert befund["state"] == "hint" and befund["scope"] == "metanet-termin"
-    assert befund["details"] == [
-        "Fester Termin 16.12. 20:30 (Nationalrat, Ständerat): Wartung angekündigt"
-    ]
+    assert befund["details"] == ["16.12., 20:30 Uhr (Nationalrat, Ständerat)"]
+    assert befund["label"] == "vom 16.12., 20:00 bis 17.12., 06:00 Uhr"
     # Wartung kurz nach dem Termin trifft ihn noch (slot_minutes: Lauf und Upload brauchen Zeit)
     befund = mn.termine(
         _maint(
@@ -735,9 +735,18 @@ def test_termine_hits_fixed_slot_of_running_session():
         S,
         now,
     )
-    assert befund["details"] == [
-        "Fester Termin 16.12. 13:30 (Nationalrat, Ständerat): Wartung angekündigt"
-    ]
+    assert befund["details"] == ["16.12., 13:30 Uhr (Nationalrat, Ständerat)"]
+    assert befund["label"] == "am 16.12., 13:45–14:00 Uhr"
+
+
+def test_window_text_zurich_time():
+    start = datetime(2026, 12, 17, 19, 0, tzinfo=UTC)
+    assert mn.window_text(start, start + timedelta(hours=3)) == "am 17.12., 20:00–23:00 Uhr"
+    assert mn.window_text(start, None) == "am 17.12. ab 20:00 Uhr"
+    assert (
+        mn.window_text(start + timedelta(hours=3), start + timedelta(hours=6))
+        == "vom 17.12., 23:00 bis 18.12., 02:00 Uhr"
+    )
 
 
 def test_termine_ok_outside_sessions_dns_only_and_unreadable():
@@ -756,9 +765,7 @@ def test_termine_ok_outside_sessions_dns_only_and_unreadable():
     last = _maint(
         datetime(2026, 12, 19, 5, 30, tzinfo=UTC), datetime(2026, 12, 19, 7, 0, tzinfo=UTC)
     )
-    assert mn.termine(last, ABRUF, S, now)["details"] == [
-        "Fester Termin 19.12. 07:00 (Nationalrat): Wartung angekündigt"
-    ]
+    assert mn.termine(last, ABRUF, S, now)["details"] == ["19.12., 07:00 Uhr (Nationalrat)"]
     assert mn.termine(None, ABRUF, S, now) is None
     assert mn.termine({**after, "readable": False}, ABRUF, S, now) is None
     assert mn.termine(after, None, S, now) is None

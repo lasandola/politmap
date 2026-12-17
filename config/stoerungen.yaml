@@ -60,8 +60,10 @@
 # 1.3.0 (17.12.2026, Review M17 R1, R9): max_incident_hours ersetzt durch max_pause_hours (gilt für
 # Störung und Wartung ab Beginn), neu pause_issue_hours; Prüfen meldet den Hinweis auf eine
 # Wartung in einem festen Termin (workflows pruefen.yml).
+# 1.3.1 (17.12.2026): Hinweis zur Wartung nennt das Zeitfenster im Titel und die betroffenen
+# festen Termine im Text (Bereich «Wartung bei Metanet», Ursache metanet_termin neu formuliert).
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "retry_minutes": 30,
   "comment_min_hours": 6,
   "label": {
@@ -162,7 +164,7 @@
     },
     "metanet_termin": {
       "class": "C",
-      "text": "Metanet kündigt eine Wartung in einem festen Termin an",
+      "text": "Betroffene feste Termine",
       "action": "Meist nichts: Upload und Überwachung warten bis nach der Wartung, bei langen Wartungen bis zum nächsten festen Termin. Soll der Stand früher online sein, den Termin nach der Wartung von Hand nachholen (Actions → Website). Die Meldung schliesst sich nach der Wartung."
     },
     "fehler": {
@@ -244,7 +246,7 @@
     "inhalte": {"title": "Inhalte aus der Redaktion"},
     "nachkontrolle-nr": {"title": "Nachkontrolle Nationalrat", "retry": "nachkontrolle.yml"},
     "nachkontrolle-sr": {"title": "Nachkontrolle Ständerat", "retry": "nachkontrolle.yml"},
-    "metanet-termin": {"title": "Wartung bei Metanet in einem festen Termin"}
+    "metanet-termin": {"title": "Wartung bei Metanet"}
   },
   "metanet": {
     "mode": "verschieben",

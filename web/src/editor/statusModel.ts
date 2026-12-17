@@ -832,7 +832,7 @@ export function hostingView(data: StatusData, now: Date): HostingView {
       ? { value: pauseWord, sub: `${pause.until ? `bis ${shortWhen(pause.until, now)}` : 'ohne gemeldetes Ende'}${m.mode === 'verschieben' ? ', Läufe warten' : ''}`, tone: 'warn' as Tone }
       : {
           value: m.server ? METANET_WORD[m.server] : 'Nicht gefunden',
-          sub: next ? (next.phase === 'laufend' ? `Wartung läuft, ${rangeText(null, next.end, now)}` : `Wartung ${rangeText(next.start, null, now)}`) : 'keine Wartung angekündigt',
+          sub: next ? (next.phase === 'laufend' ? `Wartung läuft, ${rangeText(null, next.end, now)}` : `Wartung ${rangeText(next.start, next.end, now)}`) : 'keine Wartung angekündigt',
           tone: m.server ? METANET_TONE[m.server] : ('none' as Tone),
         }
   const rows: { label: string; line: Line }[] = [

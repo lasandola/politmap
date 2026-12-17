@@ -335,7 +335,7 @@ test('Hosting: Zeitspannen in Zürcher Zeit', () => {
 test('Hosting: Stand von Metanet in Leiste, Zeilen und Meldungen', () => {
   const v = hostingView(withMetanet({}, 'https://status.example.org/'), NOW)
   assert.equal(v.connected, true)
-  assert.deepEqual(v.bar, { value: 'Funktionsbereit', sub: 'Wartung ab 18.12., 20:00', tone: 'ok' })
+  assert.deepEqual(v.bar, { value: 'Funktionsbereit', sub: 'Wartung 18.12., 20:00 bis 19.12., 06:00', tone: 'ok' })
   const rows = Object.fromEntries(v.rows.map((r) => [r.label, r.line]))
   assert.deepEqual(rows['Unser Server'], { text: 'Funktionsbereit', tone: 'ok' })
   assert.deepEqual(rows.DNS, { text: 'Eingeschränkt', tone: 'warn' })
