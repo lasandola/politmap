@@ -75,7 +75,9 @@ schreibt die Fehler, die nur einen KI-Text betreffen (Codes unter `text_findings
 `config/checks.yaml`, mit Geschäft als ID und Textart), als Liste für `--withhold-texts` der
 Pipeline. Exit 0 grün, 1 hart rot (mindestens ein anderer Fehler), 3 rot nur mit Textbefunden:
 dann zweiter Export mit der Liste und erneut `checks verify … --withhold-texts <liste.json>`
-(keine genannte Textart darf Sätze haben). Format und Kennungen: `checks/README.md`, Abschnitt
+(keine genannte Textart darf Sätze haben, und jeder Vermerk `withheldByChecks` oder
+`textsWithheldByChecks` muss in der Liste stehen, sonst `text_withheld_unlisted`, Exit 1).
+Format und Kennungen: `checks/README.md`, Abschnitt
 «Textbefunde und zurückgehaltene Texte».
 
 Der Hook prüft heruntergeladene Exporte, nicht die Ausgabe des Codes im Commit. Für Änderungen in

@@ -11,7 +11,9 @@ KI-Text sperrt nur diesen Text, ein Fehler in den Zahlen bleibt eine harte Sperr
   Eingabeformat von `--withhold-texts` der Pipeline. Exit 3 (ONLY_TEXTS_EXIT) heisst: Der Lauf
   ist rot, und jeder Fehler ist ein Textbefund; dann lohnt der zweite Export mit dieser Liste.
 - `checks verify --withhold-texts <datei>` (zweiter Lauf): Keine Textart der Liste darf im
-  Export Sätze haben, beim Teaser hat das Geschäft kein texts.
+  Export Sätze haben, beim Teaser hat das Geschäft kein texts. Umgekehrt muss jeder Vermerk
+  withheldByChecks bzw. textsWithheldByChecks durch die Liste gedeckt sein (Geschäft als ID,
+  Textart, Codes zusammengefasst). Ohne Liste ist ein Vermerk ohne Befund kein Fehler.
 """
 
 from __future__ import annotations
@@ -21,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .findings import Finding, Findings, TextTarget
-from .texts import FINDING_CODE, KINDS, LANGS
+from .texts import FINDING_CODE, KINDS, LANGS, business_id
 
 # Exit-Code von checks verify --text-findings: rot, aber nur Textbefunde (1 bleibt: hart rot)
 ONLY_TEXTS_EXIT = 3
@@ -198,3 +200,94 @@ def check_withheld_list(
 def _filled(t: dict, kind: str) -> list[str]:
     per_lang = t.get(kind)
     return [lang for lang in LANGS if isinstance(per_lang, dict) and per_lang.get(lang)]
+
+
+def _vermerke(b: dict) -> list[tuple[str, dict]]:
+    """Vermerke eines Geschäfts: (Feld, Objekt Textart -> Codes) für textsWithheldByChecks und
+    texts.checks.withheldByChecks. Die Form prüft texts.py (text_withheld_by_checks)."""
+    out = []
+    value = b.get("textsWithheldByChecks")
+    if isinstance(value, dict):
+        out.append(("textsWithheldByChecks", value))
+    t = b.get("texts")
+    checks = t.get("checks") if isinstance(t, dict) else None
+    value = checks.get("withheldByChecks") if isinstance(checks, dict) else None
+    if isinstance(value, dict):
+        out.append(("texts.checks.withheldByChecks", value))
+    return out
+
+
+def check_withheld_covered(
+    reports: dict[str, dict], items: list[dict], findings: Findings, label: str
+) -> None:
+    """Zweiter Lauf: Jeder Vermerk ist durch die Liste gedeckt (docs/texte.md, Zurückgehalten
+    von checks, Regel). Die Pipeline vermerkt nur Textarten aus C(B), einer Teilmenge von W(B),
+    der Textarten der Liste zum Geschäft B, mit den Codes der Liste zu B und dieser Textart,
+    alphabetisch ohne Wiederholung. Die einfache Sprache, die Schritt 8 wegen der
+    zurückgehaltenen Zusammenfassung sperrt, steht nur unter checks.withheld, nie im Vermerk.
+    Was die Liste nennt, aber nicht vermerkt ist (schon von der Pipeline gesperrt oder im
+    Bericht nicht geführt), ist kein Befund."""
+    listed: dict[tuple[int, str], set[str]] = {}
+    for x in items:
+        listed.setdefault((x["business"], x["kind"]), set()).add(x["code"])
+    for rid, rep in sorted(reports.items()):
+        for key, b in sorted((rep.get("businesses") or {}).items()):
+            if not isinstance(b, dict):
+                continue
+            bid = business_id(key, b)
+            for field, value in _vermerke(b):
+                where = f"{rid}: businesses[{b.get('number') or key}].{field}"
+                for kind in (k for k in KINDS if k in value):
+                    codes = value[kind]
+                    _check_covered(bid, kind, codes, listed, findings, f"{where}.{kind}", label)
+
+
+def _check_covered(
+    bid: int | None,
+    kind: str,
+    codes: object,
+    listed: dict[tuple[int, str], set[str]],
+    findings: Findings,
+    where: str,
+    label: str,
+) -> None:
+    if bid is None:
+        findings.error(
+            "P4",
+            "text_withheld_unlisted",
+            where,
+            f"Vermerk an einem Geschäft ohne eindeutige ID, durch die Liste {label} nicht gedeckt",
+            expected="Schlüssel unter businesses als ID (ganze Zahl > 0, gleich id)",
+            actual=where,
+        )
+        return
+    wanted = listed.get((bid, kind))
+    if wanted is None:
+        hint = (
+            "; die einfache Sprache, die Regel 8 wegen der zurückgehaltenen Zusammenfassung "
+            "sperrt, steht nur unter checks.withheld"
+            if kind == "summaryEasy" and (bid, "summary") in listed
+            else ""
+        )
+        findings.error(
+            "P4",
+            "text_withheld_unlisted",
+            where,
+            f"Von checks zurückgehalten vermerkt, aber kein Eintrag in der Liste {label}{hint}",
+            expected=f"Eintrag business {bid}, kind {kind}",
+            actual=codes,
+        )
+        return
+    expected = sorted(wanted)
+    # Folge und Wiederholung prüft schon die Form (text_withheld_by_checks), hier nur die Menge
+    given = sorted({c for c in codes if isinstance(c, str)}) if isinstance(codes, list) else None
+    if given is not None and given != expected:
+        findings.error(
+            "P4",
+            "text_withheld_unlisted",
+            where,
+            f"Codes des Vermerks weichen von den Einträgen der Liste {label} ab "
+            "(zusammengefasst, alphabetisch, ohne Wiederholung)",
+            expected=expected,
+            actual=codes,
+        )

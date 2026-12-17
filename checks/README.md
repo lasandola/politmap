@@ -56,7 +56,9 @@ uv run python -m checks verify --export web/public/data/sessions --latest-sessio
 - `--text-findings <datei>`: schreibt nach dem Lauf die Textbefunde als Liste für
   `--withhold-texts` der Pipeline (unten, Textbefunde), immer, auch leer.
 - `--withhold-texts <datei>`: die Liste, mit der der geprüfte Export lief (zweiter Lauf). Keine
-  genannte Textart darf dann im Export Sätze haben (`text_withheld_listed`).
+  genannte Textart darf dann im Export Sätze haben (`text_withheld_listed`), und jeder Vermerk
+  `withheldByChecks` oder `textsWithheldByChecks` muss durch die Liste gedeckt sein
+  (`text_withheld_unlisted`).
 
 Exit-Code 1, sobald ein Fehler gefunden wird. Warnungen und Hinweise ändern den Exit-Code nicht.
 Nur mit `--text-findings`: Exit-Code 3, wenn der Lauf rot ist und jeder Fehler ein Textbefund ist.
@@ -108,13 +110,28 @@ Wiederholung. `withheldByChecks` nennt nie den Teaser, seine Schlüssel stehen u
 `checks.withheld`, keine davon hat Sätze. `textsWithheldByChecks` nennt immer den Teaser und
 steht nur bei einem Geschäft ohne `texts`. Mit passendem `fileHash` braucht eine Textart unter
 `withheldByChecks` keine KI-Prüfung (wie die einfache Sprache, die Regel 8 wegen der
-zurückgehaltenen Zusammenfassung sperrt). Ob dazu ein Befund vorlag, prüft der Lauf nicht: Er
-lag im ersten Lauf vor. Ohne `fileHash` (Export vor 0.17.0) gilt die Ausnahme nicht.
+zurückgehaltenen Zusammenfassung sperrt). Ob dazu ein Befund vorlag, prüft der Lauf ohne
+`--withhold-texts` nicht (er lag im ersten Lauf vor): Ein Vermerk ohne Befund ist dann kein
+Fehler. Ohne `fileHash` (Export vor 0.17.0) gilt die Ausnahme nicht.
+
+Mit `--withhold-texts` (`withhold.py`, nach der Regel in `docs/texte.md`: vermerkt ist C(B), eine
+Teilmenge der Textarten der Liste zu B) muss in jedem Bericht jede Textart unter
+`withheldByChecks` und `textsWithheldByChecks` einen Eintrag der Liste mit derselben
+Geschäfts-ID (Schlüssel unter `businesses`) und Textart haben, und ihre Codes sind genau die
+Codes dieser Einträge (zusammengefasst; Folge und Wiederholung prüft die Form). Die Sprache des
+Eintrags zählt nicht. Die einfache Sprache, die Regel 8 wegen der zurückgehaltenen
+Zusammenfassung sperrt, steht nur unter `checks.withheld`; steht sie im Vermerk, ohne in der
+Liste zu stehen, ist das ein Fehler. Umgekehrt ist ein Eintrag ohne Vermerk kein Befund (die
+Pipeline sperrte die Textart schon selbst, oder der Bericht führt das Geschäft nicht). Ist die
+Liste ungültig (`text_withhold_list`), entfällt dieser Abgleich, damit kein Folgefehler
+entsteht. `text_withheld_unlisted` ist nie ein Textbefund: Er heisst, die Pipeline hat mehr
+oder anderes zurückgehalten, als die Liste verlangt, und sperrt hart (Exit 1).
 
 | Kennung | Befund |
 |---|---|
 | `text_withheld_by_checks` | Form von `withheldByChecks` oder `textsWithheldByChecks` falsch (leer, Teaser, nicht unter `checks.withheld`, Folge, Codes), zurückgehaltene Textart mit Sätzen, oder `texts` neben `textsWithheldByChecks` |
 | `text_withheld_listed` | Mit `--withhold-texts`: Textart der Liste hat in einem Bericht Sätze, beim Teaser hat das Geschäft `texts` (erwartet keine Sätze, im Export die Sprachen) |
+| `text_withheld_unlisted` | Mit `--withhold-texts`: Textart unter `withheldByChecks` oder `textsWithheldByChecks` ohne Eintrag der Liste (Geschäfts-ID, Textart; erwartet den Eintrag, im Export die Codes), Codes des Vermerks nicht die der Liste (erwartet die Codes der Liste, im Export die des Vermerks), oder Geschäft ohne eindeutige ID |
 | `text_withhold_list` | Mit `--withhold-texts`: Liste nicht lesbar oder nicht in der Form der Doku (keine Liste, Schlüssel, Typ, Textart, Sprache, Code) |
 
 ### KI-Texte ohne Export (`checks texts`, Massnahme M1)
@@ -166,7 +183,7 @@ und Ist (Zitate nur im Log).
 |---|---|---|
 | P1 | Rohdaten: doppelte Abstimmungen oder Personen, Abstimmung ausserhalb der Session, unbekannte Stimmcodes, Einzelstimmen gegen die amtliche Zählung, mehr Stimmen als Sitze, jede Abstimmung in genau einer Session. Prüfsummen aller Rohdateien im Bericht. Zuständige Kommission jedes Geschäfts gegen die Rohdaten (federführend, eigener Rat, in allen Sprachen dieselbe). Jedes Zitat der KI-Texte steht wörtlich im genannten amtlichen Feld. Amtliche Sachbereiche (`officialTopics`) jedes Geschäfts gegen die Rohdaten. Entwürfe und Ratsbeschlüsse (`drafts`, ab Regeln 0.15.0) jedes Sessionsberichts gegen seinen Snapshot. | `raw.py`, `businesses.py`, `texts.py`, `topics.py`, `drafts.py` |
 | P2 | Zweite Nachrechnung aus den Rohdaten: Fraktionspositionen, Einordnung jeder Abstimmung (auch Abstimmungstyp, ab Regeln 0.17.0 über Gegenstand und Geschäftstyp), Achse und Zentrum (mit Bootstrap), alle Kennzahlen, Sensitivität, Beispielabstimmung, Kombinationen. Themenfelder jedes Geschäfts und Anzahlen pro Themenfeld (`topicFieldStats`). Für Session, Legislatur und Sachbereich. Muster, Abdeckung, Massstab (Band und Einordnung), Schlagzeile, Geschäft mit den meisten Abstimmungen, Verlauf pro Session (ab Regeln 0.11.0), Anteil der zwei Muster der Schlagzeile (`headline.coverage`, ab Regeln 0.12.0). Seite der Mehrheit (`majoritySide`, ab Regeln 0.13.0) aus Achse, Sitzen und Mehrheiten der eigenen Nachrechnung. Status «abgeschlossen» jeder Session aus dem Abruf der Rohdaten. Zeitpunkt der letzten Abstimmung (`lastVoteAt`, ab Regeln 0.16.0) aus dem Snapshot der Session. | `recompute.py`, `compare.py`, `verify.py`, `topics.py`, `patterns.py`, `majority_side.py`, `last_vote.py` |
-| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Abstimmungstypen nur aus den Regeln, `byVoteType` gleich den gezählten Abstimmungen jedes Typs. Kennzeichnung der KI-Texte, Vermerke der von checks zurückgehaltenen Texte (`withheldByChecks`, `textsWithheldByChecks`) und mit `--withhold-texts` keine genannte Textart im Export. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Zeitplan der kurzen Prüfung `updates.checks` (optional, `config/schedule.yaml` Block `checks`): `intervalMinutes` und `nightGraceMinutes` ganze Zahlen > 0, `from` und `until` Uhrzeiten «HH:MM» (`updates_checks`; Schlüssel und Typen prüft das Schema). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. `lastVoteAt` jedes Sessionsberichts aus seinen `votes` und direkt nach `sittingDays` (ab Regeln 0.16.0). Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json`, `withhold.py` |
+| P4 | Invarianten ohne Rohdaten: Summen, Anteile nur ab Mindestzahl, Seiten und Zentrum, Sitzzahlen, Regelstand, Quelle und Downloaddatum, keine Angaben zu einzelnen Ratsmitgliedern. Legislatur gleich Summe der Sessionen. Abstimmungstypen nur aus den Regeln, `byVoteType` gleich den gezählten Abstimmungen jedes Typs. Kennzeichnung der KI-Texte, Vermerke der von checks zurückgehaltenen Texte (`withheldByChecks`, `textsWithheldByChecks`) und mit `--withhold-texts` keine genannte Textart im Export, jeder Vermerk durch die Liste gedeckt. `headline.coverage` gleich Summe der Anzahlen der Muster `first` und `second` im Export (ab Regeln 0.12.0). Zeitplan der kurzen Prüfung `updates.checks` (optional, `config/schedule.yaml` Block `checks`): `intervalMinutes` und `nightGraceMinutes` ganze Zahlen > 0, `from` und `until` Uhrzeiten «HH:MM» (`updates_checks`; Schlüssel und Typen prüft das Schema). `majoritySide` aus Abstimmungen und Fraktionen des Exports, innere Summe und Legislatur gleich Summe der Sessionen (ab Regeln 0.13.0). Liste und Version der Themenfelder, innere Summen der Anzahlen pro Feld. Rat jedes Berichts passt zu seiner Kennung; mit `--tag` Rat, Bericht und Snapshot im Release-Tag gegen den Inhalt. Index pro Rat (`index-<rat>.json`) gegen die Berichte: Sessionen, Legislatur mit Mustern, Schlagzeile, Verlauf und Seite der Mehrheit, Zählung pro Sachbereich. Kopfdateien `<id>.head.json` gleich dem Bericht ohne `votes` und `businesses`. `lastVoteAt` jedes Sessionsberichts aus seinen `votes` und direkt nach `sittingDays` (ab Regeln 0.16.0). Dateien beider Räte (`session-<id>.json`, `legislature-<n>.json`, `businesses/<k>.json`, Suchindex `search-<lang>.json`) aus den Sessions- und Legislaturberichten nachgerechnet. Schema des Exports: Pflichtfelder, erlaubte Schlüssel und Typen jeder Datei (Berichte, Kopfdateien, Index), keine Schlüssel mit Personenbezug (`schema_missing_key`, `schema_unknown_key`, `schema_type`, `schema_person_key`). | `invariants.py`, `majority_side.py`, `last_vote.py`, `texts.py`, `topics.py`, `release.py`, `index.py`, `heads.py`, `combined.py`, `search.py`, `export_schema.py`, `schema/export.json`, `withhold.py` |
 | REF | Referenzfälle: echte Grenzfälle der Regeln, von Hand gegen das amtliche Protokoll zu bestätigen. | `reference.py`, `reference/cases.yaml` |
 
 Schweregrade: **Fehler** (Zahl falsch oder Regel verletzt), **Warnung** (von Hand ansehen),
